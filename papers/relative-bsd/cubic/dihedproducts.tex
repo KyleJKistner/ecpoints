@@ -1,0 +1,741 @@
+\section{Nonvanishing in unbounded representation dimension}
+\label{sec:products}
+
+The use of rational rank BSD is particularly helpful in supplying
+many quadratic companions at once. Their joint use permits
+irreducible Artin factors of unbounded dimension, simultaneously
+over all subfields of one Galois extension.
+
+\begin{theorem}\label{thm:products}
+Assume rank BSD over $\mathbb Q$ for elliptic curves. Let
+$E/\mathbb Q$ be non-CM with $w(E)=+1$ and full $S_3$ image on
+$E[2]$. Fix $b\ge0$ and $t\ge1$. For $1\le i\le t$ take any
+nontrivial finite abelian $G_i$ with order
+supported on the prime set of Theorem~\ref{thm:general}. The
+groups may repeat. There are infinitely many totally real Galois extensions $N$
+of $\mathbb Q$ with
+\begin{equation}\label{eq:productgroup}
+   \Gal(N/\mathbb Q)\simeq
+         (C_2)^b\times\prod_{i=1}^t\operatorname{Dih}(G_i)
+\end{equation}
+split completely at any given finite set of primes, with the
+following properties. Write $K$ for the field of the first
+factor. For every subfield $J$ of $N$,
+\[
+ \boxed{\ \operatorname{rank} E(J)=\ord_{z=1} L(E/J,z)
+            =\operatorname{rank} E(J\cap K),\qquad
+           E(J)=E(J\cap K).\ }
+\]
+Moreover $\operatorname{rank} E(K)\ge
+\operatorname{rank} E(\mathbb Q)+2b$. For every irreducible
+complex representation $\rho$ of \eqref{eq:productgroup}
+not factoring through $\Gal(K/\mathbb Q)$, $L(E,\rho,z)$ is
+entire and nonzero at one. These representations include ones
+of dimension $2^t$ and their twists of $E$ have degree $2^{t+1}$
+as $L$-functions. Restriction on $\Sha$ from $J\cap K$ to $J$
+is injective with finite cokernel.
+\end{theorem}
+
+\subsection{The seed and the representations}
+\begin{proof}
+Include all primes dividing $\prod_i |G_i|$ in the splitting
+set. Choose $K$ by Proposition~\ref{prop:largeseed}, with
+$K=\mathbb Q$ allowed. Choose independent real quadratic fields
+$F_1,\ldots,F_t$ successively by Lemma~\ref{lem:manyseed}.
+At each step use the enlarged multiquadratic field already
+constructed, imposing splitting also at every prime ramified
+there. Its twists still all have sign $+1$, by the
+coprime twist formula and the prescribed splitting at the bad
+primes of every preceding twist. With
+$\Delta=\prod_i\Gal(F_i/\mathbb Q)$, and $F_*=\prod_i F_i$
+denoting the compositum, we have
+\begin{equation}\label{eq:manycompanions}
+ E(KF_*)=E(K),\qquad L(E^{d\eta}/\mathbb Q,1)\ne0
+       \quad(d\in D,\ \eta\in\widehat\Delta,\ \eta\ne1).
+\end{equation}
+Indeed each nontrivial product of companion characters first
+appears at a definite step and is covered at that step.
+This is the first use of rational rank BSD in the proof.
+
+Inductively let $B$ be the compositum of generalized dihedral
+extensions $B_i$ with rotations $G_i'\subseteq G_i$ the
+products of the Sylow factors already added, and quadratic
+fields $F_i$. We maintain the direct product in
+\eqref{eq:productgroup} for $KB$ with $G_i'$ in place of $G_i$.
+Initially $B_i=F_i$. Choose one reflection in each factor
+and write $R_B$ for the compositum of the corresponding
+reflection fields, of odd degree. The chosen reflections form
+a subgroup identified with $\Delta$. We maintain
+\[
+ E(KB)=E(K),\qquad L(E^{d\eta}/R_B,1)\ne0\quad
+                        (d\in D,\ \eta\ne1).
+\]
+In particular $B=R_B F_*$. For any prime $\ell$ used at
+the next step, the components of the Selmer group over $KB$
+for the characters $d\eta$ of $\Gal(K/\mathbb Q)\times\Delta$
+are the Selmer groups of $E^{d\eta}/R_B$ by twisting and
+coprime descent. Here $\eta$ is inflated via the companion
+fields and restricted to $R_B$ in the twist. By
+\eqref{eq:forward} every component with $\eta\ne1$ has
+corank zero. Each reflection therefore acts trivially on the
+rationalized Selmer dual. The conjugates of these reflections
+generate all the dihedral factors. As in
+Section~\ref{sec:general}, the remaining rational multiplicities
+are even by parity.
+
+Every absolutely irreducible representation of
+$H=\Gal(KB/\mathbb Q)$ is an external tensor product of
+orthogonal representations of dimensions one and two. Thus all
+are orthogonal and the finite Cassels--Tate argument of
+Section~\ref{sec:general} gives even multiplicities in
+$U=\Sel_\ell(E/KB)$. The group algebra over $\mathbb F_\ell$
+is again a product of full matrix algebras over finite fields.
+For an orbit of irreducibles one may tensor the explicit models
+of Section~\ref{sec:general} over the compositum of their finite
+coefficient fields. This is the field of definition of the
+tuple because Frobenius fixes the tuple exactly when it fixes
+each constituent. The corresponding regular multiplicity
+space $W$ has dimension $d_0$ equal to the product of the
+constituent dimensions. Its symmetric form is nondegenerate.
+
+\subsection{All subsets of cyclic coordinates}
+
+For a fixed prime $\ell$ let $P_i$ be the Sylow $\ell$-subgroup
+of $G_i$, possibly trivial. We adjoin all the nontrivial $P_i$
+at once and write $P=\prod_i P_i$, $h=\exp P$. Thus $\ell$ is
+prime to $|H|$ even when several rotation groups have common
+prime divisors. Decompose the $P_i$ into cyclic factors and
+use one label per cyclic factor of $P$. At a critical prime
+with a given label we shall arrange full inertia on that
+coordinate and complete splitting in every other coordinate.
+Every nontrivial cyclic quotient then selects a nonempty subset
+of the labels. Unlike in Section~\ref{sec:general}, that subset
+may have even size.
+
+Choose a common even $s$ larger than every multiplicity in $U$
+by at least three. For every label choose $s$ rational critical
+primes, one per position $r=1,\ldots,s$. Use the split unipotent
+primes of Section~\ref{sec:general}. We use the same prescribed
+ordinary map $f_r$ for position $r$ on each label. By the
+equivariant version of Lemma~\ref{lem:colors}, with position as
+type, we may fix the same skew-adjoint diagonal at position
+$r$ for every label, and subsequently prescribe the off-diagonal
+entries. We show that \eqref{eq:system} can be made nonsingular
+on every nonempty subset of labels, with all $s$ positions kept
+for each selected label.
+
+Work in one simple type at a time over its finite coefficient
+field. Let $a$ be the even multiplicity of that type in $U$.
+On one label split the regular multiplicity spaces orthogonally
+as
+\[
+    W^s=A\perp C,\qquad A=\bigoplus_r A_r,\qquad
+    C=\bigoplus_r C_r,\qquad W=A_r\perp C_r
+                 \quad\text{in position }r,\qquad \dim A=a.
+\]
+Use a diagonal basis of the symmetric form. Take whole copies
+of $W$ in $A$ first, then at most one partial copy, leaving
+at least three whole copies in $C$. Identify the old multiplicity
+space with $A$ and prescribe the ordinary map into $W^s$ to
+be this inclusion, so $f_r$ is projection to $A_r$ followed
+by inclusion in $W$. This works even when $0<a<d_0$. All maps
+over the different simple types may be chosen simultaneously.
+
+Within each label choose the same skew-adjoint matrix $D_0$ on
+$A\perp C$, respecting the prescribed diagonal of each position,
+such that $(D_0)_{CC}$ is invertible. To see this, pass on $C$
+from operators to alternating matrices by multiplying on the
+left by the symmetric Gram matrix. All entries between distinct
+$C_r$ are free up to skew symmetry. The total dimension
+$m=sd_0-a$ is even and no $C_r$ has size greater than $m/2$.
+Concatenate bases in order and pair position $k$ with
+$k+m/2$ for $1\le k\le m/2$. These pairs cross distinct blocks.
+Put a separate variable at each such pair, its negative at the
+transpose and zero at other free entries. The Pfaffian contains
+the product of all these variables with coefficient $\pm1$
+by uniqueness of that matching. It is multilinear, hence
+nonzero at some point of $\{0,1\}^{m/2}$. Convert back to
+operators and keep the other prescribed diagonal blocks,
+setting remaining free entries inside the label to zero.
+
+Write $D_{AA},D_{AC},D_{CA},D_{CC}$ for the blocks of $D_0$.
+With $G_A$ the symmetric Gram matrix on $A$ in a chosen basis,
+put
+\[
+       T=G_A^{-1}
+          \begin{pmatrix}0&I_{a/2}\\0&0\end{pmatrix}.
+\]
+For distinct labels $i<j$ prescribe the block in row $i$ and
+column $j$ and its reverse by
+\[
+  B_{ij}=
+      \begin{pmatrix}D_{AA}+T&D_{AC}\\D_{CA}&0\end{pmatrix},
+             \qquad B_{ji}=-B_{ij}^{\dagger}.
+\]
+Here the indices denote whole labels. These choices involve
+only off-diagonal entries between distinct primes. For $a=0$
+the $A$-blocks are empty.
+
+For any nonempty selected subset write $z_i=(x_i,y_i)$ in
+$A\perp C$. The first equation of \eqref{eq:system} becomes
+$\sum_i x_i=0$, by nondegeneracy on $A$. The $C$-rows of the
+second equation now say $D_{CC}y_i=0$, giving $y_i=0$.
+The $A$-rows reduce to
+\[
+          u+\sum_{j>i}T x_j-\sum_{j<i} T^\dagger x_j=0
+\]
+in the selected ordering. Subtraction at consecutive selected
+indices $i<i'$ gives $T x_{i'}+T^\dagger x_i=0$.
+The images of $T$ and $T^\dagger$ are disjoint, since multiplication
+by $G_A$ takes them to the two coordinate halves. Their kernels
+are complementary as well. Hence $T x_j=0$ except possibly at
+the first selected label and $T^\dagger x_j=0$ except possibly
+at the last. Applying both maps to $\sum_j x_j=0$ kills these
+exceptions, also for a singleton. Thus every $x_i$ vanishes
+and then $u=0$. This proves the required simultaneous assertion.
+
+\subsection{Adjoining all factors at one prime}
+
+For each nontrivial $P_i$ construct a generalized dihedral
+extension with rotation group $P_i$ over $F_i$ as in
+Section~\ref{sec:general}. Include both places above every
+selected rational prime in the unit calculation in \emph{each}
+$F_i$. At one place for the chosen coordinate map residue units
+onto its cyclic factor and a uniformizer to zero. At the conjugate
+place use the negative conjugate map. Set the full local map
+to zero for all other coordinates, including the coordinates
+in every other $P_j$. Require splitting in each new relative
+extension at all places above $2$, the prime divisors of the
+orders of all $G_j$, bad primes of all twists in the induction,
+primes ramified in $KB$, the reference primes, and the original
+splitting set. Critical primes are taken away from these and
+from the auxiliary class group generators for all the $F_i$.
+
+Choose two auxiliary primes per cyclic coordinate, with distinct
+rational residue characteristics across the entire construction.
+They split in $KB$ and have Frobenius $-I$ on $E[h]$. As before
+one pair of conjugate places corrects the units and the other
+has trivial unit restriction. Over $F_i(\mu_h)$ the extension
+$KB(\mu_h)$ is solvable of degree prime to $\ell$, hence disjoint
+from the unit Kummer extension. The compositum is solvable and
+disjoint from the special linear extension by perfectness. Thus
+the simultaneous Chebotarev conditions hold without imposing
+splitting in the other \emph{new} extensions at auxiliary primes.
+These primes are silent regardless of the decomposition groups.
+
+Over $KB$ inertia at the critical primes gives pure generators of
+every coordinate of $P$. Thus the compositum over $KB$ has full
+degree $|P|$. The natural restriction embedding into the product
+of the enlarged generalized dihedral groups together with
+$\Gal(K/\mathbb Q)$ is an isomorphism by the degrees. Indeed
+within each factor the new and old rotations have coprime orders
+and their quadratic field is the same $F_i$. This proves the
+direct product assertion even for equal rotation orders in
+different factors.
+
+For each nontrivial cyclic quotient over $KB$, decomposition at
+an active critical place equals inertia. Its order can be smaller
+than the order of the quotient. Lemma~\ref{lem:primitive} uses
+the generator of the \emph{local} group and gives the same
+transverse condition for every nontrivial such order. The other
+critical places split. Thus \eqref{eq:system} just proved gives
+zero primitive Selmer groups in all the quotients. The isogeny
+and two-prime torsion arguments of Theorem~\ref{thm:abelian}
+give point and $\ell$-Selmer corank stability over $KB$.
+
+The rationalized Selmer representation is unchanged by restriction
+and corestriction. Every $d\eta$-component with $\eta\ne1$ still
+has corank zero for the lifted reflections. Apply
+\eqref{eq:backward} over the new odd-degree reflection field
+for each such twist. The prime $\ell$ splits completely there,
+each twist is locally trivial as a twist at $\ell$, and the
+special linear subgroup survives restriction to the solvable
+closure. This completes the induction. A fresh auxiliary
+ramified prime gives infinitely many choices at the last step.
+
+\subsection{Nonvanishing and descent to all subfields}
+At the final step every nontrivial irreducible on the dihedral
+product restricts to $\Delta$ with at least one nontrivial
+character. Indeed each two-dimensional constituent restricts
+as $1$ plus the sign in its own factor, and a product of signs
+alone is already a character. By Frobenius reciprocity, after
+including any $d$, each representation in question therefore
+occurs in the induction of some $d\eta$ with $\eta\ne1$ from
+the subgroup fixing the final $R_B$. These induced products
+are the ones proved nonzero above. Each irreducible Artin twist
+is entire individually. In fact a tensor of the two-dimensional
+constituents is induced from a character over the compositum
+of their quadratic fields, with the one-dimensional factors
+absorbed by twisting. Use cuspidal solvable base change of $E$
+to this totally real multiquadratic field and a finite-order
+Hecke twist. Cuspidality follows from the non-CM hypothesis,
+as in Section~\ref{sec:dihedstep}. Thus each individual factor
+is nonzero at one.
+
+Now the permutation representation for $J$ has the same
+constituents through $K$ as that for $J\cap K$. The other
+constituents contribute no zeros. The direct summand argument
+at the end of Section~\ref{sec:propagate} applies using the
+sum over all $d\eta$ with $\eta\ne1$ in place of one companion.
+It gives the stated assertion on $\Sha$. Finally rational
+rank BSD applied to the twists through $J\cap K$ identifies
+the common ranks, and Proposition~\ref{prop:largeseed} gives
+the bound over $K$.
+
+In fact restriction on $\Sha$ is injective. Write
+$H_1=\Gal(N/J)$ and $G=\Gal(N/K)$, so
+$GH_1=\Gal(N/(J\cap K))$. A kernel class inflates from a
+cocycle on $GH_1$ with values in $E(N)=E(K)$ and after a
+coboundary we may take its restriction to $H_1$ to be zero.
+On $G$ it is a homomorphism through $G^{\rm ab}=(C_2)^t$.
+For each $i$, take an odd prime ramified in $F_i$. It is
+of good reduction and unramified in $K$ and all other $F_j$
+by our successive local choices. Inertia is contained in $G$
+and maps onto the $i$th basis direction in the abelianization.
+Local triviality forces its image to reduce to zero as in
+Section~\ref{sec:propagate}, so it vanishes on this inertia
+by injectivity of reduction on two-torsion. The cocycle thus
+vanishes on $G$ and on $H_1$, as desired.
+\end{proof}
+
+\subsection{Removing the hypothesis at two}
+
+\begin{corollary}\label{cor:no-two}
+Accepting also \href{https://arxiv.org/abs/2503.17619}{Smith,
+\emph{BSD implies Goldfeld's conjecture}, Theorem~1.1},
+Theorem~\ref{thm:products} holds for every non-CM $E/\mathbb Q$
+of sign $+1$, with no hypothesis on $E[2]$.
+\end{corollary}
+\begin{proof}
+The proof of Proposition~\ref{prop:largeseed} is unchanged.
+For the simultaneous companion lemma, Smith gives limiting
+frequencies $1/2$ each for $2^\infty$-Selmer coranks zero
+and one among all nonzero integer twist parameters for each
+fixed $E^d$. Together these two frequencies exhaust the mass.
+Thus the exceptional set has size $o(X)$ up to absolute value
+$X$. The positive squarefree parameters with the imposed
+splitting conditions have positive density by the count in
+Lemma~\ref{lem:manyseed}. Their sign is $+1$, so parity and a
+finite union over $d$ give the required simultaneous corank zero
+for a proportion tending to one within these parameters.
+
+After the same torsion exclusions the proof there gives
+$2P\in E(K)$ for $P\in E(KF)$. Choose representatives of
+$E(K)/2E(K)$. Only finitely many halves of these representatives
+exist, and each half outside $E(K)$ belongs to $E(KF)$ for
+at most finitely many $F$, since it would generate $KF$ over
+$K$. Exclude these fields too. Subtracting an old point from
+$P$ then proves $P\in E(K)$. This replaces the only other use
+of full image at two. No further change is needed.
+\end{proof}
+
+\subsection{How many fields with the same quadratic data?}
+
+We count by absolute discriminant, up to isomorphism. The power
+of the discriminant in the following lower bound cannot be
+improved with the quadratic data held fixed.
+
+\begin{theorem}\label{thm:productcount}
+Fix $K,F_1,\ldots,F_t$ as chosen in Theorem~\ref{thm:products}
+or Corollary~\ref{cor:no-two}, and fix the groups and splitting
+set. Write $M_0=KF_*$, $\Gamma=\Gal(M_0/\mathbb Q)$,
+$m=\prod_i |G_i|$ and $p$ for the least prime divisor of $m$.
+Count either the fields $N$ of degree $d=2^{b+t}m$, or the
+composita $R$ of the reflection fields of degree $d=m$.
+Let $A_d(X)$ count these fields of discriminant at most $X$
+arising from extensions satisfying all the conclusions of
+Theorem~\ref{thm:products}, and $B_d(X)$ count all fields
+of the same group type with these quadratic data, dropping
+the elliptic curve and splitting conditions. Put
+\[
+    Y=X^{1/(d(1-1/p))},\qquad
+    \beta=\frac{2}{p-1}
+       \left(\prod_{i=1}^t\frac{1+|G_i[p]|}{2}-1\right).
+\]
+Then, with $\delta$ given below,
+\begin{equation}\label{eq:optimal}
+ Y(\log Y)^{\delta-1}\ll A_d(X)\le B_d(X)
+                \asymp Y(\log Y)^{\beta-1},\qquad
+ (1-2p/(p^2-1))\beta\le\delta<\beta .
+\end{equation}
+In particular the two counts have the same logarithmic growth
+exponent $\lim_{X\to\infty}\log A_d(X)/\log X=1/(d(1-1/p))$
+and similarly for $B_d$. The comparison concerns a fixed
+multiquadratic field. It does not give positive proportion in
+the full family.
+
+There is a positive-proportion assertion with one restriction.
+Outside a suitable fixed finite set, at every rational prime
+of inertia order $p$ in $N/\mathbb Q$ require $\widetilde E(\kappa_v)[p]=0$ for
+the places $v$ of $M_0$ above that prime. With this restriction
+both counts are $\asymp Y(\log Y)^{\delta-1}$.
+\end{theorem}
+
+\begin{proof}
+Let $\epsilon_i:\Gamma\to\{\pm1\}$ denote the character of
+$F_i$. For $\sigma\in\Gamma$ and $e=\pm1$ write
+\[
+ W_e(\sigma)=\prod_{\epsilon_i(\sigma)=e}|G_i[p]|-1 .
+\]
+Define
+\[
+ \delta=\frac{1}{(p-1)|\Gamma|}\sum_{\sigma\in\Gamma}
+ \left[
+ W_+(\sigma)\left(1-\frac{(2-\mathbf 1_{\sigma=1})p}{p^2-1}\right)
+      +W_-(\sigma)\left(1-\frac1{p-1}\right)
+ \right].
+\]
+Omitting the two parenthetical discount factors yields $\beta$
+by the independence of the signs on $\Gamma$. In particular
+$\beta\ge1$ and the asserted comparison of the two means holds.
+
+For the upper bound fix an identification of the quotient with
+$\Gamma$, allowing a bounded number of choices. The extension
+over $M_0$ is abelian with group $\prod_i G_i$ and conjugation
+acting by $\epsilon_i$ on the $i$th coordinate. Exclude fixed
+primes dividing the group order and those ramified in $M_0$.
+Every other ramified rational prime $q$ has cyclic tame inertia
+of order $u\ge p$ in the rotation group. Its action is free
+both on the regular set and on the letters for the joint
+reflection field, where the rotations act regularly. Thus its
+discriminant exponent is $d(1-1/u)$ in either count.
+
+Fix one prime above $q$ and a tame inertia generator. For $u=p$
+the Frobenius conjugation relation requires its nonzero image
+to lie in the $q$-eigenspace for $\sigma=\operatorname{Fr}_q$
+on the rotation $p$-torsion. There are $W_e(\sigma)$ choices
+if $q\equiv e\bmod p$ with $e=\pm1$ and zero otherwise.
+Equivariance determines the inertia maps at all conjugates.
+The excluded fixed places admit boundedly many choices by
+local class field theory for groups of fixed exponent.
+Two homomorphisms over $M_0$ agreeing on all inertia groups
+differ by a map from the fixed narrow class group. This bounds
+the remaining multiplicity. There are only boundedly many
+subfields per normal extension.
+
+The multiplicative squarefree weights just found for $u=p$
+are Frobenian of mean $\beta$ because $p$ splits completely in
+$M_0$ and $\mathbb Q(\mu_p)$ is totally ramified there.
+Their sum up to $Y$ is $O(Y(\log(2Y))^{\beta-1})$ by the
+summation used in \eqref{eq:silent-total}. For $u>p$ each
+prime costs at least $q^\lambda$ on the scale $Y$, with some
+fixed $\lambda>1$, and has at most a fixed number $C$ of
+choices. If their product is $c$, apply the previous estimate
+at $Y/c^\lambda$ and use $\beta\ge1$ and
+$\sum_c C^{\omega(c)}c^{-\lambda}<\infty$, with $\omega(c)$
+the number of distinct prime factors. This proves the upper
+bound, omitting this last sum when no such $u$ occurs.
+
+For the lower bound do the $p$-step last. Fix the preceding
+field $KB$, the critical and auxiliary primes and the local
+maps constructed above. Vary additional primes $q$, outside
+all fixed data, with $q\equiv e\bmod p$, $e=\pm1$. Use the
+same weights $W_e(\sigma)$ but now impose
+\[
+       \ker(g^{\operatorname{ord}\sigma}-1)=0,\qquad
+       g=\operatorname{Fr}_q|_{E[p]} .
+\]
+This ensures silence over $KB$. Indeed the remaining residue
+degree over $M_0$ divides a product of prime powers with primes
+strictly greater than $p$, hence is coprime to $p^2-1$.
+The eigenvalues lie in $\mathbb F_{p^2}^{\times}$. By full
+image, perfectness of the special linear group and splitting
+at $p$, the fields $\mathbb Q(E[p])$ and $M_0$ are disjoint.
+Conditionally on $\det g=1$, a fraction $p/(p^2-1)$ have
+eigenvalue one, and the same disjoint fraction have eigenvalue
+minus one. For determinant minus one either eigenvalue occurs
+exactly when both occur, in a fraction $1/(p-1)$, by the split
+semisimple conjugacy class with these eigenvalues. This proves
+the displayed mean $\delta$.
+
+At each such $q$ take a nonzero tuple of residue characters,
+one in each allowed coordinate $G_i[p]$ of sign $e$, with
+individual zeroes permitted. For $e=1$ fix a place above $q$
+in each relevant $F_i$, using the negative conjugate at the
+other. For $e=-1$ the characters of the quadratic residue
+field are already anti-invariant under $q$-power Frobenius.
+Thus there are precisely $W_e(\sigma)$ tuples. The common
+inertia order is $p$. Reserve finitely many extra silent primes
+to correct the additional unit restrictions, exactly as in
+Lemma~\ref{lem:anti-global}, using separate primes in each
+cyclic coordinate and the splitting in $KB$ already justified.
+These corrections leave all critical local maps unchanged.
+No other property of the proof is affected.
+
+The choices give distinct fields up to bounded multiplicity.
+In fact each fixed $N$ has only boundedly many subfields and
+identifications with the prescribed groups, and those maps
+recover the local residue characters by reciprocity. Conversely
+the normal closure of $R$ together with the fixed $K$ is $N$,
+since every reflection subgroup in the nontrivial odd rotation
+factors has trivial core. Apart from bounded factors at the
+fixed and reserved primes, discriminants are the product of
+the variable primes to the power $d(1-1/p)$. Summing the
+new squarefree weights up to a small fixed multiple of $Y$
+by \eqref{eq:silent-total} proves the lower bound.
+
+Omitting just the kernel condition on the variable primes
+still gives fields of the right type, with the same degree
+and bounded multiplicity, by the critical inertia generators.
+The weights now have mean $\beta$, proving the lower bound
+for $B_d$. Conversely, with the stated reduction restriction
+outside the fixed and reserved primes, the upper bound for
+inertia order $p$ uses exactly the weights of mean $\delta$.
+The larger-index sum is unchanged. When $\delta<1$, split
+that sum at $c=Y^{1/(2\lambda)}$. Below this threshold the
+logarithms are comparable to $\log Y$. Above it one can omit
+the logarithmic saving since convergence with exponent
+$(1+\lambda)/2$ bounds the tail by
+$O(Y^{-(\lambda-1)/(4\lambda)})$ before the outside factor
+$Y$. This gives the matching upper bound. The previous lower
+construction already satisfies the restriction.
+\end{proof}
+
+\subsection{A concrete case}
+
+Take $E:y^2+y=x^3-x^2$, $b=2$, $t=3$ and
+$G_1=G_2=G_3=C_7$. This curve has discriminant $-11$ and
+split multiplicative reduction at 11, since $-c_6=152$ is
+a square modulo 11. Thus it is non-CM with sign $+1$.
+Its two-division cubic $4x^3-4x^2+1$ is irreducible by the
+rational root test with discriminant $-176$. Counting gives
+$5$ and $10$ points modulo $2$ and $7$ respectively. In particular
+$7$ is ordinary, and Frobenius at $2$ has polynomial
+$x^2+2x+2$, irreducible modulo $7$. Inertia at $11$ gives
+the full unipotent subgroup in a suitable integral basis at $7$
+by Tate uniformization and valuation one of the discriminant.
+Conjugating by an element moving its fixed line modulo $7$
+gives the opposite subgroup in the basis of the two invariant
+lines. The elementary matrices then generate
+$\operatorname{SL}_2(\mathbb Z_7)$ and the determinant is full.
+
+Taking the initial splitting set to be $\{2,7,11\}$, we can take
+\[
+              K=\mathbb Q(\sqrt{401},\sqrt{617}).
+\]
+Both primes are $1\bmod8$ and squares modulo $7$ and $11$.
+For $d=401,617$ respectively, the twists
+$dY^2=4x^3-4x^2+1$ have the points
+$(5,1)$ and $(2/9,1/27)$. The original curve has five points
+modulo three. Both primes $d$ are nonsquares modulo three, so
+the twists have three points modulo three and five modulo two.
+Prime-to-residue-characteristic torsion injects under good
+reduction. These two counts exclude all rational torsion,
+including the two- and three-primary parts.
+
+Here is a short upper bound from two-descent. The common cubic
+algebra of nonzero two-torsion is the field $C$ generated by
+$z=1/x$ with $z^3-4z+4=0$. The element $z^2/2$ has Eisenstein
+polynomial $u^3-4u^2+4u-2$ at two, of discriminant $-44$.
+Thus two is totally ramified and the Minkowski bound for the
+class group is at most $(4/\pi)(6/27)\sqrt{44}<2$. The field
+has one real place and unit rank one. The permutation module
+of the three nonzero points over $\mathbb F_2$ splits as the
+constant line and its augmentation plane, the latter being the
+two-torsion module. By Kummer theory and Shapiro,
+$H^1(\mathbb Q,E^d[2])$ identifies with the kernel of the norm
+on squareclasses from $C$ to $\mathbb Q$.
+
+For $d=1,401,617$, global point classes have even valuations
+away from $2d$. Indeed points are divisible by two over the
+maximal unramified extension at odd good primes. The same holds
+at $11$ by reduction type $I_1$, since the component group is
+trivial and multiplication by two is surjective on the smooth
+connected group over the algebraic residue field and invertible
+on the formal group. The local class therefore dies over the
+maximal unramified extension, implying even valuations in the
+cubic algebra. At two the norm forces even valuation at the
+unique prime of residue degree one. At an odd $d$ prime in
+the list, at most two independent valuation parities remain,
+since some residue degree is odd and the norm parity vanishes.
+With all valuations even only units remain modulo squares by
+class number one, and the norm on units detects $-1$.
+
+The dyadic condition removes this last unit dimension. We give
+the details to determine the algebraic ranks independently of
+rational rank BSD. Write $\beta=z^2/2$ and $\theta=1/z$.
+In the usual two-descent map a point on $dY^2=4x^3-4x^2+1$
+has class $d(x-\theta)$, by the monic model
+$X=dx,\ W=d^2Y/2$ and the descent functions $X-d\theta$,
+whose divisors are twice the corresponding two-torsion points
+minus twice the origin. The unit $\beta-1$ has norm one and
+is not a square at two. Indeed $\beta$ is a uniformizer and
+the residue field has two elements, so all unit squares
+are $1\bmod\beta^2$, whereas $\beta-1$ is not. It therefore
+generates the possible norm-square unit classes.
+
+Over $\mathbb Q_2$ all these twists are isomorphic to $E$.
+The point $(0,0)$ in the original model has order five by the
+chord law, so $-\theta$ is a square. A local point with
+nonintegral $x$ reduces to the origin. Adding this five-torsion
+point makes $x$ integral without changing the Kummer class.
+For integral $x$ the class has representative
+$(x-\theta)/(-\theta)=1-zx\equiv1\bmod\beta^2$, since
+$z^2=2\beta$. This rules out the nontrivial unit class.
+Hence the ranks are at most zero for $E$ and two for each
+of the two prime twists.
+
+For a second point on each twist take, respectively,
+\[
+      (-94/225,17/3375),\qquad(113/121,47/1331).
+\]
+At $401$ the roots of the polynomial of $z$ are $36,44,321$
+modulo $401$, and at $617$ they are $19,285,313$ modulo $617$.
+For either point on each curve the valuation parities of
+$d(x-\theta)$ are one at both roots different from $1/x$
+and zero at the remaining root by the norm. The two inverse
+coordinates are $321,36$ for $401$ and $313,285$ for $617$.
+The two nonzero distinct vectors are independent in each case.
+Thus the ranks are exactly $0,2,2$ without using rank BSD.
+
+To check the fourth character we give the exact computation,
+reproduced in \texttt{check\_seed.py}. The real parts of the
+integrals of $2\pi i f_E(z)\,dz$ on paths
+$\{g(0),g(\infty)\}$ for $g\in\operatorname{SL}_2(\mathbb Z)$
+are indexed by the bottom row $(c:d')$ modulo 11. Use the
+order $(0:1),\ldots,(10:1),(1:0)$. The plus Manin relations
+and the eigenvalue $a_2=-2$ give, up to a nonzero factor,
+\[
+             (-2,0,-10,-5,5,10,10,5,-5,-10,0,2).
+\]
+For details, writing $v(c,d')$ for an entry, impose
+\begin{align*}
+ v(c,d')+v(d',-c)&=0,\\
+ v(c,d')+v(d',-c-d')+v(-c-d',c)&=0,\\
+ v(c,d')&=v(-c,d').
+\end{align*}
+These follow by path reversal, the oriented triangle, and
+complex conjugation. Let $I(a/h)$ denote the path integral
+from infinity to $a/h$ in these coordinates. The $T_2$ action
+on $\{0,\infty\}$ gives $4v(0,1)=I(1/2)$. These equations
+have rank eleven by rational elimination. The actual vector
+is nonzero since these paths span relative homology by the
+Farey tessellation, and the real part of a nonzero holomorphic
+differential cannot have all periods zero. For $I(a/h)$ sum
+the entries indexed by consecutive convergent denominators
+$(q_j:q_{j-1})$ starting with $q_{-1}=0$. Changing a column
+sign to obtain determinant one does not matter by the plus
+relation. With the integral vector above, the resulting sum is
+\[
+       \sum_{a=1}^{247416}
+          \left(\frac a{401}\right)\left(\frac a{617}\right)
+                    I(a/247417)=3200 .
+\]
+The primitive even character twist identity, obtained by
+summing the Fourier expansion along the vertical paths and
+using the quadratic Gauss sum, makes this a nonzero multiple
+of $L(E^{247417},1)$. One can first truncate the paths at
+height $\varepsilon$ and then let $\varepsilon$ decrease to zero.
+Thus the fourth rank is zero by \eqref{eq:forward}.
+
+Consequently under rational rank BSD the construction yields
+infinitely many fields of degree $4\cdot14^3=10976$ for which
+\emph{the rank of every subfield is explicit}. For $J\subseteq N$
+both ranks equal
+\[
+         2\left(\mathbf 1_{\{\sqrt{401}\in J\}}
+               +\mathbf 1_{\{\sqrt{617}\in J\}}\right).
+\]
+In particular the full field has rank four. The joint reflection
+fields have degree $343$ and the new twists include degree-$16$
+$L$-functions. With the quadratic data fixed, the count of
+joint reflection fields up to discriminant $X$ has the form
+$X^{1/294+o(1)}$ by Theorem~\ref{thm:productcount}.
+This specifies the starting field and proves existence of the
+extensions. It does not enumerate their defining polynomials.
+
+\subsection{Several elliptic curves in the same fields}
+
+\begin{theorem}\label{thm:simulcurves}
+Let $E_1,\ldots,E_r$ be any fixed finite list of non-CM elliptic
+curves over $\mathbb Q$, all of sign $+1$. Assume rational
+rank BSD for their quadratic twists and use Smith's general
+distribution theorem as in Corollary~\ref{cor:no-two}.
+For a single density-one set of primes depending on the list,
+the conclusions of Theorem~\ref{thm:products} hold for all
+the curves in the \emph{same} fields, replacing the bound
+$2b$ for the rank increase by $2\lfloor b/r\rfloor$ for each.
+\end{theorem}
+\begin{proof}
+Choose one representative per rational isogeny class, and among
+these one $A_j$ per geometric isogeny class. For a representative
+$E_i$ in the geometric class of $A_j$, the rank-one lattice
+$\operatorname{Hom}_{\overline{\mathbb Q}}(A_j,E_i)$ carries
+a quadratic or trivial character $\chi_i$. Thus away from
+the primes dividing a fixed isogeny degree the Tate module of
+$E_i$ is the twist of that of $A_j$ by $\chi_i$. Within one
+geometric class the characters for the distinct rational classes
+are distinct, by descent of the corresponding isogenies.
+Let $T_0$ be the multiquadratic field cut out by these characters.
+
+By \href{https://arxiv.org/abs/1501.04600}{Lombardo,
+\emph{An explicit open image theorem for products of elliptic
+curves}, Theorem~1.1}, or Serre for a single $A_j$, the joint
+adelic image on the $A_j$ is open in the group with common
+determinant. Hence at every sufficiently large prime $\ell$
+the image contains the whole product of special linear groups.
+Keep those primes which are good ordinary for every curve,
+discarding also any primes at most the degrees of fixed rational
+isogenies from the other curves to the representatives.
+This leaves a density-one set.
+
+Arrange $KF_*\cap T_0=\mathbb Q$ by imposing complete
+splitting in $KF_*$ at one prime inert in each nontrivial
+quadratic subfield of $T_0$. For the $b$ basis elements of $K$
+apply Proposition~\ref{prop:largeseed} in turn to the curves
+in the list, prescribing local squares at every bad prime of
+every curve and keeping independence as before. Each receives
+at least $\lfloor b/r\rfloor$ non-torsion basis twists.
+For the $F_i$ use the intersection of the finitely many
+density-one sets of companions and all the torsion and
+division point exclusions. The prescribed signs are positive
+for all the curves. The argument to this point includes the
+nonrepresentatives.
+
+At a prime step take the compositum
+$C=KB\,T_0\,\prod_j\mathbb Q(A_j[h])$, where the product denotes
+compositum. The full product of special linear groups survives
+over $KB\,T_0$ by solvability and perfectness. Moreover
+$KB\cap T_0=\mathbb Q$ because every quadratic subfield of
+$KB$ lies in $KF_*$. Thus, as modules for
+$\Gal(C/KB)$, the residual $V_i=E_i[\ell]$ of the rational
+representatives are absolutely simple and pairwise inequivalent.
+Different geometric classes are separated by the distinct
+special linear factors. Within one class an intertwiner would
+be scalar on restriction to the common special linear factor,
+contradicting distinctness of the characters on $G_{KB}$.
+
+The element acting by $-I$ on each $A_j[h]$ and trivially
+on $KB\,T_0$ is central in $\Gal(C/KB)$. Thus restriction of
+$H^1(KB,V_i)$ to $G_C$ is injective for every $i$.
+Taking bases of the required finite spaces of classes on all
+the representatives at once gives a joint surjection onto
+the product of the corresponding copies of the $V_i$.
+Otherwise the proper image in this semisimple module would
+be annihilated by a nonzero equivariant map to one simple
+factor. By inequivalence and scalar endomorphisms this would
+be a relation within one of the bases. We can therefore
+choose simultaneous unipotents trivial on $T_0$ and adjust
+the classes independently as in Lemma~\ref{lem:relaxedchoice}.
+Lemma~\ref{lem:colors} applies to the finite tuples of diagonal
+values. Use a common sufficiently large even $s$ and prescribe
+the matrices independently for the different curves.
+For the auxiliary primes require the identity on $KB\,T_0$
+and simultaneous $-I$ on the torsion. Over $F_i(\mu_h)$
+the solvable field $KB\,T_0(\mu_h)$ has degree prime to $\ell$.
+The same disjointness from the unit Kummer extension and
+perfectness argument as before give the required primes.
+
+Choose sufficiently many common reference places to make
+all reference maps injective, using the same simultaneous
+prescription. The rest of the induction applies separately
+to each representative.
+For a remaining curve $E'$ let $\phi:E'\to E_i$ be its fixed
+rational isogeny of degree $v$ to a representative. If
+$P\in E'(N)$ then $\phi(P)\in E_i(K)$. The rotations act on
+the $N$-rational subset of this fiber, of size at most $v$.
+Their order is prime to $v!$, so $P\in E'(KF_*)=E'(K)$.
+The analytic assertions transfer by isogeny. The argument for
+$\Sha$ works for each curve by the same induced representations
+and \eqref{eq:forward}. This proves the theorem.
+\end{proof}

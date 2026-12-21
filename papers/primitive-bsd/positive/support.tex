@@ -1,0 +1,109 @@
+\subsection*{Simultaneous choice of conductors}
+
+We now choose a squarefree product $m$ of deep primes and a quotient
+of $\Gal(H_m/k)$ isomorphic to $H$ such that the exact conductor
+$n$ of \emph{every} nontrivial character of $H$ has
+$\dim_{\F_p} \mathcal S(n)=1$. Here $H_m$ denotes the ring class field.
+The group $\mathcal S(1)$ has odd dimension. Let $s_+,s_-$ be the dimensions
+of its two complex conjugation eigenspaces. Put
+$t=\max(s_+,s_-)$ and $s=\min(s_+,s_-)$, so $t-s$ is odd.
+
+Write $M_0=E[p]$. At a deep prime $q$ the Frobenius over $\Q$ has
+eigenvalues $1,-1$ on $M_0$. Its square is the identity, so $M_0$ is
+trivial locally over $k$ there. The unramified and transverse conditions
+are complementary isotropic planes in the four-dimensional local
+cohomology. Indeed the former uses the unramified quotient and the
+latter the totally ramified cyclic ring class extension of degree $q+1$.
+Each consists of the multiples by $M_0$ of a single scalar cohomology
+class, whose cup square is zero since $p$ is odd. They intersect trivially.
+Conjugation on the unramified coordinate acts by Frobenius on $M_0$.
+On the transverse coordinate it also inverts the cyclic inertia group.
+Thus each sign has one unramified and one transverse line. The two
+signs are orthogonal under the invariant local Tate pairing, so each
+sign gives a split plane as in Lemma~\ref{lem:cycle}. The ordinary
+conditions elsewhere are self-dual and conjugation-stable. Consequently
+Poitou--Tate gives a maximal isotropic relaxed image separately in
+each sign.
+
+Here is the joint localization assertion needed to apply the graph
+construction. For any old finite list, take a basis of each sign of
+the global relaxed group over $k$. By inflation--restriction, the
+positive classes descend to $H^1(\Q,M_0)$ and the negative ones to
+$H^1(\Q,M_0\otimes\epsilon)$, where $\epsilon$ is the character of
+$k$. The two modules are simple, nonisomorphic and have scalar
+endomorphisms for $\Gal(J/\Q)$ with $J=k\Q(E[p^u])$, by disjointness
+and full image. The central element acting by $-I$ on the division
+field and trivially on $k$ kills the obstruction to injectivity of
+restriction to $G_J$ for both modules. As in Lemma~\ref{lem:cycle},
+the joint map on $G_J$ is onto the direct sum of all the basis copies.
+Indeed any proper image would be killed by a nonzero module map to one
+of the two simple modules, giving a forbidden linear dependence.
+
+Prescribe a Frobenius lift $\sigma$ nontrivial on $k$ and with matrix
+$\operatorname{diag}(1,-1)$ on $E[p^u]$. The joint surjection permits
+arbitrary cocycle values at this lift by changing it within the coset
+of $G_J$. On restricting to the prime of $k$ the value for a descended
+cocycle $z$ is
+\[
+       z(\sigma^2)=(1+\sigma)z(\sigma),
+\]
+where the action includes the twist in the negative case. These operators
+map onto the two respective unramified lines, acting there as $2$.
+Chebotarev therefore realizes \emph{independent} unramified localization
+functionals on the two relaxed groups at a common new deep prime. Any
+finite set of primes can be avoided.
+
+Take $t$ lists of places, each indexed by the maximal cyclic subgroups
+of $H$. On the sign of dimension $t$ arrange a positive cycle on each
+list. On the other sign arrange $s$ positive cycles on the first $s$
+lists and one negative cycle on the union of the remaining $t-s$ lists.
+For precision, a signed cycle has equations
+$y_i=\epsilon_i x_{\pi(i)}$ with $\epsilon_i=\pm1$ and its sign is
+$\prod_i\epsilon_i$. Choose one initial prime on each of the first
+$s$ lists, giving independent ordinary localizations in both signs.
+For the larger sign complete these to independent functionals on
+$\mathcal S(1)$ by the initial primes of the other lists. At each choice extend the functional arbitrarily to the larger relaxed space. In that sign the
+ordinary image then fills the sum of the initial ordinary lines and
+the strict kernel is zero. On the smaller sign the same is already
+true after the first $s$ primes, including the empty case. At the
+next prime prescribe the zero functional on the smaller relaxed
+group. The two-extension argument of Lemma~\ref{lem:cycle} forces
+the negative singleton $y_*=-x_*$, since the ordinary extension is
+excluded. Insert the other initial primes of the remaining lists
+into this negative cycle. Every subsequent insertion in either sign
+uses the functional $y_i$ on the desired edge, replacing
+$y_i=\epsilon_i x_{\pi(i)}$ by $y_i=x_*$ and
+$y_*=\epsilon_i x_{\pi(i)}$. This proves the claimed simultaneous
+graphs with strict kernel zero.
+
+Any support meeting every list in an odd number of places now kills
+all the positive cycles. The negative cycle has an odd number of
+switches since $t-s$ is odd. It contributes exactly one dimension
+since going around it identifies its first coordinate with itself.
+The global modified dimension is therefore one.
+
+It remains to realize these supports by characters. Choose a generator
+$g_C$ of each maximal cyclic subgroup $C\le H$, writing $H$ additively.
+For any nontrivial character $\chi$ an odd number of these $C$ satisfy
+$\chi(g_C)\ne1$. Here are details. For $U\le H$ the generators of
+maximal cyclic subgroups lying in $U$ are precisely $U\setminus pH$.
+Each line of the image of $U$ in $H/pH$ contributes an odd number
+of such subgroups. Indeed fix a nonzero vector on the line. It has
+$|U\cap pH|$ lifts, and each contributing cyclic group of order $p^j$
+accounts for $p^{j-1}$ lifts. The parity of the number of lines
+in dimension $a$ is $a\bmod 2$. Passing from $U=H$ to $U=\ker\chi$
+drops the dimension by exactly one because $H/U$ is nontrivial cyclic.
+Subtracting proves the assertion.
+
+Let $m$ be the product of all the chosen primes. The kernel of the
+map from the ring class group at $m$ to the class group at $1$ is
+the product of the inertia groups of orders $q+1$, since $D<-4$.
+Send a generator at each occurrence of $C$ to $g_C$. These maps
+exist because $p^b\mid q+1$ and extend uniquely to the full class
+group by projection to its $p$-primary part, as $p\nmid|\Gal(H_1/k)|$.
+They are jointly onto. Let $T$ be the resulting extension. Each
+nontrivial $\chi$ has conductor precisely the product $n$ of the
+primes at which $\chi(g_C)\ne1$. Thus $n>1$ meets all lists oddly,
+and \eqref{eq:high-depth} applies at $n$. When $H$ is cyclic there
+is just one entry per list and every such $n$ equals $m$.
+

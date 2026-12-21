@@ -1,4 +1,4 @@
-"""Repeat the nine finite calculations from the three paper collections."""
+"""Compare finite calculations from four paper collections with their transcripts."""
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +9,7 @@ SCRIPTS = {
     "rank-distribution": ["cubic_checks", "quartic_check", "sign_checks"],
     "cubic-rank": ["check_lines", "image_checks", "local_sign_checks",
                    "mirror_checks", "quartet_checks"],
+    "nonabelian/Checks": ["check_balance", "check_class_two", "check_tensor"],
 }
 
 
@@ -18,9 +19,12 @@ def main():
             directory = PAPERS / collection
             result = subprocess.run([sys.executable, "-B", name + ".py"],
                                     check=True, cwd=directory, stdout=subprocess.PIPE)
-            if result.stdout != (directory / (name + ".txt")).read_bytes():
+            transcript = name
+            if collection == "nonabelian/Checks":
+                transcript = name.removeprefix("check_") + "_checks"
+            if result.stdout != (directory / (transcript + ".txt")).read_bytes():
                 raise SystemExit(f"Transcript mismatch for {collection}/{name}.py")
-            print(f"Matched {collection}/{name}.txt")
+            print(f"Matched {collection}/{transcript}.txt")
 
 
 if __name__ == "__main__":

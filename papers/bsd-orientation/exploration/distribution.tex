@@ -1,0 +1,345 @@
+\section{A distribution law for the whole Selmer group}
+\label{sec:dist}
+
+Theorems 1 and 3 and Proposition 7 of B.~Shaibat,
+\href{https://hexagonmath.org/pdf/2612.03059v1}{\emph{Selmer
+groups at one auxiliary prime and growth in cyclic fields}}
+[Sh, December 17, 2026 preprint], give the distribution, growth
+and higher precision results for $p\ge5$ in greater generality,
+including the supersingular case. We give the calculation here
+under stronger local assumptions, including $p=3$, to specify
+the normalization needed in Sections \ref{sec:polygon} and
+\ref{sec:bias}. We make no claim of priority for [Sh]'s results.
+
+Here the local calculation involves \emph{all} residual Selmer
+classes. This includes classes which do not come from rational
+points. We will then be able to distinguish different group
+structures having the same order.
+
+In this section take any elliptic curve $E/\Q$, an odd prime $p$
+and conductor $N$, with the following hypotheses.
+\begin{enumerate}[label={\rm(L\arabic*)},leftmargin=3.25em]
+\item The residual image on $V=E[p]$ is $\mathrm{GL}_2(\F_p)$.
+\item At $p$ reduction is good ordinary and non-anomalous.
+\item $E(\Q_v)[p]=0$ at each $v\mid N$.
+\end{enumerate}
+In particular we do not assume $\mu=0$, finiteness of $\Sha$, an
+orientation, or an equality of ranks. Fix $n\ge1$ and consider primes
+\[
+ \mathscr P_n=\{\ell\nmid pN:\ \ell\equiv1\bmod p^n,\quad
+                             p\nmid\#E(\F_\ell)\}.
+\]
+These have positive density. For example, in the residual image
+choose $-I$ and in the cyclotomic extension of level $p^n$
+choose the identity. They agree on the intersection, since the
+abelianization of $\mathrm{GL}_2(\F_p)$ is given by the determinant
+also for $p=3$. Write $F_{\ell,j}$ for the unique field of degree
+$p^j$ in $\Q(\zeta_\ell)$ for $0\le j\le n$.
+
+Let $\mathcal S=\Sel_p(E/\Q)$ denote the \emph{finite} Selmer group
+for multiplication by $p$ and put $d=\dim_{\F_p}\mathcal S$.
+A marking of $\ell$ is a surjection
+$\chi:(\Z/\ell)^\times\to\F_p$ with additive target. We count all
+$p-1$ markings equally. Via arithmetic reciprocity view $\chi$ as a
+Galois character. Twisting $V$ by $1-\epsilon\chi$ over
+$\F_p[\epsilon]/(\epsilon^2)$, with the ordinary local condition,
+defines a connecting map $\mathcal S\to\mathcal S^*$ by
+Poitou--Tate duality. Write $B_\chi$ for the resulting pairing.
+
+\begin{theorem}[Residual distribution]\label{thm:distribution}
+For every $n$ the matrices of $B_\chi$ in a fixed basis are
+uniformly distributed in $\operatorname{Sym}_d(\F_p)$ as marked
+primes of $\mathscr P_n$ vary. One can also fix a possible conjugacy
+class of the residual Frobenius. Hence the relative natural density
+of unmarked primes for which $B_\chi$ is nonsingular is
+\[
+ P_d=\prod_{j=1}^{\lceil d/2\rceil}(1-p^{1-2j}).
+\]
+\end{theorem}
+
+The same proof gives the distribution modulo $p^a$ on the
+reductions of a Mordell--Weil basis, for $a\le n$.
+We include the higher precision in the argument.
+
+\subsection{From cup products to a single Frobenius}
+Fix $1\le a\le n$, put $R=\Z/p^a$, $V_a=E[p^a]$, and write
+the Weil pairing $[\ ,\ ]:V_a^2\to R(1)=\mu_{p^a}$ additively.
+Take any $s$ Selmer classes for $V_a$ whose reductions in
+$H^1(\Q,V)$ are independent. These may be all $d$ classes of a
+basis at $a=1$, or the Kummer classes of a Mordell--Weil basis
+at any $a$. Markings now have target $R$.
+
+Set $S_0=\{v:v\mid pN\}\cup\{\infty\}$ and use inhomogeneous
+continuous cochains on $G_{\Q,S_0}$. Choose cocycles $x_i$ of the
+classes with restriction at $p$ taking values in the ordinary line
+$V_a^+$. This is possible since the quotient class vanishes by the
+Kummer condition, so we may subtract a global coboundary lifting
+the required local coboundary. At $v\mid N$ write
+$x_i|_v=d u_{iv}$, possible uniquely by local acyclicity.
+Outside $S_0$ the cocycles are unramified.
+
+The two-cocycle $x_i\cup x_j$, with cup taken using the Weil
+pairing, is locally zero in cohomology. At $p$ it even vanishes as
+a cochain by isotropy. At the good places outside $S_0$ use the
+cohomological dimension of the unramified quotient. Therefore
+we can choose $b_{ij}$ with
+\[
+ d b_{ij}=x_i\cup x_j.                                      \tag{D1}
+\]
+Indeed $H^2(G_{\Q,S_0},R(1))$ injects into the sum of the local
+Brauer groups by Kummer theory on $\Z[1/Np]$, whose Picard group
+is zero, and Brauer reciprocity. Equivalently use Poitou--Tate
+and the absence of nontrivial everywhere locally trivial
+characters unramified outside $S_0$ and trivial at $S_0$.
+
+For each $v\mid N$, the cochain $b_{ij}|_v-u_{iv}\cup x_j$ is
+a local cocycle. At $p$ use just $b_{ij}|_p$. We may and do
+make the valuation of each such Kummer class zero in $R$. To do
+this subtract from $b_{ij}$ the global Kummer cocycle of a product
+of powers of the rational primes in $S_0$. These valuations can
+be fixed independently. Use the same corrections in transposed
+positions. Indeed we can take, for $i<j$,
+\[
+ b_{ji}(g)=b_{ij}(g)+[x_i(g),x_j(g)].
+\]
+The differential of the added function is
+$x_j\cup x_i-x_i\cup x_j$. At $p$ the function vanishes and
+where $x_i=d u_i$, $x_j=d u_j$ the two corrected cocycles differ
+by $d[u_i,u_j]$.
+
+Now let $\ell\in\mathscr P_n$, $\sigma$ an arithmetic Frobenius
+and $A$ its action on $V_a$. Then $\det A=1$ in $R$ and $A-1$
+is invertible. Set
+\[
+ u_{i\ell}=(A-1)^{-1}x_i(\sigma),\qquad
+ Z_{ij}(\sigma)=b_{ij}(\sigma)-[u_{i\ell},x_j(\sigma)].
+                                                               \tag{D2}
+\]
+Thus $Z_{ij}$ is the value of the unramified local cocycle
+$b_{ij}-u_{i\ell}\cup x_j$ at Frobenius. The matrix is symmetric
+since $d[u_i,u_j](\sigma)=0$.
+
+\begin{lemma}[Local evaluation]\label{lem:cup}
+Up to the common sign for the connecting map, the pairing on
+$x_i,x_j$ is
+\[
+ \operatorname{inv}_\ell
+     \big(\chi\cup(b_{ij}|_\ell-u_{i\ell}\cup x_j)\big).
+                                                               \tag{D3}
+\]
+The map from $R(1)$ to $R$ taking the unramified Frobenius value
+to this invariant is an isomorphism for each marking. As markings
+vary it runs through all such isomorphisms.
+\end{lemma}
+\begin{proof}
+We give the cochain calculation so that (D3) applies even to
+classes without lifts to rational points. For this calculation
+enlarge $S_0$ by $\ell$ and inflate the cochains chosen before
+enlargement. At $p$ the map to the local quotient is the
+projection to $V_a^-$, so the kernel of the projection on
+cochains is the positive subcomplex. In the mapping fibre
+convention write a compactly supported cochain as a pair
+$(c,(h_v)_v)$ with differential $(dc,(\mathrm{res}_v c-dh_v)_v)$.
+The ordinary complex is the corresponding fibre with the local
+positive subcomplex included at $p$. At $v\mid N\ell$ the full
+local complex is acyclic, so a zero local condition may be used.
+The input is represented there by $x_i$ with homotopy $u_{iv}$,
+and at $p$ by its positive restriction with zero homotopy.
+
+Lift by constant coefficients to the infinitesimal twist. The
+linear part of the group differential on a cochain $c$ is
+$-\chi\cup c$. The connecting cochain consequently has global
+component $-\chi\cup x_i$ and local homotopies
+$\chi\cup u_{iv}$ at $v\mid N\ell$. Its positive component at $p$
+is the restriction of the global one. Pair it with $x_j$ by
+the Weil pairing. In the cup product on the mapping fibre, the
+compactly supported representative has global component
+$-\chi\cup x_i\cup x_j$ and local components
+$\chi\cup u_{iv}\cup x_j$ at $v\mid N\ell$, zero at $p$.
+Indeed the product uses the first homotopy against the second
+global restriction, plus the first local condition against the
+second homotopy. The latter term vanishes, and at $p$ both
+positive components pair to zero. This is the cochain realization
+of the duality evaluation [N, \S6].
+
+Subtract the compactly supported coboundary of $(\chi\cup b_{ij},0)$.
+The global component disappears by (D1). The trace is now a sum
+of local invariants, with one overall minus sign. At $v\mid Np$
+the character is unramified and the local Kummer class has zero
+valuation, so local reciprocity gives zero. Only (D3) remains.
+At $\ell$ the unramified classes of $R(1)$ are precisely the unit
+classes by Kummer theory, and Frobenius evaluation identifies them
+with $R(1)$. The restriction of $\chi$ to local units induces
+an isomorphism from the quotient by $p^a$-th powers to $R$.
+This proves both assertions.
+\end{proof}
+
+\subsection{Central translations}
+The Frobenius in (D2) can be interpreted in a fixed finite Galois
+group. Choose a common finite quotient through which the actions on
+$V_a,\mu_{p^n}$ and all the cochains $x_i,b_{ij}$ factor.
+Continuity and finiteness suffice for this choice. Write $U$ for
+the kernel on $V_a$ and $\mu_{p^n}$ in this quotient.
+
+\begin{lemma}\label{lem:central}
+The map $U\to V_a^s$ given by the $x_i$ is onto. The commutator
+subgroup of $U$ acts by every symmetric translation on (D2).
+\end{lemma}
+\begin{proof}
+On $U$ the $x_i$ are homomorphisms. Their joint image modulo $p$
+is a submodule of $V^s$. If proper it is killed by a nonzero
+linear combination of the coordinates, by simplicity of $V$
+and $\End_{\mathrm{GL}_2(\F_p)}V=\F_p$. That combination
+would be inflated from the joint image on $V_a,\mu_{p^n}$.
+This group has a central element acting as $-1$ on $V$.
+Indeed lift $-I$ modulo $p$, then raise to a sufficiently high
+$p$-power. Its square lies in the kernel of reduction on $V$,
+a $p$-group, so the resulting lift has order two. In the matrix
+coordinate it equals $-I$ over $R$ since its difference from $I$
+is invertible, and in the cyclotomic coordinate it is trivial.
+Sah's lemma now gives vanishing of the inflating $H^1$, contrary
+to independence. Nakayama gives surjectivity at level $a$.
+
+For $u,v\in U$, write $X_i=x_i(u)$ and $Y_i=x_i(v)$. By (D1)
+\[
+ b_{ij}(uv)=b_{ij}(u)+b_{ij}(v)-[X_i,Y_j].
+\]
+Consequently $b_{ij}(uvu^{-1}v^{-1})=-[X_i,Y_j]-[X_j,Y_i]$.
+All $x_i$ vanish on the commutator. Choosing $X,Y$ supported
+in single coordinates and using perfectness of the Weil pairing
+gives all elementary symmetric translations, since $2$ is a unit.
+On products of commutators the $b_{ij}$ add. Left multiplication
+of $\sigma$ by such a product keeps $A$ and $x_i(\sigma)$ fixed,
+adding just the indicated matrix to (D2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:distribution}]
+For each allowed action on $V_a,\mu_{p^n}$, the elements of the
+finite group above it give each symmetric $Z$ equally often by
+Lemma \ref{lem:central}. Under conjugation by $h$, the values in
+(D2) transform by the action of $h$ on $R(1)$. Here is a direct
+check. The primitive of $x_i$ on the conjugate cyclic subgroup
+is $h u_i-x_i(h)$, where $u_i$ is the primitive on the original
+subgroup. Substitution in (D1)--(D2), using that $\sigma$ acts
+trivially on $R(1)$, gives
+$Z_{ij}(h\sigma h^{-1})=h Z_{ij}(\sigma)$.
+Thus averaging over all isomorphisms $R(1)\simeq R$ makes every
+matrix test a class function. By Lemma \ref{lem:cup} this is
+exactly averaging over all markings. Chebotarev now gives
+uniform distribution in $\operatorname{Sym}_s(R)$. In particular
+$a=1$, $s=d$ proves the residual assertion. Without a marking,
+only tests invariant under multiplication by a common unit are
+being asserted.
+
+For a random symmetric matrix over $\F_p$ pivot on the first
+diagonal element when nonzero. When zero and the rest of its row
+is nonzero, use a two-dimensional pivot. In both cases the remaining
+Schur complement is uniform by translation of the untouched block.
+Hence $P_0=1$, $P_1=1-1/p$ and
+$P_d=(1-p^{-1})P_{d-1}+p^{-1}(1-p^{1-d})P_{d-2}$.
+Induction yields the product in the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:all-depth}
+For $a\le n$, the marked matrices of the connecting pairing on
+the Kummer images of a Mordell--Weil basis are uniform in
+$\operatorname{Sym}_r(\Z/p^a)$. Under the local conditions of Section \ref{sec:horizontal}, the same is true
+for the projected Mazur--Tate matrices.
+\end{corollary}
+\begin{proof}
+The higher precision argument applies since the classes reduce
+to an independent set at $p$. Applying the connecting map to a
+free integral class and reducing modulo $p^a$ gives the connecting
+map for its reduction, by the cochain formula. The possible overall sign
+in Proposition \ref{prop:direct} preserves uniformity.
+\end{proof}
+
+\subsection{Exact growth at every layer}
+For a number field $L$ put $\mathscr X_L=\Sel_{p^\infty}(E/L)^\vee$.
+Write
+\[
+ \mathscr X_\Q\simeq\Z_p^\rho\ \oplus\
+      \bigoplus_{i=1}^{d-\rho}\Z/p^{a_i},\qquad
+ 1\le a_1\le\cdots\le a_{d-\rho}.
+\]
+Indeed the residual Selmer dimension is the minimal number of
+generators since $E(\Q)[p]=0$. The finite elementary divisors
+occur in pairs by Cassels--Tate duality modulo the divisible part.
+
+\begin{theorem}[Exact cyclic growth]\label{thm:stability}
+Assume {\rm(L1)--(L3)}. Among the primes of $\mathscr P_n$ the condition
+\[
+                 \dim_{\F_p}\Sel_p(E/F_{\ell,1})=d
+\]
+has relative density $P_d$.
+At precisely these primes one has, simultaneously for $1\le j\le n$,
+\[
+ \boxed{\quad
+ \mathscr X_{F_{\ell,j}}\simeq
+ \Z_p^\rho\ \oplus\
+ \bigoplus_{i=1}^{d-\rho}\Z/p^{a_i+j}
+ \quad}                                                     \tag{D4}
+\]
+as $\Z_p$-modules. The rank does not grow. In particular, if $\Sha(E/\Q)[p^\infty]$ is
+finite, every displayed finite summand
+belongs to the dual of $\Sha(E/F_{\ell,j})[p^\infty]$, and these
+are all its elementary divisors. An empty sum remains empty.
+\end{theorem}
+
+\begin{proof}
+Use the finite ordinary complex over
+$\Z_p[\Gal(F_{\ell,n}/\Q)]=\Z_p[[X]]/((1+X)^{p^n}-1)$,
+where $1+X$ is a generator. It has a minimal square differential
+of size $d$, specializing to one and the same base matrix $M_0$
+with cokernel $\mathscr X_\Q$. Here one can use the proof of
+Lemma \ref{lem:free-horizontal} for the finite coefficient ring
+alone. We detail what is needed to avoid any appeal to a finiteness
+or main conjecture. The local terms at $N\ell$ vanish by
+{\rm(L3)} and the definition of $\mathscr P_n$. The ordinary
+condition and its dual at $p$ equal the Kummer conditions by
+{\rm(L2)}. Poitou--Tate identifies $H^2$ with the dual of the
+discrete Selmer group at every finite level. Over the residual
+field the duality between $H^1$ and $H^2$ gives both dimension
+$d$, while $H^0=H^3=0$. These statements and derived reduction
+give the asserted minimal model. Choose the bases at the closed
+fibre dual for this pairing. At every layer there is no $p$-torsion
+in $E(F_{\ell,j})$ by the $p$-group invariants argument. Therefore
+the number of generators of $\mathscr X_{F_{\ell,j}}$ really is
+the dimension of the finite $p$-Selmer group.
+
+Lift the matrix arbitrarily to $M(X)=M_0+XM_1+\cdots$ over
+$D=\Z_p[[X]]$, keeping its constant term. Modulo $p$, $M_0=0$.
+The first derivative modulo $p$ is exactly the connecting map
+in the definition of $B_\chi$ for the marking sending the chosen
+generator to $1$. Indeed the dual-number quotient sends $X$
+to $\epsilon$, and the linear coefficient of a lifted differential
+is the connecting map. Hence $M_1$ is invertible precisely when
+$B_\chi$ is nonsingular. If singular, reduction of the first layer
+even modulo $(p,X^2)$ gives a cokernel of $\F_p$-dimension
+$2d-\rk_{\F_p}(\overline M_1)>d$.
+
+Suppose $M_1$ invertible. The module $L=\operatorname{coker}_D M(X)$
+is free of rank $d$ over $\Z_p$. In fact modulo $p$ the matrix
+is $X$ times an invertible matrix, so the reduction is injective
+as a map of free modules and has cokernel $\F_p^d$.
+Injectivity gives $L[p]=0$. Finiteness over $\Z_p$ follows by
+Weierstrass preparation applied to the determinant, which annihilates
+$L$ and has residual order $d$. On $L$, multiplication by $X$
+is a matrix $A\in p\operatorname{Mat}_d(\Z_p)$. For $j\ge1$,
+\[
+ (1+A)^{p^j}-1=p^j A\left(1+
+      \sum_{k=2}^{p^j}\binom{p^j-1}{k-1}A^{k-1}/k\right).
+\]
+The parenthesis is invertible since $k-1-v_p(k)\ge1$ for
+$k\ge2$ and odd $p$. Specialization to level $j$ now gives
+$L/p^j AL$, whereas $L/AL=\mathscr X_\Q$. The Smith form of
+$A$ proves (D4). At each layer this has $d$ generators, proving
+the equivalence and hence the density by Theorem \ref{thm:distribution}.
+Even without finiteness, the group generator acts trivially on
+the torsion-free quotient $L/(AL)^{\rm sat}$ of $L/p^jAL$, where
+the saturation is inside $L$. Thus it acts trivially on the rational
+Mordell--Weil representation, by dualizing the Kummer inclusion
+and inverting $p$. Taking invariants gives equality of ranks. When
+the base $p$-primary group is finite, $\rho=\rk E(\Q)$, so the
+Kummer exact sequence also gives the last assertions.
+\end{proof}

@@ -1,0 +1,249 @@
+\section{Counting fields obtained by successive quadratic extensions}
+\label{sec:towercount}
+
+For $n=2^k$, $k\ge0$, write $\mathcal T_n$ for the
+$\mathbb Q$-isomorphism classes of degree-$n$ fields obtained by a
+tower of quadratic extensions from $\mathbb Q$. We include the empty
+tower. Equivalently the normal closure has Galois group a $2$-group.
+Indeed the new normal closure is obtained from the previous one
+by adjoining square roots of conjugate elements. In the other direction,
+a subgroup of a finite $2$-group can be joined to the whole group
+by steps of index two. We count each top field once, irrespective
+of the number of towers leading to it.
+
+The relevant cases of Malle's field-counting conjecture are known.
+See \href{https://arxiv.org/abs/1108.5597}{Kl\"uners,
+\emph{The distribution of number fields with wreath products as
+Galois groups}}, Theorem~7 and Corollary~4 in the preprint, and
+\href{https://arxiv.org/abs/2110.07712}{Lemke Oliver--Wang--Wood,
+\emph{The average size of $3$-torsion in class groups of
+$2$-extensions}}, Theorems~6.2 and~6.4 and Lemmas~6.6 and~6.8.
+We give the argument in the normalization needed here, including
+the passage from a fixed penultimate field to averages over all
+top fields.
+
+For $F\in\mathcal T_n$ write $P=F^{\rm nor}$,
+$H_F=\operatorname{Gal}(P/\mathbb Q)$ acting on the $n$ embeddings
+of $F$, and $\Delta_F=|\operatorname{disc}F|$. Put
+\[
+ c_F=2^{-r_2(F)}\frac{\operatorname{Res}_{s=1}\zeta_F(s)}{\zeta_F(2)},
+ \qquad
+ \alpha_F=\frac{c_F}{|\operatorname{Aut}_{\mathbb Q}F|\,\Delta_F^2},
+ \qquad A_n=\sum_{F\in\mathcal T_n}\alpha_F .
+\]
+Here $r_2(F)$ counts complex places. Denote by $\mathcal Q_F(Y)$ the
+quadratic extensions $L/F$ up to $F$-isomorphism with
+$N_{F/\mathbb Q}\mathfrak d_{L/F}\le Y$. For fixed $F$,
+\begin{equation}\label{eq:tower-local}
+ |\mathcal Q_F(Y)|\sim c_FY .
+\end{equation}
+Local characters at finitely many places have independent limiting
+distributions with the weights $m_v$ of Lemma~\ref{lem:quad-count}.
+The quadratic counting theorems of Bhargava--Shankar--Wang cited
+there apply to every fixed number field.
+
+\begin{theorem}\label{thm:towercount}
+For $n=2^k$ we have $0<A_n<\infty$ and
+\[
+       \#\{L\in\mathcal T_{2n}:\Delta_L\le X\}\sim A_nX.
+\]
+Apart from $O_{n,\varepsilon}(X^{1/2+\varepsilon})$ fields,
+$L$ has a unique $F\subset L$ with $[L:F]=2$, and the permutation
+group of its normal closure is
+\[
+                C_2\wr H_F=C_2^n\rtimes H_F
+\]
+on $n$ pairs. Every proper subfield of such an $L$ is contained in
+$F$, and the probability of a given $F$ up to isomorphism tends to
+$\alpha_F/A_n$. For $T\ge1$ and $0<\varepsilon<1$, at most
+$O_{n,\varepsilon}(XT^{-1+\varepsilon})$ fields admit any such
+quadratic step with $\Delta_F>T$.
+
+More generally, let $u_F(L)$ be invariant under changing the
+identification of $F$ by a rational automorphism. Suppose it has
+limiting mean $\mu_F$ on $\mathcal Q_F(Y)$ for each $F$, and
+\begin{equation}\label{eq:tower-moment-condition}
+        \sum_{L\in\mathcal Q_F(Y)}|u_F(L)|^2
+           \ll_{n,\varepsilon}\Delta_F^\varepsilon Y
+        \qquad(\varepsilon>0,\ Y\ge1)
+\end{equation}
+uniformly in $F$, with the constant allowed to depend on the
+chosen statistic. Then
+\begin{equation}\label{eq:tower-mixture}
+ \lim_{X\to\infty}
+ \frac1X\sum_{\substack{L\in\mathcal T_{2n},\ \Delta_L\le X\\
+                        \text{full wreath product}}}
+             u_F(L)
+       =\sum_{F\in\mathcal T_n}\alpha_F\mu_F .
+\end{equation}
+The moment condition is automatic for bounded statistics. In
+particular one can restrict $F$ to any subset and prescribe
+automorphism-invariant local conditions separately at each $F$.
+\end{theorem}
+
+\subsection{Bounds uniform in the penultimate field}
+
+\begin{lemma}\label{lem:tower-bounds}
+For $F\in\mathcal T_n$ and every $\varepsilon>0$,
+\[
+ \#\operatorname{Cl}(F)[2]\ll_{n,\varepsilon}\Delta_F^\varepsilon,
+ \qquad
+ \#\{\mathfrak a\subseteq\mathcal O_F:0<N\mathfrak a\le Y\}
+       +|\mathcal Q_F(Y)|
+     \ll_{n,\varepsilon}\Delta_F^\varepsilon Y
+     \qquad (Y\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+The first bound is a case of
+\href{https://arxiv.org/abs/2003.12161}{Kl\"uners--Wang,
+\emph{$\ell$-torsion bounds for the class group of number fields
+with an $\ell$-group as Galois group}}, Theorem~1.5.
+Here is a direct verification. For a quadratic step $F/U$ let
+$\sigma$ generate its Galois group and let $t$ denote the number
+of finite primes of $U$ ramifying in $F$. Write
+$d(F)=\dim_{\mathbb F_2}\operatorname{Cl}(F)[2]$.
+The classes represented by $\sigma$-invariant ideals are generated
+by extended ideals from $U$ and the $t$ ramified primes upstairs.
+Their $2$-rank is at most $d(U)+t$, as seen by taking the quotient
+by squares of this finite group.
+
+The larger group of $\sigma$-invariant classes modulo these classes
+injects into $\mathcal O_U^\times/N_{F/U}\mathcal O_F^\times$.
+Indeed for $\sigma\mathfrak a/\mathfrak a=(\beta)$ take the class
+of $N_{F/U}\beta$. Changing the generator multiplies it by a unit
+norm, and changing the representative of the ideal class does not
+affect it. In the kernel one can choose $\beta$ of norm one and
+then use Hilbert 90 to make the ideal invariant. Unit squares are
+norms, so the target has dimension at most $[U:\mathbb Q]$.
+On $\operatorname{Cl}(F)[2]$ the operator $\sigma-1$ has square zero.
+Consequently
+\[
+ d(F)\le 2\dim_{\mathbb F_2}\operatorname{Cl}(F)[2]^\sigma
+       \le 2\big(d(U)+t+[U:\mathbb Q]\big).
+\]
+Since $t\le[U:\mathbb Q]\omega_{\mathbb Z}(\Delta_F)$ with
+$\omega_{\mathbb Z}$ counting distinct rational prime divisors, and
+$\Delta_U\mid\Delta_F$, iteration gives
+$d(F)\ll_n 1+\omega_{\mathbb Z}(\Delta_F)$. This implies the bound.
+
+For the ideal count, take $0<\eta<\min(\varepsilon,1/4)$ and
+majorize the indicator by $e\exp(-N\mathfrak a/Y)$. Mellin inversion
+gives the upper bound
+\[
+ \frac{e}{2\pi i}\int_{\Re s=1+\eta}
+                         \zeta_F(s)\Gamma(s)Y^s\,ds .
+\]
+Shift to $\Re s=1-\eta$. The residue of $\zeta_F$ at one is
+$O_{n,\eta}(\Delta_F^{\eta/2})$, and on the new line
+$|\zeta_F(s)|\ll_{n,\eta}\Delta_F^\eta(2+|\Im s|)^{O_n(1)}$.
+Indeed on $\Re s=1+\eta$ use $\zeta(1+\eta)^n$, and on
+$\Re s=-\eta$ the functional equation and Stirling's estimate give
+discriminant exponent $1/2+\eta$ with polynomial growth in height.
+Apply the three-lines bound to
+$(s-1)\zeta_F(s)/(s+2)^{2n+2}$, using the finite order of the
+regularized zeta function. Interpolation gives both exponents.
+Exponential decay of $\Gamma(s)$ proves the ideal estimate.
+
+Finally, for $L=F(\sqrt a)$ the product of all primes at which
+$a$ has odd valuation has norm at most $Y$. Each such ideal arises
+from at most $2^n\#\operatorname{Cl}(F)[2]$ squareclasses, by the
+unit and ideal argument in Lemma~\ref{lem:quad-count}. Applying the
+two bounds with smaller exponents proves the last assertion.
+\end{proof}
+
+\subsection{The action on pairs and the multiplicity}
+
+\begin{lemma}\label{lem:tower-wreath}
+For fixed $F\in\mathcal T_n$, the number of $L\in\mathcal Q_F(Y)$
+whose normal closure does not have the full wreath product in its
+natural action is
+\[
+          O_{n,\varepsilon}
+             \big(\Delta_F^\varepsilon Y^{1/2+\varepsilon}\big).
+\]
+For the full wreath product, forgetting the identification of the
+subfield $F$ has multiplicity $|\operatorname{Aut}_{\mathbb Q}F|$.
+\end{lemma}
+\begin{proof}
+Over $P=F^{\rm nor}$ the normal closure of $L=F(\sqrt a)$ is
+generated by the square roots of $\iota(a)$ as $\iota$ runs through
+the $n$ embeddings of $F$ into $P$. The group preserves the $n$
+pairs of embeddings above these $\iota$ and maps onto $H_F$.
+Independence of the $n$ squareclasses in $P$ therefore gives the
+full wreath product.
+
+Suppose an odd prime $p\nmid\Delta_F$ occurs to exponent one in
+$N\mathfrak d_{L/F}$. Exactly one prime above $p$ ramifies in $L/F$
+and it has residue degree one. At a fixed prime of $P$ above $p$,
+there is exactly one embedding of $F$ inducing this prime of $F$,
+since its completion is $\mathbb Q_p$. The field $P$ is unramified
+at $p$, so precisely one $\iota(a)$ has odd valuation. Transitivity
+then gives independence by taking valuations at conjugate primes.
+In particular, at $p$ split completely in $P$ it suffices that
+exactly one of the $n$ primes ramify. By \eqref{eq:tower-local}
+this has limiting probability $np^{n-1}/(p+1)^n$. These probabilities
+sum to infinity by Chebotarev and the events are independent for
+finite lists, already proving density one at fixed $F$.
+
+For the quantitative bound, in the exceptional case the norm of the
+odd-valuation ideal away from $2\Delta_F$ is a powerful integer,
+meaning that every prime divisor occurs to exponent at least two.
+Indeed away from $2$ the ideal agrees with the relative discriminant.
+There are $O(\sqrt Y)$ powerful integers up to $Y$, by writing
+them as $b^2c^3$ with $c$ squarefree and summing $c^{-3/2}$.
+For each such norm $m$ there are at most
+$2^{n\omega_{\mathbb Z}(2\Delta_F m)}$ choices of the full squarefree
+ideal. The squareclass bound in Lemma~\ref{lem:tower-bounds} proves
+the estimate.
+
+For the full group consider a block of embeddings containing $x$
+and of size at least two. If it contains a point outside the pair
+of $x$, the flip of the pair fixes that point, hence preserves the
+block and puts the partner of $x$ in the block as well. Thus every
+such block contains the pair. Blocks containing $x$ correspond to
+subfields of $L$, with block size the relative degree. This proves
+the assertions about subfields. Moreover the stabilizer of $x$ fixes
+exactly these two embeddings, by the independent flips in the other
+pairs. Hence $|\operatorname{Aut}_{\mathbb Q}L|=2$ and all these
+automorphisms fix $F$ pointwise. The embeddings of the abstract
+field $F$ into $L$ all have the same image and give exactly
+$|\operatorname{Aut}_{\mathbb Q}F|$ distinct $F$-isomorphism classes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:towercount}]
+First, $\#\{F\in\mathcal T_n:\Delta_F\le Z\}\ll_n Z$ by induction
+starting at $n=1$. Indeed, given this bound at $n$, count all
+quadratic steps over all $F$ using $\Delta_L=\Delta_F^2
+N\mathfrak d_{L/F}$. Lemma~\ref{lem:tower-bounds} gives an upper
+bound at $2n$ of
+\[
+             O_{n,\varepsilon}\left(
+                    X\sum_{F\in\mathcal T_n}\Delta_F^{-2+\varepsilon}
+                                  \right)=O_n(X)
+\]
+by partial summation with, for instance, $\varepsilon=1/2$.
+Restricting the sum to $\Delta_F>T$ gives the asserted tail.
+Likewise Lemma~\ref{lem:tower-wreath} bounds the total exceptional
+count by a constant times
+\[
+             X^{1/2+\varepsilon}
+                    \sum_{F\in\mathcal T_n}\Delta_F^{-1-\varepsilon}
+                  \ll_{n,\varepsilon} X^{1/2+\varepsilon}.
+\]
+These bounds count every possible choice of penultimate field,
+so multiple choices among the exceptions are harmless.
+
+For fixed $F$ the exceptional subset contributes $o_F(Y)$ to the
+sum of $u_F$ by Cauchy--Schwarz and \eqref{eq:tower-moment-condition}.
+By \eqref{eq:tower-local} and the multiplicity just proved, the
+normalized contribution from the full group tends to $\alpha_F\mu_F$.
+Its absolute value is bounded by $O_{n,\varepsilon}
+(\Delta_F^{-2+\varepsilon})$ by another application of
+Cauchy--Schwarz and Lemma~\ref{lem:tower-bounds}.
+Dominated convergence proves \eqref{eq:tower-mixture}.
+Taking $u_F=1$ proves the asymptotic and taking indicators gives
+the probabilities. Positivity follows since $\mathcal T_n$ is
+nonempty, for instance by multiquadratic extensions.
+\end{proof}

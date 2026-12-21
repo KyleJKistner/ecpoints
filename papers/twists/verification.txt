@@ -1,0 +1,20 @@
+Primes: (73, 107, 19, 53, 11, 23) product: 1990016281
+Nonsingular minor and fifth class verified
+flip = 0  ranks by place = [1, 4, 6, 8, 10, 12, 14, 16, 17, 17, 17]  Selmer dimension = 5
+Rows in hex: 000801 001000 36a800 1e6002 002004 3a5f4f 000008 000576 0080ad 0568bd 000358 1ac020 02007b 01d800 000147 0e3800 0004ae 257000 1002f3 079a00 0003d9 3ec800
+Nonsingular minor and fifth class verified
+flip = 1  ranks by place = [1, 4, 6, 8, 10, 12, 14, 16, 17, 17, 17]  Selmer dimension = 5
+Rows in hex: 000801 001000 36a800 1e6002 002004 3a5f4f 000008 000576 0080ad 0568bd 0004b8 25c020 02079b 3cdf9b 0006a7 313800 00034e 1a7000 100513 289f13 000439 01c800
+sector (-5, 2) matrix ranks [31, 31, 31, 31]
+sector (-3, 2) matrix ranks [31, 31, 31, 31]
+sector (-3, 4) matrix ranks [31, 31, 31, 31]
+sector (-1, 4) matrix ranks [31, 31, 31, 31]
+sector (1, 2) matrix ranks [31, 31, 31, 31]
+sector (3, 2) matrix ranks [31, 31, 31, 31]
+sector (5, -2) matrix ranks [31, 31, 31, 31]
+sector (3, -2) matrix ranks [31, 31, 31, 31]
+sector (3, -4) matrix ranks [31, 31, 31, 31]
+sector (1, -4) matrix ranks [31, 31, 31, 31]
+sector (-1, -2) matrix ranks [31, 31, 31, 31]
+sector (-3, -2) matrix ranks [31, 31, 31, 31]
+All 48 matrices have 36 columns and nullity 5.

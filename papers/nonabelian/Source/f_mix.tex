@@ -1,0 +1,237 @@
+\section{The higher lifting argument}\label{sec:fmix}
+Here we spell out how the cochain calculation of [D] changes.
+In particular an evaluation on just one component over $K$ would
+be insufficient. We require independence of the entire conjugate
+tuple from Proposition~\ref{prop:tight}.
+
+\subsection{One differential across all choices}
+Choose pairs of alternative silent primes in distinct interval
+slots with the same readings within each pair, using
+$\Sigma'=\Sigma\cup\{q\mid n:w_q>0\}$. Start with one marked
+prime per slot, then draw a second independently in each selected
+slot conditional on the readings and label. Denote the change to
+the class in slot $s$ by $\psi_s=y(q_s^1,t_s^1)-y(q_s^0,t_s^0)$.
+Use additive choices of crossed representatives throughout. At
+$v\in\Sigma'$ we have $\psi_s=\dd c_{sv}$ locally. Put
+$\kappa_e=\kappa+\sum_s e_s\psi_s$ for bits $e_s$.
+For $k$ pairs, and $n_0>0$ divisible by $p-1$, put
+\[
+ \Lambda=(\OO/\pi^{n_0})[C_p^k],\qquad g_s^*=g_s^{-1}
+\]
+with generators $g_s$ and conjugation on $\OO$.
+Use the action on $\ell$ copies of $T_p E\otimes\Lambda$
+\[
+ L_\sigma=\operatorname{diag}_i\left(
+ \zeta^{-a_i(\kappa(\sigma))}
+ \prod_s g_s^{-a_i(\psi_s(\sigma))}\right)P_\sigma\rho_E(\sigma).
+\]
+Here $P_\sigma$ permutes the coordinates. The crossed law gives
+the representation identity and specialization $g_s=\zeta^{e_s}$
+recovers the Tate lattice modulo $\pi^{n_0}$ for $\kappa_e$.
+The sum $[\, ,\,]$ of the skew-Hermitian Weil pairings is
+linear in the first input. At fixed places the gauge
+$G_v=\operatorname{diag}_i\prod_s g_s^{a_i(c_{sv})}$
+conjugates the baseline action to this one. At specializations
+it is an isomorphism of integral twist lattices descending the
+corresponding isomorphism of abelian varieties.
+
+Use the fibre in [S, Appendix A] on $\Sigma'$ with all silent
+primes and alternatives adjoined. At silent primes take zero
+positive complex since the full local complex is acyclic by
+residual vanishing, local duality and a residue filtration.
+At a fixed finite place present the completed points by a minimal
+free $\OO$-presentation in degrees zero and one. Map generators
+to integral Kummer cocycles and relations to primitives. Extend
+scalars and apply $G_v$ to this local map $\iota_v$. As in
+Section~\ref{sec:layers}, saturation gives the asserted $H^1$
+injection at each finite specialization and $H^0$ is an
+isomorphism by the torsion comparison. Real terms may be omitted.
+The fibre differential is
+\[
+ (x,a',h)\mapsto(\dd x,\dd a',\mathrm{res}\,x-\iota a'-\dd h).
+\]
+Thus $H^1$ at a specialization is precisely finite Selmer.
+Modulo the maximal ideal, $H^0$ and compact $H^3$ vanish by
+global vanishing of invariants. Compact duality, quotienting
+by local positive $H^1$, gives residual $H^2=\mathcal S^\vee$.
+
+There is consequently a single minimal differential
+$\Phi\in\Mat_m(\Lambda)$, zero residually, with
+\[
+  \coker\Phi_e\simeq X_{\kappa_e}/\pi^{n_0}X_{\kappa_e}
+          \quad\text{as abstract $\OO$-modules}.
+\]
+Indeed lift a residual basis and its dual along with complements
+of cycles, using the differentials of the latter for boundary
+bases. The terms are free since continuous cochains into a free
+finite module are flat by finite partitions, hence free over the
+Artinian local ring. The lifted bases work by nilpotence. Remove
+the contractible pairs. This works under scalar change and gives
+the asserted elementary divisors by the equality of kernel and
+cokernel lengths factor by factor in Smith form, and duality.
+No symmetry of the integral matrix is asserted.
+
+Over the characteristic-$p$ rings below pair a degree-two
+cycle $(f,0,h)$ with a degree-one cycle of global component $x$ by
+\begin{equation}\label{eq:ftrace}
+ \sum_v\inv_v(h_v\cup\mathrm{res}_v x-\mathrm{res}_v b'),
+       \qquad \dd b'=f\cup x ,
+\end{equation}
+using $[\, ,\,]$. A primitive exists by cohomological dimension
+and the choice disappears by reciprocity. This is compact against
+global cup followed by trace, as is seen by subtracting the compact
+boundary of $(b',0)$. The local positive cups vanish by the integral
+calculation, so this descends to the quotient by positives, and
+recovers the specified residual duality. When setting an unused
+generator to one and reducing $\pi$ to zero, its silent primes may
+be forgotten. Indeed the coefficients are then unramified there
+with both full and unramified local complexes acyclic. Inflation
+and change of support [S, (A.5)] preserve the pairing since the
+additional terms on inflated data factor through the unramified
+quotient of cohomological dimension one. In minimal models aligned
+on the residual bases any such comparison gives $\Phi' U=W\Phi$
+with $U,W$ reducing to the identity. Thus equality to a target
+annihilated by the maximal ideal is independent of these choices.
+
+\subsection{Prescribing a homogeneous term}
+Reduce $\pi$ to zero, send selected $g_s$ to $1+u_s$ with
+$u_s^2=0$, $u_s^*=-u_s$, the rest to one, and truncate above
+total degree $j\ge1$. We will realize
+\begin{equation}\label{eq:fhom}
+      \Phi=\sum_{|U|=j}H_U u_U,\qquad
+        H_U^t=(-1)^{j+1}H_U,\quad u_U=\prod_{s\in U}u_s ,
+\end{equation}
+for any prescribed matrices over $\Fp$, by finding suitable
+alternatives. Suppose we have achieved the prescription on slots
+$I$ and seek to add slot $h$. Put
+\[
+ R=\Fp[u_s:s\in I]/(u_s^2,(u_s:s\in I)^j),\qquad
+ R'=R[\eps]/(\eps^2),\quad\eps=u_h.
+\]
+The old matrix over $R$ is zero. The new target over $R'$ is
+$\eps H_0$, with $H_0=\sum_{U\subset I,\ |U|=j-1}H_{U\cup\{h\}}u_U$.
+Here $\subset$ allows equality. This target is killed by the
+maximal ideal. The quotient killing $u_h$ and the map to $R'$
+have kernels intersecting in zero, by monomial degrees. Thus this
+step will suffice for induction.
+
+Choose fibre cycles lifting the basis over $R$ on support
+$\Sigma_I$ consisting of $\Sigma'$ and old pairs only. Denote
+their global cocycles by $x_b$, $1\le b\le m$. Write
+$J_z=\operatorname{diag}_i(a_i(z))$ for $z\in A$ and
+\[
+      \beta(x,y)(z)=[J_z x,y].
+\]
+This takes values in $R\otimes B$ and is equivariant since
+$P_\sigma J_z P_\sigma^{-1}=J_{\sigma z}$. The positive cups
+for $\beta$ vanish by the coordinate calculation, which is
+unchanged by the unitary diagonal gauges. At old silent primes
+the local classes vanish. Strict vanishing for $A$ therefore gives
+primitives on $\Sigma_I$
+\[
+   \dd b_{br}=\beta(x_b\cup x_r),\qquad
+   b_{rb}(\sigma)^*=b_{br}(\sigma)+\beta(x_b(\sigma),x_r(\sigma)).
+\]
+Indeed for $C_{br}(\sigma)=\beta(x_b(\sigma),x_r(\sigma))$ and
+$H^\dagger=(H^*)^t$, the cocycle identity gives
+$\dd C=(\dd b)^\dagger-\dd b$ and $C^\dagger=-C$. Average $b$
+with $b^\dagger-C$.
+
+At an old mark let $v_b$ be the unique primitive of $x_b$.
+Then $z_{br}=b_{br}-\beta(v_b,x_r)$ is a cocycle and
+$z^\dagger=z$, by substituting $x_b=\dd v_b$ and using triviality
+of $B$ there. Kill inertia of $z$ at every old mark by subtracting
+global $B$-cocycles with these inertia restrictions and coefficients
+in Hermitian matrices. This is possible by inertia surjectivity
+with $\Sigma$ allowed. At a future split silent position put
+\[
+ v_b=(L_\sigma-1)^{-1}x_b(\sigma),\qquad
+ Z_{br}(\sigma)=b_{br}(\sigma)-\beta(v_b,x_r(\sigma)).
+\]
+The inverse exists by silence. Again $Z^\dagger=Z$.
+Conjugation by $\tau$ sends $v_b$ to $L_\tau v_b-x_b(\tau)$.
+The multiplication law
+\[
+ b_{br}(\sigma\tau)=b_{br}(\sigma)+\sigma b_{br}(\tau)
+                 -\beta(x_b(\sigma),L_\sigma x_r(\tau))
+\]
+therefore sends $Z$ to $\tau Z$, as $\sigma$ acts trivially on
+$B$. Hence the contraction $tZ$ is intrinsic on marked positions.
+
+\paragraph{The connecting map.}
+With $\psi=\psi_h$ the new action is
+$(1-\eps J_{\psi(\sigma)})L_\sigma$. Lift the global and positive
+entries constantly, and multiply the fixed local homotopies by
+$1+\eps J_{c_{hv}}$. At silent places lift the primitives constantly.
+The connecting cocycle has global entry
+$-J_{\psi(\sigma)}L_\sigma x_b(\tau)$, positive entry zero,
+and local entry $-J_{c_{hv}}\,\mathrm{res}_v x_b$ at fixed places
+or $J_{\psi(\sigma)}L_\sigma v_b$ at silent places. In
+\eqref{eq:ftrace} against $x_r$ the global cup is
+$-\psi\cup\dd b_{br}=\dd(\psi\cup b_{br})$ using evaluation
+$A\otimes B\to\Fp(1)$.
+Thus the fixed terms are $-\dd(c_{hv}\cup b_{br})$.
+The silent terms are $-\psi\cup z_{br}$, which at old marks
+vanish by unramifiedness. At each new mark use the invariant
+normalization. This gives
+\begin{equation}\label{eq:fvalue}
+ [\eps]\Phi=\big(t_h^1 Z(\sigma_1)-t_h^0 Z(\sigma_0)\big)^t .
+\end{equation}
+Indeed over $R$ the old matrix is zero, so both cohomologies are
+free. Take the chosen cycles for the first basis and pairing
+against them for the second coordinates, valid by residual
+perfectness. Lift these bases to the terms over $R'$. The connecting
+map for the exact coefficient sequence with submodule $\eps R$
+is precisely the differential divided by $\eps$ in these bases.
+This accounts for the transpose. Equality to $\eps H_0$ transfers
+back to any aligned minimal presentation by the comparison above.
+
+\subsection{Realizing the prescribed value at the new prime}
+Record the actions on $V,A$, the old $\psi_s$, and all $x_b,b_{br}$.
+Their laws of multiplication give a testing field of bounded
+degree for bounded $m,j,|I|$, with $p$-group kernel over $K(E[p])$,
+unramified outside $\Sigma_I$. Write $U_0$ for the common kernel
+of the first two actions and the old $\psi_s$. Assume the independence
+in Proposition~\ref{prop:tight}. Then
+\begin{equation}\label{eq:fimage}
+       \{(x_b(u))_b:u\in U_0\}=(V\otimes R)^{\ell m}.
+\end{equation}
+Over $K$ the quotient by $U_0$ is a subgroup of
+$\GL_2(\Fp)\times A^{|I|}$ containing $(-1,0)$ by taking a
+$p$th power. Thus independence of the residual coordinate classes
+persists on $U_0$ by the central element argument. The additive
+image fills the reduction by simplicity and scalar endomorphisms.
+
+It is important here that the image is a priori only an additive
+subgroup. It is stable under the old linear action by conjugation.
+Start with a lift supported residually at one coordinate $i$
+and one basis index. To obtain the monomial $u_U$ at that
+coordinate in the associated graded, for each $s\in U$ apply
+$L_{\tau_s}-1$ with $\tau_s$ an inertia generator at an old
+mark of pair $s$, conjugated so that $a_i(\psi_s(\tau_s))\ne0$.
+This is possible since translates of any nonzero mark span $A$.
+All other old directions and the action on $V$ and $D$ are
+trivial there. The operator is diagonal with entries
+$-a_k(\psi_s(\tau_s))u_s$. The product therefore gives the
+required graded vector up to a nonzero scalar. All graded pieces
+are filled, proving \eqref{eq:fimage}.
+
+Keep the new baseline mark $t=t_h^0$, and choose $i$ with
+$a_i(t)\ne0$ in the local trivialization. Use \eqref{eq:fimage}
+to take $u,v\in U_0$ with arbitrary tuples $X,Y$ at that
+coordinate and zeros elsewhere. Their commutator has zero $x$
+and contracted primitive matrix
+\[
+   -a_i(t)\big([X_b,Y_r]_1+[X_r,Y_b]_1^*\big)_{br},
+\]
+where the subscript denotes a single Weil pairing. Sums fill
+all Hermitian matrices over $R$ by perfectness and invertibility
+of two on the diagonal. Commutators preserve all the readings,
+since $U_0\subset G_M$ where reading cocycles are additive.
+Left multiplying the baseline Frobenius by products of them
+changes $tZ$ by any such matrix, preserving the linear data
+and $x$. In particular $H_0^t$ is Hermitian by \eqref{eq:fhom}.
+The baseline witnesses feasibility since both testing and reading
+data are unramified at it. Hence Lemma~\ref{lem:fsampling} gives
+a uniform positive success probability on retained histories.
+This completes the induction step.

@@ -1,0 +1,183 @@
+\section{Prescribed ramification and counts by discriminant}\label{sec:count}
+
+Fix $E,n,p,K,\Gamma$ as in the proof of Theorem~\ref{thm:main}.
+Write $e=2d=|\Gamma|$, $w=p-1$, and choose a faithful
+$\lambda:\Gamma\hookrightarrow\F_p^\times$. At a good prime
+$q\ne p$ unramified in $K$, let $\gamma$ be its arithmetic Frobenius
+in $\Gamma$ and $A_q$ its Frobenius matrix on $E[p]$.
+Let $\mathcal P$ consist of such primes outside the exclusions
+of Proposition~\ref{prop:points} with
+\[
+   \ord(\gamma)=2h\ \text{even},\qquad q\equiv\lambda(\gamma)\bmod p,
+                   \qquad \operatorname{tr}(A_q^h)\ne0\text{ in }\F_p .
+\]
+Here $h\mid d$. There are $d/h$ places of $F$ above $q$, each of norm
+$q^h$ and inert in $K/F$, since $\gamma^h=c$. The number
+$b_q=\prod_{\mathfrak v\mid q}a_{\mathfrak v}$ is a $p$-unit by
+compatibility of Frobenius traces with base change.
+
+Consider the degree-$p$ fields obtained from all nonzero equivariant
+homomorphisms
+\[
+       C_{m\OO_F}\longrightarrow\F_p(\lambda)
+\]
+as $m$ ranges over squarefree products of primes in $\mathcal P$.
+Each kernel gives a Galois field with a complement, whose fixed field
+has degree $p$. Count up to $\Q$-isomorphism and write $\mathcal N(X)$
+for the number with absolute discriminant at most $X$. Let
+$\mathcal N_*(X)$ count those satisfying the individual rank,
+finiteness and twist assertions of Theorem~\ref{thm:main}, including
+all subfields of the normal closure.
+
+\begin{theorem}\label{thm:count}
+With constants allowed to depend on the fixed data,
+\[
+  \mathcal N_*(X)\asymp\mathcal N(X)\asymp X^{1/(p-1)}(\log X)^{\kappa-1},
+  \qquad \kappa=\frac12-
+      \frac{\sum_{h\mid d} h\varphi(h)}{2d(p-1)}
+                       \ge\frac12-\frac1{4n}.
+\]
+Thus the lower proportion is positive in this specified family.
+There is a finite $B\subset\mathcal P$ such that every nonzero
+finitely supported assignment of equivariant inertia maps outside $B$
+can be realized by a successful homomorphism, allowing corrections
+only at $B$.
+\end{theorem}
+
+\begin{proof}
+We compute the Chebotarev density $\delta$ of $\mathcal P$.
+By disjointness, conditional on $\gamma$ of order $2h$, the determinant
+equals $\lambda(\gamma)$ with probability $1/w$. Write
+$D=\lambda(\gamma)$. For a matrix of determinant $D$ and eigenvalues
+$\alpha,\beta$, the condition $\alpha^h+\beta^h=0$ forces
+$\{\alpha^h,\beta^h\}=\{1,-1\}$ since $D^h=-1$.
+The eigenvalues belong to $\F_p$ since $2h\mid p-1$.
+There are exactly $h$ unordered pairs, choosing $\alpha^h=1$
+and $\beta=D/\alpha$. The resulting classes each have size $p(p+1)$
+in a determinant fiber of size $p(p^2-1)$. Thus the excluded proportion
+is $h/w$. The number of elements of order $2h$ is $\varphi(h)$ since
+$d$ is odd. Summing gives $w\delta=\kappa$, with the lower bound
+following from $h\le d=w/(2n)$.
+
+Write $C_m=C_{m\OO_F}$ and $K[m]=K[m\OO_F]$.
+The union $\mathcal X$ of the indicated character spaces under inflation
+is an $\F_p$-vector space. Restriction to local units gives a linear map
+\[
+          \mathcal X\longrightarrow\bigoplus_{q\in\mathcal P}\F_p .
+\]
+Indeed above $q$ the $d/h$ local cyclic quotients of order $q^h+1$
+form one orbit, and the stabilizer $\langle\gamma\rangle$ acts on
+the chosen quotient by the $q$-th power on the residue fields.
+Since $q^h\equiv-1\bmod p$ and $q\equiv\lambda(\gamma)$, each orbit
+contributes exactly one line of equivariant maps, identified with
+$\F_p$ by a choice of generator. The kernel comes from the fixed
+group $C_1$. The cokernel is finite. In fact the idelic sequence in
+Lemma~\ref{lem:many} for these local factors again bounds the kernel
+of $P/pP\to C_m/p C_m$ by $u_0|C_1[p]|$. Dualizing and projecting to
+the desired character is exact since $p\nmid e$. This bounds the
+codimension uniformly at every finite support, hence also on the
+direct sum. Choose a finite $B_0$ whose coordinates span the cokernel.
+Every assignment outside $B_0$ thus lifts after correction on $B_0$.
+Triviality at an omitted prime permits deletion of that prime from
+the modulus by the idelic description.
+
+
+\subsection*{A finite set of corrections for nonvanishing}
+The following argument adapts the finite correction method of
+\link{https://arxiv.org/abs/2606.31646}{Fischer--Nordentoft, Theorem 3.2}
+to point-valued sums and a fixed equivariant quotient.
+Write $\pi=\zeta_p-1$, $\OO=\Z_p[\zeta_p]$ and
+$\mathcal M=\bigcup_m (E(K[m])\otimes_\Z\OO)$.
+These lattices are free and saturated in one another as in
+Lemma~\ref{lem:amplify}, since all the extensions are abelian
+over $K$ and $E(K[m])[p]=0$. In particular a nonzero base point
+has finite $\pi$-divisibility in the union. For the scaled points
+$Y_m$ of Theorem~\ref{thm:action} define
+\[
+  \mathcal Y(\chi)=\left(\prod_{q\mid m}b_q\right)^{-1}
+       \sum_{g\in C_m}\zeta_p^{-\chi(g)}gY_m\quad\in\mathcal M .
+\]
+The norm relation gives independence of $m$ representing $\chi$.
+All denominators are $p$-units. At zero the value is the
+nontorsion bottom trace. Let $t$ be its exact $\pi$-divisibility.
+
+Write $\Delta_\eta f(x)=f(x+\eta)-f(x)$. Every $j$-fold difference
+of $\mathcal Y$ takes values in $\pi^j\mathcal M$. Indeed at a common
+conductor each difference inserts a factor $\zeta_p^{-\eta(g)}-1$.
+Let $j$ be the largest integer such that for some directions
+$\eta_1,\ldots,\eta_j$ the value
+\[
+        (\Delta_{\eta_1}\cdots\Delta_{\eta_j}\mathcal Y)(0)
+                           \notin\pi^{t+1}\mathcal M .
+\]
+This exists since $j=0$ works and $j\le t$. Fix these directions.
+At \emph{every} $x\in\mathcal X$ the same difference has the same
+residue modulo $\pi^{t+1}\mathcal M$, by maximality applied with
+one extra direction $x$. Thus some
+$\mathcal Y(x+\sum_{i\in I}\eta_i)$ is nonzero.
+
+Enlarge $B_0$ to $B$ by the supports of these finitely many directions.
+Lift the prescribed data outside $B$, setting the other freely chosen
+coordinates to zero. Applying the difference argument changes no
+prescribed coordinate and leaves the character nontrivial. Its nonzero
+projection gives nonzero projections for all nontrivial powers by
+Galois conjugation of the coefficients of a sum of rational vectors.
+The zero character has nonzero trace. Lemma~\ref{lem:descent} and the
+proof of Corollary~\ref{cor:allfields} now apply. This proves the assertion
+about corrections.
+
+\subsection*{The count}
+If $m$ is the product of the rational primes with nonzero inertia
+coordinate, then
+\[
+              m^w\le |\operatorname{disc} L|\le
+                       |\operatorname{disc} K|^{p/e}m^w .
+\]
+At each $q\mid m$ inertia is the whole translation group of order $p$,
+so $L$ is totally and tamely ramified and the exponent is $p-1$.
+The upper bound follows from the two tower discriminant formulas
+using $|\operatorname{disc} L|^e\le|\operatorname{disc} T|
+=|\operatorname{disc} K|^p m^{ew}$ since $T/K$ is unramified elsewhere.
+A line of homomorphisms gives one field up to isomorphism. Conversely
+the normal closure recovers the line, since it is Galois over $\Q$
+and two surjections with the same kernel differ by a scalar. All
+complements are conjugate. The upper count thus uses at most a constant
+times $w^{\omega(m)}$ fields for each support. For the lower count
+outside $B$ each of the $w^{\omega(m)}$ assignments with exact support
+$m>1$ succeeds after the fixed corrections. At most $w$ assignments
+per field are counted and the primes in $B$ increase the discriminant
+by a bounded factor.
+
+For completeness let $f(m)$ be $w^{\omega(m)}$ on squarefree products
+of the allowed primes and zero otherwise. We may remove any fixed finite
+set. We show
+\[
+                \sum_{m\le Y} f(m)\asymp Y(\log Y)^{w\delta-1}.
+\]
+The Chebotarev Mertens theorem of
+\link{https://arxiv.org/abs/2103.14747}{Arango-Pi\~neros, Keliher and
+Keyes, Theorem A}, applied to the finitely many conjugacy classes,
+gives $\prod_{q\le Z,\ q\ {\rm allowed}}(1+w/q)\asymp(\log Z)^{w\delta}$
+by a convergent second-order correction. The log-weighted sum up to $Y$
+is bounded above by
+\[
+   w\sum_{m\le Y} f(m)\sum_{q\le Y/m}\log q
+        \ll_w Y\sum_{m\le Y}f(m)/m\ll Y(\log Y)^{w\delta}.
+\]
+Here we used the ordinary Chebyshev bound on primes. Divide by
+$\frac12\log Y$ for $m>\sqrt Y$ and bound the remaining sum by
+$\sqrt Y\sum_{m\le\sqrt Y} f(m)/m$.
+
+For the lower bound choose $0<\varepsilon<1/(12w)$.
+Normalize the weights $f(m)/m$ in the Euler product up to $Y^\varepsilon$
+to a probability distribution. The expectation of $\log m$ is at most
+$w\sum_{q\le Y^\varepsilon}\log q/q\le2w\varepsilon\log Y$
+for large $Y$, by the ordinary prime number theorem.
+At least half the weight therefore lies on $m\le Y^{1/3}$.
+For each such $m$ append a prime $q$ in $(Y/(2m),Y/m]$ from the
+allowed set. It is uniquely largest, and Chebotarev gives
+$\gg Y/(m\log Y)$ choices uniformly since $Y/m\ge Y^{2/3}$.
+This gives the claimed lower bound. Taking $Y$ a fixed multiple of
+$X^{1/w}$ in the two estimates proves the theorem.
+\end{proof}
+

@@ -1,0 +1,769 @@
+--- a/sha/Selmer_Law.tex
++++ b/sha/Selmer_Law.tex
+@@ -1,7 +1,7 @@
+ \input{sha/preamble}
+ \begin{document}
+ \thispagestyle{empty}
+-{\sffamily\color{accent}\bfseries RESEARCH DRAFT\hfill 20 DECEMBER 2026}
++{\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad REVISION 1\hfill 20 DECEMBER 2026}
+ \vspace{14pt}
+ 
+ \noindent{\sffamily\bfseries\LARGE\color{ink} A random matrix law for Selmer groups\\[3pt]
+@@ -61,7 +61,6 @@
+ They do not verify the general arithmetic theorem.\par}
+ \clearpage
+ \input{sha/intro}
+-\clearpage
+ \input{sha/model}
+ \input{sha/mixed}
+ \input{sha/base}
+--- a/sha/base.tex
++++ b/sha/base.tex
+@@ -27,16 +27,15 @@
+ The $i$th basis vector is a cycle over $R_i$, reducing to the
+ specified residual basis vector. Take its cocycle $x_i$ with
+ coefficients $W_i=W\otimes_R R_i$ as before. For each pair
+-reduce both cocycles to $R/p^{m_{ih}}R$. At this precision
+-the connecting pairing on them is $B'_{hi}$ in the convention
+-of Section \ref{sec:coherent}. Indeed lifting the first basis
+-vector gives differential $\eps B'e_i$, and pairing its class
+-modulo the image of $D$ with the second vector is well-defined
+-since that vector is also a cycle. This calculation requires no
+-freeness of the old cohomology. The coefficient sequence splits
+-on the cochain terms as modules, and the comparison in Lemma
+-\ref{lem:models} identifies its connecting map with the one on
+-the free representative.
++reduce both cocycles to $R/p^{m_{ih}}R$. On the original
++$E[p^b]$ this is multiplication by $p^{b-m_{ih}}$, with the
++corresponding power map on Weil pairings as in Section 2.1.
++Both indicated basis
++vectors are cycles at that precision. Lemma \ref{lem:read}
++with $D_0=D$ identifies the projected connecting pairing with
++$B'_{hi}$ there. The identification uses the same comparison
++on the subcomplex of multiples of $\eps$ and on its quotient.
++It requires no freeness of the old cohomology.
+ 
+ Apply (3.3)--(3.5) at the indicated pairwise precisions in one
+ common finite quotient, using the same marking at all precisions.
+--- a/sha/intro.tex
++++ b/sha/intro.tex
+@@ -127,6 +127,14 @@
+ mixed coefficients inside a typical conductor. This uses ordinary
+ Chebotarev in fixed finite extensions.
+ 
++The sets $\cP_n$ coincide with the orderly primes of order $n$
++of Kriz--Nordentoft [KN, Definition 4.1] for the form of $E$,
++since $\#E(\F_\ell)\equiv 2-a_\ell(E)\pmod p$ for $\ell\equiv1\bmod p$
++of good reduction. Their Corollary 5.2 constructs compatible
++group-ring elements for horizontal $p$-adic $L$-functions.
++For base change and Bockstein maps on Selmer complexes over
++finite abelian extensions see also [BKS, \S 5.3].
++
+ Smith [Sm1, Sm2] develops higher pairing distributions and
+ mixed differences for twist families. In the odd self-dual
+ cyclic base change example [Sm2, Example 3.9], controlling the
+--- a/sha/mixed.tex
++++ b/sha/mixed.tex
+@@ -1,4 +1,11 @@
+ \section{Prescribing mixed coefficients}\label{sec:mixed}
++We adapt the single-prime cochain and commutator calculation
++of [Sh, Theorem 3, equations (9)--(13), and Proposition 7].
++The extension needed here keeps the twists by earlier primes
++in the coefficient ring and prescribes all mixed coefficients
++of a given degree simultaneously. We work in the common bases
++of Lemma \ref{lem:models}.
++
+ Fix $1\le b\le n$, put $A=\Z/p^b$ and take primes in $\cP_n$.
+ A marking at $\ell$ is a choice of generator of $H_\ell$.
+ It defines a character $\chi_\ell:G_\Q\to A$ sending the
+@@ -88,38 +95,45 @@
+  Z_{ih}(\sigma)=b_{ih}(\sigma)-[u_{iq},x_h(\sigma)].
+                                                                \tag{3.4}
+ \]
+-The inverse exists by reduction. These are the values on $\sigma$
+-of the corrected unramified cocycles at $q$. The matrix is
+-Hermitian since $\sigma$ acts trivially on $R(1)$.
+-
+-In the old basis the connecting pairing on $x_i,x_h$, up to a
+-common sign, is
+-\[
+- \inv_q\big(\chi_q\cup (b_{ih}|_q-u_{iq}\cup x_h)\big).         \tag{3.5}
+-\]
+-To verify the formula, enlarge $S$ by $q$ and inflate the old
+-cochains. Use the mapping fibre convention with differential
+-$(dc,\mathrm{res}\,c-dh)$ on a compact support pair $(c,h)$.
+-Lift by constant coefficients. The first variation of the group
+-differential on $c$ is $-\chi_q\cup c$. The connecting cochain
+-has global component $-\chi_q\cup x_i$ and local homotopies
+-$\chi_q\cup u_{iv}$ away from $p$ at the indicated finite
+-places. At $p$ its restriction is positive with zero homotopy.
+-Cup with $x_h$ gives compact support components
++The inverse exists by reduction. Here $u_{iq}$ is the unique
++primitive of the unramified restriction of $x_i$ and $Z_{ih}(\sigma)$
++is the value on $\sigma$ of the corrected unramified cocycle at $q$.
++The matrix $Z(\sigma)$ is Hermitian since $\sigma$ acts trivially
++on $R(1)$.
++
++In the notation of Lemma \ref{lem:read}, with the sign of (2.2),
++the unprojected connecting pairing is
++\[
++ T_{ih}=-\inv_q\big(\chi_q\cup (b_{ih}|_q-u_{iq}\cup x_h)\big).         \tag{3.5}
++\]
++To compare the same classes across the new prime, first lift
++them to the intermediate fibre in (2.5). At $p$ the positive
++component is $x_i|_p$ with zero homotopy. At other old finite
++places the homotopy is $u_{iv}$. At $q$ use $u_{iq}$ from (3.4).
++Its coboundary agrees with the unramified restriction on
++Frobenius and hence on the entire unramified quotient. Inflating
++this triple gives the class used on the enlarged set by (2.5).
++
++Lift the triple by constant coefficients in the infinitesimal
++twist. The first variation of $d$ is $-\chi_q\cup(\,\cdot\,)$.
++By (2.1) the connecting cochain therefore has global component
++$-\chi_q\cup x_i$, positive component its restriction at $p$,
++and homotopies $\chi_q\cup u_{iv}$ for finite $v\ne p$ in
++$S\cup\{q\}$, zero at $p$. Formula (2.3) paired with $x_h$
++gives compact support components
+ \[
+  -\chi_q\cup x_i\cup x_h,\qquad
+  \chi_q\cup u_{iv}\cup x_h\quad(v\ne p),\qquad 0\quad(v=p).
+ \]
+-Indeed one uses the first homotopy against the second restriction
+-and the first local condition against the second homotopy. The
+-latter term vanishes. Subtract the coboundary of
+-$(\chi_q\cup b_{ih},0)$ and use (3.3). Only the local invariants
+-remain. At the old places they vanish by the choice of valuations
+-since $\chi_q$ is unramified there. This proves (3.5) for the
+-cup product. The skew projection of the chain pairing gives the
+-Hermitian projection of this connecting pairing, since moving
+-the differential across degree one gives equality and
+-$\eps^*=-\eps$. Thus (3.5) is unchanged by the projection.
++Subtract $\partial(\chi_q\cup b_{ih},0)$. Its global component
++is $-\chi_q\cup x_i\cup x_h$ by (3.3), so locally we are left
++with $-\chi_q\cup c_{ih}$, using $c_{ih}=b_{ih}|_p$ at $p$.
++The old terms have zero invariant by the valuation normalization
++and unramifiedness of $\chi_q$ there. The trace (2.2) gives
++exactly (3.5). Since (3.4) is Hermitian and the invariant map
++below commutes with $*$, we have $T_{hi}^*=T_{ih}$. Hence (2.6)
++identifies $T_{ih}$ with the $hi$ entry of the new coefficient
++in the old bases. In particular no diagonal information is lost.
+ 
+ Evaluation on Frobenius identifies unramified classes of $A(1)$
+ at $q$ with $A(1)$. These are the unit Kummer classes. On units
+@@ -128,7 +142,7 @@
+ of an isomorphism $A(1)\to A$, and every such isomorphism is
+ obtained by varying the new marking. This uses only local
+ reciprocity. In particular the same identification can be
+-prescribed at every new prime after choosing a place above it.
++prescribed at every new prime with our fixed local embeddings.
+ 
+ \subsection*{All Hermitian translations}
+ Take a finite quotient of $G_{\Q,S}$ through which the actions
+@@ -172,15 +186,15 @@
+ multiply it on the left by such a product. The action and all
+ $x_i(\sigma)$ stay fixed, while (3.4) shifts by any desired
+ Hermitian matrix over $R(1)$. The theorem of Chebotarev supplies
+-a positive density of primes with this conjugacy class. Choose
+-a place giving the specified element itself. Equivalently,
+-under conjugation by $\tau$ the primitive becomes
++a positive density of primes with this conjugacy class. With
++the embeddings fixed in Section \ref{sec:coherent}, the actual
++Frobenius may be $\tau\sigma\tau^{-1}$. The primitive then becomes
+ $L_\tau u_{iq}-x_i(\tau)$ and substitution in (3.3)--(3.4)
+ gives $Z(\tau\sigma\tau^{-1})=\tau Z(\sigma)$, as $\sigma$
+ acts trivially on $R(1)$. The scalar is absorbed by the marking. The cyclotomic
+ coordinate and $-I$ ensure $q\in\cP_n$, and a marking realizes
+-the chosen scalar identification in (3.5). The connecting map
+-is the coefficient in (3.2) by Lemma \ref{lem:models}, up to
+-the fixed transpose and sign, which are bijective on Hermitian
+-matrices. This proves the induction.
++the chosen scalar identification in (3.5). By (2.6) and (3.5) the coefficient in (3.2)
++is obtained by transposition and the fixed minus sign from
++the evaluated matrix in (3.4). Both operations are bijective
++on Hermitian matrices. This proves the induction.
+ \end{proof}
+--- a/sha/model.tex
++++ b/sha/model.tex
+@@ -1,147 +1,425 @@
+-\section{Compatible alternating presentations}\label{sec:coherent}
+-For a finite set $T\subset\cP$ put $b_\ell=\min(n,v_p(\ell-1))$.
+-Let $H_\ell$ be the quotient of $(\Z/\ell)^\times$ of order
+-$p^{b_\ell}$ and set $H_T=\prod_{\ell\in T}H_\ell$,
+-$\Lambda_T=\Zp[H_T]$. Write $\theta_T$ for the natural
+-cyclotomic map from the absolute Galois group.
+-
+-\begin{lemma}\label{lem:models}
++\section{Compatible skew-Hermitian presentations}\label{sec:coherent}
++For a finite $T\subset\cP$ put $b_\ell=\min(n,v_p(\ell-1))$,
++let $H_\ell$ be the quotient of $(\Z/\ell)^\times$ of order
++$p^{b_\ell}$, and write
++\[
++ H_T=\prod_{\ell\in T}H_\ell,\quad \Lambda_T=\Zp[H_T],\quad
++ A_a=\Z/p^a,\quad R_{T,a}=A_a[H_T].
++\]
++Let $\theta_T$ be the natural cyclotomic quotient to $H_T$.
++Fix embeddings into local algebraic closures once for all primes.
++All cochains below are continuous. The duality and excision inputs
++are the finite-module cases of [N, \S\S 5.3--5.4, 6.1--6.7,
++Proposition 7.8.8]. Compare [MR, \S\S 6--7] and [Sh, Proposition 2].
++We give the comparisons explicitly because Section \ref{sec:mixed}
++uses entries of the differential in a previously fixed basis.
++
++\begin{lemma}[Paired presentations]\label{lem:models}
+ There are matrices $M_T\in\Mat_d(\Lambda_T)$ with
+ \[
+- M_T^\dagger=-M_T,\quad M_\varnothing=D,\qquad
+- M_T\longmapsto M_{T'}\quad(T'\subset T)
+-\]
+-where the projection forgets the other factors. For a quotient
+-$H_T\twoheadrightarrow G'$ with field $L$, the specialization
+-presents $\X_L$ over $\Zp[G']$. At each finite coefficient level
+-these two-term complexes come with compatible identifications
+-with the paired Selmer complexes, including upon further change
+-of coefficients.
++ M_T^\dagger=-M_T,\qquad M_\varnothing=D,\qquad
++ M_T\longmapsto M_{T'}\quad(T'\subset T),
++\]
++where the projection sets the other factors to $1$. For a
++quotient $H_T\twoheadrightarrow G'$ with field $L$ the specialization
++presents $\X_L$ over $\Zp[G']$ with its natural left action.
++At every finite precision the two-term complexes come with
++compatible isometries in the homotopy category to the Selmer
++complexes below. These comparisons survive further finite
++coefficient changes respecting the involution. Compatibility
++of matrices means literal equality after projection. Compatibility
++of the comparison maps means equality of homotopy classes.
+ \end{lemma}
+ 
++\subsection{A finite cochain model}
++Put $S=\{p,\infty\}\cup\{v:v\mid N\}\cup T$. Start over
++$R_{T,a}$ and also allow any finite commutative local coefficient algebra
++$B$ obtained by a local map from this ring respecting involutions.
++Write $W=E[p^a]\otimes_{A_a}B$ with action
++$\sigma(v\otimes z)=\sigma v\otimes[\theta_T(\sigma)]^{-1}z$.
++Let $W^+$ and $W^-$ denote the ordinary submodule and quotient at
++$p$. The form $[v\otimes z,w\otimes z']=e_{p^a}(v,w)z(z')^*$
++is written additively in $B(1)$, with only cyclotomic Galois
++action on this target. The involution on $B(1)$ acts on the
++coefficient factor $B$ alone.
++
++Write $C=C^\bullet(G_{\Q,S},W)$, $L_S=\bigoplus_{v\in S_f}
++C^\bullet(\Q_v,W)$, $U=C^\bullet(\Q_p,W^+)$, with $S_f$ the
++finite places in $S$, and $\iota:U\hookrightarrow L_S$ extended
++by zero at the other places. The real Tate term may be omitted
++since $p$ is odd. Use the fibre
++\[
++ \begin{split}
++ \cS_S(W)^i&=C^i\oplus U^i\oplus L_S^{i-1},\\
++ \partial(c,u,h)&=(dc,du,\operatorname{res}c-\iota u-dh).
++ \end{split}                                                   \tag{2.1}
++\]
++Write $C_{c,S}(W)$ for the same construction with $U=0$.
++In (2.1) projection onto the fibre of $C\to L_S/\iota U$
++has contractible kernel, a shifted cone of the identity on $U$.
++
++At $v\mid N$ and $v\in T$, the residual module has no local
++invariants. Self-duality and the local Euler characteristic
++away from $p$ imply acyclicity in all degrees. A filtration by
++the maximal ideal gives the same for $W$. At a forgotten good
++prime with unramified coefficients the unramified complex is
++also acyclic, since Frobenius minus one is invertible modulo
++the maximal ideal. These arguments use the full local complex
++at ramified places. There is no assertion that formation of
++inertia invariants commutes with specialization.
++
++Here and below a nonzero residual invariant space over a Galois
++$p$-extension would have a nonzero fixed vector under its Galois
++group. Thus local vanishing at the indicated places persists
++over our fields, as does global vanishing by (H1). At $p$
++the local extensions $K/\Q_p$ are unramified of $p$-power degree.
++Frobenius minus one on $V_a^-=E[p^a]^-$ remains invertible by
++(H2), and inertia has no invariants on $V_a^+$ by the cyclotomic
++character. In particular $H^2(K,V_a^+)=0$ by duality. The image
++of $H^1(K,V_a^+)$ in $H^1(K,E[p^a])$ is the Kummer subgroup.
++Indeed every point modulo $p^a$ can be represented by a formal
++point since the reduction group has order prime to $p$. Reducing
++a division point of a formal point gives a primitive for the
++projected Kummer cocycle in $V_a^-$, identified with the geometric
++$p^a$-torsion of the reduction. The two subgroups have the same
++order $p^{a[K:\Q_p]}$ by the local Euler characteristic for
++$V_a^+$, injectivity on $H^1$, and the structure of $E(K)$ with
++no $p$-torsion. The vanishing of $H^2(K,V_1^+)$ also gives
++divisibility on the positive line at infinite level by the
++multiplication-by-$p$ sequence, as needed in the comparison of
++[N, proof of Lemma 9.6.7.3(i)]. Outside $S$ the unramified
++condition is the Kummer condition by good reduction away from $p$.
++
++\paragraph{Change of coefficients.}
++For $1\le a'\le a$, let $m=p^{a-a'}$. Identify
++$E[p^a]\otimes_{A_a} A_{a'}$ with $E[p^{a'}]$ by $x\mapsto mx$,
++and likewise for the ordinary line and quotient. In multiplicative
++notation the Weil pairings satisfy
++\[
++             e_{p^{a'}}(mx,my)= e_{p^a}(x,y)^m .
++\]
++Thus the coefficient forms commute with reduction, using the
++$m$th power map on roots of unity.
++
++A term of continuous cochains with finite free coefficients over
++a finite local ring is a filtered union of free modules of
++functions on finite partitions into clopen sets. It is flat,
++hence free over this Artinian local ring, and commutes with finite
++coefficient change term by term. The same holds for the fibres.
++The complexes in use have bounded, finite-dimensional residual
++cohomology by local and global finiteness and cohomological
++dimension. They admit homotopy equivalences to bounded minimal
++finite free complexes, as follows.
++
++In each degree split the residue complex into boundaries,
++cohomology representatives and a complement of the cycles.
++Lift bases of the last two parts and use the differentials of
++the lifted complements as lifts of the boundary bases in the
++next degree. These are bases even in infinite rank. Lift the
++residual change of basis and its inverse in fixed free bases.
++Their composites are identity modulo endomorphisms taking
++values in the maximal ideal times the module. That ideal of
++endomorphisms is nilpotent. The lifted complements and their
++images span a contractible subcomplex split in each degree,
++so the quotient map is a homotopy equivalence. The quotient
++has the asserted ranks and zero differential modulo the maximal
++ideal. This argument applies also to scalar compact support and
++the intermediate fibres used below. In particular quasi-isomorphisms
++between these complexes are homotopy equivalences, by passage
++to bounded free models. Tensoring preserves these homotopies
++even for nonflat maps.
++
++\subsection{The compact support trace and the paired fibre}
++\label{sec:trace}
++Set $K_S(B)=C_{c,S}(B(1))$. Normalize the trace so that
++\[
++ \operatorname{tr}_S: K_S(B)\longrightarrow B[-3],\qquad
++ H^3(\operatorname{tr}_S)[(0,(z_v)_v)]
++            =\sum_{v\in S_f}\inv_v(z_v).                       \tag{2.2}
++\]
++For $A_a$, the invariant $1/p^a\bmod\Z$ is identified with $1$.
++The compact support sequence and Poitou--Tate give $H^3 K_S(A_a)
++\simeq A_a$ by (2.2), with no higher cohomology [N, \S 5.4].
++Indeed local $H^2$ classes exhaust this group since the global
++$p$-cohomological dimension is two, and the cokernel of localization
++in degree two is identified by the sum of invariants. In particular
++the class supported at $p$ of invariant one is a generator, for
++every $S$.
++
++There is a unique homotopy class of trace maps with (2.2).
++To see this take the bounded free model of $K_S(A_a)$ just
++constructed. It ends in degree at most three by the residual
++bound. A map to $A_a[-3]$ is then exactly a map on the top
++cokernel. That cokernel commutes with tensor by right exactness.
++Thus the assertion and the normalization persist over every $B$
++by scalar extension from $A_a$. They also agree across precisions.
++For $a'\le a$ the coefficient map on roots of unity raises to
++$p^{a-a'}$, carrying invariant $1/p^a$ to $1/p^{a'}$.
++The description by the generator at $p$ proves compatibility of
++the trace with further coefficient changes, without any duality
++assumption on $B$.
++
++For $x=(c,u,h)$ of degree $i$ and $y=(c',u',h')$ use the product
++\[
++ x\smile_S y=\big(c\cup c',\
++       h\cup\operatorname{res}c'+(-1)^i\iota u\cup h'\big)
++                     \quad\text{in }K_S(B),                    \tag{2.3}
++\]
++with local products componentwise and cups using $[\ ,\ ]$.
++In the Leibniz rule the unaccounted local product is
++$\iota u\cup\iota u'$, zero by isotropy of the ordinary line.
++This checks (2.3) with the signs of (2.1). It is the fibre
++product of [N, \S\S 1.3, 6.3] with zero homotopy on the
++positive local conditions. Compose with (2.2) and denote the
++result by $P$. All products before the trace are natural on
++cochains. Trace compatibility therefore gives naturality of
++$P$ up to homotopy.
++
++\paragraph{Perfectness on the residue field.}
++Here take $W=E[p]$, $B=\Fp$. We detail the local comparison
++in the duality theorem [N, Theorem 6.3.4, Proposition 6.7.6(iv)].
++Let $J$ be the kernel of $\cS_S(W)\to C$. It is the fibre of
++$-\iota$ in (2.1). The map $(0,u',h')\mapsto h'\bmod\iota U$
++identifies $J\simeq(L_S/\iota U)[-1]$ up to homotopy, again
++with contractible kernel. Compare the
++degreewise split exact sequences
++\[
++ \begin{array}{ccccccccc}
++ 0&\to&C_{c,S}(W)&\to&\cS_S(W)&\to&U&\to&0\\
++ 0&\to&J&\to&\cS_S(W)&\to&C&\to&0 .
++ \end{array}
++\]
++Pair the first row against the second in reverse order using
++$P$. This gives a map to the degree-three dual of the second
++row because (2.3) vanishes on $C_{c,S}(W)\times J$. On the
++left we obtain compact support against global cochains, a
++perfect pairing by Poitou--Tate. On the right we obtain local
++duality of $U$ against $(L_S/\iota U)[-1]$. Indeed a cycle of
++$J$ is $(0,u',h')$ with $dh'=-\iota u'$, so $h'$ is a cocycle
++modulo $\iota U$. The local product is $(-1)^i\iota u\cup h'$.
++At $p$ the map $E[p]^-\to\Hom(E[p]^+,\Fp)(1)$ is an
++isomorphism. At every other finite place in $S$ the positive
++condition is zero and the full complex is acyclic. Thus each
++local duality error complex is acyclic. The two outer maps
++are quasi-isomorphisms, and so is the middle one.
++
++\paragraph{Skew symmetry.}
++For homogeneous inputs of degrees $i,j$ let
++$P^{\rm ad}(x,y)=(-1)^{ij}P(y,x)^*$. Use the chain pairing
++\[
++                   P^-=(P-P^{\rm ad})/2 .                      \tag{2.4}
++\]
++For residual cohomology this agrees with $P$ by transposition
++for the elementary local submodules [N, \S 6.7.8 and
++Corollary 6.6.3]. We include the sign check. For ordinary cup
++products put
++$F(a,b)=a\cup b+(-1)^{|a||b|}(b\cup a)^*$.
++The usual homotopy between the bar diagonal and its graded flip,
++followed by the skew Weil form, gives
++\[
++ F(a,b)=dH(a,b)+H(da,b)+(-1)^{|a|}H(a,db).
++\]
++This homotopy is natural for restriction and vanishes on two
++positive inputs because the coefficient pairing there vanishes.
++One can use the usual simplicial cup-one homotopy, which uses
++only finite sums and therefore preserves continuity.
++
++For cycles let $a=\operatorname{res}c$, $b=\iota u$ and
++similarly $a',b'$, so $dh=a-b$ and $dh'=a'-b'$. Modulo local
++coboundaries the local part of (2.3) equals
++$h\cup b'+(-1)^i a\cup h'$ since the difference is
++$(-1)^{i-1}d(h\cup h')$. Adding the graded adjoint of the
++original expression now gives, modulo local coboundaries,
++\[
++ F(h,b')+(-1)^i F(a,h')
++   \equiv H(a-b,b')+H(a,a'-b')=H(a,a').
++\]
++The global component of the sum is $dH(c,c')$, hence the sum
++is a compact support coboundary. This verifies the residual
++claim and shows why (2.4) preserves perfectness modulo the
++maximal ideal. We need only this residual perfectness and
++the chain identity over the coefficient ring.
++
++\subsection{Forgetting primes without changing the pairing}
++\label{sec:forget}
++Let $S'=S\sqcup Q_0$, with $Q_0\subset\cP$ finite, and use
++coefficients from $S$, so the new factors act trivially.
++Equivalently first specialize the larger group ring to the
++smaller one. For either $Z=W$ or $Z=B(1)$ put
++\[
++ L_{\rm ur}(Z)=\bigoplus_{q\in Q_0}C^\bullet(G_q/I_q,Z),
++\]
++where $G_q$ is the absolute local Galois group and $I_q$ its
++inertia subgroup. Form an intermediate fibre using the
++old global cochains and adjoining $L_{\rm ur}(Z)$ to the
++\emph{target} of the old localization map, with no positive
++source at these new places. The new restriction maps factor
++through $G_q/I_q$ by the choice of $S$. Denote these intermediate
++fibres by $\cS_{S,Q_0}(W)$ and $K_{S,Q_0}(B)$ respectively.
++There are cochain maps
++\[
++ \begin{array}{ccccc}
++ \cS_S(W)&\xleftarrow{\ \mathrm{omit}\ }&\cS_{S,Q_0}(W)
++                          &\xrightarrow{\ \mathrm{inf}\ }&\cS_{S'}(W)\\
++ K_S(B)&\xleftarrow{\ \mathrm{omit}\ }& K_{S,Q_0}(B)
++                          &\xrightarrow{\ \mathrm{inf}\ }& K_{S'}(B).
++ \end{array}                                                   \tag{2.5}
++\]
++The right arrows inflate both globally and at the new places.
++Formula (2.3) commutes strictly with the arrows in (2.5).
++For $W$, both full and unramified terms at $Q_0$ are acyclic.
++Global inflation is a quasi-isomorphism by the change-of-$S$
++triangle [N, Proposition 7.8.8(i)], whose extra term is the cone
++of unramified to full local cochains there. Hence the two upper
++arrows are homotopy equivalences.
++
++The scalar terms at $Q_0$ can have nonzero cohomology. The
++lower left arrow still induces an isomorphism on $H^3$, since
++its kernel is $L_{\rm ur}(B(1))[-1]$ and the unramified groups
++have $p$-cohomological dimension one. Both lower arrows carry
++the class supported at $p$ of invariant one to that same class.
++The intermediate scalar complex also has a free model ending in
++degree three. By the uniqueness argument for (2.2) the two
++traces pulled back along the lower arrows agree up to homotopy.
++Consequently the comparison on the upper row is an isometry
++for the paired complexes, including after (2.4).
++
++To see transitivity, project all three upper fibres to the
++simpler fibre of global cochains mapping to $C^\bullet(\Q_p,W^-)$
++by retaining $c$ and $h_p\bmod W^+$. These projections are
++homotopy equivalences by the contractible kernel at $p$ and
++the acyclicity away from $p$. On the simpler fibres the upper
++arrows become identity and global inflation, with identity on
++the local quotient. Such maps compose strictly for nested sets.
++Thus the original isometries compose in the homotopy category,
++independently of the order in which primes are forgotten.
++All maps in (2.5) commute with coefficient change. A homotopy
++inverse remains one after tensoring, and its homotopy class is
++unique. This proves compatibility also for a diagram combining
++changes of places and coefficients.
++
++\subsection{Dual bases, field specializations and passage to the limit}
++\begin{proof}[Proof of Lemma \ref{lem:models}]
++At the residue field the local conditions identify $H^1$ of
++(2.1) with $\Sel_p(E/\Q)$ since $H^0(L_S/\iota U)=0$.
++The residual $H^0$ vanishes by (H1). There are no terms of
++cohomology beyond degree three, and perfectness gives zero
++$H^3$ and dimension $d$ in $H^2$. Thus over $R_{T,a}$ a minimal
++free model is a map between two free modules of rank $d$ in
++degrees one and two.
++
++Pull $P$ back to this model along a homotopy equivalence and
++apply (2.4) on the chain level. Its degree-two against degree-one
++block is invertible by residual perfectness. Choose dual bases
++so this block is $(v,w)\mapsto v^t w^*$. The degree-one against
++degree-two block is then its negative adjoint. For degree-one
++vectors $x,y$, the chain identity for $P^-$ gives
++\[
++  (Mx)^t y^*=P^-(\partial x,y)=P^-(x,\partial y)
++                          =-x^t(My)^* .
++\]
++Hence $M^\dagger=-M$. Here and below the comparison is with
++the skew projection of the cochain pairing. This construction
++requires no choice of compatible strict trace representatives.
++
++\paragraph{Marked quotients.}
++For $B=A_a[G']$ let $L$ be the corresponding field.
++Shapiro in degree one restricts to the subgroup for $L$
++and takes the coefficient of the identity. Indeed with
++$\bar s$ the image of $s$ in $G'$, the element
++$w=\sum_\delta w_\delta[\delta]$ corresponds to the coinduced
++function $f_w(s)=s w_{\bar s}$. Right translation of the argument
++gives precisely the inverse twist on $W$. External multiplication
++by $[g]$ gives $s\mapsto t f_w(t^{-1}s)$ for a lift $t$ of $g$.
++If the restricted global class is $\sum_\delta c_\delta[\delta]$,
++its invariance under $t$ gives $c_{g^{-1}}=g c_1$, the identity
++coefficient after multiplication by $[g]$. This is the usual
++left action. Local Shapiro is the direct sum over places above
++each $v$ and respects the map to the ordinary quotient
++[N, \S\S 8.1, 8.6]. Since the local quotient has vanishing
++$H^0$, $H^1$ of the fibre embeds in global $H^1$, so this
++calculation also determines its action. By the local comparison,
++\[
++ H^1(\cS_S(W))\simeq\Sel_{p^a}(E/L)
++                      =\Sel_{p^\infty}(E/L)[p^a].
++\]
++For the last identification use the global absence of
++$p$-torsion and the Kummer sequences.
++
++Taking the identity coefficient of $P^-$ gives a perfect
++$A_a$-valued chain duality on the two-term model since
++$(z,z')\mapsto\operatorname{coeff}_{1}(z(z')^*)$ is the dot
++product in the group basis. The functor $\Hom_{A_a}(-,A_a)$ is exact
++on finite modules by identifying $A_a$ with
++$p^{-a}\Zp/\Zp$. Thus $H^2$ is the dual of $H^1$, with action
++$(g\lambda)(x)=\lambda(g^{-1}x)$ by sesquilinearity. This gives
++$\coker(M|_{G'})\simeq\X_L/p^a$ as a marked module. In particular
++at augmentation the matrix is alternating with cokernel
++$\X_\Q/p^a$. Alternating Smith form makes it exactly
++$D\bmod p^a$ by congruence. The change of basis lifts from
++$A_a$ to $R_{T,a}$ and the dual basis changes with it.
++
++\paragraph{Simultaneous choices.}
++Exhaust $\cP$ by increasing finite sets and increase $a$ to
++infinity along the same sequence. At each stage choose the
++paired minimal model for that set and precision only. Project
++the matrix, its bases and its comparison to every smaller
++set and lower precision using (2.5). By transitivity each
++finite diagram commutes in the homotopy category. At a fixed
++$(T,a)$ there are finitely many matrices and finitely many
++homotopy classes of comparisons to a fixed bounded free model,
++since the ring is finite. Diagonal extraction stabilizes them
++simultaneously. Equalities of matrices on projection are exact
++at every finite stage and hence in the limit. The comparison
++classes remain compatible after further coefficient change by
++the homotopy argument above. At every field quotient, the
++integral cokernel reduces to $\X_L/p^a$ at all $a$. The finite
++sets of isomorphisms have a compatible sequence by the same
++extraction, so completeness gives the integral assertion.
++\end{proof}
++
++\subsection{Reading a first variation in the old bases}\label{sec:variation}
++Let $B_\eps=B[\eps]/(\eps^2)$ with $\eps^*=-\eps$. Suppose
++a specialization of the paired model to $B_\eps$ has matrix
++$D_0+\eps B_1$ with $D_0$ the old matrix over $B$. Denote by
++$\beta$ the connecting map on the old complex for the coefficient
++sequence
++\[
++ 0\longrightarrow B\xrightarrow{\,z\mapsto\eps z\,}
++ B_\eps\xrightarrow{\,\eps\mapsto0\,}B\longrightarrow0,
++\]
++using the deformed Galois action on coefficients and its
++reduction on the end terms. Equivalently take the subcomplex
++of multiples of $\eps$ in the deformed complex and the quotient
++by it. This is exact termwise by freeness. A homotopy equivalence
++over $B_\eps$ induces a map of these short exact sequences,
++with the same reduced map on both ends. Thus $\beta$ commutes
++with the comparisons of Lemma \ref{lem:models}.
++
++\begin{lemma}\label{lem:read}
++If $D_0 e_i=D_0 e_h=0$, let $x_i,x_h$ be the corresponding
++degree-one classes. With $P$ the unprojected traced product
++and $T_{ih}=P(\beta x_i,x_h)$, one has
++\[
++          (B_1)_{hi}=P^-(\beta x_i,x_h)
++                    =\tfrac12(T_{ih}+T_{hi}^*).                \tag{2.6}
++\]
++\end{lemma}
+ \begin{proof}
+-We use the ordinary Selmer complex of [N, \S\S 3,6,8,9] and
+-the method of [MR, \S\S 6--7]. Put
+-$S=\{p,\infty\}\cup\{v:v\mid N\}\cup T$ and
+-$\mathcal V=T_pE\otimes_{\Zp}\Lambda_T(\theta_T^{-1})$.
+-Use the mapping fibre
+-\[
+- C_T=\operatorname{Fib}\left(
+- R\Gamma(G_{\Q,S},\mathcal V)
+- \longrightarrow R\Gamma(\Q_p,\mathcal V^-)\right)              \tag{2.1}
+-\]
+-where the superscript denotes the unramified ordinary quotient.
+-For $\ell\mid N\prod_{q\in T}q$ we have $E(\Q_\ell)[p]=0$ by (H3) or good reduction. This stays true over local $p$-extensions,
+-since a nonzero vector space in characteristic $p$ with an action of
+-a finite $p$-group has nonzero invariants. Local duality and the local
+-Euler characteristic formula give $H^i(\Q_\ell,E[p])=0$ in every
+-degree. The deformed local complexes vanish by derived reduction
+-and Nakayama. At a good prime in $T$ this uses the full
+-local complex, without assuming base change for inertia invariants.
+-At a forgotten good prime with unramified coefficients, the
+-unramified complex is also acyclic since Frobenius minus one is
+-invertible modulo the maximal ideal. The localization sequence
+-therefore identifies inflation from the smaller $S$ with a
+-quasi-isomorphism. The extra local term is the cone
+-of the map from the unramified to the full complex. The
+-identifications commute for nested sets. They preserve the
+-pairing by cup product functoriality and compatibility of the
+-compact support trace with enlargement of $S$. More explicitly, take the intermediate fibre for the smaller
+-global group with an extra map to the unramified complex at the
+-forgotten prime. Omission and inflation to the full complex are
+-quasi-isomorphisms for the old elliptic coefficients. For scalar
+-compact support the traces agree on the intermediate fibre,
+-since the unramified $H^2$ is zero and the trace is the sum of
+-the local invariants. At infinity use the modified local term,
+-acyclic at odd $p$.
+-
+-At $p$ the unramified quotient on $p$-power torsion has no invariants
+-by non-anomaly at every finite layer. The local $H^2$ of the
+-ordinary submodule vanishes by duality. In particular
+-$H^1$ of the discrete ordinary submodule is divisible by the
+-multiplication-by-$p$ sequence and the vanishing of
+-$H^2$ on the residual line. The ordinary subcomplex thus
+-realizes the Kummer condition, with no defect from unramified
+-invariants [N, Lemma 9.6.7.3]. The unramified $H^1$ on
+-the quotient is zero since Frobenius minus one is invertible.
+-These facts also identify the discrete local conditions in duality.
+-
+-At finite level this follows as well by taking inverse images
+-from $E[p^\infty]$. Both it and its ordinary quotient have zero
+-local invariants, so $H^1$ of their $p^a$-torsion injects into
+-the respective infinite-level $H^1$. The same comparison for
+-global Selmer groups uses the absence of global $p$-torsion.
+-
+-We work throughout at finite precision $a$, replacing $\Lambda_T$
+-by $R_a=(\Z/p^a)[H_T]$. Here is a direct justification of
+-perfectness and coefficient change (compare [N, \S\S 3,4,8]).
+-Each continuous cochain term is a filtered union of finite free
+-modules of locally constant maps, hence flat and therefore free
+-over the Artinian local ring $R_a$. The terms commute with finite
+-coefficient change. Split the residue complex in each degree
+-into boundaries, cohomology representatives and a complement of
+-the cycles. Lift bases of the last two parts, and use the
+-differentials of the lifted complements in the preceding degree
+-as lifts of the boundary bases. Together these are bases, even
+-in infinite rank. Indeed the lifted change of basis and its
+-lifted inverse compose in either order to the identity modulo
+-a nilpotent ideal of endomorphisms. The complements and their
+-images now give a contractible subcomplex split in each degree.
+-Its quotient is homotopy equivalent to the original complex,
+-with free ranks equal to the residual cohomology dimensions.
+-This equivalence survives every coefficient change.
+-
+-In the fibre
+-the residual $H^0$ vanishes by irreducibility, and the residual
+-$H^3$ vanishes since $H^2(\Q_p,E[p]^-)=0$ by local duality
+-and the nontrivial inertia action on $E[p]^+$. In particular the
+-minimal model has terms only in degrees $1,2$. Both ranks
+-are $d$ by residual duality and the Kummer comparison. In a
+-field specialization Shapiro with the inverse twist gives
+-the natural action on compact cohomology. Poitou--Tate duality
+-identifies $H^2$ with the dual of $\Sel_{p^a}(E/L)$, hence
+-with $\X_L/p^a$. No $p$-torsion point appears over such a field by the
+-same $p$-group argument.
+-
+-The Weil pairing, sesquilinear by applying $*$ in the second
+-variable, cup product and the compact support trace give a
+-degree-three pairing on this complex. The local conditions are
+-isotropic with complementary annihilators in the derived sense.
+-On the free representative take a chain map realizing the
+-pairing and replace it by half its difference with its graded
+-adjoint. This preserves its residual perfectness by ordinary
+-Poitou--Tate duality and skew symmetry of the Weil pairing.
+-In degrees two against one its matrix is therefore invertible.
+-Choose dual bases so that the pairing there is $v^t w^*$.
+-The chain identity $\langle dx,y\rangle=\langle x,dy\rangle$
+-for degree-one inputs now gives $M_T^\dagger=-M_T$. At
+-augmentation the matrix is alternating, so simultaneous dual
+-basis change gives $D\bmod p^a$ by alternating Smith
+-form, since the cokernel is $\X_\Q/p^a$.
+-We use the skew projection of the cup pairing throughout.
+-
+-For clarity, choose the presentations simultaneously by compactness.
+-Exhaust $\cP$ by increasing finite sets and increase $a$ to infinity. At each stage make a
+-single choice for the largest set, and project it together with
+-its paired identification to all subsets and smaller
+-precisions. At a fixed pair $(T,a)$ there are only finitely many
+-matrices and homotopy classes of comparisons to a fixed perfect
+-representative over $(\Z/p^a)[H_T]$. The comparison maps for
+-nested sets are the canonical derived maps just described.
+-A diagonal subsequence stabilizes all these choices. Its limits
+-give the desired simultaneous matrices and compatible finite
+-identifications. In particular these may be tensored further
+-to finite rings with involution. At a field quotient the degree
+-two cokernels agree with $\X_L$ modulo every $p^a$.
+-One may take a compatible sequence of isomorphisms by the same
+-finite-choice argument. Completeness gives the integral assertion.
++A constant lift of $e_i$ has differential $\eps B_1e_i$,
++so $\beta e_i$ is represented by $B_1e_i$ modulo $\im D_0$.
++The second cycle annihilates this ambiguity by the chain
++identity. This gives the first equality in the dual bases.
++For the second, use any traced chain representative of the
++unprojected product over $B_\eps$. For degree-one lifts
++$\widetilde x_i,\widetilde x_h$ the chain identity reads
++\[
++ P_\eps(\partial\widetilde x_i,\widetilde x_h)
++       =P_\eps(\widetilde x_i,\partial\widetilde x_h).
++\]
++Since the second argument is conjugate-linear, this is
++$\eps T_{ih}=-\eps P(x_i,\beta x_h)$. Interchanging $i,h$
++and applying (2.4) proves (2.6). The calculation needs only
++the two indicated cycles, even if other columns of $D_0$
++are nonzero.
+ \end{proof}
+-
+-For a square-zero deformation $R[\eps]/\eps^2$, $\eps^*=-\eps$,
+-suppose that the old matrix over $R$ is zero. If the new matrix
+-is $\eps B$, the connecting map in the coefficient sequence,
+-identified using $z\mapsto\eps z$, is $B$ in the old bases.
+-In particular $B^\dagger=B$. Pairing its image against the old
+-degree-one basis recovers $B$ up to transposition by the order
+-of indexing. This observation only uses the two free terms over
+-$R$. It applies even if $R$ is not Gorenstein.
+--- a/sha/refs.tex
++++ b/sha/refs.tex
+@@ -4,11 +4,13 @@
+ \small
+ \begin{description}[style=multiline,leftmargin=3.6em,labelwidth=3.2em,font=\sffamily\bfseries\color{accent},itemsep=6pt]
+ \item[{[Ba]}] A. Bartel, \href{https://arxiv.org/abs/1204.1166}{Elliptic curves with $p$-Selmer growth for all $p$}, especially (2.5) and \S4.
++\item[{[BKS]}] D. Burns, M. Kurihara and T. Sano, \href{https://arxiv.org/abs/2103.11535}{On derivatives of Kato's Euler system and the Mazur--Tate conjecture}.
+ \item[{[Ce]}] K. \v Cesnavi\v cius, \href{https://arxiv.org/abs/1703.02951}{The Manin constant in the semistable case}.
+ \item[{[CS]}] P. L. Clark and S. Sharif,
+ \href{https://arxiv.org/abs/0811.3019}{Period, index and potential $\Sha$}, Theorem 3.
+ \item[{[Gr]}] P. Graham, \href{https://hexagonmath.org/pdf/2612.00109v2}{The $p$-primary Tate--Shafarevich groups of elliptic curves in cyclic extensions and their invariant parts}, preprint, December 2026.
+ \item[{[KP]}] D. Keliher and S. W. Park, \href{https://arxiv.org/abs/2607.01126}{Distribution of Selmer ranks in prime cyclic extensions}, preprint, 2026.
++\item[{[KN]}] D. Kriz and A. C. Nordentoft, \href{https://arxiv.org/abs/2310.20678}{Horizontal $p$-adic $L$-functions}.
+ \item[{[Ma]}] B. Mazur, \href{https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf}{Rational isogenies of prime degree}, Invent. Math. 44 (1978), 129--162.
+ \item[{[MR]}] B. Mazur and K. Rubin, \href{https://doi.org/10.1016/j.aim.2005.05.024}{Organizing the arithmetic of elliptic curves}, Adv. Math. 198 (2005), 504--546.
+ \item[{[N]}] J. Nekov\'a\v r, \href{https://www.numdam.org/item/AST_2006__310__R1_0/}{Selmer complexes}, Ast\'erisque 310 (2006).

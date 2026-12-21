@@ -1,0 +1,231 @@
+\section{Rank equality for almost all curves in iterated density}
+\label{sec:iterated}
+
+We now let the curve vary as well. The field variable is still
+ordered by absolute discriminant. The order of limits is important.
+Let $\mathcal E(H)$ be the set of nonsingular short integral equations
+\[
+ E_{a,b}: y^2=x^3+ax+b,\qquad |a|\le H^2,\quad |b|\le H^3,
+\]
+with no prime $q$ such that $q^4\mid a$ and $q^6\mid b$.
+This takes one representative per $\mathbb Q$-isomorphism class
+in the indicated height convention. Let $\mathcal D(X)$ be the
+dihedral quartics of Section~\ref{sec:dihedral} up to bound $X$.
+For $E$ fixed and $j=0,1$ put
+\[
+ P_j(E,X)=\frac{\#\{L\in\mathcal D(X):
+     g(L)=\operatorname{ord}_{s=1}R_{L/F}(s)=j\}}{\#\mathcal D(X)} .
+\]
+
+\begin{theorem}[Iterated density, conditional on the rank-one input]
+\label{thm:iterated}
+Use Hypothesis R, the rank-one implication of Bansal--Jha--Pal--Venkat,
+Theorem 1.3, as specified in Section~\ref{sec:varying}, and assume
+Tate--Shafarevich finiteness for $E/L$. For each $\epsilon>0$
+the proportion of $E\in\mathcal E(H)$ satisfying
+\begin{equation}\label{eq:double}
+ \limsup_{X\to\infty}
+       \max_{j\in\{0,1\}} |P_j(E,X)-1/2|<\epsilon
+\end{equation}
+tends to one as $H\to\infty$. Consequently, if the rational
+rank theorem of December 19 is used as well, for a proportion
+tending to one of these curves the lower density of fields with
+\[
+       \operatorname{rank}E(L)=\operatorname{ord}_{s=1}L(E/L,s)
+\]
+exceeds $1-\epsilon$. This assertion requires no ERH.
+
+Without the rank-one input, the conclusion \eqref{eq:double}
+still holds with $P_j$ replaced by the frequencies of $g(L)=j$
+alone, and also for $P_0$ alone. The frequencies of $g_2(L)=j$
+satisfy it without either the rank-one or the finiteness input.
+\end{theorem}
+
+In particular, the conditional relative rank result compares the
+multiplicity of the faithful two-dimensional representation with
+the exact analytic order on a set of iterated density one. No
+uniform threshold for $X$ as a function of $H$ is asserted.
+
+\subsection{Supplying many useful primes}
+
+\begin{lemma}\label{lem:many-primes}
+Fix finitely many quadratic fields $F$ and an integer $m>0$.
+For a proportion tending to one of $E\in\mathcal E(H)$, the following
+hold simultaneously for each $F$.
+\begin{enumerate}
+\item $\operatorname{Gal}(F(E[2])/F)=S_3$.
+\item There are at least $m$ primes $p$ satisfying the hypotheses
+on $E,p$ in Lemma~\ref{lem:dihedral-mml}. They can be taken inert
+in $F$ if it is real and split in $F$ if it is imaginary.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Work first in the whole box. Removing singular pairs and then
+restricting to the minimality condition preserves density-one
+statements. Indeed the latter set has positive lower density.
+For example restrict to squarefree nonzero $a$, which occurs
+with positive density, and discard the $O(H^2)$ singular pairs.
+
+The number of reducible cubics in the box is $O(H^3)$, since an
+integer root is $O(H)$ and determines $b$ once $a$ is fixed.
+A prime in (2) is unramified in $F$.
+The valuation of the cubic discriminant at a prime over any of our
+selected primes will be one. It is therefore a nonsquare in $F$,
+giving (1) for every irreducible cubic in question.
+
+For a fixed $F$, take the indicated splitting type in the range
+\[
+              (\log H)^2<p\le H^{1/20}.
+\]
+Modulo $p$, the nonsingular points of the discriminant locus
+$4a^3+27b^2=0$ are $(-3t^2,2t^3)$ with $t\ne0$. There are $p-1$
+of them. Here nonsingular refers to the locus in the parameter
+plane. Each has $p^2-p$ lifts modulo $p^2$ at which the discriminant
+has valuation exactly one. This event has probability
+$\beta_p=(p-1)^2/p^3$ on the residue box. It gives multiplicative
+reduction since $c_4=-48a$ is a unit.
+
+For any set of residue pairs modulo $n$, its box probability
+differs from its uniform probability by $O(n/H^2)$ for $n\le H^2$,
+by counting each coordinate separately. Apply this with $n=p^2$
+and $n=p^2q^2$ for two distinct primes in the range. Even the sum
+of these errors over all pairs is $O(H^{6/20-2})$. Thus the mean
+of the number of successes is $\sum_p\beta_p+o(1)$ and its
+variance is at most $\sum_p\beta_p+o(1)$ by the Chinese remainder
+theorem. The mean tends to infinity by the prime number theorem
+for the fixed quadratic character and partial summation.
+Chebyshev's inequality gives at least $m$ successes with probability
+tending to one.
+
+Every such prime exceeds $163$ for large $H$, so $E[p]$ is
+irreducible by
+\href{https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf}{Mazur,
+\emph{Rational isogenies of prime degree}}, Theorem 1.
+For every rational prime $q$ with $v_q(j(E))<0$, the integer
+$-v_q(j(E))$ is at most the valuation of the nonzero integral
+discriminant of the equation, hence $O(\log H)$. This is smaller
+than $p$. Thus \eqref{eq:dihedral-tate} holds. A finite union
+bound finishes the proof.
+\end{proof}
+
+\subsection{Taking the limits}
+
+\begin{proof}[Proof of Theorem~\ref{thm:iterated}]
+Choose a small $\delta>0$ and first retain a finite set of $F$
+whose total weight $\sum_F\alpha_F/A$ exceeds $1-\delta$.
+Take $m$ so large that $(2/3)^m<\delta$ and $2^{-m}<\delta$.
+Apply Lemma~\ref{lem:many-primes}, and now \emph{fix} any good
+curve from that lemma. All prime sets are fixed while $X$ grows.
+
+For real $F$, at each of the $m$ inert primes ask that $\chi_v=1$.
+This has probability $p^2/(2(p^2+1))>1/3$. If it holds, the
+rank-one converse applies to $B_\chi/F$ by
+Lemma~\ref{lem:dihedral-mml}, exactly as in
+Corollary~\ref{cor:eleven-inert}. For imaginary $F$, at each
+chosen split prime ask for the two opposite unramified characters
+of Theorem~\ref{thm:varying-rank}. The norm is automatically
+positive, so the probability is $(p/(p+1))^2/2>1/3$. Here
+the rank-one input applies after switching the inducing field.
+The two constructions use only the finiteness over $L$, by
+restriction and the isogeny in that theorem. For each fixed $F$
+the events are independent in the limit by
+Lemma~\ref{lem:quad-count}. Failure at every prime has limiting
+probability at most $(2/3)^m$.
+
+By Lemma~\ref{lem:quad-twists}, for this $F$ the Selmer increment
+is zero or one outside a set of density zero. Each frequency
+differs from $1/2$ by at most $\delta$. For real $F$ this follows
+from the free real places. For imaginary $F$ the $m$ split
+multiplicative primes each contribute $(p+1)^{-2}$ to the
+product in the proof of Theorem~\ref{thm:d4-all}, and all other
+factors have modulus at most one. This calculation is local, so
+additive reduction elsewhere is allowed. Under finiteness the
+rank increments have the same frequencies. The central-value
+test gives exact order at every rank-zero member. The good local
+events give exact order at every rank-one member they cover,
+regardless of correlations between root numbers and local events.
+
+For each retained $F$, the limsup error for either cell in
+\eqref{eq:double} is therefore at most $2\delta$. The omitted
+fields cost at most $\delta$ by Lemma~\ref{lem:quad-count}.
+Taking $6\delta<\epsilon$ proves all the relative assertions.
+Finally the rational theorem applied to $E$ and the quadratic
+twist belonging to $F$ identifies the order of $L(E/F,s)$ with
+$\operatorname{rank}E(F)$. Adding the relative order proves
+the stated absolute comparison.
+\end{proof}
+
+\subsection{A quantitative form}
+
+One can obtain a rate for the outer average without an error term
+uniform in $E$ in the field variable.
+\begin{proposition}\label{prop:rate}
+Under the hypotheses of Theorem~\ref{thm:iterated} for the relative
+comparison, including Hypothesis R, for every $\epsilon>0$,
+\[
+ \frac{1}{\#\mathcal E(H)}
+  \sum_{E\in\mathcal E(H)}\limsup_{X\to\infty}
+       \max_{j=0,1}|P_j(E,X)-1/2|
+       \ll_\epsilon(\log H)^{-1/4+\epsilon}.
+\]
+\end{proposition}
+\begin{proof}
+Write $u=\log\log H$, $K=2\lceil2u\rceil$ and fix
+$0<\gamma<\min(1/2,2\epsilon)$. Truncate the quadratic fields at
+$\Delta_F\le\log H$. By Lemma~\ref{lem:quad-count} the discarded
+mass is $O((1+u)^2/\sqrt{\log H})$. For each retained field take
+the prescribed splitting type in the prime range
+\[
+        \exp((\log H)^\gamma)<p\le H^{1/(4K)}.
+\]
+Let $I_p$ indicate the discriminant event in
+Lemma~\ref{lem:many-primes} and set $q_p=p^2/(2(p^2+1))$ for
+real $F$, $q_p=p^2/(2(p+1)^2)$ for imaginary $F$.
+For an irreducible cubic, the fixed-$F$ limsup discrepancy is bounded
+by
+\[
+              \prod_p(1-q_p I_p)+O(\exp(-(\log H)^\gamma)).
+\]
+Indeed if none succeeds on the curve side the product is one.
+Otherwise one prime gives the full $S_3$ image over $F$ and bounds
+the sign bias, and the product bounds the probability that the
+field conditions fail at all available primes.
+
+We bound the box average of the product, including all pairs for
+this nonnegative quantity. By the Siegel--Walfisz theorem and partial
+summation, uniformly in these $F$,
+\[
+      \mu=\sum_p q_p\beta_p
+          =\frac{1-\gamma}{4}u+O_\gamma(\log(2u)).
+\]
+In fact the conductor $\Delta_F$ is at most $(\log t)^{1/\gamma}$
+throughout the prime range, the splitting indicator is
+$(1\pm\chi_F(p))/2$, and $q_p\beta_p=1/(2p)+O(p^{-2})$.
+Here $\chi_F$ is the quadratic Dirichlet character of $F$.
+The usual prime number theorem and Siegel--Walfisz for that
+nonprincipal character give the asserted harmonic sums.
+
+Use the upper Bonferroni truncation through even degree $K$.
+This applies to factors in $[0,1]$ by introducing independent
+Bernoulli variables of probabilities $q_p$ before taking the box
+average. Each term involves modulus at most $H^{1/2}$, so its
+error from the uniform product is $O(H^{-3/2})$. There are
+$O((K+1)H^{1/4})$ terms. The truncated independent sum exceeds
+$\prod_p(1-q_p\beta_p)$ by at most the elementary symmetric term
+of degree $K+1$, bounded by
+$(e\mu/(K+1))^{K+1}=O(\exp(-2u))$ for large $H$.
+Thus the product average is $O(e^{-\mu}+e^{-2u})$.
+Restriction to minimal pairs costs a bounded factor, and reducible
+cubics contribute $O(H^{-2})$. Summing with the weights
+$\alpha_F/A$ and adding the tail proves the bound. Its constant
+need not be effective.
+\end{proof}
+
+For fixed $E$, a positive-density exceptional set may still remain.
+For example, take a real quadratic field in which every multiplicative
+prime of $E$ splits and require all primes above them to split in
+$L/F$. Neither realization then supplies an inert multiplicative
+prime. The real places are still free, so half of this locally
+specified family has rank increment one under the hypotheses of
+Theorem~\ref{thm:dihedral}. The proof above makes the mass missed
+by the available primes small as the curve varies.

@@ -1,0 +1,201 @@
+\section{Independent criteria for positive rank growth}
+\label{sec:cubic-ordinary}
+
+Here $E/\mathbb Q$ is an elliptic curve and $K/\mathbb Q$ is cyclic cubic. This section is independent of the comparison proposed later. Let $\chi$ be either nontrivial character of
+$C=\operatorname{Gal}(K/\mathbb Q)$, regarded also as a primitive
+Dirichlet character. Put
+\[
+ m=\dim_{\mathbb C}(E(K)\otimes_{\mathbb Z}\mathbb C)^\chi,\qquad
+ a=\operatorname{ord}_{s=1} L(E,\chi,s).
+\]
+The superscript denotes an eigenspace. Complex conjugation gives the
+same two numbers for $\bar\chi$. Thus the algebraic and analytic rank
+increments are $2m$ and $2a$, respectively. We use primitive twists,
+including at common primes of the conductors.
+
+\begin{proposition}\label{prop:cubic-positive}
+For all $E/\mathbb Q$ and cyclic cubic $K/\mathbb Q$, $m>0$ implies
+$a>0$. Assume in addition that the Tate--Shafarevich group of $E/K$ is
+finite. Then
+\[
+                         m>0\quad\Longleftrightarrow\quad a>0
+\]
+in each of the following cases.
+\begin{enumerate}
+\item $E$ has complex multiplication.
+\item $\operatorname{rank} E(\mathbb Q)=0$.
+\item $E$ has good ordinary reduction at $3$, $E[3]$ is absolutely
+irreducible, and either $K=\mathbb Q(\zeta_9)^+$ or both cyclotomic
+$\mu$-invariants of $f_E$ vanish at $3$. Here the invariants are the
+algebraic and analytic ones of Emerton--Pollack--Weston,
+\emph{Variation of Iwasawa invariants in Hida families},
+Section 5.1, with $i=0$ and the ordinary stabilization of the newform
+of $E$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first assertion is the contrapositive of Kato,
+\emph{$p$-adic Hodge theory and values of zeta functions of modular
+forms}, Ast\'erisque 295 (2004), Corollary 14.3(2), p.~235. See also
+Fearnley--Kisilevsky--Kuwata, arXiv:0711.1771, p.~3. Any extra Euler
+factors suppressed in a Dirichlet series twist are nonzero at $1$.
+Indeed the inverse roots at a prime $q$ have absolute value at most
+$\sqrt q$.
+
+For the converse in case (1), assume $m=0$. Finiteness and the Kummer
+sequence give
+\[
+ H^1_f(K,V_p E)= E(K)\otimes_{\mathbb Z}\mathbb Q_p,
+ \qquad V_p E=T_p E\otimes_{\mathbb Z_p}\mathbb Q_p.
+\]
+Extend coefficients to include the character values. By restriction
+and Shapiro's lemma the Bloch--Kato groups over $\mathbb Q$ of the two
+central twists $V_p E\otimes\chi^{\pm1}$ are the two nontrivial
+eigenspaces on the left, in inverse order. The finite local conditions
+are compatible with this decomposition by restriction and corestriction.
+Both groups therefore vanish. Both primitive twists of $f_E$ are CM
+newforms of weight two, so Burungale--Tian, arXiv:2506.03465,
+Theorem 3.1, gives nonvanishing at $1$ for each. Their theorem allows
+nontrivial nebentypus.
+
+We may now suppose that $E$ is non-CM. In case (2) use cyclic base
+change to $K$. The base change of $f_E$ is cuspidal, since a self-twist
+by a nontrivial cubic character would change the central character. It
+has trivial central character and parallel weight two. Choose a
+sufficiently large good prime $p$ splitting completely in
+$K\mathbb Q(E[5])$. Such primes exist by Chebotarev and satisfy
+$a_p(E)\equiv 2\bmod 5$. For $p>5$, Hasse's bound then gives
+ordinarity. Serre's open image theorem gives
+$\operatorname{Gal}(\mathbb Q(E[p])/\mathbb Q)=
+\operatorname{GL}_2(\mathbb F_p)$ for all sufficiently large $p$.
+As $K/\mathbb Q$ is abelian, the image over $K$ contains
+$\operatorname{SL}_2(\mathbb F_p)$. In particular the required
+residual irreducibility holds.
+
+If $a>0$, Artin formalism gives $L(E/K,1)=0$. Apply Wan,
+\emph{The Iwasawa main conjecture for Hilbert modular forms},
+Forum Math.\ Sigma 3 (2015), e18, Theorem 102, pp.~89--90.
+Its conjectural hypothesis is discharged in weight two and its
+condition (iii) concerns even degree. The resulting infinite
+$p$-primary Selmer group over $K$ forces positive rank by finiteness
+of the Tate--Shafarevich group. Since the rational rank is zero, this
+gives $m>0$.
+
+For case (3) write $\chi=\eta\delta$ where $\eta$ has conductor
+prime to $3$ and $\delta$ has $3$-power conductor. Both have order
+dividing three. In particular $\delta$ factors through
+$\Gamma=\operatorname{Gal}(\mathbb Q_\infty/\mathbb Q)$ for the
+cyclotomic $\mathbb Z_3$-extension. Put $H=\overline{\mathbb Q}^{\ker\eta}$,
+using the Galois character attached to $\eta$. Then $H$ is
+unramified at $3$, and
+$\operatorname{Gal}(H\mathbb Q_\infty/\mathbb Q)=
+\operatorname{Gal}(H/\mathbb Q)\times\Gamma$.
+The primitive newform $g$ of $f_E\otimes\eta$ has good ordinary
+reduction at $3$, with unit root $\alpha_g=\eta(3)\alpha_{f_E}$.
+
+We give the details of the main conjecture input to account for the
+two parts of the character. Write $\mathcal O$ for the integers of a
+finite extension of $\mathbb Q_3$ containing all the coefficients
+and character values in question. Work in
+$R=\mathcal O[[\Gamma]][1/3]$. Yan--Zhu, arXiv:2412.20078,
+Theorem 5.2, gives equality of the ordinary cyclotomic characteristic
+and analytic ideals over $R$ for $f_E$. Their hypotheses here are
+$p>2$, good ordinary reduction, non-CM and residual irreducibility.
+Changing the period by a nonzero scalar leaves the ideal over $R$
+unchanged. The ordinary Selmer group agrees with the classical one
+in this good ordinary setting over the cyclotomic tower
+(Kato, Proposition 17.2 and Section 17.3). Thus the algebraic and
+analytic $\lambda$-invariants of $f_E$ agree. If $\eta=1$, this already
+gives the desired main conjecture input for $g$, without any
+$\mu$-hypothesis.
+
+If $\eta\ne1$, use the two $\mu$-hypotheses in (3). The reductions of
+$\eta$ and $\eta^{-1}$ modulo the maximal ideal of $\mathcal O$ are
+trivial. The residual ordinary characters at $3$ are distinguished
+since their restrictions to inertia are trivial and the mod-$3$
+cyclotomic character. Therefore the ordinary stabilizations of $f_E$,
+$g$ and the conjugate newform $\bar g$ belong to the same family in
+the sense of Emerton--Pollack--Weston, Section 1. Their definition
+permits changes of tame level and of irreducible component. Their
+Theorem 5.1.3 with $i=0$ now gives equality of the two
+$\lambda$-invariants for each twist.
+
+For clarity we spell out why this suffices with Kato's conventions.
+For a good ordinary form $h$ of weight two let $P_h$ be Kato's
+ordinary $p$-adic $L$-function in the variable
+$\kappa\xi$ with $\kappa$ the cyclotomic character and $\xi$ a
+character of $\Gamma$. Let $X_h$ be the dual of the cyclotomic
+Selmer group for $V(h)(1)$ in his cohomological convention, with the
+same centering. In Section 17.3 of Kato the dual already includes
+the twist by $\kappa$, which is removed by this change of variable.
+Taking the trivial finite branch after recentering amounts to descent
+from the full cyclotomic tower to $\mathbb Q_\infty$, of index two.
+Kato, Theorem 17.4(1)--(2), gives torsion and
+\[
+ \operatorname{length}_{R_{\mathfrak q}}(X_{h,\mathfrak q})
+ \ \le\ \operatorname{ord}_{\mathfrak q}(P_h)
+\]
+for every height-one prime $\mathfrak q$ of $R$, where the modules
+are extended to $R$. The sum of either side weighted by the degrees
+of the corresponding distinguished polynomials gives the associated
+$\lambda$-invariant by Weierstrass preparation. In the convention of Emerton--Pollack--Weston (EPW) these are
+\[
+ \lambda(X_h)=\lambda^{\rm alg}_{\rm EPW}(\bar h,1),
+ \qquad\lambda(P_h)=\lambda^{\rm an}_{\rm EPW}(h,1).
+\]
+Kato, (14.10.1)--(14.10.3), uses geometric Frobenius while
+EPW, Section 4.1, uses arithmetic Frobenius. The two representations
+for $g,\bar g$ after centering are $V_3 E\otimes\eta^{-1}$ and
+$V_3 E\otimes\eta$. At $3$ the difference between testing on
+inertia and on the decomposition group vanishes. The ordinary
+unramified quotient $A''$ is divisible and the eigenvalue of
+Frobenius is different from one, so
+$H^1_{\rm ur}(A'')=A''/(\mathrm{Fr}-1)A''=0$.
+Away from $3$ the residue Galois group in the cyclotomic tower
+has $3$-cohomological dimension zero. On the analytic side
+Kato, Theorem 16.2, and EPW, Sections 3.2 and 3.4, give the same
+ordinary interpolation formula up to periods and possible inversion
+of the cyclotomic variable, which preserves $\lambda$.
+Summing over the distinct
+forms in $\{g,\bar g\}$ thus gives equality of the weighted totals.
+All differences are nonnegative, so equality holds term by term
+in Kato's inequality.
+
+At $\xi=\delta^{-1}$, Kato, Theorem 16.2 with $r=1$, gives
+\[
+ P_g(\delta^{-1})=0
+ \quad\Longleftrightarrow\quad L(E,\eta\delta,1)=0.
+\]
+The Gauss factor for nontrivial $\delta$ is nonzero. For trivial
+$\delta$ the two interpolation factors are nonzero because
+$|\alpha_g|_{\mathbb C}=\sqrt3$ and the nebentypus at $3$ has
+modulus one. With $\gamma$ a topological generator of $\Gamma$,
+localize at $\mathfrak q=(\gamma-\delta^{-1}(\gamma))$.
+Equality in Kato's inequality and Nakayama's lemma identify
+vanishing with a nonzero specialization
+$X_g/\mathfrak q X_g$ over $\operatorname{Frac}(\mathcal O)$.
+
+To see its dimension, take a finite layer $\mathbb Q_n$ through which
+$\delta$ factors, and put $D=H\mathbb Q_n$. Restriction to
+$H\mathbb Q_\infty$ identifies the Selmer group for
+$V(g)(1)=V_3 E\otimes\eta^{-1}$ with the $\eta$-part for $E$
+after rationalizing duals. Indeed the restriction and corestriction
+composites are degree and norm, and the same maps preserve the local
+conditions. Duality reverses characters. Ordinary control for $E$
+over $H$ (Greenberg, \emph{Iwasawa theory for elliptic curves},
+arXiv:math/9809206, Theorem 1.2) identifies the specialization above
+with the dual of the $\eta\delta$-part at $D$, up to finite groups
+killed by inverting $3$. The character $\eta\delta$ factors through
+$K$, so by the same restriction and norm argument this part descends
+to $K$. Kummer and the assumed finiteness over $K$ give dimension
+$m$. This proves the claim also for mixed conductor.
+\end{proof}
+
+The criterion concerns the presence of a zero. In the last argument
+the dimension of a specialization can be strictly smaller than the
+length at the corresponding prime, as for a module $R/(T^2)$ at
+$T=\gamma-1$. Furthermore interpolation at a finite character
+determines a complex value without determining its first nonzero
+complex derivative. The criterion alone therefore leaves the equality
+$m=a$ open when both are positive.

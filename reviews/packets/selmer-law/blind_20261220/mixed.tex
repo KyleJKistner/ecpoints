@@ -1,0 +1,186 @@
+\section{Prescribing mixed coefficients}\label{sec:mixed}
+Fix $1\le b\le n$, put $A=\Z/p^b$ and take primes in $\cP_n$.
+A marking at $\ell$ is a choice of generator of $H_\ell$.
+It defines a character $\chi_\ell:G_\Q\to A$ sending the
+generator to $1$. For marked primes $T$ define the ring
+\[
+ P_T=A[t_\ell:\ell\in T]/(t_\ell^2:\ell\in T),
+ \qquad t_\ell^*=-t_\ell .
+\]
+Evaluate $M_T$ by sending each generator to $1+t_\ell$.
+This is well-defined as $p^n A=0$. Write $t_J=\prod_{\ell\in J}t_\ell$.
+
+\begin{lemma}[Simultaneous prescription]\label{lem:mixed}
+Assume (1.1). Fix $j\ge1$, a list of $s$ positions and matrices $B_J$ over $A$
+for all $j$-element sets of positions, with
+$B_J^t=(-1)^{j+1}B_J$. There exist distinct marked primes
+in these positions with
+\[
+ M_T\equiv\sum_{|J|=j}B_Jt_J\pmod{(t_\ell:\ell\in T)^{j+1}}
+ \quad\text{in }\Mat_d(P_T).                                  \tag{3.1}
+\]
+At every prefix satisfying (3.1) on its positions, permissible
+next primes contain a Chebotarev set of positive density, allowing
+the new marking to be chosen. Finite exclusions are harmless.
+\end{lemma}
+
+\begin{proof}
+The constant term vanishes by (1.1). Suppose a prefix $T$ has
+been chosen and set
+\[
+ R=P_T/(t_\ell:\ell\in T)^j,\qquad
+ W=E[p^b]\otimes_A R(\theta^{-1}),\qquad
+ \theta(g)=\prod_{\ell\in T}(1+t_\ell\chi_\ell(g)).
+\]
+The old differential over $R$ vanishes, so $H^1(C_R)$ is free
+of rank $d$ in the chosen basis, reducing to a basis of
+$\Sel_p(E/\Q)$. Here $C_R$ denotes (2.1) after coefficient
+change. For a new prime $q$ use $t_q=\eps$ and the twist
+$(1-\eps\chi_q)$ of $W$. It suffices to realize
+\[
+ M_{T\cup\{q\}}\big|_{R[\eps]/(\eps^2)}=\eps B,\qquad
+ B=\sum_{|J|=j-1}B_{J\cup\{q\}}t_J.                              \tag{3.2}
+\]
+Indeed, specialization to $\eps=0$ gives the old terms
+unchanged. The desired $B$ is Hermitian. We show that \emph{every}
+Hermitian $B$ over $R$ can be realized. The old basis and the
+old cochains below are fixed before $q$ is chosen.
+
+\subsection*{Cochains with the old twist}
+Use $[\ ,\ ]:W\times W\to R(1)$ induced by Weil, linear in the
+first argument and $*$-linear in the second. The twists cancel.
+The action on $R(1)$ is just cyclotomic. Choose cocycles $x_i$
+representing the old basis on $G_{\Q,S}$. They may be taken to
+have values in $W^+$ at $p$ by subtracting a global coboundary
+lifting a local primitive in $W^-$. At the other finite
+$v\in S$ write $x_i|_v=du_{iv}$ uniquely by acyclicity. These
+choices represent the classes in the fibre because the relevant
+local $H^0$ groups vanish.
+
+The cup $x_i\cup x_h$ vanishes locally in cohomology and even
+as a cochain at $p$ by isotropy. Choose one-cochains $b_{ih}$ with
+\[
+                  db_{ih}=x_i\cup x_h .                        \tag{3.3}
+\]
+Indeed $R$ is free over $A$, and $H^2(G_{\Q,S},A(1))$ injects
+into the local Brauer groups by Poitou--Tate. The dual kernel
+consists of constant $\Z/p^b$-valued characters unramified
+outside $S$ and trivial at $S$, hence everywhere unramified over
+$\Q$. We may arrange
+\[
+ b_{hi}(g)^*=b_{ih}(g)+[x_i(g),x_h(g)] .
+\]
+The differential of the added function is
+$(x_h\cup x_i)^*-x_i\cup x_h$. On the diagonal average the two
+choices using $2^{-1}$. At $v\ne p$ finite in $S$ corrected
+local cocycles $c_{ih}=b_{ih}-u_{iv}\cup x_h$ satisfy
+$c_{hi}^*-c_{ih}=d[u_{iv},u_{hv}]$. At
+$p$ use just $b_{ih}$. Make all their Kummer valuations zero
+by subtracting Hermitian matrices of global Kummer cocycles of
+the finite primes in $S$, with coefficients in $R$. These primes
+correct the valuations independently.
+
+\subsection*{Evaluation of the connecting map}
+Let $\sigma$ be arithmetic Frobenius at $q\in\cP_n\setminus T$
+and let $L_\sigma$ be its old action on $W$. Put
+\[
+ u_{iq}=(L_\sigma-1)^{-1}x_i(\sigma),\qquad
+ Z_{ih}(\sigma)=b_{ih}(\sigma)-[u_{iq},x_h(\sigma)].
+                                                               \tag{3.4}
+\]
+The inverse exists by reduction. These are the values on $\sigma$
+of the corrected unramified cocycles at $q$. The matrix is
+Hermitian since $\sigma$ acts trivially on $R(1)$.
+
+In the old basis the connecting pairing on $x_i,x_h$, up to a
+common sign, is
+\[
+ \inv_q\big(\chi_q\cup (b_{ih}|_q-u_{iq}\cup x_h)\big).         \tag{3.5}
+\]
+To verify the formula, enlarge $S$ by $q$ and inflate the old
+cochains. Use the mapping fibre convention with differential
+$(dc,\mathrm{res}\,c-dh)$ on a compact support pair $(c,h)$.
+Lift by constant coefficients. The first variation of the group
+differential on $c$ is $-\chi_q\cup c$. The connecting cochain
+has global component $-\chi_q\cup x_i$ and local homotopies
+$\chi_q\cup u_{iv}$ away from $p$ at the indicated finite
+places. At $p$ its restriction is positive with zero homotopy.
+Cup with $x_h$ gives compact support components
+\[
+ -\chi_q\cup x_i\cup x_h,\qquad
+ \chi_q\cup u_{iv}\cup x_h\quad(v\ne p),\qquad 0\quad(v=p).
+\]
+Indeed one uses the first homotopy against the second restriction
+and the first local condition against the second homotopy. The
+latter term vanishes. Subtract the coboundary of
+$(\chi_q\cup b_{ih},0)$ and use (3.3). Only the local invariants
+remain. At the old places they vanish by the choice of valuations
+since $\chi_q$ is unramified there. This proves (3.5) for the
+cup product. The skew projection of the chain pairing gives the
+Hermitian projection of this connecting pairing, since moving
+the differential across degree one gives equality and
+$\eps^*=-\eps$. Thus (3.5) is unchanged by the projection.
+
+Evaluation on Frobenius identifies unramified classes of $A(1)$
+at $q$ with $A(1)$. These are the unit Kummer classes. On units
+modulo $p^b$-th powers the character $\chi_q$ is an isomorphism
+to $A$. Consequently (3.5) applies to (3.4) the scalar extension
+of an isomorphism $A(1)\to A$, and every such isomorphism is
+obtained by varying the new marking. This uses only local
+reciprocity. In particular the same identification can be
+prescribed at every new prime after choosing a place above it.
+
+\subsection*{All Hermitian translations}
+Take a finite quotient of $G_{\Q,S}$ through which the actions
+on $E[p^b]$, $\mu_{p^n}$, the old characters and the continuous
+cochains $x_i,b_{ih}$ factor. Let $U_0$ be the kernel of the
+actions and characters in this quotient. The joint map
+\[
+                    x:U_0\longrightarrow W^d
+\]
+is an additive homomorphism. Its image is an $R$-submodule.
+Indeed conjugation acts through the old action on $W$. At each
+old prime inertia has an element acting by $1-t_\ell$ alone,
+so the image is stable under multiplication by $t_\ell$.
+It is automatically stable under $A$.
+
+Modulo the maximal ideal its image is all of $E[p]^d$. For if
+proper, simplicity and the scalar endomorphism ring of $E[p]$
+give a nonzero $\Fp$-linear combination of coordinates vanishing
+on $U_0$. The corresponding residual class inflates from the
+joint action and character group. This group has a central
+element acting by $-1$. Lift $-I$ on $E[p]$ and raise the lift
+to a sufficiently large $p$-power. The kernel of reduction is a
+$p$-group since the cyclotomic coordinate modulo $p$ is the
+determinant. Thus the new lift has order two and equals $-I$
+on $E[p^b]$ since its difference from $I$ is invertible. Its
+other coordinates are trivial. The central element kills $H^1$
+by Sah's lemma, contradicting residual independence. Nakayama
+now proves surjectivity of $x$ over $R$.
+
+For $u,v\in U_0$ let $X=x(u),Y=x(v)$. Equation (3.3) gives
+$b_{ih}(uv)=b_{ih}(u)+b_{ih}(v)-[X_i,Y_h]$. Consequently
+\[
+ b_{ih}(uvu^{-1}v^{-1})=-[X_i,Y_h]-[X_h,Y_i]^* .
+\]
+All the $x_i$ vanish on commutators. By choosing $X,Y$ supported
+in single coordinates we obtain all elementary Hermitian
+translations, including the diagonal since $2$ is a unit.
+These values add on products of commutators.
+
+Choose $\sigma$ above the central element just constructed and
+multiply it on the left by such a product. The action and all
+$x_i(\sigma)$ stay fixed, while (3.4) shifts by any desired
+Hermitian matrix over $R(1)$. The theorem of Chebotarev supplies
+a positive density of primes with this conjugacy class. Choose
+a place giving the specified element itself. Equivalently,
+under conjugation by $\tau$ the primitive becomes
+$L_\tau u_{iq}-x_i(\tau)$ and substitution in (3.3)--(3.4)
+gives $Z(\tau\sigma\tau^{-1})=\tau Z(\sigma)$, as $\sigma$
+acts trivially on $R(1)$. The scalar is absorbed by the marking. The cyclotomic
+coordinate and $-I$ ensure $q\in\cP_n$, and a marking realizes
+the chosen scalar identification in (3.5). The connecting map
+is the coefficient in (3.2) by Lemma \ref{lem:models}, up to
+the fixed transpose and sign, which are bijective on Hermitian
+matrices. This proves the induction.
+\end{proof}

@@ -1,0 +1,222 @@
+\section{An asymptotic for each fixed central valuation}
+\label{sec:valcount}
+
+We now count \emph{all} primitive characters of a fixed
+prime-power order, ordered by conductor. In particular no
+splitting at the bad primes or at $\ell$ is imposed. The result
+concerns each fixed finite valuation individually. It does not
+give a uniform estimate as the valuation tends to infinity.
+
+Keep $E,\ell,n,a,V$ as in Section~\ref{sec:norm}. Define
+\[
+ \delta=\frac{\ell}{\ell^2-1},\qquad
+ \alpha_n=n(1-\delta),\qquad
+ w_n(q)=\ell^{\min(n,v_\ell(q-1))}-1\quad(q\ne\ell).
+\]
+Use the transition matrix $P$ on the nonnegative integers given by
+\[
+    P_{j,j+1}=\ell^{-j},\qquad
+    P_{j,j-1}=1-\ell^{-j}\quad(j\ge1),
+    \qquad P_{0,1}=1 ,
+\]
+where the first formula also holds at $j=0$ and other entries vanish.
+Put $\mathcal P_0=\{q\ne\ell:q\equiv1\bmod\ell,\ d_q=0\}$,
+using $d_q=\dim\widetilde E(\mathbb F_q)[\ell]$ at all eligible primes.
+Set
+\begin{align*}
+ C_n=\frac{1}{\Gamma(\alpha_n)}
+ \left(1+\sum_{j=1}^n\frac{\varphi(\ell^j)}{\ell^{j+1}}\right)
+ \lim_{s\downarrow1}(s-1)^{\alpha_n}
+       \prod_{q\in\mathcal P_0}(1+w_n(q)q^{-s}).
+\end{align*}
+
+\begin{theorem}\label{thm:valcount}
+Fix $n\ge1$ and $t\in a+2\mathbb Z_{\ge0}$. Denote by $N_{n,t}(X)$
+the number of primitive Dirichlet characters $\chi$ of exact
+order $\ell^n$, conductor at most $X$ and $V(\chi)=t$. Then
+$0<C_n<\infty$ and, with $U=\log\log X$,
+\begin{equation}\label{eq:countvalue}
+ \boxed{\displaystyle
+ N_{n,t}(X)= C_n X(\log X)^{\alpha_n-1}
+       \left(\frac{(P^t)_{a,0}}{\ell^t t!}\, U^t
+                       +O_{E,\ell,n,t}(U^{t-1})\right).}
+\end{equation}
+The coefficient of $U^t$ is positive. For all other finite
+$t$ the count is zero. For $t>0$, a proportion tending to one
+of the characters counted in \eqref{eq:countvalue} have exactly
+$t$ nonsilent tame primes, each of full inertia and with $d_q=1$.
+For every $1\le i\le n$ the character
+$\chi^{\ell^{n-i}}$ then has valuation $t$ in its own uniformizer.
+\end{theorem}
+
+For example, at $t=a$ the matrix entry is
+$\prod_{j=1}^a(1-\ell^{-j})$. At $a=0$, $t=2$, it is
+$1-1/\ell$. Count fields instead of characters by dividing by
+$\varphi(\ell^n)$, since the valuation is constant on the orbit.
+For $n=1$ the field discriminant cutoff is $X^{\ell-1}$.
+
+\subsection{The primes that do not affect the residual condition}
+
+The number of characters of order dividing $\ell^n$ with a given
+conductor supported on $\mathcal P_0\cup\{\ell\}$ is a
+multiplicative function $f_n$. At $q\in\mathcal P_0$ its value
+is $w_n(q)$, with no higher powers allowed. At $\ell$ a nontrivial
+local character of order $\ell^j$ has conductor $\ell^{j+1}$,
+with $\varphi(\ell^j)$ choices. These follow from the cyclic unit
+groups of prime-power moduli and independence by the Chinese
+remainder theorem. We include the trivial character.
+For the tame local weights use the identity
+\[
+  w_n(q)=\sum_{j=1}^n \varphi(\ell^j)
+                         \mathbf 1_{q\equiv1\bmod\ell^j}.
+\]
+Conditional on $q\equiv1\bmod\ell^j$, the matrix on $E[\ell]$
+is uniform in $\operatorname{SL}_2(\mathbb F_\ell)$ by
+surjectivity and the determinant. The nonsilent fraction is
+$\delta$ by the count in Lemma~\ref{lem:anti-global}, with
+$1/\ell$ having a one-dimensional fixed space and
+$1/(\ell(\ell^2-1))$ a two-dimensional one.
+Thus $f_n$ is Frobenian of mean $\alpha_n$.
+Apply
+\href{https://arxiv.org/abs/2010.12929}{de la Bretèche--Tenenbaum,
+Theorem~2.1} with $A=2$ and $1/2<\sigma<1$. Fixed-field
+Chebotarev and partial summation give their prime estimate.
+The second hypothesis follows from bounded prime weights
+and higher prime powers occurring only at $\ell$. Thus
+\begin{equation}\label{eq:silent-total}
+ F_n(Y)=\sum_{m\le Y}f_n(m)
+ = C_n Y(\log Y)^{\alpha_n-1}
+             +O(Y(\log Y)^{\alpha_n-2})\qquad(Y\ge 3).
+\end{equation}
+Here finiteness and positivity of the leading coefficient follow
+from nonnegativity and positive mean. To check the normalization
+of the constant directly, integrate the asymptotic against
+$sY^{-s-1}\,dY$ for real $s>1$. Multiplying the Dirichlet series
+by $(s-1)^{\alpha_n}$ and letting $s\downarrow1$ gives
+$C_n\Gamma(\alpha_n)$ by the gamma integral. The Euler product
+gives exactly the limit displayed above.
+
+\subsection{A harmonic sum with the varying Selmer condition}
+
+Let $\mathcal P_1=\{q:q\equiv1\bmod\ell^n,\ d_q=1\}$.
+Its density is
+$\rho=1/(\ell\varphi(\ell^n))$. We prove that for a fixed
+$r\le t$, the row vector $H_r(Y)$ whose $k$th coordinate is
+\[
+  \sum_{\substack{q_1<\cdots<q_r\le Y,\ q_i\in\mathcal P_1\\
+             \dim\mathcal S_{\{q_1,\ldots,q_r\}}(\mathbb Q;E)=k}}
+                  \frac{1}{q_1\cdots q_r}
+\]
+satisfies, for $r\ge1$,
+\begin{equation}\label{eq:transition-sum}
+  H_r(Y)=\frac{\rho^r(\log\log Y)^r}{r!}\,e_aP^r+
+                           O_{E,\ell,n,t}((1+\log\log Y)^{r-1}).
+\end{equation}
+Here $H_0=e_a$ is the row vector concentrated at $a$.
+
+Fix a prefix $T$ of fewer than $t$ primes, put $y=\max(T\cup\{3\})$
+and let $j=\dim\mathcal S_T$. The dimension is at most $a+t$.
+By the single-place duality argument of
+Theorem~\ref{thm:cyclic-growth}, at a fresh $q\in\mathcal P_1$
+it changes to $j+1$ if all classes localize to zero and to
+$j-1$ otherwise. This is the width-one transition of
+\href{https://arxiv.org/abs/1303.6507}{Klagsbrun--Mazur--Rubin,
+\emph{A Markov model for Selmer ranks in families of twists}}.
+We need uniformity in the prefix, so give the field and error
+estimates.
+
+Restrict a basis of the current Selmer group to
+$G_C$ for $C=\mathbb Q(E[\ell^n])$. As in
+Lemma~\ref{lem:anti-critical}, the joint homomorphism has image
+$E[\ell]^j$. Its kernel cuts out a Galois field $D_T/\mathbb Q$,
+since conjugation acts through the natural module. Over each
+matrix with determinant one modulo $\ell^n$ and nontrivial
+unipotent reduction, the projected cocycle values in the
+one-dimensional coinvariants are uniform and independent.
+Indeed the lifts form a torsor for the full joint image.
+Vanishing of the localization is conjugacy invariant. The density
+of primes in $\mathcal P_1$ giving the transition $j\to k$ is
+therefore $\rho P_{j,k}$.
+
+The degree of $D_T$ is bounded in terms of $E,\ell,n,t$ and the
+ramified primes are confined to $T$ and a fixed finite set.
+Thus $\log|\operatorname{disc}D_T|\ll\log y$, by the tame
+discriminant bound at primes above the degree bound and
+finiteness of local extensions of bounded degree at the others.
+Every quadratic subfield belongs to the fixed field $C$ since
+$[D_T:C]$ is odd. Consequently a possible exceptional simple
+real zero of its Dedekind zeta function is bounded away from one,
+by the Heilbronn--Stark descent to a quadratic subfield for
+Galois extensions of $\mathbb Q$. See also the discussion after
+(7.17) in
+\href{https://arxiv.org/abs/1803.02823}{Thorner--Zaman,
+\emph{A unified and improved Chebotarev density theorem}}.
+
+Apply their Theorem~1.1 to the boundedly many conjugacy classes.
+For $z\ge y^B$ with a sufficiently large fixed $B$, the prime
+count for the transition is $\rho P_{j,k}\operatorname{Li}(z)$
+up to
+\[
+ O\!\left(\frac z{\log z}
+ \left(e^{-c\log z/\log y}+e^{-c\sqrt{\log z}}+z^{-c}\right)\right)
+\]
+with fixed $c>0$. For the sum restricted to $y<q\le Y$ with
+weight $1/q$, partial summation integrates the first error
+against $dz/(z\log z)$ from $y^B$ at cost at most
+$\int_B^\infty e^{-cu}du/u$. The other terms cost $O(1)$ too.
+The interval from $y$ to $y^B$ contributes $O(1)$ by Mertens'
+theorem, uniformly even if $Y<y^B$. Thus the transition sum is
+\[
+       \rho P_{j,k}(\log\log Y-\log\log y)+O(1)
+                      \qquad(Y\ge y).
+\]
+Summing over prefixes and integrating the main difference gives
+\[
+ H_r(Y)=\rho\int_3^Y H_{r-1}(u)P\,d\log\log u
+            +O((1+\log\log Y)^{r-1}).
+\]
+The errors use the unrestricted harmonic sum over the first
+$r-1$ primes. Induction proves \eqref{eq:transition-sum}.
+
+\subsection{Restoring the conductor bound}
+\begin{proof}[Proof of Theorem~\ref{thm:valcount}]
+For a character counted by the theorem the number $r$ of
+nonsilent tame primes is at most $D(\chi)\le t$. Put $R$ equal to
+the product of those $r$ primes. Each has boundedly many local
+choices. The silent and wild parts give at most $F_n(X/R)$ choices.
+For $r\ge1$ the contribution from $R>\sqrt X$ is
+\[
+                 O\big(X(\log X)^{\alpha_n-1}U^{r-1}\big).
+\]
+Indeed some prime exceeds $X^{1/(2r)}$. After fixing the remaining
+product $R'$ and silent and wild conductor $m$, the prime number
+upper bound gives $O_r(X/(mR'\log X))$ choices for it. Use
+$\sum_{m\le X} f_n(m)/m\ll(\log X)^{\alpha_n}$ by
+\eqref{eq:silent-total} and the prime harmonic sum for $R'$.
+
+For $R\le\sqrt X$ use \eqref{eq:silent-total}, replacing
+$(\log(X/R))^{\alpha_n-1}$ by $(\log X)^{\alpha_n-1}$.
+The relative error is $O((1+\log R)/\log X)$. Its harmonic
+sum over the tuples is $O(U^{r-1})$ for $r\ge1$ by
+$\sum_{q\le X}(\log q)/q\ll\log X$. The harmonic sum may also
+be extended to all tuples with each prime at most $X$ at cost
+$O(U^{r-1})$, since one prime must exceed $X^{1/(2r)}$
+in the added range. Thus each stratum $r<t$ is absorbed by the
+error of \eqref{eq:countvalue}, including $r=0$ when $t>0$.
+
+For $r=t>0$, every nonsilent prime has $d_q=1$. By
+Theorem~\ref{thm:range} it must have full inertia, so belongs
+to $\mathcal P_1$ and gives $\varphi(\ell^n)$ choices.
+These already ensure exact order. The only remaining test
+is the zero final Selmer dimension. Apply
+\eqref{eq:transition-sum} at $r=t$, $k=0$, noting that
+$\rho\varphi(\ell^n)=1/\ell$. This gives the asserted constant.
+The same test applies to all lower powers with the same critical
+set, proving the final assertion. When $t=0$ we have $a=0$.
+The exact count is $F_n(X)-F_{n-1}(X)$, with $F_0(X)=1$
+for $X\ge1$. The second term is of smaller order by a power
+of $\log X$ or is constant. Finally the chain can reach zero
+by $a$ decreases and then pairs of an increase and a decrease,
+all with positive probability. The exclusions follow from
+Theorem~\ref{thm:range}.
+\end{proof}

@@ -1,0 +1,244 @@
+\section{Integral reconstruction and the two reflection signs}\label{sec:dassembly}
+
+The cyclic reconstruction in [S] has two extra features here. The
+cyclotomic Selmer group may have positive corank, and a lift through
+the cyclotomic projection changes its reflection sign. Keeping both
+features gives a formula over the degree-$p$ field itself.
+
+We use local notation for the varieties and Selmer groups in this section.
+Write $H=\langle\sigma\rangle=\Gal(F/K)$, let $\tau$ be the reflection
+fixing $L$, and put
+\[
+ Y=\ker(\Tr:\Res_{L/\Q} E\to E),\qquad
+ R=\Res_{F/K} E,\qquad J=Y_K=\ker(N:R\to E).
+\]
+Use the natural descent from $L$ for the reflection on $R$ and $J$.
+Write $i:E\to R$ for the diagonal and $j:J\to R$ for inclusion. Put
+\[
+ U=\Sel_{p^\infty}(E/F),\qquad C=\Sel_{p^\infty}(E/K),\qquad
+ W=\Sel_{p^\infty}(J/K).
+\]
+Shapiro identifies $U$ with the Selmer group of $R/K$.
+The action of $\sigma$ on $J$ gives the cyclotomic action on $W$,
+with $\OO=\Zp[\zeta_p]$, $\pi=\zeta_p-\zeta_p^{-1}$. The reflection
+on $W$ is semilinear for conjugation $*$ on $\OO$. In particular
+$\pi^*=-\pi$. For any module here the superscripts $\pm$ denote the
+eigenspaces of the geometric reflection. Write
+\[
+ d_{0\pm}=\dim_{\Fp}C[p]^\pm,\qquad
+ d_\pm=\dim_{\Fp}W[\pi]^\pm,\qquad
+ t_\pm=\dim_{\Fp}(W_{\divi}[\pi])^\pm .
+\]
+For any abelian variety $A/M$ put
+$B(A/M)=\Sha(A/M)[p^\infty]_{\red}$,
+$h(A/M)=\log_p\#B(A/M)$, and
+$s_p(A/M)=\corank_{\Zp}\Sel_{p^\infty}(A/M)$.
+Here $\red$ means quotient by the maximal divisible subgroup.
+The Kummer sequence identifies the reduced Selmer group with $B$,
+since its Mordell--Weil kernel is divisible and hence splits as an
+abstract group. No finiteness assumption on $\Sha$ is needed.
+
+Work on the detection event where the strict base space of locally
+norm classes is zero and $\dim_{\Fp}(U[p]^H)^\pm=b_\pm$. The latter
+numbers are the sign dimensions in the direct sum of local norm
+quotients. Only this event is needed for the integral identities.
+For a finite abelian $p$-group $D$ with involution, $D^\uparrow$
+increases the length of each cyclic summand in each eigenspace by one.
+Let $(\OO/\pi^a,\epsilon *)$ mean the cyclic module with reflection
+$x\mapsto\epsilon x^*$ and $\sigma x=\zeta_p x$.
+
+\begin{theorem}\label{thm:dassembly}
+Write $W_{\red}=\bigoplus_i(\OO/\pi^{a_i},\epsilon_i *)$ with $a_i\ge1$.
+On the detection event, $E(F)=iE(K)\oplus jJ(K)$ and
+$E(L)=E(\Q)\oplus Y(\Q)$ under the corresponding maps.
+Put $m_\pm=b_\pm-d_{0\pm}-d_\pm$. Then equivariantly
+\begin{equation}\label{eq:dsigned}
+ B(E/F)\simeq
+ (C_{\red})^\uparrow
+ \oplus\bigoplus_i(\OO/\pi^{a_i+1},-\epsilon_i *)
+ \oplus\Fp^{m_+}(+)\oplus\Fp^{m_-}(-).
+\end{equation}
+Outside the cyclotomic terms $H$ acts trivially. For $U$ adjoin
+$C_{\divi}\oplus W_{\divi}$ with their original actions. For the
+unreduced $p$-primary $\Sha$ adjoin instead the divisible subgroups of
+$\Sha(E/K)[p^\infty]$ and $\Sha(J/K)[p^\infty]$.
+\end{theorem}
+
+\begin{proof}
+\emph{The maps and their kernels.}
+The connected trace kernel $J$ has augmentation lattice in
+$\Z[H]$. Define $\Delta:R\to J$ by $j\Delta=\sigma-\sigma^{-1}$.
+The kernel is $iE$ since $\sigma^2$ generates $H$ and the geometric
+action cyclically permutes the $p$ coordinates. Thus $\Delta$ is
+onto, $\Delta j=\pi$, and $jJ[\pi]=iE[p]$. In particular
+$\tau\Delta=-\Delta\tau$, with the two reflections on target and
+source understood. Under the standard principal polarizations of
+$R$ and $E$, $N^t=i$. The dual of $\Delta$ is a closed immersion
+with image the annihilator of $iE$, namely $jJ$. It factors as
+$\Delta^t=ju$ for an isomorphism $u:J^t\to J$ over $K$ reversing
+the descent sign. The polarizations are preserved by descent, so
+this last assertion follows by dualizing the sign identity for $\Delta$.
+
+We have $E(F)[p]=0$ since every nonzero vector of $E[p]$ has
+orbit of size $p^2-1>2p$ under the full image. In particular
+$R(K)[p]=J(K)[p]=0$. For $P\in R(K)$ the Kummer class of $NP$
+belongs to the strict space, hence $NP=pQ$ for some $Q\in E(K)$.
+Subtract $iQ$ to obtain a point of $J(K)$. The intersection is
+zero since $E(K)[p]=0$. Taking fixed points gives the claimed
+integral decomposition over $L$.
+
+\emph{Injectivity.}
+On Selmer groups consider
+\[
+    \Phi=(N,\Delta):U\longrightarrow C\oplus W,\qquad
+    g=i+j:C\oplus W\longrightarrow U.
+\]
+The map $i$ is injective by inflation--restriction. The map $j$
+is injective by the sequence of $p$-divisible groups for
+$0\to J\to R\to E\to0$ since $E(K)[p^\infty]=0$.
+If $i(c)=j(w)$, applying $N$ and $\Delta$ gives $pc=\pi w=0$.
+Both classes then come from $H^1(K,E[p])$ via $iE[p]=jJ[\pi]$.
+They agree there because
+\[
+ H^1(K,E[p])\longrightarrow H^1(K,R[p])
+                \longrightarrow H^1(K,R[p^\infty])
+\]
+is injective. For the first arrow use $R[p]/iE[p]\simeq J[p]$
+via $\Delta$ and $J(K)[p]=0$. For the second use $R(K)[p^\infty]=0$.
+The finite-level Kummer conditions pull back from the infinite ones.
+Thus the class lies in the intersection of the base and cyclotomic
+conditions, which is the strict norm condition by [MR, Proposition 5.2].
+It vanishes, proving injectivity of $g$.
+
+\emph{Surjectivity without a rank restriction.}
+Write $N_H=\sum_{h\in H}h$. Then $iN=N_H$ and
+$p-N_H\in(\sigma-\sigma^{-1})\Zp[H]$, since $1+\sigma$ is a
+unit there. It follows that $pU\subset g(C\oplus W)$ and hence
+\[
+ U_{\divi}=g(C_{\divi}\oplus W_{\divi}).
+\]
+Indeed $U_{\divi}\subset pU$ and its inverse under the injection
+$g$ is divisible. In particular $g_{\red}$ is injective. The
+isogeny $\Phi$ has dual $g$ after the identification by $u$.
+Perfect reduced Cassels--Tate pairings and adjointness for dual
+isogenies therefore give surjectivity of $\Phi_{\red}$, by
+[Mil, I, Remark 6.10(a) and Theorem 6.26(a)]. On divisible parts
+$\Phi g$ acts by $(p,\pi)$, again onto. Thus
+\[
+ 0\longrightarrow U[p]^H\longrightarrow U
+        \xrightarrow{\ \Phi\ } C\oplus W\longrightarrow0
+\]
+is exact. For the kernel, $\Delta x=0$ is equivalent to $x\in U^H$
+by injectivity of $j$ and the generator property of $\sigma^2$.
+On these invariants $iNx=px$. The sequence respects the reflection
+when the action on the target $W$ is negated.
+
+\emph{The individual lifts.}
+Choose complements to the divisible parts in $C,W$ over $\Zp,\OO$
+respectively. Divisible modules over these discrete valuation rings
+are injective, and averaging the projections with their conjugates
+under $\tau$ makes them equivariant. For $W$ the average is still
+$\OO$-linear by semilinearity. To see the asserted signed cyclic
+decomposition of $M=W_{\red}$, choose an eigenbasis of $M/\pi M$
+adapted to the filtration by images of $M[\pi^a]$. Lift each new
+vector at step $a$ inside $M[\pi^a]$, projecting to its sign by
+$(1\pm\tau)/2$. The lifts generate by Nakayama and the lengths
+sum to the length of $M$, by the elementary divisor theorem.
+
+Lift a generator $c$ of a finite base summand through $\Phi$ to
+$x$ mapping to $(c,0)$ with its original sign. Then $x\in U^H$ and
+$px=i(c)$. Lift a generator $w$ of the $i$th finite cyclotomic
+summand to $z$ mapping to $(0,w)$ with sign $-\epsilon_i$.
+These choices are possible by the sign projections. Since $N_Hz=0$
+the span of $z$ is a module over $\Zp[H]/(N_H)=\OO$ and
+$\pi z=j(w)$. Its length is $a_i+1$.
+
+Together with $U_{\divi}$ the lifted spans sum directly.
+Indeed applying $\Phi$ to a relation reduces every term to the
+kernel on its own summand. Those kernels are independent inside
+$iC[p]\oplus jW[\pi]$ by injectivity of $g$. Their sum equals
+this entire subspace of $U[p]^H$, including the kernels on the
+divisible parts. The lifted spans and $U_{\divi}$ map onto the
+target. A signed complement in $U[p]^H$ therefore completes the
+direct sum, with multiplicities $m_\pm$. The point decomposition
+identifies the Mordell--Weil tensor subgroup inside $U_{\divi}$
+factor by factor. Taking its quotient proves the assertion for
+$\Sha$ as well.
+\end{proof}
+
+\subsection{The field fixed by a reflection}
+
+For $[F:L]=2$ restriction identifies the Selmer group over $L$
+with $U^+$ by restriction and corestriction, since $p$ is odd.
+The same holds on reduced groups, as the sign projectors split off
+direct summands. Hence in \eqref{eq:dsigned} retain just the positive
+base factors and $\Fp^{m_+}$, replacing each cyclotomic term by
+\[
+ \OO^+/(\pi^2)^{r_i},\qquad
+ \OO^+=\Zp[\pi^2],\qquad
+ r_i=\begin{cases}
+    \lceil(a_i+1)/2\rceil &\epsilon_i=-1,\\
+    \lfloor(a_i+1)/2\rfloor &\epsilon_i=+1 .
+ \end{cases}
+\]
+Indeed $\OO=\OO^+\oplus\pi\OO^+$ and these are the even and odd
+powers respectively. In particular for $p=3$ the terms are cyclic
+of order $3^{r_i}$.
+
+\begin{corollary}\label{cor:dorder}
+On the detection event one has
+\begin{equation}\label{eq:dorder}
+ \begin{gathered}
+ h(E/L)=h(E/\Q)+b_+-s_p(E/\Q)-t_+ + h(Y/\Q),\\
+ h(Y/\Q)=\tfrac12\log_p\#W_{\red}.
+ \end{gathered}
+\end{equation}
+For every field, $s_p(E/L)-s_p(E/\Q)$ is $(p-1)/2$ times the
+$\OO$-corank of $W$.
+\end{corollary}
+\begin{proof}
+On positives $\Phi$ maps onto $C^+\oplus W^-$ with kernel of
+dimension $b_+$. The kernel on divisible parts has dimension
+$s_p(E/\Q)+t_+$ by the formula for $\Phi g$. Quotienting by
+divisible parts subtracts exactly this dimension.
+Descent identifies $W^+$ with $\Sel_{p^\infty}(Y/\Q)$ and,
+by $u$, $W^-$ with $\Sel_{p^\infty}(Y^t/\Q)$. Their reduced
+orders coincide by Cassels--Tate duality. This proves
+\eqref{eq:dorder}. The corank assertion follows directly from the
+isogeny $\Phi$ on rationalized Selmer duals. The two signs of $W$
+have equal corank since multiplication by $\pi$ exchanges them
+up to finite kernels and cokernels.
+\end{proof}
+
+\subsection{Which Gaussian limits need higher precision}
+
+Let $T=\log\log X$ and use the coefficients $\mu,\nu$ of the
+good-prime sum $b$ outside $S$. On the detection event,
+$b_+=b+O_{E,K,p,S}(1)$. Consequently \eqref{eq:dorder} transfers
+the central limit theorem for $b$ directly to
+$h(E/L)-h(Y/\Q)+t_+$. This step uses no higher Selmer law.
+
+Suppose now $d=d_++d_-$ is tight. For any positive integers
+$a_X=o(\sqrt T)$ the same limit holds jointly for
+\[
+ h(E/L)-h(Y/\Q),\qquad
+ \log_p\#B(E/L)[p^{a_X}],\quad
+ \log_p\#\Sha(E/L)[p^{a_X}],\quad
+ \log_p\#\Sel_{p^\infty}(E/L)[p^{a_X}].
+\]
+In each case subtract $\mu T$ and divide by $\sqrt{\nu T}$.
+Indeed $t_+\le d$ and $m_+=b+O(1+d)$. Beyond the $m_+$
+copies of $\Fp$, every displayed group has $p$-rank $O(1+d)$
+by \eqref{eq:dsigned} and $[\Qp(\zeta_p):\Qp]=p-1$.
+Thus each truncated logarithm differs from $b$ by
+$O(a_X(1+d))=o_{\Prob}(\sqrt T)$, so all limits use the same
+standard normal variable.
+
+Finally if $\log_p\#W_{\red}$ is tight as well, then
+\[
+             \frac{h(E/L)-\mu T}{\sqrt{\nu T}}
+                   \ \Longrightarrow\ \mathcal N(0,1)
+\]
+jointly with the preceding statistics by \eqref{eq:dorder}.
+This last inference needs control of finite lengths. A bound on
+the number of generators alone would leave those lengths unrestricted.

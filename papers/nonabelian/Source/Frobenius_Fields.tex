@@ -1,0 +1,100 @@
+\input{preamble}
+\hypersetup{pdftitle={Rank stability over full families of affine fields}}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Adual}{A^{\vee}(1)}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\DGal}{\Delta}
+\newtheorem*{headline}{Main theorem}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad NONABELIAN EXTENSIONS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\bfseries\LARGE\color{ink} Rank stability over full families of affine fields\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} Removing the fixed intermediate field in a family of Frobenius groups\par}
+\vspace{7pt}
+{\color{accent}\hrule height 1pt}
+\vspace{9pt}
+
+Let $p<\ell$ be odd primes. Put $d=\ord_\ell(p)$ and $P=p^d$.
+Let $A$ be the additive group of $\F_P$ and let $\Delta$ be its
+group of scalar multipliers of order $\ell$. Consider the group
+\[
+              G=A\rtimes\Delta,\qquad x\mapsto ax+b,\quad
+                a\in\Delta,\ b\in\F_P .
+\]
+A field $L$ in the affine action has degree $P$ and normal closure $F$
+with this permutation group. Write $K=F^A$, a cyclic degree-$\ell$
+field. Count fields up to $\Q$-isomorphism by absolute discriminant
+at most $X$, in the indicated action. Fix $E/\Q$ with surjective
+mod-$p$ representation and set $s(M)=\corank_{\Zp}\Sel_{p^\infty}(E/M)$.
+
+\begin{headline}[Proposed]
+In the full degree-$P$ affine family, as $X\to\infty$,
+\[
+              \Prob\big(E(L)=E(\Q),\ s(L)=s(\Q)\big)\to1.
+\]
+In the full Galois family of group $G$, ordered instead by $|\Disc F|$,
+\[
+              \Prob\big(E(F)=E(K),\ s(F)=s(K)\big)\to1.
+\]
+In both statements $K$ varies. No local conditions are imposed on $F$.
+\end{headline}
+
+\paragraph{Examples.}
+The choices $(p,\ell)=(3,13),(3,5)$ give degree $27$ and $81$ fields,
+with groups of orders $351$ and $405$ respectively. The degree-$27$
+example has no proper intermediate field inside $L$. A separate
+degree-$27$ Galois problem for the Heisenberg group has different
+ramification and needs a different argument.
+
+\paragraph{Status.}
+This is a proposed argument for specialist verification. We use the
+recent class-group torsion result [AAC] only to pass from a fixed $K$
+to the whole discriminant family. We isolate the exact bound needed.
+The proof of the new Selmer result is not formalized in Lean.
+Section~\ref{sec:layers} separates what follows from residual
+cohomology alone from the step requiring compatible higher lifts.
+Neither BSD nor finiteness of $\Sha$ is used.
+
+\vfill
+{\small\color{muted}\sffamily Prepared with OpenAI Codex. This draft makes no priority claim.}
+\clearpage
+\tableofcontents
+\subsection*{The point of the discriminant order}
+The prime of smaller order here acts by translation. It has the
+smaller index in each action. Thus a large conductor of the cyclic
+quotient has a summable cost. This is why a fixed-field theorem can
+suffice for a whole family without a uniform Selmer error term in $K$.
+For ordinary cubic fields the relevant inequality points in the
+opposite direction. This argument cannot remove the quadratic
+resolvent from the cubic statement in [D].
+
+The main arithmetic difficulty even for fixed $K$ is dependence.
+Ramification at one rational prime changes local conditions at several
+places of $K$. To handle these changes we control Selmer spaces on
+all subrepresentations of finitely many copies of the regular
+representation. Partial ramification forces a strict dimension loss
+except for whole copies. The resulting independence of conjugate
+classes permits a higher lifting calculation with independent matrix
+directions.
+
+Pathak and Ray [PR] give a construction and lower bounds for certain
+semidirect extensions with cyclic normal subgroup, under additional
+hypotheses. Here the normal subgroup is elementary abelian of rank
+at least three. In particular an argument for a cyclic extension
+over $K$ sampled without constraints would not justify these conclusions.
+\clearpage
+\input{f_transfer}
+\input{f_sample}
+\input{f_local}
+\input{f_drift}
+\input{f_mix}
+\input{f_finish}
+\appendix
+\input{f_count}
+\input{f_refs}
+\end{document}

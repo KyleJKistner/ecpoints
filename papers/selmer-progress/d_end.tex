@@ -1,0 +1,105 @@
+\section{A cubic example and verification priorities}
+Let $p=3$ and $E=X_1(11)$, given by $y^2+y=x^3-x^2$.
+Its discriminant is $-11$. The nodal tangent cone at $11$
+splits and the discriminant valuation is one, so Tate
+uniformization gives a nonidentity transvection on $E[3]$.
+At $2$ direct counting gives five points, hence Frobenius
+polynomial $x^2+2x+2$, irreducible modulo three.
+Conjugating the transvection gives another with distinct fixed
+line. Together they generate $\mathrm{SL}_2(\F_3)$ by elementary
+matrices, and the cyclotomic determinant is onto.
+
+Take any fixed real quadratic $K$ in which $11$ splits, for
+instance $\Q(\sqrt5)$ since $4^2\equiv5\bmod11$.
+Every cubic $L$ in this family is totally real because complex
+conjugation would have to belong to $C_3$. The decomposition group
+at $11$ also lies in $C_3$, giving one or three places upstairs.
+The semistable root-number formula [DD, p.~5] has a minus sign at
+each infinite and each split multiplicative place. Thus the
+relative sign is positive for \emph{every} such $L$.
+The descent in [D, Example 4] gives five points and
+zero $3$-torsion in $\Sha$ over $\Q(\mu_3)$. Restriction followed
+by corestriction is multiplication by two, so $s(\Q)=0$.
+The five rational points are $\infty,(0,0),(0,-1),(1,0),(1,-1)$.
+All are cusps, also by Mazur's rational torsion theorem.
+Hence the first obstruction by itself gives a proposed lower
+density of at least $54.91\%$ for fields supporting no elliptic curve
+with an $L$-rational point of order eleven. The higher argument
+raises this to density one. Indeed any such point on any curve
+would give a noncuspidal point of $X_1(11)(L)$.
+
+At the same time, if $T=\log\log X$, the proposed order law is
+\[
+   \frac{h(E/L)-(11/24)T}{\sqrt{T/2}}
+      \Longrightarrow \mathcal N(0,1).
+\]
+On the density-one event $s(L)=0$, the actual $3$-primary
+Tate--Shafarevich group is finite by the Kummer sequence and
+cofiniteness. Thus for any fixed bound the proposal gives a
+density-one family with no new points and with actual $3$-primary
+order above the bound. It gives no explicit discriminant threshold.
+
+With $K=\Q(\sqrt{-3})$ the pure cubic family
+of [PC] has twice these centering and variance coefficients.
+At $11$ the unramified splitting type is $(1,2)$, giving relative
+sign $+1$ after the infinite places are included. Ramification
+there instead gives sign $-1$. The limiting weights $11/13$ and
+$2/13$ follow from \eqref{eq:dlocal}.
+
+\subsection{Checks for a specialist}
+\begin{enumerate}
+\item Check \eqref{eq:dtrace} on the nonreduced square-free
+coefficient rings and the residual comparison under omission of
+silent positions. The auxiliary value in \eqref{eq:dvariation}
+is generally twisted even though the marked product is intrinsic.
+\item Recompute the mixed coefficient with two old variables.
+The induction uses an equality in a socle, where residual
+identifications suffice.
+\item Check the conjugation action on each marked Fourier term
+and the cost of discarded histories in Lemma~\ref{lem:dsample}.
+Check the residual pair of transitions separately.
+\item For a shorter test, verify \S\ref{sec:dfirst} with the
+classical Kummer maps. The first obstruction has a sign convention
+opposite to that of the differential, irrelevant to the rank bound.
+\item Check the signs on the trace kernel, on its torsion, and
+on the lifts through $\Delta$ in Theorem~\ref{thm:dassembly}.
+These distinctions affect the order formula.
+\end{enumerate}
+The accompanying finite checks enumerate small linear groups, test
+the two-digit direction argument in low dimensions and reproduce
+the numerical table. They do not compute Selmer groups of fields
+or certify the comparison with Galois cochains.
+
+\subsection*{References and internal dependencies}
+\small
+\begin{description}[style=multiline,leftmargin=3.9em,font=\sffamily\bfseries\color{accent}]
+\item[{[S]}] \emph{Rank stability and Selmer groups in abelian extensions
+of the rationals}, revised research draft (20 December 2026).
+See the finite-coefficient appendix, local norm correction and
+integral assembly sections.
+\item[{[PC]}] \emph{Minimal Selmer growth in pure cubic fields},
+research draft (20 December 2026), especially \S\S2--6.
+Both internal drafts are included in the source archive.
+\item[{[KP]}] D. Keliher and S. W. Park,
+\link{https://arxiv.org/abs/2502.05705}{Rank growth of elliptic curves
+over $S_3$ extensions with fixed quadratic resolvents}.
+\item[{[MR]}] B. Mazur and K. Rubin,
+\link{https://arxiv.org/abs/math/0512085}{Finding large Selmer rank
+via an arithmetic theory of local constants}, \S\S1, 5--6 and Appendix A.
+\item[{[DD]}] T. and V. Dokchitser,
+\link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks
+of elliptic curves}, Theorem 1.11 and pp.~5--6.
+\item[{[dLR]}] T. de La Rochefoucauld,
+\link{https://arxiv.org/abs/1002.0554}{Invariance of the parity conjecture
+for $p$-Selmer groups of elliptic curves in a $D_{2p^n}$-extension}.
+\item[{[D]}] T. Dokchitser,
+\link{https://arxiv.org/abs/math/0510533}{Ranks of elliptic curves in cubic extensions}.
+\item[{[LOS]}] R. J. Lemke Oliver and A. Smith,
+\link{https://arxiv.org/abs/2405.08383}{Faithful Artin induction and the
+Chebotarev density theorem}, Theorems 1.9 and 6.7.
+\item[{[Mil]}] J. S. Milne,
+\link{https://www.jmilne.org/math/Books/ADTnot.pdf}{Arithmetic Duality Theorems},
+Chapter I. See also J. Nekov\'a\v r,
+\link{https://www.numdam.org/item/AST_2006__310__R1_0/}{Selmer complexes},
+Ast\'erisque 310, for compact duality and change of support.
+\end{description}

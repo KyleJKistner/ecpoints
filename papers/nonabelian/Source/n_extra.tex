@@ -1,0 +1,42 @@
+\subsection{Two more sufficient conditions}
+The same argument works if $\dim C\le n+1$ for the given
+$\tau$. Indeed $|K(h)|$ ranges over a ratio at most $p^{\dim C-1}$
+when $\rho h\ne0$. The same ratio bound holds for
+$|K(h)\cap\ker\rho|$ since $\beta(h,\ker\rho)\subseteq\ker\tau$.
+Equal fiber sizes give the required ratio bound $p^n$ for any
+nonnegative combination of $U,Z$.
+
+Here is a criterion using the ranks of the scalar forms only.
+It works simultaneously for every $\tau$ if
+\begin{equation}\label{eq:mass}
+ \sum_{0\ne\ell\in C^\vee}p^{-\rk(\ell\beta)}\le (1-1/p)^2.
+\end{equation}
+In particular it suffices that every nonzero scalar form has
+rank strictly larger than $\dim C$. For the proof take
+$B=\ker\rho$, $D_\ell=\rad(\ell\beta)$,
+$B_\ell^\perp=\{h:\ell\beta(h,B)=0\}$. Orthogonality of the
+additive characters of $C$ gives, for $0\le t\le\alpha$,
+\[
+ \frac{|C|}{|A|}(U(v)+tZ(v))
+   =\sum_{\ell\in C^\vee}\left(
+    \#\{h\in D_\ell:\rho h=v\}+
+    t p^{-2n}\#\{h\in B_\ell^\perp:\rho h=v\}\right).
+\]
+Indeed sum first over the second argument in $A$ or $B$.
+At $\ell=0$ the contribution per vector is
+$|B|(1+t p^{-2n})$. For $R$ of dimension $1\le j\le n$
+the surplus on the right of \eqref{eq:hall} from this term is
+\[
+       |A|(1+t p^{-2n})(1-p^{-j})(1-p^{j-2n})
+                \ge |A|(1-1/p)^2 .
+\]
+For each $\ell\ne0$ the entire mass off zero is at most
+\[
+ |D_\ell|-|B\cap D_\ell|+t p^{-2n}|B_\ell^\perp|
+             \le |D_\ell|.
+\]
+Here $|B_\ell^\perp|=p^{2n}|B\cap D_\ell|$ by the rank of
+the pairing between $B$ and $A$, and $t\le1$.
+Summation proves the claim. Since these arguments apply to
+all $t\in[0,\alpha]$, the product proof also allows these
+factors.

@@ -1,0 +1,148 @@
+\clearpage
+\section{Points of order eleven over quartic fields}\label{sec:eleven}
+
+For a number field $L$, let $J_{11}(L)$ be the set of $j$-invariants of elliptic
+curves over $L$ with an $L$-rational point of exact order $11$.
+Count fields up to $\Q$-isomorphism by absolute discriminant.
+
+\begin{theorem}\label{thm:eleven}
+Among all quartic fields the lower density of $J_{11}(L)=\varnothing$
+exceeds $5.2\%$, and the lower density of $\#J_{11}(L)=\infty$
+exceeds $3.7\%$. Within the quartic fields with dihedral Galois closure
+of order eight, these lower densities exceed $30.3\%$ and $21.8\%$,
+respectively.
+\end{theorem}
+
+\begin{proof}
+The modular curve and its completed-square equation are
+\[
+ E=X_1(11)\colon y^2+y=x^3-x^2,\qquad
+ (2y+1)^2=4x^3-4x^2+1.
+\]
+Noncuspidal $L$-points classify curves with the marked point.
+The map to the $j$-line has finite fibres. See
+\href{https://arxiv.org/pdf/1103.5906}{Kamienny--Najman, \S2 and Theorem 2},
+and \href{https://arxiv.org/pdf/1005.0558}{Najman, Lemma 10} with $s=-y$.
+The point at infinity and the four points at $x=0,1$ are rational cusps.
+Over any quadratic field $K$ these five points give all the torsion.
+Indeed, the cubic above is irreducible over $\Q$, so there is no
+$2$-torsion. At a prime above $2$, odd torsion injects under good
+reduction, and $\#E(\F_2)=\#E(\F_4)=5$. The five points are torsion
+by the rational rank calculation below.
+
+Write $K_D=\Q(\sqrt D)$ for fundamental discriminants $D\ne1$.
+We use two finite sets
+\[
+ \mathcal A=\{-3,-4,5,12,-15,-20,-23\},\qquad
+ \mathcal B=\{-7,8,-8,13,17\}.
+\]
+For $D\in\mathcal B$ take respectively
+$x=-1,1/2,-1/2,1/4,2$. The completed square takes values
+$-7,1/2,-1/2,13/16,17$. Each point lies outside the five cusps
+above and has infinite order. Hence $J_{11}(L)$ is infinite for
+every $L$ containing any of these five quadratic fields.
+
+\paragraph{Rank zero in the other seven fields.}
+For $D\in\mathcal A\cup\{1\}$ put $d=|D|$, $\chi_D=(D/\cdot)$
+and $z_D=\exp(-2\pi/(d\sqrt{11}))$. The case $D=1$ denotes the
+untwisted curve. The \href{https://www.lmfdb.org/EllipticCurve/Q/11/a/3}{curve
+$11.\mathrm{a}3$} has conductor $11$ and split multiplicative reduction
+at $11$, so its root number is $+1$. The coprime quadratic twist
+formula gives conductor $11d^2$ and sign $\chi_D(-11)=+1$ in each case.
+Splitting the Mellin integral at $1/(d\sqrt{11})$ and using the
+functional equation gives
+\[
+ L(E^D,1)=2\sum_{n\ge1}\frac{a_n\chi_D(n)}{n} z_D^n,
+ \qquad \sum_{n\ge1} a_n q^n=q\prod_{m\ge1}(1-q^m)^2(1-q^{11m})^2.
+\]
+Equivalently, compute $a_\ell=\ell+1-\#E(\F_\ell)$ for good primes,
+$a_{11^r}=1$, and use multiplicativity and the good-prime recurrence
+$a_{\ell^r}=a_\ell a_{\ell^{r-1}}-\ell a_{\ell^{r-2}}$ for $r\ge2$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$D$ & $1$ & $-3$ & $-4$ & $5$ & $12$ & $-15$ & $-20$ & $-23$\\
+\midrule
+$\lfloor10^4 z_D\rfloor$ &1504&5318&6227&6846&8539&8813&9096&9209\\
+$L(E^D,1)>$ &.253&1.684&1.458&2.837&1.831&.751&.630&.541\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row use $3.1415926<\pi<3.1415927$,
+$3.3166247<\sqrt{11}<3.3166249$ and the Taylor polynomials for
+$e^{-t}$ of degrees $15$ and $14$ as lower and upper bounds.
+Given the integer $k$ in that row, evaluate the first $80$ terms
+at $k/10^4$ for positive coefficients and $u=(k+1)/10^4$ for
+negative coefficients. Subtract $4u^{81}/(1-u)$ for the tail,
+using $|a_n|\le\sqrt n\sum_{a\mid n}1\le 2n$. This proves the
+second row by rational arithmetic. The
+\href{https://arxiv.org/pdf/2110.05521}{Gross--Zagier--Kolyvagin theorem
+(as recalled in Remark 1.2)} gives rank zero over $\Q$ for each
+twist. The quadratic rank decomposition now gives
+$E(K_D)=E(\Q)$ for $D\in\mathcal A$.
+
+\paragraph{From quadratic to quartic fields.}
+The splitting field of the cubic has group $S_3$ with quadratic
+subfield $\Q(\sqrt{-11})$. Hence $E[2]$ has image $S_3$ over each
+$K_D$ for $D\in\mathcal A$. For $L/K_D$ quadratic with character
+$\chi$, Section~\ref{sec:towers} gives
+$\selt(E^\chi/K_D)\le1$ outside a set of relative density zero.
+For positive $D$ the real place makes the two parities equally likely.
+For negative $D$ in $\mathcal A$, $11$ is inert. At the multiplicative
+place of norm $121$, the trivial and unramified nontrivial characters
+have opposite parity factors and equal weights. The other two have
+weight $1/121$ each, against $1$ for each unramified choice.
+Thus the absolute parity bias is at most $1/122$. In particular the
+limiting fraction with corank zero is at least
+\[
+ b_D=\begin{cases}1/2&D>0,\\121/244&D<0.\end{cases}
+\]
+Corank zero forces rank zero. This gives $E(L)=E(K_D)$
+outside finitely many exceptions, even without the integral theorem.
+Indeed only finitely many torsion points have degree at most four,
+and each new one generates $L$ over the fixed $K_D$. For the remaining
+fields $\sigma P-P$ is torsion fixed by $\sigma$, hence killed by two
+and therefore zero, for every $P\in E(L)$.
+Every such $L$ has $J_{11}(L)=\varnothing$.
+The argument needs no rank assertion in corank one.
+
+\paragraph{Field counts and rounding.}
+The count in Section~\ref{sec:towers} for dihedral quartics with
+quadratic subfield $K_D$ is $c_D X+o(X)$, where
+\[
+ c_D=\frac{L(1,\chi_D)}
+ {2^{1+r_2(K_D)}d^2\zeta(2)L(2,\chi_D)}.
+\]
+Here $r_2$ counts complex pairs. The factor $1/2$ counts the two
+conjugate extensions of $K_D$ once. Their $\Q$-isomorphism class
+has a unique quadratic subfield, so the contributions are disjoint.
+The following are strict integer lower bounds.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$D\in\mathcal A$ & $-3$ & $-4$ & $5$ & $12$ & $-15$ & $-20$ & $-23$\\
+$10^7 c_D>$ &130628&81425&74067&16895&8450&4731&4023\\
+\midrule
+$D\in\mathcal B$ & $-7$ & $8$ & $-8$ & $13$ & $17$ &&\\
+$10^7 c_D>$ &31965&33919&24767&14148&9485&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the table, truncate both Dirichlet series at $T=5000d$.
+Round each term to a multiple of $10^{-12}$, down for $s=1$ and
+up for $s=2$. Subtract $d/T$ from the first sum and add $d/T^2$
+to the second. These bounds follow by partial summation since
+each complete period sums to zero. Use $\zeta(2)<3.1415927^2/6$.
+Consequently
+\[
+ \sum_{D\in\mathcal A} b_D c_D>0.0159169,
+ \qquad \sum_{D\in\mathcal B}c_D>0.0114283.
+\]
+By \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p10.pdf}{Bhargava,
+proof of Theorem 4, p.~1060}, the linear counting constants are
+less than $0.306$ for all quartics and $0.0524$ for dihedral quartics.
+Dividing gives the asserted lower densities.
+The companion script \texttt{check\_eleven.py} verifies the two tables
+with rational bounds and compares both ways of computing $a_n$.
+\end{proof}

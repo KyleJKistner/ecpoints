@@ -1,0 +1,305 @@
+\subsection{Lifts and displacement minima on the selected pool}
+\label{sec:projected-minimum}
+
+Here $F_{\rm sc}$ denotes the restriction scale and $F$ the division
+field. Write $P=Q(1.145)$ and $s=Q(1.15)$ for the two matrix
+scales in III, lines 3277--3283. In this subsection $s$ is not
+a frequency. The symbols $\ll$ in
+\[
+ g\ll P\ll s\ll\lambda^{-1}\ll f\ll F_{\rm sc}
+\]
+denote power gaps. All lengths on a slot are divided by its
+projected length, and the mixture on a remote pool is divided by
+$\mu\sum_q h_q$, with $\mu$ the projected remote length. Use this
+same denominator on tuples irrespective of arity. These divisions
+precede coarsening from $F_{\rm sc}$.
+
+We use the flag, degree and legal family rules of II, Sections 7.3
+and 7.5, and the projected return construction above. The inputs
+have the score cap, stability and mean height bounds of III,
+lines 10786--10797. In particular we use the common sampling of
+the anchor, the subbundle representatives of the returns and
+their supplying section cuts. We explain the needed precision
+of this construction and show how the minimum over all flags is
+determined by the comparisons of linear systems.
+
+\begin{lemma}\label{lem:projected-systems}
+Let a vertical automorphism $T$ be given by the ratio of two
+integral matrices of cost at most $\lambda^{1.6}$, invertible
+at all pool primes. For any of the returned flags the normalized
+lengths of all positive primitive systems of $s$-moderate size
+in its upper cuts and the graph of $T$ agree through $s$ on
+the reduced remote return and the main return. The same holds
+with several returns on the common grid. Each system counts
+all copies in its size.
+\end{lemma}
+\begin{proof}
+First consider reduction to the pool. For a remote band of
+thickness $w\sim\lambda^2$, left frequency $u$ and log length
+$l\sim\lambda^{.1}$, use the cut cost $-u\deg/(\mu\lambda)$.
+Proposition~\ref{prop:cubicslots} and the quotient bound give
+a lower bound $-O_K(w\log(2/l)/\lambda)$ per copy. The whole cost
+is negligible through $s$. The costs of the return cuts are
+moderate at $g$ by the sampled height bounds and grid spacing.
+An integral matrix graph of cost $c$ has pole at most $c\nu$,
+so its additional scaled cost is at most $c/\lambda$.
+
+For any $s$-moderate list of predicates with $s$-moderate scaled
+costs, form their independent product $A_0$ with the free variables,
+intersect with the copying graph $B_0$ and project by $\pi$. Addition
+graphs can be included as predicates. With $M=A_0\cap B_0$, the two
+rebates sum to
+\[
+ \deg(\pi M)+\deg(\ker(\pi|_M))+\deg(A_0+B_0)-\deg A_0-\deg B_0 .
+\]
+Indeed the meet excess and projection deficit have opposite
+terms $\deg M$. The projection of the reduced $M$ belongs to
+both answers, and their total excess over that image is bounded
+by the rebates, as in III, lines 26402--26449. Each selected
+prime occurs once on the low band. Thus the discrepancy divided
+by pool length is at most an $s$-moderate factor divided by
+\[
+ \frac{u}{\lambda}\sum_q h_q
+     \sim 2Ak_A,\qquad k_A=\lceil\lambda^{-.005}\rceil .
+\]
+This vanishes through $s$. The argument applies also to
+arbitrary remote cuts of the specified cost without stability.
+On reduction the numerator and denominator graphs are the
+actual local graphs. Reversing the denominator graph and
+composing is an existential linear system.
+
+Next compare the remote and main slots at their direct aggregate
+of matching first-power crossings, independently of the pool.
+Its length is asymptotic to $\mu\mu_{\rm main}/u$. The factors
+$u/\mu=O(\lambda^{5.9})$ and $1/\mu_{\rm main}$, the latter
+$s$-moderate, show that this length exceeds every standard power
+of $s$. On the main side the supplying width
+$\mu_{\rm main}+(2A+1)\lambda$ and its inverse are $s$-moderate.
+The supplying section degrees are bounded at $s$ by the sampled
+height estimate of III, lines 27311--27327. In particular its
+boundary term $2AJ$ divided by this width is negligible, since
+$J/\lambda$ is bounded at $g$. Integrality of evaluation and
+nonpositive section subdegrees give the same bounds for the
+image and kernel, using the upper bound on slot subdegrees.
+The separation rebate thus bounds the total deficit of the
+common section image in the high projections by an $s$-moderate
+quantity. This image lies also in the low reductions.
+The two individual lengths agree to relative ambient precision
+$s$ by radial proportionality through $f$ and the lens kernel
+bound. Hence the normalized discrepancy of the return predicates
+vanishes through $s$. The vertical graphs agree literally.
+
+For a whole linear system apply the same two rebates, now on
+both slots. The main costs are $s$-moderate and the high lens
+kernel error is negligible relative to the aggregate even with
+$s$-moderate multiplicity. The remote cut heights multiplied by
+$u/\mu$ are $O(\lambda)$ times an $s$-moderate bound. Finally
+changing the input predicates of the product changes the answer
+by at most the sum of their discrepancies, by intersection
+with the fixed copying graph and projection. This proves the
+claim. The argument uses the original sample. The widths lost
+at the ends are $O(A\lambda)$, the regular times were selected
+through $f$, and the prime and lens errors remain negligible at
+$s$ as in III, lines 27428--27440. An internal maximum gives
+uniformity over legal choices of the systems.
+\end{proof}
+
+\begin{lemma}\label{lem:projected-lifts}
+With the projected pool and the scaled remote height
+$C(Z)=(u/\lambda)h(Z)$, the lift cost and map
+\[
+ D(x)=\min_Z\{C(Z)+d_2(x,\overline Z)^2/2\},\qquad
+ \Pi x=\overline Z_{\min}
+\]
+satisfy the conclusions of III, lines 27610--27652. Here lifts
+have subbundle cuts, lists of $F_{\rm sc}$-moderate size,
+and scores and scaled height moderate at $P$. The bar denotes
+reduction to the pool.
+\end{lemma}
+\begin{proof}
+The uniform lower bound on cut costs and the vanishing whole
+cost give nonnegativity, invariance under constant shifts and
+decrease under clamping at $P$. For a grid of step $1/s$,
+every cut of an admissible lift has $s$-moderate cost by
+integration and the lower bound on all other cuts. For arbitrary
+lifts choose in each grid gap a cut of least cost among the steps
+meeting that gap in positive length. This preserves nesting,
+does not increase cost and changes the scores by at most $1/s$.
+Low reduction preserves marginal lengths and contracts both
+distances. The remote rebate calculation in
+Lemma~\ref{lem:projected-systems} on the grid gives equality
+of intersections in the mixture through $s$, hence preservation
+of both distances and lattice operations at $P$. Uniqueness
+of geodesics gives preservation of segments.
+
+For any positive coefficient of $C$ through $P$, clamp to the
+input bounds and optimize on the grid. The negative objective
+is an allowed reward. Its degree coefficients are positive,
+and mixed upper tails of the squared distance are signed
+lengths of intersections of reductions with specified local
+cuts. One uses cumulative joins of tokens on the projected
+summand and the selector in Section~\ref{sec:cubicframes}.
+The mask of retained primes and branches is fixed independently
+of the variable. Comparison with a constant flag gives
+affordability. Rounding as above proves attainment at $P$.
+
+The variance inequality now follows by testing segments to
+any competitor. The proof of III, lines 28333--28439, uses
+only this preservation of segments, convexity and homogeneity
+of cost, submodularity under meet and join, and the flag metric
+inequalities. These hold here by the preceding calculation
+and II. In particular the minimizing reduction is unique,
+$\sqrt{2D}$ is $1$-Lipschitz, $\Pi$ contracts both distances,
+and the midpoint convexity gap is at least
+$(d_2(x,y)-d_2(\Pi x,\Pi y))^2/8$. The Low register
+representatives have zero lift cost by the projected register
+comparison. To transport lifts by a cheap action as defined
+in III, lines 27548--27554, temporarily separate all $F$-branches
+on the remote slot. Per unit score range the cost of this change
+is $O((w/\lambda)\log\operatorname{rd}(F))$, negligible through
+$P$. The pole in either direction is at most $\nu$ times the
+larger clearing cost, by graph interchange. Thus transport
+preserves lift cost, including after restoring the lattice.
+
+For the prescribed input the sampled minimization identifies
+$\Pi$ with the reduction of the return to the original accuracy
+by the variance inequality. For equality of $D$ across remote
+tiles through $P$, repeat the sampling only for this comparison
+on $\lceil s\rceil$ equal gaps. This has spacing negligible at
+$P$ with inverse moderate at $s$. In the resampling argument
+of III, lines 28474--28510, $uk_A/\mu=O(\lambda^{5.895})$
+still holds, the number of groups remains
+$\sim\lambda^{-.015}$ and the log count of remote tiles stays
+$g$-moderate. The concentration bound therefore applies jointly.
+The auxiliary returns are affordable by the norm identity.
+A clamped minimizing lift competes in this auxiliary calculation,
+so $2D$ equals the difference of the squared norms of the input
+and the auxiliary return. Both are independent of the tile
+through $P$ by the mass calculation and common cut proportions.
+
+For the sector assertion use the specialized packed minimum
+from Section~\ref{sec:cubicframes}. Given a sector minimizer
+$X$, minimize $tD(Y)+d_2(X,Y)^2/2$ for $t>0$ through $P$.
+Eliminating $Y$ first leaves the lift problem with cost
+coefficient $1+t$ after rescaling. Uniqueness and cheap
+symmetry put $Y$ in the sector. The offset and graph flags
+have zero lift cost. Adding a nonnegative multiple of any
+such flag cannot increase $D$ by subadditivity of $C$ and
+contraction of addition. Thus for each offset operation $U$
+and scaled graph flag $G$, adding $zG$ to $UY$ and undoing
+the offset cannot improve the distance to $X$. Since $U$
+is isometric on sector points and the opposite offset contracts,
+\[
+ d_2(UX,UY+zG)\ge d_2(UX,UY),\qquad z>0 .
+\]
+Expanding and using superadditivity of the pairing gives
+$\langle UY,G\rangle\ge\langle UX,G\rangle$ on letting $z$
+decrease to zero. Hence none of the negative pairing tests
+increases. Optimality of $X$ implies that the mean squared
+distance to the inputs cannot decrease. Averaging the variance
+inequality for $Y$ over those inputs gives
+$D(Y)\le\mathbb E D(\text{input})$. Since
+$d_2(X,Y)^2\le2tD(X)$, the same follows for $X$ by continuity.
+\end{proof}
+
+\begin{proposition}\label{prop:projected-minimum}
+For the automorphisms of Lemma~\ref{lem:projected-systems},
+any positive displacement multiplier $\rho$ and time $\tau$
+in the residue at $P$, the minimum
+\[
+ \min_Z\left\{\rho\,d_1(Z,TZ)/2+d_2(Y,Z)^2/(2\tau)\right\}
+\]
+agrees through $P$ on the reduced remote and main returns $Y$.
+It is attained on each carrier. The test includes either
+sign and every fixed positive power of the original, auxiliary
+and combined markers in III, lines 28784--28805.
+\end{proposition}
+\begin{proof}
+We detail the finite comparison in III, lines 28572--28781,
+to check the scalar and size conditions on these carriers.
+Multiplication by any nonzero integer of magnitude at most
+$\lceil s^{20}\rceil$ acts invertibly on the main slot by
+the scalar rule and on the pool because each selected prime
+is $\gg\lambda^{-8}$. Every subobject is preserved in both
+directions by additivity and equality of lengths in
+strictification. Restricting to a color preserves these facts.
+
+Clamp to the range of $Y$ and round to a common grid of step
+$1/s$. The error vanishes at $P$. After removing constants
+and changing sign, the objective multiplied by $\tau$ is
+the integral over grid gaps of
+\[
+ L_b(V)=\langle\mathbf1_V,Y\rangle-b|V|
+   -\tau\rho\left(|V|-|(V\oplus V)\cap\operatorname{graph}T|\right)
+\]
+for the variable upper cut $V$ and gap midpoint $b$. This
+follows by expanding the square and integrating the leakage.
+Each functional is supermodular. Cuts optimal within $s^{-4}$
+can be joined with all higher cuts. Indeed the loss at $b$
+from joining a higher cut is bounded by the loss at its
+own midpoint from intersecting it with the current cut.
+There are at most $s^2$ gaps, so the loss vanishes at $P$.
+
+On the doubled carrier replace $V\oplus V$ by a free cut $U$,
+using half its length and half its intersections with the doubled
+center cuts in the linear and pairing terms. Average over the
+eight signed permutations. The result agrees with $L_b$ on
+doubles. All intersection coefficients are nonnegative, with
+sum moderate at $P$. Dividing by a $P$-moderate bound at least
+one and adding a zero test if necessary gives the functional
+\[
+ L(U)=a|U|-\mathbb E|U\bmod A|
+\]
+for a random test $A$ from the center cuts, graph translates
+and zero. Include the trivial candidates always. They suffice
+for $a$ outside $[0,1]$, so use the clipped value of $a$
+for sampling.
+
+Set $n_1=\lceil s^{20}\rceil$ and $m_1=\lfloor\sqrt{n_1}\rfloor$.
+Start with polynomials of degree less than a uniform integer
+in $[1,m_1]$ with coefficients in the doubled carrier. At each
+$i=1,\ldots,n_1$ increase the bound by an independent Bernoulli
+variable $B_i$ of mean $a$ and impose at $i$ an independent
+test $A_i$. Write $X_i$ for the possible values just before
+the test. The change in solution length is
+$B_i|X_i|-|X_i\bmod A_i|$. Indeed, on an increase, division
+by the variable minus $i$ identifies the kernel of evaluation
+with the preceding space since all differences $j-i$ at earlier
+nodes are units preserving the earlier cuts. Conditioning on
+the past tests and increments, the two means of $|X_i|$ for
+the current increment differ by at most $2/m_1$ by translation
+of the initial uniform interval. Thus the expected increment
+is at most $\mathbb E L(X_i)+2/m_1$. Restricting all final
+coefficients to any fixed $U$ gives expected final length at
+least $n_1L(U)$ by the sum of the individual image bounds.
+Initial length is at most $2m_1$. Consequently
+\[
+ L(U)\le\max_{i,\text{ paths}}L(X_i)+2/m_1+2m_1/n_1 .
+\]
+The error is at most $s^{-8}$ after restoring the normalization.
+Joining the signed permutations of a best candidate costs
+$O(s^{-8})$ by supermodularity. The invariant result is a double
+since twice each coordinate projector is the difference of
+the identity and a sign change, and two is invertible.
+
+Every candidate and every intersection needed for its score
+is a projected linear system of $s$-moderate size. Indeed
+evaluation coefficients have $O((m_1+n_1)\log(2n_1))$ bits
+and integer multiplication is expressed by successive doubling
+and addition. Path counts have $s$-moderate logarithms. Thus
+Lemma~\ref{lem:projected-systems} identifies the candidate
+scores uniformly through $s$ and hence their maxima, before
+the orbit joins. The nested construction gives attainment
+through $P$ and equality of the two minima. The variance and
+contraction assertions of III, lines 28772--28780, follow
+by the same metric argument as for lifts, now with penalty
+$\tau\rho\,d_1(Z,TZ)/2$.
+
+Finally the marker functions and their reciprocals have
+the torsion bounds and test units of
+Section~\ref{sec:cubicframes}. Fourier inversion contributes
+only dyadic denominators, and the logarithmic cost including
+clearing is $m$-moderate divided by $n$, less than
+$\lambda^{1.6}$ for every fixed power. The matrices are
+vertical. This verifies the hypothesis on $T$.
+\end{proof}

@@ -1,0 +1,482 @@
+\input{preamble}
+\hypersetup{pdftitle={From quadratic twists to cubic fields in discriminant order}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Fr}{\operatorname{Frob}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\SelD}{\mathcal X}
+\newcommand{\cinf}{c_\infty}
+\renewcommand{\thetheorem}{\ifnum\value{section}=0 \Alph{theorem}\else\arabic{section}.\arabic{theorem}\fi}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+{\noindent\sffamily\LARGE\bfseries\color{ink} From quadratic twists to cubic fields\\[3pt]
+in discriminant order\par}
+\vspace{5pt}
+{\noindent\sffamily\large\color{muted} Positive proportions and simultaneous dihedral extensions\par}
+\vspace{7pt}\hrule\vspace{10pt}
+
+For an elliptic curve $E/\Q$ and a number field $J$, put
+\[
+ d_E(J)=\dim_{\F_3}\Sel_3(E/J),\qquad
+ s_E(J)=\corank_{\Z_3}\Sel_{3^\infty}(E/J).
+\]
+Let $\cL(X)$ count each isomorphism class of non-Galois cubic fields
+$L$ with $|\Disc L|\le X$ once. All lower proportions below are
+limit inferiors. Write $\omega$ for the mod-$3$ cyclotomic character.
+
+\begin{theorem}[Cubic fields]\label{th:cubic}
+Suppose $E/\Q$ admits a rational $3$-isogeny $\phi$ with kernel
+character $\alpha\notin\{1,\omega\}$ and $\Sel_3(E/\Q)=0$.
+For each $j=0,1$,
+\[
+ \liminf_{X\to\infty}
+ \frac{\#\{L\in\cL(X): d_E(L)=s_E(L)=j\}}{\#\cL(X)}>0 .
+\]
+In the zero case $\Sha(E/L)[3^\infty]=0$, and $E(L)=E(\Q)$
+apart from finitely many exceptions. In the one case the rank is at
+most one and equals one if $\Sha(E/L)[3^\infty]$ is finite.
+
+For every $E_0/\Q$ with a rational $3$-isogeny, a positive lower
+proportion of its quadratic twists $E$ satisfy the hypotheses and
+admit the following choice of signatures. One can take totally real
+fields for $j=0$ and complex cubic fields for $j=1$, retaining positive
+lower proportions in $\cL(X)$ in both cases.
+\end{theorem}
+
+Twists are ordered by absolute fundamental discriminant. The curve is
+fixed before the fields are counted. The constants can depend on the
+curve. The same positivity holds among all cubic fields, since the
+Davenport--Heilbronn theorem gives linear growth for the denominator
+\cite{DH}. No analytic nonvanishing statement is asserted.
+
+\paragraph{Method and comparison.}
+One chooses a quadratic resolvent with small Selmer group and places
+a cyclic cubic extension above it using a fixed finite supply of primes.
+This bounds the extra discriminant factor independently of the resolvent.
+The lower bound in the odd case comes from Mazur--Rubin
+\cite[Theorem 7.2]{MR}. Their Theorem~7.3 also gives the regular
+representation over $\Q_3$ under local hypotheses including good
+ordinary reduction at primes above $3$. Burns, Macias Castillo and
+Wuthrich \cite[Corollary 2.10(ii)]{BMW} prove integral projectivity
+and multiplicity one in the dihedral case under hypotheses including
+splitting of $3$ in the quadratic field and good reduction above $3$.
+Here we arrange complete splitting above $3$ in the extension of the
+quadratic field, allowing arbitrary reduction there. We determine the
+integral module with its involution simultaneously throughout an
+elementary abelian extension.
+
+Graham's preprint \cite[Theorem 1 and \S\S1--2]{G} also uses quadratic
+resolvents and isogeny averages, with ring class conductor $1$ or $13$.
+For certain twists of $19\mathrm a3$ it claims analytic and
+Mordell--Weil ranks zero and one on two positive proportions of complex
+cubic fields, with vanishing $3$-Selmer group in the rank-zero family.
+The preprint describes itself as awaiting expert review. We use none
+of its assertions. Theorem~\ref{th:cubic} covers every rational
+$3$-isogeny twist family and gives an unconditional rank-one statement
+for Selmer groups.
+
+\section{A transfer theorem with varying quadratic resolvent}
+
+Write $E^D$ for the quadratic twist by the fundamental discriminant
+$D$, and $K_D=\Q(\sqrt D)$ for the associated quadratic field.
+Call a rational prime $q$ \emph{admissible} for $E$ if
+\[
+ q\nmid 3N_E,\qquad q\equiv1\pmod 3,\qquad E(\Q_q)[3]=0 ,
+\]
+where $N_E$ is the conductor of $E$. Write
+$\SelD_E(J)=\Sel_{3^\infty}(E/J)^\vee$ for the Pontryagin dual.
+For a finite abelian group $B$ of odd order, use the notation
+$\Z_3[B]^{-}$ for the regular module with an extra involution $c$
+acting by $[h]\mapsto-[h^{-1}]$.
+
+\begin{theorem}[Simultaneous transfer]\label{th:transfer}
+Assume $d_E(\Q)=0$ and that there are infinitely many admissible
+primes. Fix $j\in\{0,1\}$. Suppose a set $\cD$ of quadratic
+discriminants with $d_{E^D}(\Q)=j$ satisfies
+\[
+ \#\{D\in\cD:|D|\le Y\}\gg Y .
+\]
+For each fixed $k\ge1$ there is a constant $C$ such that for
+$\gg Y$ of these $D$ with $|D|\le Y$ one can choose a Galois field
+$F/\Q$ containing $K=K_D$, with
+\[
+ H=\Gal(F/K)\simeq(\Z/3\Z)^k,\qquad
+ \Gal(F/\Q)=H\rtimes\langle c\rangle,\qquad chc^{-1}=h^{-1},
+ \quad c^2=1 .
+\]
+For every subgroup $U\subseteq H$, put $B=H/U$, $J=F^U$ and
+$L_U=J^{\langle c\rangle}$. Then
+\begin{align}
+ \SelD_E(J)&\simeq(\Z_3[B]^{-})^{\oplus j}
+        \quad\text{as $\Z_3[\Gal(J/\Q)]$-modules},\label{eq:dual}\\
+ d_E(J)=s_E(J)&=j|B|,\qquad
+ d_E(L_U)=s_E(L_U)=j\,\frac{|B|-1}{2} .\label{eq:layers}
+\end{align}
+In particular the $(3^k-1)/2$ index-three subgroups $U$ give
+pairwise nonisomorphic cubic fields with
+\[
+ \Disc L_U=D f_U^2,\qquad 1\le f_U\le C,\qquad
+ d_E(L_U)=s_E(L_U)=j .
+\]
+Their Galois closures have compositum $F$. All implicit constants
+may depend on $E,k,\cD$.
+\end{theorem}
+
+No local independence hypothesis on $\cD$ occurs in this statement.
+In particular it applies to a curve of full mod-$3$ image if the
+two Selmer inputs hold for the chosen $j$. In that case Chebotarev
+supplies admissible primes with Frobenius $-I$. The quadratic-twist
+density hypothesis for such a curve is a separate problem.
+
+\subsection{Choosing a bounded collection of primes}
+
+Let $S$ be the set of rational primes dividing $3N_E$, and put
+$r=k+|S|+1$. Among all fundamental discriminants in absolute value
+order, splitting at any fixed distinct odd primes $q$ is independent
+in the limit, with respective probabilities $q/(2(q+1))$. Indeed, for
+a squarefree integer $d$ the discriminant is $d$ or $4d$ according
+to its residue modulo $4$. In each allowed class modulo $4$, the
+squarefree sieve gives the conditional mass of divisibility by $q$
+as $(q-1)/(q^2-1)=1/(q+1)$, by counting residues modulo $q^2$ other
+than zero. The nonzero residues modulo $q$ have equal masses. For
+any finite set of odd primes the factors multiply by the Chinese
+remainder theorem and the same sieve outside these moduli. These
+factors are unchanged when summing over classes at $2$ and signs.
+
+Choose a fixed list $\mathcal P$ of $n$ admissible primes. As $n$
+increases, the limiting proportion splitting at fewer than $r$
+of these primes tends to zero, bounded above by
+$\sum_{a<r}\binom na(2/3)^{n-a}$ since each splitting probability
+exceeds $1/3$. Choose $n$ once so that this exceptional set has
+upper density less than half the lower density of $\cD$ among
+quadratic discriminants. Thus $\gg Y$ choices remain. For each such
+$D$ choose $r$ split primes $q_i$ from the list. We can discard
+$D=-3$. Write
+\[
+ \fr=\prod_{i=1}^{r}q_i\cO_K,\qquad C=\prod_{q\in\mathcal P}q.
+\]
+In particular $E(K)[3]=0$ since $K_v=\Q_{q_i}$ at $v\mid q_i$.
+
+\subsection{Ray class characters}
+
+Let $\tau$ denote the nonidentity automorphism of $K/\Q$.
+Consider the ray class sequence with finite modulus $\fr$,
+\[
+ \cO_K^\times\longrightarrow(\cO_K/\fr)^\times
+ \longrightarrow\Cl_{\fr}(K)\longrightarrow\Cl(K)\longrightarrow1 .
+\]
+On finite abelian groups we take the $3$-primary part and the
+minus summand for $\tau$. Both operations are exact, the latter
+by the idempotent $(1-\tau)/2$. Each $q_i$ gives two copies of
+$\F_{q_i}^{\times}$ interchanged by $\tau$, hence contributes one
+cyclic factor of nonzero $3$-power order to the minus part.
+The image of the unit group costs at most one generator, since the
+unit rank is at most one and $K\ne\Q(\sqrt{-3})$. The image of
+the residue group in the ray class group consequently has minus
+$3$-rank at least $r-1$. This lower bound passes to the ambient
+group by the injection on $3$-torsion. A finite abelian $3$-group
+has the same dimension on $3$-torsion as modulo $3$, so
+\[
+ \dim_{\F_3}\Hom(\Cl_{\fr}(K),\F_3)^-\ \ge\ r-1 .
+\]
+For each rational prime of $S$ impose vanishing on the classes of
+all primes above it. This costs at most one equation per rational
+prime, since conjugate evaluations are opposite and a fixed prime
+already has evaluation zero. The resulting space has dimension at
+least $k$.
+
+Choose $k$ independent characters. By ray class field theory the
+intersection of their kernels cuts out an extension $F/K$ with
+group $H\simeq(\Z/3\Z)^k$. Equivariance of reciprocity makes
+$F/\Q$ Galois, with every lift of $\tau$ acting on $H$ by inversion.
+The square of such a lift lies in $H$ and is fixed by inversion, so
+it is trivial. Every prime above $S$ splits completely in $F/K$.
+All ramification in $F/K$ lies over the $q_i$, with each such place
+distinct from its conjugate.
+
+For $[H:U]=3$, let $\chi$ be either nontrivial complex character of
+$H/U$, viewed as a character over $K$. Its conductor divides $\fr$.
+Conjugation sends $\chi$ to $\chi^{-1}$, so the conductor is a product
+of conjugate pairs $q_i\cO_K$ and has norm $f_U^2$ for a divisor
+$f_U$ of $\prod_i q_i$. The permutation representation on the
+three embeddings of $L_U$ is $\mathbf1\oplus\Ind_{K}^{\Q}\chi$.
+The conductor--discriminant and induction formulas give
+$|\Disc L_U|=|D| f_U^2$. The quadratic resolvent is $K$, giving the
+asserted sign. The normal closure of $L_U$ is $F^U$, since a
+reflection has trivial core in $S_3$. Distinct $U$ give distinct
+normal closures, which as normal subfields of a fixed algebraic
+closure cannot be conjugate. The intersection of the index-three
+subgroups of $H$ is trivial. This proves the field assertions.
+
+\section{Selmer groups in the simultaneous extensions}
+
+Fix $U$ as in Theorem~\ref{th:transfer}. The argument applies also
+to $U=H$, with $J=K$. Because $B$ is a $3$-group and $E(K)[3]=0$,
+we have $E(J)[3]=0$. Indeed a nonzero $\F_3[B]$-module has nonzero
+invariants. For a quadratic extension, restriction identifies the
+$3$-Selmer group downstairs with the invariants upstairs. This
+follows from inflation--restriction and its local counterpart since
+the group has order prime to $3$, with the Kummer conditions preserved
+in both directions by restriction and norm. Applying this to $E$
+and to its quadratic twist, with the twisting isomorphism changing
+the sign of $\tau$, gives the eigenspace decomposition
+\[
+ \Sel_3(E/K)=
+ \Sel_3(E/\Q)\oplus\Sel_3(E^D/\Q).
+\]
+Thus the dimension is $j$ and $\tau$ acts by $-1$.
+
+\begin{lemma}\label{lem:control}
+Restriction induces $\Sel_3(E/K)\simeq\Sel_3(E/J)^B$,
+equivariantly for $c$.
+\end{lemma}
+\begin{proof}
+Global inflation--restriction is an isomorphism onto invariants
+on $H^1$ because $E(J)[3]=0$. A class satisfying the Kummer
+conditions over $K$ still satisfies them over $J$. For descent,
+let $w\mid v$ in $J/K$. At $v$ above $S$ the completion is
+unchanged. At $v\mid q_i$, local Tate duality, the Weil pairing,
+and the local Euler characteristic formula away from $3$ give
+\[
+ \dim H^1(K_v,E[3])=2\dim E(K_v)[3]=0 .
+\]
+At every remaining finite $v$, $E$ has good reduction, $v\nmid 3$
+and $J_w/K_v$ is unramified. The local Kummer conditions on both
+sides are unramified classes. Indeed reduction identifies the
+quotient by $3$ with that over the residue field, and the latter
+Kummer map is onto by Lang's theorem. Unramifiedness is detected
+by restriction because the inertia groups agree. Archimedean
+$H^1$ vanishes. This proves the claim by functoriality.
+\end{proof}
+
+Put $W=\SelD_E(J)$ and let $I$ be the augmentation ideal of
+$\Z_3[B]$. The coefficient sequence for multiplication by $3$ on
+$E[3^\infty]$ gives
+\[
+ 0\longrightarrow E(J)[3^\infty]/3E(J)[3^\infty]
+ \longrightarrow\Sel_3(E/J)
+ \longrightarrow\Sel_{3^\infty}(E/J)[3]\longrightarrow0 .
+\]
+The local comparison here follows by mapping both cohomology groups
+to $H^1(J_w,E)$ at each place $w$. The first term vanishes. Hence
+$W/3W$ is dual to $\Sel_3(E/J)$, and
+\[
+ (W/(3,I)W)^\vee=\Sel_3(E/J)^B\simeq \Sel_3(E/K)
+\]
+as modules for $c$. The finitely generated $\Z_3$-module $W$ is
+therefore generated by $j$ elements over the local ring $\Z_3[B]$
+with maximal ideal $(3,I)$, by Nakayama's lemma. In particular
+\[
+ s_E(J)\le d_E(J)\le j|B|.
+\]
+For $j=0$ this proves \eqref{eq:dual}. For $j=1$ the
+Cassels--Tate pairing gives $s_E(K)=1$. More precisely, by
+\cite[Proposition 2.1 and its proof]{MR}, the difference
+$d_E(K)-s_E(K)$, when $E(K)[3]=0$, is the dimension of the
+$3$-torsion in the finite quotient of $\Sha(E/K)[3^\infty]$
+by its maximal divisible subgroup. That dimension is even.
+
+We apply \cite[Theorems 7.1 and 7.2]{MR} with ground field $\Q$,
+quadratic field $K$, odd prime $3$ and abelian $3$-extension $J/K$
+dihedral over $\Q$. Their local hypotheses concern the primes of
+$K$ ramifying in $J/K$ and fixed by $\tau$. This set is empty,
+since all ramified places lie over split $q_i$. In particular no
+ordinary reduction assumption at $3$ is needed. For $J\ne K$ their
+odd-corank lower bound gives $s_E(J)\ge |B|$, which also holds for
+$J=K$. Thus both upper bounds are equalities.
+
+Choose a generator $w$ modulo $(3,I)W$. Its class has sign $-1$
+under $c$, so replacing a lift by $(w-cw)/2$ gives an anti-invariant
+generator. The resulting surjection $\Z_3[B]^{-}\to W$ has
+equal $\Z_3$-ranks on both sides and torsion-free source, and
+therefore is an isomorphism. This proves \eqref{eq:dual}.
+Finally $J/L_U$ is quadratic, so restriction identifies both
+Selmer groups over $L_U$ with the corresponding $c$-invariants.
+On the dual, coinvariants and invariants agree by averaging.
+In $\Z_3[B]^{-}$ the identity basis vector has sign $-1$ and each
+pair $h,h^{-1}$ with $h\ne1$ contributes one invariant generator.
+The same calculation works modulo $3$. This proves
+\eqref{eq:layers} and completes Theorem~\ref{th:transfer}.
+
+\begin{corollary}[Larger reflection fields]\label{cor:larger}
+Under Theorem~\ref{th:transfer}, put $m=(3^k-1)/2$.
+There are $\gg X^{1/m}$ pairwise nonisomorphic degree-$3^k$
+fields $L$ with $|\Disc L|\le X$, normal closure group
+$(\Z/3\Z)^k\rtimes C_2$ acting by inversion, and
+$d_E(L)=s_E(L)=jm$.
+\end{corollary}
+\begin{proof}
+Take $L=F^{\langle c\rangle}$. On restriction to $H$ the
+permutation representation is regular. Pairing its nontrivial
+characters by inversion gives one copy of $\Ind_K^\Q\chi$ per
+index-three subgroup $U$, in addition to the trivial line. Thus
+$|\Disc L|=\prod_{[H:U]=3}|\Disc L_U|\le(C^2 |D|)^m$.
+The normal closure is $F$ since the reflection subgroup has
+trivial core. Its unique quadratic subfield recovers $D$.
+Take $Y=X^{1/m}/C^2$.
+\end{proof}
+
+\section{Supplying the quadratic twists}
+
+Let $\phi:E\to E'$ be a rational $3$-isogeny, with dual
+$\widehat\phi$. For a squarefree signed integer $a$ write $\phi_a$
+for its twist. At a place $v$ define
+\[
+ c_v(\phi_a)=
+ \frac{\#(E'^a(\Q_v)/\phi_a E^a(\Q_v))}
+      {\# E^a[\phi_a](\Q_v)},\qquad
+ c(\phi_a)=\prod_v c_v(\phi_a).
+\]
+We spell out the deduction from Bhargava--Klagsbrun--Lemke
+Oliver--Shnidman \cite{BKLOS} because a rank-zero input by itself
+would not imply the Selmer vanishing required here.
+
+\begin{lemma}\label{lem:BK}
+For any such $E$ there are two families of twists, each defined by
+finitely many local squareclasses, of positive density among
+squarefree signed integers. They may be taken to have identical
+finite local conditions and opposite signs at infinity. In the
+first, $c(\phi_a)=1$ and at least a lower proportion $1/2$
+satisfy $d_{E^a}(\Q)=0$. In the second, $c(\phi_a)$ is constant
+in $\{3,1/3\}$ and at least a lower proportion $5/6$ satisfy
+$d_{E^a}(\Q)=1$. If $c(\phi)=1$, the first family can be chosen
+positive and the second negative.
+\end{lemma}
+\begin{proof}
+By \cite[Theorem 6.2]{BKLOS} all finite factors away from $6N_E$
+are identically one. Following the proof of
+\cite[Theorem 2.6(i)]{BKLOS}, choose local twists at $2$ and at
+all bad primes away from $3$ giving factor one, and at $3$ giving
+factor $1$ or $3$ \cite[Proposition 10.7 and Corollary 10.11]{BKLOS}.
+At infinity the two choices give $1$ and $1/3$
+\cite[Proposition 10.1]{BKLOS}. Choose first the sign making
+the product one and then the opposite sign. If already $c(\phi)=1$,
+we can simply prescribe the untwisted class at every finite prime
+dividing $6N_E$, allowing the two signs. These finite prescriptions
+are realizable and have positive density by the Chinese remainder
+theorem and the squarefree sieve. At any prime prescribed with odd
+valuation one imposes valuation one on the squarefree representative,
+and at $2$ the odd unit part is specified modulo $8$.
+
+Write $c(\phi_a)=3^t$. Discard the finitely many twists with
+rational $3$-torsion on either curve, since only finitely many
+quadratic characters occur on lines in either finite $3$-torsion
+module. By Cassels' formula \cite[(9.2)]{BKLOS} the dimensions of the
+forward and dual isogeny Selmer groups differ by $t$ in that order.
+Use the forward side for $t=0,-1$ and the dual for $t=1$.
+By \cite[Theorem 2.1 and \S9.1]{BKLOS} its average size on the
+prescribed family is $1+3^{-|t|}$. A nontrivial group has size
+at least three, so that side vanishes in lower proportion at least
+$1-3^{-|t|}/2$. On this event the two dimensions sum to $|t|$.
+The isogeny sequence bounds $d_{E^a}(\Q)$ by their sum, and the
+parity statement in \cite[\S9.2]{BKLOS} gives
+$d_{E^a}(\Q)\equiv t\bmod 2$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cubic}]
+For $\alpha\notin\{1,\omega\}$ the characters $\alpha$ and $\omega$
+are independent quadratic characters. Chebotarev gives infinitely
+many good $q\nmid3$ with $\alpha(\Fr_q)=-1$ and
+$\omega(\Fr_q)=1$. Both characters on the semisimplification of
+$E[3]$, namely $\alpha$ and $\omega\alpha^{-1}$, take value $-1$.
+Thus these primes are admissible, even when the extension of
+characters is nonsplit.
+
+Apply Lemma~\ref{lem:BK} to $E$. The twist by $a$ is the twist
+by the associated discriminant $D$, with $|a|\le |D|\le4|a|$.
+The map is injective after discarding $a=1$. Thus each required
+set $\cD$ has $\gg Y$ members of absolute discriminant $\le Y$.
+Taking $k=1$ and $Y=X/C^2$ in Theorem~\ref{th:transfer} gives
+$\gg X$ cubic fields for each $j$, distinguished by their quadratic
+resolvents. The sign of $D$ is the sign of the cubic discriminant.
+
+The Kummer sequences give the stated rank and $\Sha$ assertions.
+In the zero case both $E(L)$ and $E(\Q)$ consist of torsion.
+Only finitely many torsion points have degree at most three by
+Northcott's theorem and the bounded difference between canonical
+and naive heights. A nonrational point in a cubic field generates it,
+so the exceptions to equality of points are finite.
+
+Finally apply the first family of Lemma~\ref{lem:BK} to the
+original $E_0$. The resulting positive lower proportion of twists
+has trivial $3$-Selmer group and global ratio one. At most two
+twisting characters turn the chosen kernel character into $1$
+or $\omega$. Each remaining curve has the prescribed signatures
+by the last assertion of the lemma applied to that curve.
+\end{proof}
+
+\section{An explicit curve}
+
+Consider
+\[
+ E_0:\ y^2+y=x^3+x^2-23x-50,\qquad E=E_0^{-43}.
+\]
+The discriminant of the displayed equation is $37^3$. The line
+$y=5x-22$ meets $E_0$ triply at $(8,18)$, which therefore generates
+a rational subgroup of order three. Twist the quotient isogeny by
+$-43$ to obtain $\phi$ on $E$. Its kernel character $\alpha$ cuts
+out $M=\Q(\sqrt{-43})$, where $2,3,37$ are inert. The Minkowski
+bound $2\sqrt{43}/\pi<5$ gives class number one, since there are
+no ideals of norm two or three and the only ideal of norm four
+is $(2)$. The units are $\{\pm1\}$.
+
+Both isogeny Selmer groups inject by restriction into the corresponding
+cohomology over $M$, since the degree is two. For the forward group
+the target is $H^1(M,\F_3)$. At every finite place away from $3,37$
+the untwisted curve has good reduction and the Kummer classes are
+unramified. At $3$ the three sections of the original kernel reduce
+to distinct points, as the generator is affine and reduces to a
+nonidentity point of order three. Thus the kernel extends to a finite
+\'etale subgroup of the good model and the quotient isogeny is
+\'etale. Pulling it back along an integral section of the quotient
+shows that the Kummer classes are unramified there as well. At $37$,
+$\alpha$ is unramified nontrivial and $\omega$ is trivial locally.
+Both the kernel and its Cartier dual have zero invariants, so
+$H^1(\Q_{37},\F_3(\alpha))=0$ by local duality and the Euler
+characteristic formula. The restricted characters are everywhere
+unramified and hence trivial by the class number calculation.
+
+For the dual kernel $\mu_3\otimes\alpha$, restriction takes values
+in the minus part of $M^\times/M^{\times3}$. Valuations are zero
+modulo three at good places of $E_0$ away from $3$, by the
+unramified condition. At $3,37$ each prime is fixed by conjugation,
+so anti-invariance forces the same conclusion. The principal ideal
+is a cube and the unit group consists of cubes, proving that the
+dual group also vanishes. Hence $\Sel_3(E/\Q)=0$ by the isogeny
+sequence, and $c(\phi)=1$ by Cassels' formula since both rational
+kernels vanish. This gives an explicit instance of
+Theorem~\ref{th:cubic} with totally real cubic fields for zero and
+complex cubic fields for one.
+
+\begin{thebibliography}{BKLOS}
+\bibitem[BKLOS]{BKLOS}
+M.~Bhargava, Z.~Klagsbrun, R.~J.~Lemke Oliver and A.~Shnidman,
+\emph{Three-isogeny Selmer groups and ranks of abelian varieties in
+quadratic twist families over a number field},
+Duke Math. J. \textbf{168} (2019), 2951--2989.
+Numbering as in \link{https://arxiv.org/abs/1709.09790v2}{arXiv:1709.09790v2}.
+\bibitem[BMW]{BMW}
+D.~Burns, D.~Macias Castillo and C.~Wuthrich,
+\emph{On the Galois structure of Selmer groups},
+Int. Math. Res. Not. IMRN \textbf{2015} (2015), 11909--11933.
+Numbering as in \link{https://arxiv.org/abs/1505.04642}{arXiv:1505.04642}.
+\bibitem[DH]{DH}
+H.~Davenport and H.~Heilbronn,
+\emph{On the density of discriminants of cubic fields. II},
+Proc. Roy. Soc. London Ser. A \textbf{322} (1971), 405--420.
+\bibitem[G]{G}
+P.~Graham,
+\emph{Elliptic curves with rank zero and rank one over positive
+proportions of cubic fields}, preprint, 4 December 2026,
+\link{https://hexagonmath.org/pdf/2612.00556v1}{Hexagon 2612.00556v1}.
+\bibitem[MR]{MR}
+B.~Mazur and K.~Rubin,
+\emph{Finding large Selmer rank via an arithmetic theory of local
+constants}, Ann. of Math. (2) \textbf{166} (2007), 579--612.
+Numbering as in \link{https://arxiv.org/abs/math/0512085v2}{arXiv:math/0512085v2}.
+\end{thebibliography}
+\end{document}

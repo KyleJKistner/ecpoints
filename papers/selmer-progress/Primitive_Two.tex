@@ -1,0 +1,687 @@
+\input{preamble}
+\hypersetup{pdftitle={The primitive Selmer group in cyclic extensions of two-power degree}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\vc}{v_\pi}
+\newcommand{\St}{S_0}
+\newcommand{\qmark}{\mathfrak q}
+\renewcommand{\thetheorem}{\ifnum\value{section}=0 \Alph{theorem}\else\arabic{section}.\arabic{theorem}\fi}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} The primitive Selmer group in cyclic\\[3pt]
+extensions of two-power degree\par}
+\vspace{5pt}
+{\sffamily\large\color{muted} A residual distribution in conductor order\par}
+\vspace{7pt}\hrule\vspace{10pt}
+
+Fix $a\ge 2$ and an elliptic curve $E/\Q$ with
+$\Gal(\Q(E[2])/\Q)=\GL_2(\F_2)\simeq S_3$.
+Give equal weight to all cyclic fields $F/\Q$ of degree $2^a$ and
+finite conductor at most $X$. Write $K$ for the unique subfield
+with $[F:K]=2$. We study the contribution of this last step.
+When $a=2$, both the cyclic quartic field and its quadratic subfield vary.
+
+Choose a faithful character $\chi$ of $\Gal(F/\Q)$ with values in
+$\mu_{2^a}$ and put
+\[
+ \zeta=\zeta_{2^a},\qquad e=2^{a-1},\qquad
+ \OO=\Z_2[\zeta],\qquad \pi=\zeta-1.
+\]
+Let $A_\chi$ be the twist of $E\otimes_{\Z}\Z[\zeta]$ by multiplication
+by $\chi^{-1}$ on the lattice. Write
+\[
+ d(F)=\dim_{\F_2}\Sel_{2^\infty}(A_\chi/\Q)[\pi],
+ \qquad \selt(E/J)=\corank_{\Z_2}\Sel_{2^\infty}(E/J).
+\]
+A change of faithful character acts by an automorphism of the lattice
+carrying $\pi$ to an associate, so $d(F)$ is well defined.
+
+\begin{theorem}\label{thm:law}
+As $X\to\infty$ the law of $d(F)$ converges in total variation to
+\[
+ \nu(r)=\frac{c_2}{\prod_{j=1}^r(2^j-1)}\quad (r\ge 0),
+ \qquad c_2=\prod_{j=1}^{\infty}(1+2^{-j})^{-1}
+           =0.41942244\ldots .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:points}
+For every $F$ the rank gain is at most
+$\selt(E/F)-\selt(E/K)\le e\,d(F)$. Moreover,
+\[
+ \liminf_{X\to\infty}\Prob\big(E(F)=E(K),\
+                 \selt(E/F)=\selt(E/K)\big)\ \ge\ c_2 .
+\]
+\end{corollary}
+
+\paragraph{Scope and status.}
+This is a proposed proof subject to independent verification.
+It uses the theorems of Lemke Oliver and Smith on exceptional fields.
+It requires neither BSD nor finiteness of a Tate--Shafarevich group.
+A positive $d(F)$ can come entirely from finite Selmer summands.
+Thus the lower bound leaves the density of rank growth open.
+We obtain no estimate here for growth between $\Q$ and $K$.
+
+\section{The arithmetic meaning of the residual group}
+
+The rational regular representation of $\Gal(F/\Q)$ is the sum
+of the regular representation of $\Gal(K/\Q)$ inflated to this group
+and the faithful rational representation $\Q(\zeta)$.
+Clearing denominators in this decomposition gives a $\Q$-isogeny
+\[
+    \Res_{F/\Q} E_F\ \sim\ \Res_{K/\Q} E_K\times A_\chi .
+\]
+Shapiro's lemma identifies the Selmer groups of the restrictions of
+scalars with those over the corresponding fields, since the local
+Kummer maps respect this identification. Isogenies preserve corank.
+If $M_\chi=\Sel_{2^\infty}(A_\chi/\Q)^\vee$ is the Pontryagin dual, then
+\[
+ \rk E(F)-\rk E(K)=\rk A_\chi(\Q)
+ \le \selt(E/F)-\selt(E/K)
+ =e\,\rk_{\OO} M_\chi \le e\,d(F).
+\]
+The last inequality follows by reduction modulo the maximal ideal
+of the discrete valuation ring $\OO$. The involution on coefficients
+preserves this ideal.
+
+In fact $E(F)[2]=0$. The image of $G_F$ on $E[2]$ contains
+the commutator subgroup of $S_3$, whose fixed space is zero.
+If $P\in E(F)_{\rm tors}\setminus E(K)$ then $\Q(P)=F$,
+since every proper subfield lies in $K$. There are only finitely
+many such $F$ by Northcott's theorem for the canonical height.
+Except in these fields, equality of ranks implies equality of points.
+Indeed, if $\iota$ generates $\Gal(F/K)$, then $\iota P-P$ is torsion
+for every $P\in E(F)$. It is fixed by $\iota$ and sent to its negative,
+hence is zero. This proves Corollary~\ref{cor:points} from the theorem
+by taking $d(F)=0$.
+
+\subsection{Local conditions, including the places above two and infinity}
+
+Use $V=E[2]$, $T_\chi=T_2E\otimes_{\Z_2}\OO(\chi^{-1})$ and
+$D_\chi=(T_\chi\otimes\Q_2)/T_\chi=A_\chi[2^\infty]$. We identify
+$D_\chi[\pi]=T_\chi/\pi T_\chi=V$ by division by $\pi$.
+In the basis $1,\zeta,\ldots,\zeta^{e-1}$ multiplication by $\zeta$
+is a signed cyclic permutation since $\zeta^e=-1$.
+The product principal polarization on $E^e$ therefore descends to
+$A_\chi$. The Rosati involution sends $\zeta$ to $\zeta^{-1}$,
+so $\pi^\vee=-\zeta^{-1}\pi$ under this polarization.
+The kernel of $\pi$ in these coordinates is the diagonal $E[2]$.
+
+At every place $v$ take
+\[
+    L_v(\chi)=\im\big(A_\chi(\Q_v)/\pi A_\chi(\Q_v)
+                         \longrightarrow H^1(\Q_v,V)\big).
+\]
+This is the preimage of the infinite Kummer condition under
+$H^1(\Q_v,V)\to H^1(\Q_v,D_\chi)$, since both definitions give
+the kernel of the map to $H^1(\Q_v,A_\chi)$.
+Local duality for an isogeny identifies its Kummer image and the
+dual isogeny's image as mutual annihilators, also at the real place
+with Tate cohomology. The dual kernel equals the original kernel,
+and the two images agree since the multiplier $-\zeta^{-1}$ is an
+automorphism. Use the perfect Cartier pairing of the isogeny $\pi$.
+The product $2$-Weil pairing itself restricts trivially to the
+diagonal because $e$ is even. On the untwisted product over
+$\Q$ the Cartier pairing on $V$ agrees with its Weil pairing. Indeed both give equivariant isomorphisms to the Cartier
+dual and $\End_{S_3}(V)=\F_2$. Thus $L_v(\chi)$ is self-annihilating
+for a single pairing independent of the twist. This also applies to
+the local twists used below, by descent of the same signed permutation
+matrices. On their kernels the pairing is the same geometric pairing.
+
+Since $V^{G_\Q}=0$, also $D_\chi^{G_\Q}=0$ by successive
+multiplication by $\pi$. The cohomology sequence of multiplication
+by $\pi$ consequently gives
+\begin{equation}\label{eq:res}
+ d(F)=\dim_{\F_2}\ker\left(
+ H^1(\Q,V)\longrightarrow\bigoplus_v H^1(\Q_v,V)/L_v(\chi)
+ \right).
+\end{equation}
+Only at $\St=\{\infty\}\cup\{v:v\mid 2N_E\}$ will the exact local
+conditions be left unevaluated. We retain the full local character
+there and use self-duality, uniformly for each possible choice.
+
+\section{Two different lines at a prime of width one}
+
+At $q\notin\St$ let $F_q$ denote arithmetic Frobenius on $T_2E$,
+$\bar F_q$ its reduction and $w_q=\dim_{\F_2}V^{\bar F_q}$ the width.
+The unramified subspace $U_q$ satisfies
+\[
+ U_q\simeq V/(\bar F_q-1)V,\qquad
+ H^1(\Q_q,V)/U_q\simeq V^{\bar F_q},\qquad
+ \dim H^1(\Q_q,V)=2w_q .
+\]
+Indeed tame inertia gives the second identification after choosing
+a generator, since $q$ is odd. When $\chi$ is unramified, $L_q=U_q$
+by good reduction and the prime-to-$q$ Kummer sequence. A prime
+of width zero has trivial local cohomology for every choice of twist.
+
+\begin{lemma}\label{lem:lines}
+Suppose inertia has order $2^h$, $1\le h\le a$, and write
+$u=\chi(\Fr_q)$ for a fixed Frobenius lift. If $w_q=1$ the condition
+$L_q$ is transverse to $U_q$ precisely for $u\in\mu_{2^{h+1}}$.
+If $w_q=2$ the corresponding test is $u\in\mu_{2^h}$.
+In both cases $L_q=U_q$ when the test fails.
+
+At width one and $h=1$, the two sets
+$\mu_2$ and $\mu_4\setminus\mu_2$ give the two distinct lines
+transverse to $U_q$. Thus for uniform $u\in\mu_{2^a}$ the probability
+of transversality is $\lambda=4/2^a$, and, conditional on it, the two
+lines have equal probability.
+\end{lemma}
+
+\begin{proof}
+Normalize $\vc(\pi)=1$, so $\vc(2)=e$. Put $s=2^{a-h}\le e$.
+For a primitive $2^l$-th root $\xi$, $\vc(1-\xi)=2^{a-l}$.
+Inertia acts on $T_\chi$ by scalars, so
+\[
+ D_\chi^{I_q}=D_\chi[\pi^s],\qquad
+ D_\chi^{G_{\Q_q}}\simeq
+       \ker(F_q-u\mid(\OO/\pi^s)^2).
+\]
+The reduction of $F_q$ modulo $\pi^s$ is obtained from $\bar F_q$.
+At width one this is a single unipotent block. One Smith factor of
+$F_q-u$ is a unit and the determinant is $(1-u)^2$ modulo $\pi^s$.
+At width two the matrix is scalar modulo $\pi^s$. Hence
+\[
+ D_\chi^{G_{\Q_q}}\simeq(\OO/\pi^t)^{w_q},\qquad
+ t=\begin{cases}
+ \min(s,2\vc(1-u))&w_q=1,\\
+ \min(s,\vc(1-u))&w_q=2
+ \end{cases}
+\]
+with $\vc(0)=+\infty$.
+The infinite Kummer image at $q$ is zero since $A_\chi(\Q_q)$ has
+an open pro-$q$ subgroup of finite index. Thus $L_q$ is the connecting
+image of $D_\chi^{G_{\Q_q}}/\pi D_\chi^{G_{\Q_q}}$.
+The Smith calculation gives generators $z_i/\pi^t$ of the invariants
+with the $z_i$ independent modulo $\pi$. Their connecting cocycles are
+\begin{equation}\label{eq:connect}
+   g\longmapsto
+   \frac{(\chi(g)^{-1}\rho_E(g)-1)z_i}{\pi^t}\pmod\pi ,
+\end{equation}
+where $\rho_E$ acts on $T_2E$. On an inertia generator the scalar
+numerator factor has valuation $s$. The cocycles vanish on inertia
+if $t<s$ and have independent restrictions if $t=s$. Dimension
+then gives the asserted alternatives. Substitution of the root
+valuations gives both tests, invariant under changing the lift.
+
+Now let $w_q=h=1$, so $s=e$. In a $\Z_2$-basis $b_1,b_2$ write
+\[
+ F_q=(f_{ij})\equiv
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}\pmod 2 .
+\]
+For $u\in\mu_4$ put $x=u-1$. Then $x^2\equiv0\bmod\pi^e$, and
+$z=b_1+xb_2$ solves $(F_q-u)z=0\bmod\pi^e$ with $z$ primitive.
+In \eqref{eq:connect} the inertia value for $\chi(\tau)=-1$ is
+$(-2/\pi^e)b_1=b_1\bmod\pi$. In $V/(\bar F_q-1)V$ the coefficient
+of $b_2$ at the chosen Frobenius is
+\[
+ u^{-1}\frac{f_{21}+(f_{22}-1)x-x^2}{\pi^e}
+ \equiv\frac{f_{21}}{\pi^e}-\frac{x^2}{\pi^e}\pmod\pi .
+\]
+Here $2\mid(f_{22}-1)$ and $u\equiv1\bmod\pi$.
+The final term $x^2/\pi^e$ reduces to zero for $u=\pm1$ and
+to one for $u=\pm i$. The two cocycles differ by the nonzero
+unramified class. There are exactly two transverse lines in a
+plane over $\F_2$, proving the claim.
+\end{proof}
+
+For comparison, the odd-prime argument of [S] uses the strict
+inequality $2p^{a-h-1}<p^{a-h}$. At two the equality at this boundary
+creates the second line. The calculation retains the integral Frobenius
+entry $f_{21}$ because its reduction after division can be nonzero.
+
+\section{The conductor measure}
+
+First count all continuous characters $G_\Q\to\mu_{2^a}$.
+Kronecker--Weber factors them into Dirichlet characters of prime-power
+conductor. Fix the factors at the finite places of $\St$, of total
+conductor $c$. There are finitely many choices since the factor at
+two factors through $(\Z/2^{a+2}\Z)^\times$.
+At $q\notin\St$ each nontrivial factor has conductor $q$. A factor of
+order $2^h$ corresponds to a degree-one prime $\qmark$ over $q$ of
+$C_h=\Q(\mu_{2^h})$, by the character defined for $q\nmid b$ by
+\[
+    \theta_{\qmark}(b)\equiv b^{(q-1)/2^h}\pmod{\qmark},
+    \qquad \theta_{\qmark}(b)\in\mu_{2^h}.
+\]
+We call this choice a marking. Varying the prime over $q$ runs
+once over all characters of exact order $2^h$.
+
+The squarefree conductor $m\le X/c$ outside $\St$ has multiplicative
+weight $w$, supported away from $\St$ and on squarefree integers, with
+\[
+ w(q)=\sum_{\substack{1\le h\le a\\2^h\mid q-1}}\varphi(2^h),
+ \qquad W(Y)=\sum_{m\le Y}w(m)\sim C Y(\log Y)^{a-1}
+ \quad(C>0).
+\]
+The asymptotic follows from Wirsing's nonnegative mean-value theorem [W]
+and Mertens' theorem in the fixed progressions. Each summand contributes
+one to the mean prime weight. Replacing $a$ by $a-1$ shows that characters
+of smaller order have probability $o(1)$. Each cyclic field of the
+required degree occurs with $\varphi(2^a)$ faithful characters, and
+each such character has the field conductor.
+
+For squarefree $r$, counting the cofactor gives
+\begin{equation}\label{eq:div}
+ \Prob(r\mid m)\ll_a w(r)/r\ll_a r^{-1/2},
+\end{equation}
+with dependence on $E$ also allowed. In the last estimate absorb
+the finitely many small prime factors into the constant.
+Put $T=\log\log X$. For one or two distinct primes in
+$[T,X^{1/T}]$ with product $r$, the first bound is asymptotically
+$w(r)/r$ with relative error $o(1)$ uniformly. Indeed
+$\log(X/(cr))\sim\log X$ uniformly and excluding these primes
+from the cofactor costs $O_a(1/T)$ relatively by \eqref{eq:div}.
+
+\subsection{Independent choices in short intervals}
+
+Set $\eta=\lambda/(1000a)$ and use consecutive intervals of endpoint
+ratio $1+(\log X)^{-2}$ in
+\[
+          [\exp((\log X)^\eta),X^{1/4}],
+\]
+omitting a final incomplete interval. Write $M=\Q(V)$.
+A marked prime has type $(h,j)$ if the mark has order $2^h$ and
+$w_q=j$. Let $\gamma_{hj}$ be the fraction of width $j$ in
+$\Gal(C_hM/C_h)$. This group is $S_3$ or its subgroup of order
+three because $C_h/\Q$ is abelian. In particular
+$\gamma_{11}=1/2$ and $\gamma_{a0}>0$, including when $C_a$
+contains the quadratic subfield of $M$.
+
+The counts of type $(h,j)$ in the full conductor outside $\St$
+and in the intervals, respectively, are
+\begin{equation}\label{eq:counts}
+       \gamma_{hj}T+o_{\Prob}(T),\qquad
+       (1-\eta)\gamma_{hj}T+o_{\Prob}(T).
+\end{equation}
+Indeed, conditional on $m$, the marks are independent and uniform
+at each prime. Fixed-field Chebotarev gives density
+$\gamma_{hj}/\varphi(2^h)$ for the underlying primes and the number
+of marks cancels this denominator. Partial summation and the one-prime
+estimate give the means in \eqref{eq:counts} in the central range
+$[T,X^{1/T}]$, up to $o(T)$. The two-prime estimate gives variances
+$o(T^2)$ there. The discarded ends contribute $O_a(1+\log T)$ in
+expectation by \eqref{eq:div}.
+
+Discard $\omega(m)>T^2$, two primes in one interval, or failure of
+the conductor bound after every interval prime is rounded up to its
+upper endpoint. The first loss is $o(1)$ by the mean, the second is
+$O_a(T((\log X)^{-2}+\exp(-(\log X)^\eta)))$ by \eqref{eq:div}
+and summing reciprocals of other integers in the same interval.
+For the third compare $W(X/c)$ with
+$W(X/(c(1+(\log X)^{-2})^{T^2}))$. Also require at most
+$2a\eta T$ outside factors of $m$, at least $T/3$ interval positions
+of type $(1,1)$ and at least one of type $(a,0)$.
+These requirements cost $o(1)$ by \eqref{eq:counts}.
+
+Fix the occupied intervals, their types and all outside primes and
+marks. We refer to this as the initial data. All cuts now depend only
+on these data. Conditional on them the marked interval primes are
+independent uniform choices of the given types. Discards below are
+charged against the original measure.
+
+\section{Conditional Frobenius estimates}
+
+Suppose the next position has type $(h,j)$. Let $P$ be the product
+of all primes of $m$ outside the intervals and those already drawn.
+For a subset $B$ of $\{-1\}\cup\{r:r\text{ prime},\ r\mid 2N_EP\}$
+write
+\[
+       R_{h,B}=C_h(b^{1/2^h}:b\in B),\qquad
+       v_{\qmark,B}=(\theta_{\qmark}(b))_{b\in B}.
+\]
+The entries of this vector are the Frobenius actions on the indicated
+radicals. Recording a fixed set of such readings separately for each
+position before drawing the primes preserves conditional independence,
+provided the set uses only the fixed primes and $-1$.
+We also use the case of one position drawn last with the others fixed.
+
+\begin{lemma}\label{lem:sample}
+Condition the current position only on its type and the stated
+readings, choosing the field and test from that history.
+Fix $D$. Outside histories of total probability $o(1)$ over all draws,
+let $N/C_h$ be any Galois extension of degree at most $D$ containing
+$C_hM$ and unramified outside $2N_EP$. A conjugacy-invariant test of
+modulus at most one on $\Gal(N/C_h)$ at the marked Frobenius has
+conditional average within $o(T^{-2})$ of the following group average.
+Take a uniform element of $\Gal(NR_{h,B}/C_h)$ subject to width $j$
+and the specified feasible vector $v_{\qmark,B}$. The errors are uniform.
+With just the width specified, the entire vector distribution agrees
+with the group law up to $o(1)$ in total variation whenever
+$\gamma_{hj}>0$.
+\end{lemma}
+
+\begin{proof}
+Here are the exceptional-field details needed at two.
+Put $D_*=2^aD\max_h[C_h:\Q]$ and fix $0<\eps<1/(12D_*)$.
+Use $\eps$-bad Galois extensions $U/C_h$ in the sense of [LOS],
+of relative degree at most $2^aD$. Write $\Delta_U=|\Disc U|$ and
+$r_U$ for the product of rational primes outside $\St$ under their
+ramification. The different bound gives $\Delta_U\ll r_U^{D_*}$,
+absorbing the bounded primes into the constant.
+Choose $Y_0=Y_0(X)\to\infty$ sufficiently slowly that
+\[
+ (\log(3Y_0))^2=o((\log X)^\eta),\qquad
+ 1-\beta(U)\ge \frac{1}{40(\log X)^{\eta/2}}
+ \quad(\Delta_U<Y_0,\ U\in X_{\rm exc}(C_h)).
+\]
+Here $\beta$ and the exceptional set are those of [LOS, Theorem 6.7].
+This choice exists by finiteness for each fixed discriminant cutoff
+and the positive gap from one of each fixed exceptional zero. The
+choice is ineffective. It allows quadratic quotients to vary.
+
+At each step stop if some bad $U$ has $\Delta_U\ge Y_0$ and
+$r_U\mid P$. A stop at any time implies $r_U\mid m$ in the completed
+sample. By [LOS, Theorem 1.9] and \eqref{eq:div} the probability cost
+for $Y\le\Delta_U<2Y$ is
+\[
+            \ll Y^{\eps-1/(2D_*)+o(1)} .
+\]
+Summing dyadically costs $o(1)$, also after summing over the finitely
+many $h$. This tests only the current history. There is no conditioning
+on future avoidance.
+
+Before conditioning on width and vector, expand their joint indicator
+times the test by Fourier inversion on $\mu_{2^h}^B$ for the vector.
+The absolute Fourier coefficients of the point indicator sum to one.
+For an index $(n_b)$ the corresponding class function factors through
+\[
+          N\left(\left(\prod_{b\in B}b^{n_b}\right)^{1/2^h}\right).
+\]
+This Galois extension of $C_h$ has degree $d\le 2^aD$, absolute
+discriminant $\Delta\ll X^{D_*}$ and ramification confined to
+$2N_EP$. At either interval endpoint $H$ we have
+$H>(\log\Delta)^{2+d/(2\eps)}$ for large $X$.
+Every bad subextension has $\Delta_U<Y_0$ on the retained history,
+so $\log H\ge C([C_h:\Q],d)(\log(3\Delta_U))^2$ for large $X$,
+and the exceptional zero condition holds as well.
+
+Apply [LOS, Theorem 6.7] at each endpoint and subtract. The number
+of prime ideals in the interval is $\asymp H/((\log X)^2\log H)$
+by the fixed-field prime ideal theorem with its classical error term.
+Prime ideals of higher residue degree contribute $O_a(\sqrt H)$.
+Omitting primes over $2N_EP$ costs $O_{a,E}(1+T^2)$ terms.
+After division by the interval count the absolute error is
+$O(\exp(-c'(\log X)^{\eta/2}))$, with $c'>0$, uniformly for each
+Fourier term and hence for their sum. The same argument applies
+to the denominator. A feasible cell has group probability at least
+$(D\,2^{a|B|})^{-1}$ by the degree bound for the compositum.
+Since $|B|\le T^2+O_E(1)$, division leaves $o(T^{-2})$ error.
+Feasibility for a recorded vector follows from its original prime
+in $C_hM R_{h,B}$ and lifting to the compositum. For the last
+assertion sum the absolute errors over at most $2^{a|B|}$ vectors
+and divide by the positive width probability.
+\end{proof}
+
+\section{Replacing local readings without changing the limiting law}
+
+This step concerns only the data needed in \eqref{eq:res}. In each
+retained sample designate the first interval of type $(a,0)$ and
+write $q_0$ for its prime. Let $A$ be the primes of $m$ of positive
+width, including those outside the intervals. Put
+$B_0=\{-1\}\cup\{r:r\text{ prime},\ r\mid 2N_E\}$.
+For each $q\in A$ take a Frobenius lift trivial on $\Q_q(\mu_q)$,
+possible by total ramification, and set $u_q=\chi(\Fr_q)$ at this lift.
+The local character at $q$ is specified by its mark and $u_q$.
+
+\begin{proposition}\label{prop:sim}
+For purposes of \eqref{eq:res} the following experiment changes the
+law by $o(1)$ in total variation.
+\begin{enumerate}[label=(\roman*)]
+\item Keep the initial data and the original conditional draws of
+all positions other than $q_0$.
+\item Replace the $B_0$-readings of the mark at $q_0$ by the group
+law in $C_aM R_{a,B_0}/C_a$ conditional on width zero, independently
+of those other draws. Use all $B_0$-readings and the fixed conductor
+factors to compute the exact local characters at $\St$.
+\item Use fresh, independent, uniform $u_q\in\mu_{2^a}$ for all
+$q\in A$, independently of the retained data and the readings in
+(ii). Keep each local inertia character from its own mark.
+Use $U_q$ at all other primes outside $\St$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the original experiment draw $q_0$ last. Condition on all other
+marked positions. The sole remaining information needed is the vector
+of this mark at $B_0\cup A$, since $H^1(\Q_{q_0},V)=0$ and all twists
+are unramified away from the conductor. In particular the coordinate
+$-1$ records complex conjugation. Lemma~\ref{lem:sample} for
+$N=C_aM$ replaces the vector by its group law conditional on width
+zero with total error $o(1)$ averaged over the other draws.
+
+For each $r\in A$, inertia over $r$ fixes $C_aM$ and every radical
+other than $r^{1/2^a}$, as all other radicands are units there and
+$r$ is good and odd. Over this unramified base the latter radical
+generates a totally ramified extension of degree $2^a$ by Eisenstein.
+Thus the group contains the full coordinate subgroup at each $r$,
+acting trivially on the width and $B_0$ data. The coordinates at $A$
+are jointly independent uniform even conditional on these data.
+The remaining conductor factors multiply them by fixed elements
+of $\mu_{2^a}$, preserving this law. Marginalizing over $A$ gives
+exactly the group law in (ii), independent of the identities of
+the other primes. Applying the deterministic Selmer calculation
+cannot increase total variation.
+\end{proof}
+
+In this experiment the local conditions can be specified without
+constructing a single global character realizing them. Duality
+applies directly to the local subspaces. We may reveal the
+$B_0$-readings of each remaining position first and then expose
+the primes in any order determined by their types. Their conditional
+laws are still independent given those individual readings and the
+initial data. For the exceptional-history estimate in this second
+order, the primes except $q_0$ have exactly their original marginal
+law. One may complete them by an unused original draw at $q_0$ to
+invoke \eqref{eq:div}. No simulated reading is imposed as a condition
+on that unused prime.
+
+\section{Successive changes of local condition}
+
+Install the conditions at $\St$ and all positive-width outside
+factors using Proposition~\ref{prop:sim}. At every other prime
+temporarily use the unramified condition. Now expose all positive-width
+interval positions successively, reserving those of type $(1,1)$
+for the end. At a step draw the prime and its mark, then its independent
+$u_q$, and install its local condition. Write $r$ for the old Selmer
+dimension and $r'$ for the new one.
+
+\subsection{Evaluation of old classes}
+
+Fix $b$ independent old classes, with $b$ bounded in advance.
+Their representatives $c_1,\ldots,c_b$ are unramified outside
+$2N_EP$, where $P$ uses the already exposed primes and the outside
+factors. Indeed the action on $V$ is unramified elsewhere, and so
+restriction to inertia of a locally unramified class is identically
+zero on representatives. At the next position the localizations
+are represented by
+\[
+        (c_i(\Fr_q)\bmod(\bar F_q-1)V)_{1\le i\le b}\in U_q^b .
+\]
+For the span dimension of these values the group model is that of
+$b$ independent uniform vectors in a space of dimension $w_q$,
+with absolute probability errors $o(T^{-2})$ before stopping.
+
+To see this, put $J=\Gal(C_hM/\Q)$. It has a normal subgroup
+of order three acting without invariants on $V$, whence
+$H^1(J,V)=0$ by inflation--restriction and coprime order.
+Consequently restriction to $G_{C_hM}$ preserves independence of
+the $b$ classes. The image of their joint restriction is all of
+$V^b$. It is an $S_3$-submodule, and a proper submodule would be
+killed by a nonzero map $V^b\to V$, since $V$ is simple and the
+direct sum is semisimple. Such a map is a scalar linear combination
+of the coordinates by $\End_{S_3}V=\F_2$.
+
+The same image is obtained on the subgroup fixing $R_{h,B_0}$ as
+well. Take $g\in G_{C_h}$ lifting a three-cycle and $z\in G_{C_hM}$.
+The commutator $[g,z]$ fixes $R_{h,B_0}$, which is abelian over $C_h$,
+and
+\[
+             (c_i([g,z]))_i=(\bar\rho_E(g)-1)(c_i(z))_i .
+\]
+The operator is invertible on $V$. Thus, fixing the linear action
+and radical readings, the lifts have uniform joint cocycle values.
+The field over $C_h$ recording the linear action and cocycles is
+Galois of degree at most $6\cdot 4^b$ by the semidirect product
+description. Span dimension in the coinvariants is conjugacy
+invariant, because conjugation adds coboundaries and transports
+the quotient by the linear action. Lemma~\ref{lem:sample} now gives
+the stated comparison, including when $C_h\cap M\ne\Q$.
+
+\subsection{Dimension change and tightness}
+
+Relax the condition at $q$ and let $W_q$ be the localization of
+the relaxed Selmer group. By Poitou--Tate duality $W_q=W_q^\perp$.
+Indeed the strict and relaxed structures are dual, since all
+conditions away from $q$ are self-annihilating. In the comparison
+sequence the map out of $H^1(\Q_q,V)$ pairs with the localizations
+of the relaxed group, and its kernel is their image.
+Thus $\dim W_q=w_q$. Subtracting the common dimension of the strict
+group gives
+\begin{equation}\label{eq:step}
+   r'-r=\dim(W_q\cap L_q)-\dim(W_q\cap U_q).
+\end{equation}
+In particular $|r'-r|\le w_q$. If the old localizations fill $U_q$,
+then $W_q=U_q$, and a transverse change decreases $r$ by $w_q$.
+
+For $r\ge8$ test eight independent classes. By the preceding
+calculation and a union bound over nonzero linear forms, failure to
+span has probability at most $(2^{w_q}-1)/256+o(T^{-2})$.
+Whether the new condition is transverse depends just on the type and
+$u_q$ by Lemma~\ref{lem:lines}, independently of this test.
+Conditional on transversality, with $j=w_q>0$, we therefore have
+\[
+ \E[2^{r'-r}\mid\text{past},\ L_q\text{ transverse}]
+ \le 2^{-j}+(2^j-2^{-j})\big((2^j-1)/256+o(T^{-2})\big)<0.55 .
+\]
+An unchanged condition leaves the dimension fixed. Using a constant
+$C$ for the states $r<8$, before stopping we get
+\[
+ \E[2^{r'}\mid\text{past}]\le
+ \begin{cases}
+     2^r+C &\text{before the final block},\\
+     (1-0.45\lambda)2^r+C &\text{in the final block}.
+ \end{cases}
+\]
+The initial dimension is at most $C_E+4a\eta T$. Indeed restriction
+to inertia at each outside factor costs at most two dimensions and
+its joint kernel is in the fixed finite space $H^1(G_{\Q,\St},V)$.
+
+For precision, multiply $2^r$ by the indicator of reaching the
+current step without a stop. The decision to stop before the next
+draw uses only the known history. Killing the variable there can
+only decrease its conditional expectation. Conditional on initial
+data the number and types of steps are fixed, so iteration bounds
+the expectation at the start of the final block by
+$2^{C_E+4a\eta T}+CT^2$. After at least $T/7$ final steps it is at
+most
+\[
+  (1-0.45\lambda)^{T/7}(2^{C_E+4a\eta T}+CT^2)
+     +\frac{C}{0.45\lambda}=O_{a,E}(1)
+\]
+by the choice of $\eta$. There are at least $T/3$ final steps.
+Removing the indicators costs $o(1)$ in probability. Thus the
+dimensions at the entrance to any fixed terminal segment are tight,
+with a common limiting tail bound $O_{a,E}(2^{-R})$ above $R$.
+
+\section{The limiting distribution}
+
+For bounded $r$ test the entire old Selmer basis. At a final step
+the probability that all localizations vanish is $2^{-r}+o(T^{-2})$.
+Given the prime, mark and past, $W_q$ is already fixed before
+$u_q$ is drawn. When all localizations vanish, $W_q$ is a transverse line by \eqref{eq:step}
+and the description of the old image. Conditional on transversality
+of $L_q$, its independent fair choice matches $W_q$ with probability
+$1/2$. A match raises the dimension by one, a miss leaves it unchanged.
+If the old image is nonzero, a transverse change
+lowers $r$ by one. Thus the transition on bounded states is within
+$o(T^{-2})$ in total variation of $P=(1-\lambda)I+\lambda Q$, where
+\[
+ Q(r,r-1)=1-2^{-r},\qquad
+ Q(r,r)=Q(r,r+1)=2^{-r-1},
+\]
+with no move below zero. In particular there is a holding
+probability even at $a=2$. Detailed balance gives
+$\nu(r+1)/\nu(r)=1/(2^{r+1}-1)$. The normalizing identity
+\[
+ \sum_{r\ge0}\frac{1}{\prod_{j=1}^r(2^j-1)}
+     =\prod_{j\ge1}(1+2^{-j})
+\]
+follows by expanding the product and summing over strictly increasing
+positive indices, grouped by their number. The chain is irreducible,
+aperiodic and has this probability measure as a stationary law.
+Hence $P^l(r,\cdot)$ converges in total variation to $\nu$ for each $r$.
+
+Fix a tolerance and choose $R$ by tightness, first using only the
+eight-class estimate. Next choose $l$ sufficiently large for convergence
+from every $r\le R$ within that tolerance. On a terminal segment
+of $l$ steps entered at $r\le R$, all dimensions are at most $R+l$.
+Apply Lemma~\ref{lem:sample} with the enlarged but fixed degree bound
+$6\cdot4^{\max(8,R+l)}$. The extra stopping probability is $o(1)$.
+Couple the last $l$ steps with the chain up to the first stop or
+disagreement. Apart from stops the disagreement cost is $l\,o(T^{-2})$,
+by the conditional estimates at each history. Taking $X\to\infty$
+and then the tolerance to zero proves convergence in the experiment.
+Proposition~\ref{prop:sim}, the negligible cuts and the constant number
+of markings per field transfer it to the original measure. This
+proves Theorem~\ref{thm:law}.
+
+\paragraph{Relation to earlier work.}
+The local comparison and Markov strategy follow [KMR]. The counting,
+interval conditioning, Fourier expansion and exceptional-support
+argument adapt [S], particularly its sections on residual rank and
+on all finite abelian $p$-groups. Here the width-zero mark replaces
+the entire family of positive-width Frobenius readings in the residual
+problem, and a three-cycle supplies the commutator used for independence.
+The alternating case of [Sm, Case 2.13] assumes a twisting group of
+order two. That case alone does not imply the present assertion.
+The proposed contribution is the combination with the two-line
+calculation in this conductor family. Priority remains to be checked.
+No comparison with a random presentation at higher $\pi$-power
+levels is used or proved.
+
+\section*{What can be checked independently}
+The argument divides into three separate questions for verification.
+\begin{enumerate}
+\item Check the local isogeny pairing and the two distinct lines at
+width one. The condition on $u$ must be computed after division by
+$\pi^e$. Reducing the integral Frobenius prematurely loses a term.
+\item Check the replacement of all active unramified values using
+one silent position. It is essential to draw that position last in
+the comparison and retain its evaluations at the fixed primes.
+\item Check the use of the simulated local conditions in the last
+block of the Markov chain. Only the two possible lines and their
+probabilities are needed there. Independence of whole global twists
+would be a much stronger assumption.
+\end{enumerate}
+The accompanying arithmetic test enumerates the Frobenius and
+inertia readings at the boundary $h=1$ for $a=2,3,4,5$ in a fixed
+unipotent basis, across all sixteen lifts of the residual matrix
+modulo four. It verifies the two lines on the four active choices
+of $u$ using integer polynomial arithmetic. It also checks the
+detailed balance identity through state 30. These tests concern
+finite algebra. Convergence for arithmetic fields still requires
+the selection estimate and the global duality argument.
+
+\section*{References}
+\begin{description}[leftmargin=3.9em,style=multiline,font=\normalfont\bfseries]
+\item[{[KMR]}] Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{\emph{Disparity in Selmer ranks of quadratic twists of elliptic curves}},
+\S3, and
+\href{https://arxiv.org/abs/1303.6507}{\emph{A Markov model for Selmer ranks in families of twists}},
+\S\S2, 7, 9.
+\item[{[LOS]}] R. J. Lemke Oliver and A. Smith,
+\href{https://arxiv.org/abs/2405.08383}{\emph{Faithful Artin induction and the Chebotarev density theorem}},
+Theorems 1.9 and 6.7.
+\item[{[S]}] \emph{Rank stability and Selmer groups in abelian extensions of the rationals},
+research draft, revised hypotheses, 20 December 2026.
+\item[{[Sm]}] A. Smith,
+\href{https://arxiv.org/abs/2207.05143v2}{\emph{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}},
+Case 2.13 and Theorem 2.14.
+\item[{[W]}] E. Wirsing, \emph{Das asymptotische Verhalten von Summen
+\"uber multiplikative Funktionen}, Math. Ann. \textbf{143} (1961), 75--102.
+\end{description}
+\end{document}

@@ -1,0 +1,18 @@
+Referee assignment
+GPT-6.3 Astra, maximum reasoning effort, fresh context
+
+Act as the independent adversarial referee for a mathematics manuscript. Your packet is in /workspace/scratch/30c0089c4bef/referee_packet. Read fixed.tex and family.tex. Assess correctness, novelty, and appropriate publication level of the rank-three claims. Try to falsify the statements and proofs. Independently reconstruct the key calculations before examining the supplied checkers or introduction under attachments/. Check the cited hypotheses, search the literature independently for prior or stronger results and distinguish the exact contributions. Assess significance and journal fit candidly, with reasons and concrete comparators. Give a referee recommendation, necessary revisions, and limits of verification. Form your own verdict. Do not consult other workspace material, other agents or past conversations. Use web research and local computation. Write a standalone referee report with direct links to sources and pinpoint references at referee_packet/work/Referee_report.md, plus any reproducible independent checks in that work directory. Leave publication and file delivery to me. Send me your verdict and key evidence when finished.
+
+Separate literature search assignment
+GPT-6.3 Astra, high reasoning effort, fresh context
+
+Research a bibliographic question as of 19 December 2026. What does the literature already establish for infinitely many distinct quadratic twists of a fixed elliptic curve over the rationals of rank exactly three? Include any conditional or implicit results and quantitative lower bounds, and locate the closest methods and publication comparators. Search independently using the web and give precise references with URLs and theorem/page numbers. Don't consult workspace files, other agents, or prior chats. Send findings back directly. No file necessary.
+
+One follow-up to the referee, clarifying the date range of the search
+
+For the bibliographic search use the session date of December 19, 2026 as the cutoff, inclusive. Please consider material available through that date and clearly label any inputs you have not verified.
+
+After the referee recorded the recommendation and novelty assessment,
+a follow-up on how the announcement relates to the date range
+
+Please preserve your independent recommendation. Could you make clear in the report how a reader should interpret conditional statements in view of the material in the 19 December bibliographic horizon, including https://github.com/openai/math/blob/main/history.md ? The user has no 14 November cutoff. Please use only 19 December for bibliographic priority, and note what was unverified or inaccessible.

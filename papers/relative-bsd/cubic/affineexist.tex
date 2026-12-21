@@ -1,0 +1,115 @@
+\subsection{Totally real affine extensions with prescribed Frobenius}
+\label{subsec:affine-exist}
+
+Write $V=\mathbb F_3^2$ and $G=V\rtimes Q_8$. For example, the
+generators of $Q_8$ may act on $V$ by
+\[
+ i=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ j=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+They anticommute and square to $-I$. Thus no nonidentity element
+of $Q_8$ fixes a nonzero vector. The action on the eight nonzero
+vectors is regular, so the affine action of $G$ is sharply doubly
+transitive. For a $G$-extension $M/\mathbb Q$, the field $U=M^{Q_8}$
+has degree nine and normal closure $M$. The permutation representation
+on its embeddings is $\mathbf 1\oplus\rho$, with $\rho$ the irreducible
+augmentation representation, since the action on ordered pairs has
+two orbits.
+
+\begin{lemma}\label{lem:affine-exist}
+Let $D/\mathbb Q$ be a finite extension. For each prime $\ell$ in a
+finite set $S$ choose an element $g_\ell\in G$. There are totally
+real Galois extensions $M_1,M_2,\ldots$ of $\mathbb Q$ with group
+identified with $G$, unramified at every $\ell\in S$ with Frobenius
+conjugate to $g_\ell$, such that for every $k\ge1$
+\[
+                    [DM_1\cdots M_k:D]=72^k .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to construct one $M$ disjoint from the normal closure
+of $D$, then include every field already constructed in $D$ at the
+next step. Write $h_\ell$ for the projection of $g_\ell$ to $Q_8$.
+Choose coordinates on $Q_8/\{\pm1\}\simeq\{\pm1\}^2$.
+
+First choose distinct primes $p,q\equiv1\bmod 4$ outside $S$,
+unramified in the normal closure of $D$, with $(\frac{q}{p})=1$.
+Require the Frobenius signs on $\sqrt p,\sqrt q$ at every $\ell\in S$
+to be the two coordinates of $h_\ell$ modulo the center.
+For odd $\ell$ these are the Legendre symbols of $p,q$ modulo
+$\ell$. At $2$ the residues $1,5\bmod 8$ give signs $+1,-1$.
+Thus the Chinese remainder theorem and Dirichlet's theorem give
+first $p$ and then $q$, with the extra condition $q\equiv1\bmod p$.
+
+By the quaternion embedding criterion in
+\href{https://doi.org/10.4064/aa165-2-2}{P.~Schmid,
+\emph{Quaternion extensions with restricted ramification}},
+Lemma~2.2(ii), the biquadratic field
+$B=\mathbb Q(\sqrt p,\sqrt q)$ embeds in a $Q_8$-extension.
+Its quotient can be identified with our chosen coordinates since
+any lifts of a basis of $Q_8/\{\pm1\}$ generate $Q_8$ and satisfy
+the quaternion relations. Let $\phi:G_{\mathbb Q}\to Q_8$ be
+the resulting map. At $\ell\in S$ compare $\phi$ with the
+unramified map sending Frobenius to $h_\ell$, and at infinity
+compare it with the trivial map. The pointwise ratios are local
+quadratic characters, possibly trivial, since the two maps have
+the same projection and the kernel is central. Weak approximation
+in rational squareclasses gives a single quadratic character with
+these local restrictions. Multiplying $\phi$ by it preserves
+surjectivity, since no proper subgroup maps onto the biquadratic
+quotient. Denote the resulting totally real quaternion field by $K$.
+
+Choose an auxiliary prime $r\notin S$ splitting completely in
+$K(\zeta_3)$ by Chebotarev. Over $K$ prescribe a cyclic cubic
+extension $T$ totally ramified at one prime over $r$ and split at
+the other seven. The ramified local extension exists by adjoining
+a cube root of a uniformizer. At all primes above $S$ prescribe
+splitting, with the following exception. If $h_\ell=1$ and
+$g_\ell\ne1$, prescribe the unramified cubic extension at just
+one prime above $\ell$. These data are realized by the
+Grunwald--Wang theorem in odd degree, for example
+\href{https://arxiv.org/abs/1401.0389}{S.~Wang, Theorem~2.3}.
+
+Let $R$ be the compositum of the eight conjugates of $T$ over
+$\mathbb Q$. Restriction embeds $\operatorname{Gal}(R/K)$ in
+the product of their eight cyclic groups. Inertia at each prime
+over $r$ gives one full coordinate subgroup, so the embedding
+is onto. Conjugation permutes these eight subgroups regularly.
+Transporting a generator of one by $Q_8$ identifies
+$\operatorname{Gal}(R/K)$ with the additive regular module
+$\mathbb F_3[Q_8]$. A Sylow $2$-subgroup of
+$\operatorname{Gal}(R/\mathbb Q)$ maps isomorphically to $Q_8$.
+For any $0\ne v\in V$ the equivariant map
+\[
+             \mathbb F_3[Q_8]\longrightarrow V,\qquad
+                         [h]\longmapsto hv
+\]
+is surjective. Its kernel fixes a $G$-extension $M$ containing
+$K$. The field $R$ is totally real because $K$ is totally real
+and $R/K$ is Galois of odd degree.
+
+All primes in $S$ are unramified in $M$. If $h_\ell\ne1$, every
+lift of $h_\ell$ is conjugate to it by a translation since
+$1-h_\ell$ is invertible on $V$. If $h_\ell=1$, the prime splits
+in $K$. Its Frobenius over $K$ has either zero or exactly one
+nonzero coordinate in the regular module by our choices for $T$.
+The latter maps to a nonzero translation, and all such translations
+are conjugate. This proves the local assertions.
+
+Finally $[Q_8,V]=V$ since $-I$ acts by inversion, so
+$G^{\rm ab}=Q_8/\{\pm1\}$. Any nontrivial quotient of the solvable
+group $G$ has a nontrivial abelian quotient and hence a quotient of
+order two. A nontrivial intersection with the normal closure of $D$
+would therefore contain a quadratic subfield of $B$. Each such
+field ramifies at $p$ or $q$, which proves disjointness.
+\end{proof}
+
+For $E/\mathbb Q$ take $S$ to contain all primes dividing $N_E$,
+so $E$ has good reduction at every prime ramified in any $M_i$.
+In particular, for $N_E=27$ prescribe at $3$ an element of order
+four in the complement. Its image in $Q_8/\{\pm1\}$ is nontrivial.
+In each field $M_i$ choose a quadratic character $\eta_i$ of this
+quotient taking value $-1$ on that image. The corresponding real
+quadratic characters of $\mathbb Q$ satisfy $\eta_i(27)=-1$ and
+are independent by the degree formula in Lemma~\ref{lem:affine-exist}.

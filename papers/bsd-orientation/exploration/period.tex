@@ -1,0 +1,423 @@
+\section{How many curve integrals determine a regulator?}
+\label{sec:period-rank}
+
+Let $E/\mathbb Q$ have rank two. For a basis modulo torsion,
+write the N\'eron--Tate matrix and regulator as
+\[
+ H_E=\begin{pmatrix}a&b\\ b&c\end{pmatrix},
+ \qquad R_E=ac-b^2.
+\]
+This section gives a conditional reason that the two diagonal heights
+cannot determine the regulator algebraically. Even allowing ordinary
+abelian integrals on \emph{other} curves, exactly three such integrals
+are required over the coefficient field specified below. A second result
+identifies precisely which rational endpoints and poles on $E$ suffice.
+Neither assertion requires a rank conjecture or finiteness of a
+Tate--Shafarevich group.
+
+\subsection{The period hypothesis and the coefficient field}
+
+We assume the \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex\#L3209-L3224}{period orbit bound}
+in OpenAI, \emph{Monodromy and algebraic relations among periods},
+December 11, 2026 edition, Theorem 7.3. Call this hypothesis (PO).
+For the comparison $c$ from Betti to de Rham cohomology of a compatibly
+presented system at a number field point, the connected dyadic algebraic
+monodromy group descends in Betti coordinates to a group $G/\mathbb Q$.
+With $M=c^{-1}$, the assertion used is
+\[
+ f(M)=0 \quad\Longrightarrow\quad f(gM)=0
+ \quad(g\in G(\mathbb C),\ f\in\overline{\mathbb Q}[X_{ij}]).
+\]
+In particular it applies to finite direct sums of the cohomologies of
+smooth curves relative to finite reduced divisors, including disconnected
+divisors, and to Tate objects. See the
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex\#L3365-L3385}{definition of the systems}.
+We take (PO) as a separate hypothesis. The
+\href{https://github.com/openai/math/blob/main/lean/docs/382.md}{scope statement}
+for the associated formalizations explicitly excludes this theorem.
+
+Fix an embedding $\overline{\mathbb Q}\subset\mathbb C$. For a smooth
+projective geometrically connected curve $C/\overline{\mathbb Q}$
+and finite disjoint sets $A,B$ of algebraic points, denote by
+$\mathcal P(C;A,B)$ the entries of the integration matrix for
+$H^1(C\setminus B,A)$, in rational Betti and algebraic de Rham bases.
+An \emph{ordinary integral} means a single such period, allowing any
+rational relative cycle and any algebraic de Rham class. This includes
+integrals of meromorphic differentials with poles in $B$ along paths
+with endpoints in $A$. No iterated integrals are allowed in the count.
+
+Let $F$ be generated over $\overline{\mathbb Q}$ by
+\[
+ 2\pi i,\quad \log\alpha\quad(\alpha\in\overline{\mathbb Q}^{\,\times}),
+ \quad\mathcal P(C;A,\varnothing),\quad
+ \mathcal P(C;\varnothing,B)
+\]
+for all such curves and sets. Arbitrary branches of the logarithm
+give the same field. Thus absolute periods of open curves and relative
+periods of proper curves are free in this count. Logarithms are periods
+of the multiplicative group relative to two points.
+
+Let $\mathcal E$ be any set of pairwise $\mathbb Q$-nonisogenous
+elliptic curves over $\mathbb Q$ of positive rank. Enlarge $F$ to
+$F_{\mathcal E}$ by adjoining the canonical heights of all points of
+all elliptic curves $Y/K$ over number fields satisfying
+\begin{equation}
+ \operatorname{Hom}_K(E_K,Y)=0\quad\text{for every }E\in\mathcal E,
+ \qquad\text{taking only points in }Y(K).
+ \label{eq:period-aux}
+\end{equation}
+For $\mathcal E=\{E\}$ and $r_E\ge 2$ this includes every $Y/K$ of
+rank at most one. A nonzero map would be an isogeny and would send
+$E(\mathbb Q)$ to a subgroup of $Y(K)$ of rank $r_E$.
+
+\begin{theorem}[Joint independence under (PO)]\label{thm:period-joint}
+For each $E\in\mathcal E$ choose a basis of $E(\mathbb Q)$ modulo
+torsion, and let $H_E=(h_{ij})$ be its N\'eron--Tate matrix with
+diagonal $\widehat h(P_i)$. All the entries $h_{ij}$ with $i\le j$,
+taken jointly over all the curves, are algebraically independent over
+$F_{\mathcal E}$. In particular the regulators $R_E=\det H_E$ are jointly
+algebraically independent over this field.
+\end{theorem}
+
+\begin{theorem}[Sharp integral counts under (PO)]\label{thm:period-min}
+Fix $E\in\mathcal E$, put $r=r_E$, and take any
+$\beta\in F_{\mathcal E}^{\times}$. The least $m$ for which
+$\beta R_E$ is algebraic over $F_{\mathcal E}(I_1,\ldots,I_m)$ for
+ordinary integrals $I_j$ is $r(r+1)/2$. The least total degree of a
+polynomial in any finite number of ordinary integrals representing
+$\beta R_E$ over $F_{\mathcal E}$ is $r$.
+
+For finite disjoint $A,B\subset E(\mathbb Q)$, the following are equivalent.
+\begin{enumerate}
+\item $R_E$ is algebraic over $F_{\mathcal E}(\mathcal P(E;A,B))$.
+\item $R_E$ belongs to this field.
+\item The differences of points of $A$ span $E(\mathbb Q)\otimes\mathbb Q$,
+and so do the differences of points of $B$.
+\end{enumerate}
+Consequently at least $r+1$ points in each set are necessary and sufficient
+with appropriate choices of points.
+\end{theorem}
+
+\subsection{Writing each height with one additional period}
+
+For a basis $P_1,\ldots,P_r$ on $E$ take $T=3P_1$ and
+\[
+ A=\{T,T+P_1,\ldots,T+P_r\},\quad B=\{O,P_1,\ldots,P_r\}.
+\]
+Independence modulo torsion makes the sets disjoint. Use the divisors
+$D_i=[T+P_i]-[T]$ and $Z_j=[P_j]-[O]$. Choose an algebraic differential
+$\theta_j$ over $\mathbb Q$ with just simple poles and residue divisor
+$Z_j$ by the residue exact sequence. Take a rational relative chain
+$\gamma_i$ with boundary $D_i$ in $E\setminus B$, averaged with its
+complex conjugate. For a nonzero invariant differential $\omega$ over
+$\mathbb Q$, choose a conjugation-invariant rational cycle $\delta$
+on $E\setminus B$ lifting a generator of the $+$ part of $H_1(E,\mathbb Q)$.
+A lift exists by averaging and $\int_\delta\omega\ne0$. Set
+\[
+ d_j=\frac{\int_\delta\theta_j}{\int_\delta\omega}\in F\cap\mathbb R,
+ \qquad \eta_j=\theta_j-d_j\omega.
+\]
+All periods of $\eta_j$ are purely imaginary. The invariant cycle
+has zero period, the anti-invariant cycles have imaginary periods
+by reality, and the peripheral loops have periods in $2\pi i\mathbb Z$.
+
+The local decomposition of the N\'eron pairing now gives
+\begin{equation}
+ h_{ij}=q\int_{\gamma_i}\theta_j+f_{ij},
+ \qquad 0\ne q\in\mathbb Q,\quad f_{ij}\in F.
+ \label{eq:period-height}
+\end{equation}
+Indeed the archimedean term for the divisors is the real part of the
+integral of $\eta_j$, which is the integral over the averaged chain.
+The correction $-d_j\int_{\gamma_i}\omega$ lies in $F$. The finite terms
+are rational multiples of $\log p$ from intersection numbers and
+vertical corrections, with finitely many nonzero terms. The common
+factor $q$ converts the sign and normalization of the divisor pairing
+to the chosen quadratic height convention. See Bloch, de Jong and
+Sert\"oz, \href{https://arxiv.org/abs/2206.01220}{\emph{Heights on curves
+and limits of Hodge structures}}, \S4.1, equations (4.1)--(4.4).
+The same argument applies to any disjoint rational degree-zero
+divisors. It proves both upper bounds and implication (3) to (2)
+by bilinearity and change of basis.
+
+For an auxiliary $Y/K$ in \eqref{eq:period-aux} we will use the heights
+only as coefficients. Torsion points have height zero. For any other
+point take the same construction with this one point, including all
+embeddings of $K$. At a complex place the normalization subtracts
+$d\omega$ with $d$ complex. The two real equations
+$\operatorname{Re}(d\int_{\delta_k}\omega)=
+\operatorname{Re}\int_{\delta_k}\theta$ on a period basis have a unique
+solution, since the two periods are real-linearly independent.
+The real and imaginary parts of $d$ are in $F$ because conjugate
+integrals occur on the conjugate curve. Thus each such height is in
+the field generated over $F$ by the corresponding relative periods at
+all embeddings. This observation lets us translate all polynomial
+relations into the form required by (PO).
+
+\subsection{The central action on relative homology}
+
+All arguments involve only finitely many curves, points and periods at
+a time. Work first with the \emph{full} dyadic Zariski closure $H$ of
+the absolute Galois group of $\mathbb Q$ on their joint realization.
+For data over a number field include all conjugates, equivalently use
+the underlying variety over $\mathbb Q$ obtained by composition of
+structure maps with the finite \'etale field map. Its geometric
+cohomology is the sum over embeddings. This preserves the full
+$\mathbb Q$-Galois action permuting the summands. The geometric
+components and all their marked points are split after a finite
+extension. Include the finite permutation representations of these
+sets, the Tate line, and the Tate modules of the relevant Jacobians
+using restriction of scalars. Equivalently the latter modules come
+from the first homology of the complete curves.
+
+The three graded pieces of the dyadic homology of a pair are, in
+order from bottom to top,
+\[
+ H_1(C\setminus B,A)\colon\qquad
+ (\mathbb Q_2^{B}/\mathbb Q_2\mathbf 1)(1),\quad
+ V_2\operatorname{Jac}(C),\quad
+ \ker(\mathbb Q_2^{A}\xrightarrow{\sum}\mathbb Q_2).
+\]
+Missing sets contribute zero. These are the localization and relative
+exact sequences. The lowest piece is generated by the positive loops
+about the punctures with their single sum relation. Write $U$ for
+the kernel on all the graded pieces and the added pure and finite
+representations. Then $U$ is unipotent and connected since it is
+unitriangular in characteristic zero. The quotient $H/U$ is linearly
+reductive by
+\href{https://doi.org/10.1007/BF01388432}{Faltings' semisimplicity theorem}
+applied to the product of the abelian varieties, together with the
+Tate and finite representations. In particular this argument allows
+$H/U$ to have several components.
+
+For the special sets $A,B$ attached to $E$ above, put $V=V_2E$.
+In a splitting of the filtration an element $u\in U$ acts by
+\[
+ \begin{pmatrix}
+ 1& b(u)& z(u)\\
+ 0& 1& x(u)\\
+ 0& 0& 1
+ \end{pmatrix},
+ \qquad
+ x(u)=(x_i(u))_{i=1}^r\in V^r,\qquad
+ b(u)_j(v)=\epsilon\, e(x_j(u),v)
+\]
+where $e\colon V\times V\to\mathbb Q_2(1)$ is the alternating
+Weil pairing and $\epsilon$ is a common sign from duality.
+Here $x$ is the Kummer map of the tuple $(P_i)$ on $U$. Indeed, after
+filling the punctures, lifting the translated path from $O$ to $P_i$
+through the covers $[2^n]$ gives compatible division points of $P_i$.
+The displacement of that path is their Kummer cocycle. The lower
+two layers are $H_1(E\setminus B)$, dual with a Tate twist to
+$H_1(E,B)$ by relative Poincar\'e duality. The latter has the same
+Kummer tuple, since $P_j-O=P_j$. This proves the formula for $b$.
+One may also compare the mixed extension diagram in Besser,
+\href{https://arxiv.org/abs/math/0209006}{\emph{The $p$-adic height
+pairings of Coleman--Gross and of Nekov\'a\v r}}, \S3, Definition 3.1.
+On $U$ the adjacent blocks are independent of the splitting.
+
+\paragraph{Independence of the Kummer coordinates.}
+For the finitely many target curves let
+$W=\bigoplus_E (V_2E)^{r_E}$. The image of $U$ in $W$ under the tuple
+of maps $x$ is a vector subspace stable under the full Galois group.
+It is all of $W$. Otherwise semisimplicity gives a nonzero equivariant
+map $W\to V_2E_0$ annihilating the image for some target $E_0$.
+By the homomorphism theorem of Faltings this map is a
+$\mathbb Q_2$-linear combination on the $E_0$ coordinates alone.
+Indeed $\operatorname{End}_{\mathbb Q}E_0=\mathbb Z$ even in the CM
+case. Take the extension of the trivial line by $W$ obtained from the
+individual path extensions by pulling back along the diagonal on their
+top lines. Its pushout by the indicated map has trivial $U$ action,
+so factors through $H/U$ and splits. This contradicts the injectivity of
+\[
+ E_0(\mathbb Q)\otimes\mathbb Q_2
+ \longrightarrow H^1(\mathbb Q,V_2E_0)
+\]
+from the Kummer sequences and finite generation. The use of the full
+group here distinguishes rational twists that become isogenous over
+a larger field.
+
+Moreover the target tuple can vary freely with \emph{zero} auxiliary
+Kummer coordinates for every $Y/K$ used in \eqref{eq:period-aux}.
+In fact these auxiliary tuples lie in a sum $W'$ of copies of
+$V_2(\operatorname{Res}_{K/\mathbb Q}Y)$. The joint image in
+$W\oplus W'$ projects onto $W$, and this projection has an equivariant
+section by semisimplicity. Its component in $W'$ vanishes by Faltings
+and the adjunction
+\[
+ \operatorname{Hom}_{\mathbb Q}(E,\operatorname{Res}_{K/\mathbb Q}Y)
+ =\operatorname{Hom}_{K}(E_K,Y)=0.
+\]
+Thus the image contains $W\oplus 0$.
+
+\paragraph{Commutators.}
+For two such elements with Kummer tuples $x,y$, their commutator has
+only a top-to-bottom displacement. In each target its entries are
+\begin{equation}
+ \epsilon\big(e(x_j,y_i)-e(y_j,x_i)\big)
+ =\epsilon\big(e(x_j,y_i)+e(x_i,y_j)\big).
+ \label{eq:period-bracket}
+\end{equation}
+These span all symmetric matrices independently for the different
+targets. Taking one nonzero coordinate of $x$ and one of $y$ gives
+an off-diagonal symmetric pair or twice a diagonal entry. The
+commutators are trivial on the auxiliary height systems, and on all
+two-layer systems defining $F$. On any additional relative curve
+systems they still act only from top to bottom.
+
+For clarity, this computation transfers to (PO) by linear algebra.
+The group $U$ lies in $H^\circ$, which descends in rational Betti
+coordinates by (PO). The conditions of acting trivially on the graded
+pieces and having zero auxiliary adjacent blocks are rational in
+these coordinates, as are the filtrations, the peripheral loops and
+the relative boundary bases. Take the span of brackets of the Lie
+algebra of this kernel. It commutes with extension of scalars, and
+its elements square to zero on every summand. Exponentiation is
+therefore $Z\mapsto 1+Z$. The resulting complex vector group,
+denoted $D$, still surjects onto the product of the symmetric matrix
+spaces by \eqref{eq:period-bracket}. The computation on homology is
+equivalent to acting on the rows of $M$ in (PO), with the inverse
+action if one uses the dual convention. This only changes a common
+sign.
+
+\subsection{Translation and sharpness}
+
+A shift of $\gamma_i$ by a peripheral loop about $P_k$ adds
+$2\pi i\,\delta_{jk}$ to $\int_{\gamma_i}\theta_j$. Thus, after
+absorbing nonzero scalar factors, the $D$-orbit transforms the matrices as
+\[
+             H_E\longmapsto H_E+S_E,\qquad
+             (S_E)_E\in\prod_E\operatorname{Sym}_{r_E}(\mathbb C)
+\]
+with arbitrary independent $S_E$. All the coefficients from
+$F_{\mathcal E}$ used here stay fixed. In \eqref{eq:period-height}
+the averaging with complex conjugation took place on rational
+chains \emph{before} the orbit action. No real-part operator is applied
+to a translated complex period.
+
+A putative polynomial relation over $F_{\mathcal E}$ involves only
+finitely many generators. Express the coefficients by the periods
+above and clear the fixed, nonzero denominators. By (PO) the resulting
+relation holds for every translation. A polynomial vanishing on the
+whole product of symmetric matrix spaces is zero. This proves
+Theorem~\ref{thm:period-joint}, since the determinants in separate
+variables can also be prescribed independently.
+
+Now include arbitrary ordinary integrals $I_1,\ldots,I_m$ in the joint
+system. On $D$ these become $I_j+\lambda_j(z)$ with $\lambda_j$ linear
+in $z\in D$. Write $S(z)$ for the surjective linear translation map
+for $E$. If the regulator is algebraic over the field generated by the
+$I_j$ over $F_{\mathcal E}$, clear denominators to obtain a polynomial
+equation in the regulator whose leading coefficient at the original
+integrals is nonzero. For any $v\in\bigcap_j\ker\lambda_j$ and generic
+$z\in D$, this same equation along $z+tv$ has coefficients independent
+of $t$ and nonzero leading coefficient. Hence
+\[
+         t\longmapsto \det(H_E+S(z)+tS(v))
+\]
+takes only finitely many values and is constant. This polynomial
+identity extends to every $z$. Differentiating at zero gives
+$\operatorname{tr}(X^{-1}S(v))=0$ for every invertible symmetric $X$.
+The trace form on symmetric matrices is nondegenerate and invertible
+symmetric matrices are dense. Therefore $S(v)=0$, and
+\[
+       m\ \ge\ \operatorname{rank}(\lambda_1,\ldots,\lambda_m)
+          \ \ge\ \operatorname{rank}S=r(r+1)/2.
+\]
+For the polynomial degree claim choose $v$ with $S(v)=1_r$. The
+determinant has degree $r$ along $tv$, whereas each integral is affine
+linear. This proves the two lower bounds.
+
+Finally, for rational $A,B$ on $E$, the additional period shifts are
+the restrictions of $S$ to the product of their difference spans,
+up to a fixed nonzero scalar and choice of bases. Indeed for each
+difference the Kummer coordinate is the same rational linear
+combination of the basis coordinates, by additivity of the Kummer
+class. Coboundaries vanish on $U$. Applying \eqref{eq:period-bracket}
+to the two lists of differences gives the asserted restriction.
+If either span is proper, take a nonzero rational linear functional
+$\ell$ vanishing on it and translate by $t\ell\ell^{\mathsf t}$ in
+basis coordinates. All these additional periods remain fixed, while
+\[
+ \det(H_E+t\ell\ell^{\mathsf t})
+ =\det(H_E)(1+t\,\ell^{\mathsf t}H_E^{-1}\ell)
+\]
+varies by positive definiteness. The same argument applies to an
+empty set. This rules out algebraicity and completes
+Theorem~\ref{thm:period-min}.
+
+\subsection{Consequences for leading coefficients and relation to prior work}
+
+For analytic rank one the classical Gross--Zagier and Kolyvagin results,
+with modularity and nonvanishing of an auxiliary twist, give
+$L'(E,1)/(\Omega_E R_E)\in\mathbb Q^\times$. See
+Jetchev, Skinner and Wan,
+\href{https://arxiv.org/abs/1512.06894}{\emph{The Birch and Swinnerton-Dyer
+formula for elliptic curves of analytic rank one}}, p.~2 after
+Theorem 1.2.1, citing Gross--Zagier, Theorem 7.3.
+Since $\Omega_E\in F$, (PO) implies joint algebraic independence over
+$F$ of the nonzero leading derivatives for pairwise
+$\mathbb Q$-nonisogenous curves of analytic rank one.
+For a target of rank two the arithmetic BSD prediction
+$\Omega_E R_E\,\#\mathrm{Sha}(E)\prod_p c_p/\#E(\mathbb Q)_{\rm tors}^2$
+(assuming finiteness) is transcendental even over $F$ enlarged by
+\emph{all} these rank-one derivatives and the two diagonal heights of
+the target. This conclusion concerns the predicted value. It does
+not establish the comparison with $L''(E,1)/2$.
+
+Kontsevich and Zagier,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/kontzagi.pdf}{\emph{Periods}, \S3.5},
+already realize $\Omega_E R_E$ as a period determinant. For the
+unipotent groups and brackets of $1$-motives see
+\href{https://arxiv.org/abs/1107.5259}{Jossen, \S\S4--7}, and
+\href{https://arxiv.org/abs/2210.16301}{Bertolin and Philippon, \S\S3--4}.
+The Grothendieck period conjecture for these $1$-motives would likewise
+force the orbit identities. The specific deductions here are joint
+independence over the auxiliary field, sharp integral counts across
+curves, and the rational support criterion. We claim no priority for
+the period or monodromy methods.
+
+\subsection{The constant that the relative argument loses}
+
+There is an exact analytic expression for the remaining target.
+In addition to rank equality assume the Riemann hypothesis for
+$L(E,s)$, as in the separate
+\href{https://github.com/openai/math/tree/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}
+{December 19 companion preprint}.
+Write $A=\sqrt N/(2\pi)$, and list the positive ordinates
+$\gamma$ of its noncentral completed zeros with multiplicity.
+The equality still needed is
+\[
+ \frac{A\,L(E,2)}{\Omega_E}
+      \prod_{\gamma>0}(1+\gamma^{-2})^{-1}
+ \ \stackrel{?}{=}\ B_E\det H_E .                            \tag{Z1}
+\]
+Here $B_E$ is the arithmetic coefficient of (L5), and we
+write $H_E$ for the real height matrix in this appendix.
+
+To see the normalization, let
+$\Xi(z)=A^{1+z}\Gamma(1+z)L(E,1+z)$. This is entire of order
+one by modularity and the Mellin representation. The order of
+vanishing at zero is $r$. In its Hadamard product, pairing
+the zeros $i\gamma,-i\gamma$ cancels the linear exponential
+factors. The remaining product converges normally since
+$\sum_{\gamma>0}\gamma^{-2}<\infty$. The functional equation
+makes $\Xi(z)/z^r$ even, so the residual exponential is constant.
+Consequently
+\[
+ \Xi(z)=A L^*(E,1)\,z^r\prod_{\gamma>0}(1+z^2/\gamma^2).
+\]
+Evaluation at $z=1$ gives the left side of (Z1) as
+$L^*(E,1)/\Omega_E$. This use of factorization is classical.
+
+The computations in Section \ref{sec:relative} take quotients
+in which the full base factor on the left of (Z1) cancels.
+The signed law in (L5) detects a square class on the right.
+Under (PO), if the left side is a nonzero algebraic multiple
+of the regulator, any expression for it by ordinary curve
+integrals in the sense of this appendix requires at least
+$r(r+1)/2$ such integrals. In particular the known rank-one
+leading terms and two individual diagonal heights leave a
+genuine independent coordinate missing in rank two. We have
+no comparison identifying the analytic product with that
+determinant.

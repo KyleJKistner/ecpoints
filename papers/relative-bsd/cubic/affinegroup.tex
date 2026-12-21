@@ -1,0 +1,63 @@
+
+\subsection{Subfields of the compositum}
+
+Use the notation of Theorem~\ref{thm:affine}. Let $Z_i$ be the
+subgroup $\{\pm1\}$ of the chosen complement $Q_8$ in $G_i$.
+It is central in that complement but not in $G_i$. The Galois
+group of $MP$ is $\prod_i G_i\times\operatorname{Gal}(P/\mathbb Q)$.
+The subgroup fixing $L$ is $\prod_i Z_i$ with trivial projection to
+the last factor. This follows by intersecting the subgroups fixing
+$U$ and $C$. In particular $[L:\mathbb Q]=36^k[P:\mathbb Q]$.
+
+\begin{lemma}\label{lem:affinedecomp}
+Every irreducible constituent of the complex permutation
+representation of a subfield $H\subseteq L$ has the form
+$\rho_I\otimes\lambda$ for a character $\lambda$ of $C/\mathbb Q$.
+The linear constituents are precisely the characters of
+$(H\cap C)/\mathbb Q$, each once. Each $\rho_I$ with $I\ne\varnothing$
+is orthogonal with determinant one. It satisfies
+\[
+        \rho_I\otimes\lambda_i\simeq\rho_I\qquad
+        (i\in I,\ \lambda_i\in\widehat{\operatorname{Gal}(B_i/\mathbb Q)}).
+\]
+\end{lemma}
+\begin{proof}
+In one copy of $G$, the four linear characters of $Q_8$ and its
+two-dimensional irreducible representation inflate to $G$.
+The representation $\rho$ is induced from any nontrivial
+character of $V$. Indeed $V$ acts regularly on the nine letters,
+so each nontrivial character occurs once in the restriction of
+$\rho$, and the induced dimension is eight. This proves the
+assertion about twisting. The listed irreducibles account for
+$4+4+64=72$ in the sum of squares of dimensions. In the
+two-dimensional representation of $Q_8$, its central involution
+acts by $-1$. This follows by Schur's lemma since the quotient is
+abelian. Thus this representation has no $Z_i$-invariants.
+The remaining ones account for the entire permutation
+representation on $G_i/Z_i$, by Frobenius reciprocity.
+
+Tensor the lists for the factors and include the regular
+representation on the last multiquadratic factor. Every subfield
+permutation module is a submodule of that for $L$. A linear
+character occurs precisely if it is trivial on the subgroup fixing
+$H$, and then its multiplicity is one. All the linear characters
+factor through $C$ since $G^{\mathrm{ab}}=Q_8/\{\pm1\}$.
+Finally translations on the nine letters have odd order and the
+nonidentity elements of the complement have either four two-cycles
+or two four-cycles, with one fixed point. They are even. Hence
+$\rho$ and its tensor products have determinant one and preserve
+the inherited positive definite forms.
+\end{proof}
+
+It follows in particular that, as rationalized representations,
+the permutation module for $L$ is
+\[
+       \mathbb Q[\operatorname{Hom}(L,\overline{\mathbb Q})]
+        \simeq\bigoplus_{\lambda\in\widehat{\operatorname{Gal}(C/\mathbb Q)}}
+                       \bigoplus_{I\subseteq\{1,\ldots,k\}}
+                               \rho_I\otimes\lambda .
+\]
+The repeated terms here are intentional. Indeed a pair of
+embeddings of $U,C$ extends uniquely to an embedding of $L$ by
+linear disjointness. The permutation module of $U$ is the tensor
+product of the $k$ copies of $\mathbf1\oplus\rho_i$.

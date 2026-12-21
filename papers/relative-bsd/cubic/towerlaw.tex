@@ -1,0 +1,182 @@
+\section{A rank law in every fixed quadratic tower degree}
+\label{sec:towerlaw}
+
+Order the fields $L\in\mathcal T_{2n}$ by absolute discriminant,
+where $n=2^k$ is fixed. Theorem~\ref{thm:towercount} permits us to
+use the unique penultimate field $F$ on the full wreath product
+locus. On the remaining fields we may choose any penultimate field.
+For a curve $E/\mathbb Q$ put
+\[
+ g=r(E/L)-r(E/F),\qquad t=s_2(E/L)-s_2(E/F),\qquad
+ Z=\#\operatorname{Sel}_2(E^{L/F}/F).
+\]
+Here $Z$ is the size of the finite $2$-Selmer group of the
+quadratic twist over $F$. In particular it is not defined by
+dividing the orders of two Selmer groups. Use the finite local
+factors $b_v(E/F)$ of Section~\ref{subsec:imaginary} over these
+fields as well, and set
+\[
+ d_F=
+ \begin{cases}
+   1/2 &\text{if $F$ has a real place},\\[2pt]
+   \displaystyle\frac{1-(-1)^{r_2(F)}
+                      \prod_{v\mid 2N_E}b_v(E/F)}2
+             &\text{if $F$ is totally imaginary},
+ \end{cases}
+ \qquad
+ d_{E,n}=\frac1{A_n}\sum_{F\in\mathcal T_n}\alpha_F d_F .
+\]
+
+\begin{theorem}\label{thm:tower-law}
+Suppose $E(\mathbb Q)[2]=0$ and assume \eqref{eq:imag-test}
+if the cubic discriminant is negative. This includes every
+semistable curve without rational $2$-torsion.
+\begin{enumerate}
+\item Unconditionally, $t$ tends in
+distribution to a Bernoulli variable of parameter $d_{E,n}$.
+The quotient $E(L)/E(F)$ is free of rank at most one with
+density one, and is trivial with lower density at least $1-d_{E,n}$.
+\item If the $2$-primary Tate--Shafarevich group over $L$ is finite
+on a density-one subset, the quotient is trivial with density
+$1-d_{E,n}$ and infinite cyclic with density $d_{E,n}$.
+For every $z\in\mathbb C$ with $|z|\le1$, the limiting probability
+generating function of the \emph{absolute} rank is
+\begin{equation}\label{eq:tower-absolute}
+ \lim_{X\to\infty}\mathbb E_{\Delta_L\le X}
+                        z^{r(E/L)}
+   = \frac1{A_n}\sum_{F\in\mathcal T_n}
+         \alpha_F z^{r(E/F)}(1-d_F+d_Fz).
+\end{equation}
+Here $0^0=1$.
+\item For every positive integer $a$ one has
+\[
+ \lim_{X\to\infty}\mathbb E_{\Delta_L\le X} Z^a
+          =\prod_{i=1}^a(1+2^i),\qquad
+ \lim_{X\to\infty}\mathbb E_{\Delta_L\le X} t^a=d_{E,n}.
+\]
+Under the finiteness assumption of part (2) as well, the latter
+limit also holds for $g^a$, and \eqref{eq:tower-absolute} holds
+locally uniformly on the entire complex plane, with convergence
+of every rank moment. In particular
+\begin{equation}\label{eq:tower-first}
+ \lim_{X\to\infty}\mathbb E_{\Delta_L\le X}r(E/L)
+     =d_{E,n}+\frac1{A_n}\sum_F\alpha_F r(E/F).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each fixed $F$ the limiting proportion of negative signs for
+$E^{L/F}$ is $d_F$. Indeed multiply each local root number by
+$\chi_v(-1)$ as in Theorem~\ref{thm:d4-all}. The product is
+unchanged by reciprocity, all good finite factors become one,
+a real place averages to zero and a complex place contributes $-1$.
+This computation uses only local signs. No analytic continuation
+over a general $F$ is required. Lemma~\ref{lem:tower-smith} and
+Theorem~\ref{thm:towercount} give the distribution of $t$.
+
+For a full wreath product all proper subfields of $L$ lie in $F$.
+Any torsion point of $E(L)$ outside $E(F)$ therefore generates
+$L$. Northcott gives only finitely many such $L$ at fixed degree.
+Since there is no $2$-torsion over a field of degree a power of
+two, the quadratic descent argument of Lemma~\ref{lem:quad-growth}
+makes $E(L)/E(F)$ torsion-free outside this exceptional set.
+The inequalities $0\le g\le t$ prove (1). Under the finiteness in
+(2), restriction to $L$ gives finiteness at two for the twist over
+$F$ since the kernel is finite by inflation-restriction. Thus
+$g=t$ off a density-zero set. Equation~\eqref{eq:tower-absolute}
+now follows by applying the counting theorem to the bounded
+statistic $z^{r(E/F)+t}$.
+
+For (3), first compute the limiting moment for $Z$ at fixed $F$.
+Put
+\[
+       P(z)=\prod_{i=0}^\infty\frac{1+2^{-i}z}{1+2^{-i}} .
+\]
+The initial distribution for the alternating chain in Smith,
+Case 2.13, is the coefficient distribution of $P$, conditioned
+on the prescribed parity. To see this, $P(-1)=0$ gives equal
+parity masses and $P(z)=(1+z)P(z/2)$ gives the coefficient ratio
+$2^{-(j-1)}/(1-2^{-j})$ at $j\ge1$. These are the coefficients
+in Smith's formula after normalization and restriction to the
+chosen parity. The parity is fixed on each complete tuple since
+$\dim T^\sigma\bmod 2$ is the sign character of the permutation
+on the three nonzero points, written additively. The initial
+state is $\dim\operatorname{Sel}_2(E^{L/F}/F)$ since $E(F)[2]=0$.
+At $z=2^a$, $P(-z)=0$ and $P(z)=\prod_{i=1}^a(1+2^i)$ by cancellation.
+The parity conditioning therefore leaves the moment unchanged.
+
+Theorem~\ref{thm:uniform} with exponent $2a$ gives uniform
+integrability at fixed $F$ for $Z^a$ and the uniform bound
+\eqref{eq:tower-moment-condition} needed to average over $F$.
+The same holds for $t^a$ since $2^t\le Z$. The omitted exceptional
+fields contribute $o(X)$ even with these weights. Indeed the sum of
+squared weights over \emph{all} quadratic steps of discriminant at
+most $X$ is $O(X)$ by Theorem~\ref{thm:uniform} and
+$\sum_F\Delta_F^{-2+\eta}<\infty$ for $0<\eta<1$. Use
+Cauchy--Schwarz and the exceptional count. This proves the two
+moments and also permits removing the density-zero set in (2)
+when passing to $g$.
+
+Finally for each $R\ge1$, $R^{r(E/F)}\ll_{E,n,R,\eta}\Delta_F^\eta$
+by \eqref{eq:initial}. Combining this with $R^t\le
+Z^{\log_2 R}$ gives the same uniform second-moment argument on
+$|z|\le R$ using $R>1$. For clarity, the generating polynomials
+for $r(E/F)+t$ have bounded means at $2R$, hence their terms of
+degree greater than $m$ have total absolute value $O_R(2^{-m})$
+on that disk. The coefficients converge by the bounded-statistic
+argument, so convergence is locally uniform. Again Cauchy--Schwarz
+permits the change from $t$ to $g$. Differentiating at one proves
+convergence of all factorial moments, giving the ordinary moments
+and \eqref{eq:tower-first}.
+\end{proof}
+
+\subsection{A change of sign after the quartic case}
+
+\begin{corollary}\label{cor:reversal}
+For a semistable elliptic curve without rational $2$-torsion the
+parameter for the last step satisfies
+\[
+ d_{E,1}=\frac12,\qquad
+ d_{E,2}>\frac12,\qquad
+ d_{E,2^k}<\frac12\quad(k\ge2).
+\]
+These inequalities describe Selmer corank frequencies without
+any conjectural input. They also describe frequencies of genuine
+rank growth under the finiteness hypothesis of
+Theorem~\ref{thm:tower-law}, and mean rank increments under that same hypothesis.
+\end{corollary}
+\begin{proof}
+The local computation of Corollary~\ref{cor:d4-bias} is valid
+over every finite completion, with $e=v(2)$ arbitrary. Thus the
+finite product for any totally imaginary $F$ is
+$\prod_{v\mid N_E}(q_v+1)^{-1}>0$. Its archimedean sign is
+$(-1)^{n/2}$. Totally imaginary towers have positive weight at
+each even degree $n$, for example a multiquadratic field containing
+$i$. Fields with a real place give exactly one half. Averaging
+proves all three assertions.
+\end{proof}
+
+\subsection{An analytic formula for the absolute quartic rank law}
+
+In the dihedral quartic case $n=2$, let $\eta_F$ be the quadratic
+character of $F$ and put
+\[
+ a_0=\operatorname{ord}_{s=1}L(E,s),\qquad
+ a_F=\operatorname{ord}_{s=1}L(E,\eta_F,s).
+\]
+Under the rational rank theorem and the hypotheses of part (2),
+the limiting distribution is determined entirely by these complex
+orders, the field masses and the local root numbers. Indeed
+\[
+ \lim_{X\to\infty}\mathbb E_{L\in\mathcal D(X)} z^{r(E/L)}
+   =\frac{z^{a_0}}{A}\sum_{F\ \mathrm{quadratic}}
+                \alpha_F z^{a_F}(1-d_F+d_Fz).
+\]
+This holds locally uniformly on $\mathbb C$.
+In particular the mean is
+$a_0+D_E+A^{-1}\sum_F\alpha_F a_F$.
+This identifies every old rank, including exceptional high ranks
+which can have positive weight in the sum. The rational theorem
+is needed for this analytic description even though the distribution
+of the last increment was computed separately.

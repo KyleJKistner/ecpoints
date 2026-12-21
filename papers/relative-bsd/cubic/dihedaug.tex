@@ -1,0 +1,187 @@
+\subsection{One residual Selmer group for every cyclic layer}
+\label{subsec:anti-local}
+
+Let $B$ be a number field, $E/B$ an elliptic curve, $\ell\ge5$ a
+prime and $V=E[\ell]$. Fix a finite set $S$ of places containing
+the archimedean places, those above $2\ell$ and those of bad
+reduction. For $v\notin S$ put
+\[
+ d_v=\dim_{\mathbb F_\ell}V^{G_{B_v}},\qquad
+ D_v=H^1_{\rm ur}(B_v,V)
+       \simeq V/(\operatorname{Frob}_v-1)V .
+\]
+Call $v$ silent if $d_v=0$ and critical if $d_v=1$. In particular,
+a nonidentity unipotent Frobenius gives a critical place.
+
+Cup product followed by the Weil pairing and the local invariant
+gives a perfect \emph{symmetric} form on $H^1(B_v,V)$ over
+$\mathbb F_\ell$. The sign from interchanging cohomology classes
+cancels the sign of the Weil pairing. For $v\notin S$ the dimension
+is $2d_v$ by local duality and the Euler characteristic formula.
+The unramified subspace $D_v$ is isotropic, since unramified
+classes pair through a group of cohomological dimension one.
+At a critical place this is a split plane. There is a unique
+isotropic line $D'_v$ distinct from $D_v$, as the form in hyperbolic
+coordinates has quadratic form proportional to $xy$. See also
+\href{https://arxiv.org/abs/1111.2321}{Klagsbrun--Mazur--Rubin,
+\emph{Disparity in Selmer ranks of quadratic twists of elliptic
+curves}}, Lemmas~3.4 and~3.7 and Proposition~5.9.
+
+Let $T_B$ be a finite set of critical places outside $S$. When
+$T$ is specified in a subfield, $T_B$ denotes all places above $T$.
+Define $\mathcal S_T(B)\subseteq H^1(B,V)$ by imposing $D'_v$ at
+$v\in T_B$ and the ordinary $\ell$-Kummer image of $E(B_v)$ at
+every other place. Outside $S$ this ordinary image is $D_v$.
+
+\subsection{An integral calculation for the whole extension}
+
+Let $M/B$ be cyclic with generator $\sigma$ and order $h=\ell^n$,
+$n\ge1$. Write
+\[
+ X=\Res_{M/B} E_M,\qquad A=\ker(X\xrightarrow{N}E),\qquad
+ \lambda=(\sigma-1)|_A .
+\]
+Over a splitting field $X$ is a product of $h$ copies of $E$, the
+norm is summation and $A$ is connected. The kernel of $\lambda$ is
+the diagonal copy of $E[h]$, so $\lambda$ is an isogeny. Working
+with $A$ itself will allow us to retain information killed by the
+rational decomposition into characters. Compare
+\href{https://arxiv.org/abs/1503.04642}{Mazur--Rubin,
+\emph{Diophantine stability}}, Sections~6--9, for the cyclic
+twists and their local conditions.
+
+\begin{lemma}\label{lem:anti-local}
+Suppose $E(M)[\ell]=0$ and all places in $S$ split completely in $M$.
+At each $v\in T_B$ assume total ramification and suppose Frobenius
+on $E[h]$ is conjugate to
+$\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$.
+Allow a further finite set $U_{*,B}$ outside $S\cup T_B$, possibly
+empty. At every $v\in U_{*,B}$ assume that $E[h]$ is rational over
+$B_v$, the decomposition group has order $h$ and the inertia group
+has order $\ell^{b_v}$ with $0<b_v<n$. Suppose all other ramified
+places are silent. Then the inclusion $E[\ell]\hookrightarrow E[h]$
+induces an isomorphism
+\begin{equation}\label{eq:full-aug}
+          \mathcal S_T(B)\ \xrightarrow{\ \sim\ }\ \Sel_\lambda(A/B)[\ell].
+\end{equation}
+If $\mathcal S_T(B)=0$, then
+\[
+ \Sel_\lambda(A/B)=0,\qquad
+ \Sel_{\ell^\infty}(A/B)=0,\qquad
+ \operatorname{rank}E(M)=\operatorname{rank}E(B).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal L_v$ for the local Kummer image for $\lambda$ in
+$H^1(B_v,E[h])$. At a split place it equals the ordinary $h$-Kummer
+image. In fact $\sigma-1$ on the sum-zero lattice has cokernel
+$\mathbb Z/h$. To see this, write that lattice as $(\sigma-1)\mathbb Z[C_h]$,
+isomorphic to $\mathbb Z[C_h]/(1+\cdots+\sigma^{h-1})$. Taking its
+coinvariants gives the assertion. Smith normal form reduces the
+isogeny over the split field to identities and one multiplication by
+$h$. The identification of its kernel with the diagonal differs
+from that of the last coordinate only by a unit of $\mathbb Z/h$,
+since the changes of basis are integral matrices.
+
+At an unramified $v\notin S$, $A$ has good reduction by the
+unramified criterion. Its image is unramified since the isogeny has
+degree prime to the residue characteristic. The size of
+$A(B_v)/\lambda A(B_v)$ equals the size of $E[h](B_v)$, by passing
+to the finite quotient by the formal subgroup on which $\lambda$
+is invertible. Indeed $\lambda$ divides multiplication by $h$ in
+$\operatorname{End}(A)$, since the norm polynomial kills $A$.
+The unramified subgroup has the same order by the invariants and
+coinvariants formula. This again gives the ordinary $h$-condition.
+At a silent place $H^1(B_v,E[h])=0$ by induction from $V$.
+
+For $v\in T_B\cup U_{*,B}$ let $a:G_{B_v}\twoheadrightarrow\mathbb Z/h$
+be the local quotient character acting by cyclic shifts. For any
+$P\in E[h](B_v)$ take a preimage of the diagonal $(P,\ldots,P)$ under
+$\lambda$ with coordinates $0,-P,\ldots,-(h-1)P$, reversing the
+ordering if necessary. Their sum is zero since $h$ is odd.
+Up to sign the Kummer cocycle is $g\mapsto a(g)P$.
+The formal subgroup argument above applies even at bad reduction
+of $A$ by using the N\'eron model, so $|\mathcal L_v|=|E[h](B_v)|$.
+Moreover $H^1(B_v,E[\ell])\to H^1(B_v,E[h])$ is injective at these
+places. Indeed the specified Frobenius matrices, unipotent at $T_B$
+and the identity at $U_{*,B}$, show that every fixed point on
+$E[h/\ell]$ lifts under multiplication by $\ell$ to one on $E[h]$.
+
+At $v\in T_B$ take $P$ generating the cyclic group $E[h](B_v)$ of
+order $h$. The cocycle has order $h$ on inertia, which acts trivially
+on $E[h]$, so its class generates $\mathcal L_v$. The inverse image
+in $H^1(B_v,E[\ell])$ is the line spanned by
+$g\mapsto\overline{a(g)}(h/\ell)P$. It is ramified by total
+ramification and isotropic because the Weil pairing vanishes
+on a cyclic subgroup. Thus it is precisely
+$D'_v$, including when $h=\ell$.
+
+At $v\in U_{*,B}$ the action on $E[h]$ is trivial, so there are
+no nonzero coboundaries. Surjectivity of $a$ gives $h^2$ distinct
+classes as $P$ varies. Hence
+\begin{equation}\label{eq:partial-image}
+   \mathcal L_v=\{\,g\mapsto a(g)P:P\in E[h]\,\}
+      \ \subseteq\operatorname{Hom}_{\rm cont}(G_{B_v},E[h]).
+\end{equation}
+Its $\ell$-torsion consists of the maps $g\mapsto\overline{a(g)}P$
+with $P\in E[\ell]$. The inertia image
+$\ell^{n-b_v}(\mathbb Z/h)$ vanishes modulo $\ell$, while $\bar a$
+remains surjective. It generates the unramified characters into
+$\mathbb F_\ell$. Consequently the inverse image is all of $D_v$.
+
+At every place with ordinary $h$-condition the inverse image is
+the ordinary $\ell$-condition, since both Kummer images are kernels
+of the natural maps to $H^1(B_v,E)$. Globally the exact sequence
+$0\to E[\ell]\to E[h]\xrightarrow{\ell}E[h/\ell]\to0$ identifies
+$H^1(B,E[\ell])$ with $H^1(B,E[h])[\ell]$. Here $E(B)[\ell]=0$
+also gives injectivity of $H^1(B,E[h/\ell])\to H^1(B,E[h])$.
+The local inverse images just computed prove \eqref{eq:full-aug}.
+
+Now assume $\mathcal S_T(B)=0$. The $\lambda$-Selmer group is
+killed by $h$ and has trivial $\ell$-torsion, so it vanishes.
+
+By Kummer theory $A(B)/\lambda A(B)=0$ and $\Sha(A/B)[\lambda]=0$.
+On any module killed by $\ell$ the endomorphism $\lambda$ is
+nilpotent, since $(\sigma-1)^h=\sigma^h-1$ in characteristic $\ell$.
+Apply this first to $A(B)/\ell A(B)$, on which $\lambda$ is
+surjective, then to $\Sha(A/B)[\ell]$, on which it is injective.
+Both groups vanish. Finite generation and the Kummer sequence give
+the asserted Selmer vanishing. Finally $X$ is isogenous to $E\times A$
+by addition of the diagonal and the norm kernel. This gives the
+rank equality.
+\end{proof}
+
+\begin{lemma}\label{lem:aug}
+Under the hypotheses of Lemma~\ref{lem:anti-local}, assume also
+that $\mathcal S_T(B)=0$. Then the group
+$\Gal(M/B)$ acts trivially on $\Sel_{\ell^\infty}(E/M)$.
+Every class in $\Sha(E/M)[\ell^\infty]$ is the restriction of a unique
+class in $H^1(B,E)[\ell^\infty]$ which is locally trivial outside
+$T_B\cup U_{*,B}$.
+\end{lemma}
+
+\begin{proof}
+The map $\sigma-1:X\to X$ factors through $A$. Selmer groups
+are functorial and Shapiro identifies the Selmer group of $X$
+with that of $E/M$, with the induced action up to inversion.
+The first claim follows from the preceding lemma. Lift the class
+in $\Sha$ to $\Sel_{\ell^\infty}(E/M)$. Inflation--restriction
+for $E[\ell^\infty]$ identifies $H^1(B,E[\ell^\infty])$ with
+the invariant part over $M$ since $E(M)[\ell]=0$. Descend this
+lift and project to $H^1(B,E)$. At split places local restriction
+is injective. At unramified good places outside $S$ the norm
+is surjective on the residue elliptic curves by Lang's theorem,
+and hence on the $\ell$-primary quotients of local points since
+the formal kernels are pro-residue-characteristic. Local duality
+then gives injectivity on the relevant cohomology. At silent
+places the local $\ell$-primary group vanishes. This proves the
+stated support.
+
+For uniqueness put $C_h=\Gal(M/B)$. Rank equality implies that
+$C_h$ acts trivially on $E(M)/E(M)_{\rm tors}$, whose first
+$C_h$-cohomology therefore vanishes by torsion-freeness.
+The torsion subgroup has order prime to $h$, so its first
+$C_h$-cohomology also vanishes. Thus $H^1(C_h,E(M))=0$, which
+gives injectivity of restriction on $H^1(B,E)$.
+\end{proof}

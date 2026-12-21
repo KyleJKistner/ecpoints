@@ -1,0 +1,24 @@
+twist 1 central value exceeds 0.2537760755750373
+twist -3 central value exceeds 1.6844599750541753
+twist -4 central value exceeds 1.4586497209520861
+twist 5 central value exceeds 2.837844242854201
+twist 12 central value exceeds 1.8314774181664835
+twist -15 central value exceeds 0.7512246964209109
+twist -20 central value exceeds 0.6305760704213996
+twist -23 central value exceeds 0.5414453843630054
+D -3 mass coefficient exceeds 0.013062856264319666 table 130628
+D -4 mass coefficient exceeds 0.00814250052738347 table 81425
+D 5 mass coefficient exceeds 0.007406724180344501 table 74067
+D 12 mass coefficient exceeds 0.001689538673074978 table 16895
+D -15 mass coefficient exceeds 0.0008450264043587789 table 8450
+D -20 mass coefficient exceeds 0.0004731540643785437 table 4731
+D -23 mass coefficient exceeds 0.0004023168611094723 table 4023
+D -7 mass coefficient exceeds 0.003196599825485269 table 31965
+D 8 mass coefficient exceeds 0.003391973013476752 table 33919
+D -8 mass coefficient exceeds 0.0024767787878039976 table 24767
+D 13 mass coefficient exceeds 0.0014148132840972616 table 14148
+D 17 mass coefficient exceeds 0.0009485314749180832 table 9485
+Table lower bounds 38837461/2440000000 28571/2500000
+Upper counting constant .306 lower percentages 5.201631442194364 3.734771241830065
+Upper counting constant .0524 lower percentages 30.375939338005256 21.809923664122138
+All finite inequalities passed.

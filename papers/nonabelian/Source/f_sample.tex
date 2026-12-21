@@ -1,0 +1,232 @@
+\section{Independent local changes over a fixed quotient}
+Fix $K$ and its action. Set $B=\Adual$, with $\vee$ denoting
+$\Fp$-linear dual. Let $\Sigma$ contain infinity and all divisors
+of $pfN_E$. Enlarge it by a fixed finite set so the strict groups
+\[
+  \ker\big(H^1(G_{\Q,\Sigma},U)\longrightarrow
+                    \textstyle\bigoplus_{v\in\Sigma}H^1(\Q_v,U)\big)
+          =0\qquad(U=A,B)
+\]
+vanish. Indeed the initial kernels are finite, and restriction of
+any nonzero class to $G_M$ is nonzero since $[M:\Q]$ is prime
+to $p$. Detect each by one split prime via Chebotarev. The
+vanishing persists on enlarging $\Sigma$ because strict classes
+are unramified at added primes. Poitou--Tate thus gives injective
+localization on $H^2$ for either module over every enlarged support.
+
+In this section $n$ omits factors in $\Sigma$. At an outside prime
+split in $M$ a singular class, meaning a local class modulo the
+unramified subspace, is a vector $t$ in $A(-1)$. Choose a Frobenius
+representative $\sigma_q$ and identify its coordinates by
+\[
+        -\inv_q(t\cup u)=\langle t,u(\sigma_q)\rangle,
+        \qquad u\in H^1_{\ur}(\Q_q,B).
+\]
+The invariant is in units of $1/p$. A simultaneous change of embedding
+transports $t$ and the cocycle value by dual actions. At other outside
+primes the singular space is zero, since no nonidentity element
+of $\Gal(M/\Q)$ has eigenvalue one on $B$. The same statement
+about absence of eigenvalue one is used only for $B$, not for $A$.
+
+\subsection{A product measure}
+Write $H_\Sigma(U)=H^1(G_{\Q,\Sigma},U)$. Prescribing singular
+classes at finitely many outside primes with unrestricted data at
+$\Sigma$ is onto for either module, by Poitou--Tate comparison
+with obstruction the dual of the other strict group. For $A$
+choose a complement to $\mathrm{loc}_\Sigma H_\Sigma(A)$ in the
+local direct sum. For every $(q,t)$ let $y(q,t)$ be the unique
+global class with that singular coordinate, all other outside
+coordinates zero and localization in this complement. Fix linear
+cocycle representatives. Equivalently normalize each crossed
+cocycle to be zero at a fixed preimage of a generator of $\Delta$,
+since its difference from one is invertible on $A$.
+Every class has a unique expression
+\[
+              \kappa=\kappa_0+\sum_{q\mid n}y(q,t_q),
+              \qquad \kappa_0\in H_\Sigma(A),\quad t_q\ne0.
+\]
+Thus in support order $n\le Y$ the base class is uniform, the
+support has weight $w(n)$ with the fixed factors omitted and marks
+are independent uniform nonzero vectors. Omit the zero class
+at negligible cost. By matching the prime coefficients the Dirichlet
+series of the weights is $\zeta_M(s)^{b_*}$ times an Euler product
+absolutely convergent for $\Re s>1/2$, positive at one. The usual
+fixed-field pole asymptotic gives
+\[
+    \sum_{n\le Y}w(n)\sim c_K Y(\log Y)^{b_*-1},\qquad c_K>0,
+ \qquad \Prob(r'\mid n)\ll_K (P-1)^{\omega(r')}/r'
+\]
+for squarefree $r'$, by counting the cofactor for the second
+bound. Both discriminants for fixed $K$ are bounded above and below
+by fixed positive multiples of $n^{a_0}$. A vanishing loss in support
+order therefore transfers to both discriminant orders. This proves
+also the lower bound used in Section~\ref{sec:transfer}.
+
+\subsection{Marked prime estimates}\label{sec:fselect}
+Set $T=\log\log Y$. Use disjoint consecutive intervals of endpoint
+ratio $1+(\log Y)^{-2}$ between $\exp((\log Y)^\gamma)$ and $Y^{1/4}$
+with $\gamma>0$ arbitrarily small and fixed. Write
+$V=E[p]$ and $w_q=\dim V^{\Frob_q}$. Call $w_q=0$ silent.
+At a marked prime allow the label to record width and orbit of
+$t$ under $\Gal(M/\Q)$. These are independent in the group
+model. Indeed $K$ is disjoint from $\Q(E[p])$ by the group order,
+so the residual Frobenius on split primes runs over $\mathrm{SL}_2(\Fp)$.
+The width-one and width-two frequencies are $1/p$ and
+$1/(p(p^2-1))$, by counting the $p^2-1$ nonidentity unipotents
+and the identity. Silence also has positive frequency.
+
+For any such label of frequency $c$, the count among support
+primes is $c b_* T+o_{\Prob}(T)$, and within the intervals it is
+$(1-\gamma)c b_* T+o_{\Prob}(T)$. Indeed for one or two distinct
+eligible primes in $[T,Y^{1/T}]$ the probability of divisibility by
+their product $r'$ is $(1+o(1))(P-1)^{\omega(r')}/r'$ uniformly,
+by the cofactor asymptotic and an $O(1/T)$ repetition cost.
+The two ends contribute $O(1+\log T)$ in expectation. Expand the
+first two moments using fixed-field Chebotarev and partial summation.
+
+Discard $\omega(n)>T^2$, interval collisions and failure of the
+cutoff after rounding every interval prime to its upper endpoint.
+The costs tend to zero by the preceding estimates, the sum
+$O(T((\log Y)^{-2}+\exp(-(\log Y)^\gamma)))$ for collisions by
+summing reciprocals of neighboring integers, and the cofactor
+asymptotic at $Y$ and $Y/(1+(\log Y)^{-2})^{T^2}$.
+Fixing the occupied intervals, labels and other marked primes
+leaves the selected positions independent and uniform within
+their labeled intervals.
+
+For a set $\Sigma'$ comprising $\Sigma$ and unselected primes
+define the individual readings
+\[
+      \lambda(q,t):H_{\Sigma'}(B)\to\Fp,\qquad
+      u\mapsto\langle t,u(\sigma_q)\rangle .
+\]
+Conditional on these readings separately in each interval,
+independence persists. Equal readings imply that the difference
+of the two $y$ classes is locally zero on $\Sigma'$. In fact
+Poitou--Tate with zero classes on $\Sigma'$ gives existence with
+the two opposite singular prescriptions precisely by equality of
+the readings. Uniqueness follows by the complement normalization
+at $\Sigma$. The dimension of the reading space is $O_K(1+T^2)$
+by recording the added inertia coordinates.
+
+\begin{lemma}\label{lem:fsampling}
+Let $M_0/\Q$ be a history-dependent Galois field of degree at most
+$D_0$, containing $K(E[p])$ with $p$-group kernel and ramified only
+at $\Sigma$ and outside or previously exposed positions. Let
+$\mathcal R$ record $M$ and all the reading cocycles.
+Outside histories of total mass $o(1)$ over all exposures, the
+next marked Frobenius has the following approximation for
+conjugation-invariant tests of modulus at most one on the mark and
+$M_0$-projection. Take a uniform group element on $M_0\mathcal R$
+and a uniform nonzero mark, conditional on splitting in $M$,
+the label and any prescribed reading vector. The error is
+$o(T^{-2})$ and a feasible event has probability at least
+$1/(2(P-1)D_0)$. With no prescribed reading the joint law including
+the vector is approximated in total variation with error $o(T^{-2})$.
+This holds also for a second independent draw in each selected
+interval conditional on its vector, with the whole baseline revealed
+first. Choose the slots by intervals and labels. The testing field
+for a second draw omits the first prime in that same slot from
+its permitted ramification. Total variation for marked Frobenius
+data is on simultaneous conjugacy orbits. Labels include the
+orbit of the mark.
+\end{lemma}
+\begin{proof}
+The reading field over $M$ is elementary abelian. On its group
+every fixed nonzero mark maps surjectively to the space of readings.
+Otherwise some nonzero $u\in H_{\Sigma'}(B)$ pairs identically
+to zero with the mark on $G_M$. Its restriction is nonzero by
+inflation--restriction and its image is a nonzero stable subspace
+of the simple module $B$, a contradiction. Also
+$\mathcal R\cap K(E[p])=M$. Indeed the translation group over
+$M$ is a submodule of copies of $B$ with no trivial $\Delta$-part,
+whereas $\Delta$ acts trivially by conjugation on
+$\Gal(K(E[p])/M)$.
+
+For a fixed mark, fixing a vector cuts out a coset in the
+compositum over $M$. Projection to $M_0$ is uniform on its image,
+with equally sized fibers. For different marks in the same orbit
+conjugation identifies these sizes. Applying the remaining label
+test therefore gives group probability at least $1/((P-1)D_0)$
+for any feasible event. The unconditioned mass of a feasible cell
+is at least $1/((P-1)D_0p^{O_K(1+T^2)})$ by the degree bound.
+An observed cell on the reading and fixed linear fields lifts to
+the whole compositum.
+
+For completeness we detail the uniformity argument of [D, \S2].
+Expanding a reading indicator by Fourier inversion uses for each
+term one $B$-cocycle, hence degree at most $D_*=PD_0$ with
+the testing field. Average over marks in the orbit, with simultaneous
+conjugation on the mark and Frobenius. This is an ordinary class
+function over $\Q$. The expansion has coefficient absolute sum one.
+
+For a Galois subfield $U$ of degree at most $D_*$ write $r_U$
+for the product of primes ramified outside $\Sigma$. Then
+$|\Disc U|\ll r_U^{D_*}$ by the different bound. The chance
+that a fixed squarefree $r'$ divides the product of two completed
+supports is $\ll(r')^{-1/3}$ by the marginal bounds, summing
+Cauchy--Schwarz over the factorizations of $r'$ and absorbing
+fixed powers of the divisor function. This estimate does not
+require independence of the two supports. At each history
+exclude an $\eps$-bad $U$ of [LOS] with $|\Disc U|\ge
+\exp((\log Y)^{\gamma/3})$ and $r_U$ supported on known primes.
+Such an exclusion anywhere implies divisibility of the completed
+product. For $\eps<1/(12D_*)$ the cost for discriminants in
+$[Z,2Z]$ is $O(Z^{\eps-1/(3D_*)+o(1)})$ by [LOS, Theorem 1.9].
+The dyadic sum tends to zero.
+
+All quadratic subfields in the Fourier terms belong to the fixed
+$K(E[p])$, as the remaining kernels have odd order. The possible
+exceptional real zeros are therefore fixed. On the surviving
+histories the square of the log discriminant of every contained
+bad field is $o(\log H)$ at either interval endpoint $H$.
+Also $H$ exceeds every fixed power of the log discriminant of
+the testing compositum for a single term, whose discriminant is
+$\ll Y^{2D_*}$. Hence [LOS, Theorem 6.7] applies. Differencing
+the endpoints and dividing by the interval prime count gives
+absolute error $O(\exp(-c(\log Y)^{\gamma/2}))$, absorbing also
+the omission of the exposed primes. This follows since the
+interval count is $\asymp H/((\log Y)^2\log H)$ by the prime
+number theorem with classical error. Division by the cell mass
+or summation over all $p^{O_K(1+T^2)}$ vectors preserves the
+stated accuracy. In particular coincidences between two draws
+cost $o(1)$ in total.
+\end{proof}
+
+\subsection{The local data for the residual problem}
+For this step designate one silent interval position and draw it
+last. Condition on all remaining marked primes and $\kappa_0$.
+Its reading for $\Sigma'$ containing $\Sigma$ and every other
+support prime becomes uniform up to averaged $o(1)$ total variation
+by Lemma~\ref{lem:fsampling} and the intersection calculation there.
+A uniform reading is equivalent to independent uniform local data
+in the complement at $\Sigma$ and the unramified spaces at the
+other primes. Indeed the map on
+\[
+  C_\Sigma\ \oplus\ \bigoplus_{q\in\Sigma'\setminus\Sigma}
+           H^1_{\ur}(\Q_q,A)
+   \longrightarrow H_{\Sigma'}(B)^\vee
+\]
+given by the sum of local pairings is injective by Poitou--Tate
+and the complement normalization. It is onto by equal dimensions,
+using inertia surjectivity for $B$ and the mutual annihilator
+property of the two localization images on $\Sigma$.
+Here $C_\Sigma$ denotes the chosen complement. Reciprocity
+identifies the displayed image of the local data of the last
+prime with its reading. Adding the already known contributions
+translates the outside data and the complement component at
+$\Sigma$. The remaining component at $\Sigma$ depends only on
+$\kappa_0$.
+
+Consequently one may simulate independent uniform unramified
+parts at every remaining split conductor prime and independent
+data at $\Sigma$ with the law just described. Inertia marks
+stay as drawn. Forget the discarded silent position and its reading before
+exposing other positions. That prime needs no local
+condition. For each prime the unramified coordinate can be
+chosen using any fixed Frobenius lift. Conjugating the chart
+transports both this coordinate and the inertia mark. During the
+subsequent exposure the remaining prime identities have their
+original marginal, so the same support estimates apply. This
+replacement is only for residual questions. All higher switches
+restart with the original sample.

@@ -1,0 +1,212 @@
+\section{Finite-level duality without a paired presentation}
+\label{sec:shorter}
+The following argument replaces the adjoint identities of the
+minimal model in [HF] and the paired presentation in [S]. It
+also specifies the precise compatibility needed for the mixed
+coefficient calculation. Work over the coefficient DVR $O$,
+either $\Lambda$ with uniformizer $\varpi=\lambda$ for the
+faithful factor, or $\OO$ with $\varpi=\pi$ for the cyclic factor.
+Write $T$ for the corresponding Tate lattice, $U=T/\varpi$.
+For the faithful factor let $C$ fix the permutation basis and
+negate $\lambda$. For the cyclic factor omit $C$ and use a
+single block. Write $s$ for a sign index.
+
+\subsection{The forms and the ordinary fibre}
+In the faithful case temporarily make an unramified extension
+containing $\iota^2=-1$. Use the automorphism $*$ sending
+$\zeta$ to $\zeta^{-1}$, $\lambda$ to $\iota\lambda$, fixing
+$\iota$. With $n=(p-1)/2$ use
+\[
+          [v,w]=\pi^n\sum_j\langle v_j,w_j^*\rangle_E
+\]
+on the permutation basis. This invariant pairing is perfect on
+the chosen lattice. Indeed the scalar Gram entries in the $e_j$
+basis are
+$\pi^n\lambda^{-j-k}\iota^{-k}(-1)^{j+k}\binom{j+k}{j}$.
+The binomial is divisible by $p$ if $j+k\ge p$ and the residual
+matrix is supported on the anti-diagonal with unit entries.
+After reduction the signs are orthogonal. On sign $s$ normalize
+by $\beta_s=\iota^s[\, ,\,]$ to obtain an $\Fp$-valued form
+with Tate twist. On swapping inputs its transpose sign is
+$\epsilon_s=-(-1)^{n+s}$. For the cyclic twist take the ordinary
+Weil form extended with conjugation, giving sign $-1$.
+These signs apply also over the square-free rings with transpose
+including conjugation of group generators. Thus $\beta_s$ is
+linear in the first variable and conjugate-linear in the second,
+with $t_i^*=-t_i$.
+
+At a fixed place take a minimal free presentation of the
+completed local points inside $H^1(\Q_v,T)$ in degrees zero and
+one, mapped to cochains by lifting generators to cocycles and
+relations to primitives. The completion contains all torsion and
+has torsion-free quotient by Kummer, and $H^0(\Q_v,T)=0$.
+Thus after reduction at every level the local map gives the
+full $H^0$ and injects on $H^1$ onto the finite Kummer image.
+Integral cups on these positives vanish by restriction to a
+finite splitting field. There one has integral linear combinations
+of cups of local points on $E$, zero by local duality, and
+restriction on $H^2$ of the scalar lattice with twist one is
+injective by corestriction and torsion-freeness.
+Residually the positive dimension is $\dim H^0(\Q_v,U)$ plus
+$\dim(U)/2$ at $p$ only, by the local analytic rank and torsion.
+Thus it is self-annihilating by local duality. It is $C$-stable,
+so the same holds for each sign. The free presentations and
+cochain maps can be chosen $C$-equivariant by lifting residual
+sign bases using $(1\pm C)/2$ on generators and then on relations.
+All positive maps are held constant at the fixed places since
+the switch characters vanish there as cocycles.
+
+Take the global cochains on the full support together with
+these local positive complexes, mapping by restriction minus
+the positive maps to local cochains. At silent switch primes use
+zero positive terms by local acyclicity, and omit real Tate
+terms. Use the fibre with differential
+\[
+    (x,a',h')\mapsto
+    (\mathrm dx,\mathrm da',\mathrm{res}\,x-i a'-\mathrm dh').
+\]
+Coefficients are the baseline lattice modulo $\varpi^a$
+extended to the finite group ring with the switch action in
+Section~\ref{sec:switch}. Explicitly use
+\[
+ B_a=(O/\varpi^a)[C_p^k],\qquad
+ \rho(g)=\rho_{\rm base}(g)\prod_i g_i^{\psi_i(g)} .
+\] Specialization gives finite Selmer in
+degree one by the local comparisons. In particular there are
+no global residual invariants, and the finite group identifies
+with the torsion of the infinite Selmer group at the same power
+by the Kummer exact sequence.
+
+Residually only degrees one and two survive, since global
+$H^0$ and compact $H^3$ vanish. For a degree-two representative
+$(f,0,h')$ and the global component $x$ of a degree-one cycle,
+the pairing at any finite level of an actual specialization is
+\begin{equation}\label{eq:htrace}
+     \sum_v\inv_v\big(h'_v\cup\mathrm{res}_v x-\mathrm{res}_v b'\big),
+                \qquad \mathrm db'=f\cup x ,
+\end{equation}
+using $[\, ,\,]$. At the residue field and over the truncated
+variable rings one may instead use $\beta_s$ on each sign.
+The trace is the local invariant extended additively to finite
+scalar coefficients, normalized by $1/p^b\mapsto1$ for
+$\Z/p^b(1)$, and is natural in the coefficient module.
+Existence of the primitive follows from cohomological dimension.
+This is compact against global cup with the compact boundary
+of $(b',0)$ subtracted. It descends since $H^2$ of the fibre
+is compact $H^2$ modulo the image of positive $H^1$, and we
+proved positive cup vanishing. The choice of $b'$ disappears by
+reciprocity. Residually compact duality and self-annihilation
+make the resulting pairing perfect.
+
+Fix a sign basis in degree one residually and the dual coordinates
+in degree two for the normalized forms $\beta_s$. Lift these
+and complements of cycles in all degrees, using the differentials
+of the latter as boundary bases. Cochains into free modules over
+the finite local ring are free, by flatness from finite partitions.
+The lifted bases work by nilpotence and the contractible pairs
+can be removed before every specialization. Choose the lifts by
+sign projections as above, with $C$ fixing group generators.
+What remains is a square differential $N$ zero residually and
+split by signs after setting $\varpi=0$. No adjoint equation for
+this matrix was imposed.
+
+\subsection{Why the surviving directions agree}
+\begin{lemma}\label{lem:hshort}
+In these coordinates the reductions of the left and right
+kernels modulo $\varpi^h$ coincide at each actual specialization
+and $1\le h\le a$. They split by residual signs.
+\end{lemma}
+\begin{proof}
+The right kernel is $H^1$ at level $h$, compatibly with
+reduction. Its reduction $R_h$ splits by signs since $C$
+fixes $\zeta$ and preserves the local conditions, including
+after specialization. If $v\in R_h$ is of sign $s$, lift it to
+a degree-one class $x$ at level $h$. Pair against it in
+\eqref{eq:htrace}, multiplying the resulting functional by
+$\iota^s$ in the faithful case. This gives a linear functional
+on $H^2=\coker N_h$ over the unramified extension of the
+coefficient ring. Thus it is a left kernel row. Its reduction
+is exactly $v^t$ by our choice of degree-two coordinates and
+orthogonality of signs. If an unramified extension was used,
+project the row back on the scalar basis component of $1$.
+Indeed when $\iota$ is needed, $1,\iota$ is a free basis and
+the matrix has coefficients in the original ring. The reduction
+remains $v^t$. This proves $R_h\subseteq L_h$. Equality follows
+by Smith form. No perfectness assertion over a nonreduced
+coefficient ring is needed.
+\end{proof}
+
+\subsection{The mixed calculation in these coordinates}
+Set $\varpi=0$. Old group variables specialize to $1+t_i$ on
+$R$ as in Section~\ref{sec:switch}, all unused ones to one.
+When an unused silent prime is deleted both its full local and
+unramified complexes are acyclic. The ordinary change of support
+triangle, or [S, (A.5)], identifies the residual coordinates.
+Indeed \eqref{eq:htrace} on inflated representatives is unchanged
+since the extra local cocycle factors through the unramified
+quotient of cohomological dimension one.
+After passage to minimal models each comparison thus has
+identity reduction on both terms. Such changes do not affect
+equality to a matrix killed by the maximal ideal.
+
+For the old zero differential choose degree-one cycles lifting
+the basis, sign by sign. Write their global parts as $x_i$,
+and work within one sign, writing $\epsilon=\epsilon_s$.
+The matrix $A_{ir}=\beta_s(x_i\cup x_r)$ is locally zero in
+cohomology by the positive cup calculation, hence is a boundary.
+Here the strict dual group for the target $\Fp(1)$ is zero
+over $\Q$: an additive character unramified everywhere finite
+is trivial. Apply Poitou--Tate and extend scalars to $R$.
+With $F_{ir}(g)=\beta_s(x_i(g),x_r(g))$ one has
+$\mathrm dF=-A-\epsilon A^\dagger$, $F^\dagger=\epsilon F$.
+Average a primitive $b$ with $-\epsilon b^\dagger-F$. The result
+satisfies $b^\dagger=-\epsilon(b+F)$. At a silent prime write
+$x_i=\mathrm dv_i$ locally. Then $b_{ir}-\beta_s(v_i,x_r)$ is a
+cocycle with adjoint sign $-\epsilon$, by substitution.
+Here the marked local group acts trivially on $\mu_p$.
+At old silent marks kill its inertia by subtracting global
+cocycles of the same symmetry, allowing ramification at the
+fixed places. For $\Fp(1)$ one can prescribe each such inertia
+coordinate by the Kummer class of the rational prime itself.
+
+For the next variable $t$ the change of action is by
+$1+t\psi$. In the coefficient sequence for $R[t]/t^2$
+lift the cycles constantly. The connecting representative has
+global part $\psi\cup x_i$, positive part zero, fixed local part
+zero, and silent local part $-\psi(g)L_gv_i$. Use
+$b'=-\psi\cup b_{ir}$ in \eqref{eq:htrace}. The local expressions
+are then $\psi\cup(b_{ir}-\beta_s(v_i,x_r))$ at silent places,
+zero at old ones by unramifiedness, and zero at fixed places.
+At the two new places the invariants give the difference of
+the two marked $Z$ values up to the fixed reciprocity sign.
+The marking by a prime over $q$ matches the local invariant:
+on a unit the tame local reciprocity map in the cyclotomic
+extension acts by the unit or its inverse according to convention.
+Thus evaluating the marked character on that unit uses exactly
+its $(q-1)/p$ power in the residue field. The choice is uniform
+over the two primes. An inverse switch convention reverses
+the overall sign.
+
+To check that the corrected Frobenius value is intrinsic,
+write $g'=ugu^{-1}$. For silent $g$ over $\Q(\zeta_p)$ the
+quantity $v_i=(L_g-1)^{-1}x_i(g)$ changes to
+$v_i'=L_u v_i-x_i(u)$. Expand $b(g'u)=b(ug)$ with the
+multiplication law of Section~\ref{sec:switch}. Since
+$\beta_s((L_{g'}-1)v,L_{g'}z)=-\beta_s(v,(L_{g'}-1)z)$,
+one gets $Z(g')=\det(u|_V)Z(g)$. This is a class function
+over $\Q(\zeta_p)$ as required.
+
+The old cohomology groups are free over $R$ since its differential
+is zero. Pairing against the chosen cycles gives degree-two
+coordinates by residual perfectness. In lifts of these bases
+the connecting matrix is the differential divided by $t$,
+by the termwise exact sequence of complexes. This proves the
+variation formula used in Section~\ref{sec:switch}, with the
+transpose accounting for the column convention. In this quotient
+the target $t$ times the homogeneous term of old degree $j-1$
+is killed by the maximal ideal. The map killing $t$ and the
+map killing degree $j$ in the old variables have kernels of
+zero intersection in total degree at most $j$. Therefore the
+two prescriptions hold in the same minimal model, as required
+by the induction.
+

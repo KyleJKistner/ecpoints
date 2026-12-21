@@ -1,0 +1,76 @@
+\input{sha/preamble}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad REVISION 1\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\bfseries\LARGE\color{ink} A random matrix law for Selmer groups\\[3pt]
+in abelian extensions of the rationals\par}
+\vspace{8pt}
+\noindent{\sffamily\large\color{muted} Fixed degree, unbounded exponent and the information lost\\
+on passing to proper subfields\par}
+\vspace{11pt}
+{\color{accent}\hrule height 1.1pt}
+\vspace{9pt}
+
+Fix an elliptic curve $E/\Q$ and an odd prime $p$ satisfying
+three local and image hypotheses. We propose a distribution
+for the full integral dual Selmer module as the field varies
+over abelian extensions with a prescribed $p$-group. At every
+ramified prime require good reduction away from $p$ and no
+local $p$-torsion. These fields form a family of density zero
+among all tame fields of the same type.
+
+\paragraph{A concrete consequence.}
+Take the single curve
+\[
+     y^2+xy+y=x^3+x^2-10x+6 .
+\]
+For each $k\ge0$, the argument gives infinitely many cyclic
+cubic fields $F$ with
+\[
+ \rk E(F)=3,\qquad
+ \Sha(E/F)[3^\infty]\simeq(\Z/3^k)^6 .
+\]
+Their relative density is $(52/81)3^{-9k}$. In a different
+application, three independent cubic directions give three
+different top groups of order $3^{30}$, even though every
+proper subfield has the same group as every other subfield
+of its degree. Two of the possibilities persist after fixing
+all first derivatives.
+
+\paragraph{Order distribution.}
+In cyclic degree $p$ the valuation of the order has a particularly
+simple law. With finite base $p$-primary group and
+$d=\dim_{\F_p}\Sel_p(E/\Q)$, the variable part is twice a sum
+of $\lceil d/2\rceil$ independent geometric variables. The
+corresponding mean order diverges for $d>0$.
+
+\paragraph{Proof strategy.}
+Use compatible self-dual complexes and vary one new ramified
+prime with coefficients already deformed at earlier primes.
+Commutators prescribe the mixed coefficients of a presentation
+matrix. An iterated difference estimate then gives equidistribution
+in every finite quotient. The argument is qualitative. It gives
+no useful bound on the least conductor for a specified group.
+
+\vfill
+{\small\color{muted}\sffamily Prepared with OpenAI Codex. The results are proposed proofs for
+specialist scrutiny. The computations in the source package check the
+base curve data, the order recurrences and the finite enumeration in Section \ref{sec:three}.
+They do not verify the general arithmetic theorem.\par}
+\clearpage
+\input{sha/intro}
+\input{sha/model}
+\input{sha/mixed}
+\input{sha/base}
+\input{sha/law}
+\input{sha/cyclic}
+\input{sha/orders}
+\input{sha/exponent}
+\input{sha/three}
+\clearpage
+\input{sha/curve}
+\clearpage
+\input{sha/refs}
+\end{document}

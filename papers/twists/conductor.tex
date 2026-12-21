@@ -1,0 +1,248 @@
+\section{Average rank when all curves are ordered by conductor}
+
+Count each $\mathbb Q$-isomorphism class once, using the unique integral short model
+$y^2=x^3+Ax+B$ with no prime satisfying both $p^4\mid A$ and $p^6\mid B$.
+Write $D=4A^3+27B^2\ne 0$, $\Delta=-16D$, $H=\max(4|A|^3,27B^2)$,
+$N$ for the conductor, $q=|\Delta|/N\in\mathbb N$, and $r$ for the rank.
+Let $\mathbb P_X$ and $\mathbb E_X$ refer to the uniform law on $N<X$.
+
+\begin{theorem}[Conditional conductor bounds]
+Assume rank BSD over $\mathbb Q$, RH for the elliptic $L$-functions over $\mathbb Q$,
+and the truncated Vojta inequality used by Jeong, Oh and Park.
+Using the counting and Selmer results specified below, one obtains
+\[
+ \limsup_{X\to\infty}\mathbb E_X r < 0.975,\qquad
+ \liminf_{X\to\infty}\mathbb P_X(r=0)>0.0939,\quad
+ \liminf_{X\to\infty}\mathbb P_X(r\le1)>0.8125.
+\]
+Also $\liminf_{X\to\infty}\mathbb P_X(r=1)>0.1190$. For every fixed $a>1$, $\mathbb E_X a^r$ stays bounded.
+Moreover $\limsup_{X\to\infty}\mathbb E_X 5^r\le6$.
+\end{theorem}
+
+The height average below $0.885$ of Bhargava and Shankar
+(\href{https://arxiv.org/abs/1312.7859}{arXiv:1312.7859}) concerns a different ordering.
+Shankar, Shankar and Wang (\href{https://arxiv.org/abs/1904.13063}{arXiv:1904.13063}) treated restricted conductor families.
+Here the key issues are the contribution of curves of very large height and
+the loss of sign-pairing symmetries at the conductor cutoff.
+The argument uses recent preprints as inputs and makes no claim to verify them.
+
+\subsection*{Controlling the contribution of large heights}
+
+Write JOP for Jeong, Oh and Park, \href{https://arxiv.org/abs/2612.24983}{arXiv:2612.24983}, Theorem~1.1,
+Proposition~3.2 and Lemma~4.2. They give
+$\#\{N<X\}\asymp X^{5/6}$, $\#\{N<X,\ AB=0\}\ll_\epsilon X^{1/2+\epsilon}$,
+and
+\[
+ \mathbb P_X(H>XY,\ AB\ne0)\le\mathbb P_X(H/N>Y,\ AB\ne0)\ll_\epsilon X^\epsilon Y^{-1/6}
+ \quad (Y\ge1).
+\]
+We need a version uniform in $X$ even when $Y$ grows very slowly.
+
+\begin{lemma}
+For $0<\eta<1/6$ and $Y\ge1$,
+$\mathbb P_X(H>XY,\ AB\ne0)\ll_\eta Y^{-1/6+\eta}$.
+\end{lemma}
+\begin{proof}
+Put $\delta=1/24$. For $Y\ge X^\delta$ use the JOP bound with
+$\epsilon=\delta\eta$. For $Y<X^\delta$ the same estimate discards
+$H>X^{1+\delta}$ or $q>X^\delta$, since $q\le32H/N$.
+For each remaining value $d=q$, relax equality to the local conditions
+of JOP Lemma~4.2 with both indices $d$. These require $d\mid q$ on primitive
+pairs and impose primitivity at $p^4\mid d$. By the proof of that lemma they
+are congruences modulo $M=6^{10}d^2$ off the excluded zero loci,
+with density $\rho(d,d)$ satisfying
+$\sum_{d\ge1}d^{1-\eta}\rho(d,d)<\infty$.
+The region $XY<H\le X^{1+\delta}$, $16|D|<dX$ has area
+\[
+ \ll X^{5/6}\min(d^{5/6},dY^{-1/6})
+ \le X^{5/6}d^{1-\eta}Y^{-1/6+\eta}.
+\]
+The first bound follows by scaling the finite-area region $|D|<1$.
+For $Y>d$, one has $|A|\gg(XY)^{1/3}$, and the total length in $B$
+for fixed $A$ is $O(dX|A|^{-3/2})$, giving the second bound.
+For each residue class the point count differs from area divided by $M^2$
+by $O(1+X^{(1+\delta)/2}/M)$, by the planar lattice estimate for
+bounded-degree semialgebraic regions (equivalently, count boundary squares
+along the finitely many monotone arcs). Summed over the classes and
+$d\le X^\delta$ the error is $O(X^{1/2+7\delta/2}+X^{5\delta})$,
+smaller than $X^{5/6-\delta/6}$. Summing the areas proves the lemma.
+\end{proof}
+
+Heath-Brown (\href{https://arxiv.org/abs/math/0305114}{arXiv:math/0305114}, Theorem~2) gives a uniform height-box
+tail $\ll(3R/2)^{-R/12}$ for analytic rank at least $R$, assuming elliptic RH.
+The change of box constants costs a bounded factor. Rank BSD identifies
+the ranks, so for $AB\ne0$, splitting at $H=XY$ gives
+\[
+ \mathbb P_X(r\ge R,\ AB\ne0)\ll
+ Y^{5/6}(3R/2)^{-R/12}+Y^{-1/12}.
+\]
+Take $Y=R^{R/12}$ for $R\ge2$. On the axes, the RH explicit formula
+(Heath-Brown, (2.1), with prime cutoff $\log X$) gives
+$r=O(\log X/\log\log X)$ uniformly for $N<X$.
+Indeed the first-prime sum is $O(\sqrt{\log X})$ before division by
+$\log\log X$, by Hasse and Chebyshev, and the prime-square contribution
+after division is bounded. Thus the axes contribute $o(1)$ to every
+fixed exponential moment. This proves boundedness of those moments and
+uniform integrability of $5^r$, by the bound for $25^r$.
+
+\subsection*{Passing local averages to the conductor ordering}
+
+Set $k_p=v_p(q)$ and let $\mu_p$ be Haar measure on integral coefficient
+pairs restricted to primitive pairs at $p$. In the conductor limit, the local
+pairs are independent, with laws
+\[
+ d\nu_p=Z_p^{-1}p^{5k_p/6}\,d\mu_p,\qquad
+ Z_p=\int p^{5k_p/6}\,d\mu_p .
+\]
+The sign of $\Delta$ is independent of these pairs, with probabilities
+proportional to the two areas of $16|D|<1$ for its two signs.
+The variable $N/X$ is independent of these data with distribution function
+$u^{5/6}$ on $[0,1]$. For any event $C$ used below, with indicator
+$\mathbf 1_C$, we also have
+\begin{equation}\tag{4}\label{eq:cond-moment}
+ \limsup_{X\to\infty}\mathbb E_X[5^r\mathbf 1_C]
+ \le 6\lim_{X\to\infty}\mathbb P_X(C).
+\end{equation}
+
+Here are details justifying the limiting and averaging assertions.
+First restrict $H\le YX$ and $q\le Q$. The discarded probability tends
+uniformly to zero as $Y,Q\to\infty$, apart from the negligible axes,
+by the lemma. In fact $q>Q$ implies $N<X/\sqrt Q$ or $H>X\sqrt Q/32$,
+by $q\le32H/N$. The first event has limiting mass $Q^{-5/12}$.
+For each fixed $q=d\le Q$, prescribe
+$v_p(q)=v_p(d)$ at all $p\le P$ for $P\ge Q$.
+An erroneous inclusion then has $q>P$ and, in the region $16|D|<dX$,
+has $N<X$. The error tends to zero by the same bound. Local conditions
+away from the discriminant-zero locus are locally constant, hence can be
+approximated by finite residue classes, with arbitrarily small Haar error
+inside each fixed height box. For local root numbers see also
+Dokchitser and Dokchitser, \href{https://arxiv.org/abs/0906.1815}{arXiv:0906.1815}, Proposition~3.3.
+Ordinary lattice counting with primitivity gives the product of the
+local measures and the real area. On removing the height cutoff, the
+area for $16|D|<duX$ scales by $(duX)^{5/6}$. Summation over $d$
+therefore gives the stated product law, since the Euler product converges
+by JOP, equation~(6). These approximations also permit conditions on
+$q$ away from a fixed prime, including its residue modulo that prime.
+
+For the moment bound use Bhargava, Shankar and Wang,
+\href{https://arxiv.org/abs/2604.16978}{arXiv:2604.16978}, Theorem~5.1 and the definition of congruence conditions
+in Section~3, which includes the real place. In a fixed angular sector
+and finitely many residue classes, their height cutoff over $\mathbb Q$
+is equivalent to $h=\max(|A|^3,B^2)\le cX$ for a constant $c$.
+The average of $|\operatorname{Sel}_5|$ tends to $6$ there.
+For precision, partition the bounded real ratios $16|D|/h$ and $H/h$
+into small intervals, also fixing the sign of $\Delta$.
+These are homogeneous semialgebraic sectors. At fixed $d$, the conditions
+$N/X$ in an interval and $H\le YX$ give radial intervals in $h/X$,
+using $N=16|D|/d$. Approximate them by constant endpoints on the sectors,
+with vanishing area error since the boundary has area zero. Differences of
+nested height boxes give the same Selmer average on each fixed interval.
+Use $5^r\le|\operatorname{Sel}_5|$ by Kummer theory on the approximating
+sets. Errors in the $5^r$ sums within $N<X$ tend to zero by uniform
+integrability. Inside a fixed $H\le YX$ box the same assertion follows
+from the height tail, including for points just outside $N<X$.
+Taking the approximation limits proves \eqref{eq:cond-moment}.
+This argument only transfers an upper bound for $5^r$.
+
+\subsection*{Pairing signs by the quadratic twist of discriminant $-3$}
+
+Write $E'=E^{(-3)}$, $f=v_3(N)$ and $f'=v_3(N')$.
+Away from 3 the twist is unramified, so $N'/N=3^{f'-f}$. Write $w,w_3$
+for the global and local root numbers. Tate's unramified twist formula
+(\emph{Number theoretic background}, (3.4.6)), including the monodromy
+determinant in the Weil--Deligne case, gives
+\[
+ \frac{w(E')}{w(E)}=
+ \frac{w_3(E')}{w_3(E)}
+ \left(\frac{N/3^f}{3}\right).
+\]
+The archimedean root number is unchanged.
+The unit $N/3^f$ modulo 3 is the signed unit
+$\operatorname{sgn}(\Delta)\Delta/3^{v_3(\Delta)}$
+divided by $q/3^{k_3}$ modulo 3. Thus the ratio is determined by the
+data just treated.
+
+If $f=0$ or $1$, twisting gives $f'=2$. Indeed the underlying
+Weil representation is unramified before the twist and after twisting
+has tame inertia acting by a nontrivial scalar, with no invariants.
+For good reduction the twisted local sign is $-1$ because the two unramified
+characters have positive real determinant, and the two normalized
+quadratic Gauss factors multiply to $(-1/3)=-1$ in Legendre notation.
+For multiplicative reduction, replacing $B$ by $-B$ locally at 3
+preserves $\Delta$ and the local measure and reverses the local sign
+ratio by the unramified quadratic twist formula, since $f'-f=1$.
+Thus half the multiplicative sources flip global sign. Half the good
+sources do as well. To see this, Cowan (\href{https://arxiv.org/abs/2408.09745}{arXiv:2408.09745}, Table~4.3)
+has two good rows. When $v_3(\Delta)=0$, the discriminant unit modulo
+3 is uniform by varying $A$ modulo 3. In the other row,
+$A=27a$, $B=27b$ for units $a,b$ with $v_3(4a^3+b^2)=3$.
+Varying $b$ by $27j$ for $j$ modulo 3 gives the two possible
+nonzero units equally often after conditioning on this valuation.
+
+Put $t=3^{-1/6}$. Grouping the primitive rows of Cowan's table
+with weight $3^{5(v_3(\Delta)-f)/6}$ gives
+\[
+ G=2/3+4/3=2,\qquad M=\sum_{n\ge1}4t^{n+11}=\frac{4t^{12}}{1-t},
+ \qquad Z_3=G(1+t^{10})+M(1+t^5)+\frac49(1+t+t^2).
+\]
+Here $G,M$ are the unnormalized good and multiplicative masses.
+The $I_0^*,I_n^*$ rows give $Gt^{10},Mt^5$ and the remaining types
+give the last term. Pair each sign-flipping source with $f\le1$,
+$N<X/3^{2-f}$, with its twist. The two sides are disjoint and the
+twist is involutive, so their total limiting fraction is
+$\kappa=(Gt^{10}+Mt^5)/Z_3$. This alone gives a mean below one.
+
+\clearpage
+\subsection*{Additional pairs and the rank inequalities}
+There is a further gain on the disjoint set $f,f'\ge2$.
+Here $f=f'$ because both curves have additive reduction and the tame
+twist leaves the Swan conductor unchanged. The fraction of this set is
+$\rho=1-(G+M)/Z_3-\kappa$ because twists of all semistable sources below the
+corresponding reduced cutoffs account for the subtracted $\kappa$.
+At fixed finite-place data changing the archimedean sign reverses the
+global sign ratio. The smaller sign probability is $1/(1+\sqrt3)$.
+Indeed the two areas have ratio $\sqrt3$, by integrating in $B$ at
+fixed $D$ and scaling. The integrals at $D=1,-1$ are proportional to
+\[
+ \int_{-\infty}^1\frac{du}{\sqrt{1-u^3}}
+ =\frac{\mathrm B(1/3,1/6)+\mathrm B(1/3,1/2)}3,\qquad
+ \int_1^\infty\frac{du}{\sqrt{u^3-1}}=\frac{\mathrm B(1/6,1/2)}3 ,
+\]
+whose ratio follows by the gamma reflection formula. Pair all sign-flipping
+members of this set with their twists. The total paired fraction $b$ satisfies
+\[
+ b\ge\kappa+\rho/(1+\sqrt3)>0.25056
+ \qquad (0.83268317<t<0.83268318).
+\]
+Equivalently, the paired set is the event $N'<X$ and $w(E')/w(E)=-1$.
+It and its complement therefore meet the approximation requirements of
+\eqref{eq:cond-moment}.
+
+By the functional equation and rank BSD, half the paired ranks are odd.
+For $j\ge0$ integral, let $e=j\bmod 2$. The inequalities
+$5^j\ge1+4e+12(j-e)$ and $5^j\ge20j-15$ give mean bounds
+$3/4$ on the paired set and $21/20$ on its complement by
+\eqref{eq:cond-moment}. Also $5^j\ge 1+4e+24\mathbf 1_{j\ge2}$,
+so the respective upper bounds on the proportion of ranks at least two
+are $1/8$ and $5/24$. Consequently the upper mean is at most
+$21/20-3b/10$, and lower densities of ranks zero and at most one
+are at least $3b/8$ and $19/24+b/12$.
+Finally, $5^j\ge1+4e+120\mathbf 1_{j\ge3}$ gives an upper bound of
+$1/40$ on the fraction of paired ranks at least three. Thus rank one has
+lower density at least $19b/40>0.1190$. This proves the stated bounds.
+
+\paragraph{A consequence for the minimalist conjecture.}
+A set of rational elliptic curves has density zero in height order if
+and only if it has density zero in conductor order. Indeed $N\le32H$
+and both counting functions have order $X^{5/6}$, giving one direction.
+For the other, first restrict to $H\le YX$ for fixed $Y$, then send $Y$
+to infinity by the lemma and the estimate on the axes.
+Consequently a proof that rank at least two has height density zero
+would settle the same question in conductor order. The exponential
+moment bound would then remove its entire contribution to the mean.
+
+In particular the missing tasks are to show that rank at least two has
+density zero and to prove parity balance in conductor order. The pairing
+above controls only part of that second question. Global parity balance
+in a different ordering would not by itself establish the required
+balance on the local and real subsets used in this proof.

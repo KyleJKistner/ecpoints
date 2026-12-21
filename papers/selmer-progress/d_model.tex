@@ -1,0 +1,403 @@
+\section{Local conditions and a common equivariant presentation}
+\label{sec:dmodel}
+
+We use the fibre, free splittings and change of support of [S],
+Appendix A. Here we need a perfect pairing only on residual
+cohomology. We give the cohomological trace calculation directly,
+without assuming any skew symmetry of the integral differential.
+
+Take disjoint pairs of marked primes $(q_i^0,t_i^0),(q_i^1,t_i^1)$
+outside $S$, split completely in $M$ and silent ($w=0$). The baseline
+$\kappa$ uses the first member of each pair and is unramified at the
+second. Write
+\[
+ \psi_i=y(q_i^1,t_i^1)-y(q_i^0,t_i^0),\qquad
+ \kappa_e=\kappa+\sum_i e_i\psi_i,\quad e_i\in\{0,1\}.
+\]
+Use crossed cocycle representatives throughout. Require each $\psi_i$
+to be locally trivial in cohomology at the finite places of $S\cup P$,
+where $P=\{q\mid n:w_q>0\}$ consists of the active primes.
+These places will be called fixed. Let $\zeta=\zeta_p$,
+$\pi=\zeta-\zeta^{-1}$, and for $a=(p-1)b>0$ put
+$\Lambda=(\OO/\pi^a)[C_p^k]$, a group ring with generators $g_i$ for the $k$ pairs.
+The involution $*$ inverts each $g_i$ and conjugates $\OO$.
+On two copies of $T_pE\otimes_{\Zp}\Lambda$ use the action
+\[
+ \theta(g)=\zeta^{\kappa(g)}\prod_i g_i^{\psi_i(g)},\qquad
+ L_g=\diag(\theta(g)^{-1},\theta(g))\,P_g\,\rho_E(g).
+\]
+Here $P_g$ swaps the copies if $\eta(g)=-1$ and is the identity
+otherwise, and $\rho_E$ acts on both. The crossed law makes this
+an action. Setting $g_i=\zeta^{e_i}$ gives $T_{\kappa_e}/\pi^a$
+for $T_{\kappa_e}=T_pY_{\kappa_e}$ by induction from $G_K$. The first summand over $G_K$
+carries the inverse twist and an element outside $G_K$ interchanges
+the summands.
+
+On coefficient vectors use the operators $C(x,y)=(y^*,x^*)$ and $J(x,y)=(x,-y)$. Then $C$ commutes with
+$L_g$, $CJ=-JC$ and $JL_g=\eta(g)L_gJ$. The sum $[\, ,\,]$ of the
+two Weil pairings, linear in the first input and conjugate-linear in
+the second, is skew-Hermitian with values in $\Lambda(1)$. It satisfies
+$[Cx,Cy]=[x,y]^*$. The residual $C$-eigenspaces are
+$V_+=V=E[p]$ and $V_-=V\otimes\eta$, via $x\mapsto(x,\pm x)$.
+They are orthogonal, each with twice the Weil form.
+
+\subsection{Integral positive complexes and local identifications}
+
+At a fixed $v$ begin with the $p$-adic completion $P_v$ of
+$Y_\kappa(\Q_v)$ inside $H^1(\Q_v,T_\kappa)$ by Kummer. The quotient
+embeds in the torsion-free Tate module of $H^1(\Q_v,Y_\kappa)$, so
+$P_v$ is saturated and contains all torsion. Its $\OO$-rank is
+$2\one_{v=p}$ by local analytic dimension. The integral swap with
+conjugation on the two $\Z[\zeta]$-lattices intertwines the descent
+actions and defines an automorphism of $Y_\kappa$, so $C$ preserves
+$P_v$.
+
+Lift an eigenbasis of $P_v/\pi P_v$ by applying $(1\pm C)/2$ to
+arbitrary lifts. This gives a free equivariant cover over $\OO$.
+Its kernel is free, contained in $\pi$ times the cover, and has
+a basis of signs by the same lifting procedure. Use the resulting
+presentation $U_v$ in degrees zero and one, lifting generators to
+cocycles and relations to primitives of the indicated signs by
+projection. Modulo $\pi^n$ the map to local cochains induces an
+isomorphism on $H^0$ and an injection on $H^1$ onto the finite
+Kummer condition. Indeed $H^0(\Q_v,T_\kappa)=0$ by finiteness of
+local $p$-power torsion, so the two degree-zero groups identify with
+$P_v[\pi^n]=H^1(\Q_v,T_\kappa)[\pi^n]$. In degree one use saturation
+and the reduction of the Kummer map, since the $p$- and $\pi$-power
+towers are cofinal. These cochain maps are split injections degreewise
+over the finite rings in use. Modulo the maximal ideal the source
+differential is zero and the assertion follows from the cohomology
+injections, then by lifting bases.
+
+Cups of two positive classes vanish integrally for both $[x,y]$ and
+$[Jx,y]$, the latter with values in $\OO(1)\otimes\eta$. In a finite
+local extension splitting the permutation and twists, the coordinates
+in an integral lattice basis are Kummer classes for $E$. Their cups
+vanish by local Tate duality at every $p$-power level. For the ordinary
+pairing restriction is injective by corestriction and torsion-freeness
+of $H^2(\Q_v,\OO(1))$. For the other first kill $\eta$ by restriction
+of degree at most two, injective since $p$ is odd, then use the same
+argument. This proves vanishing also after reduction of the integral
+degree-one generators and extension of scalars.
+
+Locally write $\psi_i=\dd c_{iv}$ in $A$, so
+$\dd c_{iv}(g)=(\eta(g)-1)c_{iv}$. Use zero when $\eta$ is locally
+trivial. Put $z_v=\prod_i g_i^{c_{iv}}$ and $G_v=\diag(z_v,z_v^{-1})$.
+The local action is $G_vL^{\rm base}_gG_v^{-1}$. Compose the local
+positive map with $G_v$ after scalar extension. It commutes with $C$
+and preserves both pairings. At a specialization it comes from an
+isomorphism of integral twisting lattices, hence preserves the required
+Kummer condition. This change accounts for local coboundaries that
+are nonzero as cocycles.
+
+\subsection{Residual conditions}
+
+At a good unramified prime outside $S$ the Kummer condition is
+unramified by good reduction. At a ramified $q$ outside $S$ we have
+$q\equiv\eta(q)\pmod p$. The two residual fixed spaces for Frobenius
+have the same dimension $w_q$. Indeed in the inert case determinant
+$-1$ makes eigenvalues $1$ and $-1$ occur together. If $w_q=0$ the
+full residual local complex is acyclic by local duality and Euler
+characteristic, and so is the unramified one. A residue filtration
+gives the same conclusion in finite deformations, using the
+unramified complex only for unramified coefficients.
+
+For $T=T_\kappa$ put $D_\kappa=T[1/p]/T$. At a ramified $q$ as above,
+inertia fixes precisely $D_\kappa[\pi]$, since a generator acts by
+two inverse primitive roots. Consequently $\dim_{\Fp}D_\kappa^{G_{\Q_q}}
+=2w_q$. For lifts $z$ of a basis of the fixed space on $T/\pi$,
+the residual positive classes are represented by $\dd z/\pi$.
+Indeed $z/\pi$ represents a local invariant in $D_\kappa$, the
+infinite Kummer image is zero at $q\ne p$, and the connecting map
+for multiplication by $\pi$ gives this cocycle under the identification
+$T/\pi\simeq D_\kappa[\pi]$. At an inertia element of $\kappa$-value
+one its reduction is a common nonzero multiple of $Jz$. Thus the
+positive condition is transverse to the unramified one.
+
+At each fixed place, the residual positive condition is isotropic
+and has dimension
+$2\one_{v=p}+\dim H^0(\Q_v,V_+\oplus V_-)$, half the local
+dimension by duality and Euler characteristic. By orthogonality and
+$C$-stability it is self-annihilating separately in each sign. When
+$w_q=1$ there is just one isotropic line other than the unramified
+line in each split symmetric plane, since $p$ is odd. Thus the new
+condition there is independent of the other ramified primes.
+
+\subsection{A cohomological trace and the common model}
+
+Use the fibre of [S], (A.1), on $S$, the support and all alternatives.
+Take the positive maps $\iota$ above at fixed places and zero at silent
+primes. Real Tate terms are acyclic. The differential on the global,
+positive and shifted local terms is
+\[
+ \partial(x,a',h')=(\dd x,\dd a',\mathrm{res}\,x-\iota a'-\dd h').
+\]
+Over the residue field, $H^1$ identifies with the subgroup of global
+$H^1$ satisfying the local conditions by the local $H^0,H^1$
+comparisons. Fix a basis of signs for this Selmer space, taking signs
+on $T/\pi$, and write $d_\pm$ for the dimensions, $d=d_++d_-$ and
+$D=\diag(I_{d_+},-I_{d_-})$. The same basis works throughout all
+switches because the local identifications reduce to the identity.
+
+We need the following pairing over the residue field and over the
+characteristic-$p$ rings $R$ used below. For a degree-two cycle
+$(f,0,h)$ and a degree-one cycle $(x,a',h')$, choose a global
+two-cochain $b'$ with $\dd b'=f\cup x$, using $[\, ,\,]$ and
+$p$-cohomological dimension two. Set
+\begin{equation}\label{eq:dtrace}
+ \langle(f,0,h),(x,a',h')\rangle
+   =\sum_v \inv_v\big(h_v\cup\mathrm{res}_v x-\mathrm{res}_v b'\big).
+\end{equation}
+The summands are defined on cocycles since $\dd h=\mathrm{res}\, f$.
+The invariant is in units of $1/p$, extended to $R$. The choice of
+$b'$ disappears by reciprocity. This is the compact against global
+pairing with the trace convention of [S], (A.2). Indeed the compact
+product is $(f\cup x,h\cup\mathrm{res}\,x)$, from which we subtract
+the compact boundary of $(b',0)$. Thus it factors through compact and
+global cohomology. Since the positives end in degree one, $H^2$ of
+the fibre is the quotient of compact $H^2$ by the image of positive
+$H^1$. That image pairs to zero by local positive cup vanishing.
+This proves descent to the fibre over $R$. The formula commutes with
+reduction and takes simultaneous application of $C$ to $*$.
+
+Residually, compact duality identifies this quotient with the dual
+of the global classes whose restrictions annihilate positive $H^1$.
+By self-annihilation this is precisely the residual Selmer space.
+The resulting perfect pairing fixes degree-two coordinates dual to
+our chosen degree-one basis. Both residual summands have no global
+invariants, since the image over $K$ contains $\mathrm{SL}_2(\Fp)$.
+Indeed it has index at most two in $\GL_2(\Fp)$ and contains the elementary
+unipotents of odd order. Hence $H^0$ and compact $H^3$ vanish, and
+only degrees one and two survive in the fibre.
+
+\begin{lemma}[Equivariant presentation]\label{lem:dmodel}
+There is one differential $\Phi\in\Mat_d(\Lambda)$, zero at the
+residue field, with
+\begin{equation}\label{eq:dmodel}
+ \Phi=D\Phi^*D,\qquad
+ \ker\Phi_e\simeq\Sel_{p^\infty}(Y_{\kappa_e}/\Q)[\pi^a],
+ \qquad \Phi_e=\Phi|_{g_i=\zeta^{e_i}} .
+\end{equation}
+Here $*$ on matrices acts entrywise. On the left of the kernel
+identification $C$ acts by $x\mapsto Dx^*$, and on the right by the
+integral swap with conjugation. As abstract $\OO$-modules,
+$\coker\Phi_e\simeq X_{\kappa_e}/\pi^a X_{\kappa_e}$.
+\end{lemma}
+
+\begin{proof}
+Use the free splitting argument of [S], Appendix A. The continuous
+cochain terms are free by flatness from finite partitions over an
+Artinian local ring. Lift residual bases of complements of cycles
+and cohomology representatives, using the differentials of the
+former lifts for the boundary bases. The lifts are bases by
+nilpotence of the maximal ideal. Choose signs in each residual
+splitting and project the lifts by $(1\pm C)/2$. Splitting off
+contractible pairs leaves the indicated two terms, and the splitting
+persists under finite coefficient changes. The residual dual bases
+have the same signs by \eqref{eq:dtrace}, giving the matrix identity.
+
+The specialized fibre has $H^1$ equal to the global subgroup with
+the indicated finite local conditions by the local comparisons.
+Multiplication by $\pi^{-n}$ identifies $T/\pi^n$ with $D_\kappa[\pi^n]$
+and changes the $C$-action by $(-1)^n$, since $\pi^*=-\pi$.
+The same holds for each $\kappa_e$. The finite Kummer condition
+is the preimage of the infinite one, both defined by mapping to
+local $H^1$ of the abelian variety. Global invariants of the
+divisible module vanish by residual vanishing, giving the kernel
+assertion with no sign change at even $a$. Over $\OO/\pi^a$ the
+kernel and cokernel of a square matrix have identical elementary
+divisors. Taking the Pontryagin dual also preserves these lengths,
+proving the last assertion.
+\end{proof}
+
+For later comparison set an unused generator to one and reduce
+$\pi$ to zero. Its baseline factor then disappears too. The
+corresponding primes may be omitted by the omission and inflation
+maps of [S], (A.5), since both full and unramified representation
+terms are acyclic there. To check \eqref{eq:dtrace},
+inflate the old $b'$ and note that each added local term factors
+through the unramified quotient of cohomological dimension one.
+Thus for minimal models aligned on the residual basis and its dual
+each comparison has the form $\Phi' U=W\Phi$ with $U,W$ congruent
+to the identity. For any target $H$ killed by the maximal ideal,
+$HU=WH=H$, so $\Phi'=H$ if and only if $\Phi=H$. This holds along
+any chain of comparisons in either direction.
+
+\section{Variation with a twisted auxiliary coefficient}
+\label{sec:dswitch}
+
+For $j\ge1$ reduce $\pi$ to zero, send selected $g_i$ to $1+u_i$
+with $u_i^2=0$, $u_i^*=-u_i$, and send all other generators to one.
+Kill monomials of degree $>j$ and write $u_U=\prod_{i\in U}u_i$.
+The family of targets we shall produce is
+\begin{equation}\label{eq:dtarget}
+ \Phi=\sum_{|U|=j} H_Uu_U,\qquad
+ H_U^t=(-1)^{j+1}H_U,\qquad DH_UD=(-1)^j H_U .
+\end{equation}
+These symmetries describe the prescribed coefficients only.
+Suppose an initial set $I$ of positions has been prescribed and $h$
+is next. Over
+\[
+ R=\Fp[u_i:i\in I]/(u_i^2,\ (u_i:i\in I)^j),\qquad
+ R'=R[\eps]/(\eps^2),\quad \eps=u_h,
+\]
+the old differential vanishes. The desired new differential over
+$R'$ is $\eps H_0$, with
+$H_0=\sum_{U\subseteq I,\ |U|=j-1}H_{U\cup\{h\}}u_U$.
+This matrix is killed by the maximal ideal of $R'$.
+
+\subsection{Primitives and marked Frobenius values}
+
+Use support $\Sigma_I$ consisting of $S$, $P$ and both primes of each
+old pair in $I$. Over $R$ choose degree-one fibre cycles
+$(x_i,a_i',h_i')$ lifting the residual basis with signs $s_i=D_{ii}$,
+where $i$ now indexes basis vectors. Their global cocycles are
+independent in residual cohomology by the local comparisons. Put
+$\beta(x,y)=[Jx,y]$. In place of the trivial coefficient in [PC],
+\S3, its values belong to $R\otimes_{\Fp}B$, with
+\[
+ \beta(L_gx,L_gy)=\delta(g)\beta(x,y),\qquad
+ \beta(Cx,Cy)=-\beta(x,y)^* .
+\]
+We use a fixed basis of $B$ for coordinates. The cups
+$\beta(x_i\cup x_s)(g,l)=\beta(x_i(g),L_gx_s(l))$ vanish locally
+in cohomology by the second positive cup calculation and acyclicity
+at old marks. Localization in $H^2(G_{\Q,\Sigma_I},B)$ is injective by
+Poitou--Tate and \eqref{eq:dstrict} for $A$ on $\Sigma_I$. Extending scalars
+to $R$ gives primitives $b_{is}$ satisfying
+\[
+ \dd b_{is}=\beta(x_i\cup x_s),\qquad
+ b_{si}(g)^*=b_{is}(g)+\beta(x_i(g),x_s(g)),\qquad b=-Db^*D .
+\]
+Write $H^\dagger=(H^*)^t$. Indeed $F'(g)=(\beta(x_i(g),x_s(g)))_{is}$ satisfies
+$\dd F'=(\dd b)^\dagger-\dd b$ and $(F')^\dagger=-F'$. Average $b$ with
+$b^\dagger-F'$, then apply $Y\mapsto(Y-DY^*D)/2$. Both the prescribed
+cup and the correction already have the latter symmetry.
+
+At an old mark let $v_i$ be the unique local primitive of $x_i$.
+Then $z_{is}=b_{is}-\beta(v_i,x_s)$ is a cocycle, $z^\dagger=z$
+and $z=-Dz^*D$, by substitution and local triviality of $\delta$.
+Kill its inertia at each old mark by subtracting from $b$ matrix
+multiples of global $B$-valued cocycles with prescribed inertia
+there and zero inertia at the other marks, allowing ramification
+at $S$. This uses the inertia surjectivity for $B$ and preserves
+both identities, since each correcting matrix has both symmetries.
+
+At a future split silent mark with arithmetic Frobenius $\sigma$ put
+\[
+ v_i=(L_\sigma-1)^{-1}x_i(\sigma),\qquad
+ Z_{is}(\sigma)=b_{is}(\sigma)-\beta(v_i,x_s(\sigma)).
+\]
+The inverse exists residually and all old data here are unramified.
+Thus $Z$ has the same two symmetries. Under conjugation by $\tau$,
+$v_i$ becomes $L_\tau v_i-x_i(\tau)$. Substitution in
+\[
+ b_{is}(gl)=b_{is}(g)+\delta(g)b_{is}(l)
+                     -\beta(x_i(g),L_gx_s(l))
+\]
+gives $Z(\tau\sigma\tau^{-1})=\delta(\tau)Z(\sigma)$, using
+$\delta(\sigma)=1$. The marking $t\in A(-1)=B^\vee$ transforms
+inversely, with $\vee$ here denoting linear dual. The contraction
+$tZ$ is intrinsic, and $Z$ itself is a class function over $M$ on
+the indicated Frobenius set.
+
+\subsection{The connecting product}
+
+Write $\psi=\psi_h$. The new action is
+$(1-\eps\psi(g)J)L_g$. Lift $x_i,a_i'$ constantly, and at fixed
+places lift $h_i'$ by $(1+\eps c_{hv}J)h_i'$. The connecting cocycle
+for the sequence of the multiples of $\eps$ and the quotient by
+$\eps$ has global part $-\psi(g)J L_g x_i(l)$, zero positive part
+and fixed local part $-c_{hv}J\,\mathrm{res}\,x_i$. At silent marks use
+the constant lift of $v_i$, giving local part $\psi(g)J L_gv_i$.
+Pair against the old cycle indexed by $s$ using \eqref{eq:dtrace}.
+The global term is $-\psi\cup\dd b_{is}=\dd(\psi\cup b_{is})$.
+Indeed its value on $(g,l,k)$ is
+$-\psi(g)\delta(g)\beta(x_i(l),L_lx_s(k))$, using
+$A\otimes B=\Fp(1)$.
+
+With $b'=\psi\cup b_{is}$, the fixed local terms in \eqref{eq:dtrace}
+are $-c_{hv}\cup\dd b_{is}-(\dd c_{hv})\cup b_{is}
+=-\dd(c_{hv}\cup b_{is})$. At silent marks they are $-\psi\cup z_{is}$,
+zero in cohomology at old marks since both factors are unramified.
+At a new mark the negative of the cup of its normalized lift
+with an unramified $B$-class of value $Z$ has invariant $tZ$
+by \eqref{eq:dmark}. The baseline enters $\psi$ negatively.
+
+For the matrix interpretation, transport the old cycles by adjoining
+unramified primitives and inflating. They form a basis of degree-one
+cohomology over $R$ since the old minimal differential vanishes and
+they reduce to the specified basis. On degree two take coordinates
+by pairing against these cycles as second inputs in \eqref{eq:dtrace}.
+This gives an isomorphism to $R^d$ by residual perfectness, since
+degree-two cohomology is free of rank $d$ here. Lift both bases
+independently to the two free terms of the minimal model over $R'$.
+The connecting map in the minimal complex sends a column to its
+differential divided by $\eps$ and reduced modulo $\eps$. Naturality
+for the termwise exact coefficient sequence therefore gives
+\begin{equation}\label{eq:dvariation}
+ [\eps]\Phi=\big(t_h^1Z(\sigma_1)-t_h^0Z(\sigma_0)\big)^t
+\end{equation}
+in these bases. The transpose comes from indexing inputs by columns.
+The comparison after Lemma~\ref{lem:dmodel} transfers the target
+$\eps H_0$ to any model with the given residual coordinates.
+
+\subsection{Reachability with the readings held fixed}
+
+Record $\rho_E\bmod p$, $\eta$, all old $\psi_i$, and $x_i,b_{is}$
+in a field $M_0$. The crossed multiplication laws give a Galois
+quotient over $\Q$ of order at most
+$2|\GL_2(\Fp)|p^{|I|}|R|^{4d+d^2}$ with $p$-group kernel over
+$K(E[p])$, unramified outside $\Sigma_I$. Put
+$U_0=\ker(\rho_E\bmod p,\eta,(\psi_i)_{i\in I})$.
+Over $G_K$ take the first components $x_i^{(1)}$. Then
+\[
+  \{(x_i^{(1)}(u))_i:u\in U_0\}=(V\otimes R)^d .
+\]
+Indeed residual independence on $G_K$ follows by Shapiro. The image
+of $G_K/U_0$ in $\GL_2(\Fp)\times\Fp^{|I|}$ contains $(-I,0)$
+by taking the $p$th power of a lift of $-I$. This central element
+kills $H^1$ with coefficients $V$, so independence persists on
+$U_0$ by inflation--restriction. The additive image is stable under
+the old first-component action by conjugation. Its reduction fills
+$V^d$ by simplicity and scalar endomorphisms over $\mathrm{SL}_2(\Fp)$.
+Inertia at a mark of each old pair supplies multiplication by $1+u_i$
+after choosing a generator. Thus the image is an $R$-submodule,
+and Nakayama gives the assertion.
+
+For $u,v\in U_0$ write $X_i=x_i^{(1)}(u)$ and $Y_i=x_i^{(1)}(v)$.
+The second components are $s_iX_i^*,s_iY_i^*$. On $uvu^{-1}v^{-1}$
+the $x_i$ vanish and the multiplication law for $b$ gives
+\[
+ H-DH^*D,\qquad H_{is}=-[X_i,Y_s]_1-[X_s,Y_i]_1^* ,
+\]
+using the single-copy Weil form. Taking $X,Y$ supported on individual
+coordinates spans every Hermitian $H$ by sums, by perfectness of
+the form and invertibility of two on the diagonal. Hence products of
+commutators yield every Hermitian $Z'$ with $Z'=-D(Z')^*D$.
+
+To witness feasibility in Lemma~\ref{lem:dsample}, keep the
+baseline scalar $t=t_h^0$ and multiply the baseline Frobenius on
+the left by these commutators. This translates $Z$ by $Z'$ without
+changing the linear or $x_i$ data. The commutators lie in the
+commutator group of $G_M$, so all $B$-valued readings are preserved
+even in a compositum with intersecting fields. The support $\Sigma_I$ lies in the outside or already
+exposed support with $S$ adjoined. The next baseline prime is
+outside both $\Sigma_I$ and the support $S'$ of the frozen readings.
+Thus it witnesses feasibility in the compositum even though we
+discard repetitions in the actual experiment. By \eqref{eq:dtarget}, $H_0^t$ is Hermitian and
+$H_0^t=-D(H_0^t)^*D$. Consequently the group condition prescribing
+$H_0$ in \eqref{eq:dvariation} is attained by taking
+$Z'=t^{-1}H_0^t$. The prescribed test on the new marked Frobenius
+is conjugacy invariant by the transformation rule for $tZ$.
+This argument imposes no restriction on scalar markings in the sample.
+
+Finally, in the enlarged square-free ring truncated above degree $j$,
+the specialization killing $u_h$ and that killing degree $j$ in
+the old variables have kernels with zero intersection. A monomial
+in both would have degree at least $j+1$. The first specialization
+retains the previous prescription and the second gives $\eps H_0$.
+Both targets are annihilated by their respective maximal ideals.
+Thus the two calculations apply to the same enlarged presentation
+and establish the induction, starting with the empty prescription.
+Keep the baseline local maps and residual basis fixed throughout.

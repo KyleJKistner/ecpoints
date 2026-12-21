@@ -1,0 +1,499 @@
+\section{A conditional comparison of orders at weight two}
+\label{sec:period}
+
+For the argument of
+\href{https://arxiv.org/abs/2504.21799v3}{Bansal--Jha--Pal--Venkat}
+(BJPV), Sections~4--5, an upper bound on the absolute value of the
+multiplier in (13) along weights tending to two would suffice.
+We give an alternative under a generic interpolation hypothesis.
+Two CM extensions eliminate the periods and a fixed anticyclotomic
+translation compares the measures. We retain Hypothesis R of
+Section~\ref{sec:varying}.
+
+\subsection{The critical specialization}
+
+Let $B/H$ be as in Lemma~\ref{lem:dihedral-mml}, with global root
+number $-1$. Write $f$ for its Hilbert newform of level
+$\mathfrak n\mathfrak p$, where $\mathfrak p=p\mathcal O_H$ and
+$q=\mathrm N\mathfrak p=p^2$. Let $K/H$ be the totally imaginary
+quadratic extension of Section~\ref{sec:varying}, with character
+$\epsilon$. Every prime dividing $\mathfrak n\mathfrak p$ splits
+in $K$. Let $\Sigma=\Sigma_0\sqcup\{\mathfrak p\}$ be a finite
+set containing the level and relative discriminant primes.
+Superscript $\Sigma$ means omission of those Euler factors.
+
+Use a parallel nearly ordinary Hecke branch through $f$, with
+trivial tame character, normalized coefficient domain $\mathbb I$
+finite over the two-variable parallel weight algebra of
+\href{https://doi.org/10.1017/fms.2015.16}{Wan}, Section~2.3.2,
+and weight-two point $x_2$. We allow finite extensions of the
+coefficient field, always taking the component through the
+chosen point. The two diagonal characters on
+principal units factor through the local norm to $\mathbb Q_p$.
+Keep both variables for now. Write $x(k)$ for the ordinary
+one-variable family through $x_2$ in this branch, as in
+\href{https://doi.org/10.1112/S0010437X08003813}{Mok (2009)},
+Sections~4 and 8. At integers $k\ge2$ with $k\equiv2\bmod 2(p-1)$
+sufficiently close to two, the nebentypus is trivial. Denote the
+underlying newform by $f_k^\#$, with $f_2^\#=f$.
+
+Let $\Gamma_K=\Gamma_K^+\times\Gamma_K^-$ be the product of the
+cyclotomic and anticyclotomic Galois groups, of ranks one and two.
+Use geometric reciprocity as in Wan, Section~1.1. For a function
+$A(x,z)$ on the branch and this character space put
+\[
+ A_{\rm cc}(k)=A(x(k),z_k),\qquad
+ z_k=\langle\chi_{\rm cyc}\rangle^{1-k/2}\big|_{G_K}.
+\]
+The brackets denote the principal unit part. At these integers
+$z_k$ is the avatar of $|\cdot|_K^{1-k/2}$, with value
+$(\mathrm Nw)^{k/2-1}$ on geometric Frobenius at $w\nmid p$.
+In arithmetic
+reciprocity the same Hecke character has inverse Galois avatar.
+In comparing with the positive exponent in BJPV, Section~5, one
+must therefore transport the group ring by the corresponding
+involution and check compatibility also on the Selmer side.
+
+For $\delta=1,\epsilon$ let $f_{\delta,\infty}=f_\infty\otimes\delta$
+be the ordinary family through the form of $B^\delta$, with
+newforms $f_k^\#\otimes\delta$. Twisting preserves the ordinary
+eigenvalue since $\epsilon_{\mathfrak p}=1$. The tame level for
+$\epsilon$ is $\mathfrak n\mathfrak c_\epsilon^2$, since $f_k^\#$
+is spherical at primes of its twisting conductor $\mathfrak c_\epsilon$.
+For a totally even quadratic character $\gamma$ of conductor prime
+to the level of the relevant family, allowing also $\gamma=1$, put
+\[
+ M_{\delta,\gamma}(k)=L_p(k/2,k,f_{\delta,\infty},\gamma),
+ \qquad M_\delta=M_{\delta,1}
+\]
+in the normalization of
+\href{https://ems.press/content/serial-article-files/43272}{Mok (2011)},
+Section~5.1. Placing $\epsilon$ on the form keeps the characters
+in Mok (2009), Proposition~5.5, unramified at infinity. With
+orders in $k-2$ and $\operatorname{ord}_2 0=+\infty$, our target for the
+$\Sigma$-imprimitive measure $W$ is
+\begin{equation}\label{eq:period-target}
+ \operatorname{ord}_2 W_{\rm cc}\ \ge\
+ \operatorname{ord}_2 M_1+\operatorname{ord}_2 M_\epsilon .
+\end{equation}
+
+\subsection{An auxiliary function with an adjoint denominator}
+
+Use \href{https://doi.org/10.4153/S0008414X22000256}{Disegni},
+\emph{$p$-adic $L$-functions via local-global interpolation},
+Theorem A and (1.1.3)--(1.1.7). At a classical $x$ of parallel
+weight $k$ let $\pi_x^u$ be the unitary representation of $f_x$
+with central character $\chi_x$. Use the pair
+\[
+ \pi_x=\pi_x^u|\det|^{-(k-2)/2},\qquad
+ \eta_{x,z}=z\,(\omega_x^{-1}\circ N_{K/H}),\qquad
+ \omega_x=\chi_x|\cdot|^{-(k-2)} .
+\]
+These are complex realizations at locally algebraic points. In
+families use the full $p$-adic central character $\omega_x$.
+For finite $z$ the finite factors satisfy
+\begin{equation}\label{eq:period-normalization}
+ L(1/2,\pi_{x,K}\otimes\eta_{x,z})
+     =L_K(f_x,\bar\chi_x z,k-1),
+\end{equation}
+where $\bar\chi_x$ on $K$ is pulled back by the norm. Indeed the
+net twist of $\pi^u_{x,K}$ by the absolute value has exponent
+$(k-2)/2$, and arithmetic normalization adds $(k-1)/2$ to the
+argument. At $(x(k),z_k)$ the net twist is zero, so the arithmetic
+argument becomes $k/2$. The contracted weights in (1.1.7) are
+$(k-2,(k)_v,(0)_v)$ and $(0,(k)_v,(0)_v)$ respectively. The
+second pair is self-dual since $\eta_{x(k),z_k}$ restricts to
+$\omega_{x(k)}^{-1}$ on the ideles of $H$.
+
+For the Hecke identification take the same ordinary refinements
+in Disegni, Sections~2.3--2.4, and Wan, Sections~2.3.2--2.3.3.
+Away from the level the sum of the two parameters of $\pi_x$ times
+the square root of the residue cardinality is $a_v(f_x)$. At
+$\mathfrak p$ the normalizing exponent $(-w_0-w_v+2)/2$ of
+$U^\circ$ is zero for $w_0=2-k$, $w_v=k$. Thus we use the ordinary
+refinement for the normalized Fourier coefficients, with local
+cardinality $q$. For Wan's geometric Frobenius representation
+$\rho_x$ one has $V_{\pi_x}=\rho_x(1)$ and the avatar of $\omega_x$
+is $\det(\rho_x)\chi_{\rm cyc}$, by the unramified Hecke polynomials.
+The numerator representation over $K$ is consequently
+$\rho_x^\vee\otimes z$. These prescriptions on the Hecke generators
+and the universal character give the pullback in the branch ring,
+as in the section \emph{A comparison by varying the finite characters}
+of the companion \emph{Dirichlet\_Twists.pdf}.
+
+The pullback $D_K^{\rm prim}$ is a fraction of bounded series in
+$\mathbb I[[\Gamma_K]]$. Indeed the ambient spaces in Section~1.1.4
+are spectra of finite algebras over power series rings with $p$
+inverted. Theorem A gives regularity at classical self-dual points
+of the allowed weights. On the component containing the image we
+can thus choose a denominator nonzero at $(x_2,1)$ before
+restriction, and similarly at $(x_2,\varphi)$ for every finite
+anticyclotomic $\varphi$.
+
+For the tame omissions put
+\[
+ C(x,z)=\prod_{w\mid\Sigma_0}
+ \det\!\left(1-z(\operatorname{Fr}_w)\operatorname{Fr}_w
+                   \mid(\rho_x^\vee)^{I_w}\right),
+ \qquad D=C D_K^{\rm prim}.
+\]
+At a tame bad prime use the equality of the residual and
+characteristic-zero inertia invariant dimensions in
+Lemma~\ref{lem:dihedral-mml}. The prime splits in $K$. Dimension
+zero persists by a unit minor. In dimension one the conductor
+exponent is one, so the tame level bound forces dimension at least
+one at every classical point. For the stacked equations
+$(h-1)v=0$ with $h$ in inertia a unit minor gives the residual
+rank and all larger minors vanish by classical density. Thus the
+kernel is a direct summand commuting with specialization. At good
+primes the family is unramified. This proves interpolation of $C$.
+At $x_2$ and finite $z$ the factors are nonzero by the local
+bounds for the elliptic curve at $s=1$. In particular
+$C_{\rm cc}(2)\ne0$.
+
+\subsection{A nonvanishing anticyclotomic translate}
+
+\begin{lemma}\label{lem:period-translate}
+There is a finite character $\varphi$ of $\Gamma_K^-$, ramified
+at both primes above $\mathfrak p$, for which
+$D(x_2,\varphi)D(x_2,\varphi^{-1})\ne0$.
+\end{lemma}
+\begin{proof}
+Apply \href{https://webusers.imj-prg.fr/~christophe.cornut/papers/part1.pdf}
+{Cornut--Vatsal}, \emph{Nontriviality of Rankin--Selberg
+$L$-functions}, Lemma~1.1 and Theorem~1.4, with
+$\mathcal P=\mathfrak p$ and trivial character of their finite
+torsion group $G_0$. The tame conductor is coprime to the relative
+discriminant. All level primes split, so the ramification set
+of the quaternion algebra consists just of the two real places.
+This is the definite case, which permits $\mathfrak p$ to divide
+the level. The central character is trivial and the Steinberg
+component excludes a CM form. The ring class characters trivial
+on $G_0$ factor through the free anticyclotomic quotient, since
+$\mathfrak p$ is the only prime over $p$. The theorem gives a
+character of arbitrarily large conductor with nonzero central
+value. Conjugation over $H$ interchanges it with its inverse and
+preserves this value. Its two local restrictions have equal
+positive conductor exponent $t$.
+
+In Disegni's (1.1.4) both numerator characters are now ramified,
+so their inverse gamma factors are nonzero. For clarity, we use
+the adjoint line as specified in Remark~4.11, p.~1012,
+\[
+         \operatorname{ad}(V)(1)^{++}
+           =\operatorname{Hom}(V^-,V^+)(1).
+\]
+The final Tate twist, absent in the short description before
+(1.1.4), matters here. At the split multiplicative point this
+line is $\mathbb Q_p(2)$ and its inverse gamma factor is finite
+and nonzero. The other local and global denominators are
+nonzero, and the tame factors were checked above. Theorem A at
+the two self-dual points proves the assertion.
+\end{proof}
+
+\subsection{Eliminating the periods}
+
+\begin{lemma}\label{lem:period-mok}
+One has $\operatorname{ord}_2 D_{\rm cc}\ge
+\operatorname{ord}_2 M_1+\operatorname{ord}_2 M_\epsilon$.
+\end{lemma}
+\begin{proof}
+Choose two totally even quadratic characters $\gamma_1,\gamma_2$
+of $H$, of mutually coprime conductors prime to
+$\mathfrak n\mathfrak p\mathfrak c_\epsilon$, such that
+\[
+ \gamma_i(\mathfrak p)=-1,\qquad
+ \gamma_{i,v}=1\ (v\mid\mathfrak n\mathfrak c_\epsilon),\qquad
+ L(f,\gamma_1,1)L(f\otimes\epsilon,\gamma_2,1)\ne0 .
+\]
+Both $f$ and $f\otimes\epsilon$ have sign $-1$ by Mok (2011),
+(5.5), since the real degree is even and all level primes split
+in $K$. Thus both auxiliary twists have sign $+1$.
+Use \href{https://annals.math.princeton.edu/1995/142-2/p04}
+{Friedberg--Hoffstein}, Theorem~B, successively, requiring the
+second character to be unramified at the conductor of the first.
+Put $\psi_1=\gamma_1$, $\psi_2=\epsilon\gamma_2$. They are
+respectively totally even and totally odd. This implements the
+auxiliary choice in the proof of Mok (2011),
+Proposition~5.1, pp.~918--919.
+
+Within each family use the same period at each weight for the
+trivial twist and the corresponding $\gamma_i$. In Mok (2009),
+Theorem~6.8, the period for a fixed adapted character is
+independent of the twisting character.
+In choosing an adapted character for each family one may
+avoid the conductors of the twists in the pair by adding their
+prime divisors to the excluded set in Section~6.1, Theorem~6.4.
+This gives the coprimalities in Assumption~6.1 there. With
+$\alpha_k$ the ordinary eigenvalue, Mok (2011), (5.1) and (5.4),
+give for $k>2$ in the indicated progression
+\[
+ M_{\delta,\gamma}(k)=
+ \left(1-\gamma(\mathfrak p)\frac{q^{k/2-1}}{\alpha_k}\right)^2
+ L^{\rm alg}(k/2,f_k^\#\otimes\delta,\gamma).
+\]
+One factor comes from Theorem~6.8 and the second from removing
+the stabilization, whose discarded root is $q^{k-1}/\alpha_k$.
+At $k=2$ the form is new at $\mathfrak p$ and the factor occurs
+just once, with $\alpha_2=1$. Thus
+$M_{1,\gamma_1}(2)M_{\epsilon,\gamma_2}(2)\ne0$.
+
+Let $K'/H$ be cut out by $\epsilon'=\psi_1\psi_2$. It is CM
+and $\mathfrak p$ splits. On $K'$ use the genus character
+$\nu=\psi_1\circ N_{K'/H}$. It is trivial on the ideles of $H$
+and unramified above $p$. Use the \emph{same} Hilbert family
+in Disegni's construction for $K'$, with the CM character
+multiplied by $\nu$. Denote its primitive critical restriction by
+$D'_{\rm cc}$, using the norm character $z_k$ for $K'$.
+Theorem A gives regularity at two because this point is self-dual.
+Induction of $1$ from $K$ and of $\nu$ from $K'$ gives respectively
+$1\oplus\epsilon$ and $\psi_1\oplus\psi_2$. This identifies the
+two complex numerators, with all finite Euler factors, with the
+corresponding products of twisted $L$-values.
+
+We compare the products by cross multiplication at the classical
+weights $k>2$. The full adjoint value and the adjoint local
+correction in Disegni are identical for the two extensions.
+The archimedean terms coincide, as do the zeta factors. The
+ratio involving $L(1,\epsilon')$ and $L(1,\epsilon)$ is fixed and
+nonzero, and is algebraic by the class number formula for the two
+CM extensions of $H$. In Mok's (5.1) the two periods, factorials,
+discriminant powers and powers of $2\pi i$ agree on the two sides.
+The remaining Gauss sums are fixed and nonzero, and powers of
+the tame conductor norms are $p$-adic units.
+
+Here is the local comparison at $\mathfrak p$. For $k>2$ the
+ordinary form is a stabilization of a spherical form. The two
+eigenvalues at the central twist before the unramified quadratic
+twist are
+\[
+           \alpha_k q^{-k/2},\qquad q^{k/2-1}/\alpha_k.
+\]
+Call the eigenvalue on the ordinary line $\lambda$ and the other
+one $\lambda'$, so $\lambda\lambda'=q^{-1}$. At either split
+place the unramified sign $e$ is $+1$ for $K$ and $-1$ for $K'$.
+The additive character has conductor zero since $H_{\mathfrak p}$
+is unramified. In (1.1.4) the inverse gamma factor for that line
+times the inverse of the two-dimensional local $L$-factor is
+\[
+  \frac{1-e q^{-1}\lambda^{-1}}{1-e\lambda}
+       (1-e\lambda)(1-e\lambda')=(1-e\lambda')^2 .
+\]
+The quotient for the two signs is a $p$-adic unit, since neither
+eigenvalue has valuation zero. The displayed Mok factors are
+also units for $k>2$. This calculation needs no interpolation
+of an individual power of $q$ in the weight.
+
+Consequently, with a constant $A>0$ independent of $k$,
+\[
+ \left|(D_K^{\rm prim})_{\rm cc}(k)
+             M_{1,\gamma_1}(k)M_{\epsilon,\gamma_2}(k)\right|_p
+   \le A\,\left|D'_{\rm cc}(k)M_1(k)M_\epsilon(k)\right|_p .
+\]
+This holds also when a central value vanishes, since both sides
+then vanish. The auxiliary Mok product is bounded away from zero
+near two and $D'_{\rm cc}$ is bounded there. Taking
+$k=2+2(p-1)p^j$ as $j\to\infty$ proves the order inequality by
+the leading terms of the analytic germs. Multiplication by
+$C_{\rm cc}$ does not change the order.
+\end{proof}
+
+\subsection{Finite characters at the inert prime}
+
+Fix $\varphi$ as in Lemma~\ref{lem:period-translate} of local
+conductor exponent $t$ and include its values in the coefficient
+field. At the inert prime
+$U=1+p\mathcal O_{H_{\mathfrak p}}$ has rank two over $\mathbb Z_p$.
+Call a character of $U$ a norm character if it factors through
+$N_{H_{\mathfrak p}/\mathbb Q_p}$. Label the two places of $K$
+above $\mathfrak p$ and write pairs for local restrictions to
+$U\times U$. We only specify smooth parts on principal units,
+after removing any algebraic powers.
+
+Fix a single $k>6$ in the indicated progression. Write
+$\rho_1,\rho_2$ for the wild parts of the two inducing characters
+$\mu_1,\mu_2$ of Wan at $x$ of weight $k$. Let these be norm
+characters, with $\omega=\rho_1\rho_2$. Choose a finite character
+$u$ of $U$ and a finite norm character $\lambda_0$. Choose also
+an auxiliary finite character $\beta$ of $U$. In powers of
+$\mathfrak p$ impose the conductor exponents
+\[
+  \begin{array}{c|ccccc}
+  \text{character}&\rho_1&\beta&u&\lambda_0&\rho_2\\ \hline
+  \text{exponent}&r&c&a&b&N
+  \end{array}
+  \qquad 2t<r<c<a<b<N.
+\]
+Take all finite characters $z$ of $\Gamma_K$ with the pair
+\[
+        z=(u,\omega/(u\lambda_0)).
+\]
+Such characters exist. The product of the two restrictions is
+the norm character $\omega/\lambda_0$, which determines the plus
+part by taking a square root. The remaining pair is
+anticyclotomic. By class field theory the image of
+$\{(v,v^{-1}):v\in U\}$ in $\Gamma_K^-$ is open of finite index
+and the map to it is injective. Indeed the minus part of global
+units has rank zero, since a CM unit divided by its conjugate is
+a root of unity, and the ideal class group is finite. Passing to
+the torsion-free quotient thus gives an isomorphism after tensoring
+with $\mathbb Q_p$, and $U$ is torsion-free. Characters on this
+open subgroup extend by extracting roots. This allows class numbers
+divisible by $p$. It is important here that $u$ can vary in both
+unit coordinates.
+
+For comparison with Wan, Section~4.1.3, prescribe the wild parts
+of the auxiliary $\Psi$ and of $\tau=\Psi/z$ by
+\[
+        \Psi=(u\beta,\omega/(u\beta)),\qquad
+        \tau=(\beta,\lambda_0/\beta).
+\]
+The central restriction of $\Psi$ is fixed by $\omega$, and the
+remaining variation is available from the first anticyclotomic
+factor of Wan, Section~3.1, by the same extension argument.
+In the order $(\mu_2,\Psi_2,\tau_2,\Psi_1,\tau_1,\mu_1)$ the
+exponents are $(N,N,b,a,c,r)$. They remain so for
+$z_\pm=z\varphi^{\pm1}$ with the same $\Psi$. Put $z_0=z$.
+The two exponents of $\bar\chi_x z_i$ are $N,b$. The four
+restrictions of $z$ times the inverses of the inducing characters
+are
+\[
+       u/\rho_1,\quad u/\rho_2,\quad
+       \rho_2/(u\lambda_0),\quad \rho_1/(u\lambda_0),
+\]
+of exponents $a,N,N,b$. In particular all four are ramified
+also after translation, and all four exponents exceed $2t$.
+
+\begin{lemma}\label{lem:period-density}
+The indicated $(x,z)$ are Zariski dense in the spectrum of
+$\mathbb I[[\Gamma_K]][1/p]$.
+\end{lemma}
+\begin{proof}
+At fixed $k$ remove the algebraic powers in the two weight
+coordinates by translation. On the principal unit image the
+change from the two CM restrictions to $u$ and
+$\lambda_0=\omega/(z_1z_2)$ is invertible, where here $z_1,z_2$
+denote the restrictions at the two places. Thus there are five
+base coordinates, one each for $\rho_1,\rho_2,\lambda_0$ and two
+for $u$. The auxiliary $\beta$ is not a coordinate. With all
+others fixed in the indicated ranges, $\rho_2$ runs over
+infinitely many torsion points. A bounded series vanishing there
+is identically zero in that variable by Weierstrass preparation.
+Apply the same argument to its coefficients in $\lambda_0$.
+Next fix one coordinate of $u$ and let the conductor in the other
+grow without bound, leaving room for $r<c<a$. Then vary the
+remaining coordinate of $u$ and finally $\rho_1$. This proves
+density on the base. The finite extension of character spaces
+and the finite Hecke branch preserve density when all lifts are
+taken. Indeed a nonzero ideal in a finite integral domain
+extension contracts to a nonzero ideal. The points above these
+weights are classical by ordinary control.
+\end{proof}
+
+\begin{lemma}\label{lem:period-gauss}
+Let $\theta$ be a local quasicharacter of $H_{\mathfrak p}^\times$
+of conductor exponent $m>2t$ and $\vartheta$ a finite character
+of exponent at most $t$. For a fixed additive character the two
+epsilon factors for $\theta\vartheta^{\pm1}$ have product equal
+to the square of the epsilon factor for $\theta$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal O=\mathcal O_{H_{\mathfrak p}}$. For the standard
+additive character of conductor zero, the restriction of $\theta$
+to $1+p^{m-t}\mathcal O$ has the form
+\[
+ \theta(1+p^{m-t}h)=
+    \exp(2\pi i\operatorname{Tr}(dh)/p^t),\qquad
+    d\in(\mathcal O/p^t)^\times ,
+\]
+using the trace modulo $p^t$. Indeed $2(m-t)\ge m$, the trace
+pairing is perfect by unramifiedness, and primitivity forces
+$d$ to be a unit. In each Gauss sum average the substitution
+$v\mapsto v(1+p^{m-t}h)$ over $h\bmod p^t$. The twists are
+unchanged by the substitution. Orthogonality leaves a single
+class of $v\bmod p^t$, the same for all three sums. On that class
+the two twists are inverse constants. Uniformizer factors and
+the factors for changing the additive character also cancel by
+multiplicativity.
+\end{proof}
+
+\subsection{The interpolation hypothesis and the order bound}
+
+\noindent\textbf{Hypothesis G (generic interpolation).}
+Let $W\in\mathbb I[[\Gamma_K]][1/p]$ be the measure under
+consideration, with the above Hecke and reciprocity conventions.
+On a Zariski dense subset of the points of
+Lemma~\ref{lem:period-density} suppose that, for $i=0,+,-$,
+\begin{equation}\label{eq:period-G}
+       W(x,z_i)=b_i L_K^\Sigma(f_x,\bar\chi_x z_i,k-1),
+       \qquad b_+b_-=b_0^2,\qquad b_i\ne0 .
+\end{equation}
+Use a fixed identification of complex and $p$-adic values as in
+the interpolation formulas. The $b_i$ may contain arbitrary
+common weight-dependent periods. No value at weight two is
+assumed in \eqref{eq:period-G}.
+
+Wan's Theorem~82(ii), p.~67, would give \eqref{eq:period-G}
+if its interpolation applies to these triples. Indeed the
+conductor powers, eigenvalue powers and periods are constant
+within each triple and the Gauss sums satisfy
+Lemma~\ref{lem:period-gauss}. Two points in the construction
+need checking. On an anticyclotomic pair $(v,v^{-1})$ the
+algebraic factor in Definition~78 requires cancellation of the
+weight $k$ power, whereas the exponent $k/2$ in Definition~20
+supplies only half the required power on the first component $v$.
+Applying it to the quotient $v^2$ gives the required power. At
+the inert prime the same
+calculation uses the product over the two embeddings, hence
+the norm of $v$. Also, Proposition~69 asks that the conductor
+of $\Psi$ divide the conjugate conductor of $z$. Their exponent
+pairs are $(a,N)$ and $(N,a)$ respectively, with $N>a$.
+The proof of Theorem~82 invokes Corollary~70 following that
+proposition. The inequalities of Section~4.1.3 alone do not
+resolve these issues. We retain \eqref{eq:period-G} explicitly.
+
+\begin{proposition}\label{prop:period-bound}
+Under Hypothesis G the order inequality \eqref{eq:period-target}
+holds.
+\end{proposition}
+\begin{proof}
+At a point satisfying \eqref{eq:period-G} off the three polar
+loci, the three values of $D$ have the same complex factors as
+in \eqref{eq:period-G} by \eqref{eq:period-normalization} and the
+tame omissions. The local numerator $L$-factors above $p$ are
+one by the four conductor calculations. In Disegni's
+(1.1.3)--(1.1.5) the archimedean and adjoint terms are fixed.
+The character-dependent factors at $p$ are inverse epsilon
+factors on the ordinary lines. Their second differences are
+trivial by Lemma~\ref{lem:period-gauss}. Therefore
+\begin{equation}\label{eq:period-second}
+ W(x,z)^2 D(x,z\varphi)D(x,z\varphi^{-1})
+     =D(x,z)^2 W(x,z\varphi)W(x,z\varphi^{-1}).
+\end{equation}
+No division by an interpolated value is involved. Clear
+denominators, choosing them nonzero at $(x_2,1)$ for each
+translated function by self-duality. The excluded loci are
+proper. Density gives \eqref{eq:period-second} on the branch.
+
+Restrict to $(x(k),z_k)$. The two translated $D$ factors are
+units in the local analytic ring by
+Lemma~\ref{lem:period-translate}. The translated $W$ factors
+are regular. Hence $\operatorname{ord}_2 W_{\rm cc}\ge
+\operatorname{ord}_2 D_{\rm cc}$, including the case of an
+identically zero germ. Lemma~\ref{lem:period-mok} proves the
+result.
+\end{proof}
+
+Mok (2011), Theorem~5.4, with the trivial character on each of
+$B$ and $B^\epsilon$, gives the lower bound two for each $M_\delta$.
+Indeed both curves have sign $-1$ and split multiplicative
+reduction at $\mathfrak p$, and the even degree permits the
+choice $\mathfrak n^-=1$. Thus a separate upper bound four for
+this $W_{\rm cc}$ would force both orders to equal two. The
+nonzero second derivatives would then imply nonzero complex
+first derivatives by the same theorem. Applying this implication
+to BJPV requires identifying the measure and its critical
+specialization in their Selmer argument with the ones here, up
+to a unit at two. The proposition neither establishes that
+identification nor verifies the remaining steps of the rank-one
+converse.

@@ -1,0 +1,175 @@
+\section{A family of ring class points and its projections}\label{sec:cm}
+
+Here $F$ is totally real cyclic of odd degree $d$ and $K=Fk$,
+where $k/\Q$ is imaginary quadratic with all primes dividing the conductor
+$N$ of the non-CM curve $E/\Q$ split. We assume $F$ unramified at $N$
+and the discriminant of $k$. Write $\mathfrak N=N\OO_F$.
+For a squarefree ideal $\mathfrak b$ supported on inert primes of $K/F$
+prime to $\mathfrak N$ let
+\[
+ R_{\mathfrak b}=\OO_F+\mathfrak b\OO_K,\qquad
+ C_{\mathfrak b}=\widehat K^\times/
+   (K^\times\widehat F^\times\widehat R_{\mathfrak b}^{\,\times}),
+ \qquad K[\mathfrak b]/K\ \text{the corresponding class field}.
+\]
+Hats on fields indicate finite adeles. Reciprocity identifies $C_{\mathfrak b}$
+with the Galois group. We use the relative class group throughout this section.
+The nonidentity element $c$ of $\Gal(K/F)$ acts by inversion because
+$t\,c(t)$ comes from $\widehat F^\times$.
+
+\subsection{Geometric inputs and normalization}
+
+We record the exact statements used below. For the norm relation and
+Euler system we use
+\link{https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf}{Nekov\'a\v r,
+\emph{The Euler system method for CM points on Shimura curves}}
+and write $a_{\mathfrak v}$ for the Hecke eigenvalue of $E/F$ at a
+good prime $\mathfrak v$.
+
+\begin{proposition}\label{prop:points}
+After omitting a fixed finite set of auxiliary primes, there are points
+$y_{\mathfrak b}\in E(K[\mathfrak b])$ for all the indicated squarefree
+conductors, with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item For $\mathfrak v\nmid\mathfrak b$ an allowed inert prime,
+\[
+ u(\mathfrak b)\Tr_{K[\mathfrak b\mathfrak v]/K[\mathfrak b]}
+                y_{\mathfrak b\mathfrak v}
+       =a_{\mathfrak v}y_{\mathfrak b},\qquad
+ u(\mathfrak b)=
+ \begin{cases}u_0 & \mathfrak b=(1),\\1&\mathfrak b\ne(1),\end{cases}
+\]
+where $u_0$ is a fixed positive integer. The equality suffices modulo torsion.
+\item If $\alpha$ is a character of $C_{\mathfrak b}$ of exact conductor
+$\mathfrak b$, set
+$S_\alpha(y_{\mathfrak b})=\sum_{g\in C_{\mathfrak b}}\alpha(g)^{-1}g y_{\mathfrak b}$
+in the space with complex coefficients. Then
+\[
+           S_\alpha(y_{\mathfrak b})\ne0
+                  \quad\Longleftrightarrow\quad
+           L'(E/K,\alpha,1)\ne0 .
+\]
+The functional equation has sign $-1$.
+\item For \emph{any} $\alpha$ of $C_{\mathfrak b}$ with
+$S_\alpha(y_{\mathfrak b})\ne0$, the corresponding Mordell--Weil space
+has dimension one. For a number field containing its character values
+with integer ring $\mathcal O$, the $\alpha$-eigensubgroup of
+$\Sha(E/K[\mathfrak b])\otimes_\Z\mathcal O$ is finite.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We give the identification of the objects in the cited theorems, since
+using points unrelated to the Euler system would not give the argument.
+Modularity and cyclic base change give a cuspidal Hilbert newform of
+parallel weight two, level $\mathfrak N$, rational eigenvalues and
+trivial central character. Cuspidality follows at each prime-degree
+step from the absence of a self-twist inducing a reducible restriction,
+also clear from the open image of the Tate-module representation over
+each number field. At primes over $N$ the base change is unramified,
+so the conductor exponents are unchanged. The quaternion algebra over
+$F$ ramified at all but one real place and at no finite places exists
+since $d$ is odd, and admits $K$ by the local embedding criterion.
+Choose an Eichler order of level $\mathfrak N$ meeting $K$ in $\OO_K$.
+Locally use a lattice identified with $\OO_{K,\mathfrak v}$ away from
+the level, and the split diagonal torus preserving a lattice chain at
+the level. Intersecting these adelic orders with the rational algebra
+gives the required order.
+
+Use the curve $N_H$ of Nekov\'a\v r, with $H$ the unit group of
+the Eichler order, i.e. the compact open group of units at the finite
+adeles. This curve divides out the finite central ideles. Use the
+compactification when needed. The Hodge map followed by the newform
+quotient gives a morphism to $E/F$ after a fixed isogeny and clearing
+a fixed denominator. Indeed Jacquet--Langlands and the weight-two
+Shimura-curve realization give the factor with these Hecke eigenvalues
+on the central quotient since the central character is trivial
+(Nekov\'a\v r, Proposition 1.18 and \S1.19). The eigenvalue field is
+$\Q$, so the factor is an elliptic curve isogenous over $F$ to $E$
+by equality at good places and Faltings. Equivalently one can take the
+modular parametrization on the full curve of the Gross--Zagier formula
+below and descend it up to isogeny by averaging over the finite central
+action, which acts trivially on the newform. All denominators can be
+cleared once for this fixed map.
+
+Start at the CM point $[z,1]$ of conductor one and translate at each
+$\mathfrak v\mid\mathfrak b$ by the neighbor matrix of Nekov\'a\v r,
+Definition 4.4. Its new order meets $K_{\mathfrak v}$ in
+$\OO_{F,\mathfrak v}+\mathfrak v\OO_{K,\mathfrak v}$.
+Propositions 2.5 and 4.5 give the stated relative field of definition,
+since the original local intersections were maximal everywhere.
+Use the images under the fixed morphism for $y_{\mathfrak b}$.
+Exclude the finite set in Definition 4.3, including primes below the
+ideal $I_0$ of Proposition 2.10. Proposition 4.8(iii) now gives (i),
+with
+\[
+       u_0=[K^\times\cap\widehat F^\times
+                        \widehat{\OO}_K^\times:F^\times].
+\]
+In particular the exceptional multiplier occurs only once along a chain.
+
+For (ii) apply Cai--Shu--Tian,
+\link{https://msp.org/ant/2014/8-10/ant-v8-n10-p05-p.pdf}{\emph{Explicit
+Gross--Zagier and Waldspurger formulae}, Theorem 1.5, Special case 1}.
+The character is trivial on the base ideles, the discriminant and
+conductor are coprime to $\mathfrak N$, and the level primes are split.
+The local criterion in their Lemma 3.1 gives no finite ramification for
+the incoherent algebra and a definite place at every real place. Thus
+the sign is $-1$ and changing the chosen real place gives our algebra.
+For the translate $h=h(\mathfrak b)$ replace the order by its conjugate
+by $h$. It has the prescribed intersection $R_{\mathfrak b}$ and
+the same level. Right translation $[z,g]\mapsto[z,gh]$ takes the CM
+point used in their formula to our translate on the original curve.
+Pull the parametrization back from $N_H$ to the full curve. It satisfies
+the Hodge normalization. For instance at an auxiliary good prime split
+in the narrow Hilbert class field, the Hecke correspondence preserves
+components and acts on each normalized Hodge class by its degree
+$\mathrm N\mathfrak v+1$, whereas it acts on the elliptic quotient by
+$a_{\mathfrak v}\ne\mathrm N\mathfrak v+1$. Thus the image of each such
+class is zero modulo torsion. Their sum after Definition 1.4 is indexed by the relative class group
+used here. It agrees with our sum up to the convention for reciprocity
+and inversion of the character. Choosing the principal
+polarization identifies the paired sums with conjugates, giving a
+positive definite Hermitian height on the complex Mordell--Weil space.
+This proves the equivalence, including the trivial character at conductor one.
+
+Finally apply Nekov\'a\v r, Theorem 3.2 with the data in \S3.1.
+The forbidden CM never occurs since $E$ is geometrically non-CM.
+The endomorphism ring is $\Z$. The theorem gives the stated finiteness
+and generation modulo finite index by the character sum. Its conclusion
+is unchanged under the fixed isogeny or scaling used above, since
+isogeny kernels on these groups are killed by a fixed integer and
+fixed-order Selmer groups are finite.
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+Let $T\subset K[\mathfrak b]$ contain $K$, and let $H=\Gal(T/K)$.
+If all the $H$-characters inflated to $C_{\mathfrak b}$ have nonzero
+sums, then $E(T)\otimes\C$ is the regular representation of $H$,
+each character twist over $K$ has a simple zero, and $\Sha(E/T)$ and
+$\Sha(E/M)$ for every subfield $M\subset T$ are finite.
+If only the nontrivial characters have nonzero sums, the conclusions
+on those characters still hold, and the kernel of corestriction from
+$\Sha(E/T)$ to $\Sha(E/K)$ is finite.
+\end{lemma}
+\begin{proof}
+For each character of exact conductor $\mathfrak a\mid\mathfrak b$,
+first sum over the kernel of $C_{\mathfrak b}\to C_{\mathfrak a}$.
+Part (i) of Proposition~\ref{prop:points} gives a scalar times the sum
+at $\mathfrak a$. Nonzero at the upper conductor therefore implies
+nonzero at the exact conductor, giving the analytic assertion by (ii).
+Taking invariants in (iii) proves the multiplicity assertion over $T$.
+
+For finiteness let $\mathcal O$ contain all character values and use
+unnormalized sums $e_\alpha=\sum_{h\in H}\alpha(h)^{-1}h$.
+Restriction from $T$ to $K[\mathfrak b]$ has finite kernel since it
+is killed by the degree and bounded-order subgroups of $\Sha$ are finite.
+This remains true after tensoring with $\mathcal O$. For each character
+in question the image under $e_\alpha$ restricts into the finite
+eigensubgroup of (iii), hence is finite. The sum of all $e_\alpha$
+is $|H|$ times the identity. On the corestriction kernel the trivial
+sum vanishes by restriction--corestriction. This proves both assertions
+since the $|H|$-torsion is finite. Descent from $T$ to any subfield in
+the first case uses the same restriction argument.
+\end{proof}
+

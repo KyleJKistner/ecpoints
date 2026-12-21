@@ -1,0 +1,263 @@
+\section{The determinant calculation with three components}\label{sec:volume}
+
+Assume the kernel translation, transposition and degree statements of I,
+Chapter 10 on $Z$, including the common arithmetic system for arbitrarily
+many variables. In using the volume argument of III we need the operations
+on visible cuts, their continuity under this action and the simultaneous
+extension for the masks of III, Sections 8.2--8.9. The calculation below
+specifies which extension is used. It does not require a determinant over
+a group algebra.
+
+Suppose $r>0$. Denote the mixed moment vector by $Q=(q_c)_{c\in C}$.
+For an element $z=(t,\gamma,c)$ write $s(z)=e^{t/2}\gamma$.
+For $P_z(x)=P(xz^{-1})$ and the reversal of I, direct changes of variables
+give
+\[
+ q_d(P_z)=q_{dc^{-1}}(P)s(z),\qquad
+ q_d(\check P)=q_{d^{-1}}(P)^* .
+\]
+Reversal also exchanges mass and comass. The scalar part of
+\eqref{eq:wave} is unchanged by a compact translation. The two issues
+are the cost of adding waves with different active colors and the
+effect of a layer whose center lies outside the identity color.
+
+\subsection{What is required from the section calculus}
+
+Here are the group-dependent steps before (8.33). The purpose is to
+distinguish hypotheses that involve the actual arithmetic system from
+operations on the compact label group. Use the product metric with
+distance one between distinct colors, adding the metric on the other
+coordinates. The localizations of I, Chapter 10 apply in the resulting
+group by Theorem~\ref{thm:colored-restrictions}. The chart, graph and
+tensor comparisons of III, Sections 8.2--8.4, are statements about
+the same degree and the same categories. They have no phase input.
+
+\begin{enumerate}
+\item In III, Section 8.5, use focus profiles at the identity of $Z$.
+Such profiles can also be obtained by taking nonnegative regular
+profiles of shrinking support at this identity and then decreasing
+their amplitudes. The constant part of the cost scales quadratically
+in amplitude, the mass linearly. For their translates $F_z$ the
+mass stays fixed, the comass is $R(z)\nu(F)$ and all slopes scale
+by $R(z)$. These give the quotient of rank $m$ with integrated absolute
+slope error $o(m)$ in (8.14). Its uniform compact-containment
+comparison uses $v u^{-1}$ and the ratios $R(v)/R(u)$, invariant
+under common right translation. Shrinking a support inside the
+identity color does not affect either comparison. The distant
+translates $\tau_n=(-n,1,e)$ separate any fixed compact supports.
+For the comparison of translates in
+III, lines 45902--45919, the germ at a prescribed relative label
+exists in the full group. Every neighborhood of that label has
+positive lower mass by the colored vague limit, so it still meets
+the complement of any finite union of negligible sets. Extend the
+resulting filter to an ultrafilter. This supplies the two comparisons (8.12), including a preassigned
+kernel. Their capacity limits, the secant inequalities and deletion
+in Section 8.6 use the same widths and the exact mass of a kernel.
+\item In the mask construction of III, Section 8.7, the auxiliary
+factors at width one again use a focus profile of mass $b$ with
+comass and kernel cost $b(1+o(1))$. A pure real translation adjusts
+its comass to the desired penalty. The rank of the kernel, the
+translated slope estimate and tensor independence are the inputs to the
+mesh approximation. In taking the simultaneous extension, all clear
+copies are built with the same $\tau_n$. This fixes the relative
+argument and preserves the thin rectangle inclusions, so the
+finite-intersection approximations to each diagonal remain valid.
+For each fixed finite list the ordinary and shifted profiles are
+eventually disjoint in the real coordinate. Their masses therefore
+add in the deletion comparison, including in the presence of the
+mesh masks. The rank and pressure identities pass to the common
+extension as at III, lines 46217--46280. Nothing in this step selects
+a component at the level of the tape.
+\item In projecting a layer over a small neighborhood of $z$, its
+color is fixed. For incident profiles $P_j$ use the right translate
+of a shrink of $\check P_j$ by $z$. The two rectangle inclusions
+use multiplication and inversion and strict containment of the
+closed smaller subgraphs. Their uniform version over a compact set
+follows by taking a finite cover on each of the three clopen pieces.
+The reversed mass is the original comass. These give the layer
+comparison of Section 8.8. The width comparison and (8.33) apply to
+the same flags since no profile multiplication replaces the
+relative group variable by its quaternionic image.
+\end{enumerate}
+In particular these uses of III require the full kernel theorem on $Z$.
+An estimate restricted to angular moments alone would not supply them.
+
+\subsection{Centering and losses}
+The diagonal on an edge is defined using the full relative variable
+$vu^{-1}\in Z$, as in III, lines 44404--44435. No factor is discarded.
+For sums $W$ of the waves \eqref{eq:wave} split the specified list into
+three sublists $W_a$ by active color, and put
+\[
+ p(W)=\sum_{a\in C}\sqrt{r|q_a(W)|^2+C_{E,K}\delta(W_a)^2}.
+\]
+Allow zero entries. In the centering definition of III, lines
+44490--44518, use diagonal entries $k_i/r$, prescribe the limits of
+$q_e(W_{ij})$ as the off-diagonal entries, and require
+$q_a(W_{ij})\to0$ for both $a\ne e$. Keep the vanishing error
+and forward comass conditions there. Every quaternionic Hermitian
+matrix is attained by the identity-color waves alone.
+
+\begin{lemma}\label{lem:volume}
+Assume the deletion, projection, secant and capacity comparisons of III
+through (8.33) for the full label group. At effective widths bounded above
+by $H$, the volume drop on adding $W$ to one edge on $n$ vertices
+is at most $2|B_0|H^{n-1}p(W)$ in the notation of III. For addition
+from $i$ to a probe, at fixed effective widths,
+\[
+ \sqrt{\mathcal L_{\rm new}}\le
+ \sqrt{\mathcal L_{\rm old}}+\sqrt{V_{-i}}\,p(W).
+\]
+The centered volumes and the large-width loss bounds of III,
+Sections 8.9--8.10, then hold with the centering defined above.
+\end{lemma}
+
+\begin{proof}
+For one sublist write $p_a$ for its summand in $p$. Its energy
+is at most $p_a^2$ at every width by Proposition~\ref{prop:energy}.
+In (8.26) a gain $t$ in one effective width then costs at most $p_a^2/t$
+in the other. The secant estimate and optimization give the first bound
+for this sublist. For the probe use a gain $\lambda t$ when its current
+width is $t>0$. The secant bound in the other width is $tV_{-i}$, so
+the resulting upper bound on loss is
+$(1+\lambda)(\mathcal L_{\rm old}+V_{-i}p_a^2/\lambda)$.
+Taking the infimum gives the square-root inequality. Zero-width cases
+follow from the vanishing rule. Apply these estimates successively,
+holding the effective widths fixed. The deleted volume is unaffected
+by adding a profile incident to the deleted vertex. This proves both
+claims without needing a joint formula for the energy of the three lists.
+
+For clarity, the uses of these bounds in the limiting argument are as
+follows. Whenever all moment vectors tend to zero, the first estimate
+gives the lower bound by the background volume in the limit. For the upper
+bound remove the first incident vertex in a forward order, as in III,
+lines 46814--46888. Resetting its actual width costs $o(1)$ by the comass
+condition. Isolating it temporarily gives the opposite cut $M$ there,
+of bounded rank. Restoring the additions at this vertex costs $o(1)$
+by the first estimate. Consequently the capacity is at least
+$w|M|-o(1)$, so the strict optimizer has rescaled degree $o(1)$.
+The background comparison (8.20) and deletion remove the incident
+profiles at their exact masses. Those masses are invariant under compact
+translation, even when the active colors change. Induction on the number
+of incident edges and exhaustion of the fixed profiles finish this case.
+For arbitrary limits with zero off-color entries add long opposite
+identity-color waves to cancel the limiting moments. The error in (8.36)
+is now bounded by the sum of $p$ over the differences, times the same
+factor $2|B_0|H^{n-1}$. It tends to zero for two sequences of the same
+limit. This proves uniqueness and the original local Lipschitz bound
+for changes supported at $e$.
+
+For a probe whose width diverges, first use monotonicity and the fixed
+width limits for the lower bound. For the upper bound one can replace
+each incident list by a single identity-color wave and add its opposite
+far to the left as in III, lines 46990--47014. The two new lists have
+zero total moment. Starting from the replacement alone, the original
+and the opposite together have $p=o(1)$, so the square-root estimate
+controls the change uniformly in the probe width. In the width averaging
+of III, lines 47015--47079, use amplitude $24|x_i|$ instead of
+$8|x_i|$. The two new disjoint windows have length $0.1\log t$ in
+$[1.6\log t,1.9\log t]$. Their mass and comass remain
+$O(t^{-0.8})$ and $O(t^{0.95}/\log t)$, respectively. Each canceled
+list has $p=O(1/\sqrt{\log t})$, giving the same $O(1/\log t)$ bound
+for the two reduced losses in (8.33). Neither the width averaging nor
+the summation over $t\mapsto t^{1.3}$ changes.
+\end{proof}
+
+\subsection{The random increment in the projection argument}
+\begin{proposition}\label{prop:volume}
+Under the hypotheses of Lemma~\ref{lem:volume} the rank-one variation
+of III, (8.39), holds on the quaternionic matrices supported in color $e$.
+For $D\succeq0$ the zero-background volume is the coefficient of
+$u_1\cdots u_n$ in
+$\det(I+\operatorname{diag}(u_i)D)^r$ with the determinant convention
+of III, (8.5).
+\end{proposition}
+\begin{proof}
+Use the waves to the probe in III, lines 47129--47393, with active
+color $e$ and triple the scalar amplitude prescribed there. For these
+waves write $p_j=q_e(P_j)^*$. In forming the finite layers refine by
+color and take the regular approximations separately within each open
+and closed component. The shrinking of the reversed full wave is by a
+common height factor and trimming of its time window, so that the shifts
+of the shrunk profile still have just one active color. Boundary errors
+can be made arbitrarily small at fixed $L$ by the same compact
+containment as in that argument.
+
+For the untrimmed profiles, when the probe disappears during an addition $W_i$, the gain in
+component $a$ on $i\to j$ at $z=(t,\gamma,c)$ is
+$1_{c=a}p_j s(z)$ before rescaling. Integrating against $W_i\,d\kappa$
+gives exactly
+\[
+ p_j q_a(W_i)=
+ \begin{cases}
+ p_j\Delta p_i^*,&a=e,\\
+ 0,&a\ne e .
+ \end{cases}
+\]
+The second equality in the inactive cases uses the full scalar part
+and the zero Haar mean of $\gamma$. The gain need not vanish on each
+individual layer. The width calculation (8.42) still gives the change
+in the energy at the fixed probe width, since the mass of
+$(\check P_j)_z$ is $\nu(P_j)$ and the comass is $R(z)\mu(P_j)$.
+By Proposition~\ref{prop:energy} that change is
+$r\Delta |p_i|^2+O(1/L)$. The diagonal normalization cancels $r$.
+
+Append all inactive real coordinates to the vector of increments
+in (8.43). The drift divided by the step size is
+$(\pm xx^*,0,0)+O(1/L)$, with the last two entries denoting the
+inactive off-diagonal arrays. For fixed $L$ choose the trimming and
+layer discretization to make each normalized drift error at most
+$1/L$. The list of increments divided by step size is then fixed
+and finite, with the same property for total amplitude. For $N$
+independent draws use step size $c_0/N$ along a segment of length
+parameter $c_0$. For each real coordinate of the centered cumulative
+sum, the probability of ever exceeding $1/L$ is at most
+$c_0^2 L^2\operatorname{Var}(X_L)/N$ by the maximal inequality,
+where $X_L$ is the normalized increment in that coordinate.
+Choose $N$ after $L$ and sum over the finitely many coordinates.
+Stop on crossing this tolerance, also requiring the maximum single
+step to be at most $1/L$ by the choice of $N$. Thus, apart from a
+probability tending to zero, the inactive sums stay $O(1/L)$ at
+every time. The total amplitude stays bounded, all added windows
+have lengths at least $L-o(1)$ and lie to the left of $-L$ in
+forward order. These are precisely the strengthened centering
+conditions in the lemma, also for the base at the intermediate probe
+times.
+
+Consequently the telescoping and lower and upper Fatou arguments of
+III, lines 47355--47393, apply to the ordinary quaternionic segment.
+The projection loss is uniformly bounded on compact positive-width
+segments by the lemma. The negative direction uses the same small
+diagonal shift before taking the limit. This gives (8.39). The order
+argument and three-variable estimate in Sections 8.12--8.13 now use
+only these centered limits, the deletion comparisons and translations
+of regular profiles. In the latter estimate use identity-color waves
+on the three ordered edges and the full label group for the averaging
+variable. The translated profiles need only the generic kernel rules
+and their masses there. The determinant recursion of Section 8.14
+is unchanged, since it is on the original quaternionic matrices.
+\end{proof}
+
+\subsection{Elimination with a background}
+
+The spread limit (III, (8.6)) also needs the argument beyond the
+positive cone. In the repeated pivot of III, Section 8.15, the
+empty-background case is first applied to the augmented matrix
+with enlarged positive diagonal on the original vertices. The
+internal block alone is positive semidefinite at the threshold
+$t=r/u$, so its kernel has limiting rank zero there. Choose the
+external waves first, fixing their actual widths. Then choose
+identity-color internal waves so the internal error is below
+$1/(n(1+|S|)\prod_i(1+w_i))$, as in III, lines 47921--47937.
+This order is available with the forward comasses tending to zero
+and the effective internal widths fixed. Separation into small
+regular cells, deletion by their total mass, and tensoring the
+internal error by the original factors use only the full kernel rules.
+Intersecting back with the original constraints gives (8.50) and
+hence the repeated pivot (8.49). The probe estimate in Section 8.16
+uses the large-width bounds above and the ordinary rank-one
+derivative in quaternionic directions. In particular its constants
+still depend only on $r$, the fixed energy constant and the indicated
+bounds on the support of the probe. Thus the limiting elimination
+argument of that section uses the same estimates for varying
+matrix size. Only the determinant identity itself was restricted
+to the positive cone.

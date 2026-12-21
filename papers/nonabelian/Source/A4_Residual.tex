@@ -1,0 +1,819 @@
+\input{preamble}
+\hypersetup{pdftitle={Paired quadratic twists and the full family of A4 Galois extensions}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Fm}{\mathbf F_2}
+\newcommand{\sg}{\sigma}
+\newcommand{\fct}{\mathfrak f}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\ind}{\mathbf 1}
+\renewcommand{\thetheorem}{\ifnum\value{section}=0 \Alph{theorem}\else\arabic{section}.\arabic{theorem}\fi}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+{\noindent\sffamily\LARGE\bfseries\color{ink} Paired quadratic twists in the full family\\[3pt]
+of $A_4$ Galois extensions\par}
+\vspace{5pt}
+{\noindent\sffamily\large\color{muted} Residual Selmer bounds in absolute discriminant order\par}
+\vspace{7pt}\hrule\vspace{10pt}
+
+Let $E/\Q$ have $\Gal(\Q(E[2])/\Q)=S_3$. Write $V=E[2]$.
+Give equal weight to the isomorphism classes of Galois extensions
+$L/\Q$ with group $A_4$ and $|\Disc L|\le X$. The discriminant
+here belongs to the degree-twelve field. Write
+$K=L^{V_4}$ and $F=L^{C_3}$, with any choice of subgroup of order three.
+For one of the three nonzero quadratic characters $\chi$ of $\Gal(L/K)$ put
+\[
+ d=\dim_{\Fm}\Sel_2(E^\chi/K),\qquad
+ m=\corank_{\Z_2}\Sel_{2^\infty}(E^\chi/K).
+\]
+Conjugation permutes the choices transitively, so both numbers depend
+only on $L$. Denote the $2$-primary Selmer corank of $E/J$ by $s_2(J)$.
+
+\begin{theorem}\label{thm:main}
+There is a limiting probability $P_0$ of even $d$, given by
+\eqref{eq:mixture} below. For every fixed $B\ge1$,
+\[
+ \limsup_{X\to\infty}\E\min(2^d,B)\le 4+P_0\le5.
+\]
+For the two minimal residual dimensions the proposed lower bounds are
+\[
+ \liminf_{X\to\infty}\Prob(d=0)\ge\frac{59}{252}P_0,
+ \qquad
+ \liminf_{X\to\infty}\Prob(d=1)\ge\frac23(1-P_0).
+\]
+The same assertions apply after fixing $K$, and after fixing the local
+profile of a uniformly chosen character at a finite set containing
+$2,\infty$, the bad primes and the primes ramified in $K$. In the latter
+case parity is deterministic. In either restriction $P_0$ denotes
+the corresponding conditional probability. The assertions with varying $K$ use
+the recent class-group estimate [WX, Theorem 1.5].
+\end{theorem}
+
+\begin{corollary}\label{cor:points}
+The lower density of simultaneous equalities
+\[
+ E(L)=E(K),\quad E(F)=E(\Q),\quad
+ s_2(L)=s_2(K),\quad s_2(F)=s_2(\Q)
+\]
+is at least $59P_0/252$. If $\dim\Sel_2(E/\Q)$ is even, then
+$P_0>0$. The rank gains over $K$ in $L$ and over $\Q$ in $F$
+are tight, as is $\rk E(L)$ itself. The upper density of $s_2(L)-s_2(K)\ge 3h$ is at most
+$\min(1,(3+P_0)/(2^h-1))$ for integers $h\ge1$.
+\end{corollary}
+
+\paragraph{Scope.}
+This is a proposed proof for independent review. It gives neither
+a bound on the untruncated first moment of $2^d$ nor a density-one
+statement about $m\le1$. It separates the contribution of the cubic
+subfield from that of the new representation. Counting quartic fields
+by $|\Disc F|$ gives a different problem when $K$ varies, as explained
+in \S\ref{sec:all}. The reduction to square-norm twists is also used
+by Keliher [K]. Our residual estimates use two ramified places at once.
+
+\section{The character family and its arithmetic meaning}
+
+Fix the cyclic cubic field $K$ and choose a generator $\sg$ of its
+Galois group. On an $\Fm[C_3]$-module let
+$e=1+\sg+\sg^2$ and $U^-=(1-e)U=\ker(e:U\to U)$.
+Here $e$ is the invariant projector. With trivial coefficients write
+\[
+ \A=H^1(K,\Fm)^-.
+\]
+By Kummer theory this is the group of square classes with square norm
+to $\Q$. Indeed the norm followed by restriction acts by $e$, and
+restriction from $\Q$ is injective. Each $0\ne\chi\in\A$ spans
+with its conjugates a plane on which $C_3$ acts transitively on
+nonzero vectors. Its common kernel cuts out $L$ with group
+$V_4\rtimes C_3=A_4$, by coprime splitting. Conversely the three
+characters attached to $L$ form one such orbit. Thus counting marked
+characters counts each field three times. All fields are understood
+inside a fixed algebraic closure, where each normal field represents
+one isomorphism class.
+
+The sum of the trivial representation and the three-dimensional
+irreducible representation of $A_4$ is the permutation representation
+on four letters. The latter irreducible representation is
+$\Ind_{V_4}^{A_4}\chi$ over $\Q$. The regular representation is the
+sum of the regular representation of $C_3$ inflated to $A_4$ and three
+copies of this irreducible. Applying these rational identities to
+restriction of scalars and clearing denominators gives isogenies.
+Shapiro's lemma for Kummer maps and isogeny invariance of corank give
+\begin{align*}
+ s_2(L)-s_2(K)&=3m,&s_2(F)-s_2(\Q)&=m,\\
+ \rk E(L)-\rk E(K)&=3\rk E^\chi(K),&
+ \rk E(F)-\rk E(\Q)&=\rk E^\chi(K).
+\end{align*}
+Since $S_3$ has no quotient $C_3$, the image on $V$ over $K$ is still
+$S_3$. In particular $E^\chi(K)[2]=0$, and $\rk E^\chi(K)\le m\le d$.
+The Cassels--Tate pairing on the finite quotient by the divisible
+subgroup gives $m\equiv d\pmod2$.
+
+For fixed $K$, only finitely many $L$ acquire torsion beyond $E(K)$.
+Indeed there are finitely many torsion points of degree at most twelve
+by Northcott. For each such new point the nontrivial intermediate
+field $K(P)/K$ has normal closure over $\Q$ equal to $L$, because
+no nontrivial proper subgroup of $V_4$ is normal in $A_4$.
+If the ranks agree, then $gP-P\in E(K)_{\rm tors}$ for $g\in V_4$
+outside these exceptions. Since $g^2=1$ and $E(K)[2]=0$, the difference
+is zero. Intersecting with $E(F)$ gives $E(F)=E(\Q)$. We pass from
+fixed $K$ to all $K$ at the end.
+
+\section{Local profiles and discriminants}\label{sec:profile}
+
+Let $S$ be a fixed set of rational places including
+$2,\infty$ and the primes dividing $N_E\Disc K$. Use $S_K$ for
+the places above it. For a finite set $R\supset S$ define
+\[
+ W_R=H^1(G_{K,R_K},\Fm)^-,\qquad
+ A_R=\left(\bigoplus_{v\in R_K}H^1(K_v,\Fm)\right)^-.
+\]
+Enlarge $S$ so that $W_S\to A_S$ is injective. This can be done by
+choosing a detecting outside prime for each nonzero element in the
+initial kernel, by Chebotarev, and adjoining the underlying rational
+primes. A class locally zero at the added places is unramified there,
+so injectivity persists for every larger $R$.
+
+At odd rational primes outside $S$ the singular data are the
+restrictions to tame inertia. At an inert prime the minus summand is
+zero. At a split prime $q$ it is the plane of triples of sum zero.
+A nonzero triple has two ones. We mark it by the unique omitted prime
+$\pp\mid q$, where inertia is zero. Write $n$ for the squarefree
+product of the rational primes so marked, and
+$\alpha\in A_S$ for the prescribed profile at $S$. Let
+$\langle\ ,\ \rangle_R$ be the sum of the local Tate pairings in
+$\Fm$, using $\mu_2=\Fm$, with the usual real-place convention.
+A tuple gives exactly one character, allowing the zero character, if
+\begin{equation}\label{eq:PT}
+   \sum_{q\mid n} u(\Fr_{\pp_q})=\langle\alpha,u\rangle_S
+                     \qquad (u\in W_S),
+\end{equation}
+and none otherwise. To see this, apply Poitou--Tate comparison from
+zero local conditions at $S_K$ and unramified conditions elsewhere to
+the structure relaxed at $S_K$ and at the primes over $n$. Take the
+minus summand, an exact operation. The projector is self-adjoint, so
+the smaller Selmer group vanishes there and its dual structure has
+group $W_S$. At $q$ the two ramified places test the sum of the
+corresponding two unramified Frobenius values. This is the value at
+the omitted place since $eu=0$. This proves \eqref{eq:PT}, including
+the unit and class-group restrictions. The same argument works over
+any $R\supset S$.
+
+In particular arbitrary outside singular data can be realized with
+local classes at $S_K$ free. The localization of $W_S$ in $A_S$
+is injective and $A_S$ has perfect pairing, so a suitable $\alpha$
+exists for every right hand functional. The same holds over $R$.
+Thus adding a split prime to $R$ increases $\dim W_R$ by exactly two.
+
+Write $D_K=|\Disc K|$, and let $a_q(\alpha_q)$ be the absolute
+norm of the part over $q$ of the conductor of the local character
+tuple, with $a_\infty=1$. Put $a(\alpha)=\prod_{q\in S}a_q(\alpha_q)$.
+Conductor--discriminant in the biquadratic extension and the
+discriminant in towers give
+\begin{equation}\label{eq:disc}
+ |\Disc L|=D_K^4(\Nm\fct_\chi)^3
+           =D_K^4a(\alpha)^3 n^6,
+ \qquad Y=X^{1/6}D_K^{-2/3}a(\alpha)^{-1/2}.
+\end{equation}
+The three conductors have equal absolute norm. At a marked prime
+the conductor of $\chi$ has norm $q^2$. We count $n\le Y$.
+
+\subsection{The support before and after the global constraint}
+
+Before imposing \eqref{eq:PT}, use the weight $w(n)=3^{\omega(n)}$
+on squarefree products of split primes outside $S$ and zero elsewhere.
+Given $n$, choose the omitted primes independently and uniformly.
+For $c_{K,S}>0$ one has
+\begin{equation}\label{eq:support}
+ \sum_{n\le Y}w(n)=c_{K,S}Y+O_{K,S}(Y^{\theta}),\qquad
+ \Prob(r\mid n)\ll_{K,S}3^{\omega(r)}/r
+\end{equation}
+for some $\theta<1$ and squarefree $r$. Indeed the Euler product
+$\prod_{q\notin S,\ q\ {\rm split}}(1+3q^{-s})$ is $\zeta_K(s)$
+times a product absolutely convergent for $\Re s>1/2$. The ratio is
+positive at one. Convolve with the usual ideal count for a fixed cubic
+field with error $O_K(Y^{2/3})$, taking $c_{K,S}$ to be the residue
+of the product. The divisibility bound follows by counting the cofactor.
+
+Put $T=\log\log Y$. For products $r$ of one or two eligible primes in
+$[\exp(T^{1/3}),Y^{\exp(-T^{1/3})}]$, counting the cofactor and
+excluding divisibility by those same primes gives
+$\Prob(r\mid n)=(1+o(1))3^{\omega(r)}/r$ uniformly.
+Chebotarev, partial summation and the first two moments therefore give
+$3\delta T+o_{\Prob}(T)$ prime divisors in a fixed Frobenius subset
+of split primes of rational prime density $\delta$. The two ends beyond
+this range contribute $o(T)$ in expectation by \eqref{eq:support}.
+The calculation also applies to a fixed subinterval in the variable
+$\log\log q/T$, with leading coefficient multiplied by its length
+inside $[0,1]$.
+
+For $0\ne u\in W_S$, a positive density of split primes have
+a nonzero triple of values of $u$. Apply Chebotarev to the normal
+closure of its recording field, using an element over $K$ with
+$u$-value one. The triple then contains two ones. At these primes
+the Fourier coefficient for $u$ of the uniform mark has value $-1/3$.
+Thus the conditional law of the sum in \eqref{eq:PT} given $n$
+tends to uniform on $W_S^\vee$ in mean total variation, by finite
+Fourier inversion. Each profile has success probability
+$|W_S|^{-1}+o(1)$. All events of probability $o(1)$ before imposing
+the constraint retain that bound, and the support law changes by
+$o(1)$ in total variation. Deleting the trivial character has
+negligible cost. It follows that the count at $K$ with a uniformly
+chosen mark on each field, weighted by $1/3$ per character, has
+leading coefficient
+\begin{equation}\label{eq:weight}
+ C_{K,\alpha}=\frac{c_{K,S}}{3|W_S|}D_K^{-2/3}a(\alpha)^{-1/2}
+ \qquad\text{at scale }X^{1/6}.
+\end{equation}
+In particular the limiting local law at $K$ is a product, with weights
+proportional to $a_q^{-1/2}$ at each rational place.
+Marginalization removes any auxiliary enlargement of $S$.
+
+\section{Parity and the two local changes}\label{sec:local}
+
+For $v$ of $K$ let $L_v(\psi)$ be the Kummer subspace in
+$H^1(K_v,V)$ of the ordinary quadratic twist by the local character
+$\psi$. Write $h_v(\psi)=\dim L_v(0)/(L_v(0)\cap L_v(\psi))$.
+We use the common Tate quadratic forms for quadratic twists and
+the comparison formula of [KMR, Theorem 3.9, Lemmas 5.2--5.5 and
+Propositions 5.8--5.9]. All these subspaces are maximal totally
+singular for the same local quadratic form, and global classes
+satisfy quadratic reciprocity for the sum of the forms.
+
+At a good odd place the unramified characters give the unramified
+subspace. Each ramified character gives a complementary subspace,
+since the norm image in a ramified quadratic extension is $2E(K_v)$
+by reduction and divisibility on the formal group. At $q\mid n$
+all three places have the same width
+$w_q=\dim V^{\Fr_q}$, the dimension of that unramified subspace.
+At width zero no local cohomology remains. At width one there is
+only one totally singular line transverse to the unramified line.
+At width two the two ramified characters give the two distinct
+transverse totally singular planes by [KMR, Proposition 5.8].
+Consequently
+\begin{equation}\label{eq:parity}
+ d\equiv j(K,\alpha):=
+ \dim\Sel_2(E/\Q)+\sum_{v\in S_K}h_v(\alpha_v)\pmod2.
+\end{equation}
+Indeed the two ramified places at $q$ together contribute $2w_q$.
+Descent identifies $\Sel_2(E/K)^{C_3}$ with $\Sel_2(E/\Q)$ by
+restriction and corestriction, locally as well. Its complement has
+even dimension because the nontrivial irreducible $\Fm[C_3]$-module
+has dimension two.
+
+We will also replace some pairs of local conditions by unramified
+conditions while retaining the others. Such interim systems still
+have parity \eqref{eq:parity}. For a new pair, write $U$ for the sum
+of the two unramified spaces and $L'$ for the sum of the transverse
+spaces. The image $W$ of the relaxed global group in the two local
+spaces is maximal totally singular. Indeed quadratic reciprocity gives
+total singularity, and Poitou--Tate applied to the strict and relaxed
+structures gives $W=W^\perp$ for the polar pairing. Put
+$\ell=\dim(W\cap U)$, the rank of localization of the old Selmer
+group. If its dimension changes from $r$ to $r'$, then
+\begin{equation}\label{eq:step}
+ r'-r=\dim(W\cap L')-\ell\le 2w_q-2\ell.
+\end{equation}
+Subtract the common strict kernel and use $U\cap L'=0$.
+The variables $r,r'$ always refer to dimensions over $\Fm$.
+
+\section{Sampling prime ideals with prescribed local data}\label{sec:sample}
+
+Write $n_i$ for the number of factors of $n$ of width $i$.
+The fields $K$ and $\Q(E[2])$ are disjoint. Widths $0,1,2$ correspond
+to three-cycles, transpositions and the identity. Hence
+\[
+ (n_0,n_1,n_2)/T\longrightarrow (1/3,1/2,1/6)
+                      \quad\text{in probability}.
+\]
+Fix $\gamma=1/20$. Partition the range from
+$\exp((\log Y)^\gamma)$ to $Y^{1/4}$ into intervals of ratio
+$1+(\log Y)^{-2}$, discarding a last incomplete interval from the
+partition. Select all $k$ positions of width one in the full intervals.
+Then $k/T\to 19/40$ in probability. When required, also select the
+first width-two position $q_*$ and the first width-zero position $q_0$
+in these intervals. There are $\gg T$ positions of each of these types
+with probability tending to one. The width-zero position will provide
+the unramified parts of the two local characters at $q_*$.
+
+Discard the events $\omega(n)>T^2$, two factors in one interval,
+or a product above $Y$ after rounding each interval factor upward to
+its interval endpoint. These cost $o(1)$. For the collision sum use
+\eqref{eq:support} and sum reciprocals of the other integers in the
+same interval, giving $O_{K,S}(T((\log Y)^{-2}+\exp(- (\log Y)^\gamma)))$.
+For rounding compare the count at $Y$ and
+$Y/(1+(\log Y)^{-2})^{T^2}$. The first loss follows by the first
+moment. Work on the retained mass, charging losses in the original law.
+
+Record the occupied intervals and widths, and expose the unselected
+marked primes. Let $R$ consist of $S$ and those unselected rational
+primes. At every selected position record the individual vector
+\[
+ \lambda_R(\pp):W_R\longrightarrow\Fm,\qquad
+                  u\longmapsto u(\Fr_{\pp})
+\]
+for the omitted prime. This decides \eqref{eq:PT}. It also fixes the
+local characters at all places above $R$. Indeed changing a position
+without changing its vector admits a difference character with zero
+localization at $R_K$, by \eqref{eq:PT} for $R$. Uniqueness at $S$
+identifies this character with the actual difference. Thus after
+recording the data, the selected prime ideals are independent and
+uniform in their intervals among degree-one primes with the specified
+width and vector. This follows directly by counting tuples. The
+rounding cut makes the product condition automatic. At width one the
+remaining unramified parts of the local characters have no effect
+on the Selmer conditions.
+
+\begin{lemma}\label{lem:sampling}
+Expose the selected positions successively, with $q_*,q_0$ last in
+that order when used. Let $P$ be the product of the unselected and
+already exposed rational primes outside $S$. For any fixed $D$ let
+$M/K$ be a history-dependent Galois extension of degree at most $D$
+containing $K(E[2])$, unramified outside $S_K$ and the places over $P$.
+Let $\mathcal R/K$ record all characters in $W_R$.
+Except on histories of total probability $o(1)$ over the draws, a
+bounded class function of the next Frobenius in $M/K$, of modulus
+at most one, has expectation within $o(T^{-2})$ of the uniform group
+average on $\Gal(M\mathcal R/K)$ conditional on the specified width
+and vector.
+\end{lemma}
+
+\begin{proof}
+For clarity we give the exceptional-field argument at two.
+Each Fourier term in the indicator of the prescribed vector uses
+only $M$ and the quadratic extension recording one $u\in W_R$.
+Its degree over $K$ is at most $2D$. Write $D_*=6D$, and choose
+$0<\epsilon<1/(12D_*)$. For an $\epsilon$-bad Galois extension $U/K$
+of relative degree at most $2D$ in [LOS], let $r_U$ be the product of
+rational primes outside $S$ below its ramification. The local different
+bound gives $\Delta_U=|\Disc U|\ll_{K,S,D}r_U^{D_*}$.
+Choose $Y_0\to\infty$ slowly enough that
+\[
+ (\log(3Y_0))^2=o((\log Y)^\gamma),\qquad
+ 1-\beta(U)\ge \frac{1}{40(\log Y)^{\gamma/2}}
+ \quad (\Delta_U<Y_0,\ U\in X_{\rm exc}(K)).
+\]
+Here the exceptional set and zeros are those of [LOS, Theorem 6.7].
+Such a choice follows from finiteness at fixed discriminant and the
+strict gap of each fixed zero from one. This allows varying quadratic
+subfields and is ineffective.
+
+Before each draw stop if any bad $U$ as above has $\Delta_U\ge Y_0$
+and $r_U\mid P$. A stop at any stage implies $r_U\mid n$ in the
+completed sample. By \eqref{eq:support} and [LOS, Theorem 1.9], the
+probability cost for $Z\le\Delta_U<2Z$ is
+$O(Z^{\epsilon-1/(2D_*)+o(1)})$, using $3^{\omega(r)}\ll r^{1/2}$.
+The dyadic sum is $o(1)$. This excludes histories just before a draw
+without imposing future success as a conditioning event.
+
+At an interval endpoint $H$, every field used in a Fourier term has
+absolute discriminant $\ll_{K,S,D} Y^{D_*}$. Thus $H$ exceeds the
+fixed power of the log discriminant required in [LOS, Theorem 6.7].
+On surviving histories every bad subfield has discriminant below
+$Y_0$, so the other two hypotheses follow from the displayed choice.
+Apply that theorem at both endpoints to each conjugacy class and
+subtract. The number of prime ideals in the interval is
+$\asymp H/((\log Y)^2\log H)$ by the fixed-field prime ideal theorem.
+Higher-degree primes cost $O_K(\sqrt H)$, and omission of places
+over $S$ and $P$ costs $O_{K,S}(1+T^2)$. Dividing by the interval
+count gives absolute error $O(\exp(-c(\log Y)^{\gamma/2}))$ with
+$c>0$ for each Fourier term, including the width test.
+The absolute Fourier coefficients of a point indicator sum to one.
+A feasible cell has group probability at least
+$(D2^{\dim W_R})^{-1}$, since the observed width and vector are
+realized over $K(E[2])\mathcal R$ and a witnessing element lifts.
+As $\dim W_R\le\dim W_S+2T^2$, division leaves $o(T^{-2})$ error.
+\end{proof}
+
+\subsection{Non-invariance and evaluation of old classes}
+
+For each interim Selmer group $H\subset H^1(K,V)$ in which only
+pairs of ramified conditions have been installed outside $S_K$,
+a $C_3$-stable subspace is contained in
+$H^1(G_{K,S_K},V)$. In fact at each split prime there is at least
+one unramified condition. Conjugating forces all three inertia
+restrictions to vanish on that subspace. At an installed pair the
+classes must therefore localize to zero at both ramified places.
+
+With probability tending to one the unselected width-two factors
+alone exclude every nonzero element of this fixed finite space from
+such a subspace. To verify this, restriction to $G_{K(E[2])}$ is
+injective on $H^1(K,V)$ since $H^1(S_3,V)=0$. The latter vanishing
+follows by the normal subgroup of order three, of odd order and
+without fixed vectors. For a nonzero class, Chebotarev in the
+normal closure over $\Q$ of its recording field gives a positive
+density of primes split completely in $K(E[2])$ where some
+localization is nonzero. At each such divisor the two selected
+ramified places hit a nonzero value with probability at least $2/3$
+before imposing \eqref{eq:PT}. The number of such divisors tends to
+infinity in probability. Removing at most one width-two divisor is
+harmless, as is conditioning on \eqref{eq:PT} of positive limiting
+probability. Take the union over the fixed finite space.
+This exclusion depends only on the unselected data and will be imposed
+at the start. In particular, for every interim group $H$,
+\begin{equation}\label{eq:nostable}
+ H\cap H^1(K,V)^{C_3}=0,\qquad
+ 0\ne H_0\subseteq H\ \Longrightarrow\ H_0\ne\sg H_0 .
+\end{equation}
+
+At the next omitted prime $\pp$, the two localizations of a class
+$c\in H$ at the ramified places may be read at $\pp$ on $\sg c$
+and $\sg^2 c$, transporting by the action on $V$. For $b$ independent
+classes of $H^1(K,V)$ in the span of these conjugates, with $b$
+bounded, the group model of Lemma~\ref{lem:sampling} gives independent
+uniform vectors in $V/(\Fr_{\pp}-1)V$ after fixing the linear
+Frobenius. Only invariant tests such as ranks and vanishing will
+be used. To prove the assertion, record cocycles and the linear action
+in a Galois field $M/K$ of degree at most $6\cdot4^b$. These cocycles
+are unramified at unexposed primes, since the action and the interim
+conditions are unramified there. Their joint restriction to
+$G_{K(E[2])}$ fills $V^b$. Indeed it is an $S_3$-submodule, and a
+proper submodule would be killed by a nonzero combination of the
+coordinates, by simplicity and $\End_{S_3}V=\Fm$. This would violate
+injectivity of restriction. For a lift $g\in G_K$ of a three-cycle and
+$z\in G_{K(E[2])}$ the translations on $[g,z]$ equal those on $z$
+multiplied by the invertible operator $g-1$ on $V$. This commutator
+fixes the abelian field $\mathcal R$. Thus conditioning on the
+readings and linear action retains the full translation space.
+Dependent lists are evaluated by linearity in the coinvariants, where
+coboundaries vanish. These tests are invariant under conjugation in
+$G_K$, which transports both the vectors and the quotient.
+
+\section{The residual estimate}\label{sec:drift}
+
+Install the prescribed conditions at $S_K$ and the unselected
+positions. Start with unramified conditions at all selected positions.
+Expose the $k$ width-one positions in interval order and at each step
+install the two ramified conditions. Let $r_i$ be the interim
+dimension after $i$ steps. By taking singular restrictions and then
+bounding the unramified kernel by $\dim H^1(G_{K,S_K},V)$,
+\[
+ r_0\le O_{K,E,S}(1)+2(n_1-k)+4n_2\le 8k/5
+\]
+outside a set of vanishing probability. Indeed the limiting ratio
+of the nonconstant bound to $k$ is $86/57<8/5$.
+The two extra positions $q_*,q_0$ may be reserved or omitted from
+the experiment. In the latter case all width-two and width-zero
+positions are unselected and installed at the start.
+
+Fix an integer $b\ge 8$. For the old group $H$ of dimension $r=r_i$,
+choose from the history a subspace $H_0$ of dimension $s=\min(r,b)$.
+The two rows of
+localization on $H_0$ form a map to $\Fm^2$. Each of its three
+nonzero row combinations is uniformly distributed as a functional
+on $H_0$ in the group model. For the sum of the rows this uses
+injectivity of $\sg+\sg^2$ on $H_0$ by \eqref{eq:nostable}.
+Write $p_j$ for the probability of rank $j$ on $H_0$. Counting
+annihilating nonzero row combinations gives
+\[
+ 3p_0+p_1=3\cdot 2^{-s},\qquad
+ p_0=2^{-\dim(\sg H_0+\sg^2 H_0)}.
+\]
+Indeed rank zero requires the single uniform evaluation functional
+to vanish on the whole sum. For $s>0$ the two summands are distinct
+by \eqref{eq:nostable}, so $p_0\le 2^{-s-1}$. For $s=0$ we have $p_0=1$.
+These identities concern the finite group model.
+The actual rank probabilities have additive errors $o(T^{-2})$
+on surviving histories by Lemma~\ref{lem:sampling}, using a basis
+of $\sg H_0+\sg^2 H_0$ of size at most $2b$.
+
+Put $a=3$ on odd profiles, where $s>0$ at every step, and $a=15/4$
+on even profiles. Since actual localization rank on $H$ is at least
+the rank on $H_0$, \eqref{eq:step} gives
+\begin{align*}
+ 2^{-r}\E(2^{r_{i+1}}\mid\text{history})
+ &\le \tfrac14+\tfrac34p_1+\tfrac{15}4p_0+o(T^{-2})\\
+ &=\tfrac14+\tfrac94\,2^{-s}+\tfrac32p_0+o(T^{-2})\\
+ &\le \tfrac14+a\,2^{-s}+o(T^{-2}).
+\end{align*}
+At a stop assign zero weight, retaining the original transition
+bound without conditioning on future survival. Since
+$2^{r-s}\le 1+2^{r-b}$, the killed expectation obeys an affine
+recursion with slope $\rho_b=1/4+a\,2^{-b}+o(T^{-2})$ and additive term $a$.
+Since $2^{8/5}\rho_b<1$ for large $Y$, iteration conditional on
+the retained starting data makes the initial term negligible.
+For precision one may require $k\ge T/3$ at the initial cut.
+Taking $Y\to\infty$ and then $b\to\infty$, and charging every
+discard or stop at cost at most $B$ in a truncated test, gives
+\begin{equation}\label{eq:moment}
+ \limsup_{Y\to\infty}\E\min(2^{r_k},B)\le \frac{4a}{3}
+                         \qquad(B\ge1\text{ fixed}).
+\end{equation}
+Without the two reserved positions $r_k=d$. On odd profiles the
+bound is four, so taking $B=8$ gives $\liminf\Prob(d=1)\ge 2/3$.
+On even profiles the bound is five. With the two positions reserved,
+$r_k$ is still even, and $B=64$ gives
+\begin{equation}\label{eq:small}
+ \liminf\Prob(r_k\le 4)\ge (64-5)/(64-1)=59/63.
+\end{equation}
+
+\section{A final pair at width two}\label{sec:final}
+
+Assume the parity is even and use the two reserved positions.
+Expose $q_*$ and its mark, then $q_0$ and its mark, retaining
+the earlier individual readings throughout.
+
+\begin{lemma}\label{lem:bits}
+After the first of these two draws, the two local Kummer planes at
+the ramified places over $q_*$ are independently uniform among the
+two possibilities at each place, up to $o(1)$ total variation on
+surviving histories.
+\end{lemma}
+\begin{proof}
+Use $R'=R\cup\{q_*\}$ and extend a basis of $W_R$ to a basis of
+$W_{R'}$ by $u_1,u_2$. The quotient has dimension two by
+\S\ref{sec:profile}. The two extra evaluations at the omitted prime
+over $q_0$ are uniform conditional on width zero and the old vector
+in the group model. Indeed the elementary abelian extension
+recording $W_{R'}$ is disjoint over $K$ from $K(E[2])$. The latter's
+only possible nontrivial elementary abelian quotient is its sign
+character, which is invariant under $C_3$ and hence absent from
+$W_{R'}$. Apply Lemma~\ref{lem:sampling} with $M$ recording the two
+extra characters and $V$. Its ramification is allowed because
+$q_*$ has just been exposed.
+
+Take differences between choices at $q_0$ with the same old vector.
+Their character differences vanish at $R_K$ and are unramified
+at $q_*$. By the pairing formula \eqref{eq:PT} with $R'$ the two
+extra evaluations of the differences are precisely the pairings
+of these unramified classes over $q_*$ with $u_1,u_2$. Their
+singular restrictions form a basis of the plane of sum-zero triples,
+which pairs perfectly with the unramified plane of sum-zero triples.
+Thus the actual change is an invertible linear function of the two
+new bits. Projecting the unramified triple to the two ramified places
+is an isomorphism. The two choices at each such place yield distinct
+Kummer planes by \S\ref{sec:local}. At $q_0$ the full local
+cohomology is zero, and at the width-one positions the unramified
+parts have no effect. This proves the claimed conditional law.
+\end{proof}
+
+We now estimate the probability of killing the remaining group
+without assuming independence of conjugate Selmer classes.
+At $q_*$ identify the sum of the local quadratic spaces with
+$U\oplus U^\vee$ with form $(u,x)\mapsto x(u)$, using one choice
+of the transverse planes as $U^\vee$. Here $U=U_1\oplus U_2$
+is the unramified space with $\dim U_i=2$. Let $W$ be the relaxed
+image, $D=W\cap U$ and $B'=D^\perp\subset U^\vee$ its annihilator.
+The projection of $W$ onto $U^\vee$ is $B'$, and modulo $D$ its
+graph is an alternating form on $B'$ since $W$ is totally singular.
+By Lemma~\ref{lem:bits} the two local choices change this form by
+\[
+              (z_1J_1+z_2J_2)|_{B'},\qquad z_i\in\Fm,
+\]
+where $J_i$ is the nonzero alternating form on $U_i^\vee$,
+extended by zero, and the bits are independent and fair up to
+the stated error. The dimension of the intersection with the
+chosen transverse space is the nullity of the resulting form.
+If the old localization is injective, this is also the new global
+dimension, by vanishing of the strict kernel.
+
+If $r_k=0$, then $B'=U^\vee$. The Pfaffian of the resulting
+four-dimensional alternating form is a polynomial of the form
+$z_1z_2+a z_1+b z_2+c$, in bases with $J_i$ standard. It cannot
+vanish on all four pairs. Hence the probability of dimension
+zero is at least $1/4-o(1)$.
+
+Suppose $r_k=2$, and let $H$ be this two-dimensional old group.
+The two localizations are the evaluations at the omitted prime
+of $\sg H$ and $\sg^2H$, transported as above. These planes have
+intersection dimension zero or one by \eqref{eq:nostable}.
+Since Frobenius acts trivially on $V$, the joint model is a
+uniform linear map from their sum to $V$. For disjoint planes,
+at least one restriction is invertible with probability
+$1-(5/8)^2=39/64$. For a common line the probability is
+$(3/4)(1-1/4)=9/16$, by testing that line first and then the two
+independent remaining vectors. This is a bounded-degree test in
+Lemma~\ref{lem:sampling}. If one restriction is invertible, the
+localization is injective and one projection of $D$ onto $U_i$
+is an isomorphism. The projection of $B'$ onto the other dual
+factor is then an isomorphism. On the plane $B'$ at least one
+$J_i$ therefore restricts nontrivially. The form becomes nonsingular
+with probability $1/2-o(1)$. This gives a lower bound $9/32-o(1)$
+when $r_k=2$.
+
+Finally suppose $r_k=4$. In the group model choose coordinates on
+$V$ after transporting both localizations to the omitted prime.
+The two coordinates of the uniform map $\sg H+\sg^2H\to V$
+give independent pairs of rows in $H^\vee$, one pair for each
+coordinate. Within a pair each nonzero combination is uniform by
+\eqref{eq:nostable}. Consider the images of a pair modulo a fixed
+subspace of codimension $t$ in $H^\vee$. The probability $p$ that
+both images vanish is at least $2^{-2t}$, since this imposes at most
+$2t$ linear equations on a uniform functional. Counting vanishing
+nonzero combinations as before, the probability of rank two in this
+quotient is $1-3\cdot 2^{-t}+2p$. Use $t=4$ for the first pair, then
+condition on its rank being two and quotient by its span for the
+second pair. Thus the probability of full localization rank is at least
+\[
+ (1-3/16+2/256)(1-3/4+2/16)=315/1024>1/4.
+\]
+Only the full rank event needs to be transferred by
+Lemma~\ref{lem:sampling}. It is invariant under change of coordinates
+and uses at most eight classes. On this event \eqref{eq:step} forces
+$d=0$ for either choice at each ramified place.
+
+Integrate the two successive conditional estimates, subtracting the
+$o(1)$ probability of a stop at either draw. All three lower bounds are
+at least $1/4-o(1)$. Equation~\eqref{eq:small} now gives
+$\liminf\Prob(d=0)\ge 59/252$ on every even profile.
+
+\section{Summing over all cubic subfields}\label{sec:all}
+
+Put $C_K=\sum_{\alpha\in A_S}C_{K,\alpha}$, with $S$ chosen
+separately for each $K$. The sum is independent of the enlargement.
+For the passage to all $K$ we need a summable bound uniform in the
+field. Here we use [WX, Theorem 1.5] in the precise form
+\begin{equation}\label{eq:WX}
+ \sum_{K\ {\rm cyclic\ cubic},\ D_K\le Z}|\Cl(K)[2]|\ll Z^{1/2}.
+\end{equation}
+We give the remaining uniformity argument, since a bound involving
+a growing power of $\log X$ would be insufficient for this limit.
+
+Write $D_K=f^2$, where $f$ is the conductor of a primitive cubic
+Dirichlet character $\xi$ defining $K$. The number $I_K(Y)$ of
+integral ideals of norm at most $Y$ satisfies
+\[
+ I_K(Y)\ll Y\log^2(2f)
+\]
+with an absolute constant. Indeed $\zeta_K=\zeta L(\xi)L(\bar\xi)$
+gives $I_K(Y)=\sum_{abc\le Y}\xi(b)\bar\xi(c)$.
+The inner sum over $bc\le u$ is $O(f\sqrt u)$ by the hyperbola
+method and the bound $\min(v,f)$ on a character sum up to $v$.
+For the subtracted square use
+$\min(\sqrt u,f)^2\le f\sqrt u$. Summing this estimate over
+$a\le Y/f^2$ gives $O(Y)$. For $a>Y/f^2$, both $b,c\le f^2$,
+and taking absolute values gives at most
+$Y(\sum_{b\le f^2}1/b)^2$.
+
+For this upper bound only, allow all split odd primes, including
+all good or bad primes regardless of $S$. At an odd rational prime
+with only one place above it, the valuation parity of a square-norm
+class is zero, since the residue degree is odd. At a split prime
+it is zero or has the familiar pair of ones. The omitted primes
+therefore give a squarefree ideal of norm
+$n\le X^{1/6}D_K^{-2/3}$ by the odd conductor contribution.
+There are at most eight choices of valuation parities over two.
+For each full vector of valuation parities the number of square
+classes is bounded by
+$|\OO_K^\times/\OO_K^{\times2}|\,|\Cl(K)[2]|=8|\Cl(K)[2]|$. Indeed a difference with even valuations has principal ideal the square
+of an ideal, whose class is killed by two, and the remaining
+ambiguity is a unit modulo squares. Thus the field count $N_K(X)$
+satisfies
+\begin{equation}\label{eq:major}
+ X^{-1/6}N_K(X)\ll D_K^{-2/3}\log^2(2D_K)|\Cl(K)[2]|.
+\end{equation}
+By \eqref{eq:WX}, the sum of this majorant over $D_K>Z$ is
+$O(Z^{-1/6}\log^2(2Z))$. No uniformity in $K$ of the conditional
+Chebotarev argument is needed.
+
+We obtain $\sum_K N_K(X)\sim C X^{1/6}$ and
+\begin{equation}\label{eq:mixture}
+ C=\sum_K C_K\in(0,\infty),\qquad
+ P_0=\frac{1}{C}\sum_K\sum_{\alpha:\ j(K,\alpha)\ {\rm even}}
+                                            C_{K,\alpha}.
+\end{equation}
+First restrict to finitely many $K$, take the fixed-profile limits
+or one-sided bounds, then remove the restriction by \eqref{eq:major}.
+For a truncated expectation the discarded mass costs at most $B$
+times its probability. The two bounds in \eqref{eq:moment} combine
+to give $5P_0+4(1-P_0)=4+P_0$. This proves Theorem~\ref{thm:main}. For
+Corollary~\ref{cor:points}, take $B=2^h$ and use
+$\min(2^d,2^h)\ge1+(2^h-1)\ind_{d\ge h}$. Torsion exceptions
+disappear by the same finite-field truncation. The same truncation makes
+$\rk E(K)$ tight. Adding the tight rank gain gives tightness of
+$\rk E(L)$. The zero profile
+has positive mass at every $K$ and parity $\dim\Sel_2(E/\Q)$.
+In fact if this parity is even then
+\[
+ P_0\ge\frac{1}{64\cdot16^{\#\{q\mid N_E:\ q\ {\rm odd}\}}}.
+\]
+To see this, require trivial local characters at two and at the odd
+bad primes. The dyadic minus space has dimension at most six because the full
+local square-class dimension is $3+2g$ with $g\le3$ places and
+the invariant dimension is three. At an odd split prime the minus
+dimension is four, and at an odd nonsplit prime it is zero by
+odd-degree descent and local square-class dimension two. The trivial
+local weight is one and all weights are at most one. At infinity
+the number of sign changes is even, so their parity contribution
+is zero, and auxiliary odd good places likewise contribute evenly.
+
+\paragraph{Other orderings.}
+The conductor--discriminant formula for the permutation representation
+on four letters gives $|\Disc F|=D_K\Nm\fct_\chi$, by induction of
+the character $\chi$. For a fixed $K$ this gives exactly the same
+ordering since $|\Disc L|=D_K|\Disc F|^3$. When $K$ varies the
+power of $D_K$ in the corresponding majorant becomes $-1/2$,
+and the fixed-field truncation is no longer justified. Indeed
+[WX, Theorem 1.1] gives scale $X^{1/2}\log X$ for the quartic
+ordering. We assert no transfer to that ordering.
+
+\section{An explicit parity calculation}
+
+Suppose $E$ is semistable with good reduction at two. Then at fixed
+$K$ the limiting probability of even $d$ is
+\begin{equation}\label{eq:semistable}
+ P_0(K)=\frac12\left(1+(-1)^{\dim\Sel_2(E/\Q)}
+  \prod_{q\mid N_E,\ q\ {\rm split\ in}\ K}\frac{q}{q+3}\right).
+\end{equation}
+Indeed, at good places including dyadic places, Kramer--Tunnell
+[DD, Theorem 1.5] in the base-change formulation [CI, (\(\star\))]
+and [KMR, Lemma 5.5] give
+$(-1)^{h_v(\psi)}=(-1)^{\psi(\Delta_E)}$,
+where $\psi$ is additive and evaluated by local reciprocity.
+The local root number over the quadratic field is $+1$ by good
+reduction. The product of these discriminant evaluations over a
+rational place is one by the square-norm condition and compatibility
+of local reciprocity with corestriction. The infinite places contribute
+evenly. At a nonsplit odd bad prime the local profile is forced to
+be trivial.
+
+At a split odd bad prime there are sixteen triples of quadratic
+characters of $\Q_q$ of sum zero. Four consist of unramified
+characters and have weight one. The other twelve have two ramified
+coordinates and weight $1/q$ each. A triple with a zero coordinate
+contributes evenly, since its other entries agree. The six triples
+of distinct nonzero characters each contribute oddly. Indeed, after
+the discriminant evaluations cancel, the product of the three
+base-change root numbers is $-1$. Split multiplicative reduction
+stays split in all three extensions. Nonsplit multiplicative
+reduction becomes split in the unramified quadratic extension and
+stays nonsplit in the two ramified ones. The odd probability at $q$
+is therefore $6/(4q+12)$, giving \eqref{eq:semistable} by independence.
+
+For example take the modular curve
+$E=X_1(11)\colon y^2+y=x^3-x^2$.
+Its discriminant is $-11$ and $c_4=16$. Its reduction at $11$
+is split multiplicative since $-c_6=152$ is a square modulo $11$.
+The cubic $4x^3-4x^2+1$ is irreducible by the rational root test
+and has discriminant $-176$, giving the required $S_3$ image.
+The global root number is positive and $j(E)$ is nonintegral,
+so [DD, Theorem 1.7] and Cassels--Tate give even rational
+$2$-Selmer dimension. Hence $P_0(K)=1$ when $11$ does not split
+and $P_0(K)=25/28$ otherwise. In particular the proposed simultaneous
+stability lower bound in Corollary~\ref{cor:points} is at least
+\[
+               \frac{59}{252}\cdot\frac{25}{28}
+                  =\frac{1475}{7056}>20.90\%.
+\]
+Mazur's torsion theorem excludes any noncuspidal rational point on
+$X_1(11)$. Thus at least this lower proportion of the quartic
+subfields $F$, ordered by their Galois closure discriminants, admit
+no elliptic curve over $F$ with an $F$-point of exact order eleven.
+For the modular interpretation see [KN, \S2].
+
+\section{What a higher-layer argument would need}
+
+The residual bound allows one to work with a bounded number of
+classes at any fixed precision. The absence of stable subspaces
+in \eqref{eq:nostable} holds also for the final Selmer group by
+the same detecting-prime argument. For such a group $H$ the map
+\[
+ \bigwedge^2 H\longrightarrow\bigwedge^2 H^1(K,V),
+                  \qquad w\longmapsto w+\sg w
+\]
+is injective. An invariant nonzero $w$ would have a nonzero
+$C_3$-stable contraction image inside $H$. This elementary observation
+explains why paired evaluations may still allow variation of
+alternating forms, even when the three conjugate Selmer spaces
+do not form a direct sum. Establishing such variation at each
+higher level would require compatible local complexes, control of
+the real places at two, and an arithmetic comparison of the
+resulting connecting maps. No such assertion is used above.
+
+\clearpage
+\subsection*{References}
+\small
+\begin{description}[style=multiline,leftmargin=4.4em,font=\sffamily\bfseries\color{accent}]
+\item[{[CI]}] K. \v Cesnavi\v cius and N. Imai,
+\link{https://arxiv.org/abs/1504.02546}{The remaining cases of
+the Kramer--Tunnell conjecture}, \S1.1.
+\item[{[DD]}] T. and V. Dokchitser,
+\link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of
+ranks of elliptic curves}, Theorems 1.5 and 1.7.
+\item[{[KN]}] S. Kamienny and F. Najman,
+\link{https://arxiv.org/abs/1103.5906}{Torsion groups of elliptic
+curves over quadratic fields}, \S2.
+\item[{[K]}] D. Keliher,
+\link{https://arxiv.org/abs/2208.09497}{Rank growth of elliptic
+curves in $S_4$- and $A_4$-quartic extensions of the rationals},
+Pacific J. Math. 331 (2024), especially \S\S2, 4--5.
+\item[{[KMR]}] Z. Klagsbrun, B. Mazur and K. Rubin,
+\link{https://arxiv.org/abs/1111.2321}{Disparity in Selmer ranks of
+quadratic twists of elliptic curves}, Ann. of Math. 178 (2013),
+287--320, \S\S3--5.
+\item[{[LOS]}] R. J. Lemke Oliver and A. Smith,
+\link{https://arxiv.org/abs/2405.08383}{Faithful Artin induction and
+the Chebotarev density theorem}, Theorems 1.9 and 6.7.
+\item[{[Mil]}] J. S. Milne,
+\link{https://www.jmilne.org/math/Books/ADTnot.pdf}{Arithmetic Duality
+Theorems}, Chapter I, \S4, for global comparison and duality.
+\item[{[WX]}] X. Wang and S. Y. Xiao,
+\link{https://arxiv.org/abs/2610.26510v2}{The density of discriminants
+of $A_4$-quartic fields}, preprint, version 2, 4 November 2026,
+Theorems 1.1 and 1.5.
+\end{description}
+\end{document}

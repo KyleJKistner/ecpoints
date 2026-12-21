@@ -1,0 +1,266 @@
+\section{Separating the characters}
+\label{sec:imc}
+
+This section gives a criterion for the central-value problem that is
+independent of any geometric comparison. We use only the symmetrized
+comparison from the previous section, in addition to the indicated
+theorems of Wan, Kato and ordinary control. It is useful to prove the
+implication with a weaker numerical premise.
+
+\subsection{One total degree suffices}
+
+Retain the non-CM curve $E$, the CM extension $M/F$ abelian over
+$\mathbb Q$, and the prime $p$ of the previous section. Let
+$\mathcal O$ be the integers of a finite extension $B/\mathbb Q_p$
+containing the required coefficients. Put
+\[
+ \Delta=\operatorname{Gal}(M/\mathbb Q),\quad
+ \Gamma=\operatorname{Gal}(\mathbb Q_\infty/\mathbb Q),\quad
+ R=\mathcal O[[\Gamma]][1/p].
+\]
+The field $\mathbb Q_\infty$ is the cyclotomic
+$\mathbb Z_p$-extension of $\mathbb Q$. Since $p$ splits in $M$,
+the cyclotomic group over $M$ identifies with $\Gamma$.
+For $\psi\in\widehat\Delta$ put $h_\psi=f_E\otimes\psi$,
+using the primitive newform. In Kato's convention write $P_\psi$
+for its ordinary function on the branch centered at weight two.
+Thus at a finite character $\delta$ of $\Gamma$, $P_\psi(\delta^{-1})$
+interpolates $L(h_\psi,\delta,1)$ with the factors in Kato,
+Theorem 16.2. Put $P=\prod_{\psi}P_\psi$. Each factor is nonzero by
+cyclotomic nonvanishing. We use the Kato lattice of the form with
+scalars extended to $\mathcal O$. Let $X_\psi$ be its ordinary
+cyclotomic dual over $R$, recentered in the same way.
+
+For $A\ne0$ in $R$ put $\lambda(A)=\dim_B R/(A)$.
+This is the degree of the distinguished Weierstrass polynomial since
+we have inverted $p$. Similarly $\lambda(X)=\dim_B X$ for a finitely
+generated torsion $R$-module $X$. It is the sum of the local lengths
+weighted by the residue degrees of the primes of $R$. In particular
+it is invariant under any change of generator of $\Gamma$ and under
+inversion. Equality of symmetrized ideals of nonzero elements implies
+equality of their $\lambda$'s, since each side has twice the original
+degree.
+
+\begin{proposition}\label{prop:imc}
+Assume the ordinary branch through the weight-two base change and
+the hypotheses of Wan, Theorem 101, described in
+Section~\ref{sec:comparison}. Take the fixed omitted tame set
+$\Sigma_0$ to contain all bad places. For sufficiently large $p$ as
+there, the cyclotomic specialization $W_0$ of Wan's integral function
+is nonzero and
+\[
+ \lambda(W_0)\ \le\ \sum_{\psi}\lambda(X_\psi)\
+              \le\ \sum_\psi\lambda(P_\psi).
+\]
+If $\lambda(W_0)=\lambda(P)$, then for every $\psi$ one has
+\[
+                   \operatorname{char}_R X_\psi=(P_\psi).
+\]
+This conclusion is for the centered cyclotomic branch with $p$
+inverted. No equality of integral periods is asserted.
+\end{proposition}
+
+\begin{proof}
+For clarity about the indexing, at weight two the cohomological
+representation in Kato with twist $(1)$ for $h_\psi$ identifies with
+$V_pE\otimes\psi^{-1}$, where the Galois character is evaluated on
+arithmetic Frobenius. This follows from the good-prime polynomials
+and the Weil pairing. The equality of rational representations is
+enough since changing commensurable lattices is harmless over $R$.
+Kato's Section 17.3 removes the Tate twist on the discrete group
+before dualizing. Thus evaluation of the dual at $\kappa\delta^{-1}$
+for the cyclotomic character $\kappa$ corresponds to the usual dual
+for the representation just described evaluated at $\delta^{-1}$.
+This change of variable and taking the trivial finite branch after
+recentring is exact. In passing from the full $p$-power tower to
+$\mathbb Q_\infty$ the finite group has order $p-1$.
+
+Write $X_M$ for the scalar extended, rationalized ordinary dual
+Selmer group of $E$ over $M\mathbb Q_\infty$. Then
+\[
+ X_M\simeq\bigoplus_{\psi\in\widehat\Delta} X_\psi .
+\]
+Indeed restriction and norm on finite layers give the decomposition
+by character idempotents, or one can induce the representation
+before taking cohomology. The finite local conditions are preserved
+by restriction and norm, and the ordinary quotient is the same at
+every prime above $p$ because $p$ splits completely. The comparison
+between the local condition on inertia and on the full decomposition
+group uses the divisible unramified quotient whose Frobenius
+eigenvalue is different from one. Away from $p$ unramified classes
+die over the infinite residue extension of $p$-power degree.
+See Kato, Proposition 17.2. Duality interchanges the character
+labels, so the summand $X_\psi$ is dual to the $\psi$ part of the
+discrete group. The argument uses the sum of all summands
+before singling out any one of them.
+
+By Kato, Theorem 17.4(1)--(2), $X_\psi$ is torsion, and for every
+height-one prime $\mathfrak q$ of $R$,
+\begin{equation}\label{eq:one-sided}
+ \operatorname{length}_{R_{\mathfrak q}}(X_\psi)_{\mathfrak q}
+       \le\operatorname{ord}_{\mathfrak q}P_\psi .
+\end{equation}
+This also holds after finite scalar extension by flatness, or by
+extending the ideal inclusion. In particular $X_M$ is torsion.
+Summing with the positive residue degrees proves the second
+inequality of the proposition.
+
+We check that removal of the fixed tame primes has no effect for
+the auxiliary primes chosen here. For each finite $w$ of $M$ over
+the fixed tame set, the torsion subgroup of $E(M_w)$ is finite,
+so $E(M_w)[p]=0$ for all sufficiently large $p$. At a finite
+layer of the local cyclotomic tower this remains true. Otherwise
+the nonzero $\mathbb F_p$-space of fixed vectors at that layer
+would have a nonzero fixed vector for the finite $p$-group acting
+on it, contradicting the assertion over $M_w$. At that layer,
+local duality and the Weil pairing now give $H^2(E[p])=0$ as
+well. The local Euler characteristic away from $p$ gives
+$H^1(E[p])=0$. Induction and direct limit give vanishing for
+$E[p^\infty]$. Thus the primitive and relaxed groups over the
+tower agree. All exclusions of $p$ here concern a fixed finite
+set of local fields. On the analytic side the corresponding
+inverse Euler factors at the center are nonzero and $p$-units
+for large $p$. Their cyclotomic series have unit constant term.
+
+It remains to transfer the opposite bound. Let $\mathcal A$
+denote Wan's normal coefficient ring with the variables of the
+CM extension adjoined, $X_{\rm big}^{\Sigma}$ the imprimitive
+dual and $W$ his integral function. By Wan, Theorem 101,
+\[
+ \operatorname{Fitt}_{0,\mathcal A} X_{\rm big}^{\Sigma}
+  \ \subseteq\ \operatorname{char}_{\mathcal A} X_{\rm big}^{\Sigma}
+  \ \subseteq\ (W).
+\]
+For the first inclusion one may localize at each height-one prime,
+where the ring is a discrete valuation ring, and use the definition of
+the characteristic ideal. Only the Fitting ideal is specialized.
+
+In Wan's Section 2.5.2 and p.~88 the underlying module is
+$T_{\mathbf f}(1)$ with universal twist $\varepsilon_M^{-c}$,
+where $c$ is complex conjugation. Shapiro identifies the twisted
+calculation with the tower calculation, with the corresponding
+change of variables on the group algebra. Complex conjugation is
+trivial on the cyclotomic quotient. Apply Wan, Proposition 15 and
+Corollaries 16 and 17, to $T_{\mathbf f}(1)$. First descend to the cyclotomic direction and then take the
+weight-two specialization. Absolute irreducibility persists over
+$M\mathbb Q_\infty$ since the image contains
+$\operatorname{SL}_2(\mathbb F_p)$ on restriction to this abelian
+extension. This excludes trivial subquotients in the residual dual,
+hence in the discrete dual by reduction on its finite layers.
+The quotient in the ordinary filtration acts on inertia through
+the cyclotomic direction. In fact at $v\mid p$ we have
+$F_v=\mathbb Q_p$ and any one-dimensional character on inertia
+arising from a character of its decomposition group factors
+through $\mathbb Z_p^\times$ by local reciprocity. Its finite
+prime-to-$p$ part is trivial by reduction to the weight-two
+unramified quotient on this local branch. All primes away from $p$
+where the representation ramifies are included in $\Sigma$.
+Indeed geometric Frobenius gives the weight-two representation
+$H^1_{\rm et}(E_{\overline{\mathbb Q}},\mathbb Q_p)$ before
+twisting. The Weil pairing identifies its twist by $(1)$ with
+$V_pE$. This fixes the normalization of the specialized lattice
+up to commensurability. Extension of scalars to $B$
+is understood after taking the fiber. A possible inversion of the
+cyclotomic variable has no effect on $\lambda$.
+
+Fitting ideals commute with base change. The resulting inclusion
+is $\operatorname{Fitt}_{0,R}X_M\subseteq(W_0)$ in these coordinates.
+The left side is nonzero because $X_M$ is a finitely generated
+torsion module. Thus $W_0$ is nonzero. Taking lengths over all the
+local discrete valuation rings proves the first inequality.
+If the two outside degrees agree then all the nonnegative differences
+in \eqref{eq:one-sided}, with positive weights, vanish separately.
+This gives the claimed ideals.
+\end{proof}
+
+For detection alone the hypothesis can be weakened further.
+It suffices to know
+$\operatorname{ord}_0 W_0=\sum_\psi\operatorname{ord}_0P_\psi$.
+Indeed localize the Fitting inclusion at the augmentation prime,
+which is fixed by inversion. There the two length inequalities
+already force equality for every summand.
+
+\subsection{What this gives over a finite abelian field}
+
+\begin{theorem}[Character detection from the comparison]\label{thm:all-characters}
+Suppose that the comparison of Proposition~\ref{prop:cubic-sym}
+holds for the auxiliary data of Section~\ref{sec:comparison}.
+Let $L/\mathbb Q$ be finite abelian and $\chi$ a character of its
+Galois group. For a non-CM elliptic curve $E/\mathbb Q$ and suitable
+arbitrarily large ordinary $p$, one then has
+\[
+ L(E,\chi,1)=0
+ \quad\Longleftrightarrow\quad
+ \big(H^1_f(L,V_pE)\otimes_{\mathbb Q_p}\overline{\mathbb Q}_p
+                                                \big)^\chi\ne0 .
+\]
+A compatible embedding of the character values is understood.
+Consequently, assuming the finiteness of the Tate--Shafarevich group
+of $E/L$, the same vanishing is equivalent to
+$(E(L)\otimes_{\mathbb Z}\mathbb C)^\chi\ne0$.
+The last equivalence also holds for CM curves under this finiteness
+assumption, without the comparison.
+\end{theorem}
+
+\begin{proof}
+First suppose $E$ is non-CM and $\chi$ is even. Include the field
+cut out by $\chi$ in the auxiliary real abelian field $F$ of even
+degree. The two preceding results give equality in
+\eqref{eq:one-sided} at the augmentation prime for $\psi=\chi$.
+Kato's interpolation has nonzero local multipliers at the trivial
+character since the unit root has complex modulus $\sqrt p$.
+Thus $L(E,\chi,1)=0$ if and only if $(X_\chi)_{(T)}\ne0$ for
+$T=\gamma-1$. By Nakayama's lemma this is equivalent to
+$X_\chi/TX_\chi\ne0$. Ordinary control over $M$ identifies this
+quotient with the $B$-linear dual of the $\chi$ part of
+$H^1_f(M,V_pE)\otimes_{\mathbb Q_p}B$ at the bottom layer, using
+the rational Tate module of the discrete Selmer group. One may use
+Greenberg, \emph{Iwasawa theory for elliptic curves}, Theorem 1.2.
+Restriction and corestriction descend this eigenspace to the field
+of $\chi$ and identify it with the same eigenspace over $L$.
+
+For odd $\chi$ take any odd quadratic character $\epsilon$.
+Apply the even assertion to $E^\epsilon$ and $\epsilon\chi$.
+The two quadratic factors cancel in the $L$-function, including
+the primitive ramified factors. Over the compositum with the
+quadratic field, the identification of the two curves transforms
+one eigenspace into the other. Restriction and norm again descend
+the answer. Alternatively the equality of the two twisted Galois
+representations over $\mathbb Q$ gives the same identification by
+Shapiro. The primes can be chosen jointly for a finite list by
+requiring complete splitting in a compositum of finitely many
+fixed fields.
+
+By the Kummer sequence, finiteness over $L$ identifies the indicated
+Selmer space with the corresponding Mordell--Weil space. For CM
+curves the argument of Burungale--Tian, Theorem 3.1, and Kato,
+Corollary 14.3(2), applies directly to the primitive CM form
+$f_E\otimes\chi$. In applying the former with the dual convention
+one can also take $\bar\chi$, since both the ranks over a rational
+representation and the vanishing at the real point $1$ agree on
+this pair.
+\end{proof}
+
+\begin{corollary}\label{cor:all-growth}
+Under the comparison and finiteness assumptions of
+Theorem~\ref{thm:all-characters}, for every intermediate field
+$D\subset L$ one has
+\[
+ \operatorname{rank}E(L)>\operatorname{rank}E(D)
+ \quad\Longleftrightarrow\quad
+ \prod_{\substack{\chi\in\widehat{\operatorname{Gal}(L/\mathbb Q)}\\
+        \chi|_{\operatorname{Gal}(L/D)}\ne 1}}L(E,\chi,1)=0.
+\]
+\end{corollary}
+\begin{proof}
+Take invariants under $\operatorname{Gal}(L/D)$ and decompose the
+complement over $\mathbb C$. Each nonzero summand is detected by
+the preceding theorem. In particular no division by the value
+$L(E/D,1)$ is involved.
+\end{proof}
+
+Even equality of the cyclotomic ideals after inverting $p$ does
+not identify the dimension of a fiber with a complex order of
+vanishing. A factor $R/(T^2)$ has length two at $(T)$ but contributes
+one dimension to the fiber. Interpolation gives the complex value
+at the center and supplies no equality of higher derivatives.

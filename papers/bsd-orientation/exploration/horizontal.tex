@@ -1,0 +1,426 @@
+\section{Finite extensions and the disappearance of the unit at three}
+\label{sec:horizontal}
+
+There is a use for the orientation calculation in which the
+square class can give an \emph{exact} leading term. This works in a
+finite group ring. It leaves open both the full $p$-adic leading
+coefficient and the real one.
+
+Let $p$ be an odd prime and let $E/\Q$ be semistable of conductor $N$.
+Impose the three hypotheses in Section \ref{sec:orientation}, and
+suppose further that
+\begin{enumerate}[label={\rm(A\arabic*)},leftmargin=3.25em]
+\item $w(E)=+1$, $r=\rk E(\Q)>0$ is even, and $\Sha(E/\Q)[p^\infty]$ is finite.
+\item $p\nmid\prod_{\ell\mid N}\#E_{\rm ns}(\F_\ell)$, where
+$E_{\rm ns}$ denotes the nonsingular part of the reduced minimal model.
+\item $\mu(\mathcal L_E)=0$, i.e.\ at least one coefficient of the
+ordinary cyclotomic series is a $p$-adic unit.
+\item $\mathcal L_E^{\rm sym}=C(E)D_E vv^*$ for some
+$v\in\Lambda^\times$. Sufficient conditions appear in
+Corollary \ref{cor:orientation-positive}.
+\end{enumerate}
+Let $F/\Q$ be a nontrivial finite abelian $p$-extension, with group
+$G$ and squarefree conductor $m$ prime to $Np$. Require
+\[
+ p\nmid\prod_{\ell\mid m}\#E(\F_\ell).
+\]
+All its characters are even. Each $\ell\mid m$ has nontrivial inertia
+of order dividing $\ell-1$, so $\ell\equiv1\bmod p$.
+Use $I=\ker(\Z_p[G]\to\Z_p)$ and put
+\[
+ h_E=\#\Sha(E/\Q)[p^\infty],\qquad
+ A_E=\frac{h_E C(E)}{\# E(\Q)_{\rm tors}^2}.
+\]
+If the full group is finite we may instead take $h_E=\#\Sha(E/\Q)$
+throughout, since the quotient of the two orders is a square
+unit by Cassels--Tate duality. We use this full order for the
+usual BSD normalization. At $p=3$ the two normalizations agree
+in the congruence of Corollary \ref{cor:three}.
+Let $R_F$ be the determinant of the Mazur--Tate pairing on a
+basis of $E(\Q)$ modulo torsion, with values multiplied in the graded
+ring of $I$. In the construction the second lattice is the kernel
+of reduction at $m$ and of the component maps at $N$. The index
+is prime to $p$, so both lattices become $E(\Q)\otimes\Z_p$.
+We take $g\mapsto g-1$ from $G$ to $I/I^2$.
+
+Put $S=\{\ell:\ell\mid mN\}$,
+$\tau_m(\chi)=\sum_{a\in(\Z/m)^\times}\chi(a)e^{2\pi i a/m}$
+and use the element characterized by
+\[
+ \chi(\theta_{F,S})=\tau_m(\chi)\, L_S(E,\chi^{-1},1)/\Omega_E .
+\]
+Here a subscript on an $L$-function omits the indicated Euler factors.
+We use the total real period. This is the normalization in
+Burns--Kurihara--Sano [BKS, Conjecture 2.3]. We verify integrality
+below. Set $\nu(m)=\#\{\ell:\ell\mid m\}$.
+
+\begin{theorem}[A common square multiplier]\label{thm:common}
+Under these hypotheses there is one $s_{E,p}\in\Z_p^{\times 2}$,
+independent of $F$, such that $\theta_{F,S}\in I^r$ and
+\[
+ \theta_{F,S} \equiv s_{E,p}(-1)^{\nu(m)} A_E
+  \left(\prod_{\ell\in S}\frac{\#E_{\rm ns}(\F_\ell)}{\ell}\right)
+  R_F \pmod {I^{r+1}}.                                      \tag{H1}
+\]
+If the orientation assumption {\rm(A4)} is omitted, the argument
+still gives one $s_{E,p}\in\Z_p^\times$ in place of a square unit.
+\end{theorem}
+
+\begin{corollary}[Exact congruence]\label{cor:three}
+If $p=3$ and $G$ has exponent $3$, the formula in
+Theorem \ref{thm:common} holds with $s_{E,3}=1$.
+\end{corollary}
+\begin{proof}
+For each $g\in G$, the relation $g^3=1$ gives $3(g-1)\in I^2$.
+Thus $3I^r\subseteq I^{r+1}$ since $r>0$. Every square in
+$\Z_3^\times$ is $1$ modulo $3$.
+\end{proof}
+
+The corollary concerns the actual element of $I^r/I^{r+1}$, including
+its sign. It applies even if the usual cyclotomic height determinant
+is zero. For higher exponents the same reasoning gives equality
+after passing to the quotient by $3$ of the indicated graded piece.
+
+\subsection{One determinant in the two directions}
+
+Let $\Gamma=\Gal(\Q_\infty/\Q)$ be cyclotomic, and set
+$\mathcal R=\Z_p[G][[\Gamma]]$, a complete local ring with
+maximal ideal $(p,I,T)$. We need a presentation that specializes
+simultaneously to the two axes. Comparing characteristic ideals
+separately on the axes would lose the constant in (H1).
+
+\begin{lemma}\label{lem:free-horizontal}
+There is a square matrix $M$ over $\mathcal R$ giving the ordinary
+Selmer complex in degrees $1,2$. We can choose it so that projection
+to $G=1$ is $H_E(T)$. Projection to $T=0$ gives the finite
+Selmer complex of $F$ with the ordinary local conditions.
+Its connecting pairing on the integral Kummer lattice agrees
+with the Mazur--Tate pairing up to a global sign.
+\end{lemma}
+\begin{proof}
+Take $T_pE$ with the universal inverse tautological twist over
+$\mathcal R$ and denote it by $\mathcal V$. Thus the group ring
+coordinate records the arithmetic Galois action on compact
+cohomology under Shapiro. Write $\mathcal V^-$ for the ordinary
+quotient with the same twist. Take the homotopy fibre of
+\[
+ {\bf R}\Gamma(G_{\Q,S\cup\{p,\infty\}},\mathcal V)
+       \longrightarrow {\bf R}\Gamma(\Q_p,\mathcal V^-).
+                                                               \tag{H2}
+\]
+For $\ell\mid mN$ we have $E(\Q_\ell)[p]=0$ by reduction, including
+the component group. This stays true over local $p$-extensions,
+since a nonzero vector space in characteristic $p$ with an action of
+a finite $p$-group has nonzero invariants. Local duality and the local
+Euler characteristic formula give $H^i(\Q_\ell,E[p])=0$ in every
+degree. The deformed local complexes vanish by derived reduction
+and Nakayama. At a good prime ramified in $F$ this uses the full
+local complex, without assuming base change for inertia invariants.
+At infinity we use the modified local term, zero at odd $p$.
+
+At $p$ the unramified quotient on $p$-power torsion has no invariants
+by non-anomaly at every finite layer. The local $H^2$ of the
+ordinary submodule vanishes by duality. The ordinary subcomplex thus
+realizes the Kummer condition, with no defect from unramified
+invariants [N, Lemma 9.6.7.3]. The unramified $H^1$ on
+the quotient is zero since Frobenius minus one is invertible.
+These facts also identify the discrete local conditions in duality.
+
+Continuous cochains with finite free coefficient modules over the
+complete local group ring commute with derived reduction
+[N, \S\S3,8]. The cohomology with residual coefficients is finite
+and bounded by $p$-cohomological dimension two for both Galois
+groups, so the minimal free models are finite. This argument
+does not require the coefficient ring to be regular. In the fibre
+the residual $H^0$ vanishes by irreducibility, and the residual
+$H^3$ vanishes since $H^2(\Q_p,E[p]^-)=0$ by local duality
+and the nontrivial inertia action on $E[p]^+$. In particular the
+minimal model has terms only in degrees $1,2$. After $G$-augmentation
+it is a minimal model of the cyclotomic complex. By [MR, Theorems
+7.3 and 7.5] its two ranks agree. A quasi-isomorphism of bounded
+minimal free complexes is a termwise isomorphism, as is seen on the
+residue field. Fix once for all an isometry in the derived category
+from the basic model to the cyclotomic Selmer complex. For every $F$
+compose it with the canonical identification with the specialization
+of (H2), including the removal of the acyclic local terms at the
+extra primes. This identification preserves the pairing, since the
+maps are induced by restriction of cochains and compatible local
+invariants. Lift precisely the two basis maps of this composite
+from $\Lambda$ to $\mathcal R$. Fixing the paired map here makes
+the coordinates on both free cohomology groups at the joint
+augmentation independent of $F$.
+
+At $T=0$, Shapiro identifies (H2) with the classical complex over $F$.
+The local identifications respect cup products and trace, so at
+the base the dual map is restriction to the Kummer lattice under
+the evaluation pairing. For the height identification use
+Proposition \ref{prop:direct} below. Under additional finiteness
+hypotheses this also follows from Burns--Macias Castillo
+[BMC, Proposition 6.3 and Theorem 10.3], who obtain a minus sign
+in additive notation. Either sign gives the same determinant
+for even $r$.
+\end{proof}
+
+\begin{lemma}\label{lem:graded-horizontal}
+For the normalized $M$, there is $b_{E,p}\in\Z_p^{\times 2}$,
+independent of $F$, such that
+\[
+ \det M\big|_{T=0}\equiv b_{E,p}\,h_E\,R_F
+                  \pmod {I^{r+1}}.                           \tag{H3}
+\]
+\end{lemma}
+\begin{proof}
+At joint augmentation the differential $H_E(0)$ is alternating
+and its integral kernel is the free Mordell--Weil lattice over
+$\Z_p$. Its cokernel is the dual Selmer group. The free quotient
+of that cokernel is the dual of the kernel, by restriction of
+functionals. Indeed the map from $H^2$ to the dual of $H^1$ in
+the perfect duality is cup product, hence evaluation on the
+Kummer classes under the Poitou--Tate description of $H^2$.
+These identifications use [MR, Theorem 7.7] and the finiteness
+assumption.
+
+Extend a fixed Mordell--Weil basis of the saturated kernel to a
+basis of the source using a matrix $B$ over $\Z_p$. Then
+$B^t H_E(0)B=0_r\oplus J$ where $J$ is nonsingular over $\Q_p$
+and alternating. Its determinant is a square with valuation
+$v_p(h_E)$. In $B^t M|_{T=0} B$ every entry of the
+first $r$ rows and columns is in $I$. Terms of degree $r$ in
+the determinant use only the upper left $r$-block modulo $I^2$
+and $J$. Indeed any crossing between blocks needs at least one
+additional entry from $I$. The upper left block is exactly
+the connecting map projected to the free dual quotient, since it
+is obtained by lifting a kernel basis, applying $M$, then reducing
+modulo $I^2$. Thus its determinant is $R_F$ by the preceding
+lemma. This gives
+\[
+ b_{E,p}=\det J\big/\big((\det B)^2h_E\big).
+\]
+The Cassels--Tate pairing makes the denominator a square, and the
+valuation calculation makes the ratio a unit. No division by an
+element of the graded ring has occurred.
+\end{proof}
+
+\subsection{A bounded measure and divisibility over the group ring}
+
+For $d$ prime to $N$ write
+\[
+ I_f(x)=2\pi i\int_{i\infty}^{x}f(z)\,dz,\qquad
+ Y_d=\sum_{a\in(\Z/d)^\times}
+        \frac{\Re I_f(a/d)}{\Omega_E}[a] .
+\]
+Here $f$ is the normalized newform of $E$, $[a]$ denotes arithmetic
+action on roots of unity, and $Y_1=L(E,1)/\Omega_E$.
+The even projections are $p$-integral. Indeed all endpoints $a/d$
+are equivalent to the cusp $0$ on $X_0(N)$, and its image under
+the parametrization based at infinity is rational torsion, of order
+prime to $p$. The semistable optimal quotient has Manin constant
+$\pm1$ by [Ce]. An isogeny from it to $E$ may be chosen of degree
+prime to $p$, since irreducibility allows one to remove a full
+$p$-torsion kernel each time the degree is divisible by $p$.
+The real parts of periods have denominator at most a power of two
+relative to $\Omega_E$. These facts give the assertion.
+
+Write $\pi$ for projection and $\mathrm{cor}$ for the additive sum
+of lifts, before passing to any smaller quotient. The Hecke relation
+at $\ell\nmid dN$ gives
+\[
+ \pi Y_{d\ell}=(a_\ell-[\ell]-[\ell]^{-1})Y_d .
+\]
+In fact the full sum over lifts at $a/d$ is
+$a_\ell I_f(a/d)-I_f(\ell a/d)$ and the unique nonunit lift
+contributes $I_f(\ell^{-1}a/d)$, with the inverse read modulo $d$.
+For $\ell\mid d$ prime to $N$ the relation is
+$\pi Y_{d\ell}=a_\ell Y_d-\mathrm{cor}\,Y_{d/\ell}$,
+since all lifts are units.
+
+Project to $G\times\Gamma$ at each finite level the compatible
+system
+\[
+ \alpha^{-n}\big(Y_{mp^n}-\alpha^{-1}
+               \mathrm{cor}\,Y_{mp^{n-1}}\big),\qquad n\ge1.
+\]
+Compatibility follows from the second relation and
+$a_p=\alpha+p/\alpha$. Let $\mathcal Y\in\mathcal R$ be the limit.
+The restrictions with $\sigma_p\in G$ arithmetic Frobenius and
+$[\ell]_\Gamma$ the image in $\Gamma$ are
+\begin{align}
+ \mathcal Y|_{T=0}
+   &=(1-\sigma_p/\alpha)(1-\sigma_p^{-1}/\alpha)\,\pi_F Y_m ,
+                                                      \tag{H4}\\
+ \mathcal Y|_{G=1}
+   &=\mathcal L_E\prod_{\ell\mid m}
+          (a_\ell-[\ell]_\Gamma-[\ell]_\Gamma^{-1}).  \tag{H5}
+\end{align}
+For (H4) the transfer at the first step projects to $p-1$
+times the original element. For (H5) use the tame relations
+successively. At $m=1$ primitive character evaluation gives precisely
+the ordinary interpolation in Section \ref{sec:orientation} by the
+finite Fourier transform, including the factor $(1-1/\alpha)^2$
+at the trivial character. Each displayed Euler multiplier is a unit
+by non-anomaly or $\ell\equiv1\bmod p$ and $p\nmid\#E(\F_\ell)$.
+
+There is substantial precedent for this step. See M.~Kurihara,
+\emph{The structure of Selmer groups of elliptic curves and
+modular symbols} (2014), Theorem 6(2), and
+\href{https://arxiv.org/abs/2008.02422}{T.~Kataoka, Remark 1.4},
+for the equivariant main conjecture in the ordinary setting.
+We give the argument with the chosen basis maps to retain the
+same constant at all tame levels.
+
+\begin{lemma}\label{lem:unit-horizontal}
+There exists $W\in\mathcal R^\times$ with
+$\mathcal Y=W\det M$.
+\end{lemma}
+\begin{proof}
+First invert $p$ and split the finite abelian group algebra by
+characters. For $\chi$ of $G$ with primitive conductor $d\mid m$,
+use the primitive ordinary eigenform $g=f\otimes\chi^{-1}$.
+Its ordinary root is $\alpha\chi^{-1}(p)$. With arithmetic
+Frobenius, Kato's cohomological representation $V(g)(1)$ in
+weight two is $V_pE\otimes\chi$. Thus the $\chi$-part of the compact
+dual corresponds to the $\chi^{-1}$-part of the discrete group,
+or the discrete Selmer group of this twist. This also follows
+directly from the inverse tautological twist in (H2) and duality.
+More explicitly $H^2$ of the compact complex is the dual of the
+discrete ordinary Selmer group over the tower by Poitou--Tate
+and passage to limits. There are no additional local invariant
+terms by the vanishing checks in Lemma \ref{lem:free-horizontal}.
+Taking a finite character after inverting $p$ is exact. Away from
+$p$, omitted conditions at $mN$ contribute zero. At $p$ the
+ordinary quotient realizes the condition of [Ka, Proposition 17.2].
+In detail, the compact coefficient at $\chi$ carries $\chi^{-1}$
+and the discrete dual carries $\chi$. The twist $(-1)$ of the
+discrete group in [Ka, \S17.3] becomes $(1)$ on the compact dual.
+Undo it on the two characteristic series by $[u]\mapsto
+\kappa(u)[u]$ with $\kappa$ the cyclotomic character, before
+taking the trivial torsion branch. In [Ka, \S16.2(i)] this evaluates
+at $\kappa\psi$ and gives the Gauss factor
+$p^n/\tau_{p^n}(\psi^{-1})=\tau_{p^n}(\psi)$ for even $\psi$
+of conductor $p^n$.
+
+By [Ka, Theorem 17.4(1),(2)] the module is torsion and at each
+height-one prime away from $p$ its length is bounded above by
+the order of the ordinary analytic series of $g$. Its presentation
+is the $\chi$-specialization of $M$, so its characteristic generator
+is $\det M_\chi$. To compare the analytic series, take $\psi$ of
+conductor $p^n$, $n$ large. At tame conductor $d$ the interpolation
+of the projected system is
+\[
+ \alpha^{-n}\chi(p)^n\psi(d)\tau_d(\chi)\tau_{p^n}(\psi)
+                 L(E,\chi^{-1}\psi^{-1},1)/\Omega_E .
+\]
+Indeed $\tau_{dp^n}(\chi\psi)$ factors by the Chinese remainder
+theorem and the lower transfer vanishes. The $\chi(p)^n$ is
+absorbed by the new unit root and $\psi(d)$ by a group element.
+The ratio of the period and Gauss constants is a fixed nonzero
+scalar, after finite coefficient extension. One may also obtain
+the scalar by dividing at a nonvanishing specialization. Existence
+follows already from assumption (A3), since reduction of
+$\mathcal Y_\chi$ modulo the maximal ideal of the coefficient
+ring equals the nonzero reduction in (H5), and a nonzero bounded
+series has only finitely many zeros in the open disk. The omitted
+tame primes give factors $a_\ell-x-x^{-1}$ with
+$x=\chi_{\rm prim}(\ell)[\ell]_\Gamma$, which are units.
+Uniqueness of interpolation now gives
+$\mathcal Y_\chi/\det M_\chi\in\mathcal O_\chi[[T]][1/p]$
+by the height-one inequalities over this normal ring. If the
+coefficient field was enlarged, the containment descends by
+faithful flatness. Thus $\mathcal Y/\det M\in\mathcal R[1/p]$.
+
+The integral step is essential. The image of $\det M$ in
+$\F_p[[T]]$ at $G=1$ is nonzero by the one-variable main
+conjecture and $\mu=0$. Its image in $\F_p[G][[T]]$ is therefore
+a non-zero-divisor. Indeed filter by powers of the nilpotent
+augmentation ideal of $\F_p[G]$. On each graded piece it acts by
+the same nonzero scalar series on a free $\F_p[[T]]$-module.
+Clearing a minimal power of $p$ in the quotient and reducing
+modulo $p$ now shows that no power was needed. Finally (H5) and
+the integral one-variable main conjecture [SU, Theorem 3.6.9] show that the quotient specializes
+at $G=1$ to a unit. Since $\mathcal R$ is local, it is a unit.
+\end{proof}
+
+\subsection{Identifying the multiplier}
+
+\begin{proof}[Proof of Theorem \ref{thm:common}]
+By (H5) and the normalization of $M$, the joint augmentation of
+$W$ is $U_E(0)\prod_{\ell\mid m}(a_\ell-2)$. Hence (H3) and (H4)
+give, in $I^r/I^{r+1}$,
+\[
+ \pi_FY_m =
+  \frac{U_E(0)b_{E,p}h_E}{(1-\alpha^{-1})^2}
+           \prod_{\ell\mid m}(a_\ell-2)\ R_F .                \tag{H6}
+\]
+Membership in $I^r$ follows before this calculation because the
+factor in (H4) is a unit. In particular the scalar independent
+of the tame conductor is
+\[
+ s_{E,p}=\frac{U_E(0)}{C(E)}\,b_{E,p}
+          \left(\frac{\#E(\Q)_{\rm tors}}{1-\alpha^{-1}}\right)^2.
+\]
+It is a unit, and assumption (A4) makes it a square.
+The symmetrizing group element has augmentation one.
+
+We record the passage from raw symbols to the omitted-factor
+normalization. At $\ell\mid m$ choose a lift $x\in G$ of arithmetic
+Frobenius modulo inertia $J_\ell$, and put
+\[
+ e_\ell=\frac{1}{|J_\ell|}\sum_{h\in J_\ell}h,\quad
+ A_\ell=a_\ell-x-x^{-1},\quad
+ B_\ell=-x\left(1-\frac{a_\ell x^{-1}}{\ell}
+                    +\frac{x^{-2}}{\ell}\right).
+\]
+In the components unramified at $\ell$, $Y_m$ uses $A_\ell$ by
+the Hecke relation. The Gauss sum with modulus enlarged by $\ell$
+acquires $-x$ and the omitted Euler factor is the parenthesis in
+$B_\ell$. Thus the required correction on every component is
+$1+e_\ell(B_\ell/A_\ell-1)$. This is an integral unit, since
+$A_\ell$ is a unit, $B_\ell-A_\ell$ is divisible by $\ell-1$,
+$|J_\ell|\mid\ell-1$, and the augmentation is a unit.
+It is independent of the lift. At $\ell\mid N$ the correction
+is $1-a_\ell\sigma_\ell^{-1}/\ell$, also a unit. The product
+of these corrections times $\pi_FY_m$ is $\theta_{F,S}$, as
+can be checked on every character. At augmentation each
+$a_\ell-2$ in (H6) therefore becomes
+$-\#E(\F_\ell)/\ell$, and at bad primes the multiplier is
+$\#E_{\rm ns}(\F_\ell)/\ell$. This proves (H1).
+\end{proof}
+
+For exponent three, (H6) also gives the raw-symbol version directly,
+since $\ell\equiv1\bmod 3$ gives
+$a_\ell-2\equiv-\#E(\F_\ell)\bmod 3$ at all tame primes.
+The restrictions on the local factors ensure that the change of
+normalization preserves nonvanishing.
+
+\input{exploration/height}
+\subsection{Sources for the finite comparison}
+\begin{description}
+\item[{[BKS]}] D.~Burns, M.~Kurihara and T.~Sano,
+\href{https://arxiv.org/abs/2103.11535}{\emph{On derivatives of
+Kato's Euler system and the Mazur--Tate Conjecture}},
+\S\S2.2 and 5.3. Their Remark 2.8 explains the exclusion of $3$
+in that approach. We use their normalization and give the
+group-ring argument here. For a wider study of refined formulas
+see also D.~Bullach and M.~H.~L.~Honnor,
+\href{https://arxiv.org/abs/2511.07203}{\emph{On the refined
+`Birch--Swinnerton-Dyer type' conjectures of Mazur and Tate}},
+whose Hypothesis 1.2 requires $p>3$.
+\item[{[BMC]}] D.~Burns and D.~Macias Castillo,
+\href{https://arxiv.org/abs/1909.03959}
+{\emph{On refined conjectures of Birch and Swinnerton-Dyer type
+for Hasse--Weil--Artin $L$-series}},
+\S6, Theorem 10.3 and Appendix B.
+\item[{[Ka]}] K.~Kato,
+\href{https://www.numdam.org/item/AST_2004__295__117_0/}
+{\emph{$p$-adic Hodge theory and values of zeta functions of
+modular forms}}, Ast\'erisque 295 (2004), \S\S16--17.
+\item[{[Ce]}] K.~\v Cesnavi\v cius,
+\href{https://arxiv.org/abs/1703.02951}
+{\emph{The Manin constant in the semistable case}}, Theorem 2.11.
+\item[{[Tan]}] K.-S.~Tan,
+\href{https://www.numdam.org/article/AIF_1995__45_2_317_0.pdf}
+{\emph{Refined theorems of the Birch and Swinnerton-Dyer type}},
+Ann.\ Inst.\ Fourier 45 (1995), \S\S2.1--2.2.
+\item[{[Mu]}] D.~Mumford, \emph{Abelian Varieties}, \S\S20,23,
+on the Weil pairing and the theta group.
+\end{description}

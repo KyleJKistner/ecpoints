@@ -1,0 +1,128 @@
+\section{An explicit field of rank over one million}\label{sec:million}
+
+This example uses the classical modular curve directly. It is independent
+of the cyclic preparation, the Iwasawa inputs and the December manuscript.
+
+\begin{theorem}\label{thm:million}
+Let $k=\Q(\sqrt{-7})$ and let $H_q$ be its ring class field of conductor
+$q=12\,022\,013$. Write $T$ for the unique extension of $k$ of degree
+$p=2\,003\,669$ in $H_q$. With a fixed embedding into $\C$, put
+$L=T\cap\mathbb R$. For
+\[
+                  E\colon y^2+y=x^3-x^2-10x-20
+\]
+one has $[L:\Q]=2\,003\,669$ and
+\[
+  \boxed{\displaystyle \rk E(L)=\ord_{z=1} L(E/L,z)=1\,001\,834.}
+\]
+The normal closure $T$ has dihedral group of order $2p$. Over $T$
+the two ranks are $2\,003\,669$. The Tate--Shafarevich group is finite
+over every subfield of $T$.
+\end{theorem}
+
+\begin{proof}
+Use the standard identification of $E$ with $X_0(11)$ carrying
+the cusp $\infty$ to the origin. See
+\link{https://www.dpmms.cam.ac.uk/~taf1000/papers/galoiseq.pdf}{Fisher,
+\S1, curve $A_0$}. The discriminant is $-11^5$ and $c_4=496$, so
+$E$ has no CM. The field $k$ has class number one, units $\{\pm1\}$,
+and both $2$ and $11$ split. Choose a prime $\mathfrak n$ over $11$.
+The point corresponding to the cyclic isogeny
+\[
+         \C/\OO_k\ \longrightarrow\ \C/\mathfrak n^{-1}
+\]
+has conductor one, and defines a point $P$ of $E(k)$ by CM reciprocity.
+
+\subsection*{Two point counts}
+The first row provides a smaller test case with rank $75$. The second
+row proves the theorem.
+\[
+\begin{array}{rrrrr}
+\toprule
+ \ell & a_\ell(E)&p=\ell+1+a_\ell(E)&q&a_q(E)\\
+\midrule
+ 157 &-7&151&1\,811&12\\
+ 2\,003\,021&647&2\,003\,669&12\,022\,013&1\,634\\
+\bottomrule
+\end{array}
+\]
+In each row $\ell,p,q$ are distinct primes greater than $11$, $\ell$
+and $q$ are inert in $k$, $p\mid q+1$ and $p\nmid a_q(E)$.
+The companion \texttt{verify\_example.py} checks primality by trial
+division and computes the traces by counting the roots of the quadratic
+in $y$ for each $x$. Explicitly, for $v=\ell,q$ it evaluates
+\[
+           a_v(E)=-\sum_{x\bmod v}
+              \left(\frac{4x^3-4x^2-40x-79}{v}\right).
+\]
+The separate program \texttt{point\_count.cpp} uses finite differences
+of this cubic to reproduce the two traces.
+
+\subsection*{Certifying the bottom point}
+The reductions of $P$ and its conjugate $\bar P$ modulo $\ell$ are
+distinct. Realize the CM source over $\Q$ with $j=-3375$, the
+\link{https://mathstats.uncg.edu/sites/yasaki/publications/neg23paper.pdf}{singular
+modulus of discriminant $-7$, Table 5}. For instance the model
+$y^2=x^3-35x+98$ has this invariant and good reduction at $\ell$.
+Its two subgroups attached to $\mathfrak n$ and $\bar{\mathfrak n}$
+are the two distinct summands on the $11$-torsion from
+$\OO_k/11\simeq\F_{11}\times\F_{11}$. Conjugation exchanges them.
+Prime-to-$\ell$ torsion specializes injectively, so these subgroups
+remain distinct on the same reduced curve. Its geometric automorphisms
+are just $\{\pm1\}$ since $-3375$ reduces to neither $0$ nor $1728$.
+They cannot identify the two subgroups. Thus the two modular points
+are distinct after reduction. Here we use the good reduction model
+of $X_0(11)$ at $\ell$ and the extension of the elliptic curve
+isomorphism to the good models.
+
+Write $\phi$ for Frobenius on $E(\F_{\ell^2})$. As $\ell$ is inert,
+the reduction of $P-\bar P$ is a nonzero element of $\ker(1+\phi)$.
+This kernel is the group of points on the nonsplit quadratic twist
+over $\F_\ell$, hence has order $\ell+1+a_\ell=p$. If $P=pQ$ in
+$E(k)$, its reduced difference would equal $p(1-\phi)\widetilde Q=0$.
+Also $E(k)[p]=0$ by reduction at a prime above $2$, where the group
+has order $5$. The difference cannot be torsion since its reduction
+has order $p$. Consequently $P$ is nontorsion and its image in the
+free lattice $E(k)\otimes\Z_p$ is primitive.
+
+\subsection*{One conductor and all its nontrivial characters}
+Since $q$ is inert, $\Gal(H_q/k)$ is cyclic of order $q+1$, the quotient
+of $\F_{q^2}^\times$ by $\F_q^\times$. Thus $T$ exists and is unique,
+with complex conjugation acting by inversion. The group $E(T)[p]$
+is zero because any nonzero vector space in characteristic $p$ acted
+on by a finite $p$-group has a nonzero invariant, whereas $E(k)[p]=0$.
+
+Choose the classical Heegner neighbor $P_q$ of conductor $q$ compatible
+with $P$. The relation $\Tr_{H_q/k}P_q=a_q(E)P$ holds in the
+Mordell--Weil space. Indeed the $q+1$ cyclic subgroups of the CM source
+form a single free orbit under $\F_{q^2}^\times/\F_q^\times$ by CM
+reciprocity. The neighbors give precisely the $T_q$ correspondence
+at $P$ with its transported level structure. On the Jacobian the
+correspondence acts by $a_q(E)$ and $T_q$ sends the cusp at infinity
+to $(q+1)$ copies of itself. This argument has no auxiliary prime
+exclusions. See also
+\link{https://wstein.org/papers/bib/gross-kolyvagins_work_on_modular_elliptic_curves.pdf}{Gross,
+\emph{Kolyvagin's work on modular elliptic curves}, Proposition 3.7(i)}.
+
+Put $Y=\Tr_{H_q/T}P_q$. If all nontrivial character projections of
+$Y$ vanished, it would be invariant in $E(T)\otimes\Z_p$, hence
+in $E(k)\otimes\Z_p$ by flatness and absence of $p$-torsion. Its trace
+would be divisible by $p$, contradicting $p\nmid a_q(E)$ and the
+primitivity just proved. Thus a nontrivial projection is nonzero.
+All $p-1$ are nonzero by conjugacy of the coefficients. The trivial
+projection is nonzero by the same trace identity.
+
+Use the classical Gross--Zagier formula
+(\link{https://msp.org/ant/2014/8-10/ant-v8-n10-p05-p.pdf}{Cai--Shu--Tian,
+Theorem 1.1}) at the exact conductors $1,q$, and Nekov\'a\v r's
+Theorem 3.2 as in Lemma~\ref{lem:descent}. All $p$ components over
+$k$ give one rank and one simple zero each, and finiteness follows.
+The line over $k$ is anti-invariant because $P-\bar P$ is nontorsion.
+The analytic factor over $\Q$ has order zero since the order over $k$
+is one and the sign over $\Q$ is $+1$ (split multiplicative reduction
+at $11$, as $-c_6\equiv1\bmod11$). Thus the reflection fixes one
+line from each of the $(p-1)/2$ inverse pairs and no base line,
+giving exactly the claimed ranks. The reflection subgroup has trivial
+core, so $T$ is the normal closure.
+\end{proof}
+

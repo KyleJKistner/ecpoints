@@ -1,0 +1,200 @@
+\vspace*{.45em}
+{\color{accent}\sffamily\bfseries RESEARCH DRAFT \quad / \quad ELLIPTIC CURVES}\par
+\vspace{.8em}
+{\sffamily\bfseries\color{ink}\fontsize{27}{31}\selectfont
+Relative BSD and prescribed\\
+Tate--Shafarevich groups\par}
+\vspace{.85em}
+
+\noindent We study the rank and leading-coefficient conjectures for
+a fixed non-CM elliptic curve $E/\mathbb Q$ in families of number
+fields. There is no upper bound on the starting rank.
+
+\subsection*{Rank BSD beyond the rational field}
+Assume rank BSD for rational quadratic twists of $E$ and suppose
+$w(E)=+1$. We construct totally real Galois extensions $N$ with
+\[
+      \Gal(N/\mathbb Q)\simeq (C_2)^b
+             \times\prod_{i=1}^t\operatorname{Dih}(G_i)
+\]
+satisfying rank BSD over \emph{every} subfield. The $G_i$ are any
+nontrivial finite abelian groups supported on a density-one set
+of primes. Repetitions are allowed. The rank over $N$ is at least
+$\operatorname{rank}E(\mathbb Q)+2b$, all supplied by the
+multiquadratic field of the first factor. Every new irreducible
+Artin twist outside this factor is nonzero at one, including
+twists of dimension $2^t$. Theorems~\ref{thm:products}
+and~\ref{thm:productcount} and Corollary~\ref{cor:no-two}
+give the hypotheses and discriminant counts.
+
+\subsection*{Leading coefficients in abelian extensions}
+For a density-one set of primes $\ell$, let $L/\mathbb Q$ be
+\emph{any} finite abelian extension of $\ell$-power degree and
+$M$ any intermediate field. The analytic ranks over $L$ and $M$
+are equal exactly when the $\ell^\infty$-Selmer coranks agree.
+If they agree and the upper $\ell$-primary Tate--Shafarevich
+group is finite, the common Mordell--Weil rank $r$ satisfies
+\[
+ v_\ell\!\left(\sqrt{\frac{\Delta_L}{\Delta_M}}\,
+  \frac{L^*(E/L,1)}{L^*(E/M,1)\,\Omega_E^{[L:\mathbb Q]-[M:\mathbb Q]}}\right)
+   =r v_\ell([L:M])+v_\ell\!\left(
+       \frac{|\Sha_\ell(E/L)|}{|\Sha_\ell(E/M)|}\right).
+\]
+Here $L^*$ is the leading Taylor coefficient, $\Delta$ the absolute
+discriminant and $\Omega_E$ the full real period. This is the
+relative $\ell$-part of the leading-coefficient conjecture.
+Theorem~\ref{thm:relative} also treats infinite primary groups.
+
+\subsection*{Exact realization and counting}
+When $\Sha_\ell(E/\mathbb Q)=0$, any finite abelian group $P$
+killed by $\ell^n$ occurs in doubled form as the \emph{entire}
+primary group in infinitely many cyclic degree-$\ell^n$ fields
+$L$ with $E(L)=E(\mathbb Q)$ and unchanged analytic rank.
+The valuation above for $M=\mathbb Q$ is exactly
+$nr+2v_\ell(|P|)$. Independently of this construction,
+Theorem~\ref{thm:valcount} gives an asymptotic with explicit
+constant for each fixed finite central valuation among all
+primitive characters of order $\ell^n$.
+
+\medskip
+\noindent{\color{accent}\rule{\linewidth}{.6pt}}\par
+\noindent\small{\sffamily\color{muted}The density-one relative
+formula uses a recent preprint on Greenberg's conjecture. The
+arithmetic constructions are independent of that input.
+The next page separates the dependencies.}\normalsize
+
+\clearpage
+{\sffamily\bfseries\Large\color{ink}Roadmap and status\par}
+\medskip
+
+\noindent\textbf{Base rank and relative rank.}
+The December 19 rational rank manuscript is used as a hypothesis
+when identifying the common analytic and algebraic ranks.
+The proof of stability compares each rank to its own starting
+value. The proof of the relative leading formula uses the
+December 17 Geng--Zhai preprint on $\mu=0$ to cover a set of
+primes of density one. It can instead be read prime by prime
+assuming that vanishing directly. No assertion here verifies
+either preprint. No argument assumes a Riemann hypothesis.
+
+\medskip
+\noindent\textbf{Where to start.}
+For rank BSD over all subfields start with
+Theorem~\ref{thm:products}. The argument uses rational rank
+BSD to obtain simultaneous nonvanishing in
+Lemma~\ref{lem:manyseed}, and again to identify the ranks already
+present. Section~18 gives a separate source for the first step. Theorem~\ref{thm:all} gives point stability over any
+number field for abelian groups with large prime factors.
+
+For the relative formula, read Sections~\ref{sec:cyclic-values}
+and~\ref{sec:relative}. For the arithmetic classification in a cyclic extension see
+Theorem~\ref{thm:cyclic-growth} and Corollary~\ref{cor:classification}.
+For the construction in mixed prime degrees, the key steps are
+the selection of the diagonal entries in Lemma~\ref{lem:colors}
+and simultaneous control of all cyclic quotients. Sections~\ref{sec:all}--\ref{sec:products} do
+not use the Geng--Zhai input.
+
+\medskip
+\noindent\textbf{Limits.}
+The results leave the absolute leading coefficient of a general
+positive-rank rational curve open. They give no general formula
+for a positive vanishing order of a new Artin factor. All proofs
+in this draft are proposed for specialist review.
+
+\medskip
+{\small\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
+\makeatletter
+\let\oldaddvspace\addvspace
+\renewcommand{\addvspace}[1]{\oldaddvspace{.48em}}
+\tableofcontents
+\makeatother}
+\clearpage
+\section{Stability over Galois towers}\label{sec:dihedmain}
+
+The first construction allows arbitrary finite subfields of a single
+infinite Galois extension. Write $C_m$ for a cyclic group of order $m$.
+Order of vanishing always refers to the primitive complex
+$L$-function in the normalization with center one.
+
+\begin{theorem}\label{thm:galtower}
+Let $E/\mathbb Q$ be non-CM with $w(E)=+1$. Prescribe any finite
+set of rational primes and any sequence $n_i\ge1$. There exist
+continuum many totally real Galois extensions $\mathcal M/\mathbb Q$
+with all the prescribed primes split completely and with group
+\[
+              \left(\prod_{i\ge1} C_{\ell_i^{n_i}}\right)\rtimes C_2,
+\]
+for increasing odd primes $\ell_i$ chosen in the construction.
+The involution acts by inversion. For every finite field
+$\mathbb Q\subseteq H\subset\mathcal M$,
+\begin{enumerate}
+\item $E(H)=E(\mathbb Q)$, so also $E(\mathcal M)=E(\mathbb Q)$.
+\item The function $L(E/H,z)/L(E/\mathbb Q,z)$ is entire and
+nonzero at one. In fact every nontrivial irreducible Artin factor
+of $E$ through this tower with finite image is entire and nonzero
+there.
+\item The map $\Sha(E/\mathbb Q)\to\Sha(E/H)$ is injective with
+finite cokernel.
+\end{enumerate}
+The initial real quadratic subfield $F$ may be fixed from an
+infinite set. For fixed such $F$ there is a positive-density set
+of choices for $\ell=\ell_1$. For each such $\ell$ and each $n\ge1$,
+put $h=\ell^n$. The number of distinct degree-$h$ fields up to
+isomorphism with absolute discriminant at most $X$ arising as
+first reflection fields is
+\[
+ \gg \frac{X^{1/\varphi(h)}}{(\log X)^{(2\ell+1)/(2(\ell^2-1))}} .
+\]
+Their normal closures have group of order $2h$ and quadratic
+subfield $F$. A separate sequence with normal closures successively
+linearly disjoint over $F$ has count $\gg X^{1/(h-1)}/\log X$.
+Constants may depend on all the fixed data.
+\end{theorem}
+The exponent of the logarithm is $1-\delta$ in
+Lemma~\ref{lem:anti-global} with $d_0=2$. The two counts concern
+different families. For $n>1$ the larger family can share a
+nontrivial lower layer.
+
+\subsection{Simultaneous twists and large ranks}
+
+A subgroup $D$ of positive rational squareclasses will always be
+finite. We write $K=\mathbb Q(\sqrt d:d\in D)$, also identifying
+$d$ with its quadratic character, and $E^d$ with the corresponding
+twist. The following version explains the use of rational rank BSD
+even in situations where the initial curve has small rank.
+\begin{theorem}\label{thm:simultaneous}
+Let $E/\mathbb Q$ be non-CM. Suppose every $E^d$, $d\in D$, has sign $+1$. Suppose there is
+a real quadratic field $F=\mathbb Q(\sqrt\eta)$ disjoint from
+$K$ with $E(KF)=E(K)$ and
+$L(E^{d\eta}/\mathbb Q,1)\ne0$ for all $d\in D$.
+There exist towers $\mathcal M$ with quadratic subfield $F$
+of the group type in Theorem~\ref{thm:galtower}, disjoint from
+$K$, such that
+for every finite $H\subseteq K\mathcal M$ we have
+\begin{align*}
+    E(H)&=E(H\cap K),\\
+    \ord_{z=1}L(E/H,z)&=\ord_{z=1}L(E/(H\cap K),z).
+\end{align*}
+Restriction from $H\cap K$ to $H$ on $\Sha$ has finite kernel
+and cokernel. Any fixed finite set split in $F$ may be required
+to split in $\mathcal M$. Here we take $F$ split at $2$ and
+the bad primes of the twists for the injectivity assertion
+over $\mathbb Q$ of Theorem~\ref{thm:galtower}. The general
+count has the exponent $\delta$ of Lemma~\ref{lem:anti-global}
+with $K_0=K$.
+\end{theorem}
+In this statement $E(F)=E(\mathbb Q)$ follows by intersection.
+If rational rank equality holds for the indicated twists $E^d$,
+it holds for all $E/H$ in the statement by character decomposition.
+Assuming rational rank BSD, for $E$ with $S_3$ image on $E[2]$
+one can take $[K:\mathbb Q]=2^k$ and
+$\operatorname{rank}E(K)\ge\operatorname{rank}E(\mathbb Q)+2k$
+for any $k$, by Lemma~\ref{lem:manyseed} and
+Proposition~\ref{prop:largeseed}. These large ranks are supplied
+by the multiquadratic subfield.
+
+\medskip
+The proofs of Theorems~\ref{thm:galtower} and~\ref{thm:simultaneous}
+occupy Sections~\ref{sec:dihedstep}--\ref{sec:propagate}.
+The realization in Theorem~\ref{thm:single} uses the integral computation of
+Section~\ref{sec:sha}.

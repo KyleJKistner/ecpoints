@@ -1,0 +1,300 @@
+\subsection{Prescribing ramification in a dihedral extension}
+\label{subsec:anti-global}
+
+We adapt the use of auxiliary primes in
+\href{https://arxiv.org/abs/1503.04642}{Mazur--Rubin,
+\emph{Diophantine stability}}, Lemmas~9.15 and~11.4--11.5.
+Here the local characters at conjugate primes must be inverses.
+We also allow arbitrary prescribed ramification primes of the
+indicated splitting type, without a condition on the reductions
+of global units there.
+
+\begin{lemma}\label{lem:anti-global}
+Let $F/\mathbb Q$ be real quadratic with involution $\tau$, and
+let $K_0/\mathbb Q$ be totally real multiquadratic, possibly trivial,
+with $K_0\cap F=\mathbb Q$. Write $d_0=[FK_0:\mathbb Q]$.
+For a non-CM elliptic curve $E/\mathbb Q$, take a prime $\ell\ge5$
+unramified in $FK_0$ with full image on $E[\ell]$ over $\mathbb Q$.
+Put $h=\ell^n$, $n\ge1$. Let $S$ be a finite set of rational primes
+containing $2,\ell$, the bad primes of $E$ and those ramified in
+$FK_0$. Let $T$ be a finite set outside $S$ of primes split in $F$
+and congruent to $1\bmod h$. Let $U_*$ be a finite set, possibly
+empty, of primes outside $S\cup T$ split completely in
+$FK_0\mathbb Q(E[h])$. For each $q\in U_*$ prescribe an integer
+$0<b_q<n$. Fix a finite extension $D_0/F$.
+
+There are infinitely many totally real cyclic extensions $W/F$ of
+degree $h$, linearly disjoint from $D_0$ over $F$, with the following
+properties.
+\begin{enumerate}
+\item $W/\mathbb Q$ is dihedral of order $2h$, with $\tau$ acting
+by inversion on $\operatorname{Gal}(W/F)$.
+\item Every place of $F$ above $S$ splits completely in $W/F$.
+Both primes over every $q\in T$ are totally ramified.
+\item At both primes of $F$ over each $q\in U_*$ the decomposition
+group is $\operatorname{Gal}(W/F)$ and the inertia group has order
+$\ell^{b_q}$.
+\item All further ramification lies over primes $p\notin S\cup T\cup U_*$
+split completely in $K_0$ and silent over $F$, meaning that
+$E[\ell]^{\operatorname{Fr}_v}=0$ at every $v\mid p$ of $F$.
+At least two distinct such rational primes are split in $F$,
+totally ramified at both places in $W/F$, and satisfy
+\[
+            p\equiv1\pmod h,\qquad
+            \operatorname{Fr}_p|_{E[\ell]}=-I .
+\]
+\end{enumerate}
+Count the degree-$h$ fields fixed by a reflection up to
+$\mathbb Q$-isomorphism, with absolute discriminant at most $X$.
+One can choose a sequence of $W$ successively disjoint over $F$
+from the compositum of $D_0$ and all preceding fields, with only
+the two indicated auxiliary primes, giving
+$\gg X^{1/(h-1)}/\log X$ reflection fields.
+Without mutual disjointness the count is
+\[
+ \gg X^{1/\varphi(h)}(\log X)^{-1+\delta},\qquad
+ \delta=\frac1{d_0}\left(2-\frac{\ell}{\ell^2-1}
+                                  -\frac1{\ell-1}\right).
+\]
+The implied constants may depend on all the fixed data.
+\end{lemma}
+
+\begin{proof}
+Start $\Sigma$ with the infinite places of $F$ and all places
+above $S\cup U_*$. Enlarge it by $\tau$-orbits, avoiding $T$, so its
+finite primes generate the ideal class group. This is possible
+since every ideal class has a representative prime to any given
+finite set. Put
+\[
+  A=\mathcal O_{F,\Sigma}^{\times},\qquad
+  K=F(\mu_h),\qquad H=K(A^{1/h}).
+\]
+The field $H$ is finite by the $\Sigma$-unit theorem and Galois over
+$\mathbb Q$ since $\Sigma$ is $\tau$-stable.
+
+For every homomorphism $a:A\to\mathbb Z/h$ we first construct a
+positive-density set of primes $p$ split completely in $FK_0$,
+congruent to $1\bmod h$ and acting by $-I$ on $E[\ell]$, admitting
+a prime $v\mid p$ of $F$ and a surjection
+\[
+ \lambda_v:\mathcal O_v^\times\longrightarrow\mathbb Z/h
+          \quad\text{through the residue field, with}\quad
+             \lambda_v|_A=a .
+\]
+In choosing $p$ we exclude primes below $\Sigma$, those in $T$
+and those ramified in the normal closure of $D_0/\mathbb Q$.
+
+Indeed $A/A^h\to K^\times/K^{\times h}$ is injective.
+If $x^h=u\in A$ with $x\in K$, multiply $x$ by an $h$th root
+of unity to make it real in a fixed embedding. Every automorphism
+of $K/F$ commutes with complex conjugation and hence carries $x$
+to a real $h$th root of $u$. This root is unique since $h$ is odd.
+Thus $x\in F$ and its valuations outside $\Sigma$ vanish.
+Fix a primitive root $\zeta_h$. Kummer duality now gives
+$\sigma\in\operatorname{Gal}(H/K)$ satisfying
+\[
+             \sigma(u^{1/h})/u^{1/h}=\zeta_h^{a(u)}
+                        \qquad(u\in A).
+\]
+
+By the Weil pairing the group of $\mathbb Q(E[\ell])$ over
+$\mathbb Q(\mu_\ell)$ is $\operatorname{SL}_2(\mathbb F_\ell)$.
+This group is perfect. Indeed conjugation by $\operatorname{diag}(t,t^{-1})$,
+with $t^2\ne1$, scales the upper and lower elementary parameters
+by $t^2$ and $t^{-2}$. Thus every elementary transvection is a commutator,
+and these matrices generate. Hence the maximal abelian subfield
+is $\mathbb Q(\mu_\ell)$, totally ramified at $\ell$. It follows
+that $\mathbb Q(E[\ell])\cap FK_0=\mathbb Q$.
+Over $F(\mu_\ell)$, the extensions $H$ and $FK_0(\mu_\ell)$
+have respectively $\ell$-power and $2$-power degree. Their
+compositum is solvable and intersects $F(E[\ell])$ in
+$F(\mu_\ell)$ by perfectness. Thus we can combine $\sigma$, the
+identity on $K_0$, and $-I$ into one automorphism of
+$HK_0(E[\ell])$ over $K$.
+
+Apply Chebotarev over $\mathbb Q$ to its conjugacy class and choose
+a prime above each resulting $p$ with precisely that arithmetic
+Frobenius. Then $p$ splits completely in $K$ and the projection
+to the torsion representation is $-I$. At the chosen prime the
+reduction of $\zeta_h$ has order $h$. Define $\lambda_v$ by
+\[
+              \bar x^{(p-1)/h}=\bar\zeta_h^{\,\lambda_v(x)}
+                            \qquad(x\in\mathcal O_v^\times).
+\]
+The cyclic residue group gives surjectivity. Applying Frobenius
+to $u^{1/h}$ and reducing proves the required restriction.
+
+For each $q\in T\cup U_*$ choose one prime $v\mid q$ of $F$.
+For $q\in T$ take a surjective residue character
+$\lambda_v:\mathcal O_v^\times\to\mathbb Z/h$. For $q\in U_*$
+take a character on the full group $F_v^\times$ given by
+\[
+  \lambda_v(q^j u)=j+\theta_v(\bar u)\pmod h,\qquad
+  j\in\mathbb Z,\quad u\in\mathcal O_v^\times,
+\]
+where $\theta_v:\mathbb F_q^\times\to\mathbb Z/h$ has image of
+order $\ell^{b_q}$. Indeed $q$ is a uniformizer since $q$ splits
+in $F$, and $q\equiv1\bmod h$ by the Weil pairing and splitting
+in $\mathbb Q(E[h])$. Let $a_*$ be the sum of all these restrictions
+to $A$, including the valuation terms above $U_*$.
+Choose two distinct auxiliary primes $p_0,p_1$ by the preceding
+construction with restrictions $-a_*$ and $0$, respectively.
+At each chosen prime $v$ use $\lambda_v$ and at $\tau v$ use
+$x\mapsto-\lambda_v(\tau x)$ on the corresponding local group.
+Their sum on $A$ is zero since the sum on the chosen side already
+vanishes. Use the zero character on $F_v^\times$ at the places
+in $\Sigma$ away from $U_*$ and on all remaining unit groups
+outside $\Sigma$.
+
+These data give an id\`ele class character $\chi$ by the presentation
+\[
+ \mathbb A_F^\times/F^\times \simeq
+ \left(\prod_{v\in\Sigma} F_v^\times
+       \times\prod_{v\notin\Sigma}\mathcal O_v^\times\right)/A .
+\]
+Indeed the class group condition allows clearing the valuations
+outside $\Sigma$ by a principal id\`ele, with ambiguity exactly $A$.
+The character is surjective and $\chi^\tau=-\chi$. By reciprocity
+its field $W$ is Galois over $\mathbb Q$ with the stated local
+behavior. In particular, above $U_*$ the uniformizer maps to
+$\pm1$ in $\mathbb Z/h$, generating the decomposition group,
+while the units give exactly the prescribed inertia.
+A lift of $\tau$ has square in the cyclic group
+fixed by inversion, hence has square one. This proves the dihedral
+assertion. The real places split. Every nontrivial subextension of
+$W/F$ ramifies above $p_0$, proving disjointness from $D_0$.
+
+For both counts write $\Delta_F=|\operatorname{disc}F|$ and put
+\[
+ Q_*=\prod_{q\in U_*}q,\qquad
+ C_*=\prod_{q\in U_*}q^{\,h-h/\ell^{b_q}}.
+\]
+Away from $U_*$ we group the ramification primes into two coprime
+squarefree products $P,R$, with index $h$ above each prime dividing
+$P$ and index $\ell$ above each prime dividing $R$.
+The conductor ideal of $\chi$ is $Q_*PR\mathcal O_F$.
+For a field $L$ fixed by a reflection we have
+\begin{equation}\label{eq:anti-discriminant}
+ \begin{aligned}
+ |\operatorname{disc}L|&=\Delta_F^{(h-1)/2} C_* P^{h-1}R^{\varphi(h)},\\
+ |\operatorname{disc}W|&=\Delta_F^h C_*^2 P^{2(h-1)}R^{2\varphi(h)} .
+ \end{aligned}
+\end{equation}
+Indeed tame inertia of order $e$ in the rotation group acts
+freely on the $h$ letters, contributing $h-h/e$ to the first
+discriminant exponent. At each prime dividing $\Delta_F$ the
+decomposition group is a reflection by complete splitting over
+$F$. Its action gives one rational factor and $(h-1)/2$ copies
+of the local quadratic field. This includes wild ramification at
+$2$. The second identity follows by the discriminant tower formula.
+The factors involving $U_*$ are fixed throughout both counts.
+
+For the disjoint sequence fix $p_0$ and vary $p_1$ over distinct
+primes from the construction with zero restriction. Here
+$P=p_0p_1\prod_{q\in T}q$ and $R=1$. At the new $p_1$ the preceding
+fields and $D_0$ are unramified, whereas $W/F$ is totally ramified.
+Thus each new field is disjoint from their compositum over $F$.
+The discriminants are distinct, and Chebotarev supplies
+$\gg Y/\log Y$ choices of $p_1$ up to $Y$. This gives the first bound.
+
+For the second count fix both $p_0,p_1$ and the preceding local
+characters. We add ramification of index $\ell$ at primes dividing
+$R$. For the moment exclude a further finite set of reserved primes,
+specified below. At every other prime $p$ outside the earlier
+exclusions and $\{p_0,p_1\}$ put $g_p=\operatorname{Fr}_p|_{E[\ell]}$.
+In both rows of the table we also require complete splitting in $K_0$.
+\[
+\begin{array}{c|ccc}
+ &\text{in }F &p\bmod\ell &\text{condition on }E[\ell]\\ \hline
+ \mathcal P_+ &\text{split}& 1 & \ker(g_p-I)=0\\
+ \mathcal P_- &\text{inert}&-1 & \ker(g_p^2-I)=0 .
+\end{array}
+\]
+Both sets are silent over $F$. Take any squarefree $R$ supported
+on their union. At $p\mid R$ in $\mathcal P_+$ choose one of the
+two places once and for all and use any nonzero residue character
+into $(\mathbb Z/h)[\ell]$, with the negative conjugate at the other
+place. At $p\in\mathcal P_-$ use any nonzero character of
+$\mathbb F_{p^2}^{\times}$ into the same subgroup. It is already
+anti-invariant since $\tau$ acts by the $p$th power. There are
+$\ell-1$ choices at each rational prime in either case.
+
+The added characters have total restriction
+$b:A\to(\mathbb Z/h)[\ell]$ with $b\circ\tau=-b$.
+There are only finitely many such $b$ since $A$ is finitely generated.
+For each nonzero $b$ reserve in advance a distinct prime supplied
+by the auxiliary construction with $a=-b/2$, using division in
+$\mathbb Z/h$. At that prime the prescribed order-$h$ character
+and its negative conjugate have total restriction
+$a-a\circ\tau=-b$. Use only this reserved prime, or none if $b=0$.
+The resulting character descends as before, and $P$ now ranges over
+a fixed finite set. Disjointness from $D_0$ still follows at $p_0$.
+
+Different choices give distinct fields. The ramification away from
+the reserved and fixed primes recovers $R$. Two characters defining
+the same $W/F$ differ by a unit scalar modulo $h$, necessarily one
+by their common surjective restriction at $p_0$. This recovers
+all the residue characters. Moreover $W$ is the normal closure of
+$L$, since a reflection subgroup has trivial core, so distinct $W$
+also give nonisomorphic reflection fields.
+
+By the disjointness of $FK_0$ and $\mathbb Q(E[\ell])$, the two
+splitting prescriptions each have density $1/d_0$ before imposing
+the matrix conditions. Each prescribed determinant has probability
+$1/(\ell-1)$. Among matrices of determinant one, exactly $\ell^2$
+have a fixed vector other than zero. These are the identity and
+the conjugates of a nontrivial unipotent matrix, whose centralizer
+in $\operatorname{GL}_2(\mathbb F_\ell)$ has size $\ell(\ell-1)$.
+Among matrices of determinant $-1$, the square has a nonzero fixed
+vector exactly for the conjugates of $\operatorname{diag}(1,-1)$,
+with centralizer of size $(\ell-1)^2$. The two excluded fractions
+in the determinant fibers are therefore $\ell/(\ell^2-1)$ and
+$1/(\ell-1)$. It follows that
+\[
+       (\ell-1)\operatorname{dens}(\mathcal P_+\cup\mathcal P_-)
+           =\delta .
+\]
+The nonnegative multiplicative function supported on these squarefree
+$R$ with value $(\ell-1)^{\omega(R)}$, where $\omega$ counts distinct
+prime divisors, is Frobenian of mean $\delta$. Indeed the prime
+conditions are conjugacy invariant outside finitely many primes,
+the higher prime powers have value zero and the values are
+$O_{\ell,\varepsilon}(R^\varepsilon)$ for every $\varepsilon>0$.
+By \href{https://doi.org/10.4171/JEMS/1374}{Loughran--Matthiesen,
+\emph{Frobenian multiplicative functions and rational points in
+fibrations}}, Definitions~2.6--2.7 and Lemma~2.8, its sum up to
+$Y$ is asymptotic to $cY(\log Y)^{\delta-1}$ with $c>0$.
+For the normalization of such constants use
+\href{https://arxiv.org/abs/2010.12929}{de la Bretèche--Tenenbaum,
+Theorem~2.1}, as in Section~\ref{sec:valcount}.
+Taking $Y$ a sufficiently small fixed multiple of $X^{1/\varphi(h)}$
+in \eqref{eq:anti-discriminant} proves the second bound.
+\end{proof}
+
+\begin{remark}[Silence after base change]\label{rem:anti-base-count}
+The image hypothesis holds for all sufficiently large $\ell$ by
+Serre's open image theorem. The primes acting by $-I$ in the
+construction remain silent in every odd-degree Galois extension
+$B/F$, since their residue degrees $f$ are odd and $(-I)^f=-I$.
+At every auxiliary prime a quadratic twist through $K_0$ is locally
+isomorphic to $E$.
+
+Suppose $B/F$ is cyclic of odd degree $m$ and $B/\mathbb Q$ is
+dihedral. To retain silence over $B$ in the second count one can use
+\[
+ \delta_B=\frac1{d_0}\left(
+       \frac1m\left(1-\frac{\ell}{\ell^2-1}\right)
+                       +1-\frac1{\ell-1}\right)
+\]
+in place of $\delta$. Exclude the primes ramified in $B$. For
+$\mathcal P_-$ the Frobenius in $B/\mathbb Q$ is a reflection,
+so the place in $F$ splits completely in $B/F$. For $\mathcal P_+$
+require splitting in $B$ as well. This divides its density by $m$.
+Indeed $B$ has maximal abelian subfield $F$, so $B\cap K_0=\mathbb Q$
+and $BK_0$ has maximal abelian subfield $FK_0$. Its intersection
+with $\mathbb Q(E[\ell])$ is solvable, hence contained in
+$\mathbb Q(\mu_\ell)$ by perfectness, and is therefore trivial.
+If $\gcd(m,\ell^2-1)=1$ the original $\delta$ works unchanged,
+since the eigenvalues of $g_p$ lie in $\mathbb F_{\ell^2}^\times$
+and taking an $f$th power for $f\mid m$ cannot introduce a fixed vector.
+\end{remark}

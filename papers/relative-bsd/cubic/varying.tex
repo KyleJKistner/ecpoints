@@ -1,0 +1,328 @@
+\section{A varying real quadratic field in the rank-one case}
+\label{sec:varying}
+
+The two-dimensional representation of the dihedral group of order
+eight can be induced from either of its two Klein four subgroups.
+Switching subgroups can change the splitting of a chosen multiplicative
+prime. This lets us apply the rank-one converse over a real quadratic
+field even when that prime splits in the original field.
+
+\subsection{A uniform criterion at a multiplicative prime}
+
+\noindent\textbf{Hypothesis R (rank-one converse).}
+\label{hyp:rankone}
+We use the following result as an input from the preprint of
+\href{https://arxiv.org/abs/2504.21799v3}{Bansal, Jha, Pal and
+Venkat}, Theorems 1.3 and 9.2. For an elliptic curve over a real
+quadratic field, suppose $p>5$ is inert and the curve has split
+multiplicative reduction there. Under their residual irreducibility
+and minimal modular lifting hypotheses, rank one and finiteness of
+the $p$-primary Tate--Shafarevich group imply analytic rank one.
+All simple-zero conclusions of this section are conditional on
+this converse.
+
+\begin{lemma}\label{lem:dihedral-mml}
+Let $E/\mathbb Q$ have multiplicative reduction at $p>5$.
+Suppose that $E[p]$ is irreducible over $\mathbb Q$ and that
+\begin{equation}\label{eq:dihedral-tate}
+     p\nmid v_q(j(E))\qquad
+     \text{for every rational prime $q$ with $v_q(j(E))<0$, including $p$.}
+\end{equation}
+For every real quadratic field $H$ in which $p$ is inert, and every
+quadratic character $\eta$ of $H$ trivial at the place over $p$,
+$B=E_H^\eta$ has split multiplicative reduction there and satisfies
+\textup{(irred)} and \textup{(MML)} of that preprint.
+\end{lemma}
+\begin{proof}
+The unramified quadratic extension splits either multiplicative
+type. The local Tate parameter has valuation $-v_p(j(E))$. Its
+class remains nonzero modulo $p$th powers after adjoining $\mu_p$
+over this unramified quadratic extension, since the ramification
+index is $p-1$. Thus the image on $E[p]$ contains a transvection.
+By irreducibility some conjugate has a different fixed line.
+In the basis of those two lines their powers give all upper and
+lower elementary unipotent matrices, so the image contains
+$\operatorname{SL}_2(\mathbb F_p)$. Restriction to an abelian
+extension preserves this containment by perfectness, as does
+twisting by a character of the restricted group, by taking
+commutators again. In particular absolute irreducibility holds
+over $H$ and over $H(\zeta_p)$.
+
+We check minimality directly using
+\href{https://arxiv.org/abs/math/0602606}{Fujiwara}, Definitions
+3.3, 3.10--3.11, 3.32 and 6.11. Use the parallel weight-two
+Hilbert newform of $B$ from quadratic base change and twisting.
+Its central character is trivial and the determinant has the
+prescribed cyclotomic normalization. At $p$ its local representation
+is ordinary Steinberg with unramified smooth ordinary character.
+The residual extension on inertia, up to the common Tate twist,
+is the Kummer class of the Tate parameter. The valuation map in
+Definition 3.10 sends it to $-v_p(j(E))\bmod p\ne0$. Hence the
+minimal ordinary condition is the nearly ordinary one. The
+additional spherical requirement in Definition 6.11(6) applies
+only in the nearly ordinary finite case.
+
+At $v\mid q\ne p$ of potentially good reduction, the finite inertia
+image has order divisible only by $2$ and $3$, by its action on the
+good special fiber fixing the origin. After extending coefficients,
+averaging against each lifted inertia character gives a direct
+summand whose rank equals the residual multiplicity. This verifies
+the fixed-space condition of Definition 3.3(3) for reducible local
+representations and also preserves both prescribed characters in
+the exceptional induced case. In the other absolutely irreducible
+case only the determinant is required. At potentially multiplicative
+places first remove the quadratic splitting character. The Tate
+parameter then has valuation $-e(v/q)v_q(j(E))$, prime to $p$
+since $e(v/q)\le2$. The inertia action stays nontrivially unipotent
+modulo $p$, with the same fixed line obtained by reduction. The
+quadratic character is its own Teichm\"uller lift. The determinant
+is unramified at every $v\nmid p$. These checks give a minimal
+modular lifting, including at primes introduced by $\eta$.
+\end{proof}
+
+\subsection{A local logarithm in the rank-one converse}
+
+We record an additional check on the use of Theorem~7.11 of the
+preprint. At an inert prime the local norm in that theorem has
+an infinite kernel, so a point of infinite order alone need not
+have nonzero norm logarithm. The dihedral condition resolves
+this issue for the curves used here and in
+Corollary~\ref{cor:eleven-inert}.
+
+Keep $H,p,E$ as in Lemma~\ref{lem:dihedral-mml}, write $\sigma$
+for the nonidentity automorphism of $H$, and let $\theta$ be a
+quadratic character of $H$ with $\theta_p=1$ and
+$\theta\ne\theta^\sigma$. Untwisting a nontorsion point on
+$E_H^\theta(H)$ gives a point $P$ of $E$ transforming under
+$G_H$ by $\theta$. Fix a place above $p$ and let $g$ lift local
+Frobenius to $G_{\mathbb Q}$. It induces $\sigma$ on $H$.
+The points $P$ and $gP$ belong to distinct character spaces in
+$E(\overline{\mathbb Q})\otimes\mathbb Q$, so both $P+gP$ and
+$P-gP$ have infinite order, also after localization.
+
+The Tate parameter $q$ is in $\mathbb Q_p^\times$ since $j(E)$
+is rational. Put $\delta=1$ for split and $-1$ for nonsplit
+multiplicative reduction over $\mathbb Q_p$. In the Tate
+uniformization over $H_p$, a representative $u\in H_p^\times$
+of $P$ gives $(gu)^\delta$ for $gP$, by quadratic descent.
+Hence $Nu=u\,gu$ represents $P+\delta gP$, with
+$N=N_{H_p/\mathbb Q_p}$. Thus
+\[
+              \log_{Nq}(Nu)=\log_{q^2}(Nu)\ne0.
+\]
+Indeed the logarithm on $\mathbb Q_p^\times$ vanishing on $q^2$
+kills precisely the elements torsion modulo $q^{\mathbb Z}$.
+One can take a power and divide by a power of $q$ to reduce to
+the assertion for units.
+
+Here $\theta=\eta$ or $\eta\epsilon$, where $\epsilon$ cuts out
+the auxiliary totally imaginary quadratic extension in Lemma~8.1
+of the preprint. In both applications $\eta\ne\eta^\sigma$ by
+irreducibility of the induction. To retain this condition for
+$\eta\epsilon$, choose by Chebotarev a prime where $\eta$ and
+$\eta^\sigma$ are unramified and differ. Require $\epsilon$
+to be trivial there and at its conjugate, as well as at the
+finite places dividing the conductor of $B$ or the discriminant
+of $H$. These are permitted local conditions in
+\href{https://annals.math.princeton.edu/1995/142-2/p04}{Friedberg--Hoffstein},
+Theorem~B(2), as used in that lemma. Taking the sign character
+at both real places preserves the global sign $-1$ of $B$,
+as follows from the local sign calculation in
+Theorem~\ref{thm:d4-all}. One can therefore choose such an
+$\epsilon$ ramified at some finite place and giving analytic
+rank one for $B^\epsilon$. The two points to which Theorem~7.11
+is applied then both satisfy the logarithm condition.
+
+This check is independent of the comparison of periods in the
+preprint's equations (7) and (13). In particular,
+\href{https://arxiv.org/abs/2006.14491}{Loeffler--Zerbes},
+Proposition~13.3.2, compares fixed forms. Its integral assertion
+invokes Theorem~13.2.2 and the split-prime hypothesis of
+Section~12.1. That proposition alone does not give a comparison
+uniform in the weight at an inert prime. We retain the rank-one
+converse as an explicit input.
+
+\subsection{Switching the inducing subgroup}
+
+\begin{theorem}\label{thm:varying-rank}
+Assume Hypothesis R and the hypotheses on $E,p$ of Lemma~\ref{lem:dihedral-mml}.
+Fix a quadratic field $F$ in which $p$ splits as $v_1v_2$. For
+$L=F(\sqrt t)$ let $\chi$ be its quadratic character and put
+$B_\chi=E_F^\chi$. Consider the family $\mathcal U_p(F)$ defined by
+\[
+ N_{F/\mathbb Q}(t)>0,\qquad
+ \{\chi_{v_1},\chi_{v_2}\}=\{1,\nu_p\},
+\]
+where $\nu_p$ is the nontrivial unramified quadratic character of
+$\mathbb Q_p$. Every member has dihedral normal closure of degree
+eight. If $\operatorname{rank} B_\chi(F)=1$ and the $p$-primary
+part of its Tate--Shafarevich group is finite, then
+\[
+       \operatorname{ord}_{s=1} R_{L/F}(s)=1.
+\]
+In particular this implication holds for every rank-one member
+under finiteness, independently of any density theorem.
+\end{theorem}
+
+\begin{proof}
+Let $\sigma$ be the nontrivial automorphism of $F$ and set
+$x=\sqrt t$, $y=\sqrt{\sigma t}$, $a=t\sigma t$.
+The opposite local characters imply that $t,\sigma t$ are
+independent modulo squares in $F$. Thus $M=F(x,y)$ has group
+$(C_2\times C_2)\rtimes C_2$ over $\mathbb Q$, with the first
+two generators changing the signs of $x,y$ separately and the last
+one, $\tau$, interchanging them. Let $z$ change both signs.
+The second Klein four subgroup $\langle z,\tau\rangle$ fixes
+\[
+                   H=\mathbb Q(xy)=\mathbb Q(\sqrt a).
+\]
+This field is real by the norm condition. At $p$ the squareclass
+of $a$ is represented by a nonsquare unit, so $p$ is inert in $H$.
+The completions
+of $M$ at $p$ are already the unramified quadratic extension of
+$\mathbb Q_p$. Thus every place over $p$ splits completely in $M/H$.
+
+Take $\eta$ on $\langle z,\tau\rangle$ with $\eta(z)=-1$ and
+$\eta(\tau)=1$. The two signed permutation bases $(x,y)$ and
+$(x+y,x-y)$ of the same rational space give
+\[
+ V=\operatorname{Ind}_{\operatorname{Gal}(M/F)}^{\operatorname{Gal}(M/\mathbb Q)}
+       \chi
+ \simeq
+ \operatorname{Ind}_{\operatorname{Gal}(M/H)}^{\operatorname{Gal}(M/\mathbb Q)}
+       \eta.
+\]
+In particular the same primitive Artin factors, including the
+ramified ones, give
+\[
+ R_{L/F}(s)=L(B_\chi/F,s)=L(E,V,s)=L(E_H^\eta/H,s).
+\]
+The two Weil restrictions to $\mathbb Q$ are isogenous. Indeed, over
+$M$ both are copies of $E^2$ with the indicated signed permutation
+actions on the two factors. The integral change of basis gives
+a homomorphism descending to $\mathbb Q$, with a reverse map whose
+two composites are multiplication by two. Consequently the ranks
+are equal, and the $p$-primary Tate--Shafarevich groups are
+isomorphic by Shapiro's lemma globally and locally, since $p$ is odd.
+Now $\eta$ is locally trivial above $p$. Lemma~\ref{lem:dihedral-mml}
+and the rank-one converse applied over $H$ prove the assertion.
+\end{proof}
+
+\subsection{Size and parity of the family}
+
+For fixed $F$, order the quadratic extensions by the absolute norm
+of the relative discriminant. By Lemma~\ref{lem:quad-count} the
+density of $\mathcal U_p(F)$ among these extensions is
+\begin{equation}\label{eq:varying-density}
+  u_p(F)=\left(\frac{p}{p+1}\right)^2
+  \begin{cases}
+       1/4 & \text{if $F$ is real},\\
+       1/2 & \text{if $F$ is imaginary}.
+  \end{cases}
+\end{equation}
+Indeed each prescribed unramified character has local mass
+$p/(2(p+1))$, and there are two orders for the pair. The norm
+condition requires equal signs at the two real places and is
+automatic at a complex place. The result is unchanged on passage
+to $\mathbb Q$-isomorphism classes of dihedral quartics with
+quadratic subfield $F$, since each conjugate pair has two members.
+
+The field $H$ varies with $L$. For fixed $H$ the squarefree ideal
+$\prod_{\operatorname{ord}_v(t)\ \mathrm{odd}} v$ has norm in the
+rational squareclass of $a$. This norm is bounded by the norm of
+the relative discriminant.
+At split rational primes outside the squarefree representative of
+that class, either both primes occur or neither does. Inert primes
+give squares in the norm and ramified primes have forced exponents.
+Thus only $O_{F,H}(\sqrt X)$ ideals occur up to bound $X$.
+Each ideal determines $t$ modulo squares up to bounded multiplicity
+by finiteness of the class group and of units modulo squares.
+Hence no finite list of fields $H$ accounts for a positive
+fraction of this family.
+
+\begin{corollary}\label{cor:varying-rank}
+Under Hypothesis R, in Theorem~\ref{thm:varying-rank} assume $E(\mathbb Q)[2]=0$.
+For imaginary $F$ assume also the hypothesis of
+Lemma~\ref{lem:imag-test} when required. Assume finiteness of the
+Tate--Shafarevich groups of $B_\chi/F$ for a density-one set of
+members of $\mathcal U_p(F)$. Then on a density-one subset
+\[
+ \operatorname{ord}_{s=1} R_{L/F}(s)
+ =\operatorname{rank} E(L)-\operatorname{rank} E(F)\in\{0,1\}.
+\]
+With the local averages $b_v$ of Theorem~\ref{thm:d4-all}, the
+proportion within $\mathcal U_p(F)$ giving a simple zero is
+\begin{equation}\label{eq:varying-one}
+   d_p(F)=\frac12\left(1+(-1)^{r_2(F)}
+          \prod_{\substack{v\mid 2N_E\\ v\nmid p}} b_v(E/F)\right).
+\end{equation}
+For semistable $E$ this becomes
+\[
+   d_p(F)=\frac12\left(1+(-1)^{r_2(F)}
+          \prod_{\substack{v\mid N_E\\ v\nmid p}}\frac1{Nv+1}\right).
+\]
+\end{corollary}
+\begin{proof}
+Use the density-one Selmer bound of Lemma~\ref{lem:quad-twists}
+over the fixed field $F$. The positive density in
+\eqref{eq:varying-density} allows restriction to this family.
+Kummer theory and quadratic descent identify the rank increment
+with the rank of $B_\chi/F$ and with its $2$-primary Selmer corank
+under finiteness. Rank one is covered by
+Theorem~\ref{thm:varying-rank}. At rank zero apply
+Lemma~\ref{lem:tr-detection} to $E_H^\eta/H$ at an auxiliary
+large good ordinary prime split in $M\mathbb Q(E[5])$. The isogeny
+above transfers finiteness at that odd prime. The residual
+irreducibility condition follows from Serre's open image theorem,
+since multiplicative reduction excludes complex multiplication.
+This is a pointwise choice of auxiliary prime and requires no
+uniformity in $H$.
+
+It remains to count negative signs. In the sign computation in
+Theorem~\ref{thm:d4-all}, the factor at $v$ is
+$\chi_v(-1)w(B_\chi/F_v)$. At the pair above $p$ these factors
+have product $-1$, since exactly one of the two multiplicative
+curves is split and both characters are unramified. The product
+at the infinite places is $(-1)^{r_2(F)}$, since the two real
+characters, when present, agree. All other local distributions
+are unchanged. Taking the mean sign therefore gives
+\eqref{eq:varying-one}. For semistable curves use
+Corollary~\ref{cor:d4-bias}.
+\end{proof}
+
+Under the hypotheses of Corollary~\ref{cor:varying-rank} there
+is a positive contribution from real $F$ in
+which every prime dividing $2N_E$ splits. Indeed the remaining
+finite factors then come in equal pairs, so $d_p(F)\ge1/2$.
+Such fields exist by taking a prime discriminant congruent to
+$1\bmod 8N_E$. Under finiteness for the twists in question,
+the lower density of simple zeros among \emph{all} dihedral
+quartics is consequently at least
+\[
+    \frac1A\sum_{\substack{F\ {\rm real\ quadratic}\\p\ {\rm splits\ in}\ F}}
+           \alpha_F u_p(F)d_p(F)>0,
+\]
+by Lemma~\ref{lem:quad-count}. This bound only needs the hypotheses
+for real $F$. Under the additional assumptions for imaginary $F$,
+their terms with $p$ split can be added as well.
+
+\begin{corollary}\label{cor:eleven-split}
+Let $E=X_0(11)$ and assume Hypothesis R and the finiteness inputs of
+Corollary~\ref{cor:eleven-inert}. For every fixed real quadratic
+$F$ in which $11$ splits, the members of $\mathcal U_{11}(F)$
+with $g(L)=\operatorname{ord}_{s=1}R_{L/F}=1$ have density
+$121/576$ among all dihedral quartics over $F$. Over any nonempty
+set of real quadratic fields unramified at $11$, the lower density
+of $g(L)=\operatorname{ord}_{s=1}R_{L/F}\in\{0,1\}$ is at least
+$409/576$.
+\end{corollary}
+\begin{proof}
+The calculation in Corollary~\ref{cor:eleven-inert} verifies
+Lemma~\ref{lem:dihedral-mml} for $p=11$. The product in
+\eqref{eq:varying-one} is one, as the only bad prime is $11$.
+Thus $d_{11}(F)=1$ for real $F$ with $11$ split, and
+$u_{11}(F)=(11/12)^2/4=121/576$. For inert $11$ the simple-zero
+contribution of Corollary~\ref{cor:eleven-inert} is $121/488$.
+In either case add the disjoint rank-zero half of
+Theorem~\ref{thm:dihedral} and sum by Lemma~\ref{lem:quad-count}.
+\end{proof}

@@ -1,0 +1,883 @@
+\input{preamble}
+\hypersetup{pdftitle={Selmer stability in quaternion extensions of the rationals}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\qb}{Q_8}
+\newcommand{\qqH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\qtr}{\operatorname{trd}}
+\newcommand{\qP}{\mathfrak P}
+\newcommand{\cst}{c_{\mathrm{sym}}}
+\newcommand{\qu}{\mathfrak q}
+\newcommand{\Qeight}{\mathcal F}
+\renewcommand{\thetheorem}{\ifnum\value{section}=0 \Alph{theorem}\else\arabic{section}.\arabic{theorem}\fi}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Selmer stability in quaternion extensions\\[3pt]
+of the rationals\par}
+\vspace{5pt}
+{\large\sffamily\color{muted} A residual law for all biquadratic quotients in absolute discriminant order\par}
+\vspace{7pt}\hrule\vspace{10pt}
+
+Let $E/\Q$ be an elliptic curve with $V=E[2]$ and
+$\Gal(M/\Q)=S_3$ for $M=\Q(V)$. Write $\selt(E/J)$ for the
+$\Z_2$-corank of $\Sel_{2^\infty}(E/J)$.
+For a Galois extension $L/\Q$ with group
+$\qb=\{\pm1,\pm i,\pm j,\pm k\}$ let $K=L^{\{\pm1\}}$.
+Write $\Qeight(X)$ for \emph{all} such fields with $|\Disc L|\le X$,
+counting each field once. Put
+\[
+ \cst=\prod_{i\ge1}(1+2^{-i})^{-1}=0.41942244\ldots .
+\]
+
+\begin{theorem}[The central quadratic step]\label{thm:main}
+In $\Qeight(X)$ the lower limiting proportion satisfying
+\[
+ E(L)=E(K),\qquad \selt(E/L)=\selt(E/K)
+\]
+is at least $\cst$. The same lower bound holds separately over
+every fixed biquadratic $K$ admitting a quaternion lift.
+In fact an explicit residual statistic has a limiting distribution
+and its zero mass is at least $\cst$.
+\end{theorem}
+
+\begin{theorem}[Stability from the ground field]\label{thm:base}
+The following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item A positive lower proportion in $\Qeight(X)$ satisfies
+$E(L)=E(\Q)$ and $\selt(E/L)=\selt(E/\Q)$.
+\item At least one quaternion extension has $\selt(E/L)=\selt(E/\Q)$.
+\item There exists a biquadratic field $K_0$ admitting a quaternion
+lift for which the three nontrivial quadratic twists of $E$ attached
+to $K_0$ all have even $2$-Selmer dimension over $\Q$.
+\end{enumerate}
+In particular these conditions hold if $\dim_{\F_2}\Sel_2(E/\Q)$ is even.
+For every parity, Proposition~\ref{prop:test} gives a finite local
+test for (iii).
+\end{theorem}
+
+The last implication of Theorem~\ref{thm:base} uses only finitely
+many auxiliary primes. The proportion there may depend on $E$.
+The constant in Theorem~\ref{thm:main} concerns the last step.
+A nonzero residual group need not imply any rank growth.
+
+\paragraph{Status.}
+These are proposed deductions for review. The proof uses the
+exceptional-field estimate of Lemke Oliver and Smith [LOS] and
+standard duality. Three steps requiring particular scrutiny are the
+Cartier pairing at noncyclic local images, the extra global class
+used to determine a transverse line, and conditioning on many
+quadratic residue symbols. We give these arguments below.
+No assertion on higher elementary divisors, finiteness of $\Sha$,
+or priority is intended.
+
+\section{Counting by the absolute discriminant}\label{sec:count}
+
+Fix a biquadratic $K$ admitting a lift. Identify $\Gal(K/\Q)$ with
+$\qb/\{\pm1\}$ and choose one lift $h_0:G_\Q\to\qb$.
+All lifts of this identification are $h=h_0\chi$ for a quadratic
+character $\chi$, including the trivial one. They are onto because
+every proper subgroup has cyclic image in the quotient. Every
+automorphism of the quotient lifts, by permuting the three pairs of
+quaternion units with suitable signs. The kernel of this action on
+the quotient consists of the four independent sign choices on $i,j$.
+Thus a field occurs exactly four times, including after imposing
+any bound on $|\Disc L|$.
+
+Let $r=r(K)$ be the product of the odd primes ramified in $K$.
+At every such prime tame inertia in $L$ has order four. At other
+ramified odd primes it has order two. If $n$ is the product of the
+latter primes, then
+\[
+                |\Disc L|=2^{e_2} r^6 n^4 .
+\]
+For fixed $K,n$, the ratio of two lifts with these data is quadratic
+and unramified outside $2rn$. At a prime dividing $n$ they agree on
+inertia, so the ratio is unramified there too. There are
+$O(2^{\omega(r)})$ such ratios, by rational square classes supported
+at $-1,2$ and the primes dividing $r$. At most $O(4^{\omega(r)})$
+biquadratic fields have the indicated $r$, by choosing two generators.
+Consequently
+\begin{equation}\label{eq:tail}
+ X^{-1/4}\#\{L\in\Qeight(X):r(K)>R\}
+          \ll \sum_{r>R}8^{\omega(r)}r^{-3/2}=o_{R\to\infty}(1).
+\end{equation}
+
+For the fixed lift let $S$ contain $\infty,2$, all primes dividing
+$N_E$ and all primes ramified in $h_0$. Write $S_f$ for its finite
+part. Write $\chi$ as the character of a signed squarefree integer
+$b m$ where $b$ is supported on $S_f$ with sign included, and $m$
+is positive squarefree and prime to $S_f$. Fix $b$ and a reduced
+class of $m$ modulo
+\[
+                D_S=8\prod_{p\in S_f,\ p\ne2}p .
+\]
+These choices, called a profile, determine $h$ at $S$.
+Outside $S$ inertia is central of order two precisely at $q\mid m$.
+Hence $|\Disc L|=C m^4$ with $C>0$ fixed on the profile. In each
+profile the count is asymptotic to a positive constant times $X^{1/4}$
+by squarefree counting in a fixed progression. Below we prove a law
+for every profile. Summing with these weights, dividing by four and
+using \eqref{eq:tail} gives the unrestricted law. No uniform estimate
+in the varying biquadratic field is needed.
+
+\section{The quaternion lattice and the residual pairing}
+
+Use the Hurwitz order
+\[
+ \qqH=\Z\langle 1,i,j,(1+i+j+k)/2\rangle
+       \subset (-1,-1)_\Q,\qquad
+ O=\qqH\otimes\Z_2,\quad \pi=1+i .
+\]
+Angle brackets here denote the additive span. Write $\bar x$ for
+quaternion conjugation and $\qtr(x)=x+\bar x$. We record
+\[
+ \qP=\pi\qqH=\qqH\pi,\quad \qP^2=2\qqH,\qquad
+ \qqH/\qP=\F_4,\qquad \qqH^*=\pi^{-1}\qqH
+\]
+where the dual uses $B(x,y)=\qtr(x\bar y)$. Indeed conjugation by
+$\pi$ fixes $i$ and permutes $j,k$ up to sign. Multiplication by
+$\pi$ has determinant four and $\pi^2=2i$. Modulo its ideal $i=1$
+and $j=1$ as conjugation by $(1+i+j+k)/2$ cycles the three units.
+The last generator satisfies $t^2-t+1=0$, giving the indicated
+field, and conjugation reduces to squaring. The Gram determinant
+of $B$ in the displayed basis is four. For each basis vector $z$,
+$\qtr(\pi^{-1}z)$ is integral, proving the dual assertion by index.
+Modulo two $\qtr$ reduces to the trace of $\F_4/\F_2$.
+
+Let $A$ be the twist of $E\otimes_\Z\qqH$ with Galois action
+on the coefficient lattice given by right multiplication by
+$h(g)^{-1}$. Left multiplication by $\qqH$ acts over $\Q$.
+The regular representation of $\qb$ splits over $\Q$ into the
+regular representation of its quotient and the four-dimensional
+quaternion space. Indeed the two central idempotents for the
+central involution give this splitting, and the negative component
+maps onto the quaternion algebra by the units. Clearing denominators
+gives a $\Q$-isogeny
+\[
+           \Res_{L/\Q}E_L\sim \Res_{K/\Q}E_K\times A .
+\]
+The statistic
+\[
+        d(L)=\dim_{\F_4}\Sel_{2^\infty}(A/\Q)[\pi]
+\]
+is intrinsic. The automorphisms of $\qb$ preserve the Hurwitz order
+and its ideal $\qP$, and multiplication by any generator gives the
+same kernel. Put $D=A[2^\infty]$. Multiplication by $\pi$ identifies
+the coefficient lattice $\pi^{-1}O/O$ with $O/\pi O$ and hence
+$D[\pi]$ with $V\otimes_{\F_2}\F_4$ with trivial Galois action on
+the second factor. In particular $D^{G_\Q}=0$, by successive
+multiplication by $\pi$. Let
+\[
+ H_v=H^1(\Q_v,V),\qquad
+ \LL_v=\ker\big(H_v\otimes\F_4\longrightarrow H^1(\Q_v,A)\big).
+\]
+This is the isogeny Kummer image and also the preimage of the
+local infinite Kummer condition. It is $\F_4$-linear by left
+multiplication on $A$, which acts on our coefficient coordinate
+through $\alpha\mapsto\pi\alpha\pi^{-1}\bmod\qP$. The long exact
+sequence for $\pi$ on $D$ identifies the residual group with
+global classes for these local conditions. Shapiro's lemma with
+the local Kummer maps and invariance of corank under isogeny give
+\begin{equation}\label{eq:gain}
+ 0\le \rk E(L)-\rk E(K)\le \selt(E/L)-\selt(E/K)
+    =\selt(A/\Q)\le 4d(L).
+\end{equation}
+Indeed $\#\Sel_{2^\infty}(A/\Q)[2]\le
+(\#\Sel_{2^\infty}(A/\Q)[\pi])^2$ since $\pi^2=2i$.
+
+Let $b_v$ be the local Tate pairing on $H_v$ induced by the Weil
+pairing. By [KMR, \S\S3,5] it is the polar form of a quadratic
+form $\qu_v$ for which all quadratic-twist Kummer conditions are
+totally singular. In particular $b_v$ is symplectic. For every
+global class $z$, $\sum_v\qu_v(z_v)=0$.
+
+\begin{lemma}\label{lem:herm}
+At every place $\LL_v$ is its own annihilator for the Hermitian
+pairing $b_v(x,\bar y)$ on $H_v\otimes\F_4$, where $b_v$ is extended
+bilinearly and the bar acts on coefficients.
+\end{lemma}
+\begin{proof}
+The dual variety uses $\qqH^*$ with the same right action because
+$B$ is invariant. Identify it with $A$ by left multiplication by
+$\pi$. The dual isogeny then acts by $\bar\pi$, with the same
+kernel as $\pi$ and the same Kummer image, since the images are
+defined by the inclusion of the kernel in the abelian variety.
+Under this identification the Cartier pairing on the two kernels
+is the Weil pairing on $V$ times the coefficient pairing
+\[
+       (a,b)\longmapsto
+       \qtr(a\bar b\,i)\bmod 2
+          =\Tr_{\F_4/\F_2}(a\bar b).
+\]
+Indeed represent the two coefficient vectors before identifying
+the dual by $\pi^{-1}a$ and $\pi^{-2}b$. The isogeny pairing
+evaluates the dual vector on the image of the first lift under
+$\pi$, giving $B(a,\pi^{-2}b)=\qtr(a\bar b\,i)/2$ modulo $\Z_2$.
+Equivalently, on $2$-torsion use the factorization $[2]=\bar\pi\pi$
+to lift the second vector through the dual of $\bar\pi$ and use
+the usual Weil pairing. Local isogeny duality [C, Proposition B.1]
+now gives self-annihilation for the trace pairing. Since $\LL_v$
+is $\F_4$-linear, testing all its scalar multiples gives the
+Hermitian assertion by nondegeneracy of the field trace.
+\end{proof}
+
+\section{The primes outside the fixed set}\label{sec:local}
+
+First consider any place $v$ with cyclic quaternion image, including
+$2$ and $\infty$ when applicable. Choose a subgroup $\langle u\rangle$
+of order four containing the image. The Hurwitz order is free of rank
+two as a right module over $\Z[u]$, being finitely generated and
+torsion-free over this Gaussian principal ideal domain. A basis thus
+splits $A$ over $\Q_v$ into two copies of the twist with lattice
+$\Z[u]$. Right multiplication by $1-u$ acts on each copy.
+Since $u$ reduces to $1$ modulo $\qP$, the lattice $\qqH(1+u)$
+lies in $\qP$ and equals it by index four. Hence
+\[
+ \qqH(1-u)^{-1}=\tfrac12\qqH(1+u)=\tfrac12\qP=\pi^{-1}\qqH.
+\]
+Thus right multiplication by $1-u$ and left multiplication by $\pi$
+have the same kernel in $A$, and its inclusion splits into two
+identical inclusions under this decomposition. Changing back to our
+coefficient coordinate acts by an invertible $\F_2$-linear map on
+the two-dimensional coefficient factor. Consequently
+$\LL_v=L_v\otimes\F_4$ for a single $\F_2$-Lagrangian
+$L_v\subset H_v$ for $b_v$, by Lemma~\ref{lem:herm}.
+If the image is central this is just the usual quadratic-twist
+condition, as follows also by splitting the four copies of the
+quadratic twist and using the inclusion on $2$-torsion.
+
+For $q\notin S$, inertia is central, so the local image is generated
+by a Frobenius lift and a subgroup of $\{\pm1\}$ and is cyclic.
+Write $F$ for the arithmetic Frobenius on $T_2E$,
+$w_q=\dim_{\F_2}V^{\bar F}$ and $U_q=H^1_{\rm ur}(\Q_q,V)$.
+Then $U_q=V/(\bar F-1)V$ has dimension $w_q$ and
+$\dim H_q=2w_q$.
+If $q\nmid m$ then $L_q=U_q$ by good reduction.
+
+\begin{lemma}\label{lem:local}
+For $q\mid m$ with $w_q=1$, $L_q$ is transverse to $U_q$.
+On its nonzero vector the value of $\qu_q$ is $0$ if
+$\Fr_q(K/\Q)=1$, and $1$ otherwise. Thus this line is independent
+of the central Frobenius sign. At width two, $L_q$ is unramified if
+$\Fr_q(K/\Q)\ne 1$ and otherwise is the ramified quadratic-twist
+condition, determined by the local character.
+\end{lemma}
+\begin{proof}
+Here are details of the cyclic computation, as in [T].
+Work with the cyclic factor over $R=\Z_2[i]$, $t=i-1$, and denote
+the Frobenius character by $a\in\{\pm1,\pm i\}$, taking the inverse
+character on the lattice. Inertia acts by $-1$, so the local
+invariants of the divisible module are the kernel of $F-a$ on
+$(R/t^2)^2$. At odd $q$ the local infinite Kummer image vanishes
+since an open subgroup of local points is pro-$q$. The connecting
+cocycles of these invariants therefore give $L_q$.
+At width two $\bar F=1$, so for $a=\pm i$ these invariants are
+killed by $t$. Their connecting cocycles vanish on inertia since
+$2$ is divisible by $t^2$. For $a=\pm1$ the image is central.
+
+At width one choose a basis $b_1,b_2$ with $\bar F$ the upper
+unipotent block. Write $F=(f_{ij})$ and $x=a-1$. Modulo $t^2$ the
+kernel is generated freely by $z=b_1+xb_2$, since $x^2=0$ there.
+The connecting cocycle on an inertia generator is
+$(-2/t^2)b_1=b_1\bmod t$. Its Frobenius value in the coinvariants
+has $b_2$ coordinate
+\[
+       a^{-1}(f_{21}+(f_{22}-1)x-x^2)/t^2
+                \equiv f_{21}/t^2-x^2/t^2 \pmod t .
+\]
+The last term vanishes for $a=\pm1$ and equals one for $a=\pm i$.
+Thus the two cases give distinct transverse lines. The central case
+is a quadratic-twist condition, totally singular for $\qu_q$.
+Adding the nonzero vector of $U_q$ changes the quadratic value by
+one on a transverse vector. This proves the claim.
+\end{proof}
+
+\section{The finite boundary and a global auxiliary class}\label{sec:aux}
+
+Keep the profile fixed. At places in $S$ we allow arbitrary local
+quaternion images. Put
+\[
+ B_S=\bigoplus_{v\in S}H_v,\quad \dim B_S=2s,\quad
+ b_S=\bigoplus b_v,\quad \qu_S=\sum_{v\in S}\qu_v,\quad
+ \Lambda=\bigoplus_{v\in S}\LL_v\subset B_S\otimes\F_4 .
+\]
+Install the external conditions $L_v$ over $\F_2$ for $v\notin S$,
+temporarily using $U_v$ at any unprocessed primes. Write $Z$ for
+the global space with these conditions and no restriction at $S$.
+Let $W$ be its image in $B_S$, and $k$ the dimension of the kernel
+of this localization, called the strict space. Then
+$W=W^\perp$ for $b_S$ by Poitou--Tate, and on completing all changes
+\begin{equation}\label{eq:d}
+             d(L)=k+\dim_{\F_4}\big((W\otimes\F_4)\cap\Lambda\big).
+\end{equation}
+Indeed extending scalars commutes with these kernels and images.
+For clarity, given any finite set $T$ containing $S$ and all
+processed primes, the image of $H^1(G_{\Q,T},V)$ in
+$\bigoplus_{v\in T}H_v$ is self-annihilating by Poitou--Tate
+[C, Theorem 4.2]. Here $G_{\Q,T}$ denotes the Galois group
+unramified outside $T$. Imposing a self-annihilating condition on
+some summands and projecting onto the rest preserves this assertion,
+by taking the orthogonal of the intersection. This proves the
+claim for $W$ and applies also when one more prime is relaxed.
+
+\begin{lemma}\label{lem:aux}
+Suppose at least one installed external condition has
+$\qu_v|_{L_v}\ne0$. There is a global class $c\in H^1(G_{\Q,T},V)$
+independent of $Z$ with
+\[
+  b_v(c_v,x)=\qu_v(x)\quad(x\in L_v,\ v\notin S),\qquad
+  b_S(c_S,w)=\qu_S(w)\quad(w\in W).
+\]
+It can be chosen before drawing the next prime.
+\end{lemma}
+\begin{proof}
+Put $D_T=W\oplus\bigoplus_{v\in T\setminus S}L_v$. On this
+self-annihilating subspace the sum of the quadratic forms is
+linear. It vanishes on the intersection with the global image
+$Y$ by quadratic reciprocity for the forms. As $Y=Y^\perp$,
+the image of $Y$ under pairing against $D_T$ is exactly the
+annihilator of $D_T\cap Y$ in $D_T^*$. Choose a representative
+$c$ giving the stated functional. At primes outside $T$ both
+sides vanish on $U_v$. At the specified nonsingular external
+condition $c_v\notin L_v$, so $c\notin Z$.
+\end{proof}
+
+\section{Selecting the changing primes}\label{sec:sample}
+
+We give the sampling details because the local conditions at width
+two can depend on primes still to be drawn. Set $Y=(X/C)^{1/4}$,
+$T_0=\log\log Y$, $\eta=1/1000$ and $\delta=(\log Y)^{-2}$.
+First sample $m\le Y$ uniformly among squarefree integers prime to
+$S_f$, before restricting to the reduced class modulo $D_S$.
+That class has positive limiting probability. In this sampling
+\[
+                  \Prob(t\mid m)\ll_S 1/t \qquad(t\ge1)
+\]
+where the event denotes divisibility. Use consecutive intervals
+with upper to lower endpoint ratio $1+\delta$ in
+$[\exp((\log Y)^\eta),Y^{1/4}]$, ignoring a last incomplete interval.
+Give a prime the type $(w_q,\Fr_q(K/\Q))$.
+
+With probability $1-o(1)$ there are at least $0.48T_0$ interval
+prime factors of width one, at least one of these has nonidentity
+Frobenius in $K$, the total number of width-two factors is at most
+$0.17T_0$, and the number of factors outside the intervals is at
+most $0.002T_0$. Indeed the proportions of widths one and two in
+$S_3$ are $1/2$ and $1/6$. The first proportion has a positive
+part with nontrivial image in $K$ since $[M\cap K:\Q]\le 2$.
+For each type of Chebotarev density $\gamma$ the full count is
+$\gamma T_0+o_{\Prob}(T_0)$ and the interval count is
+$(1-\eta)\gamma T_0+o_{\Prob}(T_0)$. To see this, for one or two
+distinct primes between $T_0$ and $Y^{1/T_0}$ of product $t$,
+squarefree cofactor counting gives probability
+$(1+o(1))/t$ uniformly, as excluding the primes from the cofactor
+costs $O(1/T_0)$ relatively. Partial summation with fixed-field
+Chebotarev gives the asserted means and the two-prime estimate gives
+variances $o(T_0^2)$. The two discarded ends contribute
+$O(1+\log T_0)$ in expectation by the divisibility bound.
+
+Also discard $\omega(m)>T_0^2$, two factors in the same interval,
+and failure of the size bound when all interval primes are rounded
+up to the corresponding endpoints. The second loss is
+$O(T_0(\delta+\exp(-(\log Y)^\eta)))$ by the two-prime divisibility
+bound and summing reciprocals of possible companions. The last loss
+is $o(1)$ since $Y/(1+\delta)^{T_0^2}\sim Y$. All cuts now depend
+only on the outside primes, occupied intervals and types. Given
+these data, the interval primes are independent uniform draws of
+their specified types.
+
+Freeze all primes except the width-one interval positions. For
+each remaining position record its prime $q$ modulo $D_S$, and
+the signs $(q/r)$ at every frozen width-two factor $r$ outside
+$S$. These separate readings preserve conditional independence and
+allow restriction to the desired class of $m$. They fix every
+external width-two condition by Lemma~\ref{lem:local}, as the local
+quadratic character at odd $r\mid m$ is specified by the square
+class of $bm/r$ there. Every outside width-one line is fixed as
+well. For the unexposed positions only the type is needed to know
+the quadratic value of their eventual transverse line.
+
+\begin{lemma}[Conditional evaluations]\label{lem:sample}
+Consider these remaining draws in an order fixed by the types.
+At any step take a bounded number of independent classes in
+$H^1(G_{\Q,T},V)$ chosen from the history, where $T$ comprises
+$S$, the frozen primes and the already exposed primes. At the next
+prime their unramified localizations, as bits in $U_q$, have the
+law of independent fair bits to total variation error $o(T_0^{-2})$.
+This holds uniformly before stopping on a set of histories of total
+probability $o(1)$, for each fixed bound on the number of classes.
+\end{lemma}
+\begin{proof}
+Write $P$ for the product of primes of $T\setminus S$. The field
+recording $V$ and $a$ cocycles has degree at most $6\cdot4^a$,
+by the semidirect product description. Adjoin $K$ and
+$\Q(\mu_{D_S})$. Denote the resulting field by $N$.
+The remaining signs are characters of the multiquadratic extension
+generated by $\sqrt{r^*}$ for the frozen $r$, where
+$r^*=(-1)^{(r-1)/2}r$. For a specified vector of signs, Fourier
+expansion of its point indicator has absolute coefficient sum one.
+Each Fourier term, multiplied by a test on $N$, uses only one
+additional square root of a product of $r^*$. The degrees of all
+these Galois extensions over $\Q$ have a fixed bound $D_*$ and
+ramification is confined to $T$. The test on cocycle values in
+the one-dimensional coinvariants is conjugacy invariant, since
+conjugation adds a coboundary and transports the unique nonzero
+vector to the unique nonzero vector.
+
+Here are the estimates justifying this expansion for the varying
+fields. For every Galois subfield $U$ of a test field write
+$\Delta_U=|\Disc U|$ and $r_U$ for the product of its ramified
+primes outside $S$. The different bound gives
+$\Delta_U\ll_{S,D_*} r_U^{D_*}$, absorbing the finitely many
+possible wild primes into the constant. Fix
+$0<\eps<1/(3D_*)$. Stop before a draw if any $\eps$-bad field
+$U/\Q$ in [LOS, Definition 1.8] of degree at most $D_*$ has
+$\Delta_U\ge Y_0$ and $r_U\mid P$. Here $Y_0\to\infty$ is chosen
+sufficiently slowly below. A stop implies $r_U\mid m$ in the
+original sample. By [LOS, Theorem 1.9] and the divisibility estimate
+the cost for $Z_0\le\Delta_U<2Z_0$ is
+$O(Z_0^{\eps-1/D_*+o(1)})$. Summing over dyadic $Z_0\ge Y_0$
+costs $o(1)$, also in the profile. This uses no conditioning on
+future survival.
+
+To bound a Fourier term expand its bounded class function into
+irreducible characters of the bounded group. Each nontrivial
+character is faithful on its kernel quotient. If the corresponding
+field $U$ has $\Delta_U\ge Y_0$, the definition of a nonbad field
+bounds its prime sum to either interval endpoint $H$ by
+\[
+       \frac{H}{\log H}\exp(-c\sqrt{\log H})
+\]
+for a common $c=c(D_*,\eps)>0$. Indeed $r_U\mid P\mid m$ and
+$m\le Y$ give $\log\Delta_U\ll_{S,D_*}\log Y$. Hence
+$H\ge\exp((\log Y)^\eta)\ge(\log\Delta_U)^{2+D_*/(2\eps)}$
+for large $Y$.
+For smaller fields choose $Y_0$ by a diagonal argument using
+the fixed-field effective Chebotarev prime sum errors
+[LOS, Theorem 6.7]
+$O_U(H\exp(-c_U\sqrt{\log H}))$, requiring merely
+$(H/\log H)\exp(-(\log Y)^{\eta/3})$ simultaneously for all
+$\Delta_U<Y_0$. Finiteness at every cutoff permits this latter
+choice. Removal of ramified primes costs
+$O_{S,D_*}(1+T_0^2)$ terms. Subtract the endpoint estimates and
+divide by the number of primes in the interval, asymptotic to
+$\delta H/\log H$ by the classical prime number theorem with error
+term. The resulting absolute error, before dividing by the
+probability of the readings, is at most
+$\exp(-\tfrac12(\log Y)^{\eta/3})$ for large $Y$.
+This applies also to the denominator. Each feasible cell in the
+group model has mass at least $(D_*2^{T_0^2})^{-1}$ by the degree
+bound for the compositum with all radicals. Feasibility follows
+from the original prime for the readings and lifting to the
+compositum. Division therefore preserves $o(T_0^{-2})$ accuracy.
+
+Finally the group model gives independent bits. Restriction to
+$G_M$ keeps the classes independent since $H^1(S_3,V)=0$, by the
+normal subgroup of order three with no invariants. The joint
+translation image is $V^a$, as any proper submodule would be
+killed by a nonzero linear combination of projections by simplicity
+and $\End_{S_3}(V)=\F_2$. For $z\in G_M$ and a lift $g$ of a
+three-cycle, the joint value at $[g,z]$ is $(g-1)$ times that at
+$z$. This operator is invertible on $V$. The commutator fixes
+every abelian reading, including $K$ and the congruence class.
+Thus after fixing the linear action and all readings the full
+translation group remains, proving the assertion.
+\end{proof}
+
+\section{The transition on the boundary}\label{sec:chain}
+
+Use first a width-one position with nontrivial Frobenius in $K$.
+Subsequently Lemma~\ref{lem:aux} always applies. At any step relax
+the next prime $q$ along with $S$, and denote the resulting
+localization image by $\Gamma\subset B_S\oplus H_q$.
+It is Lagrangian for the bilinear form by the argument of
+\S\ref{sec:aux}. Write $u$ for the nonzero vector of $U_q$, $l$
+for that of $L_q$, and $\alpha=\qu_q(l)$, known from the type.
+Then $b_q(u,l)=1$.
+
+If the old strict space localizes onto $U_q$, then
+$(0,u)\in\Gamma$, whence $\Gamma=W\oplus U_q$. The new strict
+dimension is $k-1$ and $W$ is unchanged. For bounded $k$ this
+case has probability $1-2^{-k}+o(T_0^{-2})$.
+Otherwise the old image in $B_S\oplus U_q$ is
+\[
+                    \{(w,\phi(w)u):w\in W\}
+\]
+for some $\phi\in W^*$. In the group model $\phi$ is uniform by
+applying Lemma~\ref{lem:sample} to a strict basis extended to a
+basis of $Z$. Choose, using only the history and $\phi$, a vector
+$x\in B_S$ satisfying $b_S(x,w)=\phi(w)$ for all $w\in W$, taking
+$x=0$ if $\phi=0$. A last generator of $\Gamma$ has the form
+$(x,l+\epsilon u)$. Indeed orthogonality determines its first
+coordinate modulo $W$, and adding a graph vector normalizes it
+to $x$.
+
+Write $c_q=\gamma u$ for the localization of the auxiliary class.
+For a global representative of the last generator, quadratic
+reciprocity and bilinear reciprocity against $c$ agree on all
+external summands other than $q$. Subtracting the two identities
+in characteristic two gives
+\begin{equation}\label{eq:epsilon}
+             \epsilon=\qu_S(x)+b_S(c_S,x)+\alpha+\gamma .
+\end{equation}
+The class $c$ was chosen before the draw. Its independence of $Z$
+and Lemma~\ref{lem:sample} make $\gamma$ a fresh fair bit in the
+group model even given the old evaluations. This is the source of
+randomness in the line comparison. The central sign alone cannot
+change the width-one line.
+
+If $\phi=0$, the new $W$ is unchanged and $k$ increases by one
+when $\epsilon=0$, remaining fixed otherwise. If $\phi\ne0$, the
+strict dimension stays fixed and the new boundary is
+\[
+             W'=\ker\phi+\langle x+\epsilon w_0\rangle,\qquad
+                        \phi(w_0)=1 .
+\]
+These claims follow by intersecting $\Gamma$ with $B_S\oplus L_q$
+and projecting to $B_S$. For the strict dimension, the kernel
+of localization to both $S$ and $q$ is unchanged throughout
+the comparison. For $\phi\ne0$ the two choices of $W'$ are
+exactly the other two Lagrangians containing $\ker\phi$, by passage
+to the symplectic plane $(\ker\phi)^\perp/\ker\phi$.
+
+Thus on bounded states $(k,W)$ the transition after the first
+step is approximated to $o(T_0^{-2})$ in total variation by the
+following kernel on $\Z_{\ge0}\times\Lag(B_S)$, with Lagrangians
+taken for $b_S$.
+\begin{itemize}
+\item Move to $(k-1,W)$ with probability $1-2^{-k}$.
+\item Move to $(k+1,W)$ or stay at $(k,W)$, each with probability
+$2^{-k-s-1}$.
+\item For each $W'$ meeting $W$ in codimension one, move to
+$(k,W')$ with probability $2^{-k-s-1}$.
+\end{itemize}
+There are $2(2^s-1)$ neighbors. The graph is connected, since for
+a target $W_1$ and $x\in W_1\setminus W$ the neighbor
+$(W\cap x^\perp)+\langle x\rangle$ increases the intersection
+dimension. The chain is irreducible and aperiodic. Detailed balance
+gives the uniform law of $W$ independent of $k$, with
+\begin{equation}\label{eq:stat}
+  \Prob(k=t)=
+  \left(\prod_{i\ge1}(1+2^{-s-i})^{-1}\right)
+       \frac{2^{-st}}{\prod_{j=1}^{t}(2^j-1)} .
+\end{equation}
+The normalization follows by expanding the product and collecting
+terms with a fixed number of distinct indices.
+
+\paragraph{Passage to the limit.}
+At the start the strict dimension is at most
+$O_{E,S}(1)+0.342T_0$, by allowing two inertia dimensions at each
+width-two factor and one at each outside width-one factor. The
+kernel of these inertia restrictions lies in $H^1(G_{\Q,S},V)$.
+When $k\ge8$, test eight old strict classes. Failure to fill $U_q$
+has probability at most $2^{-8}+o(T_0^{-2})$, and a change of one
+line increases $k$ by at most one. Thus before stopping the
+conditional expectation of $2^{k'}$ is at most
+$0.51\cdot 2^k+2^9$, including small states. Killing this variable
+when a stop occurs can only reduce its expectation.
+With at least $0.48T_0$ steps, the initial contribution before
+any fixed terminal segment of length $a$ is bounded by
+\[
+             0.51^{0.48T_0-a}2^{O_{E,S}(1)+0.342T_0}=o(1).
+\]
+The states there are tight with a common limiting tail bound
+$O(2^{-R})$ above $R$, plus negligible stopping probability.
+
+Fix a cutoff $R$ first, then take $a$ large enough for convergence
+of the chain from all states with $k\le R$, by the countable-state
+ergodic theorem. On this segment $k\le R+a$ for these starting
+states. Use Lemma~\ref{lem:sample} with the larger fixed bound
+$\max(8,R+a+s+1)$, again incurring $o(1)$ total stopping loss.
+Coupling successive steps incurs $o(1)$ further error. One may
+extend a stopped process with the ideal kernel from the stopping
+time, bounding the discrepancy by the probability of a stop in
+the original process. No transition is conditioned on avoiding a
+future stop. Letting $Y$ tend to infinity and then the tail and
+mixing tolerances to zero proves total variation convergence to
+\eqref{eq:stat} and uniform independent $W$.
+
+\section{Computing the zero mass}\label{sec:zero}
+
+For each profile, \eqref{eq:d} with independent $k,W$ as above
+is the asserted limiting distribution. We compute its zero mass.
+Let $J=\Lambda\cap\bar\Lambda=J_0\otimes\F_4$ by descent, with
+$\dim_{\F_2}J_0=j$. Since $\Lambda^\perp=\bar\Lambda$ for the
+bilinear form by Lemma~\ref{lem:herm}, $J$ is the radical of its
+restriction to $\Lambda$. Thus $s-j=2h$ is even. We claim
+\begin{equation}\label{eq:mass}
+              \Prob(d=0)=\cst\prod_{a=1}^{h}(1+2^{-2a})
+\end{equation}
+in the limiting law.
+
+First reduce $B_S$ by the isotropic space $J_0$, obtaining the
+symplectic space $B'=J_0^\perp/J_0$ of dimension $4h$. Over $\F_4$
+it is the orthogonal sum of $D'=\Lambda/J$ and its conjugate.
+For $W\cap J_0=0$ the reduction
+$W'=(W\cap J_0^\perp+J_0)/J_0$ is Lagrangian in $B'$.
+The original transversality is exactly disjointness from $J_0$
+and transversality of $W'\otimes\F_4$ to $D'$. This follows by
+lifting intersections and using $J\subset\Lambda$.
+The number of lifts of any $W'$ disjoint from $J_0$ equals
+\[
+                   2^{j(s-j)+j(j+1)/2}.
+\]
+Indeed choose a symplectic decomposition with middle space $B'$
+and dual isotropic spaces $J_0,J_0^*$. First lift $W'$ by an
+arbitrary map into $J_0$. After reduction by this lifted subspace
+the remaining choice is a Lagrangian complementary to the image
+of $J_0$ in dimension $2j$, counted by symmetric matrices.
+
+A transverse $W'\otimes\F_4$ is the graph of a symplectic
+isomorphism $D'\to\bar D'$ invariant as a graph under conjugation.
+Equivalently it gives a semilinear symplectic involution of $D'$
+by composing the map with conjugation. All such involutions are
+conjugate under $\Sp_{2h}(\F_4)$, since their fixed spaces descend
+the symplectic form and admit symplectic $\F_2$-bases. The stabilizer
+is $\Sp_{2h}(\F_2)$. There are consequently
+\[
+        \frac{\#\Sp_{2h}(\F_4)}{\#\Sp_{2h}(\F_2)}
+        =2^{(2h)(2h+1)/2}\prod_{a=1}^{h}(1+2^{-2a})
+\]
+choices, by counting symplectic bases. Finally
+$\#\Lag(B_S)=\prod_{i=1}^s(2^i+1)$ by counting incident nonzero
+vectors and reducing by their lines. Multiply the two counts,
+divide by $\#\Lag(B_S)$ and use \eqref{eq:stat} at $k=0$ to obtain
+\eqref{eq:mass}. In particular, if all local images are cyclic
+then $\Lambda$ descends to $\F_2$, $h=0$ and the mass is $\cst$.
+
+By \S\ref{sec:count}, the full law is the countable mixture with
+the corresponding counting weights. Its total mass is finite by
+\eqref{eq:tail} and positive, for example by the liftable fields
+constructed below. Thus the same lower bound holds for the entire
+family. By \eqref{eq:gain}, $d=0$ suffices for equality of ranks
+and coranks. Also $E(L)[2]=0$, since the image on $V$ contains
+the subgroup of order three. Every proper subfield of $L$ lies
+in $K$ because every nontrivial subgroup of $\qb$ contains the
+central involution. A torsion point outside $K$ therefore generates
+$L$, an event confined to finitely many $L$ by Northcott's theorem.
+In every other field with rank equality the central involution
+$\sigma$ has $\sigma P-P$ torsion and hence fixed by $\sigma$.
+It also negates the difference, which must therefore vanish.
+This proves Theorem~\ref{thm:main}.
+
+\section{Constructing a stable lower field}\label{sec:lower}
+
+For independent square classes $a,b$ write $K(a,b)=\Q(\sqrt a,\sqrt b)$
+and write $E^a$ for the quadratic twist. The obstruction to lifting
+$K(a,b)$ to a quaternion extension is
+\begin{equation}\label{eq:obstruction}
+                (a,-1)+(a,b)+(b,-1)\in\operatorname{Br}(\Q)[2],
+\end{equation}
+with quaternion symbols. Indeed the section $(x,y)\mapsto i^x j^y$
+of the quotient gives the cocycle with exponent
+$xx'+yy'+yx'$ on $-1$. Pullback and the Kummer cup product give
+\eqref{eq:obstruction} using $(a,a)=(a,-1)$. A zero class gives a
+lift, necessarily onto. We use the local-global theorem for the
+Brauer group to check vanishing.
+
+We first describe two facts about changing ordinary quadratic
+Selmer conditions at a good odd prime $q$ split in $M$.
+Here $w_q=2$. There are two ramified quadratic local characters,
+and their Kummer planes are precisely the two totally singular
+planes transverse to $U_q$. For a direct calculation, inertia acts
+by $-1$ and Frobenius by $a^{-1}F$ with $a=\pm1$. The generators
+of invariants are $z/2$ for $z$ in a basis of $T_2E$.
+The connecting cocycles have inertia value $z\bmod2$ and
+Frobenius value $(a^{-1}F-1)z/2\bmod2$. Changing the sign adds
+the identity to the graph map, so the planes are disjoint. They
+are totally singular by [KMR, Lemma 5.4] and exhaust the two
+possibilities by [KMR, Lemma 3.7].
+
+Allow a global structure consisting of ordinary quadratic Kummer
+conditions at each place, even if specified separately. The
+localization of its relaxation at $q$ is a totally singular plane
+by Poitou--Tate and quadratic reciprocity. When the old
+localizations fill $U_q$, changing to either ramified plane
+decreases the global dimension by two. When the old global
+dimension is zero the relaxed plane is transverse to $U_q$.
+Choosing the \emph{other} ramified plane keeps the dimension zero.
+In both cases the assertion follows by subtracting the common
+dimension of the strict global kernel.
+
+\begin{lemma}[Changing two twists]\label{lem:change}
+Suppose $K(a,b)$ admits a quaternion lift and the $2$-Selmer
+dimensions of $E^a,E^{ab}$ are both even. There is a positive
+squarefree $d$ supported away from any given finite set such that
+$K(ad,b)$ admits a quaternion lift and both $E^{ad},E^{abd}$
+have zero $2$-Selmer group. The new factor $d$ can be required
+to contain a fresh prime. It can be taken locally square at all
+places above $2N_Eab$ and at the prescribed finite places.
+\end{lemma}
+\begin{proof}
+Take squarefree integral representatives for $a,b$ and a modulus
+$D_0$ divisible by $8$ and all odd primes to be avoided, including
+those dividing $2N_Eab$. Start with the two indicated global
+Selmer structures. As long as one has positive dimension, choose
+a new good odd prime $q\equiv1\bmod D_0$ split in $M$ and $K(a,b)$
+where each positive-dimensional space localizes onto $U_q$.
+Here all positive dimensions are at least two.
+
+For existence, form the sum of the two spaces in $H^1(\Q,V)$.
+There is a linear map from this sum to $V$ surjective on each
+positive-dimensional summand. If both are positive, send two
+common independent vectors to a basis when the intersection has
+dimension at least two. For a one-dimensional intersection send
+its generator to the first basis vector and one additional vector
+from each space to the second. For trivial intersection choose
+the maps independently. For a single positive space any surjection
+works. Evaluate a basis of the sum at split Frobenius. The full
+translation and commutator argument of Lemma~\ref{lem:sample}
+realizes the chosen map, up to change of basis of $V$, while
+fixing the abelian congruence and splitting conditions.
+Ordinary Chebotarev suffices since the data are now fixed.
+Avoid all previous primes as well.
+
+Both old local characters are trivial at the new prime. Change
+both conditions to the same ramified plane. If one space was
+zero choose the plane keeping it zero. Each positive dimension
+decreases by two and every zero stays zero. Iterate to reach
+two zero spaces after finitely many primes. Write $d_0$ for their
+product, possibly one. These choices were made as local conditions
+and must now be realized simultaneously.
+
+Choose a final prime $r\equiv1\bmod D_0$ acting as a three-cycle
+on $V$. Prescribe $(r/q)$ at each chosen $q$ so that the square
+class of $d_0r$ at $q$ gives exactly the ramified plane selected
+there. These prescriptions are independent by the Chinese
+remainder theorem. They permit a three-cycle by Chebotarev, since
+the intersection of $M$ with the cyclotomic field of the combined
+modulus lies in the quadratic subfield of $M$, and this quadratic
+field is fixed by our congruences at $2N_E$. For this last assertion
+one may enlarge $D_0$ initially to contain its conductor.
+Take $r$ distinct from all previous primes. At $r$ the local
+cohomology is zero. Thus $d=d_0r$ realizes all conditions, being
+locally square at the old exceptional places and positive at
+infinity.
+
+Finally \eqref{eq:obstruction} changes by $(d,-b)$, which vanishes.
+At old exceptional places $d$ is a square. At each new prime
+$-b$ is a square since the prime splits in $K(a,b)$ and is one
+modulo four. Elsewhere both entries are odd local units at odd
+places. The new square classes remain independent by the fresh
+prime in $d$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:base}]
+Clearly (i) implies (ii). In (ii), the three twist coranks over
+$\Q$ are zero by the rational isogeny decomposition over $K$.
+For each twist there is no rational $2$-torsion. Thus its
+$2$-Selmer group is the $2$-torsion of its finite $2^\infty$-Selmer
+group. The reduced Cassels--Tate pairing for an elliptic curve is
+perfect alternating, giving even dimension. This proves (iii).
+
+Given (iii), write $K_0=K(a,b)$. Apply Lemma~\ref{lem:change}
+first to change $a$ with $b$ fixed, then to change $b$ with the
+new $a$ fixed. All three resulting nontrivial twists have zero
+$2$-Selmer group. Denote the resulting field by $K$. In each
+application avoid all primes ramifying in the compositum of the
+fields of definition of torsion points of $E$ of degree at most
+four, a finite extension by Northcott. In the second application
+also avoid the primes introduced in the first. Every nontrivial
+quadratic subfield of $K$ ramifies at some fresh prime. Hence
+$E(K)_{\rm tors}=E(\Q)_{\rm tors}$. The rank and corank over $K$
+agree with those over $\Q$ by the twist decomposition. For each
+$P\in E(K)$ the differences $gP-P$ are rational torsion, giving
+a homomorphism from $\Gal(K/\Q)$ into $E(\Q)_{\rm tors}$. This
+is zero since $E(\Q)[2]=0$. Thus $E(K)=E(\Q)$. Theorem~\ref{thm:main}
+applied to this one $K$ gives (i), because its own counting
+constant is positive in \S\ref{sec:count}.
+
+For the sufficient condition choose distinct primes $p,r$ equal
+to one modulo $8N_E$, both acting as three-cycles on $V$, with
+$r\equiv1\bmod p$. These exist successively by Chebotarev as
+above. Quadratic reciprocity gives $(p/r)=(r/p)=1$.
+Formula \eqref{eq:obstruction} vanishes locally everywhere for
+$K(p,r)$. Each of $p,r,pr$ is locally square at $2N_E$ and at
+infinity. At the new primes local cohomology vanishes and elsewhere
+the good unramified conditions agree. All three $2$-Selmer groups
+therefore equal the original group in $H^1(\Q,V)$, proving (iii)
+when its dimension is even.
+\end{proof}
+
+\section{A finite test for the lower field}
+
+Put $\Sigma=\{\infty\}\cup\{v:v\mid2N_E\}$, and take $\Delta$ a
+rational square class cutting out the quadratic subfield of $M$.
+For $z\in\Q_v^\times/\Q_v^{\times2}$ let $D_v(z)\subset H_v$ be
+the ordinary quadratic-twist Kummer condition and put
+\[
+ f_v(z)=\dim_{\F_2}\frac{D_v(1)}{D_v(1)\cap D_v(z)}
+                 +[z,\Delta]_v\quad\text{in }\F_2 ,
+\]
+where $[x,y]_v$ denotes the local Hilbert symbol in additive notation
+($0$ for split and $1$ for nonsplit).
+Write $e=\dim_{\F_2}\Sel_2(E/\Q)\bmod2$.
+\begin{proposition}\label{prop:test}
+Condition (iii) of Theorem~\ref{thm:base} holds if and only if
+one can select pairs of local square classes $(a_v,b_v)$ for
+$v\in\Sigma$ satisfying
+\[
+ [a_v,-1]_v+[a_v,b_v]_v+[b_v,-1]_v=0\quad(v\in\Sigma)
+\]
+and
+\[
+       \sum_{v\in\Sigma} f_v(a_v)=\sum_{v\in\Sigma} f_v(b_v)
+       =\sum_{v\in\Sigma} f_v(a_vb_v)=e .
+\]
+No local independence of the two square classes is required.
+\end{proposition}
+\begin{proof}
+For a global square class $z$, [KMR, Theorem 3.9] gives its twist's
+$2$-Selmer parity as $e$ plus the sum of local intersection
+codimensions. At good odd primes outside $\Sigma$ these codimensions
+are zero for unramified twists and $w_q$ for ramified twists
+by the local calculations above. Their parity is exactly
+$[z,\Delta]_q$, since the sign of Frobenius on $V$ is negative
+precisely in width one and the quadratic field is unramified there.
+Hilbert reciprocity therefore gives parity
+$e+\sum_{v\in\Sigma}f_v(z)$. This proves necessity.
+
+Conversely, at the real place the obstruction forces both signs
+positive. Let $a_0,b_0$ be positive squarefree integers supported
+on the finite places of $\Sigma$ with the specified valuation
+parities. Seek $a=a_0p,\ b=b_0r$ with distinct primes $p,r$
+outside $\Sigma$. The required unit square classes on $p$ and $r$
+can each be imposed by a reduced progression modulo
+$8\prod_{q\mid N_E,\ q\ne2}q$. First choose $p$, then impose on
+$r$ also the condition $(-b_0r/p)=1$ in Legendre notation.
+Dirichlet's theorem gives both choices. Now the obstruction vanishes
+on $\Sigma$, at $p$ by the extra sign, and at every odd prime
+outside $\Sigma\cup\{p,r\}$ by the unit formula. It vanishes at $r$
+by reciprocity. The two new primes give independent global classes.
+Thus $K(a,b)$ lifts, and all three required parities are even.
+\end{proof}
+
+\paragraph{What remains open in this argument.}
+The central-step law does not give the
+probability of actual rank growth conditional on $d>0$. Its
+derivation depends on the full $S_3$ image and on the special
+integral representation of $\qb$. It gives no assertion for a
+general nonabelian group.
+
+\section*{References}
+\begin{description}[leftmargin=4.8em,style=multiline,font=\normalfont\bfseries]
+\item[{[C]}] K. \v Cesnavi\v cius,
+\href{https://arxiv.org/abs/1408.1151}{\emph{$p$-Selmer growth in extensions of degree $p$}},
+Theorem 4.2, Example 4.5 and Proposition B.1.
+\item[{[KMR]}] Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{\emph{Disparity in Selmer ranks
+of quadratic twists of elliptic curves}}, \S\S3,5.
+\item[{[LOS]}] R. J. Lemke Oliver and A. Smith,
+\href{https://arxiv.org/abs/2405.08383}{\emph{Faithful Artin induction
+and the Chebotarev density theorem}}, Definition 1.8, Theorems 1.9
+and 6.7.
+\item[{[T]}] \emph{The primitive Selmer group in cyclic extensions
+of two-power degree}, companion research draft. The cyclic calculation
+and the interval method are reproduced here in the cases used.
+\end{description}
+\end{document}

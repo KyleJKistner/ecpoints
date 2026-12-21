@@ -1,0 +1,438 @@
+\section{Global characters and conditional prime selection}
+\label{sec:dsampling}
+
+Write $\omega$ for the mod-$p$ cyclotomic character,
+$\sg$ for the quadratic character of $K$, and put
+\[
+ M=K(\mu_p),\qquad \delta=\omega\sg,\qquad
+ A=\Fp(\sg),\qquad B=\Fp(\delta)=A^\vee(1).
+\]
+Use the standard generators of the two coefficient lines and
+identify $A\otimes B$ with $\Fp(1)$. All local invariants below
+are in $\Fp$, in units of $1/p$. Write $M_\delta$ for the fixed
+field of $\ker\delta$ and put
+\[
+         m_\delta=[M_\delta:\Q],\qquad
+         \ell=(p-1)/m_\delta .
+\]
+The primes available for ramification outside a fixed set split in
+$M_\delta$. They need not split in $M$.
+
+\subsection{The exact global constraints}\label{sec:dstrict}
+
+For a finite set of places $S$ containing $\infty$ and the primes
+dividing $pN_E D_K$, put $H_S(U)=H^1(G_{\Q,S},U)$, with $D_K$
+the discriminant of $K$. We can and do enlarge $S$ once so that
+\begin{equation}\label{eq:dstrict}
+  \ker\left(H_S(U)\longrightarrow
+       \bigoplus_{v\in S}H^1(\Q_v,U)\right)=0
+          \qquad (U=A,B).
+\end{equation}
+Indeed each initial space is finite by Hermite--Minkowski. For
+each nonzero class, restriction to the field killing the action on
+$U$ is nonzero by inflation--restriction, since the degree is prime
+to $p$. On that field the class is a homomorphism. Chebotarev
+therefore supplies an outside prime split in that field where the
+localization is nonzero. Add one such prime for each nonzero class
+in the two initial kernels. A class locally zero at a newly added
+prime is unramified there, so no new kernel appears. In particular
+\eqref{eq:dstrict} persists under further enlargement.
+
+Nonzero lines in $H^1(\Q,A)$ parametrize the degree-$p$ fields
+with dihedral closure of order $2p$ and quadratic resolvent $K$,
+up to isomorphism. Restriction identifies the space with the
+anti-invariant characters $G_K\to\Fp$ since $2$ is invertible.
+A nonzero class gives a surjection
+$g\mapsto(\kappa(g),\sg(g))$ to $\Fp\rtimes\{\pm1\}$.
+Coboundaries conjugate by translations, scaling changes the
+generator and all reflection subgroups are conjugate. Conversely
+the kernel over $K$ recovers the character up to a scalar.
+We count nonzero classes, giving each field $p-1$ markings.
+Fix any $\tau\in G_\Q$ with $\sg(\tau)=-1$. Use the unique cocycle
+in each class with $\kappa(\tau)=0$, since $\sg(\tau)-1$ is a unit.
+This choice is linear and does not require $\tau$ to have order two.
+
+For $q\notin S$, the quotient of $H^1(\Q_q,A)$ by its unramified
+subspace is dual by local Tate duality to $H^1_{\rm ur}(\Q_q,B)$.
+It has dimension one just when $\delta(\mathrm{Fr}_q)=1$, or
+$q\equiv\sg(q)\bmod p$, and is zero otherwise. Call the former
+primes eligible. At an eligible prime choose an embedding defining
+arithmetic Frobenius $\sigma_q$. Mark a nonzero singular class
+$\rho_q(t)$ by $t\in\Fp^\times$ using the convention
+\begin{equation}\label{eq:dmark}
+       -\inv_q(\rho_q(t)\cup u)=t\,u(\sigma_q)
+           \quad(u\in H^1_{\rm ur}(\Q_q,B)).
+\end{equation}
+Here any lift of the first argument gives the same answer,
+and $B$ is locally trivial. Under conjugation of the embedding
+by $\gamma$, the scalar $t$ changes by $\delta(\gamma)^{-1}$,
+compensating the factor $\delta(\gamma)$ in the cocycle value.
+In particular the paired reading is intrinsic.
+
+Write $W_S=H_S(B)$, $n$ for the product of ramified primes
+outside $S$, and $\alpha=(\kappa_v)_{v\in S}$ for the local
+cohomology classes. For squarefree eligible $n$ with a mark $t_q$
+at each of its primes, there is exactly one global class with
+these singular data and $\alpha$ if
+\begin{equation}\label{eq:dPT}
+       \sum_{q\mid n} t_q u(\sigma_q)
+             =\sum_{v\in S}\inv_v(\kappa_v\cup u_v)
+                        \quad (u\in W_S),
+\end{equation}
+and none otherwise. This is the Poitou--Tate comparison sequence
+for nested local conditions. The smaller structure is zero at
+$S$ and unramified elsewhere, with zero Selmer group by
+\eqref{eq:dstrict}. The larger one relaxes it to the full spaces
+at $S$ and at $q\mid n$. The dual of the smaller structure is
+unrestricted at $S$ and unramified elsewhere, hence has Selmer
+group $W_S$. The obstruction map to $W_S^\vee$ is the sum of
+local pairings, giving \eqref{eq:dPT}. This includes the
+constraints coming from units and class groups.
+
+For explicit lifts take a complement $C_S$ to the localization
+of $H_S(A)$ in $\bigoplus_{v\in S}H^1(\Q_v,A)$. The sum of
+pairings identifies $C_S$ with $W_S^\vee$ by Poitou--Tate and
+\eqref{eq:dstrict} for both modules. Indeed the two localization
+images are mutual annihilators. Let $y(q,t)$ be the normalized
+cocycle with singular class $\rho_q(t)$, no other ramification
+outside $S$, and localization at $S$ in $C_S$. It exists uniquely
+by \eqref{eq:dPT}. Thus for a compatible tuple
+\[
+             \kappa=\kappa_0+\sum_{q\mid n} y(q,t_q)
+\]
+with $\kappa_0$ determined by projecting $\alpha$ along $C_S$
+onto the image of $H_S(A)$. Interchanging $A$ and $B$ likewise
+permits arbitrary singular data for a $B$-cocycle at any finite
+list of outside primes, with unrestricted classes at $S$ and no
+other ramification outside $S$.
+
+\subsection{Counting and the distribution of local types}
+
+At each $v\in S$ the local class determines the permutation
+action on the $p$ letters up to conjugacy, hence the local
+discriminant factor $D_v(\kappa_v)$ of the degree-$p$ algebra.
+Use the factor one at infinity. Elsewhere the nontrivial inertia
+is tame, generated by a $p$-cycle. Consequently
+\begin{equation}\label{eq:ddisc}
+ |\Disc L|=D(\alpha)n^{p-1},\qquad
+ D(\alpha)=\prod_{v\in S}D_v(\kappa_v),\qquad
+ Y=(X/D(\alpha))^{1/(p-1)}
+\end{equation}
+for field discriminant bound $X$ and corresponding support
+cutoff $Y$. We first take $n\le Y$ with independent uniform
+nonzero marks, before imposing \eqref{eq:dPT}. The support
+weight is $w(n)=(p-1)^{\omega(n)}$ on squarefree products of
+eligible primes outside $S$ and zero otherwise. Here
+$\omega(n)$ on an integer denotes its number of prime divisors.
+For a constant $c>0$ depending on the fixed data,
+\begin{equation}\label{eq:dcount}
+ \sum_{n\le Y}w(n)
+     =cY(\log Y)^{\ell-1}\bigl(1+O(1/\log Y)\bigr),\qquad
+ \Prob(r\mid n)\ll (p-1)^{\omega(r)}/r
+\end{equation}
+for squarefree $r$. Indeed the Dirichlet series factors as
+$\prod_{\chi\in\Gal(M_\delta/\Q)^\vee}L^S(s,\chi)^\ell$
+times an Euler product absolutely convergent in $\Re s>1/2$,
+where the dual here denotes complex characters and the factors
+at $S$ are omitted. This follows by matching the prime terms.
+The stated estimate follows by Selberg--Delange with fixed
+moduli, and the leading constant is positive by the nonvanishing
+at one of the nonprincipal factors and positivity along the
+real axis. The divisibility bound follows by counting the
+cofactor, since $\ell\ge1$.
+
+Put $T=\log\log Y$. For a fixed $h$ and $r$ a product of at most
+$h$ distinct eligible primes in
+\[
+       \exp(T^{1/3})\le q\le Y^{\exp(-T^{1/3})}
+\]
+one has uniformly
+\begin{equation}\label{eq:djoint}
+ \Prob(r\mid n)=\frac{(p-1)^{\omega(r)}}r
+                       \bigl(1+O_h(e^{-T^{1/3}})\bigr).
+\end{equation}
+In \eqref{eq:dcount} at $Y/r$, removing the primes of $r$
+from the cofactor costs $O_h(e^{-T^{1/3}})$ relatively by the
+divisibility bound, and $\log r/\log Y\le h e^{-T^{1/3}}$.
+For any fixed positive-density Frobenius set of eligible primes,
+its count among the divisors of $n$ in this range is therefore
+asymptotic in probability to its prime density times $(p-1)T$,
+by expanding the first two moments and using fixed-field
+Chebotarev with partial summation.
+
+For $0\ne u\in W_S$, the eligible primes with $u(\sigma_q)\ne0$
+have positive density by restriction to $M_\delta$. Conditional
+on $n$, the Fourier coefficient indexed by $u$ of the left side
+of \eqref{eq:dPT} in $W_S^\vee$ is
+$(-1/(p-1))^{t_u(n)}$, where $t_u(n)$ counts those prime
+divisors. Its absolute value thus tends to zero in mean.
+Since $W_S$ is fixed and finite, the conditional law of the sum
+given the support approaches uniform in mean total variation.
+In particular each fixed $\alpha$ imposes a constraint of
+probability $|W_S|^{-1}+o(1)$, and conditioning on it changes
+the marginal law of the support by $o(1)$ in total variation.
+The bound on divisibility in \eqref{eq:dcount} persists up to
+a fixed constant. The zero global class can be omitted at
+negligible cost.
+
+It follows from \eqref{eq:ddisc} that the limiting law of the
+local types of a uniformly marked field is the product law
+\begin{equation}\label{eq:dlocal}
+ \Prob(\alpha)\ \longrightarrow\
+ \prod_{v\in S}
+  \frac{D_v(\kappa_v)^{-1/(p-1)}}
+       {\sum_{a\in H^1(\Q_v,A)}D_v(a)^{-1/(p-1)}} .
+\end{equation}
+This independence refers to the limit. For example, by including
+an additional eligible good prime $q$ in $S$, its ramification
+probability tends to $(p-1)/(q+p-1)$, since each singular
+coordinate has equally many lifts. All support limits below
+hold for each fixed $\alpha$. Replacing $\log\log Y$ by
+$\log\log X$ changes the centering by a bounded amount.
+
+\subsection{Widths and parity}\label{sec:dwidths}
+
+For eligible $q$ put $w_q=\dim_{\Fp}E[p]^{\mathrm{Fr}_q}$.
+Let $n_i$ count the divisors of $n$ that are primes of width
+$i$, and put $b=n_1+2n_2$. Write $\theta$ for the proportion
+of eligible primes split in $K$. Set
+\[
+ \beta_1=\frac{\theta}{p}+\frac{1-\theta}{p-1},\qquad
+ \beta_2=\frac{\theta}{p(p^2-1)},\qquad
+ \mu=\ell(\beta_1+2\beta_2),\quad
+ \nu=\ell(\beta_1+4\beta_2).
+\]
+When $K$ is disjoint from $\Q(E[p])$, $\theta=1/2$ and
+$\ell=1$. Otherwise $K$ is the unique quadratic subfield
+of $\Q(\mu_p)$, since $\mathrm{SL}_2(\Fp)$ is generated by
+elements of odd order and the determinant is cyclotomic.
+Then $\sg=\omega^{(p-1)/2}$, so $(\theta,\ell)=(1,1)$ if
+$p\equiv1\bmod4$ and $(1/2,2)$ if $p\equiv3\bmod4$.
+
+Conditional on eligibility and splitting, Frobenius is uniform
+in $\mathrm{SL}_2(\Fp)$ in the Chebotarev model. There are
+$p^2-1$ nonidentity unipotents and one identity, since a
+trace-two determinant-one matrix has entries $1+a,b',c',1-a$
+with $a^2+b'c'=0$. In the inert case the determinant is $-1$.
+The only positive width occurs for the class with eigenvalues
+$1,-1$, of size $p(p+1)$, and it is one. In particular both
+residual signs $E[p]$ and $E[p]\otimes\sg$ have the same
+width. This proves the two conditional width frequencies
+$\beta_i$, and gives positive frequency for split silent primes,
+meaning primes split in $K$ with $w_q=0$.
+
+Take $\gamma=1/20$. Use consecutive intervals of ratio
+$1+(\log Y)^{-2}$ between $\exp((\log Y)^\gamma)$ and
+$Y^{1/4}$, ignoring a last incomplete interval. Let $k$ count
+width-one prime factors in these intervals. Then
+\begin{equation}\label{eq:dwidths}
+ (n_1,n_2,k)/T\ \xrightarrow{\Prob}\
+   \ell\bigl(\beta_1,\beta_2,(1-\gamma)\beta_1\bigr).
+\end{equation}
+There are also $\gg T$ split silent factors in the intervals
+with probability tending to one. These statements follow from
+\eqref{eq:djoint} with $h=2$, intersecting the middle range
+with the intervals for the third count and the silent count.
+The two extremes omitted from the middle range contribute
+$O(T^{1/3}+\log T)$ in expectation by \eqref{eq:dcount} and
+Mertens' theorem.
+
+\begin{proposition}\label{prop:dgauss}
+For each fixed $\alpha$, in discriminant order,
+\[
+   \left(\frac{b-\mu T}{\sqrt{\nu T}},\ b\bmod 2\right)
+       \Longrightarrow \mathcal N(0,1)\otimes
+                           \mathrm{Unif}(\Z/2\Z).
+\]
+For $p=3$ and $K$ disjoint from $\Q(E[3])$ one has
+$(\mu,\nu)=(11/24,1/2)$. For $K=\Q(\mu_3)$ at $p=3$ these
+are $(11/12,1)$.
+\end{proposition}
+
+\begin{proof}
+By the support comparison it suffices to work before imposing
+\eqref{eq:dPT}. For the Gaussian marginal, restrict to the
+middle range of \eqref{eq:djoint}, with an error
+$o_{\Prob}(\sqrt T)$. Compare with independent Bernoulli
+variables of means $(p-1)/q$ weighted by $w_q$ on eligible
+primes in that range. By expansion each centered moment of
+fixed order $h$ differs by $O_h(e^{-T^{1/3}}(1+T)^h)$,
+using \eqref{eq:djoint} on the distinct prime indices and
+centering at $\mu T$. The independent mean is
+$\mu T+O(T^{1/3}+\log T)$ and the variance is
+$\nu T+O(T^{1/3}+\log T)$ by fixed-field Chebotarev and
+partial summation. Higher cumulants of each fixed order sum
+to $O_h(T)$ by boundedness of each summand and the sum of
+its nonzero probabilities. The result follows by the method
+of moments and Gaussian moment determinacy.
+
+For parity retain the entire support. Discard an interval
+collision, $\omega(n)>T^2$, or a product exceeding $Y$ after
+rounding every prime in the intervals to its upper endpoint.
+The collision probability is
+$O(T((\log Y)^{-2}+\exp(-(\log Y)^\gamma)))$ by
+\eqref{eq:dcount}, summing the reciprocals of the other
+integers in each interval. The second loss is $o(1)$ by
+the first moment, and the last is $o(1)$ by
+\eqref{eq:dcount} at $Y$ and $Y/(1+(\log Y)^{-2})^{T^2}$.
+Given the occupied intervals and the primes outside them,
+before specifying any width, the interval primes are independent
+and uniform among eligible primes there. Fixed-field effective
+Chebotarev gives width-one probability $\beta_1+o(1)$ uniformly
+in these intervals by differencing endpoints. For every fixed
+real $u$ the modulus of the interval mean of
+\[
+       (-1)^{w_q}\exp(iu w_q/\sqrt{\nu T})
+\]
+tends uniformly to $|1-2\beta_1|<1$. Since the number of
+occupied intervals tends to infinity in probability, the joint
+characteristic function with the nontrivial parity character
+tends to zero. This proves the product limit.
+\end{proof}
+
+\subsection{Preserving the local conditions exactly}
+
+Retain the same interval cuts, now with \eqref{eq:dPT} imposed.
+For the residual argument select all width-one positions in the
+intervals. For
+switches select a fixed number of split silent positions in
+interval order. Specify the corresponding labels, meaning the
+width or split-silent tests, and expose the outside primes and
+their marks. Include the latter primes in $S'\supset S$ and put
+$W'=H_{S'}(B)$. Recording inertia at the added primes gives
+$\dim W'\le\dim W_S+|S'\setminus S|$. At every selected
+position record the entire individual vector
+\[
+     \Lambda(q,t)\in (W')^\vee,\qquad
+           \Lambda(q,t)(u)=t\,u(\sigma_q).
+\]
+These vectors restrict to the readings in \eqref{eq:dPT}.
+Once they and the outside data are specified, the global
+constraint is decided. No further dependence between selected
+positions remains. Each marked prime is exactly uniform in
+its interval subject to the specified test and individual
+vector. The interval cuts use only the retained data.
+
+If $(q^0,t^0)$ and $(q^1,t^1)$ have equal vectors in this
+space, the switch
+\[
+                \psi=y(q^1,t^1)-y(q^0,t^0)
+\]
+is locally trivial in cohomology throughout $S'$. Indeed
+\eqref{eq:dPT} with $S'$ permits zero local classes there
+and the two opposite singular prescriptions. The solution
+agrees with this difference by uniqueness at $S$ since the
+two $C_S$ coordinates agree. Thus all unselected local classes
+remain fixed, even at primes whose individual local conditions
+are sensitive to unramified twists. A zero local class can
+still have a nonzero coboundary representative. In the
+two-copy construction draw two independent samples in each
+selected cell given the data. Tossing independent fair coins
+to decide which sample to use at each position restores the
+original constrained marginal. These facts are exact on the
+retained mass. Discarded outcomes are charged in the original
+measure, without renormalizing.
+
+\subsection{Conditional estimates for the marked primes}
+
+\begin{lemma}\label{lem:dsample}
+Expose the selected marked primes successively, allowing the
+entire baseline to be revealed first in the two-copy experiment.
+Let $P$ be the product without multiplicities of the outside and
+already exposed primes outside $S$. For fixed $D_0$ allow any
+history-dependent Galois field $M_0/\Q$ of degree at most $D_0$
+containing $K\Q(E[p])$ with $p$-group kernel and ramified only
+in $S$ and over $P$. Let $\mathcal R$ record $\delta$ and the
+cocycles of a basis of $W'$. Outside histories of total mass
+$o(1)$ over all exposures, the next marked average agrees up
+to $o(T^{-2})$ with the following group model. Take uniform
+$\sigma\in\Gal(M_0\mathcal R/\Q)$ and independent uniform
+$t\in\Fp^\times$, conditional on eligibility, the label and
+the specified vector.
+
+This comparison holds for tests of modulus at most one on
+$(\sigma|_{M_0},t)$ invariant under
+$(\sigma,t)\mapsto(g\sigma g^{-1},\delta(g)^{-1}t)$, with
+primes dividing $P$ counted as zero. Every feasible such event
+has conditional probability at least $1/(2(p-1)D_0)$ for large
+$Y$.
+\end{lemma}
+
+\begin{proof}
+We adapt [PC], Section 4. The field $\mathcal R$ is elementary
+abelian over $M_\delta$, of relative degree at most
+$p^{\dim W'}$. Choose cocycle representatives linearly.
+On $\ker\delta$ the values are independent of those choices
+and transform by $\delta(g)$ under conjugation. In particular
+the model vector is intrinsic on marked conjugacy classes.
+
+Let $D_*=pD_0$ and $0<\epsilon_0<1/(12D_*)$. For squarefree $r$
+outside $S$, the two marginal supports $n_0,n_1$ satisfy
+\[
+ \Prob(r\mid n_0n_1)\ll
+    2^{\omega(r)}\sqrt{(p-1)^{\omega(r)}/r}\ll r^{-1/3}
+\]
+by Cauchy--Schwarz summed over $uv=r$ and \eqref{eq:dcount}.
+The one-copy estimate is at least as strong. For a field $U$
+of degree at most $D_*$ let $r_U$ be the product of its ramified
+primes outside $S$. The local different estimate gives
+$|\Disc U|\ll_{S,D_*}r_U^{D_*}$, absorbing primes at most
+$D_*$ into the constant. Before each draw exclude histories
+where $r_U\mid P$ for any $\epsilon_0$-bad field of [LOS] of
+degree at most $D_*$ with
+$|\Disc U|\ge\exp((\log Y)^{\gamma/3})$.
+By [LOS, Theorem 1.9] there are at most
+$Z^{\epsilon_0+o(1)}$ such fields in $[Z,2Z]$. Exclusion at
+any step implies divisibility of the completed marginal product
+by $r_U$. The dyadic cost $O(Z^{\epsilon_0-1/(3D_*)+o(1)})$
+sums to $o(1)$. This argument bounds the union of failures
+without conditioning an earlier trial on future success.
+
+Expand the indicator of the prescribed vector $\Lambda_0$
+in additive characters. With $e_p(x)=\exp(2\pi i x/p)$ each
+term for a test $f$ is, up to its constant phase, the
+following function on eligible elements satisfying the label,
+extended by zero elsewhere,
+\[
+    \frac{1}{p-1}\sum_{t\ne0}
+                f(\sigma|_{M_0},t)e_p(t\,u(\sigma)),
+                \qquad u\in W'.
+\]
+It is a class function because the change of $t$ compensates
+the action on $B$. The omitted phase is
+$e_p(-\Lambda_0(u))$. Each term uses only the field recording
+one $u$ and $\delta$ together with $M_0$, of degree at most
+$D_*$ since $M_0$ contains $M_\delta$. It is unramified
+outside $S$ and $P$ and has discriminant $\ll Y^{2D_*}$.
+All its quadratic subfields lie in the fixed $K\Q(E[p])$
+because the remaining kernel is a $p$-group.
+
+At either interval endpoint $H$, each contained bad field
+satisfies $(\log(3|\Disc U|))^2\ll(\log Y)^{2\gamma/3}
+=o(\log H)$ on the retained histories. A possible exceptional
+real zero from the fixed quadratic subfields stays a fixed
+distance from one. Also $H$ exceeds every fixed power of
+$\log Y$. Thus [LOS, Theorem 6.7] applies to each term.
+Differencing endpoints, dividing by the ordinary interval
+prime count $\asymp H/((\log Y)^2\log H)$, and omitting the
+primes of $P$ gives absolute error
+$O(\exp(-c_1(\log Y)^{\gamma/2}))$ for some $c_1>0$.
+The Fourier expansion has coefficient absolute sum one.
+The same estimate holds for the cell mass by taking $f=1$,
+with omission of $P$ in the denominator also negligible.
+
+The observed vector and label are feasible on
+$\mathcal R K\Q(E[p])$ by the original marked prime, and
+a witnessing element lifts to the compositum with $M_0$.
+Thus the joint mass before conditioning is at least
+$1/((p-1)D_0p^{\dim W'})$. Since $\dim W'\le T^2+O(1)$,
+division still gives $o(T^{-2})$ error. At fixed $t$, on
+$\ker\delta$ the readings determine one element of
+$\Gal(\mathcal R/M_\delta)$ if feasible. All such elements
+have equally many lifts. The label then cuts out a subset
+of the uniform pairs of a mark and a compatible projection
+to $M_0$, of size at most $(p-1)D_0$. This gives the asserted
+lower bound. The interval counts also leave more than every
+fixed power of $\log Y$ choices in each retained cell, so
+coincident primes in the two-copy draws cost $o(1)$ in total.
+\end{proof}

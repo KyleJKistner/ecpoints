@@ -1,0 +1,399 @@
+\section{Relative leading coefficients when the Selmer corank stays constant}
+\label{sec:relative}
+
+We now use the square presentation in
+Proposition~\ref{prop:kurihara-square}. The argument works for
+abelian groups of prime-power order, without any hypothesis of
+trivial action on the finite Tate--Shafarevich group. The base of
+the comparison can be any intermediate field. We first isolate
+the integral linear algebra accounting for the regulator factor.
+
+\subsection{The determinant on the new characters}
+
+\begin{lemma}\label{lem:augdet}
+Let $G$ be a finite abelian $\ell$-group, $H\subseteq G$,
+$R=\mathbb Z_\ell[G]$, $\bar R=\mathbb Z_\ell[G/H]$.
+Take a square matrix $D$ over $R$ with cokernel $X$ and let
+$\bar D$ be its image over $\bar R$. Write $X_H$ for the
+coinvariants. Suppose $X$ and $X_H$ have the same rank $s$
+over $\mathbb Z_\ell$. Then
+\begin{equation}\label{eq:augdet}
+ \left|\prod_{\chi|_H\ne1}\chi(\det D)\right|_\ell^{-1}
+       =|H|^s \frac{|X_{\rm tors}|}{|(X_H)_{\rm tors}|} .
+\end{equation}
+The product ranges over geometric characters of $G$ and
+$|\ell|_\ell=\ell^{-1}$.
+\end{lemma}
+\begin{proof}
+Put $I=\ker(R\to\bar R)$ and let $d$ be the size of $D$.
+In characteristic zero all of the cokernel is supported on
+characters trivial on $H$ by the rank assumption. Thus on
+$I^d$ the map $D_I$ is injective with finite cokernel. Its
+determinant as a $\mathbb Z_\ell$-linear map is the product
+in \eqref{eq:augdet} by scalar extension. The kernel of $D$
+on $R^d$ lies in the $H$-invariants by the same character
+calculation and torsion-freeness. The map
+$\bar R\to R^H$ sending a coset to the sum of its elements
+is an isomorphism of $R$-modules, with the quotient map back
+equal to multiplication by $|H|$. Hence the image of $\ker D$
+in $\ker\bar D$ is exactly $|H|\ker\bar D$. The latter kernel
+before multiplication is free of rank $s$.
+The snake lemma gives
+\[
+ 0\to\ker\bar D/|H|\ker\bar D
+ \longrightarrow\operatorname{coker}D_I
+ \longrightarrow X\longrightarrow X_H\to0.
+\]
+The last surjection induces an isomorphism on free quotients
+by equality of ranks, so its kernel has size
+$|X_{\rm tors}|/|(X_H)_{\rm tors}|$. This proves the identity.
+\end{proof}
+
+\subsection{The relative formula}
+
+Let $\Omega_E=\int_{E(\mathbb R)}|\omega_E|$ for a global minimal
+N\'eron differential. For any subfield $K$ of $L$ put
+\[
+       s_K=r_\ell(E/K),\qquad
+       B_K=\Sha_\ell(E/K)/\Sha_\ell(E/K)_{\rm div},\qquad
+       \Delta_K=|\operatorname{disc}K|.
+\]
+Write $L^*(E/K,1)$ for the first nonzero Taylor coefficient, with
+the factorial included in its definition.
+
+\begin{theorem}\label{thm:relative}
+Let $E/\mathbb Q$ be non-CM. Take a sufficiently large ordinary
+non-anomalous prime $\ell$ satisfying the inputs of
+Proposition~\ref{prop:kurihara-square}. Take $L/\mathbb Q$
+a finite abelian $\ell$-extension as in that proposition and
+any intermediate field $M$. Then
+\begin{equation}\label{eq:corank-stable}
+     s_L=s_M
+      \quad\Longleftrightarrow\quad
+     \ord_{z=1}L(E/L,z)=\ord_{z=1}L(E/M,z).
+\end{equation}
+Whenever these equivalent conditions hold the Mordell--Weil
+ranks agree and the following number is a positive rational number,
+\[
+ \mathcal B_{L/M}=
+   \sqrt{\frac{\Delta_L}{\Delta_M}}\,
+   \frac{L^*(E/L,1)}
+        {L^*(E/M,1)\,\Omega_E^{[L:\mathbb Q]-[M:\mathbb Q]}} .
+\]
+Its exact valuation satisfies
+\begin{equation}\label{eq:relbsd}
+ \boxed{\quad
+ v_\ell(\mathcal B_{L/M})
+     =s_M v_\ell([L:M])
+          +v_\ell\left(\frac{|B_L|}{|B_M|}\right).\quad}
+\end{equation}
+If $\Sha_\ell(E/L)$ is finite, equality of the two
+Mordell--Weil ranks suffices, $s_M$ is their common value
+and \eqref{eq:relbsd} is the $\ell$-part of the quotient of the
+two BSD leading-coefficient formulas.
+\end{theorem}
+
+\begin{proof}
+Take $G=\Gal(L/\mathbb Q)$, $H=\Gal(L/M)$ and let $S$ be the
+set of ramified rational primes away from $\ell$. All are good
+primes of $E$. For a rational prime $q$ of bad reduction,
+a nontrivial inertia group of $\ell$-power order in an abelian
+extension could occur for $q\ne\ell$ only if $\ell\mid q-1$.
+Taking $\ell$ larger than every bad prime precludes this.
+Use $X_K$ for the Pontryagin dual of the $\ell^\infty$-Selmer
+group over $K$ with local conditions relaxed above $S$.
+Relaxation changes the group by a finite group, since every
+prime in $S$ is away from $\ell$. Its $\mathbb Z_\ell$-rank
+is therefore $s_K$. By the proposition $X_L$ has a square
+presentation over $\mathbb Z_\ell[G]$ with matrix $D$ and
+$(X_L)_H=X_M$, keeping $S$ fixed even at primes unramified in
+$M$. Equivalently one may obtain this coinvariant identity
+directly from the exact control used in that proposition.
+
+Over a characteristic-zero splitting field the cokernel has a
+constituent nontrivial on $H$ if and only if $\chi(\det D)=0$
+for some such $\chi$. By \eqref{eq:kurihara-general} this is
+equivalent to vanishing of a new central value. The auxiliary
+Euler factors at good primes do not vanish by the absolute
+values of the Frobenius roots. Artin formalism and entireness
+of the Dirichlet twists give \eqref{eq:corank-stable}.
+Assume henceforth the coranks agree. By semisimplicity $H$ acts
+trivially on the rationalized dual of the ordinary Selmer group
+as well. Thus the Mordell--Weil ranks agree by the Kummer sequence.
+
+For the local calculation put
+\[
+ C_K=\prod_{w\mid S} E(\kappa_w)[\ell^\infty],
+ \qquad
+ D_K=\big(\Sel_{\ell^\infty}(E/K)\big)_{\rm div}
+\]
+where $\kappa_w$ is the residue field. Let $J_K\subseteq C_K$
+be the image under localization of $T_\ell D_K$.
+The localization is the inverse limit of the finite-level
+Kummer maps to $E(K_w)/\ell^a E(K_w)$, which stabilize to the
+indicated local groups by good reduction. We claim
+\begin{equation}\label{eq:rel-loc}
+     |(X_K)_{\rm tors}|=|B_K|\,|C_K|/|J_K|,
+            \qquad |J_L|=|J_M| .
+\end{equation}
+
+Indeed there is no $\ell$-torsion in $E(L)$ since the residual
+image contains $\operatorname{SL}_2(\mathbb F_\ell)$. Thus
+$\Sel_{\ell^a}(E/K)$ identifies with the subgroup killed by
+$\ell^a$ in the infinite Selmer group. At each finite level
+Poitou--Tate duality identifies the quotient of relaxed by ordinary
+Selmer with the annihilator of the ordinary localization image in
+the corresponding local product, exactly as in
+Lemma~\ref{lem:growth-step}. After passing to the direct limit,
+the annihilator is that of $J_K$. More explicitly, fix $a_0$
+large enough to kill $C_K$. Projecting the ordinary Selmer group
+from level $a\ge a_0$ to $a_0$ is multiplication by
+$\ell^{a-a_0}$, so its image for large $a$ is $D_K[\ell^{a_0}]$.
+The resulting localized subgroup is $J_K$. Therefore the relaxed
+quotient has order $|C_K|/|J_K|$. Adjoining a finite quotient
+does not change the maximal divisible subgroup, and the finite
+quotient of the ordinary Selmer group by its divisible subgroup
+is $B_K$ by Kummer theory. This proves the first formula.
+
+The action of $H$ on $D_L$ is trivial since it is trivial on
+the rationalized dual. By inflation--restriction every element
+therefore descends uniquely to $H^1(M,E[\ell^\infty])$. The
+descended divisible group satisfies the ordinary Selmer
+conditions. In fact each local obstruction is killed by $|H|$
+by corestriction, and a divisible group of bounded exponent is
+zero. Thus $D_L=\operatorname{res}D_M$, with restriction an
+isomorphism. The induced map on Tate modules respects localization.
+The map $C_M\to C_L$ is a product of injections on residue-field
+points, repeated at the overlying primes. Hence $|J_L|=|J_M|$.
+
+It remains to evaluate the product on the left of
+\eqref{eq:augdet}. The nontrivial relative characters occur in
+inverse pairs and are even. The product of their primitive Gauss
+sums is $\sqrt{\Delta_L/\Delta_M}$ by the Gauss sum identity
+and conductor--discriminant formula. Their normalized central
+values with these Gauss sums are algebraic and Galois equivariant
+by the real modular symbol expression. Thus their product
+$\mathcal B_{L/M}$ is rational and positive by inverse pairing. The primitive factors at
+$\ell$ in the interpolation contribute units by non-anomaly
+and ordinarity, with Gauss sums already included.
+
+For $q\in S$ the extra factors for the characters unramified
+at $q$ are, up to $\ell$-units,
+$P_q(\chi(q)^{-1}/q)$, $P_q(x)=1-a_q x+qx^2$.
+The product over \emph{all} characters of $\Gal(K/\mathbb Q)$
+unramified at $q$ is
+\[
+                \prod_{w\mid q}\frac{\#E(\kappa_w)}{|\kappa_w|}.
+\]
+This follows from local Artin formalism, or by multiplying over
+the roots of unity of order dividing the residue degree. Taking
+the quotient for $L$ and $M$ and multiplying over $S$ contributes
+exactly $|C_L|/|C_M|$ to the inverse $\ell$-adic absolute value.
+Consequently Lemma~\ref{lem:augdet} gives
+\[
+  |\mathcal B_{L/M}|_\ell^{-1}\frac{|C_L|}{|C_M|}
+    =[L:M]^{s_M}\frac{|B_L|}{|B_M|}\frac{|C_L|}{|C_M|}.
+\]
+Canceling proves \eqref{eq:relbsd}.
+
+Finally, if the upper primary group is finite then the lower
+one is finite by restriction and corestriction. All fields
+are totally real. The minimal differential stays minimal by
+unramified base change at the bad primes and good reduction
+elsewhere. The BSD period quotient is thus the indicated power of
+$\Omega_E$ divided by the square root of the discriminant ratio.
+Tamagawa numbers have trivial $\ell$-part for large $\ell$,
+uniformly in unramified local extensions at the fixed bad primes,
+since they are bounded by the geometric component groups. There
+is no $\ell$-torsion. The regulator quotient has valuation
+$r v_\ell([L:M])$ for common rank $r$. With the unnormalized
+heights each pairing scales by $[L:M]$, and the index on free
+lattices is prime to $\ell$. Indeed $H$ acts trivially on the free
+quotient by rank stability, and $H^1(H,E(L)_{\rm tors})=0$ by
+coprimality. This proves the BSD interpretation.
+\end{proof}
+
+\subsection{Specialization to the prescribed groups}
+
+\begin{corollary}\label{cor:bridge}
+Let $E/\mathbb Q$ be non-CM of either root number. For the
+density-one set of primes in Proposition~\ref{prop:kurihara-square},
+take any of the cyclic extensions of degree $\ell^n$ from
+Theorem~\ref{thm:cyclic-growth}, including the counting family.
+Then the analytic rank stays constant at every level. With
+$s=|T|$ and $b_v$ the prescribed inertia exponents, we have
+\begin{align}
+ v_\ell(\mathcal B_{L_i/\mathbb Q})
+     &=is+2\sum_{v\in U_*}\max(0,b_v+i-n),\label{eq:layer-val}\\
+ v_{\pi_j}\!\left(\tau(\chi^{-1})\frac{L(E,\chi,1)}{\Omega_E}\right)
+     &=s+2\#\{v\in U_*: b_v>n-j\},\label{eq:each-val}
+\end{align}
+where $\chi$ has order $\ell^j>1$ and
+$v_{\pi_j}(\zeta_{\ell^j}-1)=1$. In particular, with trivial
+initial primary group, at the top level the exact valuation is
+\[
+           \boxed{\ v_\ell(\mathcal B_{L/\mathbb Q})=n\operatorname{rank}E(\mathbb Q)
+                             +2v_\ell(|P|).\ }
+\]
+\end{corollary}
+
+\begin{proof}
+The ranks and the divisible coranks of the primary groups are
+constant by Theorem~\ref{thm:cyclic-growth}. Thus
+Theorem~\ref{thm:relative} applies. Each old finite factor adds
+$i$ to the log-size at level $i$, and the new ones add
+$2v_\ell(|\ell^{n-i}P|)$. Since $s=a_\ell(E/\mathbb Q)+2m$ in
+that theorem, where $m$ is the number of factors of $P$ of
+order $\ell^n$, we obtain \eqref{eq:layer-val}.
+Subtract consecutive formulas. The $\varphi(\ell^j)$ new
+normalized values are conjugate in $\mathbb Q(\zeta_{\ell^j})$
+by the modular symbol formula. There is a unique prime above
+$\ell$ of ramification index $\varphi(\ell^j)$. Hence the
+valuation $v_\ell$ of their product equals the valuation
+$v_{\pi_j}$ of each one. This gives \eqref{eq:each-val}.
+\end{proof}
+
+For a prescribed $\ell$-group $P$ with $\ell^nP=0$, this
+identifies individual central valuations from the list of its
+elementary divisors and the initial residual Selmer dimension.
+Assuming rational rank BSD, every field in the corollary satisfies
+rank BSD. If the rational $\ell$-primary group is finite, the
+$\ell$-part of the leading-coefficient formula over the top field
+is equivalent to that over the base whenever the arithmetic
+side and the rationality of the normalized base value are defined.
+The relative formula does not establish that remaining base case.
+
+\subsection{An absolute formula on the norm kernel}
+
+The relative computation also gives a rank-zero formula for a
+single abelian variety over $\mathbb Q$. It applies regardless
+of the ranks of the two restrictions of scalars. Write
+\[
+       X_K=\Res_{K/\mathbb Q}E_K,\qquad
+       A=\ker\bigl(N_{L/M}:X_L\longrightarrow X_M\bigr).
+\]
+In this subsection $X_K$ denotes a variety. The kernel is
+connected since geometrically the norm adds the coordinates
+in each fiber above an embedding of $M$.
+For an abelian variety $V/\mathbb Q$ write $\Omega_V$ for
+the integral over all real points of the absolute value of a
+generator of the top invariant differentials of its N\'eron
+model, and $C_V$ for its product of finite Tamagawa numbers.
+
+\begin{corollary}\label{cor:absolute-kernel}
+Under the hypotheses on $E,\ell,L,M$ of
+Theorem~\ref{thm:relative}, assume $M\ne L$.
+Then $L(A,1)\ne0$ if and only if
+$\Sel_{\ell^\infty}(A/\mathbb Q)$ is finite.
+In that case $A(\mathbb Q)$ and $A^t(\mathbb Q)$ are finite,
+$L(A,1)/\Omega_A$ is rational and
+\[
+ v_\ell\!\left(\frac{L(A,1)}{\Omega_A}\right)
+   =v_\ell\!\left(
+     \frac{C_A\,|\Sha_\ell(A/\mathbb Q)|}
+          {|A(\mathbb Q)|\,|A^t(\mathbb Q)|}\right).
+\]
+Here $A^t$ is the dual variety. This is the absolute
+$\ell$-part of rank-zero BSD for $A$, with no finiteness
+hypothesis on either old primary group.
+\end{corollary}
+
+\begin{proof}
+Let $d=[L:M]$ and let $\phi:X_M\times A\to X_L$ be addition
+using the diagonal on $X_M$. Its kernel is the copy of
+$X_M[d]$ given by opposite signs in the two components, so
+its degree is an $\ell$-power. By isogeny and Shapiro the
+Selmer corank of $A$ is $s_L-s_M$ and its $L$-function is
+$L(E/L,z)/L(E/M,z)$. This proves the equivalence by
+\eqref{eq:corank-stable}. Under these conditions $A$ and its
+dual have rank zero and finite $\ell$-primary groups.
+
+We detail the comparison of arithmetic factors since the old
+groups may be infinite. For $V/\mathbb Q$ define
+\[
+  b(V)=\frac{\Omega_V C_V
+       |\Sha_\ell(V/\mathbb Q)/\Sha_\ell(V/\mathbb Q)_{\rm div}|}
+      {|V(\mathbb Q)_{\rm tors}|\,|V^t(\mathbb Q)_{\rm tors}|}.
+\]
+By \href{https://arxiv.org/abs/math/0610290}{Dokchitser--Dokchitser,
+Theorem~4.3 and Lemma~4.2},
+\[
+             \frac{b(X_M)b(A)}{b(X_L)}
+                    =\frac{Q(\phi^t)}{Q(\phi)} .
+\]
+In this formula $Q$ is the product of the index on free
+Mordell--Weil lattices and the kernel size on divisible
+Tate--Shafarevich groups. Only $\ell$ occurs in the degree,
+so no other primary factors enter. In fact $v_\ell Q(\phi)=0$.
+The index on free lattices is prime to $\ell$ as in the
+regulator argument above, which only uses rank stability.
+Restriction identifies the divisible parts of the ordinary
+Selmer groups by the proof of \eqref{eq:rel-loc}. Passing to
+their quotients by the rational point tensors identifies the
+divisible parts of the primary Tate--Shafarevich groups.
+Here the point tensors correspond isomorphically since the
+map of free lattices has index prime to $\ell$.
+
+Under the natural dualities $X_K^t=X_K$, the composite
+$\phi^t\phi$ has diagonal blocks $[d]$ on $X_M$ and the
+restricted polarization $A\to A^t$, with zero off-diagonal
+blocks by the norm-kernel definition. The latter isogeny has
+$Q$ an $\ell$-unit since $A$ has zero $\ell$-Selmer corank.
+Multiplicativity gives $v_\ell Q(\phi^t)=s_M v_\ell(d)$.
+
+For completeness the period of $X_K$ is
+$\Omega_E^{[K:\mathbb Q]}/\sqrt{\Delta_K}$. Indeed restriction
+of the N\'eron model gives the N\'eron model of the Weil
+restriction by its mapping property and smooth base change of
+test schemes to $\mathcal O_K$. On the tangent lattice an
+integral basis of $\mathcal O_K$ has embedding determinant of
+absolute value $\sqrt{\Delta_K}$. The product differential
+therefore needs division by this factor. The component number
+at a rational place is the product at the places over it. On
+geometric special fibers the map to the product of the residue
+fibers has connected kernel, filtered by additive groups from
+successive nilpotent thickenings by smoothness. Taking Frobenius
+invariants on components gives the assertion. Thus
+$C_{X_K}$ is an $\ell$-unit in our range. Shapiro identifies
+the primary groups, and neither $X_K$ nor its dual has rational
+$\ell$-torsion. It follows that $b(A)$ differs from
+$\Omega_E^{[L:\mathbb Q]-[M:\mathbb Q]}\sqrt{\Delta_M/\Delta_L}$
+by a positive rational factor of valuation
+$s_M v_\ell(d)+v_\ell(|B_L|/|B_M|)$.
+By \eqref{eq:relbsd}, $L(A,1)/b(A)$ is a rational $\ell$-unit.
+This proves the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:fullfinite}
+In Corollary~\ref{cor:absolute-kernel} the full group
+$\Sha(A/\mathbb Q)$ is finite when $L(A,1)\ne0$.
+Restriction $\Sha(E/M)\to\Sha(E/L)$ has finite kernel and
+cokernel under the same hypothesis.
+\end{corollary}
+\begin{proof}
+For a rational orbit $O$ of characters nontrivial on
+$H=\Gal(L/M)$, let $e_O$ be the rational idempotent in the
+group algebra of $G=\Gal(L/\mathbb Q)$. The image of $|G|e_O$
+on the all-prime Selmer group $S(E/L)$ is finite by
+\href{https://www.numdam.org/item/AST_2004__295__117_0.pdf}{Kato,
+\emph{$p$-adic Hodge theory and values of zeta functions of
+modular forms}, Section~14.1 and Corollary~14.3}.
+Indeed this integral operator is killed by the kernel of
+evaluation at a character in $O$. All these characters have
+nonzero central values and omission of Euler factors at the
+ramified good primes does not change this. Modularity of $E$
+gives the required modular quotient. Put $d=|H|$, let $j$
+be the inclusion of $A$ in $X_L$, and let $t:X_L\to A$
+be $d-\sum_{h\in H}h$ with codomain restricted to $A$.
+Then $tj=[d]$ and the sum of the indicated idempotents is
+$1-d^{-1}\sum_{h\in H}h$. By Shapiro and functoriality,
+\[
+ d|G|\, S(A/\mathbb Q)
+       = t_*\left(\sum_O |G|e_O\right) j_* S(A/\mathbb Q)
+\]
+where the operators in the sum act on the same input before
+applying $t_*$. This image is finite. The kernel of multiplication
+by the fixed integer is finite by finite descent. Kummer theory
+proves the first assertion. The second now follows from the
+addition isogeny as at the end of Section~\ref{sec:propagate}.
+\end{proof}

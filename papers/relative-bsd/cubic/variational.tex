@@ -1,0 +1,181 @@
+\subsection{The quantifier over competing filtrations}
+\label{sec:variational}
+
+There is a point in the passage from the selected pool to the ordinary
+slots where agreement for the constructed flags alone would give too
+little. We spell out the variational implication. We keep the
+normalizations of III, lines 27702--27777. Let $J_T$ be the leakage
+under the $k$th power of a basic multiplier, divided by $2k\eta$,
+and put
+\[
+ H_{\tau,T}(Y)=\inf_Z \left(J_T(Z)+\frac{d_2(Y,Z)^2}{2\tau}\right),
+ \qquad h_\tau(a)=\min_z\left(ae^{-z}+\frac{z^2}{6\tau}\right).
+\]
+The infimum uses the whole flag space on the indicated object.
+The transport concerns the \emph{value} of this infimum. It does
+not require an identification of the sets of competitors.
+
+\begin{lemma}\label{lem:var-transfer}
+Assume the projected return construction used in
+Section~\ref{sec:projected-minimum}. Use Lemmas~\ref{lem:projected-systems}
+and \ref{lem:projected-lifts} and Proposition~\ref{prop:projected-minimum}
+for the normalized comparisons of systems and their minima.
+Use the calibrated register, the common specialization of
+Section~\ref{sec:cubicframes}, and the cheap insertions and shear
+comparison above. Then on a main active slot with return $Y$ and
+either basic coordinate test $T_l$,
+\[
+ \frac{d_1(Z,T_lZ)}{4\eta}+\frac{d_2(Y,Z)^2}{2\tau}
+       \ge h_\tau(v C_0[l])-o(1)
+\]
+for every competing filtration in the strictification of
+III, lines 11173--11186, with the stated score bounds. Here $C_0$
+is the original positive column form with an extra unit block,
+$l$ is extended by zero, and $v,\tau$ have positive standard parts.
+The error is uniform for $\tau$ in standard compact positive intervals.
+\end{lemma}
+
+\begin{proof}
+We verify the witness conditions of III, lines 27726--27773,
+including the estimate at the displacement minimizer.
+Write $D$ for the minimum lift cost, $\Pi$ for the reduced minimizing
+lift. These are defined on the selected pool before the choice of
+returns. For a prefix of register moves use the cost of the
+specialized horizontal terminal with its prescribed insertion.
+A vertical move does not increase this cost up to the precision
+of III, lines 29942--30022. Indeed each packed operation is
+vertical and acts on the repeats independently of the horizontal
+branch. The insertion on the selected high branch acts on the
+horizontal signal and leaves the repeats and the masks fixed.
+One may therefore apply the minimum comparison on each successor
+and telescope using the same visit weights. The exceptional-frame
+estimate is unchanged since permutations of frames commute with
+the branch projector. The initial comparison to the lower resolution
+uses the same split crossings as the shearing calculation. The
+bound on the low gate after this replacement is
+$O(u/\eta_h)$ in normalized height, as in III, lines 29925--29940.
+
+In particular the prefix choice in III, lines 30022--30177, can be
+made \emph{inside this pool}. This matters since a prefix selected
+by minimizing total cost over the three components need not work.
+The two opposite shears and the two opposite off-diagonal entries
+of a marker form give midpoint advances with error $O(W^{-.98})$
+in $\sqrt D$. The penalty $(|t|+\operatorname{depth})/\sqrt W$
+at a synchronized clock bounds $\sqrt D$ initially by $O(W^{.978})$.
+The product of this bound with the error in $\lfloor W^{.0005}\rfloor$
+advances tends to zero. Sandwiching any fixed compact range between
+synchronized clocks a bounded number of steps apart gives constancy
+of $D$ up to $o(1)$, also at the prescribed pulsed child. The midpoint
+gap for $\Pi$ then gives preservation of the standard distances.
+This uses the same legal tree with only one restriction of the
+branch, not a separate tree for each input. Transfer to the other
+tiles uses the common anchor and the normalized lengths above.
+
+Let $x(C)$ be the inserted specialization at this prefix, the fixed
+rounded clocks and arbitrary standard positive definite $C$ on
+$m_0+1$ coordinates. Take the original lookup at $C_0$.
+The rounded original and extra columns define commuting multipliers
+for $l$ and for a small fixed $\xi\ne0$ on the last axis. Their
+sum is the column for $w=l+\xi$ to rounding accuracy. The vertical
+quadratic test bounds $J_T$ at the unpulsed center by $vC[w]+o(1)$
+for the combined test, and gives the corresponding separate bounds.
+All these matrices commute with the insertion, including on the
+pulsed output. For the pulse choose the positive definite form
+\[
+                  C[y+tw]=C_0[y]+t^2 C_0[w]
+\]
+with $y$ in the original subspace. The new direction can then
+be retired by orthogonal completion. The register minimum has
+standard part $h_\tau(vC_0[w])$. The rounded pulse of coefficient
+$\tau v C[w]$ gives the upper bound on the pool minimum to
+$W$-negligible error, by calibration and the vertical test.
+Its lift cost agrees with $D(x(C))$ up to $o(1)$ by the prefix choice.
+
+For the lower bound undo the insertion. Put $r_0=d_v\kappa^2$,
+$P'=Q(1.07)$ in the scale notation of III, and choose the same dyadic
+$d_0$ in every frame with $P'r_0\le d_0^2<4P'r_0$.
+Use the narrower register evaluation as in III, lines 30347--30398.
+The parameter $\tau d_0^2/r_0$ is moderate at $P$. The transfer to
+a sector minimum uses the projected specialization of
+Section~\ref{sec:cubicframes}, including the lift at any chosen
+subset of vertical places. The minimizer of the powered displacement
+belongs to this sector since changes of repeat basis commuting with
+the multiplier fix the center and hence fix its minimizing flag.
+This uses uniqueness or the variance inequality in the prescribed
+residue.
+
+For precision, take $a=M/(d_0c)$ where $c$ is the vertical multiplier.
+At each retained crossing, in the Fourier basis on the position
+coordinate, divide the ordinary evaluation by the factor
+$R(cx,a d_0t)$ of III, lines 30400--30435. The divisor is a unit on
+the grid and costs $O(\eta)$ leakage at that minimizer by commutation
+and contraction. The quotient has the two polynomials of weighted
+degree at most $a^2+3$ there. Indeed, the common line of degree two
+used to enlarge the pole is generated on the special fiber, and the
+residue field still has more than $M^2$ elements by the auxiliary
+torsion bound. The diagonal coefficients depend on the position
+frequency and the place, with no dependence on the payload label.
+Repeat invariance therefore applies on the selected components.
+Writing powers of the basic multiplier modulo $k$, one trims for
+the remainders and the ordinate at cost $O_k(\eta)$, giving a
+\emph{common} span of at most $1+\lfloor(a^2+3)/(2k)\rfloor$
+successive images. If $\mathcal L_T$ is the leakage of the powered
+operator, successive length increments are at most $\mathcal L_T$.
+Hence the narrower cost at this minimizer is bounded above by
+\[
+ \frac{1}{\eta a^2}
+   \left(\frac{a^2}{2k}\mathcal L_T+O_k(\eta)\right)
+  =J_T+O_k(a^{-2}).
+\]
+The factor $1/(\eta a^2)=d_0^2/r_0$ uses physical resolutions,
+independent of the fraction of branches. The estimate survives
+averaging with the selected bridge weights, whose sum is one after
+normalization. Since $a^{-2}\asymp Q(1.07)/Q(1.10)$, the resulting
+error is negligible through $W$. This bounds the sector minimum by
+the displacement minimum to that precision. In particular the
+pulsed competitor has excess $o(1)/(1+D(x(C)))$ since
+$D(x(C))=O(W^{1.958})$.
+
+To see the role of this last precision, write $u=x(C)$, let $z_*$ be
+the true minimizer and $z'$ the pulsed competitor. The variance
+inequality gives $(1+D(u))d_2(z_*,z')^2=o(1)$.
+Since $d_2(u,z')=O(1)$, we have $\sqrt{D(z')}\le\sqrt{D(u)}+O(1)$.
+The Lipschitz bound for $\sqrt{2D}$ then gives
+$D(z_*)\ge D(u)-o(1)$. With $d=d_2(u,z_*)$ and
+$d'=d_2(\Pi u,\Pi z_*)$, the two variance inequalities of III,
+lines 28845--28913, give
+\[
+ (d-d')^2/2\le D(u)-D(z_*),\qquad
+ \tau H_{\tau,T}(u)\le \tau J_T(Z)
+     +d\,d_2(\Pi u,Z)-(d')^2/2 + D(u)-D(z_*)
+\]
+for arbitrary $Z$ on the pool. Thus $H_{\tau,T}(\Pi u)$ retains
+the lower bound. Convexity on the isometric family of marker forms
+transfers this value back to $C_0$ as in III, lines 28916--28952.
+At $C_0$ the rounded lookup and the lift comparison identify
+$\Pi x(C_0)$ with the reduced return up to $o(\eta)$ in $d_1$ and
+$o(1)$ in $d_2$. Use continuity of the square root of the envelope.
+The graph systems computing $H_{\tau,T}$ use the two cleared vertical
+matrices, with lengths normalized before coarsening. Proposition~\ref{prop:projected-minimum} transfers this bound on the \emph{minimum} to a main slot.
+
+Finally, use the minimizer for $T_l$ as competitor for the powered
+combined test of opposite sign. The abscissa addition formula and
+the common denominator of pole order $2k+1$ in III, lines
+28953--29115, are identities over the vertical field and commute
+with projection. The same span argument costs
+$O(1/k)+O_k(|\xi|^2)$ in the normalized objective. First let
+$\xi\to0$, then $k\to\infty$. This gives the desired lower bound on
+the original minimum. A competitor at a coarser scale lifts by
+cumulative joins inside the chosen summand, preserving the pair
+lengths with the return and with its test image after coarsening.
+The two terms of the objective are nonnegative, so changing $\tau$
+by a relative infinitesimal is harmless at bounded cost. Local
+coercivity gives continuity of $h_\tau$ and the claimed uniformity.
+\end{proof}
+
+Here comparison of the graphs computing the envelope uses the
+projected return hypotheses of Section~\ref{sec:projected-minimum}. Simply matching the lengths of the two original cuts would
+not justify taking the minimum. It makes no assertion that a global
+competing cut has to respect the three components. For the distinct
+problem about a global competitor in interpolation see the argument
+following \eqref{eq:upper-interp}.

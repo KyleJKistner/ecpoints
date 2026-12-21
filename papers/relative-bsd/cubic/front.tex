@@ -1,0 +1,84 @@
+\vspace*{1em}
+{\color{accent}\sffamily\bfseries RESEARCH DRAFT \quad / \quad RANK BSD}\par
+\vspace{.6em}
+{\sffamily\bfseries\color{ink}\fontsize{27}{31}\selectfont
+Rank growth in cyclic cubic fields\par}
+\vspace{.6em}
+{\sffamily\large A proposed extension of the rational rank comparison\par}
+\vspace{1em}
+\noindent Let $E/\mathbb Q$ be any elliptic curve. Let $K/\mathbb Q$ be
+cyclic of degree three and let $\chi$ be either of its primitive
+nontrivial Dirichlet characters. The target is
+\[
+ \boxed{\quad
+ \operatorname{rank}E(K)-\operatorname{rank}E(\mathbb Q)
+       =2\operatorname{ord}_{s=1}L(E,\chi,s) .\quad}
+\]
+\noindent The question includes every order of vanishing and allows
+ramification at the bad primes of $E$. Its first obstruction is already
+visible at the level of rational representations. The nontrivial
+irreducible summand for a group of order three has dimension two. It
+cannot be represented by a quadratic twist of $E$ over $\mathbb Q$.
+
+\medskip
+\noindent\textbf{Status.} This draft gives a conditional reduction and a proposed
+construction of its inputs. Theorem~\ref{thm:conditional} lists the
+precise hypotheses. The extension of the simultaneous geometric
+comparisons to the cubic setting is unverified. The rank equality
+above remains a target. The three December 19 manuscripts are taken
+as inputs in the scope in which they are stated.
+
+\tableofcontents
+
+\clearpage
+\section{The problem and the comparison}
+Write $A_E=\operatorname{rank}E(K)$ and $r=\operatorname{ord}_{s=1}L(E/K,s)$.
+All $L$-functions here are in arithmetic normalization. Artin formalism and
+complex conjugation give
+\[
+ L(E/K,s)=L(E,s)L(E,\chi,s)L(E,\bar\chi,s),\qquad
+ r=\operatorname{ord}_{s=1}L(E,s)+2\operatorname{ord}_{s=1}L(E,\chi,s).
+\]
+Use the primitive local factors of the representations. Replacing
+the finitely many exceptional terms by imprimitive factors has no
+effect on the order because all local inverse roots have modulus at
+most $\sqrt p$ over $\mathbb Q$. The character of the rational
+representation $E(K)\otimes\mathbb Q$ is a sum of copies of the
+trivial representation and copies of the two-dimensional augmentation
+representation. The invariant part is $E(\mathbb Q)\otimes\mathbb Q$.
+Thus, given the rank theorem for $E/\mathbb Q$, the target is equivalent
+to $A_E=r$. The two equal multiplicities on the nontrivial complex
+eigenspaces are precisely the quantities to be compared to the order of
+one twist.
+
+For the role of these numbers in arithmetic see
+\href{https://arxiv.org/abs/math/0406012}{David--Fearnley--Kisilevsky}
+and \href{https://arxiv.org/abs/1910.12798}{Mazur--Rubin}.
+The latter study growth in abelian extensions under predictions on
+twisted central values. Rank equality for rational curves and their
+quadratic twists already gives the multiquadratic case of this
+comparison, as explained in III, Section 16.2.
+
+\subsection{Where the factor three enters}
+
+A rational prime of good unramified reduction contributes at a positive
+lag $j\log p$ with weight
+$3\mathbf 1_{\sigma_p^j=1}$ times its elliptic trace term over
+$\mathbb Q$, where $\sigma_p$ is Frobenius in the cubic group.
+Taking all three embeddings in an undifferentiated sum erases this
+test. Keeping only one embedding in every calculation also changes
+the scalar term. This may introduce a central zero of $\zeta_K$ into
+a computation in which the original proof used $\zeta_{\mathbb Q}(1/2)\ne0$.
+The proposed construction retains all three labels. The constant
+profile has no dependence on the label. The part measuring the
+elliptic trace is concentrated in one label.
+
+The prime estimate uses this arrangement directly. In the determinant
+argument projection can place a contribution on either of the other
+labels. We control those contributions along the entire sequence of
+rank-one changes. In the point construction the identity label suffices
+for the local tests at split primes. A degree count then gives points
+over $K$. In the opposite direction, the argument with prescribed
+points uses the identity label for translation and adds unmoved
+conditions on the two other labels. Their role is to restore the
+ordinary scalar cancellation.

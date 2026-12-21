@@ -1,0 +1,291 @@
+\section{Rank growth and commuting complex conjugations}
+\label{sec:detection}
+
+This section removes the restriction on the order of the Galois group for a more limited set of rank comparisons. It also gives the totally real input used in Section~\ref{sec:artin}.
+Let $E/\mathbb Q$ be an elliptic curve and $L$ a number field with
+normal closure $M$ over $\mathbb Q$. Put
+\[
+ G=\operatorname{Gal}(M/\mathbb Q),\qquad
+ H=\operatorname{Gal}(M/L),\qquad
+ C=\langle g c g^{-1}:g\in G\rangle ,
+\]
+where $c$ is the restriction of complex conjugation for one embedding
+of $M$ in $\mathbb C$. Then $M^C$ is the maximal totally real subfield
+of $M$, and $L^+=M^{CH}$ is the maximal totally real subfield of $L$.
+Indeed, an element has only real conjugates precisely when each
+conjugate of $c$ fixes it. For an elliptic curve $B/k$ write
+\[
+ r(B/k)=\operatorname{rank}B(k),\qquad
+ s_p(B/k)=\operatorname{corank}_{\mathbb Z_p}
+                  \operatorname{Sel}_{p^\infty}(B/k).
+\]
+
+\begin{theorem}\label{thm:detection}
+Suppose that all complex conjugations in $G$ commute. For every $D$
+with $L^+\subseteq D\subseteq L$, both $L(E/L,s)$ and
+$R_{L/D}(s)=L(E/L,s)/L(E/D,s)$ extend to entire functions.
+For every sufficiently large
+rational prime $p$ splitting completely in $M\mathbb Q(E[5])$,
+with the additional requirement that $p$ split in the imaginary
+quadratic field of complex multiplication if $E$ has CM, one has
+\begin{align*}
+ L(E/L,1)\ne0 &\iff s_p(E/L)=0,\\
+ R_{L/D}(1)\ne0 &\iff s_p(E/L)=s_p(E/D).
+\end{align*}
+If the $p$-primary part of the Tate--Shafarevich group of $E/L$ is
+finite for one such $p$, then
+\begin{align*}
+ L(E/L,1)=0 &\iff r(E/L)>0,\\
+ R_{L/D}(1)=0 &\iff r(E/L)>r(E/D).
+\end{align*}
+In these last two equivalences the implications from right to left
+hold without a finiteness assumption.
+\end{theorem}
+
+The absolute statement includes all totally real fields, all CM fields
+and all finite abelian extensions of $\mathbb Q$. The relative statement
+allows arbitrary rank over $D$. Even when $L(E/D,1)=0$, the value
+$R_{L/D}(1)$ is defined by the factorization below.
+
+\subsection{The analytic input over a totally real field}
+
+\begin{lemma}\label{lem:tr-detection}
+Let $F$ be totally real and $B/F$ a modular elliptic curve.
+Let $p>5$ split completely in $F$, with $B$ good ordinary at every
+prime above $p$ and $B[p]$ absolutely irreducible over $F$. If $B$
+has CM, require also that $p$ split in the CM field. Then
+\[
+                 L(B/F,1)\ne0\iff s_p(B/F)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+If the central value is nonzero, the corollary in
+\href{https://doi.org/10.4153/CJM-2011-077-6}{Nekov\'a\v r,
+\emph{Level raising and anticyclotomic Selmer groups for Hilbert
+modular forms of weight two}}, Section~0.11, parts (1)--(3),
+gives finiteness of $B(F)$ and of the $p$-primary Tate--Shafarevich
+group. In the even-degree CM case, part (3) applies because of the
+splitting condition. The Kummer sequence gives $s_p(B/F)=0$.
+
+Conversely, suppose $s_p(B/F)=0$. The $p$-parity theorem of
+\href{https://doi.org/10.1112/plms.12085}{Nekov\'a\v r,
+\emph{Compatibility of arithmetic and algebraic local constants, II}},
+Theorem~E (8.10), gives
+\[
+        \operatorname{ord}_{s=1}L(B/F,s)\equiv s_p(B/F)\pmod 2 .
+\]
+Hence the global sign is $+1$. The Hilbert newform of $B$ is cuspidal
+of parallel weight two and trivial character. In
+\href{https://doi.org/10.1017/fms.2015.16}{Wan,
+\emph{The Iwasawa main conjecture for Hilbert modular forms}},
+Theorem~102, pp.~89--90, conditions (i) and (ii) hold by hypothesis.
+Condition (iii) concerns only even degree with sign $-1$.
+The theorem explicitly discharges its Conjecture~6 in weight two,
+and residual distinguishedness is automatic. If $L(B/F,1)=0$, it
+therefore gives a nonzero Bloch--Kato Selmer space for
+$V_pB=T_pB\otimes_{\mathbb Z_p}\mathbb Q_p$. Its dimension is
+$s_p(B/F)$ by the Kummer description, a contradiction.
+\end{proof}
+
+Apply the lemma to twists of $E_F$ by characters of order dividing
+two trivial over $M$, with $F\subseteq M$ totally real.
+For non-CM $E$ the required cuspidal base change at every place is
+\href{https://arxiv.org/abs/2312.01774}{Clozel--Newton--Thorne,
+\emph{Non-abelian base change for symmetric power liftings of
+holomorphic modular forms}}, Theorem~1.1 with $n=2$. For CM by an
+imaginary quadratic field $P$, use the CM Hecke character over $P$
+pulled back by the norm from $FP$. Quadratic automorphic induction to
+$F$ is cuspidal since the two conjugate infinity types are distinct.
+The induced representation gives $E_F$ by the main theorem of complex
+multiplication. A quadratic twist preserves modularity and the trivial
+central character in both cases.
+
+Take $p$ as in Theorem~\ref{thm:detection}, omitting primes of bad
+reduction and, in the CM case, primes dividing the conductor of the
+endomorphism order. Chebotarev gives infinitely many such $p$.
+Every $F_v$ for $v\mid p$ is $\mathbb Q_p$, and every twist in
+question is locally trivial there. Splitting in $\mathbb Q(E[5])$
+gives $a_p(E)\equiv 2\pmod 5$. As $2\sqrt p<p$, Hasse's bound
+implies $p\nmid a_p(E)$, giving ordinarity.
+For non-CM $E$, Serre's open image theorem over $M$ gives
+absolute irreducibility on restriction to the absolute Galois group
+of $M$ for all sufficiently large $p$. In the CM case the two
+eigenlines of the endomorphism order are stable over $FP$ and have
+distinct inertia characters at $p$, namely $1$ and the mod-$p$
+cyclotomic character in some order. They are therefore the only
+candidates for an invariant line, even over $\overline{\mathbb F}_p$.
+Complex conjugation over $F$ interchanges them. This proves absolute
+irreducibility over $F$ in the CM case as well. Twisting by a
+character preserves this property.
+
+\subsection{Exactly when quadratic induction suffices}
+
+A sign character below is a homomorphism to $\{1,-1\}$, possibly
+trivial. For $D\subseteq L$ put $J=\operatorname{Gal}(M/D)$ and set
+\[
+ U_L=\mathbb Q[G/H],\qquad
+ U_{L/D}=\ker\bigl(\mathbb Q[G/H]\longrightarrow \mathbb Q[G/J]\bigr),
+ \qquad [gH]\longmapsto[gJ].
+\]
+Thus $U_L\simeq U_{L/D}\oplus\mathbb Q[G/J]$ by averaging over fibers.
+
+\begin{proposition}\label{prop:quadratic-induction}
+The following conditions are equivalent.
+\begin{enumerate}
+\item All complex conjugations in $G$ commute.
+\item $L$ lies in a multiquadratic extension of a totally real number
+field, allowing the trivial extension.
+\item $U_L$ is a direct sum over $\mathbb Q$ of representations
+$\operatorname{Ind}_T^G\epsilon$ with $M^T$ totally real and
+$\epsilon$ a sign character of $T$.
+\end{enumerate}
+If $L^+\subseteq D\subsetneq L$, condition (3) is also equivalent to
+the corresponding statement for $U_{L/D}$.
+\end{proposition}
+
+\begin{proof}
+Under (1), $C$ is an elementary abelian $2$-group, so $M/M^C$ is
+multiquadratic. Conversely, if $L\subseteq N$ with $N/F$ multiquadratic
+and $F$ totally real, take the compositum of all conjugates of $N$.
+Its Galois group over the normal closure of $F$ embeds by restriction
+in the product of the conjugates of $\operatorname{Gal}(N/F)$.
+All complex conjugations belong to this group, so their restrictions
+to $M$ commute.
+
+Assume (1). Define
+\[
+ A=C/(C\cap H),\qquad X=\operatorname{Hom}(A,\{1,-1\}).
+\]
+The group $H$ acts on $A$ by conjugation and hence on $X$. For
+$\chi\in X$ let $H_\chi$ be its stabilizer in $H$. The formula
+\[
+ T_\chi=C H_\chi,\qquad
+ \widetilde\chi(uh)=\chi(u)\quad(u\in C,\ h\in H_\chi)
+\]
+uses the inflation of $\chi$ to $C$. It defines a character because
+$\chi$ kills $C\cap H$ and $H_\chi$ fixes $\chi$. The field
+$F_\chi=M^{T_\chi}$ is totally real.
+
+Identify $CH/H$ with $A$ as a set. The elements of $C$ act by
+translations and those of $H$ act by conjugation. The vectors
+\[
+               v_\chi=\sum_{x\in A}\chi(x)[x]\quad(\chi\in X)
+\]
+form a rational basis of $\mathbb Q[A]$ by character orthogonality.
+The line $\mathbb Q v_\chi$ has stabilizer $T_\chi$ in $CH$, acting
+on it by $\widetilde\chi$. Each orbit of lines spans the corresponding
+induced representation of $CH$. Induction in stages now gives
+\begin{equation}\label{eq:sign-decomposition}
+ U_L\simeq
+   \bigoplus_{\chi\in H\backslash X}
+                \operatorname{Ind}_{T_\chi}^G\widetilde\chi ,
+\end{equation}
+where the sum runs over orbit representatives.
+
+For $L^+\subseteq D\subseteq L$ one has $H\subseteq J\subseteq CH$,
+so $J=(C\cap J)H$. Before induction to $G$, the projection to
+$CH/J$ is the quotient $A\to C/(C\cap J)$. It kills $v_\chi$
+precisely when $\chi$ is nontrivial on $C\cap J$. The other vectors
+map to nonzero multiples of distinct basis vectors of the quotient.
+Thus the summands of~\eqref{eq:sign-decomposition} with
+$\chi|_{C\cap J}\ne1$ give exactly $U_{L/D}$.
+
+For necessity, $M^T$ totally real implies $C\subseteq T$. The normal
+subgroup $[C,C]$ lies in the kernel of every induced sign representation
+in (3), since it acts trivially on each coset line. The permutation
+action on $G/H$ is faithful by the definition of the normal closure.
+For $D\subsetneq L$ its action on $U_{L/D}$ is also faithful. Indeed
+each coset $x$ has a distinct partner $y$ in the same fiber, and
+fixing $[x]-[y]$ forces a permutation to fix $x$ and $y$ individually.
+Thus either decomposition forces $[C,C]=1$.
+\end{proof}
+
+\subsection{The same factors on both sides}
+
+\begin{proof}[Proof of Theorem~\ref{thm:detection}]
+For each representative in~\eqref{eq:sign-decomposition}, let
+$B_\chi/F_\chi$ be the twist of $E_{F_\chi}$ by $\widetilde\chi$.
+Let $I$ be the full set of representatives for the absolute assertion
+and the subset with $\chi|_{C\cap J}\ne1$ for the relative assertion.
+Write $\mathcal L(s)$ for $L(E/L,s)$ or $R_{L/D}(s)$, respectively.
+Artin formalism, applied to the Tate module tensored with the
+permutation representation, gives
+\[
+                 \mathcal L(s)=\prod_{\chi\in I} L(B_\chi/F_\chi,s).
+\]
+This holds with primitive local factors, including ramified places,
+first in the half-plane of absolute convergence. All factors are
+entire by modularity. The complementary factors in the relative
+case give $L(E/D,s)$.
+
+The same decomposition yields an isogeny over $\mathbb Q$
+\[
+ \operatorname{Res}_{L/\mathbb Q}E_L\ \sim \prod_{\chi\in H\backslash X}\operatorname{Res}_{F_\chi/\mathbb Q}B_\chi .
+\]
+Indeed, over $M$ each restriction of scalars becomes a product of
+copies of $E$. The descent matrices permute the factors on the left
+and act by the induced signed permutations on the right. Clearing
+denominators in the rational intertwining isomorphism gives an
+integer matrix of nonzero determinant, hence an isogeny descending
+to $\mathbb Q$. The same reasoning applies to $D$ using the
+complementary summands.
+
+Both rank and Selmer corank are additive under products and invariant
+under isogeny. For restriction of scalars the groups of points agree
+by definition, and Shapiro's isomorphisms globally and locally
+identify the Selmer groups, since the Kummer maps commute with them.
+Thus for $t=r$ or $t=s_p$,
+\[
+ \sum_{\chi\in I}t(B_\chi/F_\chi)=
+ \begin{cases}
+ t(E/L) &\text{in the absolute case},\\
+ t(E/L)-t(E/D) &\text{in the relative case}.
+ \end{cases}
+\]
+By Lemma~\ref{lem:tr-detection}, $\mathcal L(1)\ne0$ exactly when
+the sum for $s_p$ is zero. Since each rank is bounded by its Selmer
+corank, nonvanishing always forces the corresponding sum of ranks to
+be zero. Finally, if the $p$-primary Tate--Shafarevich group over $L$
+is finite, the Kummer sequence gives $s_p(E/L)=r(E/L)$. The differences
+$s_p(B_\chi/F_\chi)-r(B_\chi/F_\chi)$ are nonnegative with total zero,
+so they vanish separately. This also proves the relative assertion.
+\end{proof}
+
+\subsection{A quartic example and the cubic obstruction}
+
+Let $F=\mathbb Q(\sqrt2)$, $a=1+\sqrt2$, $b=1-\sqrt2$ and
+$M=F(\sqrt a,\sqrt b)$. Choose the roots with $\sqrt a\sqrt b=i$.
+The classes of $a,b$ are independent modulo squares in $F$, since
+each of $a,b,ab=-1$ is negative at some real embedding. Thus
+$\operatorname{Gal}(M/F)$ consists of the four sign changes. The
+nontrivial automorphism of $F$ lifts to the involution $\tau$ swapping
+the roots. The conjugates of complex conjugation are the two
+individual sign changes, which generate $C=\operatorname{Gal}(M/F)$.
+
+Take $L=\mathbb Q(\sqrt a+\sqrt b)$. Its generator has four distinct
+conjugates and square $2+2i$, hence minimal polynomial
+$X^4-4X^2+8$. The conjugates generate $M$, and $H=\langle\tau\rangle$.
+Thus $L^+=\mathbb Q$. The field $L$ is nonnormal and contains
+$D=\mathbb Q(i)$, so it cannot contain any other quadratic field.
+In particular $L$ itself is not multiquadratic over a totally real
+subfield. The $H$-orbits on the characters of $C$ are the trivial
+character, the product of the two signs and the pair of individual
+signs. Hence, writing a superscript for a quadratic twist,
+\[
+ L(E/L,s)=L(E/\mathbb Q,s)L(E^{(-1)}/\mathbb Q,s)L(E^{(a)}/F,s),
+ \qquad
+ r(E/L)-r(E/D)=r(E^{(a)}/F).
+\]
+The last factor alone detects growth over $\mathbb Q(i)$ under the
+finiteness hypothesis of Theorem~\ref{thm:detection}.
+
+For cyclic cubic $L/\mathbb Q$ one has $L^+=L$. The absolute criterion
+detects growth if $r(E/\mathbb Q)=0$ under the same finiteness hypothesis.
+To see the obstruction at positive base rank, suppose a one-dimensional
+character $\eta$ of odd order occurs in $\operatorname{Ind}_T^G\epsilon$
+for a sign character $\epsilon$. Frobenius reciprocity gives
+$\eta|_T=\epsilon$, forcing $\epsilon=1$. The same induction contains
+the trivial character. Thus no direct sum of these inductions realizes
+the cubic augmentation representation. The tests above detect zeros
+without determining their positive orders.

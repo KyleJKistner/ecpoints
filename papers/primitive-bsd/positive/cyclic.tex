@@ -1,0 +1,326 @@
+\section{Keeping one simple zero under cyclic base change}\label{sec:preparation}
+
+Let $E/\Q$ be non-CM of analytic rank $r\in\{0,1\}$ and conductor $N$.
+Fix an imaginary quadratic field $k$ of odd discriminant $D$ in which
+every prime dividing $N$ splits and such that
+\[
+       \ord_{s=1}L(E/k,s)=1 .
+\]
+Such fields exist by the quadratic twist nonvanishing theorems of
+Bump--Friedberg--Hoffstein and Murty--Murty. See also
+\link{https://arxiv.org/abs/2502.18761}{Choi--Im, Lemma 3.1}
+for precisely this use in both cases. Write $\epsilon$ for the
+character of $k$ and order $\{E,E^{(D)}\}$ as $(A,B)$ with
+analytic ranks $1,0$. In particular $B$ is the twist of $A$ by $\epsilon$.
+
+\begin{proposition}\label{prop:cyclic}
+There is a finite set $S_0$ of rational primes with the following property.
+Let $d$ be any positive odd integer. Suppose each $\ell\mid d$ lies outside
+$S_0$ and satisfies $a_\ell(A)\notin\{0,1\}$.
+Given any finite set of primes to avoid, there is a totally real cyclic field
+$F/\Q$ of degree $d$, unramified there and at every prime dividing $NdD$,
+such that
+\[
+               L(A,\psi,1)L(B,\psi,1)\ne0
+        \quad(1\ne\psi\in\widehat{\Gal(F/\Q)}).
+\]
+In particular for $K=Fk$ the only vanishing character factor of
+$L(E/K,s)$ is the original simple zero of $A$.
+\end{proposition}
+
+The point of the proposition is the quantifier on $d$. At an intermediate
+step the primes still to be used are already fixed. They could divide any
+number of the previously obtained central values. We will absorb all those
+divisibilities by varying the number of auxiliary primes.
+
+\subsection{The input from modular symbols}
+
+For $C=A,B$ write $f_C$ for its normalized newform and $[t]_C$ for the
+real part of $2\pi i\int_{i\infty}^t f_C(z)\,dz$, divided by a real period
+of $C$. We use the plus normalization of Sakamoto for $A$. A change by
+a fixed nonzero rational scaling is harmless after excluding its prime
+divisors in numerator and denominator. At denominators $m$ coprime to the
+level and $(a,m)=1$, these numbers $[a/m]_C$ have bounded denominators.
+Indeed the cusp $a/m$ is equivalent to $0$. Differences of paths contribute
+periods of the pulled-back differential under a modular parametrization,
+up to a fixed rational factor. The end cusps differ by torsion in the
+Jacobian by Manin--Drinfeld. Complex conjugation gives the same assertion
+for the real projection after allowing a factor of two.
+
+For $G_m=(\Z/m\Z)^\times$ put
+\[
+       \Theta_m(C)=\sum_{a\in G_m}[a/m]_C[a]\in\Q[G_m].
+\]
+We take $G_1$ trivial with coefficient $[0]_C$. For an even primitive
+character $\eta$ of conductor $m$, evaluation gives a nonzero constant
+times $\tau(\eta)L(C,\bar\eta,1)$, by the finite Fourier transform of
+the modular integral. This includes the trivial character at $1$.
+If $v\nmid m$ is a good prime then
+\begin{equation}\label{eq:delete}
+  \operatorname{pr}_{m}\Theta_{mv}(C)
+  =\big(a_v(C)-[v]-[v]^{-1}\big)\Theta_m(C).
+\end{equation}
+Indeed integrating the $T_v$ relation at $a/m$ gives the term
+$[va/m]_C$ and all $v$ lifts. The lift with numerator divisible by $v$
+contributes $[(v^{-1}a)/m]_C$. The other lifts give the left side.
+
+Enlarge $S_0$ to contain primes $\le 5$, those of bad reduction of either
+curve, the divisors of $D$, the period and denominator exclusions, and the
+divisors of the Tamagawa numbers, rational torsion order and
+$|\Sha(A/\Q)|$. Gross--Zagier and Kolyvagin give $\rk A(\Q)=1$ and
+finiteness of this last group. By Serre's open image theorem we can also
+require full $\ell$-adic image for $A$ outside $S_0$. For $\ell$ as in
+Proposition~\ref{prop:cyclic}, Hasse's bound now gives good ordinary
+reduction and $\ell\nmid\#A(\F_\ell)$. Write $M=A[\ell]$. Then
+$\dim_{\F_\ell}\Sel_\ell(A/\Q)=1$.
+
+Call a good prime $v\ne\ell$ admissible here if its Frobenius on $M$
+is a nonidentity unipotent. Then $v\equiv1\bmod\ell$ and
+$a_v(A)\equiv2\bmod\ell$. For a finite set $T$ of these primes put
+$m_T=\prod_{v\in T}v$. Choose a generator $g_v$ of $G_v$ and
+write $\log_v$ for its exponent map reduced modulo $\ell$. Define
+\[
+       \delta_T=\sum_{a\in G_{m_T}}[a/m_T]_A
+                         \prod_{v\in T}\log_v(a)\pmod\ell .
+\]
+Let $\mathcal S(T)$ denote the classical residual Selmer group with
+the local condition at each $v\in T$ replaced by the kernel of restriction
+to the completion of the maximal $\ell$-subextension of $\Q(\mu_v)/\Q$.
+This is called the transverse condition.
+
+\begin{lemma}[Sakamoto with the cyclotomic main conjecture]\label{lem:kur}
+For every such $T$, $\delta_T\ne0$ if and only if $\mathcal S(T)=0$.
+\end{lemma}
+\begin{proof}
+The ordinary integral main conjecture follows from Burungale--Castella--Skinner,
+\link{https://doi.org/10.1093/imrn/rnaf082}{Theorem 1.1.2(b)}.
+Indeed the image contains a determinant-one integral transvection with
+free coinvariants of rank one. The other hypotheses just verified are
+those in \link{https://ems.press/content/serial-article-files/29299}{Sakamoto,
+\emph{$p$-Selmer group and modular symbols}}, \S1. The primes here
+are exactly of the required type in $\mathcal N_{1,0}$, and Definitions
+2.3--2.4 give our local modifications. Corollary 4.3, Proposition 3.19
+and the paragraph before Lemma 4.4 give the basis used in that lemma.
+Lemma 4.4 then gives the equivalence for \emph{every} allowed product.
+Only existence of a minimal product is needed there. No minimality or
+size restriction is imposed on $T$.
+\end{proof}
+
+\subsection{Arranging all odd subsets at once}
+
+Let $F_0/\Q$ be cyclic of odd degree $D_0$ prime to $\ell$, unramified
+at $\ell$. Choose a generator $\gamma$ of its Galois group, including
+the trivial case.
+
+\begin{lemma}\label{lem:cycle}
+There are arbitrarily long finite lists of distinct admissible primes,
+outside any fixed finite set, all inert in $k$ with Frobenius $\gamma$
+in $F_0$, such that $\mathcal S(T)=0$ for every odd subset of the list.
+\end{lemma}
+\begin{proof}
+The fields $F_0k$ and $\Q(M)$ are disjoint. Indeed $F_0k$ is abelian
+and unramified at $\ell$, whereas the maximal abelian subfield of
+$\Q(M)$ is $\Q(\mu_\ell)$ by the determinant. Put $J=F_0k\Q(M)$.
+
+For any finite-dimensional space of classes in $H^1(\Q,M)$ we can
+prescribe their unramified localization at a new prime of the indicated
+type as an arbitrary linear functional. To see this take a basis
+$c_1,\ldots,c_t$. Restriction to $G_J$ is injective on global cohomology
+by inflation--restriction, since $H^1(\Gal(J/\Q),M)=0$ by the central
+scalar $-I$ on $M$, acting trivially on $F_0k$. On $G_J$ the cocycles
+are homomorphisms and their joint image is all of $M^t$. Otherwise a
+nonzero linear combination would vanish there, by simplicity of $M$
+and $\End_{\GL_2(\F_\ell)} M=\F_\ell$. Fix a lift of the required
+Frobenius, with a specified nontrivial unipotent matrix $U$. Multiplying
+by elements of $G_J$ varies the $t$ cocycle values arbitrarily. Reduce
+them in the line $M/(U-1)M$. Chebotarev applied to the joint finite
+quotient gives the prime and a choice above it realizing these data.
+We exclude all ramification of the finitely many classes in this step.
+
+At such a prime the local $H^1$ is a split plane for the symmetric
+local Tate pairing from the Weil pairing. In detail, the unramified
+line has dimension one by coinvariants and is self-annihilating.
+The transverse line has dimension one by inflation from the totally
+ramified cyclic extension, with values in the Frobenius-fixed line.
+It is isotropic by the Weil pairing on that line and intersects the
+unramified line trivially. The dimension two follows from local duality
+and the local Euler characteristic. Choose coordinates $(x_i,y_i)$ with
+form $x_i^2-y_i^2$ so the unramified and transverse lines are
+$y_i=x_i$ and $y_i=-x_i$, respectively. One can fix the coordinate on
+the unramified line and scale the other isotropic generator to do this.
+
+For the current list relax all its local conditions and let $W$ be
+the image of this global group in the sum of the planes. Finite
+Poitou--Tate duality, with the self-dual classical conditions elsewhere,
+gives $W=W^\perp$. The first prime is chosen with nonzero ordinary
+localization on the one-dimensional classical group. Hence the strict
+group (the kernel of this localization for the relaxed group) is zero,
+and $W$ is the ordinary line. The strict group stays zero as we enlarge
+the list.
+
+Inductively make $W$ the graph $y_i=x_{\pi(i)}$ for a single cycle $\pi$.
+At a new prime $*$ prescribe on the entire old relaxed group the ordinary
+functional $x_*=y_*=y_i$ for a chosen old index $i$. Its graph over
+$W$, say $U_0$, is the intersection of the new image with $x_*=y_*$
+by the definition of the old group. The split plane $U_0^\perp/U_0$
+gives exactly two maximal isotropic extensions. The sum of $W$ and
+the new ordinary line violates that intersection condition. The other
+extension is the graph obtained by replacing $y_i=x_{\pi(i)}$ by
+\[
+                  y_i=x_*,\qquad y_*=x_{\pi(i)} .
+\]
+Indeed it is isotropic of the right dimension and contains $U_0$.
+This inserts one index into the cycle. Imposing transverse conditions
+on an odd subset and ordinary conditions at the other indices makes
+a circuit identify a coordinate with its negative. Every coordinate
+vanishes, and the strict group is zero.
+\end{proof}
+
+\subsection{From the derivative to a character value}
+
+\begin{lemma}\label{lem:order}
+For a finite set $T$ of admissible primes and a character
+$\chi=\prod_{v\in T}\chi_v$ with each $\chi_v$ of the same exact order $\ell^b$
+modulo $v$ for some $b\ge1$, let $\pi=\zeta_{\ell^b}-1$ and normalize $v_\pi(\pi)=1$. Then
+\[
+ v_\pi\big(\chi(\Theta_{m_T}(A))\big)\ge |T|,
+ \qquad\text{with equality if }\delta_T\ne0.
+\]
+\end{lemma}
+\begin{proof}
+For $U\subset T$ let $\chi_U$ be the product over $U$, inflated to
+the full modulus when necessary. Form
+\[
+ \begin{split}
+ D_T&=\sum_{U\subseteq T}(-1)^{|T|-|U|}\chi_U(\Theta_{m_T}(A))\\
+    &=\sum_{a\in G_{m_T}}[a/m_T]_A
+           \prod_{v\in T}\big(\chi_v(a)-1\big).
+ \end{split}
+\]
+If $\chi_v(g_v)=\zeta_{\ell^b}^{b_v}$, reduction of $D_T/\pi^{|T|}$
+modulo $\pi$ gives $\delta_T\prod b_v$. For each proper $U$,
+\eqref{eq:delete} rewrites its term up to sign as
+\[
+ \chi_U(\Theta_{m_U}(A))
+       \prod_{v\in T\setminus U}
+       \big(a_v(A)-\chi_U(v)-\chi_U(v)^{-1}\big).
+\]
+Each extra factor has valuation at least two, since
+$2-z-z^{-1}=-(z-1)^2/z$ and $v_\pi(\ell)=\varphi(\ell^b)$.
+Induct on the size of the set, starting with integrality at the empty
+set. Each proper term has valuation at least
+$|U|+2(|T|-|U|)>|T|$, giving both assertions. This induction includes
+the even subsets, for which we need only the inequality.
+\end{proof}
+
+\subsection{The simultaneous choice}
+
+We use a finite Fourier argument related to the horizontal measures of
+\link{https://arxiv.org/abs/2310.20678}{Kriz--Nordentoft} and
+\link{https://arxiv.org/abs/2606.31646}{Fischer--Nordentoft, Theorem 3.2}.
+One of our forms vanishes at the trivial character. We treat it separately
+by finding an odd set of ramified primes on which all the other
+conditions hold simultaneously.
+
+\begin{lemma}[Parity and finite Fourier expansion]\label{lem:walsh}
+Let $\OO$ be the integer ring of a finite extension of $\Q_\ell$ containing
+$\zeta_{\ell^a}$, with $\ell$ odd, and set $h=\ell^a$,
+$V=(\Z/h\Z)^s$. For $x\in\{0,1\}^s$ use the character
+$\chi_x(w)=\zeta_h^{\sum_i x_i w_i}$. If $Z\in\OO[V]$ and
+\[
+                 v_\ell(\operatorname{aug} Z)
+                          <\frac{\lceil s/2\rceil}{\varphi(h)},
+\]
+then some $x$ of odd weight satisfies $\chi_x(Z)\ne0$.
+\end{lemma}
+\begin{proof}
+For a single basis element $[w]$ the function of $x$ is
+\[
+         \prod_i\left(\frac{1+\zeta_h^{w_i}}2+
+                      \frac{1-\zeta_h^{w_i}}2(-1)^{x_i}\right).
+\]
+Hence in the Walsh expansion of $x\mapsto\chi_x(Z)$ the coefficient
+at $(-1)^{\sum_{i\in I}x_i}$ is divisible by
+$(\zeta_h-1)^{|I|}$ for every $I$. If the function vanishes on all
+odd weights, multiplication by $(-1)^{\sum_i x_i}$ preserves it, so
+complementary coefficients are equal. All coefficients are then
+divisible by $(\zeta_h-1)^{\lceil s/2\rceil}$. Evaluating at the zero
+vector contradicts the valuation bound, with $v_\ell(\ell)=1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cyclic}]
+Starting with $F_0=\Q$, adjoin one full prime-power factor at a time.
+All auxiliary conductors avoid every prime dividing $dND$, the specified
+finite set and earlier conductors. Suppose $h=\ell^a$ is the next factor.
+The old group has order $D_0$ prime to $\ell$ and is cyclic. Let
+$\mathcal P$ be the finite list
+\[
+       (A,\alpha)\quad(\alpha\ne1),\qquad
+       (B,\alpha)\quad(\text{all }\alpha),
+       \qquad \alpha\in\widehat{\Gal(F_0/\Q)} .
+\]
+Use each character at its exact conductor $m_\alpha$. All these characters
+are even. By induction and the rank of $B$ the evaluations
+$\alpha(\Theta_{m_\alpha}(C))$ for $(C,\alpha)\in\mathcal P$ are nonzero.
+Fix a place above $\ell$ of $\Q(\mu_{hD_0})$ and write $\OO$ for the
+corresponding local integer ring. Choose $s$ so large that
+\[
+ \frac{\lceil s/2\rceil}{\varphi(h)}>
+      (h-1)\sum_{(C,\alpha)\in\mathcal P}
+                 v_\ell\big(\alpha(\Theta_{m_\alpha}(C))\big).
+\]
+
+In Lemma~\ref{lem:cycle} we may impose $v\equiv1\bmod h$ as well.
+Indeed replace $\Q(M)$ in $J$ by $\Q(A[h])$. Its abelianization is
+again the determinant since elementary matrices generate
+$\mathrm{SL}_2(\Z/h\Z)$ and are commutators with diagonal matrices.
+It is therefore disjoint from $F_0k$ by unramifiedness at $\ell$.
+The same scalar $-I$ proves injectivity, and the same simple module
+$M$ proves joint surjectivity. Choose the lift of the unipotent
+matrix with diagonal entries $1,1$ over $\Z/h\Z$.
+
+Take a list of $s$ such primes $v_i$ and write $R=\prod_i v_i$.
+Map $G_R$ onto $V=(\Z/h\Z)^s$ by the exponents on the generators
+$g_{v_i}$ reduced modulo $h$. Inflate the characters $\chi_x$ of
+Lemma~\ref{lem:walsh} along this map. For nonzero $x$ and $1\le j<h$,
+the support of $\chi_x^j$ consists exactly of the $v_i$ with $x_i=1$.
+All its active local characters have the same order $h/(h,j)$.
+Thus when $x$ has odd weight, Lemmas~\ref{lem:cycle}, \ref{lem:kur}
+and~\ref{lem:order} give
+\[
+                        L(A,\bar\chi_x^{\,j},1)\ne0
+                          \qquad(1\le j<h)
+\]
+at the exact conductors.
+
+For $(C,\alpha)\in\mathcal P$, map $\Theta_{m_\alpha R}(C)$ into
+$\OO[V]$ by evaluating at $\alpha$ on the old factor and using the
+surjection on the new one. Denote its image by $Z_{C,\alpha}$.
+By \eqref{eq:delete} its augmentation equals
+\[
+     \alpha(\Theta_{m_\alpha}(C))
+           \prod_i\big(a_{v_i}(C)-\alpha(\gamma)-\alpha(\gamma)^{-1}\big).
+\]
+Every factor in the product is an $\ell$-unit. Indeed the traces reduce
+to $2$ for $A$ and $-2$ for $B$ by inertness in $k$.
+The reduced value $z$ of $\alpha(\gamma)$ has the same odd order
+as $\alpha$. Thus $z+z^{-1}$ equals $2$ only for $\alpha=1$, excluded
+for $A$, and never equals $-2$.
+
+For $1\le j<h$ let $[j]_*$ be induced by multiplication by $j$ on
+$V$. Apply Lemma~\ref{lem:walsh} to
+\[
+          Z=\prod_{(C,\alpha)\in\mathcal P}\prod_{j=1}^{h-1}
+                                   [j]_*Z_{C,\alpha}.
+\]
+The computed augmentation gives the required bound. At one odd $x$
+every factor is nonzero. By deleting unused primes with
+\eqref{eq:delete}, the primitive evaluations at $\alpha\chi_x^j$
+must therefore be nonzero as well. This proves all the required
+nonvanishings, since complex conjugation permutes the characters.
+The field cut out by $\chi_x$ is real cyclic of degree $h$, and
+its compositum with $F_0$ is cyclic of degree $D_0 h$.
+This proves the induction. Finally the factorization over $Fk$ pairs
+each $\psi$ with its twist by $\epsilon$, giving the asserted simple zero.
+\end{proof}
+

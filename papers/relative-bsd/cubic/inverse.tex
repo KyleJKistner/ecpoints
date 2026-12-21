@@ -1,0 +1,716 @@
+\section{From identity-color variation to points over the cubic field}
+\label{sec:cubic-inverse}
+
+Use the notation of Section~\ref{sec:color}, with $e$ the identity of $C$.
+Write $Z_0=\mathbb R\times G\times\{e\}$ and $s(t,\gamma,c)=e^{t/2}\gamma$.
+We distinguish a rational prime $p$ from any place above it. The
+interval at $p$ includes all its sectors and has weight one. We write
+$D^2$ for the divisible internal level denoted by $K$ in III.
+
+\begin{proposition}[Extraction from the colored system]
+\label{prop:cubic-extraction}
+Assume the marked arithmetic system of Theorem~\ref{thm:colored-restrictions}
+and the translation and transposition statements of I, Chapter~10,
+on $Z$. Assume parts (ii)--(iv) of III, Theorem~8.1, with the centering
+convention of Section~\ref{sec:volume}, including the simultaneous
+assertions for backgrounds, masks and widths tending to infinity.
+Use Proposition~\ref{prop:energy} for sums with one active color.
+For the integer $r$ in that formula we have
+\[
+                      \operatorname{rank} E(K)\ \geq\ r .
+\]
+\end{proposition}
+
+We give the proof in stages. The core action in this proposition is
+on all of $Z$. The changes of probe used in the matrix calculation
+need only be available on $Z_0$.
+
+\subsection{The two uses of the phase group}
+
+Assume $r>0$. In III, Chapter~9, use the ordinary quaternionic
+probes. Realize each entry $q$ by \eqref{eq:wave} with active color
+$e$ and amplitude $24|q|$ in place of $8|q|$. On the anchor window
+$(w,2w)$ the mass is at most $2b e^{-w/2}/w$ and the error parameter
+is $b/\sqrt w$. On translating by $z\in Z_0$, the mass is unchanged,
+the first frequency moment is multiplied by $R(z)$, and the mixed
+entry becomes $qs(z)$. The bounds are uniform for $z$ in compact
+subsets of $Z_0$. A real dilation by $a>0$ of the probe is implemented
+by $(2\log a,1,e)$. The large first frequency moment is subtracted
+with its actual value in the degree shifts. Reversal preserves the
+active color and conjugates the entry.
+
+Here is how these checks allow the application of the variation
+and multiplicity arguments of III.
+\begin{enumerate}
+\item In \S\S9.2--9.10 the spread matrices, the quotients used to
+eliminate indices and the ranks of the finite systems of linear
+equations use the volume, derivative and pressure conclusions of
+Chapter~8. All the edges realizing their matrix entries can be
+chosen as above. Doubling a list, imposing signs, and using common
+waves on common anchors preserve the prescribed entries. The trace
+form and the term $r^{-1}|x^*Qy|^2$ in the correction (9.1) involve
+only quaternionic matrix algebra.
+\item In \S\S9.11--9.14 the two queries have windows starting at
+$w$ and $w+j$. For either placement and translations of each letter
+in $Z_0$ the actual column on that letter is $xs(z)$. On a word the
+entries are concatenated before computing the volume. The equations
+giving representatives are formed from clear graphs and evaluation
+kernels by sums, kernels, images and projections. Thus they are
+codes for the \emph{full} action by I, \S10.2. The representatives
+at zero query are clear. For the second placement the query mass
+tends to zero in the inner limit. Use compact subsets of $Z_0$ in
+the exhaustion for recovery. The comparison of the two strict
+prefixes in III (9.6) uses untranslated queries.
+\item In \S\S9.15--9.23 the perturbations, the pair background and
+the simultaneous tests of (9.5) use these same volume and pressure
+laws. The background waves may have the larger fixed amplitude,
+since their error parameters and forward first moments still tend
+to zero. This gives the variation theorem of III, \S9.1, with
+the representative assertion for $Z_0$, retaining its common inner
+filter. The weight-one place, invertible neutral objects, separating
+permutations and flags required in III, \S10.3, are the original ones.
+\end{enumerate}
+
+The group used in III, Chapter~10, is $D_0^\times$ where
+$D_0=\operatorname{span}_{\mathbb R}G_+=\mathbb H$ or $\mathbb C$,
+and $G_+$ denotes the identity component of $G$. This group embeds in
+$Z_0$ by polar coordinates. The real multiplicity theorem of III,
+\S10.3, therefore gives a real right $D_0$-space $V$ of dimension
+$4r$, with both diagram realizations, the basis labels and the prefix
+comparison. In particular the passage to $4r$ uses both moment
+estimates of III, \S\S10.25--10.30.
+
+Apply the splitting and slope arguments of III, \S\S12.1--12.11.
+They use the relative isometries of this $D_0$-space, the prefix
+comparison at identity translation, and translations in $D_0^\times$
+in (12.13)--(12.16). These all have color $e$. We obtain vectors
+$v_l$ spanning $V$ and the two interval diagrams on the auxiliary
+curve with the following law. In any finite product with independent
+compact-range translations in $D_0^\times$, the real Gram matrix is
+that of the vectors $v_l z_l$ with $z_l$ the limiting scalars. The
+symmetric twists are semistable with the slopes of III (12.16).
+Since the representatives are full codes, the equivalence of
+interval diagrams under translation in III, \S10.1, applies also to
+labels outside $Z_0$. Indeed, the bare representative condition
+there compares with clear cuts, fixed by all unit translations, and
+the extension functors preserve translates. This equivalence concerns
+translation of a diagram as a whole. We have yet to identify the
+mixed entries for distinct colors.
+
+\subsection{Extending the directions to all three colors}
+
+We modify III, \S12.13. A parameter $p_0$ consists of a choice of
+diagram realization and a sequence of labels in a compact subset of
+$Z$. Write its limit as $(s_0,c_0)$ in polar coordinates. Allow a
+fixed pretranslation $a\in A$ on both diagrams of a mark. The two
+realizations at identity jointly reflect admissible monomorphisms
+as required in III, \S12.12, and the constant test families are
+unchanged. We record three facts about the marks indexed by
+$(l,a,p_0)$.
+\begin{enumerate}
+\item When each combined translation $a(s_0,c_0)$ belongs to
+$D_0^\times\times\{e\}$, the preceding Gram law applies. Membership
+in this component holds on a filter set since it is open and closed.
+\item Simultaneously multiplying the parameters on the right by
+$u\in A$ preserves the quaternionic Gram matrix. After the individual
+translations take the product in the joint interval category without
+bare representatives. Translation by $u$ there is one exact
+equivalence preserving ranks, degree and the test diagrams. On block
+widths it commutes with external products, and uniqueness of
+completion extends this to mixed widths. Hence it preserves the
+contractions giving the quaternionic entries in III (12.17).
+\item For one mark, and also for two copies of that same mark, a
+common $u$ brings the combined translations into the identity
+component. This gives a neutral base and squared norm zero for the
+difference of the copies. The diagonal condition and semistability
+lemma of III, \S12.12, therefore realizes the marks as vectors
+$u_{l,a,p_0}$ in a common left quaternionic inner-product space.
+This applies to mixed products even when their colors cannot all be
+moved to the identity simultaneously.
+\end{enumerate}
+
+Let $W$ be the left quaternionic span of these vectors. The second
+fact defines a right action of $A$ by left-linear isometries on $W$.
+Indeed the norm of every finite left-linear combination is preserved,
+so all zero relations are preserved. The first fact identifies the
+real span of the identity-component vectors with $V$, by sending
+each to $v_l$ times its combined scalar. Under this identification
+the restricted action of $G_+$ on $V$ is the prescribed one.
+
+The right action of $G$ extends to a right $\mathbb H$-action.
+Every real linear relation among elements of $G_+$ in $D_0$ holds
+for their operators on $V$. On $V\cdot(g,c)$ it holds by conjugating
+by $g$, since conjugation normalizes $G_+$ and is real linear on
+$D_0$. Left quaternionic multiples of these translates span $W$ by
+the third fact. In the CM case extend from $\mathbb C$ to
+$\mathbb C\oplus\mathbb Cj$ by letting $zj$ act by $z$ followed by
+$j$. Bilinearity and the group law on the spanning elements give
+associativity. The $C$-action commutes with both quaternionic
+actions, and
+\[
+ u_{l,(g,c),p_0}=\big(v_l\cdot(g,c)\big)\cdot(s_0,c_0).
+\]
+This follows by moving the parameter into the identity component
+and moving back. Here $(s,c)$ acts by right multiplication by $s$
+and the commuting action of $c$. In particular $W$ is spanned over
+$\mathbb R$ by the finite list $e_i(v_l\cdot c)e_j$ for
+$e_i,e_j\in\{1,i,j,ij\}$ and $c\in C$.
+
+The two quaternionic actions give an action of
+$\mathbb H\otimes_{\mathbb R}\mathbb H^{\mathrm{op}}\simeq M_4(\mathbb R)$.
+The operator corresponding to real-part projection on $\mathbb H$ is
+\[
+ P(w)=\tfrac14\big(w-iwi-jwj-(ij)w(ij)\big).
+\]
+The maps $w\mapsto e_iP(\bar e_jw)$ are matrix units. Transpose acts
+as adjoint, as one checks on multiplication by basis units, which are
+isometries. Consequently $\dim_{\mathbb R}PW=\dim_{\mathbb R}W/4\ge r$.
+Choose orthonormal $\xi_1,\ldots,\xi_r$ in $PW$. The $e_j\xi_i$
+give the standard orthonormal basis of a copy of $\mathbb H^r$
+intertwining both quaternionic actions. This copy need not be
+$C$-invariant.
+
+The change-of-curve lemma of III, \S12.12, realizes the left basis
+multiples on $E$. Express any real coefficient as a finite sum of
+unit complex numbers by using conjugate pairs on the circle. Absorb
+each such unit in the right pretranslation. Thus a product and the
+substitution of sums of marks realize the chosen vectors in the same
+diagram categories at every parameter. Normalize to rank one by a
+neutral factor of reciprocal rank. The diagonal condition gives
+semistability on all external products, including repeated axes.
+
+For the horizontal reference marks on axis $i$ take $e_j\xi_i$
+at the identity. For the vertical mark use $\xi_i$ translated by
+$z=(t,\gamma,c)$. Its squared norm and real pairings are
+\[
+ R(z),\qquad p_{ij}(z)=
+       \big\langle(\xi_i\cdot c)s(z),e_j\xi_i\big\rangle_{\mathbb R}.
+\]
+These functions are continuous on $Z$. On $Z_0$ the second
+expression is $\operatorname{Re}(s(z)\bar e_j)$. In the construction
+of representatives at widths zero and four in III, \S12.14, the
+vertical translation multiplies all shifts and slopes by $R(z)$,
+bounded above and away from zero on the compact parameter sets.
+It preserves recovery of relations and uniform integrability. The
+horizontal representatives use identity translation only. This
+verifies all three conditions on translation data for one mark in
+III, \S11.1, with a common filter.
+
+\subsection{Restriction to the identity-color slot}
+
+Apply the extension theorem of III, \S11.1, on the \emph{full}
+system. Its hypotheses on $p_{ij}$ require continuity. Its proof
+uses these functions only via the horizontal reference graphs in
+(11.23)--(11.25). The other uses of labels are the regular profile
+calculus, subdivision, the kernel theorem, and the crossing of masks
+in \S11.2. The latter transport is by $(h_p,\sigma_p^{-1})$ on
+$A$. Refine the phase partitions by the three clopen color sets.
+Integration and compact approximation are valid on the disjoint
+union. When phases are forgotten in the fullness argument of III,
+Chapter~11, all colors are forgotten together. In particular the
+period isomorphism at width $h\log p$ is used on the whole box.
+
+Now fix a band of length $\ell$, thickness $h$, and frequency
+endpoints $v,v_+$. Put $M=h\ell$ and $m=M/3$. In the primal
+convention take the regular quotient given by the profile of
+height $h$ on color $e$ and zero elsewhere. In the dual convention
+this is the saturated subbundle of that color. Denote the resulting
+slot at restriction width $w$ by $Y(w)$ and retain the full
+neutral tape $T(w)$. In multiplier units the ranks are
+\[
+                     |Y(w)|=m,\qquad |T(w)|=w .
+\]
+The new slots agree generically and locally with the old ones
+tensored by the common neutral rank-one factor of the extension
+theorem. Restriction, marker maps, radices and crossings retaining
+the color are intertwined by these identifications. We keep physical
+thickness $h$ and age $0<u<h$.
+
+We check the estimates and exactness needed after this restriction.
+\begin{enumerate}
+\item At width $m$ dual evaluation from $Y(m)$ to $T(m)$ is
+generically injective by the profile rank formula. Thus all dual cut
+costs in $Y(m)$ are nonnegative, also with neutral tensor factors.
+For sharpness filter the full slot by the color subbundle and its
+quotient, transporting the filtration by the radix. On a sufficiently
+long interval the two kernel lengths on the grades are bounded by
+the respective degree losses. Their sum dominates the full kernel
+length, which is the sum of those losses by sharpness. Thus both
+bounds are attained. The same argument applies to any transported
+finite rational filtration. The lower vanishing depth
+$v(t-h\log p)_+$ and the upper depth $v_+(t+h\log p)$ use the
+original $h$. The vanishing passes by inclusion. For the upper
+bound the kernel on the subbundle lies in the full kernel, and the
+loss bounds on intervals follow by grading the kernel as in III,
+\S14.3.
+\item The color subbundle is invariant under subband and packet
+splittings. The joint length rule of I, \S9.2, with an invariant
+subobject gives the normal-depth laws with the measure divided by
+three. The restricted cone is generated by the restricted
+rectangles. Indeed, the color idempotent preserves each generating
+subspace, hence acts on sums and intersections, including their
+rank limits. The same argument applies to local splittings at
+good primes. Pencil sequences in the admissible range remain exact
+by taking the invariant summand generically. Thus the multiplication
+and depth inclusions of I, \S\S9.1--9.2, hold with the original depths.
+\item At width $M$ let $U$ be a cut in the full dual slot, possibly
+with a neutral spectator, and let $Y$ denote the whole color cut
+with that spectator. Write $f=-d$ in dual notation. For rational
+cuts submodularity and nonnegativity at width $M$ give
+\[
+           f_M(U\cap Y)\le f_M(U)+f_M(Y).
+\]
+For grid unions and joined cones this intersection is the color
+version by the preceding item. This applies to sums of cones with
+individual spectator cuts since the color acts on their common
+slot. Transport down to width $m$ by a radix can only decrease the
+cost, as the map is integral and generically an isomorphism on the
+transported cuts. The color bound of
+Theorem~\ref{thm:colored-restrictions} at $M$ is
+$O_{E,K}(vh\log(2/\ell))$ per full ambient rank. Thus the cost per
+restricted ambient rank at $m$ is bounded by three times the full
+normalized cost at $M$ plus $O_{E,K}(vh/\ell)$. This gives the
+bounds needed from I (9.13) and (9.14), also on averaging over
+thresholds. Retain the additional term separately. Its constant is
+independent of the number of markers and their widths. A fixed
+packet of fixed depth fraction has normalized cost
+$O_{E,K}(v(h/\ell+a_i))$ with the usual dependence on label and
+fraction.
+\end{enumerate}
+
+These estimates hold in the replacement system. One may first
+transfer the full untranslated bounds and then use the intersection
+inequality at $M$. Indeed III, \S11.1(iv), applies to stable primal
+cuts in the full slot, in particular the vanishing cuts for packets
+and grid unions. The idempotents preserve the cuts, and the radices
+give equalities generically by inclusion and the rank formulas.
+The slot degrees of regular profiles, including the color quotient,
+are preserved. The packet costs can therefore only decrease. As in
+III, \S13.8, the average estimate of I, \S9.2, applies on the full
+replacement system by the grid bound and the same horizontal tests.
+
+In III, \S\S13.8--13.10, use the color quotient as a regular profile
+throughout the joint pencil calculation. Checks on morphisms of
+restriction families are made on full families before passing to
+this quotient. The column test on the quotient follows by taking the
+invariant summand generically, and maps of saturated intervals are
+integral. The unrestricted family on the color slot and its grades
+is supplied by III, \S11.1(i). Naturality of the comparison maps for
+restriction, radices and crossing on the permitted components follows
+by the common neutral identification on grades. In particular the
+same vertical choices work for all horizontal widths and centers.
+
+On a color-$e$ cell the degree coefficients in (11.2) are the
+averages of $\nu$ and $s_j=\operatorname{Re}(s\bar e_j)$. The
+rank calibration I (9.3) on that same cell gives III (13.25)
+with measure
+\[
+                    d\theta=\tfrac13\rho_0\,dt\,d\gamma\,du ,
+\]
+where $\rho_0$ is the full multiplier at unit vertical widths.
+The rank formula (13.26) has this same measure by the joint
+length rule. Thus the degree and rank contractions in the
+conservation argument agree, including their normalization.
+The estimates of III, \S\S13.2--13.7, use these cell identities,
+the pencil and packet rules and the joint horizontal Gram form.
+The comparison of costs in \S\S13.9--13.10 uses zero put at width
+$m$, just verified. It gives simultaneous translation on restricted
+slots with error $\epsilon v_+$ for equal centers in positive
+matchings, also for joins with spectators. The single-packet bound
+tends to zero as $v\downarrow0$ for fixed centers, widths, depth
+fractions and box shape. We require crossings only at split primes.
+In particular no period isomorphism on an individual color was used.
+
+\subsection{Recurrence and comparison at split primes}
+
+Write $\mathcal S=\{p\in\mathcal P:\sigma_p=e\}$. At $p\in\mathcal S$
+each crossing preserves the chosen color, through the full physical
+duration, with the ordinary Frobenius action on torsion labels in
+each sector. Choose distinct $p,p'\in\mathcal S$ in III, \S14.3.
+The decomposition (14.10) is on full tapes. The cost of a stable
+cut is affine in width, with slope the integral of frequency against
+its rank on subbands. Indeed, conjugating by a radix at $p'$ makes
+the long-interval kernel length for the radix at $p$ independent of
+the initial width. Sharpness gives additivity of its degree loss.
+The lower and upper depths, on subdividing and letting the radix
+exponent tend to infinity, give the claimed slope on both the cut
+and its quotient. The lower bound on arbitrary subcut costs at
+nonnegative widths follows by comparing to width $m$ and is
+$-O_{\ell,p'}(vh^2)$.
+
+There is one prime-density calculation in the construction of the
+neutral cut receiving the local kernels. For a high and a low band,
+with $\ell_l>\ell_h$ and $h_l>h_h$, sum over split primes $q$
+that move the high band down into the low band. The interval of
+allowed $q$ has endpoint ratio $\exp(\ell_l-\ell_h)$. As either
+band moves away from the other, the sum of the available durations
+divided by the lower high frequency is
+\[
+ (h_l-h_h)\sum_{q}\frac{\log q}{q}
+       \ \longrightarrow\ \frac{(h_l-h_h)(\ell_l-\ell_h)}{3}.
+\]
+This is the split-prime number theorem by partial summation, or the
+marginal of the limiting law in Theorem~\ref{thm:colored-restrictions}.
+The limit tends to $m_l$ when the high band's length and thickness
+go to zero with the low box fixed. This verifies both uses in III,
+lines 59649--59723 and 59812--59856. In the first, disjoint high
+boxes of total mass $w$ have costs at most $v'm'(w+o(1))$ at
+width $w$, where $m'=h'\ell'/3$ and $v'$ is the lower frequency.
+Take $\ell'$ small, then $h'/\ell'$ small, and finally $v'$ large.
+The bound follows from the color estimate at width $m'$ and
+affinity. The crossings replace the missing duration $v'm_l$
+up to $o(v')$. In the second, choose the low mass
+$(1+\epsilon)w$ by taking $h_l=3(1+\epsilon)w/\ell_l$. Subdivide
+each fixed high test sufficiently finely, then take $w$ large and
+the low frequency small. The durations sum to at least
+$(1+\epsilon/2)w$ times the upper frequency of that high piece.
+
+The other steps of III, \S14.3, including the version with errors
+summed over crossings, now give (14.11)--(14.15) with $m=h\ell/3$.
+In detail the receiving cuts have rank $a'\sigma$ at tape width
+$a'$ for slot fraction $\sigma$. The prefix and substring
+calculation uses only full tape ranks and the injection of the
+slot at width $m$. In the flag lifting estimate the level $\lambda$
+is divided by $m$ and the lower bound on the score allowance is
+$B\ge T/v+h\log p$. This last bound uses physical thickness.
+
+For the first-prime recurrence take $p\to\infty$ through $\mathcal S$.
+The parameters (14.4), with $P$ comparable to $\log p$, and the
+separating cut of III, \S14.2, are independent of the color. For
+the entry of weight $c>0$ in \S14.4 choose
+\[
+        1/c<\nu<e^{b_*}/c,\qquad h=3c/P,\qquad m=b_*c/P .
+\]
+The extra normalized cost above is $O_{E,K}(3/(Pb_*))$. In the
+average cone estimate replace $1/(Pb_*)$ by $3/(Pb_*)$ so its
+product with the squared logarithm in III, lines 60240--60252,
+still tends to zero. Thus a threshold giving $f_m(V)=O(m)$ in
+(14.20) is available uniformly in the list of weights and centers.
+In the age subdivision $n'\tau=6/P=o(P^{-1/2})$, so the strict
+depth decreases in (14.21)--(14.23) persist. The bound
+$2cT\ge cT+h\log p$ holds for large $P$ because $T=P^{3/10}$.
+The normalization of (14.19) is unchanged, as
+$\alpha\lambda/m=P\alpha\lambda/(b_*c)$. All orbit and grade
+fractions are unchanged and $r(V)\le 2m/c$ in the rate notation of
+III. This proves (14.24) with the same vanishing errors.
+
+The argument of III, \S\S14.5--14.8, from the common comparison
+flag to the return, uses (14.19), the literal horizontal jet tests,
+the packing theorem of II and the horizontal Gram law. These objects
+and estimates are unchanged. For each fixed rational $0<\delta<1$,
+choose a sufficiently large rational width $W_*>0$ depending on
+$\delta$. This gives a common sequence of split primes $p$
+and rates $R=T/W_*\to\infty$ as in III, lines 61203--61211. On all $r$ axes one obtains integers $|c_i|\ge R$
+and positive-rank subbundles of the translated horizontal bundle of
+width $W_*$, slope at least $-o(RW_*)$, and relative gap $o(1)$ to
+the origin jets of thickness $\delta W_*$ through duration $RW_*$
+at $p$. Use one ultrafilter on split primes for all axes, and intersect the
+finitely many sets of good indices at each required accuracy.
+
+For the second prime we spell out the uniformity, since a comparison
+for a fixed pair of subbundles would not suffice. Use admissibility
+as defined in III, Chapter~14. At width $b$ the three requirements
+are a rank fraction at least $10^{-41}$, slope at least
+$-10^{-40}Rb$, and relative gap at most $10^{-27}$ to the origin
+packet of thickness $10^{-8}b$ at $p$ through duration $10^{-13}Rb$.
+Here $R$ denotes the recurrence rate. The frequency
+function is written $R(z)$.
+
+Fix the center on an axis and put $D_1=10^{-13}R$, $w=0.9999D_1$.
+Use the slot $Y_b$ of III, \S14.9, on the band $(b,be^\ell)$,
+restricted to color $e$. Its mass is $m=h'\ell/3$, with
+$0<\ell<10^{-800}$ fixed, $0<h<\ell$, $h\log p<10^{-6}$ and
+$h'\in\{h,0.9999h\}$. The vertical marker has width one and tolerance one. Fix a single
+$N\ge\max(2,c^2/4)$ for center $c$ and the associated vertical
+pencils across all widths $b$ and all boxes, before choosing the
+second prime as in III, line 61223. The
+horizontal marker has width $b$. The two cone inclusions (14.31)
+and (14.32) use the unaltered physical depths and $h'$.
+
+We check the single-label intersection needed in III (14.33)
+in the untranslated system first.
+Use the brackets of I, Lemma~9.8(1), for the \emph{full} slot.
+Put $v_0=2bu$ at age $u$, $A=\nu$, $H=Ab/(A+b)$. For $T\le S$
+and $S-v_0\le H/2$, let $P(S)$ be the triangle at the given label
+and $\Delta(T)$ the full diagonal at threshold $T$. On each
+color the length of their intersection is
+\[
+ \frac13\left\langle\operatorname{area}
+ \{(n,z')>0:v_0+n+z'\le S,\ v_0+n\le T\}\right\rangle .
+\]
+Indeed, the triangle itself has one third of its full area by packet
+splitting and approximation by staircases of rectangles. As in I,
+lines 44336--44342, work on small subbands where
+$S-\inf v_0\le\inf H/2$, lowering both thresholds slightly first
+if necessary. Subdivide $[\inf v_0,S]$ at $T$ when interior.
+For each step $j<k$ shorten the horizontal factor at the given
+label by $S-j$. The full diagonals at both thresholds map onto
+their shortened versions, since they are generated away from this
+label. The maps intertwine the color projections, so they are
+surjective on each color too. The image of $P(S)$ is contained
+in the shortened diagonal at $j$ by the packet rule. Thus the
+increment of the intersection embeds in the kernel on the
+successive diagonal quotient. The shortened harmonic width is
+at least $H/2$. Subtracting the two unsaturated cone formulas
+on the color bounds the increment by
+\[
+ \frac13\left\langle (S-j)
+       \big((k-v_0)_+-(j-v_0)_+\big)\right\rangle .
+\]
+Integrating to $T$ and then from $T$ to $S$ gives complementary
+area bounds. Their sum equals the length of the colored triangle,
+which is contained in $\Delta(S)$ on that color. Hence both bounds
+are equalities. Rank continuity removes the preliminary lowering.
+The same argument applies on an interval by the local packet and
+cone formulas. For each fixed pair of widths, transfer the resulting
+identity to the centered packets by III, Theorem 13.1(3), lines
+55923--55937 and 58191--58214. No commutation of changes of center
+with shortenings at different widths is needed.
+
+Take $t=10^{-300}$, $T=tb$, $S=sb$, with $t\le s\le0.1$ as used
+in III (14.33). Dividing by the colored ambient length gives the
+same lower bound
+\[
+ e^{-\ell}\big((s-2h')(t-2h')-(t-2h')^2/2\big)\ge st-t^2
+\]
+for the intersection with the rectangle of depth fractions $s,s$.
+The twenty auxiliary packets in III, lines 61251--61261,
+have the same span fractions after restriction. Both surjections
+therefore follow from the same rectangles and packet completions.
+Thus the replacement error for the indicated finite expressions
+is still at most $10^{-180}$. This includes the two uses in III,
+lines 61277--61304. At a split $q$ the high-to-low crossing retains
+the color and applies arithmetic Frobenius to the upper torsion
+label in each sector, exactly the relation on which the second use
+depends.
+
+Take the origin packet of fraction $u_0=0.00100005$ on each slot.
+Apply the neutral-cut construction of III (14.14) with score
+$s=1.00001D_1$ there and zero elsewhere. The packet is stable,
+has cost tending to zero at low frequency, and satisfies the
+crossing condition at split primes since the origin is fixed.
+Write $B$ for the resulting neutral cut of the width-$w$ tape,
+$J_b$ for its generic preimage in $Y_b$. For the prefix rank
+function $l_0$ the eventual rank is $su_0$. By (14.11) and
+concavity,
+\[
+ \frac{|J_b|}{|Y_b|}
+   =\frac{l_0(w)-l_0(w-m)}m
+   \le\frac{l_0(w)}w\le\frac{su_0}w<0.001001.
+\]
+At $p$ the cut $B$ receives the entire origin packet through
+duration $D_1 b$, since $s-h'\log p>D_1$ for large $R$.
+
+The common subspace estimate (14.35) now holds with the same
+constants. To check this, subtract $bw$ times rank from costs.
+Every subcut has excess at least $-b$ per rank by descent to width
+$m$ and $m+h'\log p<1$. At $m$ the normalized box and average cone
+costs are $O_{E,K,\ell}(b)$ by the preceding bounds since
+$h'/\ell<1$. They are uniform in the center by the positive
+matching estimate. Select a permissible threshold in (14.31)
+independently of the admissible subbundle $T_b$. On increasing
+the width to $w$ the cost increases by at most
+$be^\ell(w-m+h'\log p)$ per cut rank. Hence the slot and chosen
+cone $\Delta_b$ have excess at most $10^{-90}D_1 b$ per ambient
+rank for sufficiently large $R$, uniformly in $b$.
+
+Indeed, writing $M_b=|Y_b||T_b|$ and
+$U=\Delta_b\cap(Y_b\otimes T_b)$, the intersection-excess
+inequality at $p$ of III, lines 61340--61350, bounds the gain
+in intersection on reduction by $10^{-24}M_b$ after division
+by duration. The origin rectangle gives reduced intersection
+at least $(0.0009999-10^{-27})M_b$. Its part coming from $U$
+maps to the tape modulo $B$ with reduced image at most
+$10^{-25}M_b$ by the origin transfer, since the replacement
+error is amplified by at most $10^{41}$. The isogeny inequality
+of III, lines 61352--61362, for generic image rank $g$ gives
+\[
+ D_1 b(g-10^{-25}M_b)\le bwg+10^{-23}D_1 bM_b .
+\]
+It follows that $g\le 2\cdot10^{-19}M_b$, so
+$|\Delta_b\cap(J_b\otimes T_b)|\ge0.000999M_b$.
+
+For fixed $n$ choose $0<\rho<10^{-4}h$, give $Y_n$ thickness
+$h$, and give $Y_{qn}$ thickness $0.9999h$. The crossing for
+$q\in\mathcal S$ is available through duration $\rho\log q$.
+The one arrow $Y_n\to T(w)/B$ is fixed before choosing $q$.
+Its isogeny loss is at most $2D_1n|Y_n|$ by the preceding excess
+bounds. Consequently the difference between the reduced kernel
+and the reduction of $J_n$, in low ambient fractions, is at most
+$2D_1n/(\rho\log q)$. For all large split $q$ this is at most
+$10^{-6}$. The ratio of the two slot ranks is still $0.9999$.
+The inclusion-exclusion of III, lines 61387--61395, gives a common
+fraction at least $0.000999+0.000997-0.001001=0.000995$ of the
+low slot times the two subbundles. After the Frobenius transfer
+the relative gap on the subobject with vertical factor $J_n$ is
+at most
+\[
+                    1-\frac{0.000995-10^{-88}}{0.001001}<0.02 .
+\]
+Cancel the positive-rank vertical factor by exactness. This proves
+III (14.1) for both pencils for every sufficiently large split $q$,
+uniformly over the two admissible subbundles at $n,qn$. They may
+depend on $q$.
+
+\subsection{Algebraization, descent and independence}
+
+We give a split-prime version of the extraction criterion of III,
+\S15.1. It also isolates the arithmetic use of the coefficient field.
+
+\begin{lemma}\label{lem:cubic-split-descent}
+Keep the first two hypotheses of III, \S15.1, and restrict the
+third to sufficiently large $q\in\mathcal S$. Assume the same
+large-rate condition and
+\[
+ \operatorname{Gram}(\mu_1,\ldots,\mu_a)\succeq
+                 200a\,\operatorname{diag}(R_1,\ldots,R_a).
+\]
+Then there are $a$ points of $E(K)$ independent modulo torsion.
+\end{lemma}
+
+\begin{proof}
+Fix one axis with rate $R$ and translation vector $\mu$. The
+packet test, first-prime modification and propagation of III,
+\S\S15.2--15.4, use no second prime. With $\beta=10^{-40}$
+they give admissible $T_w$ for every sufficiently large integral
+$w$, and nonzero cuts $B_N$ at widths $N<m(N)\le2N$, with
+unmodified slope at least $-R(\beta m(N)+0.01)$. For each fixed
+large $w$ these are aligned with $T_w$ at thickness
+$e_w=\lfloor10^{-5}w\rfloor$ for all sufficiently large $N$.
+Here alignment means that the product lies in the dual jet
+packet on the diagonal. In particular the sequence $B_N$ is
+chosen before any second prime.
+
+Fix $n$ large with $e_n\ge1$, and then the $\rho>0$ in the third
+hypothesis. For a given sufficiently large split $q$, the two
+alignments at $n,qn$ hold for all sufficiently large $N$.
+The scalar test of III, \S15.5, applies to each of the two
+Weierstrass pencils $P=(P_0,P_1)$. With
+$\Phi_q(X)=X_0X_1^q-X_1X_0^q$, shortening by
+\[
+                     \Phi_q(P(z))^{0.05nD^2}
+\]
+kills at least $0.98$ of the length through duration $\rho\log q$.
+This holds on $B_N$ and every successive saturated shortening
+image as long as at least half the width remains. The proof is
+local at this one prime. In (15.8) the powers of the diagonal
+ideals consume at most $(e_n+e_{qn}/q)D^2$ in the exponent, and
+the remaining allowance after the bracket exponent exceeds
+$\lceil\rho D^2\rceil$. The twisted Koszul argument then uses
+only that $m(N)$ can be taken sufficiently large for this $q$.
+
+For completeness, choose the integer $b=\lceil4n/\rho\rceil$
+and a finite nonempty set $\mathcal Q$ of allowed split primes.
+Put
+\[
+ S=\sum_{q\in\mathcal Q}\frac{\log q}{q},\quad
+ h=b\prod_{q\in\mathcal Q}q,\quad r_q=h/(bq).
+\]
+The simultaneous congruences in III (15.9) give a nonzero
+integral binary form $F$ of degree $h$ in
+$(\Phi_q^{r_q},q^{r_q})$ for each $q\in\mathcal Q$, with log
+coefficient bound $2hS/b^2$. Use the degree-two pencil and
+shorten repeatedly by $F(P(z))^{D^2/(2h)}$. Each step removes
+width one at cost at most $C_E+S/b^2$. If the first
+$\lfloor m(N)/2\rfloor$ steps were generically injective for
+arbitrarily large $N$, every block of $bnq$ steps would have
+sum of local kernel fractions at least $0.98$ at $q$. Indeed,
+the terms in its expansion supply a total $nD^2/2$ powers of
+$q$ and $\Phi_q$, more than enough for the scalar test on the
+initial saturated image. Summing the degree losses as in III
+(15.11)--(15.12), dividing by the number of steps, and taking
+$N\to\infty$ would give
+\[
+ 2(R+\|\mu\|^2)+C_E\ge
+       \left(\frac{0.98\rho}{bn}-\frac1{b^2}\right)S
+       \ge \frac{2.92}{b^2}S .
+\]
+The split-prime sum diverges. Choose $\mathcal Q$ making this
+impossible, and then $N$ sufficiently large for this finite set.
+
+At the first failure of injectivity the kernel is supported in
+the sum of the packets of the zeros of $F(P(z))$, with total
+thickness one. Projecting onto a nonzero summand and using
+alignment gives $T_n\subseteq J_{P_*}(2e_n)$ for a unique
+$P_*\in E(\overline{\mathbb Q})$. Uniqueness follows by
+$4e_n<n$. Reversing the alignment gives
+$B_N\subseteq J_{P_*}(4e_n)$ for every sufficiently large $N$,
+as in the end of III, \S15.6. In particular $P_*$ is now fixed
+as $q$ varies.
+
+If $P_*\ne O$, let $\alpha$ be either affine coordinate and
+put $F_0=K(\alpha)$ and $d=[F_0:\mathbb Q]$. For large split
+$q$ exclude the fixed finite exceptional set in the packet tests
+and the finite set where $\alpha$ fails to be integral or
+$\mathcal O_K[\alpha]$ fails to generate the full order locally.
+This last exclusion is finite since the powers of $\alpha$
+through degree $[F_0:K]-1$ form a basis over $K$. As $q$ splits
+in $K$, at each place $v\mid q$ of $F_0$ the residue of $\alpha$
+generates the residue field over $\mathbb F_q$. If its residue
+degree exceeds one, $\Phi_q(P(z))$ is a unit on the jets at
+$P_*$. For this $q$ take $N$ sufficiently large for the scalar
+test and for the remaining width after shortening to exceed
+$4e_n$. Restriction to these jets is surjective on both lines.
+Dualizing and applying the finite multiplier transfer of III,
+\S15.7, shows that the scalar kernel on $B_N$ has length zero
+in every sector above $v$.
+
+The local weight of $v$ in the reduction of the saturated bundle
+$B_N$ is $[F_{0,v}:\mathbb Q_q]/d$, also when the packet is
+defined over a further extension, since the weights of the
+sectors there add to this value. Thus for all sufficiently large
+$q\in\mathcal S$,
+\[
+        \#\{v\mid q\text{ in }F_0:f(v/q)=1\}\ \ge\ 0.98d.
+\]
+For real $s>1$ retain just these first powers in the nonnegative
+Euler expansion of $\log\zeta_{F_0}(s)$. By the simple pole of
+the Dedekind zeta function and the split-prime density,
+\[
+ \log\frac1{s-1}+O_{F_0}(1)
+    \ \ge\ 0.98d\sum_{q\in\mathcal S}q^{-s}-O_{F_0}(1)
+    =\frac{0.98d}{3}\log\frac1{s-1}+O_{F_0,K}(1).
+\]
+The last equality also follows by retaining degree-one primes
+in $\log\zeta_K(s)$, since all other unramified primes contribute
+boundedly. Hence $0.98[F_0:K]\le1$, giving $\alpha\in K$.
+Both coordinates satisfy this conclusion, so $P_*\in E(K)$.
+
+Finally work on the axes together. If there were a relation modulo
+torsion, clearing the torsion gives a nonzero integer vector $v$
+with $\sum_i v_i P_i=O$. The packet inclusion and two columns of
+shortenings in III, \S15.8, apply over $\overline{\mathbb Q}$.
+The section bounds there are for the fixed rational pencil and
+the integral sum map. They are independent of the fields of the
+packet centers and the coefficients of $v$. More explicitly take
+\[
+ V_R=\sum_i R_i v_i^2,\qquad N_i=\lceil L/R_i\rceil,\qquad
+ h=\lfloor L/(4V_R)\rfloor,\qquad u=\sum_i v_i^2/m(N_i),
+\]
+where the width sequence is that of the corresponding axis.
+Then $hu\le1/4$ and eventually $h$ exceeds the sum of the fixed
+packet thicknesses. The integral embedding in III (15.14)
+compares the sum of the slope lower bounds to the negative
+minimum after adding $h(v\cdot Z)^2$, with allowance $C_Eh$.
+That minimum is $h\|\sum_i v_i\mu_i\|^2/(1+hu)$. Dividing by $h$
+and letting $L\to\infty$ gives
+\[
+      \Big\|\sum_i v_i\mu_i\Big\|^2
+                    \le 10a\beta V_R+\tfrac54 C_E .
+\]
+Apply the bound to $kv$ and let the positive integer $k$ tend
+to infinity after division by $k^2$. The resulting inequality
+contradicts the Gram lower bound. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:cubic-extraction}]
+Take $\delta=10^{-300}$ in the recurrence. For sufficiently late
+terms the errors on every axis are at most $\delta$ in the units
+of III, \S15.1, and the required lower bounds on $R$ hold. The
+horizontal families give the joint slope law by the mixed
+multiplier theorem of I, \S9.3. The comparison proved above is
+the third hypothesis restricted to $\mathcal S$. The vectors
+are $\mu_i=c_i\xi_i$ and $|c_i|\ge R$, so their Gram matrix
+dominates $200rR$ times the identity for $R\ge 200r$. Apply
+Lemma~\ref{lem:cubic-split-descent} with $a=r$ and $R_i=R$.
+\end{proof}

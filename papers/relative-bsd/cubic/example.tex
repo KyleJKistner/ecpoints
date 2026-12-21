@@ -1,0 +1,99 @@
+\section{A numerical bound for the curve of conductor eleven}
+\label{sec:numeric}
+
+For the curve $X_0(11)$ write $d$ for the signed fundamental
+discriminant of $F$, $D=|d|$, and $\chi_d$ for its Dirichlet
+character. The dependence of the bias on the splitting of $11$
+makes the calculation elementary. Scale all weights by $2\zeta(2)$
+and put
+\[
+ w_d=\frac{2^{-r_2(F)}L(1,\chi_d)}{D^2L(2,\chi_d)},\quad
+ W=\sum_d w_d,\quad
+ J=\sum_{d<0}\frac{w_d}{b(\chi_d(11))},\quad
+ b(-1)=122,\ b(0)=12,\ b(1)=144 .
+\]
+Indeed $\zeta_F(s)=\zeta(s)L(s,\chi_d)$ gives $W=2\zeta(2)A$.
+By Corollary~\ref{cor:d4-bias}, the density of negative signs is
+$D_E=1/2+J/(2W)$. This also gives the density of Selmer increment
+one. The rank and central-value statements have the finiteness
+assumption of Theorem~\ref{thm:d4-all}.
+
+For the additional simple-zero contribution from the two disjoint
+families of Corollaries~\ref{cor:eleven-inert} and
+\ref{cor:eleven-split}, put
+\[
+    S=\frac{121}{488}\sum_{d>0,\ \chi_d(11)=-1}w_d+
+      \frac{121}{576}\sum_{d>0,\ \chi_d(11)=1}w_d .
+\]
+This use of $S$ assumes the additional Hypothesis R of Section~\ref{sec:varying}.
+The following are outward-rounded enclosures.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Quantity} & \text{Lower bound} &\text{Upper bound}\\
+\midrule
+ W &0.172138442&0.172328892\\
+ J &0.001205764&0.001210987\\
+ D_E&0.503498439&0.503517479\\
+ S/W&0.083050528&0.083326354\\
+ 1-D_E+S/W&0.579533050&0.579827915\\
+\bottomrule
+\end{array}
+\]
+Thus under finiteness and Hypothesis R, at least $57.9533\%$
+of all dihedral quartics in lower density have the exact relative
+comparison for this curve. The final row encloses the mass accounted
+for by these particular tests. The total fraction with rank equality
+could be larger. The rational rank theorem gives the same lower
+bound for absolute rank equality by handling the two old factors.
+
+\subsection{Reproducing the enclosures}
+
+The source bundle contains \texttt{mass.cpp} and
+\texttt{verify\_mass.py}. The first computes integer character sums
+by quadratic reciprocity, factoring the fundamental discriminant
+into prime discriminants. The second independently enumerates the
+admissible discriminants and checks the splitting class at eleven.
+Use
+\begin{verbatim}
+g++ -std=c++17 -O3 -fopenmp mass.cpp -o mass
+./mass | python3 verify_mass.py
+\end{verbatim}
+The program covers all $60\,786$ quadratic discriminants with
+$D\le B=100\,000$. For $k=\lceil B/D\rceil$ put $m=\sum_{a=1}^D
+a\chi_d(a)$. The finite sums through $kD$ use the integers
+$\lfloor 10^{17}/n^s\rfloor$, so the error after rescaling is at
+most $kD/10^{17}$ for $s=1,2$. All integer sums fit in signed 64
+bits, since the largest absolute harmonic sum before rescaling
+is at most $10^{17}(1+\log(2B))$.
+
+For $s=1$ correct the truncated sum by $-m/(D^2 k)$. Indeed after
+using $\sum_a\chi_d(a)=0$, the contribution from a fixed residue
+$a$ in the omitted blocks is
+\[
+ -\frac{a\chi_d(a)}{D^2}
+             \sum_{j=k}^\infty \frac{1}{j(j+a/D)} .
+\]
+The last sum is between $1/k$ and $1/k+1/k^2$ by telescoping
+and comparison to the integral of $x^{-2}$. Summing the errors
+over $1\le a<D$ gives at most $1/(2k^2)$. For $s=2$ a partial
+sum of the omitted character values has absolute value at most
+$D$ by periodicity, so the error is at most $1/(Dk^2)$.
+All endpoint operations in the second program are rational,
+with outward rounding in summation at scale $10^{-23}$.
+
+For the uncomputed fields use $L(1,\chi_d)\le\log D+2$ by
+truncating at $D$, and $1/L(2,\chi_d)\le\zeta(2)<5/3$ by the
+absolutely convergent inverse series. In each sign at most
+two of every aligned block of four integers are permitted modulo
+four. Comparing each block to the preceding interval of length
+four gives
+\[
+ \sum_{\substack{D>B\\ \text{one sign}}}
+          \frac{\log D+2}{D^2}
+ \le\frac12\int_{B-4}^\infty\frac{\log t+2}{t^2}\,dt
+ \le\frac{15}{2(B-4)} .
+\]
+Multiply by $5/3$ and the respective signature weights, and by
+at most $1/12$ for the imaginary correction or $1/4$ for the
+selected real contribution. This proves the claimed enclosures.

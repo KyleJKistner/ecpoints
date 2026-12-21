@@ -1,0 +1,28 @@
+3 0 first lift 0.549180662497
+3 1 first lift 0.931550180275
+5 0 first lift 0.724470386039
+5 1 first lift 0.985047617261
+7 0 first lift 0.800067304031
+7 1 first lift 0.994479498441
+11 0 first lift 0.870236700636
+11 1 first lift 0.998554198449
+13 0 first lift 0.889506189770
+13 1 first lift 0.999119650237
+two 0.41942244179510757
+p, determinant, widths 3 1 [15, 8, 1]
+p, determinant, widths 3 -1 [12, 12, 0]
+p, determinant, widths 5 1 [95, 24, 1]
+p, determinant, widths 5 -1 [90, 30, 0]
+p, determinant, widths 7 1 [287, 48, 1]
+p, determinant, widths 7 -1 [280, 56, 0]
+p, determinant, widths 11 1 [1199, 120, 1]
+p, determinant, widths 11 -1 [1188, 132, 0]
+two-digit tests d,p,planes,checks 3 3 13 676
+two-digit tests d,p,planes,checks 3 5 31 3844
+two-digit tests d,p,planes,checks 4 3 130 84500
+four boundary residues verified
+two-power detailed balance verified through 30
+a, degree of ring, successful local tests 2 2 64
+a, degree of ring, successful local tests 3 4 64
+a, degree of ring, successful local tests 4 8 64
+a, degree of ring, successful local tests 5 16 64

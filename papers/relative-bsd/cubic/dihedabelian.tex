@@ -1,0 +1,324 @@
+\section{All finite abelian groups of prime-power order}
+\label{sec:abelian}
+
+We remove cyclicity from the stability construction. The
+difficulty is simultaneous control of the Selmer conditions for
+all cyclic quotients. In a noncyclic extension a prime that is
+totally ramified in one quotient can split in another.
+We arrange the localizations in cycles. Changing an odd number
+of lines in each of certain cycles then suffices, independently
+of which lines change.
+
+\begin{theorem}\label{thm:abelian}
+Let $E/k$ be an elliptic curve over a number field and
+$\ell\ge5$ unramified in $k$, with full
+$\operatorname{GL}_2(\mathbb Z_\ell)$ image. Put
+$a=\dim_{\mathbb F_\ell}\Sel_\ell(E/k)$ and choose any
+$s\in a+2\mathbb Z_{\ge0}$. Let $G$ be any nontrivial finite
+abelian $\ell$-group. Given any finite set of places, there are
+infinitely many $G$-extensions $L/k$, split there and above $\ell$,
+which can be chosen successively linearly disjoint, such that
+\[
+                     E(L)=E(k),\qquad
+                  r_\ell(E/L)=r_\ell(E/k).
+\]
+For every nontrivial cyclic quotient field $F$ of $L/k$ let
+$F^-$ be its unique subfield of index $\ell$ over $k$. Then
+\[
+ A_F=\ker\big(\Res_{F/k}E_F\longrightarrow
+                         \Res_{F^-/k}E_{F^-}\big),
+ \qquad \Sel_{\ell^\infty}(A_F/k)=0 .
+\]
+Here and below the map is the norm.
+
+Suppose further that $k=\mathbb Q$, $E$ is non-CM and $\ell$
+satisfies Proposition~\ref{prop:kurihara-square}. For every
+nontrivial character $\chi$ of $G$, viewed as a primitive
+Dirichlet character via $L$, let $m$ be its order.
+If $\mathcal C$ denotes the maximal cyclic subgroups of $G$, then
+\begin{equation}\label{eq:groupvalue}
+ \boxed{\quad L(E,\chi,1)\ne0,\qquad
+ V(\chi)=s\sum_{\substack{C\in\mathcal C\\\chi(C)\ne1}}
+                       \frac{m}{|\chi(C)|}.\quad}
+\end{equation}
+Every intermediate field has the same analytic rank as $E/\mathbb Q$.
+For $Q$ a quotient of $G$, write $L_Q$ for its field and
+$\bar C$ for the image of $C$ in $Q$. Then
+\begin{equation}\label{eq:abelianB}
+ v_\ell(\mathcal B_{L_Q/\mathbb Q})
+             =s\sum_{C\in\mathcal C}[Q:\bar C]\log_\ell|\bar C|.
+\end{equation}
+For $G=(\mathbb Z/\ell)^b$ each of the $\ell^b-1$ nontrivial
+characters has valuation $s\ell^{b-1}$.
+\end{theorem}
+
+The first part has no ordinary reduction, rank, root number
+or finiteness hypothesis. In particular for a fixed
+non-CM $E/k$ it applies to all sufficiently large primes by
+Serre's open image theorem. The second part controls leading
+coefficients over all intermediate fields by multiplying the
+new orbits, or equivalently by Theorem~\ref{thm:relative}.
+
+\subsection{Which primes should ramify?}
+\begin{lemma}\label{lem:maximalcyclic}
+For every nontrivial character $\chi$ of a finite abelian
+$\ell$-group $G$, $\ell$ odd, the number of $C\in\mathcal C$
+with $\chi(C)\ne1$ is odd.
+\end{lemma}
+\begin{proof}
+For $H\subseteq G$ a subgroup, count the maximal cyclic groups
+of $G$ contained in $H$ modulo two. Their generators are exactly
+the elements of $H$ outside $\ell G$. Fix a nonzero vector on
+a line of the image of $H$ in $G/\ell G$. It has
+$|H\cap\ell G|$ lifts in $H$. Each maximal cyclic group of order
+$\ell^j$ contained in $H$ mapping to that line accounts for
+$\ell^{j-1}$ lifts. Thus each line contributes an odd number.
+The number of lines modulo two equals the dimension modulo two.
+For $H=\ker\chi$ this dimension is one less than for $G$, since
+the nonzero cyclic quotient contributes dimension one.
+\end{proof}
+
+\subsection{Prescribing the relaxed localization image}
+\label{subsec:cycles}
+For a finite list of critical places let $W$ be the localization
+image at the list of the Selmer group relaxed there. Keep all
+ordinary conditions elsewhere. By finite Poitou--Tate duality
+$W=W^\perp$ in the orthogonal sum of the local hyperbolic planes.
+The kernel of this localization is called the strict group.
+Choose coordinates $(x_i,y_i)$ in each plane so the quadratic
+form is $x_i^2-y_i^2$, the ordinary line is $y_i=x_i$ and
+the transverse line is $y_i=-x_i$. Such coordinates exist by
+choosing generators of the two isotropic lines and scaling
+their mutual pairing. Identify the ordinary coordinate $x_i$
+with a linear coordinate on the Frobenius coinvariants.
+
+We can prescribe arbitrarily the localization functional
+on any finite-dimensional space of global classes unramified
+outside a finite set, at a new critical place with Frobenius the
+standard unipotent on $E[h]$, where $h=\exp G$. Indeed use the
+joint surjection on a basis from Lemma~\ref{lem:anti-critical},
+now over $k$ with $k(E[h])$ as the splitting field. Its proof
+uses the central scalar, absolute simplicity and scalar
+endomorphisms. Having fixed a Frobenius lift we adjust every
+coordinate of its vector of cocycle values by that surjection.
+The prime and a place above it from Chebotarev specify the
+identification of coinvariants, so prescribed zeroes and scalars
+are both allowed.
+
+\begin{lemma}\label{lem:cycles}
+One can choose $s$ disjoint lists of critical places, each
+indexed by $\mathcal C$, outside any given finite set, with the
+following property. If a subset $T$ of their union meets each
+list in an odd number of places, then $\mathcal S_T(k;E)=0$.
+Every chosen Frobenius acts by a conjugate of the standard
+unipotent on $E[h]$.
+\end{lemma}
+
+\begin{proof}
+We realize $W$ as the graph of a signed permutation,
+\begin{equation}\label{eq:permutationgraph}
+                      y_i=\epsilon_i x_{\pi(i)},\qquad
+                      \epsilon_i\in\{1,-1\},
+\end{equation}
+with zero strict group. The first $a$ lists are separate cycles
+with positive sign product. If $s>a$, all remaining lists
+together form one cycle with negative sign product.
+
+Choose first one place from each of the first $a$ lists,
+prescribing independent localization functionals on the ordinary
+Selmer group. After these choices the ordinary group surjects
+onto the sum of the ordinary lines, which is already maximal
+isotropic. Thus $W$ equals this sum, the strict group is zero,
+and we have $a$ positive singleton cycles. With $a=0$ this is
+the empty list.
+
+We justify the operations that complete the graph. For a new
+place $*$ prescribe a functional $f$ on the whole old relaxed
+group, identified with $W$, so that $x_*=y_*=f$ there. The
+new relaxed image contains the resulting graph $\Gamma_f$ over
+$W$. The strict group remains zero. The intersection of the
+new image with the condition $x_*=y_*$ is exactly $\Gamma_f$,
+by the definition of the old relaxed group. There are just
+two maximal isotropic extensions of $\Gamma_f$ in the enlarged
+space, since $\Gamma_f^\perp/\Gamma_f$ is a split plane.
+One extension, $W$ plus the ordinary line at $*$, violates
+the intersection condition. Hence the other is forced.
+With $f=0$ it adjoins a negative singleton. With $f=y_i$
+it replaces the edge $y_i=\epsilon_i x_{\pi(i)}$ by
+\[
+                    y_i=x_*,\qquad
+                    y_*=\epsilon_i x_{\pi(i)} .
+\]
+Indeed this graph is maximal isotropic, contains $\Gamma_f$
+and is distinct from the excluded one. Thus we can start the
+negative cycle if needed and insert each remaining position
+in its required cycle.
+
+Finally impose $y_i=-x_i$ on $T$ and $y_i=x_i$ elsewhere.
+Going around a cycle forces every coordinate there to vanish
+if the product of the imposed signs differs from the product of
+the edge signs. This happens on each positive cycle by oddness
+and on the negative cycle because it contains an even number
+$s-a$ of lists, each with an odd number of changes. The strict
+group is zero, proving the lemma. When $s=0$ no choices are
+necessary.
+\end{proof}
+
+\subsection{A primitive cyclic quotient}
+Let $F/k$ be cyclic of order $m=\ell^j$, with generator $\sigma$,
+and put $\lambda=\sigma-1$ on $A_F$. Over a splitting field
+$A_F$ consists of tuples whose sums in each fiber of the map
+from the $m$ coordinates to the $m/\ell$ coordinates vanish.
+Thus $A_F[\lambda]$ is the diagonal $E[\ell]$ and $\lambda$
+is an isogeny. It divides multiplication by $\ell$ since
+$1+\sigma^{m/\ell}+\cdots+\sigma^{(\ell-1)m/\ell}$ kills $A_F$.
+
+\begin{lemma}\label{lem:primitive}
+Suppose the bad places and the places above $2\ell$ split
+completely in $F$. At every ramified place suppose either
+$d_v=0$ or $d_v=1$ and the decomposition group equals inertia.
+Let $T$ consist of the ramified places with $d_v=1$. Then
+\[
+             \Sel_\lambda(A_F/k)=\mathcal S_T(k;E).
+\]
+In particular, vanishing of the right side implies
+$\Sel_{\ell^\infty}(A_F/k)=0$.
+\end{lemma}
+
+\begin{proof}
+At split places Smith normal form on the lattice of tuples
+identifies the condition with ordinary $\ell$-Kummer. Indeed
+the kernel over the split variety is a single copy of $E[\ell]$
+on the diagonal, so the integer matrix has one nonunit
+elementary divisor $\ell$, and the coordinate on the kernel
+changes only by an integer unit modulo $\ell$. At good
+unramified places away from $\ell$ the good reduction argument
+of Lemma~\ref{lem:anti-local} applies. At silent places the
+ambient group is zero.
+
+At a place in $T$ let $b$ be the local degree, a positive power
+of $\ell$. The decomposition subgroup has order $b$ and contains
+the subgroup of order $\ell$. Each orbit on the $m$ coordinates
+therefore carries the norm condition to the subextension of
+local index $\ell$. Locally $A_F$ is a product of $m/b$ copies
+of the primitive norm kernel for the totally ramified extension
+of degree $b$. The diagonal $E[\ell]$ maps in each copy to
+its diagonal. Consequently the kernel on $H^1$ defining the
+local Kummer condition is the same as for a single copy,
+independently of the permutation of copies by $\sigma$.
+
+For one copy use a generator of the local group in the difference
+operator. Take a generator $P$ of the local invariant line of
+$E[\ell]$. The diagonal point with value $P$ has a preimage
+with entries $iP$ for $0\le i<b$, up to reversing order.
+In each fiber their sum is
+$(\ell i+(b/\ell)\ell(\ell-1)/2)P=0$ for a starting index $i$.
+The Kummer cocycle is the local quotient character reduced modulo
+$\ell$ times $P$, up to sign. This gives a nonzero ramified
+isotropic line. The image has size $\ell$ by the formal subgroup
+and finite quotient argument of Lemma~\ref{lem:anti-local},
+so it is exactly the transverse line.
+Finally $\lambda$ is nilpotent on groups killed by $\ell$,
+giving the last implication as in that lemma.
+\end{proof}
+
+\subsection{Constructing the extension and computing the values}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abelian}]
+Enlarge the required splitting set $S$ as in
+Theorem~\ref{thm:cyclic-growth}, including primes generating
+the class group. Choose the lists of Lemma~\ref{lem:cycles}
+away from $S$, with union $J$. For each place labeled by
+$C\in\mathcal C$ prescribe a homomorphism $k_v^\times\to G$
+taking a uniformizer to zero and the residue units onto $C$.
+This is possible since $|\kappa_v|\equiv1\bmod h$.
+In the resulting extension decomposition will equal inertia
+at these primes.
+
+Write $G$ as a product of cyclic groups. For each coordinate,
+correct the total restriction to $\mathcal O_{k,S\cup J}^\times$
+from the prescribed full local maps, using an auxiliary prime
+acting by $-I$ on $E[h]$. This is exactly the Kummer construction
+in Theorem~\ref{thm:cyclic-growth}, projecting an order-$h$
+residue character onto the coordinate after lifting the required
+unit functional along $\mathbb Z/h\to\mathbb Z/\ell^i$.
+Such a lift exists because $k$ has no $\ell$th roots of unity
+other than one and the free part of the unit group is free
+abelian. Use another auxiliary prime with zero unit restriction
+for each coordinate. All auxiliary characters are zero in the
+other coordinates. Choose all auxiliary residue characteristics
+distinct and avoid any given finite list, including those ramified
+in preceding extensions. The idele presentation now gives the
+required extension, with each coordinate generated by inertia
+at two auxiliary places. In particular it is disjoint from any
+fixed earlier compositum since the inertia subgroups at primes
+unramified in that compositum generate $G$.
+
+In each nontrivial cyclic quotient, the ramified critical places
+are those whose labels survive in that quotient. By
+Lemma~\ref{lem:maximalcyclic} each list has an odd number of them.
+All other ramified places are silent. Lemmas~\ref{lem:cycles}
+and~\ref{lem:primitive} give the asserted vanishing for $A_F$.
+The Weil restriction from $L$ is isogenous over $k$ to the product
+of $E$ and one $A_F$ for each nontrivial cyclic quotient field.
+Indeed in the rational regular representation the summands
+are the trivial orbit and one orbit of faithful characters per
+cyclic quotient. Equivalently, the sum of the natural inclusions
+has an invertible matrix on the rationalized coordinate lattices.
+This proves both rank and corank stability. Two auxiliary primes
+per coordinate ensure that all torsion is old, by applying the
+good reduction inertia argument of Theorem~\ref{thm:cyclic-growth}
+to generators of each coordinate. Then the homomorphism
+$g\mapsto gQ-Q$ for $Q\in E(L)$ vanishes as before.
+
+For $k=\mathbb Q$ in the analytic range, apply
+Corollary~\ref{cor:absolute-kernel} and
+Proposition~\ref{prop:normlocal} to $F/F^-$.
+Each surviving label $C$ gives $m/|\chi(C)|$ primes of $F^-$
+above the marked prime, of residue degree one, each ramified
+of index $\ell$ in $F$. The local term at each is one.
+A silent auxiliary remains silent under residue extensions
+of $\ell$-power degree since $-I$ has order two. There is no
+primary group of $A_F$ to add. This gives
+\eqref{eq:groupvalue} by \eqref{eq:twist-rel}.
+For elementary abelian $G$, exactly $\ell^{b-1}$ lines lie
+outside a character hyperplane. Artin formalism proves the
+assertion over every intermediate field. To obtain
+\eqref{eq:abelianB} sum \eqref{eq:groupvalue} over the
+rational orbits of nontrivial characters of $Q$. Equivalently
+sum over the geometric characters of order $m$ with weight
+$1/\varphi(m)$. For a fixed $C$ and restriction of order $u>1$
+the weighted term divided by $s$ when $s>0$ is
+$m/(\varphi(m)u)=1/\varphi(u)$. Each of the $\varphi(u)$
+restrictions of that order has $[Q:\bar C]$ lifts.
+There are $\log_\ell|\bar C|$ possible nontrivial orders.
+This also proves the formula when $s=0$ by linearity.
+\end{proof}
+
+\begin{corollary}\label{cor:abeliancount}
+Over $\mathbb Q$ the number of such $G$-extensions with discriminant
+at most $X$, without the disjointness requirement, is
+\[
+ \gg X^{\ell/(|G|(\ell-1))}
+       (\log X)^{\frac{|G[\ell]|-1}{\ell-1}
+                      (1-\ell/(\ell^2-1))-1}.
+\]
+\end{corollary}
+\begin{proof}
+Keep the marked and auxiliary places fixed. At each additional
+silent prime $q\equiv1\bmod\ell$ choose a nonzero homomorphism
+of residue units to $G[\ell]$. There are $|G[\ell]|-1$ choices.
+Reserve a finite set of further silent primes in advance to
+correct all possible additional restrictions to the units
+of $\mathcal O_{\mathbb Q,S\cup J}$ coordinate by coordinate,
+as in Theorem~\ref{thm:cyclic-growth}. The local maps at $J$
+are unchanged. Frobenius at any silent prime continues to have
+no fixed vector on taking an $\ell$-power, since its eigenvalues
+have order prime to $\ell$. Thus the formulas persist.
+The fixed surjections onto the coordinates at the original
+auxiliaries force any automorphism identifying two characters
+with the same kernel to be the identity. Distinct choices therefore
+give distinct fields. Each extra nonreserved prime contributes
+exponent $|G|(1-1/\ell)$ to the discriminant. Frobenian summation
+as in Lemma~\ref{lem:anti-global} gives the bound.
+\end{proof}

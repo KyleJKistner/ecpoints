@@ -1,0 +1,96 @@
+
+\subsection{A local calculation independent of the twist}
+
+Write $w(E^d,\rho_I)$ for the global root number, using the unitary
+normalization at each place. We use the standard identities for
+local epsilon factors under direct sums, duality and unramified
+twist. With the standard additive character at a finite rational
+place, an unramified character $\nu$ multiplies the root number
+of a unitary Weil--Deligne representation $T$ by
+$\nu(\operatorname{Frob})^{a(T)}$, up to the reciprocity convention,
+where $a(T)$ is the conductor exponent. The signs below are
+independent of that convention. We also use
+$w(T)w(T^\vee)=\det T(-1)$. See Deligne,
+\emph{Les constantes des \'equations fonctionnelles des fonctions
+$L$}, in \emph{Modular Functions of One Variable II}, LNM 349.
+
+\begin{lemma}\label{lem:affsign}
+Suppose $M$ is unramified at the bad primes of $E$. For every
+nonempty $I$ and every $d$,
+\[
+                  w(E^d,\rho_I)=1,\qquad t_I(d)\equiv0\bmod2 .
+\]
+\end{lemma}
+
+\begin{proof}
+At a finite prime of bad reduction of $E$, the representation
+$\rho_I$ is unramified, has even dimension and determinant one.
+Decomposing it into unramified characters shows that the tensor
+root number is one. At any other finite prime, put
+$T=\chi_d\otimes\rho_I$, where $\chi_d$ is the quadratic character
+of $d$. This is orthogonal with determinant one. The two unramified
+characters of the unitarized representation of $E$ have product
+one. Their conductor multipliers for twisting $T$ cancel, so the
+local sign is $w(T)^2=\det T(-1)=1$. This includes simultaneous
+ramification of $M$ and $d$, also at two. At the real place
+$\rho_I$ is trivial of even dimension, so again the sign is one.
+
+The fields $U_J$ are totally real. We use
+\href{https://arxiv.org/abs/2110.06718}{Green--Maistret,
+Theorem~1.5 and Corollary~6.6}, with $p=2$. Artin formalism for
+global epsilon factors and \eqref{eq:affine-sums} give
+\[
+        \prod_{I\subseteq J}(-1)^{t_I(d)}
+       =(-1)^{s_2(E^d/U_J)}
+       =w(E^d/U_J)=\prod_{I\subseteq J} w(E^d,\rho_I).
+\]
+Global induction introduces no extra sign. Equivalently, the
+product of the induction constants is one by the zeta functional
+equations. Cancel the identities for smaller subsets, starting
+with the empty set. This gives $(-1)^{t_I(d)}=w(E^d,\rho_I)$
+for each $I$ separately.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}(1)]
+For each fixed quadratic character $\lambda$ the replacement
+$d\mapsto d\lambda$ is a bijection of squareclasses and distorts
+the absolute squarefree representative by a bounded factor.
+It therefore preserves sets of density zero. Apply
+Proposition~\ref{prop:affine-smith} and Lemma~\ref{lem:affsign} to
+all $\lambda$ of $C$ simultaneously. On a set of density one,
+\begin{equation}\label{eq:affine-good}
+     t_I(d\lambda)=m_I(d\lambda)=0 \quad(I\ne\varnothing),\qquad
+     t_\varnothing(d\lambda)
+                   =\frac{1-w(E^{d\lambda}/\mathbb Q)}{2}.
+\end{equation}
+The last equality also uses $2$-parity over $\mathbb Q$.
+In particular, for $L$ the point rank and the Selmer corank equal
+the respective sums over $\lambda$ on $U$, by the multiquadratic
+decomposition over $U$. By \eqref{eq:affine-sums} and
+\eqref{eq:affine-good} these are the corresponding sums over
+$\mathbb Q$, hence the ranks and coranks over $C$.
+
+For any $H\subseteq L$, take invariants in the rationalized spaces
+over $MP$. The invariant spaces for $L$ and $C$ coincide by
+inclusion and the preceding equalities. Invariants for $H$ are thus
+invariants also for $C$, which gives precisely the space for
+$H\cap C$. This argument applies both to points and to the
+rationalized dual Selmer group. Passage to invariants follows from
+restriction and corestriction since the finite extension degrees
+become invertible.
+
+To remove the tensor with $\mathbb Q$ on points, first note that
+$E[2](MP)=0$. Over $M$ the image on $E[2]$ is $S_3$, and passing
+to a multiquadratic extension leaves an element of order three.
+Only finitely many twists can have nonzero torsion over $MP$.
+Indeed after untwisting, a torsion point lies on $E$ over a field
+of degree at most $2[MP:\mathbb Q]$, so belongs to a fixed finite
+set by Northcott's theorem. A nonzero point $R$ arising this way
+has $R\ne -R$, hence determines the restriction of $\chi_d$ to
+the absolute Galois group of $MP$ from $\sigma R=\chi_d(\sigma)R$.
+There are only finitely many extensions of this character to
+$\mathbb Q$. Outside this finite exceptional set, every point in
+$E^d(H)$ has some nonzero multiple in $E^d(H\cap C)$ and thus
+differs from each of its conjugates over $H\cap C$ by a torsion
+point in $E^d(MP)$. The differences vanish, as required.
+\end{proof}

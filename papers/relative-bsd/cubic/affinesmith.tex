@@ -1,0 +1,189 @@
+\subsection{Simultaneous Selmer multiplicities under rational twisting}
+\label{subsec:affine-smith}
+
+We apply Smith's theorem separately to the factors of a Weil
+restriction. The same rational quadratic character twists all the
+factors. Once the local characters at a fixed finite set of places
+are specified, the limiting corank of each factor is deterministic.
+
+Let $M_i/\mathbb Q$ for $1\le i\le k$ be linearly disjoint Galois
+extensions with group $G_i=V_i\rtimes Q_8$, where
+$V_i=\mathbb F_3^2$ and $Q_8$ acts freely and transitively on
+$V_i\setminus\{0\}$. Write $M$ for their compositum,
+$U_i=M_i^{Q_8}$, and $U_J$ for the compositum of the $U_i$ with
+$i\in J\subseteq\{1,\ldots,k\}$, with $U_\varnothing=\mathbb Q$.
+Thus $U=U_{\{1,\ldots,k\}}$. Take $\rho_i$ to be the augmentation
+representation on the nine letters $X_i=G_i/Q_8$. Put
+$\rho_I=\bigotimes_{i\in I}\rho_i$, including
+$\rho_\varnothing=\mathbf 1$. We use the integral augmentation
+lattices and extend scalars as needed.
+
+For a quadratic twist $E^d$ of $E/\mathbb Q$ write $m_I(d)$ and $t_I(d)$ for the
+multiplicities of $\rho_I$ in the rationalized Mordell--Weil group
+over $M$ and in the rationalized Pontryagin dual of the
+$2^\infty$-Selmer group over $M$, respectively.
+\begin{proposition}\label{prop:affine-smith}
+Suppose $\mathbb Q(E[2])/\mathbb Q$ has group $S_3$ and is linearly
+disjoint from $M$. Order the nonzero squarefree integers $d$ by $|d|$,
+allowing any nonempty set of local squareclasses at finitely many
+places. With density one, simultaneously for all $I$,
+\[
+                 m_I(d)\le t_I(d)\in\{0,1\}.
+\]
+More precisely, fix the squareclasses at $\infty$, at $2$, and at
+all primes of bad reduction of $E$ or ramification in $M$.
+On each such tuple, take any representative $d_0$ and let
+$e_I\in\{0,1\}$ be $t_I(d_0)\bmod 2$. Then
+\[
+       (t_I(d))_I=(e_I)_I
+         \qquad\text{with density one on that tuple}.
+\]
+All mixed moments of the $t_I(d)$ converge to those of the same
+limiting vector, using the local frequencies to mix tuples when
+necessary. The exceptional proportion on any fixed tuple up to
+$|d|\le H$ is $O(\exp(-c\sqrt{\log\log\log H}))$ for some $c>0$.
+The same statements hold in order of absolute quadratic
+discriminant. For every $J$ and every $d$,
+\begin{equation}\label{eq:affine-sums}
+ r(E^d/U_J)=\sum_{I\subseteq J}m_I(d),\qquad
+ s_2(E^d/U_J)=\sum_{I\subseteq J}t_I(d).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $W_i=\ker(\mathbb Z[X_i]\xrightarrow{\sum}\mathbb Z)$,
+$W_I=\bigotimes_{i\in I}W_i$ and $X_J=\prod_{i\in J}X_i$.
+The embeddings of $U_J$ identify with $X_J$. Since nine is odd,
+the constant vector and the augmentation lattice give an orthogonal
+decomposition over $\mathbb Z_2$. Tensoring gives
+\[
+ \mathbb Z_2[X_J]=\bigoplus_{I\subseteq J}(W_I\otimes\mathbb Z_2),
+\]
+using the constant vector in each missing coordinate.
+
+We first check irreducibility over both $\overline{\mathbb Q}_2$
+and $\overline{\mathbb F}_2$. Over either field the restriction of
+$W_i$ to $V_i$ is the sum of its eight nontrivial characters, once
+each. No nonidentity complement element fixes a nonzero dual vector,
+since its difference from the identity is invertible on $V_i$.
+Thus the complement acts transitively on these characters. For
+$W_I$ the weights on $\prod_i V_i$ are still distinct and form a
+single orbit, with support exactly $I$. Any submodule is a sum of
+weight spaces, proving absolute irreducibility and distinguishing
+the different $I$. The permutation decomposition now gives
+\eqref{eq:affine-sums} by Frobenius reciprocity. For the Selmer
+identity one uses restriction and corestriction after rationalizing,
+which identify the invariant spaces with the corresponding spaces
+over $U_J$ up to duality. The inequality $m_I(d)\le t_I(d)$ follows
+from Kummer theory and self-duality of $\rho_I$.
+
+Inside $\operatorname{Res}_{U_I/\mathbb Q} E_{U_I}$ let $A_I$ be
+the abelian subvariety given over $M$ by
+$E\otimes W_I\subset E^{X_I}$. Indeed $W_I$ is a direct summand
+over $\mathbb Z$ after forgetting the group action, so a basis gives
+a closed embedding of $E^{8^{|I|}}$ by an integer matrix. Its image
+is Galois stable and descends. In particular $A_\varnothing=E$.
+The sum of the coordinate zero divisors is rational and symmetric.
+Restricting its line bundle to $A_I$ gives a polarization of odd
+degree. In a basis of $W_I$ the polarization matrix is the Gram
+matrix for the dot product,
+which is invertible over $\mathbb Z_2$ by orthogonality above.
+The same construction with constant vectors on the missing
+coordinates gives an isogeny
+\[
+ \prod_{I\subseteq J} A_I^d\longrightarrow
+         \operatorname{Res}_{U_J/\mathbb Q} E^d_{U_J}
+\]
+of odd degree, since its lattice map is an isomorphism over
+$\mathbb Z_2$. By Shapiro's lemma with the Kummer conditions and
+\eqref{eq:affine-sums}, inversion on subsets gives
+\begin{equation}\label{eq:affine-factor}
+            s_2(A_I^d/\mathbb Q)=t_I(d).
+\end{equation}
+
+We use Smith, \emph{The distribution of $\ell^\infty$-Selmer
+groups in degree $\ell$ twist families},
+\href{https://arxiv.org/abs/2207.05674}{I} and
+\href{https://arxiv.org/abs/2207.05143}{II}.
+For a fixed $I$ take $\xi=-1$, $\omega=-2$ and
+\[
+ N=A_I[2^\infty]=E[2^\infty]\otimes W_I,\qquad
+ T=N[2]=E[2]\otimes (W_I/2W_I).
+\]
+Outside the indicated places $A_I$ has good reduction, as its
+$2$-adic Tate module is unramified there. Thus the Kummer conditions
+of I, Definition~4.3 and Example~4.4, agree there with the automatic
+conditions for every twist. The odd
+degree polarization gives the alternating structure of I,
+Definition~4.12 and Example~4.13. We check the other requirements
+of II, Case~2.13.
+
+The residual action factors through
+$\Gamma=\operatorname{Gal}(M\mathbb Q(E[2])/\mathbb Q)
+=S_3\times\prod_i G_i$.
+Each weight space in the preceding proof now carries the natural
+absolutely irreducible $S_3$-module $E[2]$. Thus $T$ is absolutely
+irreducible, with equivariant endomorphism ring $\mathbb F_2$.
+There is no nonidentity equivariant automorphism, in particular none
+commuting with the connecting maps. The only submodules are $0,T$
+and multiplication by two identifies $N/T$ with $N$. Both Tamagawa
+ratios are therefore one. Every quadratic character is admissible
+and favored, and $N$ is uncofavored in the sense of II,
+Definitions~2.2, 2.4 and 2.7.
+
+By II, Definition~2.10, a universal class restricts trivially to
+every procyclic subgroup of $G_{\mathbb Q}$, since
+$\mathbb Q(\mu_2)=\mathbb Q$. On $G_{M\mathbb Q(E[2])}$ its
+restriction is a homomorphism and hence vanishes. The class thus
+comes from $H^1(\Gamma,T)$, which is zero by inflation--restriction
+for the normal $C_3\subset S_3$. Its order is odd and $T^{C_3}=0$.
+This works for every choice of local twists.
+
+We finally determine which parity subcase applies. Write
+$\bar W_I=W_I/2W_I$. For $(g,h)\in S_3\times\prod_i G_i$
+consider the parity of $\dim T^{(g,h)}$, as in II, (2.4).
+For $g=1$ the dimension is even. For $g$ of order three it is
+also even, since the two inverse primitive cube roots of unity give
+eigenspaces of equal dimension for $h$ over $\mathbb F_4$.
+For a transposition, $g$ exchanges two basis vectors of $E[2]$,
+so the dimension is $\dim \bar W_I^{h^2}$. On
+$\mathbb F_2[X_J]$ the invariant dimension of $h^2$ counts cycles
+of a square permutation on an odd set and is odd. Subtracting the
+constant summand and inducting on $|J|$ shows
+$\dim \bar W_I^{h^2}$ is even for every nonempty $I$.
+Thus the parity map is zero for nonempty $I$ and equals
+$(1-\operatorname{sgn}(g))/2\bmod 2$ for $I=\varnothing$.
+Both are homomorphisms.
+
+Fix a complete tuple, including any further prescribed places.
+There is no rational $2$-power torsion on $A_I^d$ since
+$T^\Gamma=0$. Thus Smith's ranks are the dimensions of
+$2^{j-1}(\operatorname{Sel}_{2^\infty}(A_I^d/\mathbb Q)[2^j])$
+for $j\ge1$, with eventual value $t_I(d)$ by
+\eqref{eq:affine-factor}. They have the same parity by the
+alternating Cassels--Tate pairing, using the rational symmetric
+line bundle above (I, Remark~4.14, and II, Section~3.2).
+By II, Case~2.13 and (10.1), this parity is constant on the tuple
+of the indicated places even before further restrictions.
+By II, Theorem~2.14, the whole rank sequence converges in total
+variation to the alternating matrix chain with the error stated
+above. This chain almost surely ends at
+zero or one with the given parity. In fact from any state $j\ge2$
+a uniform alternating $j$-by-$j$ matrix has positive probability
+of rank at least two, and its nullity cannot increase. A nonincreasing
+integer chain has an eventual value and no state larger than one
+can persist forever with positive probability. Taking the union of the
+exceptional sets over the finitely many $I$ gives the simultaneous
+assertion.
+
+On each tuple Smith's height differs from $|d|$ and from the absolute
+quadratic discriminant by fixed factors. The tuples have positive
+limiting frequencies in either ordering by the elementary count of
+squarefree integers in reduced residue classes, after removing fixed
+prime factors. By II, Theorem~2.6, the averages of
+$\#\operatorname{Sel}_2(A_I^d/\mathbb Q)^a$ are bounded for every
+fixed positive integer $a$, also on each tuple by positive density.
+Since $\#\operatorname{Sel}_2(A_I^d/\mathbb Q)\ge 2^{t_I(d)}$,
+H\"older's inequality gives uniform integrability of all mixed
+moments, completing the proof.
+\end{proof}

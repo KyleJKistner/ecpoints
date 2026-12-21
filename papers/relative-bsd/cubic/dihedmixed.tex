@@ -1,0 +1,230 @@
+\section{Prescribing the entire primary group}
+\label{sec:mixed}
+
+We now hold $\ell$ fixed and allow the base field to change.
+This gives arbitrary elementary divisors. At each step the normal
+closure over the \emph{preceding} field is dihedral. The normal
+closure over $\mathbb Q$ can be larger. The constructions of
+Sections~\ref{sec:propagate} and~\ref{sec:mixed} have different
+Galois groups.
+
+\begin{theorem}\label{thm:mixed}
+Let $E/\mathbb Q$ be non-CM with $w(E)=+1$, and prescribe a finite
+set $S_0$ of rational primes. Choose $F$ as for $D=\{1\}$ in
+Section~\ref{sec:dihedstep}, with the prescribed primes split.
+Take any sufficiently large good ordinary prime $\ell$ split
+in $F$. There is a positive-density set of such primes. Assume
+for the moment that $\Sha(E/\mathbb Q)[\ell]=0$.
+Let $G$ be any nontrivial finite abelian $\ell$-group of exponent
+$\ell^n$.
+There are infinitely many pairwise nonisomorphic totally real
+fields $L$ of degree $\ell^n$ with
+\begin{equation}\label{eq:realize}
+              \boxed{\ \Sha_\ell(E/L)\simeq G\oplus G.\ }
+\end{equation}
+Every prime in $S_0\cup\{\ell\}$ splits completely. The subfields
+of $L$ are exactly the fields
+\[
+ \mathbb Q=k_0\subset k_1\subset\cdots\subset k_n=L,\qquad
+                       [k_i:\mathbb Q]=\ell^i .
+\]
+For every $0\le i\le n$ we have
+\begin{align*}
+ E(k_i)&=E(\mathbb Q),&
+ \ord_{z=1}L(E/k_i,z)&=\ord_{z=1}L(E/\mathbb Q,z),\\
+ \Sha_\ell(E/k_i)&\simeq(\ell^{n-i}G)^{\oplus 2},&
+ L(E^\eta/k_i,1)&\ne0 .
+\end{align*}
+Here $F=\mathbb Q(\sqrt\eta)$. Restriction embeds each primary
+group as $\ell$ times the next. The normal closure of $k_i/k_{i-1}$
+is $k_i F$, dihedral of order $2\ell$ over $k_{i-1}$.
+No rational rank theorem is required for these assertions.
+In particular if $L(E/\mathbb Q,1)\ne0$, the torsion hypothesis
+holds for every sufficiently large $\ell$ by \eqref{eq:forward},
+and all fields in the theorem have analytic and arithmetic rank zero.
+\end{theorem}
+
+\begin{proof}
+We give the details needed to repeat the local argument at the
+same prime. Write $k$ for the current field, $B=kF$ and $N$ for
+the normal closure of $B$ over $\mathbb Q$. Inductively $k$ has
+odd degree, $N$ is totally real and solvable, and $\ell$ splits
+completely in $N$. This is true initially. The intersection
+$N\cap\mathbb Q(E[\ell])$ is trivial, since it is solvable and
+therefore lies in $\mathbb Q(\mu_\ell)$, which is totally ramified
+at $\ell$. In particular $E[\ell]$ has full image over $B$.
+Suppose $E(B)=E(\mathbb Q)$ and $L(E^\eta/k,1)\ne0$. Write
+\[
+ a=\dim_{\mathbb F_\ell}\Sel_\ell(E/k),\qquad
+ b=\dim_{\mathbb F_\ell}\Sel_\ell(E^\eta/k).
+\]
+These are the two dimensions over $B$ for the involution of $B/k$.
+We will use only stages where both are even. For any even
+$s\ge\max(a,b)$ we construct a degree-$\ell$ step $k'/k$.
+
+\smallskip
+\noindent\textbf{Choosing the places.}
+Work over $B$ with pairs above primes of $k$ split in $B$.
+In addition require distinct underlying rational primes split
+completely in $N$. The proof of Lemma~\ref{lem:anti-critical}
+applies with $P=N\mathbb Q(E[\ell])$. In detail, the element
+trivial on $N$ and equal to $-I$ on $E[\ell]$ is central in
+$\Gal(P/B)$, killing its first cohomology with these coefficients.
+Independent classes over $B$ therefore give a joint surjection
+on $G_P$ as in that lemma. Choose a lift of the identity on $N$
+and the standard unipotent on $E[\ell]$, then adjust its
+cocycle values by $G_P$. Chebotarev in the normal closure gives
+a rational prime and a chosen place of $B$ with the required
+localizations. Use the pair consisting of this place and its
+conjugate over $k$. Only this pair over the chosen rational
+prime is marked for ramification.
+
+At the first prime of each pair of changes detect one class
+of each nonempty sign. Both dimensions then become positive,
+because a zero dimension increases to one. At the second prime
+detect both signs. The two classes are independent if both
+are chosen. The orthogonality argument from
+Lemma~\ref{lem:anti-critical} replaces either even dimension
+$x$ by $\max(x-2,0)$. After $s$ primes of $k$ the modified group
+over $B$ is zero. Denote these primes of $k$ by $T$.
+
+\smallskip
+\noindent\textbf{Constructing the field.}
+Repeat the first construction of Lemma~\ref{lem:anti-global}
+over $B/k$, with $h=\ell$ and no $K_0$ factor. To spell out
+the field-of-definition issue, let $\Sigma$ in $B$ be stable
+under $\Gal(B/k)$, include the places of required splitting
+and generate the class group, avoiding the marked pairs.
+The field
+\[
+ B(\mu_\ell,(\mathcal O_{B,\Sigma}^{\times})^{1/\ell})
+\]
+is Galois over $k$. The injection of units modulo $\ell$th
+powers holds by the same real-root argument over the totally
+real field $B$. Over $B(\mu_\ell)$ its Galois group is an
+$\ell$-group, disjoint from the $\operatorname{SL}_2$ extension
+coming from $E[\ell]$. Thus Chebotarev over $k$ provides two
+auxiliary primes split in $B$, acting by $-I$ on $E[\ell]$,
+giving the required opposite and zero unit restrictions.
+They can avoid every rational prime already used and have
+distinct underlying residue characteristics. One uses the
+residue field size in the power residue symbol. As before,
+the local characters and their negative conjugates extend to
+an id\`ele class character. This gives $W/B$ cyclic of degree
+$\ell$, dihedral over $k$, totally ramified at the marked and
+auxiliary pairs and unramified elsewhere. It is split at
+all places above $S_0$, $\ell$, $2$, the bad primes of $E$ and
+the primes of $k$ ramified in $B$. All of these were excluded
+from the marked places.
+
+Take $k'$ fixed by a reflection, so $k'F=W$. The normal closure
+of $W$ over $\mathbb Q$ is solvable, since over $N$ it is a
+compositum of cyclic extensions of degrees dividing $\ell$.
+It is totally real. The primes of $S_0\cup\{\ell\}$ split
+completely in the normal closure by complete splitting in $W$.
+Over $W$ the residual image still contains $\operatorname{SL}_2$.
+Lemma~\ref{lem:anti-local} and the two auxiliary inertia groups
+therefore give $E(W)=E(B)$ as in Section~\ref{sec:propagate}.
+
+\smallskip
+\noindent\textbf{The analytic and primary groups.}
+By Lemma~\ref{lem:aug}, the $\ell^\infty$-Selmer group of $E/W$
+is fixed by $\Gal(W/B)$. The argument preceding \eqref{eq:next}
+places its multiple by $\ell$ in the image of the group over $B$.
+The minus part over $B$ is finite by \eqref{eq:forward} applied
+to $E^\eta/k$. It follows that the minus part over $W$ has
+corank zero. Over $k'$ this gives precisely the hypothesis of
+\eqref{eq:backward} for $E^\eta$, since $\ell$ splits completely
+and the residual representation stays absolutely irreducible.
+Thus $L(E^\eta/k',1)\ne0$. The relative permutation representation
+of $k'/k$ is unchanged by tensoring with the character of $B/k$,
+as it is the sum of the two-dimensional dihedral constituents.
+Consequently
+\[
+ \frac{L(E/k',z)}{L(E/k,z)}
+       =\frac{L(E^\eta/k',z)}{L(E^\eta/k,z)}
+\]
+as meromorphic functions. The right hand side is regular and
+nonzero at one. This proves analytic stability without dividing
+two central values that may both be zero.
+
+The computation of Lemma~\ref{lem:growth-step} through
+\eqref{eq:growth-sizes} works over $k$ for each sign separately.
+The descent is from $W$ to $B$ and then to $k$. Both primes over
+a marked place have completion equal to that of $k$ there.
+Injectivity of localization on the ordinary $\ell$-Selmer group
+for either twist follows by restriction to the same zero modified
+group over $B$. No vanishing of the old minus group is required
+for that computation. Thus in passing from $k$ to $k'$ the
+elementary divisors on each side are multiplied by $\ell$, and
+$s-a$ new factors of order $\ell$ occur for $E$, respectively
+$s-b$ for $E^\eta$. In both cases the restriction image is
+$\ell$ times the new group. The new ordinary $\ell$-Selmer
+dimensions are both $s$ since the ranks, divisible coranks and
+absence of $\ell$-torsion persist. This proves the step.
+
+\smallskip
+\noindent\textbf{Choosing the successive orders.}
+Put $r=\operatorname{rank}E(\mathbb Q)$ and
+$G=\bigoplus_{j=1}^n(\mathbb Z/\ell^j\mathbb Z)^{m_j}$, $m_n>0$.
+Initially $a=r$ by the torsion hypothesis and $b=0$ for large
+$\ell$ by \eqref{eq:forward}. In particular $r$ is even by
+Lemma~\ref{lem:resold}. For step $i$ take
+\[
+                    s_i=r+2\sum_{j=n-i+1}^n m_j .
+\]
+These integers are even, nondecreasing and at least the two
+current dimensions. Exactly $2m_{n-i+1}$ new factors of order
+$\ell$ appear for $E$ at step $i$. At every later step their
+orders are multiplied by $\ell$. This proves the desired formula
+at each stage. The companion twist has the same factors plus
+$r$ factors of order $\ell^i$ at stage $i\ge1$.
+
+\smallskip
+\noindent\textbf{No other subfields.}
+Every step has at least one marked prime. Choose a rational
+prime $q$ below one of them. It splits completely in $N$ and
+exactly one place of $k$ above it ramifies in $k'$, with total
+ramification of degree $\ell$. Indeed $B/k$ is split there and
+$W/B$ is ramified above just the selected place of $k$ over $q$.
+If a subfield $H$ of $k'$ is not contained in $k$, then $kH=k'$
+by prime degree. In the ramified completion of $k'$ the closure
+of $k$ is $\mathbb Q_q$, so the corresponding completion of $H$
+equals the entire completion of $k'$. This is a ramified place
+of $H$. Every place of $k'$ above it must be ramified over
+$\mathbb Q_q$, so there is just one, of local degree one over
+$H$. The sum of local degrees gives $[k':H]=1$. Induction
+proves the asserted chain. Infinitely many nonisomorphic top
+fields result by requiring a new rational ramified prime at the
+last step outside the ramification of any finite list.
+\end{proof}
+
+\begin{corollary}\label{cor:mixedold}
+Without the hypothesis $\Sha(E/\mathbb Q)[\ell]=0$, let that
+primary group have divisible corank $u$ and finite elementary
+divisors $\ell^{b_1},\ldots,\ell^{b_t}$. The same construction
+realizes
+\[
+ \Sha_\ell(E/L)\simeq(\mathbb Q_\ell/\mathbb Z_\ell)^u
+ \oplus\bigoplus_{j=1}^t\mathbb Z/\ell^{n+b_j}\mathbb Z
+ \oplus G\oplus G
+\]
+with the same point groups, analytic orders, field degrees and
+subfield chain.
+\end{corollary}
+\begin{proof}
+Use the initial plus dimension $a_0=r+u+t$ in place of $r$
+in $s_i$. It is even by Lemma~\ref{lem:resold}. The proof
+multiplies the old finite elementary divisors by $\ell$ at every
+step while the divisible corank is unchanged.
+\end{proof}
+
+\begin{remark}
+For example take $G=\mathbb Z/\ell^3\oplus\mathbb Z/\ell$ with
+trivial initial primary group. The successive values of $s_i$
+are $r+2,r+2,r+4$. Omitting the two identical copies, the
+successive primary groups have elementary divisors
+$(\ell)$, $(\ell^2)$, $(\ell^3,\ell)$. The assertion that the
+field degree equals the exponent of $G$ is a feature of this
+construction. No general lower bound on the degree is claimed.
+\end{remark}

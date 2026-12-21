@@ -1,0 +1,319 @@
+\section{A uniform bound for Selmer moments}\label{sec:uniform}
+
+A density statement alone permits rare fields of large rank to
+change an average. To rule this out we need a bound uniform in the
+penultimate field. We give a separate argument, using effective
+Chebotarev and the local variation of a Selmer group. In particular
+we do not assume uniformity in the number field in Smith's theorems.
+
+The bound in this section is unconditional. In particular it
+does not use a Riemann hypothesis for Dedekind zeta functions,
+the rank comparison over $\mathbb Q$, or any finiteness
+conjecture. We allow ineffective constants.
+
+\begin{theorem}\label{thm:uniform}
+Let $E/\mathbb Q$ satisfy $E(\mathbb Q)[2]=0$. For any real $h>0$,
+$\varepsilon>0$, fixed $n=2^k$, every $F\in\mathcal T_n$ of absolute
+discriminant $D$, and $X\ge1$,
+\[
+ \boxed{\quad
+ \sum_{\substack{L/F\ \mathrm{quadratic}\\
+             \mathrm N\mathfrak d_{L/F}\le X}}
+       \#\operatorname{Sel}_2(E^{L/F}/F)^h
+       \ \ll_{E,n,h,\varepsilon}\ D^\varepsilon X .
+ \quad}
+\]
+Here $E^{L/F}$ is the quadratic twist and $\mathfrak d_{L/F}$ the
+relative discriminant ideal. The sum runs over extensions of the
+fixed field $F$, without a normality or signature restriction.
+All implicit constants in the proof may depend on $n$.
+\end{theorem}
+
+There are two difficulties in passing from independent local twists
+to this assertion. A global squareclass imposes relations on its
+local classes. Further, the usual constructions in which each next
+prime is taken extremely large do not enumerate extensions in
+discriminant order. We address them separately. For the local
+estimate we keep a subspace of classes ramifying at a sufficiently
+small product of primes. For the global estimate we keep the initial
+part of the ramification and count the remaining ideals in a ray
+class using an upper bound sieve. In each step it is essential to
+control the cost in Selmer dimension of the discarded primes.
+
+\subsection{Local structures and the starting bound}
+
+Put $T=E[2]$, $b=2^h$ and let $S$ consist of the infinite places and
+the primes of $F$ over $2N_E$. Its cardinality is bounded in terms
+of $E,n$. All twists have the same $T$. Outside $S$, the unramified
+twists have the unramified Kummer condition. At each $v\notin S$
+in a squarefree ideal $\mathfrak a$ coprime to $S$, choose independently,
+with equal weights, one of the two ramified local squareclasses and
+use its Kummer condition. The two choices
+are counted even when their images agree. Keep the original conditions at $S$ and all
+unselected places. Let $r(\mathfrak a,\omega)$ be the dimension
+over $\mathbb F_2$ of the resulting Selmer group, where $\omega$
+records the choices, and define
+\[
+ U(\mathfrak a)=\mathbb E_\omega\, b^{r(\mathfrak a,\omega)},
+ \qquad k(\mathfrak a)=\#\{v:v\mid\mathfrak a\}.
+\]
+This definition makes sense for all local assignments, whether or
+not global twists with these data exist.
+
+The representation $T$ over $F$ is irreducible. Indeed the irreducible
+cubic for the nonzero points stays irreducible by degree.
+Let $r_0=\dim\operatorname{Sel}_2(E/F)$. For every $\eta>0$,
+\begin{equation}\label{eq:initial}
+                  b^{r_0}\ll_{E,h,\eta}D^\eta .
+\end{equation}
+To see this, take one quadratic step $K/U$ of the tower to $F$.
+In the Selmer group over $K$ the invariants under
+$\operatorname{Gal}(K/U)$ have dimension at least half the total,
+since the square of the difference of the involution and identity
+is zero. By inflation-restriction, as $T(K)=0$, these invariant
+classes descend uniquely to $H^1(U,T)$. Outside the places above
+$2N_E D$ and infinity they satisfy the ordinary Kummer condition,
+since the extension is unramified there, inertia is unchanged and
+the condition is unramified. At each remaining place the dimension
+of local cohomology is $O_n(1)$ by the local Euler characteristic
+formula and bounded local degree. Hence the upstairs dimension
+is at most twice the downstairs dimension plus
+$O_{E,n}(1+\omega_{\mathbb Z}(D))$, where $\omega_{\mathbb Z}$
+counts distinct rational prime divisors. Iterating over the fixed
+number of steps gives $r_0\ll_{E,n}1+\omega_{\mathbb Z}(D)$,
+proving \eqref{eq:initial}.
+
+At a fresh prime $v\notin S$ write $j=\dim T^{\operatorname{Fr}_v}$
+and $i$ for the rank of localization of the current Selmer group
+in $H^1_{\rm ur}(F_v,T)$. On making either ramified choice, the new
+dimension satisfies
+\begin{equation}\label{eq:drift-one}
+                  r'\le r+j-2i,\qquad 0\le i\le j\le 2 .
+\end{equation}
+Here are the local facts behind this inequality. In the common
+cohomology for $T$, all these Kummer images are self-annihilating
+under local Tate duality. At a good odd prime the unramified
+image has dimension $j$, and either ramified image meets it in
+zero. For the last assertion one may use the local norm description
+of the intersection. In a ramified quadratic extension the norm
+on reduction is doubling and the kernel of reduction is uniquely
+$2$-divisible, so the norm is zero modulo twice the points. These
+facts and the change of local condition are also the basis of
+\href{https://arxiv.org/abs/1303.6507}{Klagsbrun--Mazur--Rubin,
+\emph{A Markov model for Selmer ranks}}, Sections 5--7, especially Proposition 6.4 and the proof of Proposition 7.1.
+
+For a direct dimension argument, impose zero at $v$ to get a
+strict group of dimension $r-i$. With no condition at $v$, the
+image in $H^1(F_v,T)$ is isotropic by reciprocity at the other
+places, so has dimension at most $j$. It contains the old image
+of dimension $i$, disjoint from the new local condition. Thus
+the new localization has dimension at most $j-i$, as claimed.
+In particular
+\begin{equation}\label{eq:trivial-u}
+                U(\mathfrak a)\le b^{r_0}(b^2)^{k(\mathfrak a)} .
+\end{equation}
+Changing conditions at $S$ costs only $O_E(1)$ dimensions by the
+local Euler characteristic formula, since the local degrees are bounded.
+
+\subsection{Contraction in one interval of primes}
+
+We use two consequences of
+\href{https://arxiv.org/abs/1803.02823}{Thorner--Zaman,
+\emph{A unified and improved Chebotarev density theorem}},
+Theorem~1.1. First, for a finite Galois extension $B/F$ with
+$B\ne\mathbb Q$, put $d_B=[B:\mathbb Q]$. The number of
+unramified primes of norm at most $y$ in a conjugacy-stable set
+of relative size $\rho$ is
+\begin{equation}\label{eq:cheb}
+ \ll \rho\, y/\log y,\qquad
+ y\ge( |\Delta_B| d_B^{d_B})^{C_0},
+\end{equation}
+with absolute constants. This follows by summing the theorem over
+classes, since the exceptional term costs at most a factor of two
+in this upper bound. We will need just this one-sided result for
+extensions cut out by Selmer classes.
+
+Second, consider the smaller Galois field
+$M=F^{\rm nor}\mathbb Q(E[2])$ over $\mathbb Q$. Its degree
+is bounded in terms of $n$ and $|\Delta_M|\ll_{E,n} D^{O_n(1)}$.
+In fact the ramified primes divide $2N_ED$, and the different
+bound $e-1+e\,v(e)$ for the totally ramified part, with the
+valuation in the bottom field of this part, bounds all exponents
+at bounded degree. For any fixed $\tau>0$, the number of rational
+primes splitting completely in $M$ in $[Y,2Y)$ is
+\begin{equation}\label{eq:splitlower}
+                 \gg_n Y/\log Y \qquad (Y\ge \exp(C D^\tau)),
+\end{equation}
+where $C$ may depend on $E,n,\tau$. To see this, any exceptional real
+zero $\beta$ occurring in that theorem satisfies
+$1-\beta\gg_{E,n,\tau}D^{-\tau/2}$.
+Indeed if $\beta\ge1-1/(16\log |\Delta_M|)$,
+\href{https://gaati.org/zykin/zykin/2005_BS.pdf}{Stark's descent
+theorem, as quoted by Zykin in Theorem~6}, gives a quadratic
+subfield with the same zero, and the classical Siegel bound applies
+since the subfield discriminant divides $|\Delta_M|$. Outside this
+range the claim is immediate. The exceptional and error terms
+in Thorner--Zaman at $Y$ and $2Y$ are thus uniformly small relative
+to the main term for large $C$. Taking their difference proves
+\eqref{eq:splitlower}. In particular the lower estimate only needs
+Siegel's theorem for quadratic Dirichlet characters. The stronger
+discriminant dependence on this side is acceptable because $M$
+is independent of the ramification of the twist.
+
+Use dyadic blocks $[Y,2Y)$ for the prime norm $q_v=\mathrm Nv$.
+Choose $Y_0$ a power of two in
+$[\exp(C D^\tau),2\exp(C D^\tau))$, with $C$ sufficiently large.
+We can take $\tau>0$ as small as necessary in terms of each desired
+exponent of $D$. Write $\mathcal B_Y$ for the primes of this block
+outside $S$ and $w_v=1/q_v$. For $Y\ge Y_0$ we have
+\[
+          s_Y=\sum_{v\in\mathcal B_Y}w_v\asymp_n 1/\log Y
+\]
+by \eqref{eq:splitlower} and the rational prime bound. A proportion
+at least $c_n>0$ by this weight have $j=2$, by the same lower
+estimate.
+
+For any earlier assignment $\mathfrak a,\omega$ supported
+on primes of norm less than $Y$, remove the $J$ largest primes from
+$\mathfrak a$, with $J$ minimal such that the remaining ideal
+$\mathfrak a_0$ has norm at most $Y^\lambda$. Break ties in any
+fixed order. Here $\lambda>0$ is a sufficiently small constant.
+With $r=r(\mathfrak a,\omega)$ and $r'$ after adding $v$, there are
+constants $a<1$ and $C_1$ for which
+\begin{equation}\label{eq:drift-block}
+ \frac{\sum_{v\in\mathcal B_Y} w_v\,
+             \mathbb E_{\omega_v} b^{r'}}
+      {\sum_{v\in\mathcal B_Y}w_v}
+               \le a b^r+C_1 b^{2J}.
+\end{equation}
+
+To prove this, put $K=F(T)$, $G_0=\operatorname{Gal}(K/F)$
+and $k_0=\operatorname{End}_{G_0}(T)$. Then $G_0$ is $S_3$ or
+$C_3$ and $k_0$ is $\mathbb F_2$ or $\mathbb F_4$, respectively.
+The group $H^1(G_0,T)$ is zero by restriction to the normal
+subgroup of order three, which has no fixed vectors on $T$ and
+whose order is odd. Hence restriction to $K$ injects
+$H^1(F,T)$ into $\operatorname{Hom}(G_K,T)$, where $G_K$ denotes
+the absolute Galois group. For an integer $u$ to be fixed in
+terms of $h,n$, suppose $r\ge 2u+2J$. Impose zero localization
+at the $J$ removed primes, while keeping the Selmer conditions
+elsewhere. Each costs at most two dimensions since the original
+local condition has dimension at most two. We can select $u$
+classes in this kernel whose restrictions are independent over
+$k_0$, since their $k_0$-span has dimension at least half the
+dimension of the kernel over $\mathbb F_2$. All these classes
+are unramified at the removed primes. Importantly, the old
+Selmer group itself has not been changed in
+\eqref{eq:drift-one}.
+
+For cocycles $z_1,\ldots,z_u$ representing these classes, take
+the extension $B/F$ cut out by
+\[
+       g\longmapsto ((z_1(g),\ldots,z_u(g)),g|_K)
+                           \quad\text{in }T^u\rtimes G_0 .
+\]
+The image over $K$ is all of $T^u$. A proper submodule of the
+semisimple module $T^u$ would be killed by a nonzero map to $T$,
+contradicting the chosen independence. Thus conditional on any
+element $g_0\in G_0$, the $u$ values in $T/(g_0-1)T$ of a uniform
+element of the fiber are independent uniform vectors. The
+probability that they fail to span is at most $3\cdot2^{-u}$
+by taking the union over nonzero linear forms. This failure
+condition and $j$ are invariant under conjugation, since a change
+of cocycle representative adds a coboundary and conjugation
+identifies the quotients. At an unramified prime these values
+represent localizations of the chosen classes.
+
+The absolute degree of $B$ is bounded in terms of $n,u$.
+Ramification over $F$ is confined to $S$ and $\mathfrak a_0$.
+Indeed elsewhere inertia acts trivially on $T$ and the chosen
+classes are unramified, so their cocycles vanish on inertia.
+By the same local different bound,
+\[
+       \log|\Delta_B|\ll_{E,n,u}
+             \log(3D)+\log\mathrm N\mathfrak a_0
+             \le \log(3D)+\lambda\log Y
+\]
+where the implicit constant applies to the whole last expression.
+After fixing $u$, take $\lambda$ small enough and $C$ large enough
+that \eqref{eq:cheb} applies at $2Y$. Therefore the weighted
+proportion of failures to span in this block is $O_n(2^{-u})$,
+with constant independent of $u$. Here we used the absolute
+constant in \eqref{eq:cheb}, the lower bound for $s_Y$ and
+$w_v\le 1/Y$. If the classes span then $i=j$ and
+\eqref{eq:drift-one} gives $b^{r'}\le b^{r-j}$. Otherwise use
+$b^{r'}\le b^{r+2}$. Thus the average multiplier is at most
+\[
+          1-c_n(1-b^{-2})+O_n(b^2 2^{-u}).
+\]
+Choose $u$ sufficiently large, then $\lambda$ and $C$ as above.
+For $r<2u+2J$ the trivial bound $b^{r'}\le b^{2u+2}b^{2J}$
+finishes the proof of \eqref{eq:drift-block}.
+
+\subsection{Summing the local model}
+
+Let $\mathcal A(U)$ denote the squarefree ideals coprime to $S$
+whose prime factors have norm at most $U$, including the unit ideal.
+Endow them with the probability proportional to $1/\mathrm N\mathfrak a$.
+The events of selecting each prime $v$ are independent with
+probability $1/(q_v+1)$. The two local choices are again independent
+and equiprobable. We first claim, for every $b>1$ and $\eta>0$,
+\begin{equation}\label{eq:normalized}
+      \mathbb E_{\mathcal A(U),\omega} b^{r(\mathfrak a,\omega)}
+          \ll_{E,n,b,\eta}D^\eta,\qquad U\ge1 .
+\end{equation}
+The earlier primes in \eqref{eq:drift-block} are sampled by exactly
+this rule before entering the block.
+
+We need a bound for $J$ under this probability law. For each integer
+$m\ge1$ put $V=Y^{1/m}$. If $J\ge m$, then either at least $m$
+selected primes have norm greater than $V$, or the selected primes
+of norm at most $V$ have product of norms greater than $Y^\lambda$.
+Otherwise fewer than $m$ deletions would suffice. The sum of selection
+probabilities of primes in $(V,Y)$ is at most $n\log m+O_n(1)$.
+For example, degree-one primes satisfy this by Mertens' theorem
+over $\mathbb Q$, and higher residue degrees contribute $O_n(1)$.
+The same estimate holds when $V<2$. By exponential Markov, for any
+fixed $A>0$ the first event has probability at most
+\[
+          \exp\big(-Am+(e^A-1)(n\log m+O_n(1))\big).
+\]
+For the second, let $Q$ denote that product of norms. For $V\ge2$,
+\[
+ \log\mathbb E\exp(A\log Q/\log V)
+    \le \sum_{q_v\le V}\frac{q_v^{A/\log V}-1}{q_v}
+    \le \frac{e^A-1}{\log V}\sum_{q_v\le V}
+                            \frac{\log q_v}{q_v}
+    \ll_{A,n}1 .
+\]
+The last step is the ordinary Chebyshev bound and partial summation.
+For $V<2$ the product is one. Hence the second event has probability
+$O_{A,n}(e^{-A\lambda m})$. Taking $A$ large gives
+$\mathbb E b^{2J}\ll_{n,b,\lambda}1$ uniformly in the block.
+There is no independence requirement between $J$ and $r$.
+
+Before $Y_0$ use \eqref{eq:initial} and \eqref{eq:trivial-u}.
+The expectation of $b^r$ is at most
+\[
+ b^{r_0}\prod_{q_v<Y_0}(1+b^2/q_v)
+            \ll_{n,b} b^{r_0}(\log(2Y_0))^{nb^2}
+            \ll_{E,n,b,\eta} D^\eta,
+\]
+taking $\tau$ sufficiently small. In any subsequent block put
+$s=s_Y$. The probabilities of the empty set and a singleton
+are respectively $P_0=\prod_{v\in\mathcal B_Y}(1+1/q_v)^{-1}$
+and $P_1=P_0s$. Conditioned on a singleton, the prime has the
+weights of \eqref{eq:drift-block}. A choice of $l\ge2$ primes
+multiplies $b^r$ by at most $b^{2l}$, and
+$\sum_{l\ge2}b^{2l}s^l/l!=O_b(s^2)$.
+Thus the conditional expectation after the block is at most
+\[
+         (1-\delta s)b^r+C_2 s b^{2J}
+\]
+for a fixed $\delta>0$ on increasing $C$ if needed. After
+averaging over the past, the new expectation is bounded by the
+larger of the old expectation and a fixed constant. A partial
+final block costs at most $\exp(b^2s)$ by the trivial estimate.
+This proves \eqref{eq:normalized}.
+
+\input{cubic/unconditionalglobal}

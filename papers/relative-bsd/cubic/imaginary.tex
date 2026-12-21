@@ -1,0 +1,252 @@
+\subsection{Imaginary quadratic subfields and the density over all dihedral quartics}
+\label{subsec:imaginary}
+
+The single complex place has a fixed local sign. As a result, the
+probability of gaining rank can differ from one half. We first
+check the exceptional case in Smith's theorem, which matters because
+each fixed quadratic subfield has positive limiting weight.
+
+Write $E$ in the form $y^2=f(x)$ with $f$ a monic depressed cubic over
+$\mathbb Q$, and put $K_2=\mathbb Q(E[2])$. Assume $E(\mathbb Q)[2]=0$.
+Use the following additional condition only when
+$\operatorname{disc}(f)<0$.
+\begin{equation}\label{eq:imag-test}
+       -f'(r)\notin (K_2^\times)^2
+       \qquad\text{for one root $r$ of $f$.}
+\end{equation}
+The choice of root is immaterial by transitivity.
+
+\begin{lemma}\label{lem:imag-test}
+Under these assumptions Lemma~\ref{lem:quad-twists} applies to every
+quadratic $F$. The assumptions hold if the image on $E[4]$ is
+$\mathrm{GL}_2(\mathbb Z/4\mathbb Z)$, or if $E$ is semistable and
+$E(\mathbb Q)[2]=0$.
+\end{lemma}
+\begin{proof}
+The cubic stays irreducible over $F$. When
+$\operatorname{Gal}(K_2/\mathbb Q)=S_3$, the only quadratic field
+over which the image drops to $C_3$ is the discriminant field.
+If this field is imaginary, we have $F(E[2])=K_2$, and the obstruction
+in Smith, Examples 3.1--3.2, is that the three numbers $-f'(r)$
+are all squares there. If the discriminant field is real there is
+no obstruction.
+
+When $\operatorname{Gal}(K_2/\mathbb Q)=C_3$, the cubic has three
+real roots. For any one root $r$, the signs of $-f'(r)$ under the
+three real embeddings of $K_2$ are mixed. It cannot be a square in
+$K_2F$ for imaginary $F=\mathbb Q(\sqrt{-d})$, $d>0$. Indeed a
+nonzero element of $K_2$ that becomes a square is either a square
+or $-d$ times a square in $K_2$. The real cases also follow from
+Smith's Example 3.2.
+
+To check the sufficient conditions it remains to consider the
+imaginary discriminant field in the $S_3$ case. For
+$\sigma\in G_{K_2}$ writing the action on $E[4]$ as $1+2D_\sigma$
+gives the connecting map evaluated at $\sigma$ as $D_\sigma$ on
+$E[2]$. The exceptional automorphism has order three and its
+centralizer in $M_2(\mathbb F_2)$ is the field $\mathbb F_4$.
+Thus a single nonzero nilpotent $D_\sigma$ rules it out. Full
+image modulo four supplies every $D_\sigma$.
+
+Suppose now $E$ is semistable. An odd prime of multiplicative
+reduction with odd valuation of the minimal discriminant supplies
+the same nilpotent. Over the maximal unramified extension, the
+Tate parameter has odd valuation and the fourth roots of unity
+are present. Inertia therefore contains a transvection of order
+four on $E[4]$, whose square gives the required element.
+If no such prime exists, the Tate description at the multiplicative
+primes and good reduction elsewhere show that $K_2/\mathbb Q$ is
+unramified away from two. Its imaginary quadratic subfield would
+then be $\mathbb Q(i)$ or $\mathbb Q(\sqrt{-2})$. Neither admits
+a cyclic cubic extension unramified away from two. Both have class
+number one and a unique dyadic prime with residue field $\mathbb F_2$,
+so every ray class group of dyadic modulus is a $2$-group.
+\end{proof}
+
+The extra check matters in applying Smith. For
+$y^2=x^3+2$, the field $\mathbb Q(\sqrt{-3})$ gives
+$-f'(r)=-3r^2$ a square for every root. This is the CM example in
+Smith, Example 3.2. See also
+\href{https://arxiv.org/abs/2503.17619}{Smith,
+\emph{The Birch and Swinnerton--Dyer conjecture implies Goldfeld's
+conjecture}}, Remark 1.19.
+
+For each finite place $v$ of $F$ let $q_v=\mathrm N v$. As in the
+quadratic count, local characters $\psi:F_v^\times\to\{\pm1\}$
+include the trivial one and have mass $m_v(\psi)=q_v^{-a_v(\psi)}$
+for conductor exponent $a_v(\psi)$. Put
+\[
+ b_v(E/F)=
+ \frac{\sum_\psi m_v(\psi)\,\psi(-1)w(E^\psi/F_v)}
+      {\sum_\psi m_v(\psi)},\qquad
+ \alpha_F=\frac{c_F}{2\Delta_F^2},\qquad
+ A=\sum_{F\ {\rm quadratic}}\alpha_F .
+\]
+Here $w$ denotes the local root number. Write $N_E$ for the rational
+conductor of $E$.
+
+\begin{theorem}\label{thm:d4-all}
+Order all $D_4$ quartic fields $L$ by absolute discriminant, and let
+$F$ be the quadratic subfield of $L$. The limiting proportion for
+which $R_{L/F}(s)$ has sign $-1$ is
+\begin{equation}\label{eq:all-D4-density}
+ D_E=\frac12+\frac{1}{2A}
+       \sum_{F\ {\rm imaginary\ quadratic}}\alpha_F
+              \prod_{v\mid 2N_E} b_v(E/F).
+\end{equation}
+This sign formula holds for every $E/\mathbb Q$.
+If $E(\mathbb Q)[2]=0$ and \eqref{eq:imag-test} holds when required,
+then $g_2(L)$ is one with density $D_E$ and zero with density $1-D_E$.
+In particular $g(L)\le1$ with density one. If the Tate--Shafarevich
+group of $E/L$ is finite for a density-one set of quartics, the two
+rows of Theorem~\ref{thm:dihedral} occur with densities $1-D_E$ and
+$D_E$, respectively. In particular $R_{L/F}(1)=0$ with density $D_E$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $F$ is imaginary. Then complex conjugation is
+a reflection outside the Klein four group $\operatorname{Gal}(M/F)$.
+Its conjugates generate the other Klein four group $J$, so $U=M^J$
+is a real quadratic field. For either character $\eta$ of $J$ that
+is nontrivial on the center of $D_4$, one has
+\[
+ V=\operatorname{Ind}_{J}^{D_4}\eta
+   =\operatorname{Ind}_{\operatorname{Gal}(M/F)}^{D_4}\chi .
+\]
+Indeed in both inductions the two conjugate characters are distinct.
+Thus the finite $L$-function of $B_\chi/F$ equals that of the
+quadratic twist $E_U^\eta/U$ by Artin formalism. The function
+is entire, and global induction of epsilon factors gives the same
+sign for both twists. For real $F$ one can use $B_\chi/F$ directly.
+
+By reciprocity $\prod_v\chi_v(-1)=1$. The global sign is therefore
+the product of $\chi_v(-1)w(E^{\chi_v}/F_v)$. At every good finite
+place the factor is one, even for ramified dyadic characters. This
+follows from the unramified twist formula and $w(\psi)^2=\psi(-1)$
+for quadratic $\psi$, since the good two-dimensional representation
+has positive real determinant on Frobenius. See
+\href{https://arxiv.org/abs/1009.5389}{T.~Dokchitser,
+\emph{Notes on the parity conjecture}}, Proposition 3.17 and
+Section 3.4. At a real place the two equally weighted characters
+give opposite factors. At a complex place the factor is $-1$.
+The local distributions in Lemma~\ref{lem:quad-count} now give mean
+sign zero for real $F$ and $-\prod_{v\mid 2N_E}b_v(E/F)$ for
+imaginary $F$. The sign is unchanged under conjugating $L/F$.
+Thus the density of sign $-1$ for fixed imaginary $F$ is
+$\tfrac12(1+\prod_{v\mid 2N_E}b_v(E/F))$.
+For each fixed $F$ the limiting weight among all fields is
+$\alpha_F/A$. These weights sum to one by the count in
+Lemma~\ref{lem:quad-count}, so truncating to finitely many $F$
+and then letting the truncation grow gives \eqref{eq:all-D4-density}.
+
+Lemmas~\ref{lem:imag-test} and~\ref{lem:quad-twists} give
+$(-1)^{g_2(L)}=w(B_\chi/F)$ and corank at most one with density
+one for each $F$. In particular for imaginary $F$ this computes
+$\delta_F(E)$ of \eqref{eq:weighted-disparity} as
+$-\prod_{v\mid 2N_E}b_v(E/F)$ in the unrestricted family. The same
+truncation proves the Selmer assertion for all fields. By quadratic
+descent $g(L)=\operatorname{rank} B_\chi(F)\le s_2(B_\chi/F)=g_2(L)$.
+
+Under finiteness over $L$, restriction on the Tate--Shafarevich
+group of $B_\chi/F$ has finite kernel, contained in
+$H^1(\operatorname{Gal}(L/F), B_\chi(L))$, which is finite by
+finite generation. Since $B_\chi$ becomes isomorphic to $E$ over
+$L$, every $p$-primary Selmer corank of $B_\chi/F$ equals $g(L)$.
+The assertions on point groups follow from
+Lemma~\ref{lem:quad-growth}.
+
+The argument of Theorem~\ref{thm:support} needs no finiteness over
+the normal closure here. For imaginary $F$ the two
+inductions above give $s_p(B_\chi/F)=s_p(E_U^\eta/U)$. Indeed
+restriction and norm identify both rational Bloch--Kato Selmer
+spaces with the multiplicity space of $V$ in $H^1_f(M,V_pE)$
+by Frobenius reciprocity. Both induced representations are defined
+over $\mathbb Q_p$, and restriction and corestriction preserve
+the finite local conditions. For one sufficiently large $p$ as in
+Theorem~\ref{thm:support}, Lemma~\ref{lem:tr-detection} over the
+real quadratic field now identifies positive increment with the
+claimed vanishing. By \eqref{eq:quad-parity} the positive order
+in the second row is odd. This argument uses only finiteness over
+$L$ at two and at that $p$, which may depend on $L$.
+\end{proof}
+
+\begin{corollary}[A strict bias for semistable curves]\label{cor:d4-bias}
+For semistable $E/\mathbb Q$ one has
+\[
+ D_E=\frac12+\frac{1}{2A}
+       \sum_{F\ {\rm imaginary\ quadratic}}\alpha_F
+              \prod_{v\mid N_E}\frac1{q_v+1}>\frac12 .
+\]
+Among fields with fixed imaginary quadratic subfield $F$ the
+corresponding density is
+$\frac12(1+\prod_{v\mid N_E}(q_v+1)^{-1})$.
+Both conclusions apply to the Selmer corank if $E(\mathbb Q)[2]=0$,
+and to rank growth and central vanishing under the additional
+finiteness hypothesis of Theorem~\ref{thm:d4-all}.
+\end{corollary}
+\begin{proof}
+At a place of multiplicative reduction the two unramified
+characters have mass one each and give opposite signs. For a
+ramified $\psi$ the normalized factor is $+1$. Indeed the special
+Weil--Deligne representation twisted by $\psi$ has no inertia
+invariants, so the monodromy correction is trivial. Its two Weil
+characters are $\psi$ times unramified characters whose product is
+positive on Frobenius, giving sign $w(\psi)^2=\psi(-1)$.
+
+The ramified mass is $2/q_v$. At odd residue characteristic there
+are two ramified characters of conductor exponent one. For a dyadic
+place write $q=q_v$, $e=v(2)$ in normalized valuation. For $a\ge1$
+the number of characters of conductor exponent at most $a$ equals
+twice the number of solutions of $x^2=1$ in
+$(\mathcal O_v/\mathfrak p_v^a)^\times$, by the uniformizer factor
+and finite group duality. For $a\le 2e$ the solutions are
+$x\equiv1\bmod\mathfrak p_v^{\lceil a/2\rceil}$. For $a=2e+1$
+they are $x\equiv\pm1\bmod\mathfrak p_v^{e+1}$. Both descriptions
+follow by factoring $x^2-1$, and all characters are counted by
+$2e+1$ by Hensel's lemma. The ramified mass is consequently
+\[
+  \sum_{j=1}^e 2(q^j-q^{j-1})q^{-2j}
+       + 2q^e q^{-2e-1}=\frac2q .
+\]
+Hence $b_v=(2/q_v)/(2+2/q_v)=1/(q_v+1)$ at every bad prime.
+At every good prime $b_v=1$. Each term in the correction to
+one half is strictly positive.
+\end{proof}
+
+\begin{remark}[Quadratic twists of semistable curves]
+The strict inequality persists for $E=E_0^\tau$ with $E_0/\mathbb Q$
+semistable and $\tau$ a rational quadratic character. In the formula
+of Corollary~\ref{cor:d4-bias} replace the product by
+\[
+           \prod_{v\mid N_{E_0}}
+           \left(1-\frac{q_v^{\,1-a_v(\tau_v)}}{q_v+1}\right)>0,
+\]
+where $\tau_v$ is pulled back by the local norm from $F_v$.
+Indeed, at the multiplicative places of $E_0$, the two choices
+with $\tau_v\psi$ unramified have equal mass
+$q_v^{-a_v(\tau_v)}$ and cancel. All remaining choices contribute
+the sign $\tau_v(-1)$, as does every choice at good places of $E_0$.
+For each rational prime the product of these signs over $v$ above
+it is $+1$ because the local degrees sum to two. The hypotheses
+on $E[2]$ and \eqref{eq:imag-test} are preserved by twisting,
+since for a twist parameter $t$ the roots become $tr$ and their
+derivatives become $t^2f'(r)$.
+\end{remark}
+
+For $E=X_0(11)$ from Corollary~\ref{cor:eleven-inert} the three
+splitting types at $11$ give the following densities for $g_2(L)=1$.
+Here $F$ is fixed and imaginary, the local characters are unrestricted
+and there is no finiteness assumption.
+\[
+\begin{array}{ccc}
+\toprule
+ F&\text{behavior of }11 & \text{density given }F\\
+\midrule
+ \mathbb Q(\sqrt{-2})&\text{split}&145/288\\
+ \mathbb Q(\sqrt{-11})&\text{ramified}&13/24\\
+ \mathbb Q(i)&\text{inert}&123/244\\
+\bottomrule
+\end{array}
+\]
+The sign calculation records odd analytic order. The vanishing
+criterion does not distinguish a simple zero from higher odd order.

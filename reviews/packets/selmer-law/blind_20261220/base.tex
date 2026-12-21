@@ -1,0 +1,70 @@
+\subsection{Removing the divisibility assumption}\label{sec:remove}
+
+The next observation allows arbitrary finite elementary divisors
+at the base. For $P_T$ as above call a basis change admissible if
+it is the identity modulo the variables. It acts on matrices by
+$M\mapsto V^\dagger M V$. This is a paired basis change with $V$ in degree one
+and $(V^\dagger)^{-1}$ in degree two. Such a $V$ lifts to $1+\Mat_d(I_{H_T})$ over the
+integral group ring by lifting the entries of $V-1$ to the
+augmentation ideal. These lifts are invertible by locality.
+
+\begin{lemma}\label{lem:general}
+Without assuming (1.1), the conclusion of Lemma \ref{lem:mixed}
+holds with $M_T$ on the left of (3.1) replaced by
+$V^\dagger M_T V-D$ for an admissible $V$. At each prefix with
+its choice of $V$ the next prime can be chosen from a set of
+positive density as before, and the new basis change extends
+the old one.
+\end{lemma}
+\begin{proof}
+Extend the old basis change independently of $\eps$. In the
+notation of the proof of Lemma \ref{lem:mixed} the old
+differential over $R$ now equals $D$. The new one is
+$D+\eps B'$ with $B'$ Hermitian. For coordinate $i$ put $c_i=b$
+on the zero block and $c_i=\min(b,a_\nu)$ on the $\nu$th finite
+block. Put $R_i=R/p^{c_i}R$ and $m_{ih}=\min(c_i,c_h)$.
+
+The $i$th basis vector is a cycle over $R_i$, reducing to the
+specified residual basis vector. Take its cocycle $x_i$ with
+coefficients $W_i=W\otimes_R R_i$ as before. For each pair
+reduce both cocycles to $R/p^{m_{ih}}R$. At this precision
+the connecting pairing on them is $B'_{hi}$ in the convention
+of Section \ref{sec:coherent}. Indeed lifting the first basis
+vector gives differential $\eps B'e_i$, and pairing its class
+modulo the image of $D$ with the second vector is well-defined
+since that vector is also a cycle. This calculation requires no
+freeness of the old cohomology. The coefficient sequence splits
+on the cochain terms as modules, and the comparison in Lemma
+\ref{lem:models} identifies its connecting map with the one on
+the free representative.
+
+Apply (3.3)--(3.5) at the indicated pairwise precisions in one
+common finite quotient, using the same marking at all precisions.
+The joint map from $U_0$ to $\bigoplus_i W_i$ is onto. The image
+is an $R$-submodule by inertia as before, the residual classes
+are independent, and Nakayama applies to the direct sum. For
+a commutator supported on $i,h$, the two coordinates can be
+chosen arbitrarily at the common lower precision and lifted.
+Thus all desired Hermitian translations are available
+simultaneously modulo $p^{m_{ih}}$ entrywise. The scalar
+identifications for (3.5) are the reductions of one identification
+at precision $b$, by compatibility of the Kummer maps and local
+reciprocity. This proves that $B'$ can be made to agree with
+the target $B$ of (3.2) at the pairwise precisions.
+
+It remains to remove the error $E'=B-B'$ over $R$ itself.
+The $ih$ entry lies in $p^{m_{ih}}R$. Write
+$E'=Y+Y^\dagger$ where row $i$ of $Y$ is divisible by
+$p^{c_i}$. For a pair of unequal indices assign the entire
+entry to the row of smaller $c_i$ and use the adjoint for
+the reverse position, breaking ties arbitrarily. Split each
+diagonal entry in half. By the block form of $D$ this gives
+$Y=DC$ for some $C$. Since $D^\dagger=-D$,
+\[
+ (1+\eps C)^\dagger(D+\eps B')(1+\eps C)
+       =D+\eps(B'+DC-C^\dagger D)=D+\eps B .
+\]
+Lift $C$ from the truncated old ring to $P_T$ and compose the
+basis changes. This leaves the old terms untouched and proves
+the induction.
+\end{proof}

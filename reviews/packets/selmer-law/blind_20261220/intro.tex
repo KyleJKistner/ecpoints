@@ -1,0 +1,85 @@
+\section{The distribution and its scope}
+\label{sec:intro}
+Fix an elliptic curve $E/\Q$ of conductor $N$ and an odd prime $p$.
+Throughout suppose
+\begin{enumerate}[label={\rm(H\arabic*)},leftmargin=3em]
+\item the image on $E[p]$ is $\GL_2(\Fp)$,
+\item $E$ has good ordinary reduction at $p$ and $p\nmid\#E(\Fp)$,
+\item $E(\Q_v)[p]=0$ at each $v\mid N$.
+\end{enumerate}
+Write
+\[
+ \cP=\{\ell\nmid pN:\ \ell\equiv1\bmod p,\quad p\nmid\#E(\F_\ell)\},
+ \qquad \cP_n=\{\ell\in\cP:\ \ell\equiv1\bmod p^n\}.
+\]
+For a nontrivial finite abelian $p$-group $G$ of exponent $p^n$,
+our family consists of fields $F/\Q$ with Galois group $G$ and
+all ramified primes in $\cP$. We use conductor ordering and mark
+each field by a uniformly chosen isomorphism $\Gal(F/\Q)\simeq G$.
+Every field gets the same number of markings. For elementary abelian
+$G$ this agrees with discriminant ordering since every nontrivial
+inertia group then has order $p$.
+
+This restriction on \emph{every} ramified prime gives zero density
+inside the family allowing all tame conductor primes. Every density
+here is relative to the restricted family. We do not resolve the
+rank distribution for unrestricted cyclic fields.
+
+Put
+\[
+ \X_L=\Sel_{p^\infty}(E/L)^\vee,\qquad
+ d=\dim_{\Fp}\Sel_p(E/\Q),\qquad
+ \rho=\rk_{\Zp}\X_\Q .
+\]
+The superscript $\vee$ denotes Pontryagin duality. Since $E(\Q)[p]=0$,
+$d$ is the minimal number of generators of $\X_\Q$. Its finite
+elementary divisors occur in pairs by Cassels--Tate duality modulo
+divisible subgroups. Fix an alternating matrix
+\[
+ D=0_\rho\ \oplus\ \bigoplus_\nu
+    p^{a_\nu}\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad a_\nu\ge1,\qquad \coker D\simeq\X_\Q.
+\]
+For a first version of the arithmetic argument we will use
+\[
+                        D\equiv0\pmod {p^n}.                  \tag{1.1}
+\]
+This holds automatically for elementary abelian groups, regardless
+of the base $\Sha$. It holds for every $n$ if $\Sha(E/\Q)[p]=0$.
+Section \ref{sec:remove} removes (1.1) entirely. The case $d=0$
+uses empty matrices.
+
+Let $\Lambda_G=\Zp[G]$, let $I_G$ be its augmentation ideal,
+and let $*$ send $g$ to $g^{-1}$. Put $M^\dagger=(M^*)^t$ and
+\[
+     \mathcal K_G=\{U\in\Mat_d(I_G):U^\dagger=-U\}.
+\]
+Choose $U$ with Haar probability measure on this compact additive
+group and set $M=D+U$.
+
+\begin{theorem}[Joint Selmer law]\label{thm:main}
+Under \textup{(H1)--(H3)}, as the conductor
+bound tends to infinity,
+\[
+  \left(\X_{F^H}\right)_{H\le G}
+     \quad\Longrightarrow\quad
+  \left(\coker_{\Zp[G/H]}\big(M\bmod H\big)\right)_{H\le G}.
+                                                               \tag{1.2}
+\]
+Here $M\bmod H$ means projection to the group ring of $G/H$.
+The convergence is in total variation on tuples of isomorphism
+classes of modules with the indicated actions. In particular, with
+limiting probability one the Selmer corank and Mordell--Weil rank
+remain unchanged in every subfield.
+
+If $\Sha(E/\Q)[p^\infty]$ is finite, then all
+$\Sha(E/F^H)[p^\infty]$ are finite with probability tending to one.
+Their joint limiting law is that of the Pontryagin duals of the
+torsion submodules on the right of (1.2).
+\end{theorem}
+
+We construct coherent choices of matrices before taking quotients.
+Uniformity after averaging over basis changes trivial at
+augmentation gives the intrinsic law (1.2). There
+is no claim that every choice of bases gives the same matrix law.
+

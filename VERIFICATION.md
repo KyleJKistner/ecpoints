@@ -14,7 +14,7 @@ Andrew Sutherland's [independent export checks](https://math.mit.edu/~drew/opena
 
 ## What would invalidate the main deduction?
 
-The [same-degree rank argument](SYNTHESIS.md) and the abelian distribution law depend on different proofs. The [audit](AUDIT.md) details the arithmetic inputs and a shorter denominator argument for all five examples. A successful replay of the Selmer matrix project would leave the following three issues open.
+The [same-degree rank argument](SYNTHESIS.md) and the abelian distribution law depend on different proofs. The [audit](AUDIT.md) details the arithmetic inputs and a shorter denominator argument for all five examples. The successful Selmer replay leaves the following three issues open.
 
 | Input to the rank argument | What needs to hold | Effect if it fails |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ An earlier local model also forced the degree-two positive cochains to vanish. T
 
 ## Checking the restored packages
 
-Run these commands from the repository root. Use Python 3.10 or newer and Git. The nine paper scripts were tested with Python 3.15.2 and SymPy 1.14.0. Two of them import SymPy.
+Run these commands from the repository root. Use Python 3.10 or newer and Git. The twelve paper scripts were tested with Python 3.15.2 and SymPy 1.14.0. Two of them import SymPy.
 
 ```sh
 python3 tools/verify_sources.py
@@ -87,7 +87,7 @@ python3 tools/check_papers.py
 | Check | What was verified |
 | --- | --- |
 | [Source integrity](tools/verify_sources.py) | Compares the preserved files with their recorded SHA-256 digests and sizes, verifies ZIP integrity and checks each expanded file byte for byte. It also verifies the Git bundle in a temporary bare repository. The digests identify the imported bytes. The original catalog supplied names and sizes. |
-| [Paper calculations](tools/check_papers.py) | All nine scripts matched the submitted transcripts byte for byte. The three collections passed all 81 entries in their checksum manifests. The local sign calculation included 8,688 residue cases. These tests do not establish the local sign classification or the global asymptotics. |
+| [Paper calculations](tools/check_papers.py) | Twelve scripts matched their transcripts byte for byte. The original nine span the cubic-rank, rank-distribution and all-degrees packages, with all 81 entries in their checksum manifests verified. Three more reproduce the [nonabelian checks](papers/nonabelian/Checks/), including the failing three-leaf example. Those counts use the proposed formula and cannot independently validate it. The local sign calculation included 8,688 residue cases. These tests do not establish the local sign classification or the global asymptotics. |
 | [Selmer package](formalization/selmer/audit.py) | Both package audits passed. The new package checked 509 manifest entries, 2,310 split-chain states and 1,245 point comparisons. Reversing the sign above level one was detected in all 816 cases with nonzero shift. The earlier package checked 481 manifest entries. |
 | [Source provenance](originals/README.md) | The Git bundle at `85dfba1c9f662a4c62f2548737a81678d5f55d66` and the point-model archive agree on all 510 files. The subtree at `formalization/selmer` is `6b6ae551aadfcc9bfe44a87c30a24c11d0a5751a`. |
 
@@ -95,7 +95,9 @@ For a fresh proof check, follow the [Lean instructions](formalization/selmer/lea
 
 ## Reading the replay record
 
-The [point-model report](reviews/Selmer_Point_Model.md) records **433 modules plus the import root**, 22 more than the previous version. It reports 12,354 safe declarations replayed and 7,977 theorem declarations including generated helpers. The 14,641 skipped declarations are reported as unsafe or partial, with no theorem skipped. These figures come from the report. The ZIP and bundle now agree byte for byte on the working files. Checking the transcript in Python does not execute the Lean kernel.
+A fresh Lean 4.19.0 run on Apple Silicon checked **433 modules plus the import root**. All 448 tracked files under [lean](formalization/selmer/lean/) matched the replay workspace byte for byte. Lean commit `6caaee842e94` and Mathlib revision `c44e0c8ee63ca166450922a373c7409c5d26b00b` reproduced the [point-model report](reviews/Selmer_Point_Model.md). The kernel accepted 12,354 safe declarations including 7,977 theorem entries with generated helpers. It skipped 14,633 unsafe and eight partial declarations, with no skipped theorem. All 29 selected dependency checks passed. The only reported axioms were `propext`, `Quot.sound` and `Classical.choice`.
+
+Concatenating `CHECKS.txt` and `DEPENDENCIES.txt` reproduces the fresh log except for the platform in the first line. The remainder has SHA-256 `344ec0f9fbdb98aba14e8f04f1696bfeeb24fe87fb8afba4f180da3c4a48502e`. The [skipped list](formalization/selmer/lean/SKIPPED.txt) matched exactly. The Python audit separately checks transcripts and finite calculations. Run the Lean scripts to repeat the kernel check.
 
 In `FrameNormSigned.lean`, `Selmer.SwitchRing.Frame.Arithmetic.norm_family` constructs two division sequences and derives the comparison of their translates at every level. The previous statement took these comparisons as inputs. The new point action is abstract. The matrix still depends on `ComputedSite` witnesses **for the same constructed frame**, local cup-product injectivity at every site and compact cup-product injectivity. An implication with these premises does not establish that any given curve supplies them. The separate construction in `LinePoissonExistence.lean` supplies the model law. The arithmetic prime-count approximation remains open in this formalization.
 
@@ -115,5 +117,5 @@ The documented reproduction procedure starts in the extracted proof-risk package
 
 - Instantiate the global representation, cyclotomic quotient, actual local models, scalar invariants and duality for the curves and primes claimed. The supplement reports no nondegenerate elliptic-curve example instantiating the entire package.
 - Check the top-degree and support comparisons, the supply of successful pairs of primes and the required uniform estimates. The residual dichotomy has a separate quotient-line argument.
-- In [Cubic Growth](text/cubic/Cubic_Growth.txt) §9, `Transfer.lean` checks a characteristic-three injection and dimension bound. Its inputs include two automorphisms with the required relations and zero joint invariants. The field counts, cohomological identifications and rank statements remain outside that proof.
+- In [Cubic Growth](text/cubic/Cubic_Growth.txt) §9, a separate fresh run of [Transfer.lean](papers/cubic-growth/Transfer.lean) with Lean 4.19.0 and warnings treated as errors reproduced all five axiom reports. It checks a characteristic-three injection and dimension bound. Its inputs include two automorphisms with the required relations and zero joint invariants. The field counts, cohomological identifications and rank statements remain outside that proof.
 - The [nonabelian dossier](text/extensions/Nonabelian_Dossier.txt) has its own finite-level duality argument. Its checks of finite tables, kernel dimensions and lifting formulas do not constitute a Lean verification of that argument or an enumeration of the relevant fields.

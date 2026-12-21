@@ -1,0 +1,152 @@
+\section{The integral change in a quadratic step}\label{sec:integral}
+
+Fix a number field $K$ and an elliptic curve $E/K$ with
+$E(K)[2]=0$. Let $L/K$ be quadratic, with character $\chi$
+and nontrivial automorphism $\sigma$. We identify $E^\chi_L$
+with $E_L$ by a twisting isomorphism. For an elliptic curve
+$A$ over a number field $J$ write
+\begin{align*}
+ S(A/J)&=\Sel_{2^\infty}(A/J),&
+ \selt(A/J)&=\operatorname{corank}_{\Z_2}S(A/J),\\
+ B(A/J)&=\Sha(A/J)[2^\infty]_{\red},&
+ h(A/J)&=\log_2\#B(A/J).
+\end{align*}
+The subscript $\red$ means quotient by the maximal divisible subgroup.
+The Kummer sequence gives $S(A/J)_{\red}\simeq B(A/J)$ because its
+Mordell--Weil kernel is divisible and hence splits as an abstract
+abelian group. In particular $B(A/J)$ is finite without a finiteness
+hypothesis on $\Sha$. For $w\mid v$ put
+\[
+ \delta_v=\dim_{\F_2} E(K_v)/\Nm_{L_w/K_v}E(L_w),\qquad
+ b=\sum_v\delta_v.
+\]
+Include archimedean and dyadic places. For a finite abelian $2$-group
+$U=\bigoplus_i\Z/2^{e_i}$ with $e_i\ge1$, write
+$U^\uparrow=\bigoplus_i\Z/2^{e_i+1}$ and $d(U)=\dim_{\F_2}U[2]$.
+Superscripts $(+)$ and $(-)$ specify the action of $\sigma$ by $+1$
+and $-1$, respectively.
+
+\begin{theorem}\label{thm:step}
+Order all quadratic $L/K$ by the absolute norm of their relative
+discriminant. With probability tending to one the following hold
+simultaneously. Set $B_+=B(E/K)$, $B_-=B(E^\chi/K)$ and
+$s_+=\selt(E/K)$, $s_-=\selt(E^\chi/K)$. Then
+\begin{align*}
+ E(L)&=E(K)^{(+)}\oplus E^\chi(K)^{(-)},\\
+ \dim_{\F_2}\Sel_2(E/L)&=b,\qquad \selt(E/L)=s_++s_-,\\
+ B(E/L)&\simeq (B_+^\uparrow)^{(+)}
+       \oplus (B_-^\uparrow)^{(-)}\oplus\F_2^{\,m},\\
+ m&=b-s_+-s_- -d(B_+)-d(B_-).
+\end{align*}
+The last finite summand has trivial action. The same decomposition
+for $S(E/L)$ adds $(\Q_2/\Z_2)^{s_+}$ with positive action and
+$(\Q_2/\Z_2)^{s_-}$ with negative action. In particular
+\begin{equation}\label{eq:h}
+ h(E/L)=b-\selt(E/L)+h(E/K)+h(E^\chi/K).
+\end{equation}
+The corank identity holds for every $L$. All conclusions hold whenever
+$C=\Sel_2(E/K)\cap\Sel_2(E^\chi/K)=0$, with the intersection taken
+in $H^1(K,E[2])$ via the canonical identification on $2$-torsion.
+\end{theorem}
+
+\begin{proof}
+\emph{The common classes disappear.}
+Put $V=E[2]$, $D=K(V)$. The image of $\Gal(D/K)$ in
+$\GL_2(\F_2)=S_3$ is transitive on the three nonzero vectors, hence
+is $C_3$ or $S_3$. In particular $E(L)[2]=0$.
+The normal subgroup of order three has odd order and no invariants
+on $V$, giving $H^1(\Gal(D/K),V)=0$. Thus any nonzero class
+$c\in\Sel_2(E/K)$ restricts to a nonzero homomorphism on $G_D$.
+The cocycle and the action factor through a finite Galois group.
+Chebotarev gives a positive-density set of good odd primes of $K$
+split completely in $D$ where $c$ has nonzero localization. Indeed
+choose a Frobenius class acting trivially on $V$ with nonzero cocycle
+value. Conjugation preserves nonvanishing.
+
+At every place, the intersection of the two local Kummer images
+is the Kummer image of the norm subgroup by Kramer's Proposition~7,
+as in \href{https://arxiv.org/pdf/2011.04374}{Morgan--Paterson,
+Lemma 4.3}. At an odd good ramified prime, reduction of a norm is
+twice a residue point, and the formal group is uniquely $2$-divisible.
+Thus this intersection vanishes and
+$\delta_v=\dim_{\F_2}E(k_v)[2]$ for residue field $k_v$.
+At an odd good unramified prime the index is zero by surjectivity
+of the residue norm and $2$-divisibility on the formal group.
+
+For any finite set of odd primes, ramification is asymptotically
+independent with probabilities $1/(\#k_v+1)$ by
+\href{https://arxiv.org/pdf/0811.3774}{Wood, Theorem 1.6 and
+Corollary 1.9}. Quadratic conductor equals relative discriminant,
+and weak approximation realizes every finite tuple of local square
+classes. At an odd place two unramified characters have weight one
+each and two ramified characters have weight $1/\#k_v$ each.
+The reciprocal norms in the detecting set for $c$ have divergent
+sum. Taking the discriminant limit for finite subsets, then enlarging
+the subsets, shows that $c$ survives in $C$ with probability tending
+to zero. A finite union suffices.
+
+\emph{The first layer.}
+Assume $C=0$. Here are the details extending
+\href{https://arxiv.org/pdf/2011.04374}{Morgan--Paterson,
+Lemmas 4.2--4.6 and Corollary 4.8} to this base field.
+Let $\mathcal F_v$ be the inverse image under local restriction
+of the Kummer condition over $L_w$. Its orthogonal complement for
+local Tate duality is the corestriction of that condition, hence
+the common condition $\mathcal C_v$ above. Indeed restriction and
+corestriction are adjoint and the Kummer condition is self-dual.
+The base Kummer condition lies between $\mathcal C_v$ and
+$\mathcal F_v$, with successive codimensions $\delta_v$.
+The Greenberg--Wiles formula, compared with the self-dual base
+condition, gives
+$\dim\Sel_{\mathcal F}(K,V)-\dim C=b$.
+Inflation--restriction identifies $\Sel_{\mathcal F}(K,V)$ with
+$\Sel_2(E/L)^{\langle\sigma\rangle}$ since $V^{G_L}=0$.
+Corestriction of $\Sel_2(E/L)$ lands in $C=0$, so $1+\sigma$
+vanishes there. Hence the whole group is invariant of dimension $b$.
+
+\emph{Integral points and Selmer groups.}
+The sum of restrictions on the two base $2$-Selmer groups is
+injective by $C=0$ and injectivity of restriction on $H^1(K,V)$.
+By Kummer this also holds on points modulo two. The sum map
+$E(K)\oplus E^\chi(K)\to E(L)$ is injective since the two images
+intersect in $E(L)[2]=0$. Its cokernel is killed by two by the
+sum and difference of conjugates. If $2P$ belongs to the image,
+injectivity modulo two expresses $2P$ as twice a point in the image.
+Therefore $P$ lies in the image.
+
+Put $A=S(E/K)\oplus S(E^\chi/K)$ and $S_L=S(E/L)$.
+Let $g:A\to S_L$ sum restrictions and $f:S_L\to A$ collect
+corestrictions using the same twisting identification. On these
+groups
+\[
+ g_\pm f_\pm=1\pm\sigma,\qquad gf=[2],\qquad fg=[2],
+\]
+by the two trace formulas and cancellation of the mixed terms.
+This gives corank additivity without assuming $C=0$. Since rational
+$2$-torsion vanishes, $S[2]$ identifies with $\Sel_2$ for all three
+groups. Thus $g$ is injective on $A[2]$, hence on $A$. It maps
+$A_{\divi}$ onto $(S_L)_{\divi}$ by $gf=[2]$ and divisibility,
+so $g_{\red}$ is injective as well.
+
+The reduced Cassels--Tate pairings are perfect. With the product
+pairing on the source, $f_{\red}$ is adjoint to $g_{\red}$ by
+\href{https://arxiv.org/pdf/2206.13403}{Morgan--Smith, Example 4.6
+and Corollary 4.9} applied to each factor, using that the twisting
+isomorphism preserves the canonical polarization. Thus $f_{\red}$
+is surjective. Also $f((S_L)_{\divi})=A_{\divi}$ by $fg=[2]$.
+Consequently $f$ is surjective and $2S_L=g(A)$.
+
+Choose a finite complement to the divisible subgroup in each factor
+of $A$. For a cyclic generator $x$ of order $2^e$ of either
+complement, choose $y\in S_L$ with $2y=g(x)$. Then $y$ has order
+$2^{e+1}$ and $f(y)=x$ by injectivity of $g$. The formula
+$g_\mp f_\mp=1\mp\sigma$ gives $\sigma y=\pm y$ with the sign of
+the chosen factor. These cyclic groups and $g(A_{\divi})$ sum
+directly since their order-two subgroups are independent by
+injectivity of $g$ and a nonzero kernel would contain an element
+of order two. Their sum $U$ satisfies $2U=2S_L$, so a vector-space
+complement of $U[2]$ in $S_L[2]$ completes the direct sum. It has
+trivial action by the first-layer calculation. Counting the
+order-two dimensions gives $m$ and taking orders after reduction
+gives \eqref{eq:h}.
+\end{proof}

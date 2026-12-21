@@ -1,0 +1,167 @@
+\vspace*{.6em}
+{\color{accent}\sffamily\bfseries RESEARCH DRAFT \quad / \quad RANK BSD}\par
+\vspace{.75em}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+The rank conjecture after nonabelian\\
+base change for almost all rational\\
+quadratic twists\par}
+\vspace{1em}
+
+\noindent Let $E/\mathbb Q$ be an elliptic curve. For which number fields
+$L$ can one compare the rank of $E^d(L)$ with the exact order of the
+complex $L$-function for almost all rational quadratic twists $d$?
+We give a construction with unbounded field degree. The first new
+factor is an irreducible Artin twist of degree sixteen as an
+$L$-function. We obtain simultaneous central nonvanishing for products
+of the underlying Artin representations, of unbounded dimension.
+
+\subsection*{A first example}
+Take $E\colon y^2+y=x^3$, of conductor $27$. We construct infinitely
+many totally real nonnormal fields $U$ of degree nine for which,
+as nonzero squarefree integers $d$ are ordered by $|d|$,
+\[
+              \boxed{\quad E^d(U)=E^d(\mathbb Q)
+                            \quad\text{with density one.}\quad}
+\]
+This equality of point groups uses no finiteness hypothesis.
+Assuming Tate--Shafarevich finiteness as specified below, the
+additional degree-sixteen factor is nonzero at $s=1$ for a
+density-one set of $d$. Under the same assumption one obtains
+\[
+      \operatorname{ord}_{s=1}L(E^d/U,s)
+          =\operatorname{rank}E^d(U)
+          =\operatorname{rank}E^d(\mathbb Q)
+\]
+with density one. We also construct totally real fields of degree
+$36^k$ on which the two ranks are both $4^k/2$ for almost all
+$d$, for every fixed $k\ge1$. These ranks come from the
+multiquadratic subfield. The proof concerns the absence of further
+zeros in the nonabelian factors.
+
+\subsection*{What the comparison uses}
+Smith's Selmer distribution and the parity theorem of Green and
+Maistret give the arithmetic assertion. For the analytic assertion
+we apply Wan's published rank-zero converse over an odd-degree
+totally real field. A quadratic twist reverses the sign over
+$\mathbb Q$ while fixing the particular higher-dimensional
+representation we want to test. This avoids a rank-one converse
+over the larger field. Over $\mathbb Q$ the ranks that occur
+on the density-one set are zero and one, where published converse
+theorems suffice.
+\clearpage
+
+\section{Main statements}\label{sec:affinemain}
+
+Let $r(A/F)=\operatorname{rank}A(F)$ and let $s_p(A/F)$ denote
+the $\mathbb Z_p$-corank of the $p^\infty$-Selmer group.
+Write $a(E/F)=\operatorname{ord}_{s=1}L(E/F,s)$ for analytic rank.
+Quadratic characters, squareclasses and twists will be identified.
+In particular $d\lambda$ as a twist parameter means the squarefree
+representative of the product of the corresponding squareclasses.
+
+Let $G=\mathbb F_3^2\rtimes Q_8$ be the affine group described in
+Section~2, with $Q_8$ the quaternion group of order eight. Fix
+$k\ge1$ linearly disjoint totally real Galois fields $M_i$ with
+this group, and put
+\[
+ U_i=M_i^{Q_8},\qquad
+ B_i=M_i^{\,\mathbb F_3^2\rtimes\{\pm1\}},\qquad
+ M=\prod_i M_i,\quad U=\prod_i U_i,\quad B=\prod_i B_i ,
+\]
+where products of fields mean composita. Then $B_i$ is biquadratic.
+Take any finite multiquadratic extension $P/\mathbb Q$ disjoint from
+$M$, including $P=\mathbb Q$. Define $C=BP$ and $L=UC$.
+The fields $U,C$ are linearly disjoint since $C$ has $2$-power
+degree and is Galois, and $[U:\mathbb Q]=9^k$.
+
+\begin{theorem}[Point groups and analytic rank]\label{thm:affine}
+Let the Galois image on $E[2]$ be $S_3$. Suppose $M$ is linearly
+disjoint from $\mathbb Q(E[2])$ and unramified at the bad primes
+of $E$. Write $\rho_i$ for the eight-dimensional augmentation
+representation of the degree-nine action of the $i$th copy of $G$.
+Put $\rho_I=\bigotimes_{i\in I}\rho_i$ for subsets of
+$\{1,\ldots,k\}$, with empty product $\mathbf 1$.
+\begin{enumerate}
+\item For almost all $d$, simultaneously for every intermediate
+field $\mathbb Q\subseteq H\subseteq L$, one has
+\[
+                     E^d(H)=E^d(H\cap C).
+\]
+The $2^\infty$-Selmer coranks are also equal. These assertions
+are unconditional.
+
+\item For the remaining parts, suppose that for each $i$ there is
+a quadratic character $\eta_i$ of $B_i/\mathbb Q$ with
+\begin{equation}\label{eq:flip}
+              w(E^{d\eta_i}/\mathbb Q)=-w(E^d/\mathbb Q)
+                       \quad\text{for every }d.
+\end{equation}
+Assume finiteness of the Tate--Shafarevich group of $E^d/L$
+for almost all $d$. Then for almost all $d$, simultaneously for
+every nonempty $I$ and every character $\lambda$ of $C/\mathbb Q$,
+\[
+                       L(E^{d\lambda},\rho_I,1)\ne0 .
+\]
+All these $L$-functions are entire with the primitive local factors.
+Consequently $a(E^d/H)=a(E^d/(H\cap C))$ for every such $H$
+simultaneously, on a set of density one.
+
+\item Under the hypotheses of part (2), for almost all $d$,
+simultaneously for every such $H$,
+\begin{equation}\label{eq:allfields}
+  a(E^d/H)=r(E^d/H)=
+  \sum_{\lambda\in\widehat{\operatorname{Gal}((H\cap C)/\mathbb Q)}}
+                 \frac{1-w(E^{d\lambda}/\mathbb Q)}2 .
+\end{equation}
+In particular $a(E^d/L)=r(E^d/L)=[C:\mathbb Q]/2$ with
+density one. The arithmetic ranks over $L$ converge in all
+moments to this constant.
+\end{enumerate}
+\end{theorem}
+
+The same conclusions hold in order of absolute quadratic discriminant.
+All fields in the theorem are fixed before the twist bound goes
+to infinity. The exceptional sets may depend on them. With $P$
+trivial the first values for $L$ are
+\[
+\begin{array}{rrrr}
+\toprule
+ k&[U:\mathbb Q]&[L:\mathbb Q]&\text{generic rank over } L\\
+\midrule
+1&9&36&2\\
+2&81&1296&8\\
+3&729&46656&32\\
+\bottomrule
+\end{array}
+\]
+The formula for $H=U$ says the rank is inherited from $\mathbb Q$.
+For a fixed $E$ the hypotheses on the $M_i$ concern a finite
+set of primes. Theorem~\ref{thm:abundance} below includes a
+positive lower density of curves in height order for which fields
+can be chosen to give \eqref{eq:flip} for all twists.
+For any fixed $\varepsilon>0$, Corollary~\ref{cor:two-primes}
+gives almost every curve in height order a choice of fields
+for which the comparison applies on a set of twists of lower
+density at least $1-\varepsilon$, subject to the same finiteness
+assumption.
+
+\subsection*{Why the twist is needed}
+
+When $r(E^d/\mathbb Q)>0$, the total central value over $U$
+already vanishes for a reason unrelated to $\rho_I$. A rank-zero
+test on the whole field then says nothing about this factor.
+For $i\in I$, $\rho_I\otimes\eta_i\simeq\rho_I$. Thus it suffices
+to exhibit rank zero on either of two twists of the whole curve
+over an appropriate field. The sign reversal and the simultaneous
+Selmer calculation supply that twist for almost every $d$.
+
+\subsection*{Inputs and logical scope}
+
+The December 19, 2026 preprint on
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex}{finiteness of Tate--Shafarevich groups over number fields}
+would supply the finiteness hypothesis in parts (2) and (3).
+We keep that hypothesis explicit. The separate December 19 preprint on
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}{rank equality for elliptic curves over $\mathbb Q$}
+is relevant only to the arbitrary-rank conclusion of
+Proposition~\ref{prop:pointwise-aff}, where rational twists of
+rank at least two may contribute.

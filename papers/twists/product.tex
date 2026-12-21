@@ -1,0 +1,344 @@
+\section{The sharp Euler product on geometric progressions}
+
+Write $N$ for the conductor of $E/\mathbb Q$, $r$ for its rational rank,
+and $c_r=L^{(r)}(E,1)/r!$. Define $a_p$ by the Euler polynomial
+$1-a_p X+\mathbf{1}_{p\nmid N}pX^2$.
+Include the nonsingular points of a minimal model at bad primes, so
+\[
+ P_E(x)=\prod_{p\le x}\frac{\#E_{\rm ns}(\mathbb F_p)}p,\qquad
+ C_E=\frac{\sqrt{2}\,e^{r\gamma_{\rm Eu}}}{c_r},\qquad
+ D_E(t)=t\log\frac{P_E(e^t)}{C_Et^r},
+\]
+where $\gamma_{\rm Eu}$ is Euler's constant. For good primes alone divide
+$C_E$ by $\prod_{p\mid N}(1-a_p/p)$. Assume the rank identity and the
+Riemann hypothesis for $L(E,s)$ from the December release.
+Sheth (\href{https://arxiv.org/abs/2312.05236}{arXiv:2312.05236}, Theorems A and B) obtains the product asymptotic
+off a set of finite logarithmic measure. That conclusion alone allows
+every point of a prescribed geometric sequence to be exceptional.
+
+\begin{theorem}
+Outside a single set of bases $b>1$ of Hausdorff dimension zero, the
+following hold for every $E/\mathbb Q$.
+\[
+ P_E(b^n)=C_E(n\log b)^r
+ \left(1+O_{E,b}\left(\frac{(\log n)^2}{n}\right)\right).
+\]
+The empirical laws of $D_E(n\log b)$ for $1\le n\le H$ converge weakly
+and in every positive absolute moment as $H\to\infty$. They have the
+same limit as $D_E(t)$ with $t$ uniform on $[1,H]$. The limit is symmetric
+and unbounded in both directions, with variance
+$2\sum_{\gamma>0}m_\gamma^2/\gamma^2$, where $1+i\gamma$ ranges over the
+distinct upper-half-plane zeros and $m_\gamma$ denotes multiplicity.
+\end{theorem}
+
+\paragraph{The spectral expansion.}
+Until the Haar argument below, all sums over zeros count multiplicity.
+Use $R=2^k$, $k\ge1$, and a fixed real even smooth function $\chi$
+supported on $[-2,2]$ and equal to one on $[-1,1]$. Put
+\[
+ S_k(t)=\sum_{\gamma\ne0}
+ \big(\chi(\gamma/(2R))-\chi(\gamma/R)\big)
+ \frac{e^{i\gamma t}}{i\gamma},
+ \qquad F=S_0+\sum_{k\ge1}S_k ,
+\]
+where $S_0$ uses the multiplier $\chi(\gamma/2)$. On $R\le|\gamma|\le4R$
+there are $O_E(k)$ ordinates per unit interval (Sheth, Theorem 3.1).
+Consequently $\|S_k\|_\infty\ll_E k$ and on every unit interval $I$,
+\[
+ \int_I\big(|S_k|^2+R^{-2}|S'_k|^2\big)\,dt\ll_E k^2/R,\qquad
+ \sum_{J\subset I}\sup_J|S_k|^2\ll_E k^2.                       \tag{P1}
+\]
+The sum partitions $I$ into $R$ equal cells. For the integral majorize
+$1_I$ by a fixed translated smooth compactly supported function.
+Each frequency pair contributes $O(R^{-2}(1+|\gamma-\lambda|)^{-2})$,
+giving the bound by the unit count. The second estimate follows on each
+cell from $\sup_J|f|^2\le 2R\int_J|f|^2+2R^{-1}\int_J|f'|^2$.
+Thus $F$ exists in local $L^2$ with a uniform bound on unit intervals.
+
+We claim at every $t\ge2$ that
+\[
+                       D_E(t)=F(t)+O_E(1/t).                   \tag{P2}
+\]
+Here is a derivation fixing the convention at jumps. If $\xi$ ranges
+over reciprocal roots of the Euler polynomial at $p$, let
+$b_{p,j}=\sum_\xi(\xi/\sqrt p)^j$, so $|b_{p,j}|\le 2$. Set
+$B(t)=-\sum_{j\log p\le t} b_{p,j}/(j p^{j/2})$.
+The Laplace transform of $tB'(t)$ is $L'/L(E,1+s)$ for $\Re s>1/2$.
+Hadamard factorization and the functional equation give the logarithmic
+derivative of the completed function at $1+s$ as
+$r/s+\sum_{\gamma>0}2s/(s^2+\gamma^2)$. Subtract the completion
+terms using $\Gamma'/\Gamma(1+s)=-\gamma_{\rm Eu}+
+\sum_{j\ge1}s/[j(j+s)]$. Inverting on $t>0$ gives
+\[
+             tB'(t)=r+F'(t)+(e^t-1)^{-1}.
+\]
+This identity is distributional. On the inversion line the paired
+series can be integrated against rapidly decreasing transforms of
+smooth tests supported in $(0,\infty)$, by the unit zero count and
+the quadratic decay of the terms for indices exceeding $2|s|$.
+Constant transforms contribute only at zero.
+
+It follows that $F$ has a piecewise smooth representative on $t>0$.
+The partial sums defining $F$ convolve it with an even Schwartz
+approximate identity, hence converge everywhere there to the midpoint
+value at jumps. The uniform local $L^2$ bound controls the tails of
+the convolution. Since $F$ has bounded primitive
+$-2\sum_{\gamma>0}\cos(\gamma t)/\gamma^2$, integrating the identity
+gives
+\[
+ B(t)=r\log t+C_0+F(t)/t+O_E(t^{-2}).
+\]
+Indeed the remaining integral of $F(v)/v^2$ from $t$ to infinity is
+$O_E(t^{-2})$, and a prime-power jump is $O(e^{-t/2})$.
+The equality $s\int_0^\infty B(t)e^{-st}dt=-\log L(E,1+s)$ extends
+from $s>1/2$ to $s>0$ by the expansion and zero-freeness. In particular
+$c_r>0$. Since $s\int_0^\infty e^{-st}\log t\,dt=-\gamma_{\rm Eu}-\log s$
+and the bounded primitive controls the oscillatory term, taking
+$s\downarrow0$ gives $C_0=r\gamma_{\rm Eu}-\log c_r$.
+
+The extra square terms in $\log P_E(e^t)-B(t)$ are
+$\frac12\sum_{e^{t/2}<p\le e^t}(1-(a_p^2/p-1))/p$ for large $t$.
+They give $\frac12\log 2+O_E(t^{-2})$ by partial summation, the prime
+number theorem and the estimate
+\[
+ \sum_{p\le y,\ p\nmid N}(a_p^2/p)\log p
+       =y+O_E\big(y\exp(-c_E\sqrt{\log y})\big),\qquad c_E>0.
+\]
+Indeed apply Kaneko--Thorner (\href{https://arxiv.org/abs/2203.09515}{arXiv:2203.09515}, Theorem 2.5) to the
+unitary modular representation $\pi_E$ and its contragredient.
+Their Rankin--Selberg function has a simple pole at one and coefficient
+$a_p^2/p$ at good primes. Any exceptional real zero is fixed below one,
+and the prime powers of exponent at least two cost
+$O_E(\sqrt y\log^2 y)$ by temperedness. Higher powers in the product
+contribute $O(e^{-t/6})$ by splitting at $p=e^{t/3}$ and summing
+geometrically. This proves (P2).
+
+\paragraph{Sampling the high frequencies.}
+Fix $0<a<d<\infty$ and $\alpha=\log b\in[a,d]$. In the next lemma
+\emph{polynomially many} means $O(k^C)$, with constants allowed to depend
+on $E,a,d$ and the fixed positive integer $M$.
+
+\begin{lemma}
+For each sufficiently large $k$, except on polynomially many intervals
+of length at most $k^C/R$ in $\alpha$, one has
+\[
+ \sup_{H\in\mathbb N,\ H\ge1}\frac1H\sum_{n=1}^H |S_k(n\alpha)|^2\le k^{-M}.
+                                                               \tag{P3}
+\]
+\end{lemma}
+\begin{proof}
+Let $B_*=3M+15$ and $\delta=k^{-2M-10}$. For $n\le k^{B_*}$,
+(P1) covers $|S_k(n\alpha)|>k^{-M/2}$ by $O((n+1)k^{M+2})$
+intervals of length $1/(nR)$. Take their union.
+
+For $H>k^{B_*}$, let $\nu$ put mass $|c_\gamma c_\lambda|$ at
+$u=(\gamma-\lambda)/(2\pi)$ for each pair of coefficients of $S_k$.
+It has support in $|u|\ll R$, mass $\ll k^2$, and mass $\ll k^2/R$
+per unit interval by the zero count. Writing $\|\cdot\|$ for distance
+to the nearest integer, the geometric sum bounds the average by
+$\nu(A_\alpha)+O(k^2/(H\delta))$, where
+$A_\alpha=\{u:\|\alpha u\|\le\delta\}$.
+Thus failure requires $\nu(A_\alpha)\ge k^{-M}/2$.
+
+Choose a maximal collection of these sets with pairwise intersection
+mass less than $k^{-2M-4}$. For a subcollection of size $J$, Cauchy--Schwarz
+applied to the sum of its indicators gives
+\[
+ (J k^{-M}/2)^2\ll k^2(Jk^2+J^2 k^{-2M-4}).
+\]
+This bounds $J$ by a polynomial, so greedy selection terminates.
+Every remaining bad $\beta$ overlaps a representative $\alpha$ in
+mass at least $k^{-2M-4}$. Each $u$ in this overlap yields an integer
+$m$ nearest to $\alpha u$, with $|m|\ll R$ and
+$\|m\beta/\alpha\|\ll\delta$. Each $m$ accounts for mass $\ll k^2/R$.
+Hence at least $\gg R/k^{2M+6}$ such integers exist.
+
+Write $z=\beta/\alpha$. Two of these integers differ by
+some $1\le q\ll k^{2M+6}$, so $\Delta=\|qz\|\ll\delta$.
+If $\Delta>0$, group the integers by residue modulo $q$. In each
+class the phases advance by $\pm\Delta$ modulo one, giving at most
+$O((1+R\Delta/q)(1+\delta/\Delta))$ hits. Summing over classes
+bounds the total by $O(q+R\delta+q\delta/\Delta)$. The lower bound
+therefore forces $\Delta\ll k^C/R$, also true if $\Delta=0$.
+Thus $\beta$ lies within $O(k^C/R)$ of a rational multiple of
+$\alpha$ with polynomially bounded numerator and denominator.
+This proves the covering claim.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+The covers in (P3) have summable $s$-cost (sum of lengths to power $s$)
+over $k$ for every $s>0$.
+Outside a dimension-zero set, (P3) therefore holds eventually for
+each $M$. Interpolating with $\|S_k\|_\infty\ll_E k$ gives tails
+summable in every empirical $L^p$ norm, $1\le p<\infty$, uniformly
+in $H$. Indeed for $p\ge2$ the norm to power $p$ is $O_{E,p}(k^{p-2-M})$
+and we can take $M>2p$. For $p<2$ use the $L^2$ bound.
+The continuous averages satisfy the same assertion by (P1).
+
+For a pointwise rate, take $A>0$ and $k\ge A\log_2 n$.
+By (P1), the set $|S_k(n\alpha)|>k^{-2}$ is covered by
+$O((n+1)k^6)$ intervals of length $1/(n2^k)$. For fixed $s>0$
+the $s$-cost summed over these $k$ and $n\ge2$ is finite if
+$As+s>2$. Off the corresponding limsup, these high blocks have
+bounded total and the low blocks total $O_E((1+A\log n)^2)$.
+The set where the asserted rate fails thus has zero $s$-measure
+for every $s>0$. Apply (P2) and exponentiate.
+
+Let $K$ be the closure in the product of circles of
+$z(t)=(e^{i\gamma t})_{\gamma>0}$, indexing distinct ordinates.
+Continuous time equidistributes for Haar probability on $K$.
+So does $z(n\alpha)$, apart from the countably many $\alpha$ with
+$\alpha\omega\in2\pi\mathbb Z$ for some nonzero finite integral
+combination $\omega$ of ordinates. Both claims follow by averaging
+characters. Hence finite block sums have matching limiting laws.
+In particular the continuous $L^p$ estimates pass block by block
+to Haar probability, giving convergence of the series in Haar $L^p$.
+The summable tails just proved and (P2) give the claimed convergence
+by testing bounded Lipschitz functions and then using higher moments
+for uniform integrability. This is the almost periodic method of
+Akbary--Ng--Shahabi (\href{https://arxiv.org/abs/1306.1657}{arXiv:1306.1657}) with (P3) for discrete samples.
+
+The limiting variable is $2\sum_{\gamma>0}m_\gamma\Im z_\gamma/\gamma$
+in Haar $L^p$, using the smooth blocks. Inversion gives symmetry and
+orthogonality gives the variance. If this variable were essentially
+bounded, averaging its translates by $z(t)$ against the nonnegative
+probability kernel on $\mathbb R$ with Fourier transform
+$(1-|u|/Y)_+$ (angular frequency) would truncate the series to a
+uniformly bounded continuous trigonometric polynomial
+on $K$. This follows first almost everywhere by Haar invariance,
+then everywhere by full support. At $z(1/Y)$ the polynomial equals
+\[
+ 2\sum_{0<\gamma<Y}m_\gamma(1-\gamma/Y)
+             \frac{\sin(\gamma/Y)}{\gamma}\gg_E \log Y
+\]
+by counting zeros up to $Y/2$, a contradiction. Finally take countable
+unions over curves and compact intervals exhausting $\alpha>0$.
+Exponentiation preserves dimension zero on each such interval.
+\end{proof}
+
+The theorem leaves open the original asymptotic through all real
+cutoffs. Even a specific base such as $2$ could lie in the exceptional
+set. In (P2) the missing estimate is $F(t)=o(t)$ at every large $t$.
+
+\paragraph{A median of three sharp cutoffs.}
+The same estimates give an asymptotic valid at every real $x$ if we
+allow three nearby evaluations. No rank estimate is needed to select
+the median.
+
+\begin{theorem}[Three cutoffs]
+For all $\alpha\in[1,2]$ outside a set of Hausdorff dimension zero,
+simultaneously for every $E/\mathbb Q$ and integer $D\ge0$, put
+$t=\log x$ and $y_j=t+j\alpha t^{-D}$ for $j=0,1,2$. Then
+\[
+ \underset{j=0,1,2}{\operatorname{median}}\; P_E(e^{y_j})
+  =C_E t^r\left(1+O_{E,\alpha,D}\left(\frac{(\log t)^2}{t}\right)\right)
+ \qquad(x\to\infty).
+\]
+In fact at least two evaluations satisfy this estimate individually.
+\end{theorem}
+
+\begin{proof}
+Fix $A>0$ and a large integer $m$. For $v\in[m,m+5]$ average
+$\log(P_E(e^w)/(C_Ew^r))$ over $v\le w\le v+h$, $h=e^{-2m}$.
+Its difference from the value at $v$ is $O_E(e^{-m/2})$, since the
+interval in $e^w$ has length less than one and each prime contributes
+$O(e^{-m/2})$ by Hasse's bound. Apply (P2) inside the average.
+For the highest blocks, Cauchy--Schwarz and (P1) give
+\[
+ \frac1h\int_v^{v+h}\sum_{k>8m}\frac{|S_k(w)|}{w}\,dw
+ \ll_E \frac{h^{-1/2}}m\sum_{k>8m}k2^{-k/2}=o(1/m).
+\]
+The blocks $k<A\log_2 m$ give $O_{E,A}((\log m)^2/m)$.
+For each remaining $k$, (P1) covers $|S_k(w)|> k^{-2}$ in $[m,m+6]$
+by $O_E(k^6)$ intervals of length $2^{-k}$. Enlarge each to the left by
+$h$. Thus except on $O_E(m^7)$ intervals of length $O(m^{-A})$ in $v$,
+the remaining blocks give $O(1/m)$, proving the required estimate
+with main term $C_Ev^r$ there.
+
+For $t\in[m,m+1]$ all three $y_j$ lie in the range just treated.
+If two of them, $y_j,y_\ell$ with $j<\ell$, lie in exceptional
+intervals, use
+\[
+ t=\frac{\ell y_j-j y_\ell}{\ell-j},\qquad
+ \alpha=\frac{(y_\ell-y_j)t^D}{\ell-j}.
+\]
+Each pair of intervals restricts $\alpha$ to an interval of length
+$O_D(m^{D-A})$. There are $O_E(m^{14})$ such pairs. For any $s>0$,
+choosing $A>D+15/s$ gives a summable $s$-cost over $m$. Outside this
+limsup at most one evaluation can fail for any sufficiently large real
+$t$, and $y_j^r/t^r=1+O_E(1/t)$. As before, failure of the claimed
+big-$O$ estimate has zero $s$-measure for every $s>0$. Countable
+unions over $E$ and $D$ finish the proof.
+\end{proof}
+
+At a given $x$, the exceptional member of the triple could be the
+original cutoff itself. That is the remaining obstacle.
+
+\clearpage
+\subsection*{Removing the choice of a generic parameter}
+Two consequences make the scope of the exceptional sets more precise.
+
+\begin{corollary}
+Fix any integer $D\ge0$. At any sufficiently large $t=\log x$ put
+$m=\lfloor t\rfloor$ and take $m^8$ equally spaced $y$'s in
+$[t,t+t^{-D}]$. All but $O_{E,D}(m^7)$ of the \emph{individual} sharp
+products $P_E(e^y)$ equal $C_Et^r(1+O_{E,D}((\log t)^2/t))$.
+Their median satisfies the same estimate for every large $x$.
+\end{corollary}
+\begin{proof}
+The bad intervals in the preceding proof have length $O(m^{-A})$ for
+any fixed $A$, with the implied error constant allowed to depend on $A$.
+Take $A>D+8$. Each interval hits at most one sample point.
+\end{proof}
+
+\begin{corollary}
+One can construct a computable real $\alpha\in[1,2]$ for which the
+pointwise geometric estimate with $b=e^\alpha$ and the three-cutoff
+estimate both hold for every $E/\mathbb Q$ and every integer $D\ge0$.
+\end{corollary}
+\begin{proof}
+The only complication is that a set of Hausdorff dimension zero can
+contain all computable reals. We give a direct construction. Enumerate
+triples $(E,D,J)$ with $J$ a positive integer, starting at index $i=1$.
+For this triple and each $m\ge2^{i+3}$ use a mesh of rational intervals
+of width $m^{-L}$ on $[m,m+5]$, where $L=D+26$.
+Mark a cell if some $v$ in it has
+\[
+   \left|\log P_E(e^v)-\log C_E-r\log v\right|
+                     > J(\log m)^2/m .
+\]
+Use a conservative computable test which marks every such cell and
+only cells attaining more than half the threshold. Indeed the primes
+can be listed through $e^{m+5}$ and the log product is constant
+between successive log primes. On each piece test the endpoint
+limits, including both sides of a jump when they occur in the cell.
+All log primes differ from the rational mesh endpoints, so these
+comparisons of positions terminate. Approximate the maxima divided
+by the threshold to within $1/8$ and mark if the result exceeds $3/4$.
+Rank BSD makes $r$ computable by searching in parallel for independent
+points and certified nonzero Taylor coefficients until the bounds
+meet. The modular Mellin integral with its exponentially convergent
+tails computes $c_r$ and hence $\log C_E$.
+
+If more than $m^8$ cells are marked, make no deletion for this triple
+and $m$. Otherwise, delete open rational intervals covering the
+parameters for which $n\alpha$ belongs to a marked cell for some
+$1\le n\le m+5$, or two of the three $y_j$ for some $t\in[m,m+1]$
+both belong to marked cells. The first covers have total length
+$O(m^{9-L})$. The inverse formulas for $t,\alpha$ in the preceding
+proof, evaluated by rational interval arithmetic, give the second
+covers with total length $O_D(m^{16+D-L})$. One can enlarge all
+intervals slightly to include their endpoints. Skip the deletion if
+the total length exceeds $m^{-3}$.
+
+For each $E,D$ choose $J$ sufficiently large for the preceding
+bad-interval estimate with $A=L+1$ to apply at half the threshold.
+Then at most $O_{E,D}(m^7)$ cells are marked, and neither cap applies
+eventually. Consequently a point left over satisfies both estimates.
+The sum of all deletion budgets is less than $1/2$, with a computable
+tail. Residual length inside any rational interval is computable by
+finite unions and the tail budget. Repeatedly bisect $[1,2]$, choosing
+a closed half certified to have positive residual length by successive
+approximations. The nested intervals determine a computable point
+outside all open deletions.
+\end{proof}

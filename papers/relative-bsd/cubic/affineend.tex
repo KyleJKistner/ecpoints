@@ -1,0 +1,213 @@
+\subsection{Curves and fields satisfying the sign condition}
+
+\begin{theorem}\label{thm:abundance}
+Suppose the Galois image on $E[2]$ is $S_3$ and the exponent of
+three in $N_E$ is three. For every $k$ the fields of
+Theorem~\ref{thm:affine} can be chosen to satisfy all its
+field and sign hypotheses. They may be taken from one infinite
+linearly disjoint sequence. These curve conditions hold for
+$y^2+y=x^3$ and for a positive lower proportion of elliptic curves
+ordered by naive height.
+\end{theorem}
+
+\begin{proof}
+In Lemma~\ref{lem:affine-exist} use $D=\mathbb Q(E[2])$,
+$S=\{q:q\mid N_E\}$. Require trivial Frobenius at
+$S\setminus\{3\}$, and use an element of order four of the
+complement at three. Take $\eta_i$ nontrivial on its image as
+above. In particular $\eta_i$ is real, unramified at every bad
+prime of $E$, locally trivial at all of them except three, and
+the nontrivial unramified character at three.
+
+At three the conductor exponent of $E^d$ is still three for
+every $d$. Here are the local details. The conductor is the sum
+of the codimension of the inertia invariants in the Tate module
+away from three and the Swan conductor. Since the total is
+three, the wild action is nontrivial. Wild inertia acts through
+a finite group with determinant one, so a nonidentity element
+has no fixed vector in dimension two. Thus the codimension is
+two and the Swan term is one. Every quadratic character is
+trivial on wild inertia at three, so both conclusions persist.
+The unramified twist formula now gives a ratio of local signs
+$(-1)^3=-1$.
+
+At any finite prime $q\nmid N_E$ the local sign of $E^d$ is
+$\chi_{d,q}(-1)$, by the same unramified calculation as in
+Lemma~\ref{lem:affsign}. Thus the local ratio of signs after
+the extra twist is $\eta_{i,q}(-1)$ even when both characters
+ramify. The product of these ratios is one by reciprocity, since
+the omitted bad places are unramified for $\eta_i$ and the real
+component is trivial. This proves \eqref{eq:flip}.
+
+For \href{https://www.lmfdb.org/EllipticCurve/Q/27/a/4}{the curve
+$y^2+y=x^3$} the polynomial $4x^3+1$ for the nonzero $2$-torsion
+is irreducible with negative discriminant, giving $S_3$. The
+integral equation has discriminant $-27$. At three, completing
+the square and putting $x=X-1$ gives
+$Y^2=X^3-3X^2+3X-3/4$. The singular point is at the origin
+after reduction, and the constant term has valuation one.
+Tate's algorithm gives type II and conductor exponent three
+by Ogg's formula.
+
+For the density assertion take
+$E_{a,b}: y^2=x^3+ax+b$ with $0<a\le H^2$, $|b|\le H^3$,
+both $a,b$ odd, $a\equiv0\bmod9$, $4b\equiv1\bmod9$.
+Reduction of the cubic modulo two gives $x^3+x+1$, which is
+irreducible. Its characteristic-zero discriminant is negative.
+The elliptic discriminant has $3$-adic valuation three since
+$4a^3+27b^2$ does, and the same translation $x=X-1$
+gives type II at three by the constant-term test. These residue
+conditions have positive box density. To count isomorphism
+classes, impose also that $a/9$ be squarefree and prime to
+three. This has positive density among the indicated choices
+by the elementary squarefree count. Then $a$ is fourth-power-free,
+so the short integral pair is minimal under weighted scaling.
+Each pair gives a distinct rational isomorphism class.
+There are $O(H^5)$ classes of naive height
+$\max(|a|^3,|b|^2)\le H^6$, giving positive lower density.
+\end{proof}
+
+\clearpage
+\subsection{A choice of fields for almost every curve}
+
+\begin{corollary}\label{cor:two-primes}
+Fix $k\ge1$, a finite multiquadratic field $P$ (possibly $\mathbb Q$)
+and $\varepsilon>0$. For a density-one set of elliptic curves
+$E/\mathbb Q$ in naive height order, there are fields as in
+Theorem~\ref{thm:affine}(1) and distinct primes $q,r\ge5$ such
+that, on restricting to
+\[
+             \mathcal D_{q,r}=\{d\in\mathbb Z\setminus\{0\}:d\text{ squarefree},\ qr\nmid d\},
+       \qquad
+             \operatorname{dens}(\mathcal D_{q,r})
+             =1-\frac{1}{(q+1)(r+1)}>1-\varepsilon ,
+\]
+the conclusions of parts (2) and (3) hold provided the
+Tate--Shafarevich group of $E^d/L$ is finite for almost all
+$d\in\mathcal D_{q,r}$. This includes convergence of arithmetic
+moments taken within $\mathcal D_{q,r}$. Both twist orderings
+are allowed. The primes and fields may depend on the curve and
+are fixed before taking the twist limit.
+\end{corollary}
+
+\begin{proof}
+First suppose $E[2]$ has image $S_3$ and $q,r$ are distinct primes
+of multiplicative reduction unramified in $P$. Apply
+Lemma~\ref{lem:affine-exist} with $D=P\mathbb Q(E[2])$ and
+$S$ consisting of two and the bad primes. Prescribe at $q,r$
+two elements of order four in $Q_8$ whose images form a basis
+of $Q_8/\{\pm1\}$, and prescribe the identity elsewhere in $S$.
+For $v\in\{q,r\}$, let $\eta_{i,v}$ be the dual character of
+$B_i$ with value $-1$ at $v$ and $+1$ at the other prime.
+
+Given $d\in\mathcal D_{q,r}$ choose $v\in\{q,r\}$ with $v\nmid d$.
+Every character $\lambda$ of $C$ is unramified at $v$, so
+$E^{d\lambda}$ still has conductor exponent one there.
+Twisting by $\eta_{i,v}$ changes the local sign at $v$ and is
+trivial at every other bad prime of $E$. The good-prime ratios
+multiply to one by reciprocity as in Theorem~\ref{thm:abundance}. Thus
+\[
+   w(E^{d\lambda\eta_{i,v}}/\mathbb Q)
+      =-w(E^{d\lambda}/\mathbb Q)
+                \qquad\text{for all } i,\lambda.
+\]
+The proof of parts (2) and (3) now applies on $\mathcal D_{q,r}$.
+The squarefree count gives independent divisibility probabilities
+$1/(q+1)$ and $1/(r+1)$, also after fixing the squareclass at two.
+This proves the stated density in both orderings. Restriction to
+a set of positive density preserves the moment bounds used above.
+
+Choose a fixed cutoff $Y\ge5$ above the primes ramifying in $P$
+with $(Y+1)^{-2}<\varepsilon$. In the box $|a|\le H^2$,
+$|b|\le H^3$, the condition $p\nmid a$ and $v_p(4a^3+27b^2)=1$
+has limiting frequency $(p-1)^2/p^3$ for each prime $p>Y$.
+Indeed the solutions modulo $p$ are
+$(a,b)=(-3t^2,2t^3)$ for $t\ne0$ and each has $p^2-p$ lifts
+modulo $p^2$ of valuation exactly one. These conditions give
+multiplicative reduction and force the cubic discriminant
+to be nonsquare. They are independent for each fixed finite
+set of primes by the Chinese remainder theorem. Their frequencies
+have divergent sum, so almost every pair satisfies at least two
+of them. For instance, split the primes into two sets with divergent
+sums and let the finite products of the failure probabilities
+tend to zero in each.
+
+A reducible monic cubic $x^3+ax+b$ has an integral root of size
+$O(H)$, which together with $a$ determines $b$. This excludes
+only $O(H^3)$ pairs. The irreducible cubics with nonsquare
+discriminant give image $S_3$. The exceptional $o(H^5)$ count
+persists among the short integral models minimal under weighted
+scaling, which number $\gg H^5$ by the preceding theorem and
+represent distinct classes. This proves the assertion for curves.
+\end{proof}
+
+\clearpage
+\subsection{A pointwise criterion in arbitrary rank}
+
+\begin{proposition}\label{prop:pointwise-aff}
+Keep the fields of Theorem~\ref{thm:affine}. Fix any twist $d$.
+Assume finiteness of the Tate--Shafarevich group of $E^d/L$,
+and suppose
+\[
+ r(E^d/L)=r(E^d/C).
+\]
+Suppose for every character $\lambda$ of $C$ and each $i$ there
+is a character $\xi$ of $B_i$ (possibly trivial) with
+$r(E^{d\lambda\xi}/\mathbb Q)=0$. Then every nonempty $I$
+satisfies $L(E^{d\lambda},\rho_I,1)\ne0$ for every $\lambda$,
+and the rank conjecture holds for $E^d$ over every $H\subseteq L$
+if rational rank equality holds for the $E^{d\lambda}$ of rank
+at least two.
+\end{proposition}
+\begin{proof}
+By the permutation decomposition for $L$, the rank difference is
+the sum of the nonnegative $m_I(d\mu)$ for all nonempty $I$ and
+all $\mu$ of $C$. They therefore all vanish. For the chosen
+$I,\lambda$ use $i\in I$ and apply Lemma~\ref{lem:affine-wan}
+over $U$ to $E^{d\lambda\xi}$. The assumed rational rank zero
+and the vanished multiplicities give rank zero there, and
+finiteness transfers as before. This tests the required factor.
+For the linear terms use Lemma~\ref{lem:rational-converse} in
+ranks zero and one and the additional hypothesis in higher
+rank. The decomposition of the permutation
+module of $H$ finishes the proof.
+\end{proof}
+
+One can test the rank condition in the proposition using only $2$-Selmer
+coranks, since equality of the two coranks implies equality of the
+ranks by Kummer theory and isogeny decomposition. No rank bound is
+imposed on the rational characters that do contribute. For $k=1$
+and $P=\mathbb Q$ there is a further extension of the conclusion.
+For every subfield $H$ of $M$ not containing the quaternion field
+$M^V$, the projection of $\operatorname{Gal}(M/H)$ to $Q_8$
+contains its central involution. Hence the faithful quaternionic
+representation has no invariants. Only linear terms and copies of
+$\rho$ occur, so the same analytic and rank comparison applies.
+For $M$ itself the relative factor over $M^V$ consists entirely of
+copies of $\rho$. This proves equality of the two relative
+increments there, both zero, under the proposition's hypotheses.
+It does not determine the contribution of the quaternionic
+representation to the absolute rank.
+
+\subsection{Relation to previous results}
+
+The Selmer distribution is an application of Smith's general
+theorem. The arithmetic work here is the choice and verification of
+the representations to which that theorem applies simultaneously,
+and the root number calculation. The analytic argument uses the
+quadratic self-twist of an irreducible representation to reduce
+nonvanishing to a rank-zero result even when the original rational
+twist has positive rank. For comparison, the simultaneous
+nonvanishing argument of
+\href{https://arxiv.org/abs/2612.09182}{Diaconu} treats rational
+quadratic twists. Here passage to a degree-nine field already
+introduces a factor of degree sixteen which is not a product of
+rational quadratic twists by character decomposition.
+
+This is a proposed deduction from the indicated inputs.
+No claim of priority is made. It leaves open general rank equality
+over number fields, even the case of a cyclic cubic field for a
+fixed rational curve. The argument requires the stated representation
+theory and sign or rank conditions. In particular it gives no
+formula for a positive order of the new irreducible factor in an
+exceptional twist.

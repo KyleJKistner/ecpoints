@@ -1,0 +1,12 @@
+point on 401 at 5 1
+point on 617 at 2/9 1/27
+second point on 401 at -94/225 17/3375 split roots [36, 44, 321] inverse coordinates [321, 36]
+second point on 617 at 113/121 47/1331 split roots [19, 285, 313] inverse coordinates [313, 285]
+E mod 2 has 5 points
+E mod 3 has 5 points
+E mod 7 has 10 points
+rational row rank 11 of 12 columns
+primitive vector (-2, 0, -10, -5, 5, 10, 10, 5, -5, -10, 0, 2)
+signed sum for 401 = 0
+signed sum for 617 = 0
+signed sum for 247417 = 3200

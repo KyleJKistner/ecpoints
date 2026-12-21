@@ -1,0 +1,295 @@
+\section{Prescribing an action on the new points}\label{sec:prime}
+
+Keep the notation of Section~\ref{sec:cm}, assume now that $L(E/K,s)$
+has a simple zero at $1$, and put $\Gamma=\Gal(K/\Q)$.
+It is cyclic of order $e=2d$, with involution $c$. We use the
+trace-divisibility idea of
+\link{https://arxiv.org/abs/2502.18761}{Choi--Im, \S4.1}.
+Two further requirements arise here. We must prescribe the action of
+$\Gamma$ on the extension and keep all old and new character sums
+nonzero simultaneously.
+
+\subsection{Selecting a quotient without losing characters}
+
+Fix a prime $p$, an unramified extension of $\Q_p$ of degree $f$ with
+integer ring $\mathcal R$, and $R=\mathcal R/p^a\mathcal R$ for some
+$a\ge1$. Regard $R$ as an additive group when it acts on a field.
+The case $f=1$ suffices for prime degrees.
+
+\begin{lemma}\label{lem:amplify}
+Let $W/K$ be abelian with group $U$, and suppose $Q_W\in E(W)$ has
+nonzero projection to every character of $U$ in characteristic zero.
+For arbitrarily large $s$ suppose there are abelian extensions $T/K$
+with group $U\times V$, where $V=R^s$, $T^V=W$, $E(T)[p]=0$, and
+points $Q_T\in E(T)$ satisfying
+\[
+                 \sum_{v\in V} vQ_T=b_s Q_W
+          \quad\text{modulo torsion},\qquad b_s\in\Z,\quad p\nmid b_s.
+\]
+Then for some such $T$ an $R$-linear quotient $V\twoheadrightarrow R$
+with kernel $J$ has the following property. The trace of $Q_T$ to $T^J$
+has nonzero projection to every character of $U\times R$.
+\end{lemma}
+
+\begin{proof}
+Fix an embedding of algebraic coefficients into $\overline{\Q}_p$.
+Take the integers $\OO$ in a finite extension containing all character
+values, independent of $s$ since the exponent is bounded. The modules
+$M_D=E(D)\otimes_\Z\OO$ for $D=W,T$ are free lattices since $E(T)[p]=0$.
+By flatness $M_W=M_T^V$. The quotient $M_T/M_W$ injects into a sum
+of copies of $M_T$ via $v-1$, hence is free. In particular any
+$\OO$-linear functional on $M_W$ extends to $M_T$.
+
+For $\alpha\in\widehat U$ put
+\[
+  R_\alpha=\sum_{u\in U}\alpha(u)^{-1}u Q_W,\qquad
+  Z_\alpha=\sum_{u\in U}\alpha(u)^{-1}u Q_T .
+\]
+Choose $\lambda_\alpha$ on $M_W$ with $\lambda_\alpha(R_\alpha)\ne0$
+and extend it to $M_T$. We use unnormalized sums, so $p\mid |U|$ is
+allowed. Form the product in the group ring $\OO[V]$
+\[
+ D_s=\prod_{\alpha\in\widehat U}\prod_{j\in R\setminus\{0\}}
+          \left(\sum_{v\in V}\lambda_\alpha(v Z_\alpha)[jv]\right).
+\]
+Its augmentation has valuation
+\[
+       v_p(\operatorname{aug} D_s)
+        =(|R|-1)\sum_{\alpha\in\widehat U}v_p(\lambda_\alpha(R_\alpha)),
+\]
+fixed independently of $s$, with $v_p(p)=1$.
+
+For $fs$ larger than this bound, some character $\chi$ of $V$ of
+exact order $p^a$ has $D_s(\chi^{-1})\ne0$. Otherwise Fourier inversion
+makes the coefficients constant on cosets of $p^{a-1}V$, of order
+$p^{fs}$, contradicting the augmentation. By the perfect unramified
+trace pairing,
+\[
+              \chi(v)=\zeta_{p^a}^{\,\operatorname{Tr}_{R/(\Z/p^a)}(\lambda(v))}
+\]
+for an $R$-linear map $\lambda:V\to R$. Exact order forces a unit
+coefficient, hence surjectivity. The characters $v\mapsto\chi(jv)$
+for $j\in R$ are precisely the characters of the quotient by
+$J=\ker\lambda$. For $j\ne0$ the individual factors of $D_s$ show
+that the corresponding mixed projections are nonzero. For $j=0$ use
+the trace hypothesis. Grouping by cosets of $J$ proves the assertion.
+\end{proof}
+
+\subsection{Producing arbitrarily many copies of a prescribed module}
+
+Let $p$ be odd, prime to $e$, unramified in $K$, with full mod $p$
+image for $E/\Q$. A generator of $\Gamma$ will act on $R$ by
+multiplication by a primitive $e$-th root of unity $\xi$, where
+$f=\ord_e(p)$ is the multiplicative order of $p$ modulo $e$ (take
+$f=1$ for $e=2$). The involution acts by $-1$.
+
+\begin{lemma}\label{lem:many}
+Outside any finite set of rational primes, one can choose a product
+$\mathfrak a$ of full sets of primes of $F$ above rational primes
+split completely in $F$ and inert in $k$, such that all $a_{\mathfrak v}$
+for $\mathfrak v\mid\mathfrak a$ are $p$-units and $C_{\mathfrak a}$
+admits a $\Gamma$-equivariant quotient $R^s$ for any prescribed $s$.
+The images of inertia at $\mathfrak a$ generate this quotient.
+\end{lemma}
+
+\begin{proof}
+The intersection of $K$ and $\Q(E[p])$ is trivial, by abelianization
+and unramifiedness at $p$. More precisely the maximal abelian subfield
+of $\Q(E[p])$ is $\Q(\mu_p)$, and $K$ is disjoint from
+$\Q(\mu_{p^a})$. Choose by Chebotarev many primes $q$ with Frobenius
+$c$ on $K$, inversion on $\mu_{p^a}$ and matrix conjugate to
+$\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ on $E[p]$.
+The prescriptions agree on the intersection since the matrix has
+determinant $-1$ and $K\Q(\mu_{p^a})$ is abelian. Then $q+1$ is
+divisible by $p^a$ and $a_{\mathfrak v}=a_q(E)\equiv1\bmod p$ for
+all $d$ primes above $q$. Impose the exclusions in Proposition~\ref{prop:points}.
+
+Take $l$ such rational primes, and let $\mathfrak a$ be their product
+extended to $F$. The idelic description gives an exact sequence
+\[
+  J_0\longrightarrow
+  P=\prod_{\mathfrak v\mid\mathfrak a}
+       \F_{(\mathrm N\mathfrak v)^2}^{\,\times}/
+       \F_{\mathrm N\mathfrak v}^{\,\times}
+  \longrightarrow C_{\mathfrak a}\longrightarrow C_1\longrightarrow0,
+  \qquad
+  J_0=(K^\times\cap\widehat F^\times\widehat{\OO}_K^\times)/F^\times .
+\]
+Here $|J_0|=u_0$ is fixed and the local factors map to inertia by
+reciprocity. The sequence follows by taking the quotient of maximal
+local units by order units and accounting for the global elements
+trivial in the relative class group. Above each $q$ there are $d$
+cyclic factors of order $q+1$. They are permuted transitively, with
+stabilizer $\langle c\rangle$ acting by inversion. Consequently each
+$q$ contributes to $P/p^aP$ one copy of the module induced from the
+sign of $\langle c\rangle$ over $\Z/p^a$.
+
+The group ring $(\Z/p^a)[\Gamma]$ splits into the product of the
+unramified rings for the orbits of $e$-th roots under Frobenius.
+Indeed factor $X^e-1$ modulo $p$ and lift the coprime factors by
+Hensel's lemma. Project to the factor with generator acting by $\xi$.
+On it the induced sign module gives exactly one copy of $R$, since
+$c$ acts as $-1$. Thus the projected source is $R^l$.
+
+For clarity we account for both the units and the possibly large
+$p$-class group. The kernel of $P/p^aP\to C_{\mathfrak a}/p^a C_{\mathfrak a}$
+has order at most $u_0|C_1[p^a]|$, by first dividing by the image
+of $J_0$ and then applying the multiplication-by-$p^a$ exact sequence.
+The cokernel is $C_1/p^a C_1$. These bounds persist under projection.
+In the projected target kill lifts of a bounded number of generators
+of the projected cokernel. This kills a subgroup of bounded order,
+since the ring $R$ is fixed. We are left with a quotient of $R^l$
+by a subgroup of bounded order. The elementary divisor theorem over
+$\mathcal R$ gives at least $l-O(1)$ free $R$ summands. Projecting
+to $s$ of them gives the desired quotient, generated by inertia.
+All bounds here may depend on $K,p,a$.
+\end{proof}
+
+\subsection{The general construction}
+
+\begin{theorem}\label{thm:action}
+Suppose $E,F,K$ are as above with $\ord_{s=1}L(E/K,s)=1$.
+Let $H\ne0$ be a finite abelian group of odd order with an action of
+$\Gamma$ such that every $\gamma\ne1$ fixes only $0$. For each
+$p\mid |H|$ assume $p\nmid e$, $p$ unramified in $K$, and
+$\Gal(\Q(E[p])/\Q)=\GL_2(\F_p)$. Then there are infinitely many
+Galois extensions $T/\Q$ containing $K$, jointly linearly disjoint
+over $K$, with
+\[
+           \Gal(T/\Q)\simeq H\rtimes\Gamma,\qquad \Gal(T/K)=H,
+\]
+realizing this action. Every character of $H$ occurs exactly once in
+$E(T)\otimes\C$ restricted to $H$, and its twist over $K$ has a
+simple zero at $1$. Every subfield of $T$ has finite $\Sha$ for $E$.
+\end{theorem}
+
+\begin{proof}
+By the group-ring decomposition just used, each primary component of
+$H$ is a sum of additive groups $R$ as in Lemma~\ref{lem:many}.
+Indeed a factor where the generator has order $<e$ would be fixed
+by a nonidentity element. On every remaining factor the structure
+theorem for modules over the unramified discrete valuation ring gives
+the stated summands, with possibly different exponents.
+
+Put $Y_1=y_1$ and $Y_{\mathfrak b}=u_0 y_{\mathfrak b}$ for
+$\mathfrak b\ne(1)$. All one-prime trace multipliers for $Y$ are now
+$a_{\mathfrak v}$, including the first. Start with $W=K$ and
+$Q_W=\Tr_{K[1]/K}Y_1$, nontorsion by Proposition~\ref{prop:points}.
+Inductively suppose $W\subset K[\mathfrak b]$ realizes the previous
+summands and all projections of
+$Q_W=\Tr_{K[\mathfrak b]/W}Y_{\mathfrak b}$ are nonzero.
+Choose the next $R$ and use Lemma~\ref{lem:many} at fresh primes
+to obtain a field with group $V=R^s$ over $K$. This field is Galois
+over $\Q$ since $\mathfrak a$ is invariant and the quotient is
+equivariant. It is disjoint over $K$ from $W$, and from any previously
+specified Galois compositum unramified at the new primes, because
+the inertia images generate $V$.
+
+Write $T'$ for the compositum with $W$. It lies in $K[\mathfrak a\mathfrak b]$.
+For $Q_{T'}=\Tr_{K[\mathfrak a\mathfrak b]/T'}Y_{\mathfrak a\mathfrak b}$
+the trace identity in Lemma~\ref{lem:amplify} follows by transitivity
+with $b_s=\prod_{\mathfrak v\mid\mathfrak a}a_{\mathfrak v}$.
+Also $E(T')[p]=0$ since the full image over $K$ has commutator
+$\mathrm{SL}_2(\F_p)$ and $T'/K$ is abelian. The lemma yields one new
+summand. Its kernel is $\Gamma$-stable by $R$-linearity, so the new
+field is again Galois over $\Q$. All projections remain nonzero.
+Repeating and using Schur--Zassenhaus to split the group extension
+gives $T$. Apply Lemma~\ref{lem:descent} to finish. To repeat the
+construction independently, keep avoiding all ramification of every
+previous field at each step, so the corresponding inertia argument
+gives joint disjointness over $K$.
+\end{proof}
+
+
+\subsection{Counting the new ranks}
+
+\begin{corollary}\label{cor:allfields}
+Suppose that $F$ is obtained from Proposition~\ref{prop:cyclic} and $T$
+from Theorem~\ref{thm:action}. For every $\Q\subseteq M\subseteq T$,
+write $M_0=M\cap K$. Then
+\begin{equation}\label{eq:allfields}
+  \rk E(M)=\ord_{z=1} L(E/M,z)
+   =r+(1-r)\mathbf 1_{k\subseteq M}
+             +\frac{[M:M_0]-1}{[K:M_0]}.
+\end{equation}
+Every nonlinear irreducible twist for $\Gal(T/\Q)$ is entire, has
+dimension $e$, has a simple zero at $1$ and occurs once in the complex
+Mordell--Weil space.
+\end{corollary}
+\begin{proof}
+The $H$-invariants are $E(K)\otimes\C$ of dimension one. The known
+rational rank theorem for $A$ and the decomposition of $E(k)$ under
+the quadratic involution show that this line is trivial if $r=1$
+and is the quadratic character of $k$ otherwise. The same statement
+holds for the vanishing orders of the linear factors by
+Proposition~\ref{prop:cyclic}.
+
+On the nontrivial characters of $H$ every $\Gamma$-orbit has size $e$.
+Indeed $\gamma-1$ is invertible on $H$ for $\gamma\ne1$, hence also on
+its dual. The inductions $\Ind_H^{H\rtimes\Gamma}\chi$ from one
+representative per orbit are irreducible and distinct by restriction
+to $H$ and Frobenius reciprocity. Together with the linear characters
+they exhaust the irreducibles by the sum of squared dimensions.
+They occur with multiplicity one by Theorem~\ref{thm:action}.
+Artin formalism identifies each associated $L$-function with
+$L(E/K,\chi,z)$, entire by cyclic base change and cuspidality.
+In particular its simple zero is genuine.
+
+For $J=\Gal(T/M)$ let $J_H=J\cap H$ and let $\Gamma_0$ be its image
+in $\Gamma$. Then $|\Gamma_0|=[K:M_0]$ and $[H:J_H]=[M:M_0]$.
+After taking $J_H$-invariants the nontrivial character lines remaining
+are precisely the $[M:M_0]-1$ nontrivial characters of $H/J_H$.
+The quotient $J/J_H$ permutes them freely, and each orbit gives one
+invariant dimension, even if the transported basis vectors acquire
+scalars. This counts the algebraic contribution. On the analytic
+side each induction has exponent its $J$-invariant dimension in the
+permutation representation on cosets of $J$. This gives the same
+number by the simple-zero assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose $k$ as in Section~\ref{sec:preparation} and apply
+Lemma~\ref{lem:sieve} to $A$, enlarging $S_0$ by the prime divisors
+of $2n$. For each resulting $p$ discard the finitely many exceptions
+to full mod $p$ image for $E$ and the primes dividing $ND$.
+Use Proposition~\ref{prop:cyclic} for $d=(p-1)/(2n)$, avoiding $p$ as
+well. Then $K$ is unramified at $p$, and $\Gamma$ acts faithfully
+on the additive group $\F_p$ via its embedding in $\F_p^\times$.
+Theorem~\ref{thm:action} and Corollary~\ref{cor:allfields} applied
+to $H=\F_p$ give the required fields by taking $L=T^\Gamma$.
+The complement has trivial core since its action is faithful, so
+$T$ is the normal closure. The degree is prime and
+\[
+     L(E/L,z)=L(E/\Q,z)\prod_{i=1}^n L(E,\rho_i,z),\qquad
+              \dim\rho_i=e=\frac{p-1}{n},
+\]
+where $\rho_i$ run over the distinct nonlinear inductions.
+Each has one fixed line under the complement. Complex conjugation
+projects to $c$ and acts by an affine involution with exactly one
+fixed point on $\F_p$. Thus $L$ has one real place.
+
+For the simultaneous assertion iterate the construction in the proof
+of Theorem~\ref{thm:action} indefinitely with the same one-dimensional
+$\Gamma$-module $\F_p$. Write $T_j$ for the field at step $j$.
+The kernels at each step are independent over $K$ and give
+$\Gal(T_j/K)\simeq\F_p^j$. Complements may be chosen compatibly.
+Indeed a complement at the next step projects to a complement below,
+and any two below are conjugate by the kernel over $K$, so lift such
+a conjugation. The inverse limit has a complement acting by the same
+scalar in every coordinate. For each coordinate take the field fixed
+by this complement and the subgroup with that coordinate zero.
+Any $j$ of the resulting degree-$p$ fields have compositum of degree
+$p^j$, by intersecting the fixing subgroups. Its intersection with
+$K$ is $\Q$. Formula~\eqref{eq:allfields} gives the claimed rank since
+all these fields occur at finite stages. Every finite subfield of the
+union lies in some finite stage, proving the simultaneous assertion.
+\end{proof}
+
+\begin{remark}
+More generally a single additive module $H=\F_{p^f}$ with a primitive
+$e$-th root acting by multiplication gives a primitive field of degree
+$p^f$, where $f=\ord_e(p)$. Indeed a subgroup containing a complement
+corresponds to an invariant additive subgroup, and the action is
+irreducible. The increase is $(p^f-1)/e$.
+\end{remark}
+

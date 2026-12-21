@@ -1,0 +1,126 @@
+\section{A bound from the first lift alone}\label{sec:dfirst}
+
+The first lifting obstruction already gives a quantitative bound
+without a common presentation. Write $V_0=V_+\oplus V_-$ and let
+$\mathcal S$ be its residual Selmer space.
+
+\begin{proposition}\label{prop:dfirst}
+There is a pairing on $\mathcal S$ with matrix
+$\left(\begin{smallmatrix}0&H\\H^t&0\end{smallmatrix}\right)$
+in a basis of signs, such that
+\[
+ m=\rk_{\OO}X_\kappa\ \le\ d-2\rk H.
+\]
+In the sampling model, on any bounded range of $d$, the joint law of
+$(d_+,d_-,\rk H)$ differs by $o(1)$ in total variation from keeping
+the split and taking the rank of a uniform $d_+\times d_-$ matrix over
+$\Fp$. Both laws are restricted to that range without renormalization.
+\end{proposition}
+
+\paragraph{Lifting local classes.}
+Put $\varpi=\zeta_p-1$, so $\OO/\pi^2=\Fp[\eps]/(\eps^2)$ with
+$\eps=\varpi\bmod\pi^2$ and $\eps^*=-\eps$. Write $T=T_\kappa$
+and $Y=Y_\kappa$. Division by $\varpi^n$ identifies $T/\varpi^n$
+with $Y[\varpi^n]$. Under this identification reduction from $n=2$
+to $1$ is multiplication by $\varpi$ and the map $i:w\mapsto\eps w$
+from $V_0$ to $T/\varpi^2$ is inclusion of torsion. The local Kummer
+subgroup $\mathcal L_n(v)$ is the kernel of the map into
+$H^1(\Q_v,Y)$. Reduction maps $\mathcal L_2(v)$ onto $\mathcal L_1(v)$
+by the quotient map on $Y(\Q_v)/\varpi^nY(\Q_v)$. Also
+$i_*^{-1}\mathcal L_2(v)=\mathcal L_1(v)$ since the maps to
+$H^1(\Q_v,Y)$ agree after inclusion. This allows a kernel for $i_*$.
+
+\paragraph{A scalar obstruction.}
+Write $L_g$ for the action on $V_0$. At level two the action is
+$(1-\eps\kappa(g)J)L_g$. The residual classes are unramified
+off $S\cup P$ by silence and good reduction. For representatives $x,y$
+on $G_{\Q,S\cup P}$ choose a $B$-valued cochain there with
+\[
+ \dd b_{xy}=[Jx\cup y].
+\]
+Indeed the auxiliary cup vanishes locally by the integral Kummer
+calculation. Poitou--Tate identifies the dual of the localization
+kernel in degree two with the strict $H^1$ for $A$, zero by the
+choice of $S$ in \eqref{eq:dstrict}.
+Enlarge the support to $\Sigma$ including all silent ramification.
+At each $v\in\Sigma$ take a local Kummer lift $x+\eps X_v$, adjusting
+by a coboundary to get the specified reduction on cocycles. Then
+$\dd X_v=\kappa\cup Jx$. Define
+\[
+ F_\kappa(x,y)=\sum_{v\in\Sigma}\inv_v
+       \big([X_v\cup y]+\kappa\cup b_{xy}\big).
+\]
+The two differentials cancel in $\Fp(1)$ since $J:V_0\to V_0\otimes A$
+is equivariant and $A\otimes B=\Fp(1)$. Extra unramified places
+contribute zero by unramified lifts and cohomological dimension one.
+
+Changing $b_{xy}$ adds a global cocycle to the primitive, with zero
+total contribution by reciprocity. Two choices of $X_v$ differ by a
+residual Kummer cocycle by the preimage identity, so isotropy applies.
+For $x\mapsto x+\dd u$ change $X_v$ by $-\kappa\cup Ju$ and $b_{xy}$
+by $[Ju\cup y]$. These changes cancel. For $y\mapsto y+\dd w$ change
+$b_{xy}$ by $-[Jx\cup w]$. The summand changes by
+$-\dd[X_v\cup w]$. Thus $F_\kappa$ is well defined and bilinear by
+additivity of the choices.
+
+\paragraph{Necessity.}
+If $x$ lifts globally with the Kummer conditions, one may use the
+global lift everywhere, so reciprocity gives $F_\kappa(x,-)=0$.
+The global finite Selmer groups are the $\varpi^n$-torsion of the
+divisible-coefficient Selmer group since $Y[p^\infty]^{G_\Q}=0$
+and the local conditions are preimages. Reduction between them
+is multiplication by $\varpi$. Its image contains the $\varpi$-torsion
+of the maximal divisible subgroup, of dimension $m$. Thus
+$m\le\dim\operatorname{rad} F_\kappa$, where the radical here is the
+left kernel. No criterion for sufficiency of the obstruction is needed.
+
+\paragraph{Symmetry.}
+Choose $b_{yx}=b_{xy}+h$ where $h(g)=[Jx(g),y(g)]$. Expanding
+$\dd h$ gives $[Jy\cup x]-[Jx\cup y]$. For lifts $x+\eps X,y+\eps Z$
+at one place put $q(g)=[x(g),Z(g)]$. The coefficient of $\eps$ in
+their skew-Hermitian cup is
+\[
+ [X\cup y]-[Z\cup x]-\kappa\cup h+\dd q .
+\]
+Indeed the second argument contributes $-[x\cup Z]$ and
+$\kappa(g)[x(g),JL_g y(l)]$ at $(g,l)$, giving the formula by
+$\dd Z=\kappa\cup Jy$. The cup vanishes in cohomology by reduction of
+the integral Kummer cup, as both classes come from the completed
+local points. The scalar action on $\Fp[\eps](1)/(\eps^2)$ respects
+each coefficient separately. Thus $F_\kappa$ is symmetric. For equal signs
+take $b_{xy}=0$ and project the lift onto the sign of $x$ by $C$.
+Then $X$ has opposite sign, so the entry vanishes. This proves the
+matrix shape. The two off-diagonal blocks have disjoint images of
+equal dimension, giving the asserted bound.
+
+\paragraph{Marked switches.}
+Fix the residual basis and primitives off all silent positions.
+For a switch $\kappa\mapsto\kappa+\psi$ with $\psi=\dd c$ at
+$S\cup P$, the local isomorphism $1+\eps cJ$ changes $X_v$ by
+$cJx$. The difference is $\dd(cb_{xy})$ there. At silent primes use
+$x=\dd u$ and the coboundary lift $X_v(g)=-\kappa(g)JL_g u$.
+The difference is $\psi\cup z$ for $z=b_{xy}-[Ju\cup y]$, an
+unramified cocycle. Only the two changed marks contribute. By
+\eqref{eq:dmark} their increment is
+\[
+ F_{\kappa+\psi}(x,y)-F_\kappa(x,y)
+     =t^0 z_{q^0}(\sigma_{q^0})-t^1 z_{q^1}(\sigma_{q^1}).
+\]
+These increments add exactly for simultaneous switches.
+
+The commutator calculation of \S\ref{sec:dswitch} at $j=1$ permits
+every rectangular increment with the readings fixed. Its field only
+records the residual action, cocycles and primitives, hence has bounded
+degree independently of the number $r$ of switches. Draw the baseline
+and then $r$ alternatives at distinct silent positions split in $M$. By
+Lemma~\ref{lem:dsample}, each prescribed increment has conditional
+probability at least $c>0$ for bounded $d$ on surviving histories.
+For any nontrivial additive character $\lambda$, averaging the fair
+bit at increment $U$ gives a factor of modulus
+$|1+\lambda(U)|/2$, at most $\cos(\pi/p)$ for some prescribed $U$.
+Taking the product over bits and iterating the conditional bound
+gives an absolute character average on the mass of each split at most
+$(1-c(1-\cos(\pi/p)))^r+o(1)$, including discarded mass.
+Fourier inversion, first letting the order bound grow and then $r$,
+proves the claim since the switched sample has the original marginal
+and rank is independent of basis.

@@ -1,0 +1,11 @@
+Invariants, Frobenius tests and reductions verified. Rows [[1, 1, 1], [1, 2, 1], [1, 1, 2]]
+Denominator 27 symbols [-1, 1, -1, -1, 1, 0, -1, 1, 1] coefficients through degree five [0, 0, 0, 2, 1, 2]
+1200 exact recurrence evaluations passed for p = 3, 5, 7, 11, 13 and sizes 1 to 24.
+Counter({'singular direction': 33592, 'invertible cubic coefficient': 144, 'commuting': 144})
+Probability of nonsingularity in every direction 13312/1594323
+Conditional probabilities for 3-ranks 24,22,18:
+['1/54', '13/27', '1/2']
+Independent graded dimensions: {(3, 9, 18, 18, 9, 3): 144, (3, 9, 15, 15, 9, 3): 144}
+All 144 planes of the second type have quadratic image ranks 0 and 2 with counts 1 and 26.
+Local sign and cup identity passed on 324 ordered group pairs for each of 4 entries.
+Paired correction passed on all 34 additive generators at precisions 1, 2, 3.

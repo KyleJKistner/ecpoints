@@ -1,0 +1,171 @@
+\section{Independence over the cyclic field}
+\begin{proposition}\label{prop:tight}
+For each fixed $g$, with probability tending to one, every stable
+$J\subset D^g$ containing no nonzero $D\otimes B_0$ has zero
+restricted Selmer space. The dimension $m=\dim\mathcal S$ is tight.
+With probability tending to one the $\ell m$ coordinate classes
+over $K$ of a basis of $\mathcal S$ are independent over $\Fp$.
+\end{proposition}
+\begin{proof}
+Use the residual simulation above. Fix the positions outside the
+intervals, the data at $\Sigma$, and the labels in the intervals.
+It suffices to work on the counts of Section~\ref{sec:fselect}.
+There are $\ll\gamma T+o(T)$ outside positions, with a constant
+independent of small $\gamma$. Initially put unramified conditions
+in all intervals. Expose one positive-width prime at a time, making
+the indicated change there. Silent positions need no change.
+
+Track both the systems on the stated $J$ and their dual systems,
+and all stable subspaces of those systems with pulled-back conditions.
+Include the single full $D$. All coefficient spaces have the form
+$V\otimes W$ for a fixed $\Delta$-module $W$. The number of systems
+depends only on $g,p,\ell$. Write $d_i(W)$ for the current dimension
+after $i$ changes, with the ambient system understood. Initially
+all dimensions are $O_g(1+\gamma T)+o(T)$, by recording inertia
+away from $\Sigma$ and using finiteness on fixed support.
+Every jump is bounded by a constant $C_g$ by restriction to strict
+classes. Write $\eta_q(W)$ for the local dimension minus $w_q\dim W$.
+This is $\delta_q(W)$ on primal subspaces. On a dual subspace
+$R\subset J^\vee$ it is
+\begin{equation}\label{eq:dual}
+           \eta_q(R)=\delta_q(R^\perp)-\delta_q(J).
+\end{equation}
+Indeed the image of $L_q(J)$ in cohomology for $J/R^\perp$
+has dimension $\dim L_q(J)-\dim L_q(R^\perp)$. Its annihilator
+in cohomology for $R$ is the desired condition.
+
+\paragraph{A localization estimate.}
+Suppose $d_i(W)-d_i(W')\ge h$ for every proper stable $W'\subset W$,
+with $h$ fixed. Except with conditional probability
+$O_g(p^{-h})+o(T^{-2})$ on the good histories, the localization
+of the old space is onto the full unramified space at the next
+prime. First restrict to $G_K$. This is injective on cohomology
+by the degree. Contracting the resulting vector with any nonzero
+functional on $W$ has kernel the old space on the largest
+stable subspace in the functional's kernel. Indeed vanishing is
+preserved under all translates, and stable inclusions split.
+For each such functional choose $h$ classes with independent
+contractions over $K$.
+
+Include the cocycles of all chosen classes over $\Q$ in the
+testing field of Lemma~\ref{lem:fsampling}. This costs bounded
+degree and no new ramification outside the exposed support and
+$\Sigma$. Independent $V$-classes over $K$ remain independent
+on $G_{K(E[p])}$ since the central $-1$ kills the inflation
+term. Their joint image there is the full product of copies of $V$,
+by simplicity and $\End_{\GL_2}(V)=\Fp$. Consequently the tuple of
+evaluations of the chosen classes for a fixed contraction, conditional
+on the residual Frobenius, is uniform in $V^h$ for that contraction.
+For a nonzero functional on the target $V/(\sigma_q-1)V\otimes W$
+use one of its nonzero rows in a basis of the dual coinvariants.
+The other rows cannot cancel its $h$ independent coordinates
+identically. More precisely the joint image for all contractions
+is $V$ tensored with the space of coordinate classes dualized,
+so the different rows of the evaluations are independent.
+The chance of vanishing on all $h$ vectors is $p^{-h}$.
+Union bound over the bounded list of target functionals.
+The test for failure on the entire chosen list is conjugation
+invariant. This proves the estimate. Comparison through the relaxed
+and strict conditions gives on success
+\[
+      d_{i+1}(W)\le d_i(W)+\eta_{q_{i+1}}(W).
+\]
+On failure an additional $2C_g$ suffices, increasing $C_g$ if needed.
+
+\paragraph{Creating a large gap on the dual side.}
+Reserve $\lfloor eT\rfloor$ width-one positions, where $e>0$
+will be sufficiently small, and randomly permute the other $N$
+positive-width positions. We have $N\asymp T$. Each width-one
+orbit occurs its actual frequency times $i$, up to $o_{\Prob}(T)$,
+uniformly over prefixes of length $i\le N$. All such frequencies
+exceed some $c>0$ independent of sufficiently small $e,\gamma$.
+Use hypergeometric variance on a fixed fine mesh followed by
+monotonicity, then refine the mesh. In the prefix stop at any
+excluded history of Lemma~\ref{lem:fsampling}.
+For $h$ sufficiently large, failures of the preceding estimate
+where the gap test holds then number at most $\rho T$ with
+probability tending to one, simultaneously for the finite list
+of systems, for any prescribed $\rho>0$. This follows from the
+bounded-increment martingale inequality applied to indicators
+minus conditional means. Stopping itself costs $o(1)$.
+
+Fix $J$ containing no nonzero whole copy. Put
+$A_i=-\sum_{k\le i}\delta_{q_k}(J)$.
+For every proper $R\subset J^\vee$ the nonzero $R^\perp\subset J$
+is subject to a strict loss on some width-one orbit. Thus over
+any segment $(i,j]$ the total of \eqref{eq:dual} is at most
+\[
+          A_j-A_i-c(j-i)+o_{\Prob}(T).
+\]
+No knowledge in advance of the width-two losses is needed.
+For any prescribed small $b>0$ this gives, with probability
+tending to one, simultaneously for $i\le N$,
+\[
+ d_i(J)\le bT,\qquad d_i(R)\le A_i-ci+bT\quad(R\subsetneq J^\vee),
+ \qquad d_i(J^\vee)\ge A_i-bT .
+\]
+The last inequality follows from the Greenberg--Wiles dimension
+formula relative to the initial system. For the first two use
+induction on subspace dimension, with upper envelopes $0$ and
+$A_i-ci$ respectively. The latter is at least $-o_{\Prob}(T)$
+even for the zero subspace by the same segment estimate. At the
+last time before $i$ with a gap below $h$, use the smaller
+subspace bound plus $h+C_g$ for the next value. From then to $i$
+use the segment bound and at most $2C_g\rho T$ correction for
+failures. When no such time exists start at the initial value.
+The depth is bounded, hence taking $\gamma,\rho$ small enough
+and $h$ large proves the bounds. The primal argument, using
+$\delta_q\le0$, works for the full $D$ as well.
+
+\paragraph{Finishing the exposure.}
+Take $e$ small enough that at most $2C_g eT$ loss of gap still
+leaves all the dual gaps for each such $J$ bounded below by a
+positive multiple of $T$ during the reserve. Then take $b$ much
+smaller than $e$. Stop if the prefix conclusions fail.
+At a reserved step dual surjectivity holds except with probability
+$O_g(p^{-h})+o(T^{-2})$. On surjectivity the relaxed primal
+localizations are unramified by global reciprocity, so no increase
+is possible. If $d_i(J)>0$, pick one nonzero class. On restriction
+to $K$ some multiplicity component has a nonzero coordinate, hence
+all its $\Delta$ translates are nonzero. In the group model a
+specified active coordinate in that component has nonzero
+localization with probability $1-1/p$. The test that at least
+one active coordinate is nonzero is invariant, so the lower
+bound persists up to the sampling error. Such a class is lost
+when the transverse condition is imposed.
+
+With $Z_i=2^{d_i(J)}-1$, set to zero on stopped paths,
+bounded jumps now give
+\[
+       \E_i Z_{i+1}\le \alpha Z_i+O_g(p^{-h})+o(T^{-2})
+\]
+for a fixed $\alpha<1$ and all large fixed $h$. Indeed a drop
+at positive dimension at least halves $Z_i$, while on failure
+$Z_{i+1}\le 2^{C_g}(Z_i+1)$. Iterate from $Z_N\le 2^{bT}$
+with $b\log 2<-e\log\alpha$. Taking the limit superior and
+then letting $h$ grow gives the vanishing assertion.
+
+For $D$ alone each proper stable subspace has just been treated.
+When all gaps for $D$ exceed a fixed sufficiently large threshold
+$h_0$, surjectivity for $D$ at a reserved step holds with high
+conditional probability. The system is self-dual and at least
+one coordinate changes, so this forces a drop. Otherwise
+$2^{d_i(D)}\le 2^{h_0}\sum_{W\subsetneq D}2^{d_i(W)}$, summing
+over stable subspaces. The stopped expectation of $2^{d_i(D)}$
+therefore satisfies a geometric contraction with an added constant
+times the sum of those proper-subspace expectations. Iterating
+gives a bounded final stopped expectation since the decaying initial
+terms contribute at most $O_g(T2^{bT}\alpha_1^{\lfloor eT\rfloor-1})$
+for some $\alpha_1<1$, decreasing $b$ again. This proves tightness
+without any moment assertion on the excluded sample.
+
+Finally for any stable $J\subset D^g$, split off its largest
+$D\otimes B_0$ using a projection in the multiplicity factor,
+which preserves all local conditions. The complementary piece
+has zero Selmer space with high probability. Bound $m$ first,
+and apply this conclusion to all $g=m$ up to that bound.
+A relation over $\Fp$ between the $\ell m$ classes over $K$
+puts the basis tuple in a proper stable $J$, by intersecting the
+kernels of all translates. It would then lie in $D\otimes B_0$
+for a proper $B_0$, contradicting the basis property.
+\end{proof}

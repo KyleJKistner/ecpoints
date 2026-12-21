@@ -1,0 +1,50 @@
+verify563.py
+Point counts at (2, 3, 7, 13, 17) are (4, 5, 13, 12, 21)
+Invariants, Frobenius tests, independent reductions and twist verified.
+Parity 1 : 1793 rows, rank 563 mod 101, primitive lift checked.
+Parity -1 : 1793 rows, rank 563 mod 101, primitive lift checked.
+l,k,units,gen,exps,matrix,dets 37 44 [11, 27, 25] 2 [0, 0, 1] (0, 2, 0) [2, 2, 1, 1]
+Conductor 7 direction (1, 0) doubled coefficients [2, -4, 2] norm 9
+Conductor 37 direction (0, 1) doubled coefficients [-8, 4, 4] norm 36
+Conductor 259 direction (1, 1) doubled coefficients [-2, 4, -2] norm 9
+Conductor 259 direction (1, 2) doubled coefficients [-2, 4, -2] norm 9
+Normalized analytic ratio: 26244
+Denominator 7 generator 3 coefficients [2, -4, 2]
+Denominator 9 generator 4 coefficients [2, -4, 2]
+Odd symbols for a/11, 1 <= a <= 5: [0, 0, 0, 4, 0]
+Units at 7: [3, 2, 6] exponents modulo sign: [1, 2, 0] determinant: 2
+All 39 derivative partial sums <= -1, derivative tail < 0.65.
+Re I(1/7): partial sum > 2.5 and tail < 0.53.
+L(E^(-11),1)/2: partial sum > 0.7 and tail < 0.21.
+All exact finite checks passed.
+heights.py
+l, marking, point count, squared residues, matrix: 7 3 13 [2, 4, 1] (1, 0, 2)
+l, marking, point count, squared residues, matrix: 37 2 44 [10, 26, 33] (0, 2, 0)
+Pencil determinants: [2, 1, 1, 2]
+l, marking, point count, squared residues, matrix: 19 2 23 [6, 4, 5] (1, 0, 1)
+l, marking, point count, squared residues, matrix: 73 2 68 [8, 36, 65] (0, 1, 1)
+Pencil determinants: [1, 1, 2, 2]
+l, marking, point count, squared residues, matrix: 541 2 529 [222, 211, 418] (2, 1, 1)
+l, marking, point count, squared residues, matrix: 1297 2 1300 [987, 691, 368] (1, 0, 2)
+Pencil determinants: [1, 2, 1, 2]
+towers.py
+Parity 1 : 1793 rows, rank 563 mod 101, primitive lift checked.
+Primes 7 37 with markings 3 2 and q = 3
+Order 3 orbit norms: [9, 9, 9, 36]
+Relative product 26244
+Primes 19 73 with markings 2 2 and q = 9
+Order 3 orbit norms: [9, 1089, 144, 9]
+Order 9 orbit norms: [9, 12321, 15303744, 106929, 12321, 488601, 39275289, 2601, 9, 12321, 4652649, 12321]
+Relative product 9010560784870795054169996442930255642710650048667012385186816
+Verified valuation 32
+Primes 541 1297 with markings 2 2 and q = 27
+Order 3 orbit norms: 4 orbits
+Order 9 orbit norms: 12 orbits
+Order 27 orbit norms: 36 orbits
+Verified valuation 104
+law.py
+q,d = 3 1 probabilities 0, 8/9, 0, 0, 1/9
+q,d = 3 2 probabilities 16/81, 88/243, 32/81, 0, 11/243
+q,d = 5 2 probabilities 192/625, 696/3125, 288/625, 0, 0, 0, 29/3125
+q,d = 3 3 probabilities 3328/19683, 7280/19683, 2288/6561, 1664/19683, 547/19683
+Finite-field checks passed.

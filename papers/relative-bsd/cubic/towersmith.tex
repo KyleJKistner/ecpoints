@@ -1,0 +1,87 @@
+\subsection{Quadratic twists over a fixed field in a tower}
+\label{subsec:tower-smith}
+
+The squareclass test in Lemma~\ref{lem:imag-test} survives passage
+to a field whose normal closure has degree a power of two. The key
+point is that the three squareclasses have product one and are
+permuted cyclically by an automorphism fixing that normal closure.
+
+\begin{lemma}\label{lem:tower-smith}
+Let $F/\mathbb Q$ be a fixed field of degree $2^k$ whose normal
+closure $P$ has $2$-group Galois group. Suppose $E(\mathbb Q)[2]=0$,
+with $f$ and $K_2$ as in Lemma~\ref{lem:imag-test}.
+Assume \eqref{eq:imag-test} if $\operatorname{disc}(f)<0$ and
+$\mathbb Q(\sqrt{\operatorname{disc}(f)})\subset F$.
+In particular every semistable $E$ with $E(\mathbb Q)[2]=0$
+satisfies these hypotheses for every such $F$.
+
+For a quadratic extension $L/F$ with character $\chi$, put
+$B_\chi=E_F^\chi$ and $t_\chi=s_2(E/L)-s_2(E/F)$. Then
+\[
+ t_\chi=s_2(B_\chi/F),\qquad
+ (-1)^{t_\chi}=w(B_\chi/F)=w(E/L)/w(E/F).
+\]
+Order these extensions by the norm of their relative discriminant,
+allowing any nonempty set of local conditions at finitely many
+places of $F$. With density one,
+\[
+                  t_\chi=\frac{1-w(B_\chi/F)}2 .
+\]
+The probabilities and positive integer moments in
+Lemma~\ref{lem:quad-twists} hold with this $F$ and the corresponding
+local weights in \eqref{eq:weighted-disparity}.
+\end{lemma}
+
+\begin{proof}
+The irreducible cubic $f$ cannot have a root in $F$ by degree.
+Thus $\operatorname{Gal}(FK_2/F)$ is $S_3$ or $C_3$. Only the cyclic
+case requires a squareclass check, and in that case
+$\sqrt{\operatorname{disc}(f)}\in F$. Write $r_1,r_2,r_3$ for the
+roots and $a_i=-f'(r_i)$. At least one $a_i$ is a nonsquare in $K_2$.
+For negative discriminant this is the hypothesis, and for positive
+discriminant the largest root in a real embedding has positive
+derivative. The semistable case follows from Lemma~\ref{lem:imag-test}.
+
+Put $M=PK_2$. Since $[P:\mathbb Q]$ is a power of two,
+$\operatorname{Gal}(M/P)$ contains a $3$-cycle $\sigma$ on the
+roots. It commutes with $H=\operatorname{Gal}(M/K_2)$, since the
+commutator fixes both $P$ and $K_2$. If one $a_i$ were a square
+in $M$, all three would be. The three characters of $H$ given by
+\[
+             h\longmapsto h(\sqrt{a_i})/\sqrt{a_i}
+\]
+would coincide by commutation with $\sigma$. Their product is
+trivial because $\prod_i a_i=\operatorname{disc}(f)$ is a square
+in $K_2$. A quadratic character whose cube is trivial is trivial.
+Thus all three square roots would lie in $K_2$, a contradiction.
+In particular the required nonsquare persists in $FK_2$.
+
+Smith's Examples~3.2--3.3 therefore give the alternating case of
+his Theorem~2.14 over $F$, exactly as in the proof of
+Lemma~\ref{lem:quad-twists}. For each complete tuple of local
+characters at the auxiliary places, the discriminant norm is a
+fixed multiple of Smith's height. The same alternating matrix
+argument gives $s_2(B_\chi/F)\le1$ with density one. His
+Theorem~2.6 again gives uniform integrability of every fixed power
+of this corank for fixed $F$. Here the quadratic counting theorem
+of Bhargava--Shankar--Wang used in Lemma~\ref{lem:quad-count}
+applies over every fixed number field.
+
+For $k\ge1$, the subgroup $\operatorname{Gal}(P/F)$ has index two
+in some larger subgroup of $\operatorname{Gal}(P/\mathbb Q)$,
+by the normalizer condition for finite $2$-groups. Thus $F$ is
+quadratic over a field $F_0$. Apply
+\href{https://arxiv.org/abs/0906.1815}{Dokchitser--Dokchitser,
+Corollary~4.8} to $F/F_0$ and $L/F$. For $F=\mathbb Q$ use
+\href{https://arxiv.org/abs/math/0610290}{their \emph{On the
+Birch--Swinnerton-Dyer quotients modulo squares}, Theorems~1.4
+and~4.19} (Monsky for $p=2$)
+for the base field instead. Taking the quotient of the resulting
+signs and using
+$\operatorname{Res}_{L/F}E_L\sim_F E_F\times B_\chi$
+gives the corank difference and root number quotient for every
+extension. Parity now
+determines the corank on the density-one set. The local parity
+formula and averaging in Lemma~\ref{lem:quad-twists} apply over
+$F$ without change.
+\end{proof}

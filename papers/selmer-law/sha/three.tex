@@ -1,0 +1,168 @@
+\section{Three cubic directions and the first failure of uniqueness}
+\label{sec:three}
+\begin{theorem}\label{thm:three}
+Suppose $p=r=3$, $G=C_3^3$, and retain \textup{(H1)--(H3)}
+and $\Sha(E/\Q)[3]=0$. Let $\mathcal A$ be the event that
+all thirteen cubic subfields have rank three and trivial
+$3$-primary $\Sha$. Its limiting relative probability is
+$13312/1594323$. On $\mathcal A$, all degree-nine subfields
+have rank three and $3$-primary group $(\Z/3)^6$. The top rank
+is three and the complete conditional distribution is
+\[
+\begin{array}{ccc}
+\toprule
+ \Sha(E/F)[3^\infty]&\dim_{\F_3}\Sha(E/F)[3]
+                        &\text{limiting probability given }\mathcal A\\
+\midrule
+ (\Z/3)^{18}\oplus(\Z/9)^6&24&1/54\\
+ (\Z/3)^{14}\oplus(\Z/9)^8&22&13/27\\
+ (\Z/3)^6\oplus(\Z/9)^{12}&18&1/2\\
+\bottomrule
+\end{array}
+\]
+The first two rows occur with the very same fixed first-order
+matrices, each with positive probability. In particular the
+orders and abstract $3$-primary groups in all proper subfields,
+even supplemented by the first derivatives, do not determine
+the top group.
+\end{theorem}
+
+\begin{proof}
+For each actual field use Lemma \ref{lem:models}. By Section \ref{sec:exp}, $\mathcal A$ is exactly (6.1). The
+degree-nine assertion follows from (6.2), and at the top
+$|T_F|=3^{3(13-3)}=3^{30}$ with exponent nine. It remains
+to compute one residual dimension.
+
+For generators $g$ of the three factors take variables
+$([g]-[-g])/2$, giving the residual group ring
+\[
+ \F_3[X,Y,Z]/(X^3,Y^3,Z^3),\qquad X^*=-X,\quad Y^*=-Y,\quad Z^*=-Z.
+\]
+Indeed these elements generate the augmentation ideal modulo
+its square and the dimensions agree. Reduction of the Haar law
+is uniform on all skew-Hermitian augmentation matrices by the
+skew projection. The linear coefficients $B,C,D'$ are independent
+uniform symmetric matrices. The quadratic term $Q_2$ consists
+of six independent uniform alternating matrices, independent
+of the linear part.
+
+\subsection*{An exhaustive count of planes}
+On $\mathcal A$ the ordered triple spans a three-plane in
+$\Sym_3(\F_3)$. Each such plane occurs with equal weight among
+admissible planes, with $26\cdot24\cdot18$ ordered bases.
+An invertible linear substitution of $X,Y,Z$ preserves the
+ring, involution and uniformity in the remaining degrees.
+Put $H=B^{-1}C$, $J=B^{-1}D'$ for the basis in reduced row
+echelon form, using coordinates $11,22,33,12,13,23$. The
+finite count is
+\[
+\begin{array}{lr}
+\toprule
+ \text{at least one singular direction}&33592\\
+ \text{all nonsingular and }HJ=JH&144\\
+ \text{all nonsingular and }\det(H^2J+HJH+JH^2)\ne0&144\\
+ \text{other}&0\\
+\bottomrule
+\end{array}
+\]
+For reproducibility, \texttt{nets.py} loops over the twenty
+pivot triples in six columns. In row $i$ place a one in pivot
+column $c_i$ and fill every nonpivot position to its right
+independently with $0,1,2$, setting the remaining entries to
+zero. Test the thirteen determinants at $(1,a,b),(0,1,b)$ and
+$(0,0,1)$, then the two matrix tests in the table. This lists
+each plane exactly once. Thus
+$\Prob(\mathcal A)=288\cdot26\cdot24\cdot18/3^{18}$
+in the limit, and the two good types have equal conditional weight.
+
+\subsection*{Elimination and the cubic term}
+Set $A=\F_3[Y,Z]/(Y^3,Z^3)$ and $\mathfrak a=(Y,Z)$ in $A$.
+Lift the matrix to $A[[X]]$ using degrees below three in $X$
+and multiply on the left by $B^{-1}$. It has the form
+\[
+           XI_3+YH+ZJ+B^{-1}Q_2+\text{terms of degree }\ge3 .
+\]
+Before imposing $X^3=0$ the cokernel is free of rank three over
+$A$, with the three constant basis vectors as basis. Indeed
+modulo $\mathfrak a$ the matrix is $X$ times an invertible
+matrix. The same injectivity with cokernel the constant vectors
+holds on each graded piece of the finite $\mathfrak a$-filtration,
+so the assertion follows by lifting and subtracting on each
+piece. Write $W$ for the action of $X$ on this free module.
+For the matrix $\sum X^i P_i$ the relations are $\sum W^i P_i=0$
+with column conventions. Hence
+\[
+ W=W_1+W_2+\cdots,\qquad W_1=-YH-ZJ,\qquad
+ \dim_{\F_3}(\X_F/3)=27-\rk_{\F_3}(W^3:A^3\to A^3).
+\]
+Here subscripts are homogeneous degrees in $Y,Z$. If the
+$Y^2Z$ coefficient of $W_1^3$ is invertible, constant vectors
+give three independent cubic images and their $Z$-multiples
+give all three quartic images. Higher inputs vanish since
+$\mathfrak a^5=0$. Thus the last rank is six, and subtracting
+the three free summands gives $3$-rank eighteen.
+
+\subsection*{Commuting case and the quadratic term}
+Suppose $HJ=JH$. The matrix $H$ has no eigenvalue in $\F_3$ by
+(6.1), so its characteristic polynomial is irreducible of
+degree three. The three eigenlines over $\F_{27}$ are mutually
+orthogonal for $B$ by self-adjointness, and are preserved by $J$.
+After a congruence the linear part is diagonal with entries
+$b_i(X+L_i)$, $b_i\ne0$, where $L_i$ are linear in $Y,Z$ and
+pairwise distinct. Denote the transformed quadratic term again by
+$Q_2$. We have $W_1=\operatorname{diag}(-L_i)$ and
+$(W_2)_{ih}=-b_i^{-1}(Q_2)_{ih}(-L_i,Y,Z)$ by the column
+relations. Now $W_1^3=0$, so only degree four can contribute
+to $W^3$. Its entries are
+\[
+              (W^3)_{ih}
+        =-b_i^{-1}(L_i-L_h)^2(Q_2)_{ih}(-L_i,Y,Z).               \tag{7.1}
+\]
+Indeed the three possible positions of $W_2$ give the factor
+$L_i^2+L_i L_h+L_h^2=(L_i-L_h)^2$.
+
+Multiplying on the left by $\operatorname{diag}(b_i)$ gives an
+alternating matrix times $Y^2Z^2$. Exchanging $L_i$ and $L_h$
+in the evaluation does not change the product since
+$(L_i-L_h)^3=0$. The linear map onto the three alternating
+coordinates is surjective after scalar extension. For each
+pair separately one can choose a quadratic independent of
+$X$ whose product with $(L_i-L_h)^2$ is nonzero. This follows
+from the perfect multiplication of degree two with degree
+two into the socle $\F_{27}Y^2Z^2$. Thus the original map to
+$W^3$ has rank three over $\F_3$, since extending the field
+preserves rank. Every nonzero output has matrix rank two.
+Consequently the operator has rank zero with probability $1/27$
+and rank two otherwise. Subtracting the free rank gives $24$
+and $22$. If the multiplicities of orders three and nine are
+$u,v$, then $u+2v=30$ and $u+v$ is this $3$-rank. This proves
+the table. A fixed commuting triple has positive mass, and the
+conditional split applies to each such triple. With a fixed
+base Selmer basis its first derivatives are defined in common
+coordinates by Lemma \ref{lem:models}. The finite precision
+equidistribution in Section \ref{sec:law} applies since changes
+of basis trivial at augmentation preserve these linear terms
+when $D=0$.
+\end{proof}
+
+\paragraph{Independent finite check.}
+The script \texttt{graded.py} repeats the computation without
+diagonalization. Since the first row is an isomorphism from
+an admissible plane to $\F_3^3$, one can enumerate the $3^9$
+linear maps giving the other three independent entries from
+that row. In degrees $0,\ldots,5$ multiplication by the linear
+part has ranks
+\[
+  (3,9,18,18,9,3)\quad\text{or}\quad(3,9,15,15,9,3),
+\]
+each for $144$ planes. In the first case the first kernel
+occurs in degree three and the images fill every target of degree
+at least five. In the second, the only possible further rank
+comes from the degree-two kernel into the degree-four cokernel.
+Indeed a vector in the kernel of the linear part there can be
+corrected in degree three precisely if its quadratic image
+vanishes in this cokernel. All subsequent errors can be
+cancelled by the surjections onto degrees five and six. For
+each of the $144$ planes the $18$ quadratic parameters span
+a space of $27$ maps on this kernel, one of rank zero and
+the other $26$ of rank two. This recovers the same distribution.

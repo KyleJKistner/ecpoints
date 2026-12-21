@@ -1,0 +1,412 @@
+\section{Rank growth in dihedral quartic fields}\label{sec:dihedral}
+
+Let $D_4$ be the dihedral group of order eight. Count quartic fields $L$
+whose normal closure $M$ has group $G\simeq D_4$, once per
+$\mathbb Q$-isomorphism class, by $|\operatorname{disc}L|\le X$.
+Each $L$ has a unique quadratic subfield $F$. Put $D=M^{Z(G)}$, the
+biquadratic subfield of $M$, and let $V$ be the unique irreducible
+two-dimensional representation of $G$. For an elliptic curve
+$E/\mathbb Q$ set
+\[
+ g_2(L)=s_2(E/L)-s_2(E/F),\qquad g(L)=r(E/L)-r(E/F),\qquad
+ R_{L/F}(s)=L(E,V,s).
+\]
+All frequencies below sample $L$, even for assertions about $M$.
+
+\begin{theorem}\label{thm:dihedral}
+Suppose $E(\mathbb Q)[2]=0$. Allow $F$ to range over any nonempty
+set of real quadratic fields, including a single field or all of them.
+Then $g_2(L)=0$ and $g_2(L)=1$ each have density $1/2$.
+The function $R_{L/F}$ is entire and
+$\operatorname{ord}_{s=1}R_{L/F}\equiv g_2(L)\pmod 2$.
+In particular $g(L)\le1$ on a set of density one, and the simultaneous
+equalities $E(L)=E(F)$ and $E(M)=E(D)$ have lower density at least $1/2$.
+
+Suppose in addition that the Tate--Shafarevich group of $E/L$ is
+finite for a density-one set in this family. The following two outcomes
+then each have density $1/2$.
+\[
+\begin{array}{cccc}
+\toprule
+ g(L)& E(L)/E(F) & E(M)/E(D) & \operatorname{ord}_{s=1}R_{L/F}\\
+\midrule
+ 0 & 0 & 0 & 0\\
+ 1 & \mathbb Z & \mathbb Z^2 & \text{positive and odd}\\
+\bottomrule
+\end{array}
+\]
+The statements persist with nonempty conjugation-invariant conditions
+at finitely many finite places of each $F$, leaving the real places free.
+For fixed $F$, every positive integer moment of $g_2$ tends to $1/2$,
+and under the finiteness assumption the same holds for $g$.
+\end{theorem}
+
+The first row gives Diophantine stability in the sense of
+\href{https://arxiv.org/abs/1503.04642}{Mazur--Rubin, with an
+appendix by Larsen}.
+There is no restriction on the rank over $F$. Assuming also the
+rational rank theorem cited in Corollary~\ref{cor:multiquad}, the
+rank conjecture holds for $E/L$ and $E/M$ throughout this row.
+We give a family with exact order in both rows below.
+
+\subsection{Discriminants and the sum over quadratic fields}
+
+The next two lemmas allow $F$ of either signature. Write
+$\Delta_F=|\operatorname{disc}F|$, let $r_2(F)$ count its complex
+places and put
+\[
+ c_F=2^{-r_2(F)}\frac{\operatorname{Res}_{s=1}\zeta_F(s)}{\zeta_F(2)}.
+\]
+Identify quadratic characters of $F$ with quadratic extensions $L/F$,
+omitting the trivial global character. For a local character $\psi$
+of order dividing two let $a_v(\psi)$ denote its conductor exponent
+at a finite place. Put
+\[
+ m_v(\psi)=
+ \begin{cases}
+ (Nv)^{-a_v(\psi)} & v\text{ finite},\\
+ 1 & v\text{ infinite}.
+ \end{cases}
+\]
+Here $Nv$ is the residue cardinality. A finite list of local conditions
+specifies permitted tuples of characters at finitely many places.
+Write $\mu_F$ for their probability under the product of the local
+measures proportional to $m_v$, including the trivial local character.
+
+\begin{lemma}\label{lem:quad-count}
+For fixed quadratic $F$ the number of $L/F$ up to $F$-isomorphism
+with $N_{F/\mathbb Q}\mathfrak d_{L/F}\le Y$ and given local
+conditions is $c_F\mu_F Y+o_F(Y)$, where $\mathfrak d_{L/F}$ denotes
+the relative discriminant. At most $O_F(\sqrt Y)$ of the extensions
+fail to give $D_4$. If the conditions are invariant under
+$\operatorname{Gal}(F/\mathbb Q)$, the number $N_F(X)$ of the
+resulting dihedral quartics up to $\mathbb Q$-isomorphism satisfies
+\[
+ \lim_{X\to\infty}\frac{N_F(X)}X=\frac{c_F\mu_F}{2\Delta_F^2},
+ \qquad
+ \frac{N_F(X)}X\ll \frac{\log^2(2\Delta_F)}{\Delta_F^{3/2}}
+\]
+with absolute implied constant. Thus one can sum these limits, and
+limits for any subcounts, over any set of quadratic fields.
+\end{lemma}
+
+\begin{proof}
+The quadratic case of
+\href{https://arxiv.org/abs/1512.03035}{Bhargava--Shankar--Wang,
+\emph{Geometry-of-numbers methods over global fields I}},
+Theorems~1 and~2, gives the first asymptotic. The global automorphism
+weight is $1/2$, and every quadratic \'etale algebra locally has two
+automorphisms. The local discriminant norms give precisely the weights
+above by the conductor--discriminant formula.
+
+Let $\tau$ be the nontrivial automorphism of $F$. If the character
+$\chi$ of $L/F$ differs from $\chi^\tau$, their quadratic extensions
+generate a biquadratic extension of $F$. This is $M$, of degree eight
+over $\mathbb Q$, and its action preserving the two pairs of embeddings
+identifies $G$ with $C_2\wr C_2=D_4$. The stabilizer of one embedding
+is a reflection, contained in just one index-two subgroup. Hence
+$F$ is unique and precisely the two characters $\chi,\chi^\tau$
+give this $\mathbb Q$-isomorphism class.
+
+Write $L=F(\sqrt\alpha)$ and let $\mathfrak a$ be the squarefree
+ideal of primes where $\alpha$ has odd valuation. Each such prime
+ramifies, so $N\mathfrak a\le Y$. For each $\mathfrak a$ there are
+at most
+\[
+ |\mathcal O_F^\times/\mathcal O_F^{\times 2}|\,|\operatorname{Cl}(F)[2]|
+\]
+squareclasses. Indeed the ratio of two such elements generates a
+square ideal, whose square root gives a $2$-torsion class, with
+kernel given by units modulo squares. If $\chi=\chi^\tau$ then
+$\mathfrak a$ is $\tau$-invariant. Away from the primes over
+$\Delta_F$ it is generated by a rational integer, so there are
+$O_F(\sqrt Y)$ choices. This proves the exceptional bound. The
+discriminant identity $|\operatorname{disc}L|=\Delta_F^2
+N\mathfrak d_{L/F}$ gives the stated limit.
+
+For uniformity let $\eta_F$ be the quadratic Dirichlet character of
+$F$. The number of integral ideals of norm at most $Y\ge1$ is
+\[
+ \sum_{m\le Y}\ \sum_{d\le Y/m}\eta_F(d)
+ \ \le\ \sum_{m\le Y}\min(Y/m,\Delta_F)
+ \ \ll\ Y\log(2\Delta_F),
+\]
+by cancellation over complete periods, splitting the last sum at
+$Y/\Delta_F$. Minkowski's bound now gives
+$|\operatorname{Cl}(F)|\ll\sqrt{\Delta_F}\log(2\Delta_F)$.
+There are at most four unit squareclasses. Using the preceding
+squareclass bound with $Y=X/\Delta_F^2$ proves the estimate, which
+is summable since at most two quadratic fields have a given absolute
+discriminant. Dominated convergence gives the last assertion.
+\end{proof}
+
+\subsection{From local characters to Selmer coranks}
+
+Fix a quadratic $F$ of either signature. Write $E$ as $y^2=f(x)$
+with $f$ monic of degree three and with zero quadratic coefficient,
+and put $B_\chi=E_F^\chi$. Take $\Sigma$ to contain the infinite and
+dyadic places, the primes of bad reduction and any prescribed places.
+Enlarge it as in Lemma~6.1 of
+\href{https://arxiv.org/abs/1111.2321}{Klagsbrun--Mazur--Rubin,
+\emph{Disparity in Selmer ranks of quadratic twists of elliptic curves}}
+to satisfy their (6.1) and (6.2).
+Let $\alpha_v(\psi)\subset H^1(F_v,E[2])$ be the local Kummer image
+of the twist by $\psi$, using its canonical identification on $2$-torsion.
+For a Weierstrass discriminant $\Delta_E$ put
+\[
+ h_v(1,\psi)=\dim_{\mathbb F_2}
+ \frac{\alpha_v(1)}{\alpha_v(1)\cap\alpha_v(\psi)},\qquad
+ \omega_v(\psi)=(-1)^{h_v(1,\psi)}\psi(\Delta_E),
+\]
+where the character is evaluated via local reciprocity. Define
+\begin{equation}\label{eq:weighted-disparity}
+ \delta_v=\frac{\sum_\psi m_v(\psi)\omega_v(\psi)}
+                 {\sum_\psi m_v(\psi)},\qquad
+ \delta_F(E)=(-1)^{\dim_{\mathbb F_2}\operatorname{Sel}_2(E/F)}
+                   \prod_{v\in\Sigma}\delta_v.
+\end{equation}
+For independent local restrictions, sum over the allowed characters at
+each place. For a union of disjoint sets of such restrictions take
+the corresponding weighted average of the products, using their
+probabilities from Lemma~\ref{lem:quad-count}.
+
+\begin{lemma}\label{lem:quad-twists}
+Let $E(\mathbb Q)[2]=0$ and $K=F(E[2])$. Suppose either
+$\operatorname{Gal}(K/F)=S_3$, or $\operatorname{Gal}(K/F)=C_3$
+and $-f'(a)\notin(K^\times)^2$ for some root $a$ of $f$.
+This holds for every real quadratic $F$.
+Order the $\chi$ by relative discriminant norm, allowing any nonempty
+set of local conditions as above. The limiting probabilities for
+$s_2(B_\chi/F)=j$ are
+\[
+              \frac{1+(-1)^j\delta_F(E)}2\qquad(j=0,1).
+\]
+All positive integer moments tend to $(1-\delta_F(E))/2$.
+For each $\chi$ the global root number satisfies
+\begin{equation}\label{eq:quad-parity}
+ w(B_\chi/F)=(-1)^{s_2(B_\chi/F)}
+ =(-1)^{\dim_{\mathbb F_2}\operatorname{Sel}_2(E/F)}
+       \prod_{v\in\Sigma}\omega_v(\chi_v).
+\end{equation}
+In particular, a free real place gives $\delta_F(E)=0$.
+\end{lemma}
+
+\begin{proof}
+The cubic is irreducible over $\mathbb Q$ and stays irreducible over
+$F$, so $E[2]$ is irreducible over $F$ and $B_\chi(F)[2]=0$.
+We apply \href{https://arxiv.org/abs/2207.05143}{Smith,
+\emph{The distribution of $\ell^\infty$-Selmer groups in degree
+$\ell$ twist families II}}, Theorem~2.14, in the alternating case
+2.13 with $N=E[2^\infty]$, $\xi=-1$ and the Kummer conditions.
+Every quadratic twist is admissible. The only submodules of $N[2]$
+are $0$ and $N[2]$, both with Tamagawa ratio one since
+$N/N[2]\simeq N$ by multiplication by two. Thus every twist is
+favored. The remaining hypotheses are checked in Smith,
+Section~3.1, Examples~3.2--3.3. In the cyclic case the extra
+automorphism there can commute with the connecting maps only if
+all three entries of his (3.1), namely the $f'(a)$, are negatives
+of squares in $K$. For real $F$ a cyclic cubic $K/F$ is totally real,
+and at a real embedding the largest root has positive derivative.
+
+Fix a complete tuple of local characters on $\Sigma$, using it as
+Smith's set of local twists at $V_0=\Sigma$ (enlarging and subdividing
+if necessary). His height is the norm of the product of ramified primes
+outside $V_0$. These primes are tame, so the discriminant norm is this
+height times a constant on the tuple. Theorem~2.14 gives convergence
+in total variation for the whole nonincreasing sequence
+$r_2,r_4,\ldots$ of Selmer dimensions. Its eventual value is
+$s_2(B_\chi/F)$, since there is no rational $2$-torsion and the
+$2^\infty$-Selmer group is cofinitely generated. From a state $n$ the
+limiting chain moves to the nullity of a uniformly random alternating
+$n$-by-$n$ matrix over $\mathbb F_2$. It preserves parity. For $n\ge2$
+there is positive probability of leaving $n$ at each step, so almost
+surely the eventual value is zero or one. Total variation allows
+this conclusion for the limiting frequencies of the eventual value.
+
+For the parity, apply T. and V. Dokchitser,
+\href{https://doi.org/10.1515/CRELLE.2011.060}{\emph{Root numbers
+and parity of ranks of elliptic curves}}, Corollary~4.8, to
+$L/F$ and $F/\mathbb Q$. Divide the two root numbers and subtract
+the Selmer coranks, using the decomposition of the restriction of
+scalars from $L$ to $F$ into $E_F$ and $B_\chi$ up to isogeny.
+This gives the first equality of~\eqref{eq:quad-parity}. The
+Cassels--Tate pairing modulo divisibles and the absence of rational
+$2$-torsion give $s_2(B_\chi/F)\equiv
+\dim_{\mathbb F_2}\operatorname{Sel}_2(B_\chi/F)\pmod 2$.
+Klagsbrun--Mazur--Rubin, Lemma~6.3, Definition~7.1 and
+Proposition~7.2, give the second equality. Their Proposition~7.9
+gives opposite signs for the two characters of a real place.
+Averaging the identity with the discriminant weights in
+Lemma~\ref{lem:quad-count} proves the probability formula.
+
+Finally Smith's Theorem~2.6 with exponent one bounds the average
+of $\#\operatorname{Sel}_2(B_\chi/F)$ over twists of bounded height,
+since all the Tamagawa ratios are one. The full set of height at most
+$Y$ has size $O_F(Y)$ for fixed $\Sigma$, by summing the finitely
+many discriminant counts. Each allowed tuple has positive limiting
+mass. The same average therefore stays bounded for each tuple ordered
+by discriminant. As $2^{s_2(B_\chi/F)}\le
+\#\operatorname{Sel}_2(B_\chi/F)$, each fixed power of the corank
+is uniformly integrable. This proves the moment statement.
+\end{proof}
+
+\subsection{New points and the two-dimensional representation}
+
+\begin{lemma}\label{lem:quad-growth}
+For $F$ of either signature and $L$ dihedral as above,
+\[
+ \begin{aligned}
+ g_2(L)&=s_2(B_\chi/F),& g(L)&=r(B_\chi/F),\\
+ r(E/M)-r(E/D)&=2g(L),&
+ R_{L/F}(s)&=\frac{L(E/L,s)}{L(E/F,s)}=L(B_\chi/F,s).
+ \end{aligned}
+\]
+The $L$-identities hold initially in a right half-plane.
+If $E(\mathbb Q)[2]=0$, then outside finitely many $L$ in the
+entire family the quotients $E(L)/E(F)$ and $E(M)/E(D)$ are free
+abelian of ranks $g(L)$ and $2g(L)$, respectively.
+\end{lemma}
+\begin{proof}
+The two characters $\chi,\chi^\tau$ on $\operatorname{Gal}(M/F)$
+are distinct, so inducing $\chi$ to $G$ gives $V$. The permutation
+module for $L$ is the sum of the one for $F$ and $V$. Artin
+formalism gives the $L$-identities, and restriction of scalars as
+in Lemma~\ref{lem:quad-twists} gives the first two equalities.
+By Frobenius reciprocity $g(L)$ is the multiplicity of $V$ in
+$E(M)\otimes_{\mathbb Z}\mathbb C$. The center acts trivially on
+every linear character and by $-1$ on $V$. This gives the rank
+difference over $D$.
+
+There are finitely many torsion points of degree at most eight on
+$E$ by Northcott's theorem applied to the canonical height. A torsion
+point in $E(M)\setminus E(D)$ has stabilizer missing the nonidentity
+central element. Its stabilizer has trivial core, as every nontrivial
+normal subgroup of $D_4$ contains the center. Thus the normal closure
+of its field of definition is $M$. Only finitely many $M$, hence
+finitely many $L$, can occur in this way. As $D\cap L=F$, outside
+this finite set there is no new torsion in either quadratic step.
+
+For either step let $\sigma$ be its involution. If $nP$ is defined
+over the lower field for some $n>0$, then $\sigma P-P$ is torsion,
+hence invariant. It is also anti-invariant, so it is killed by two.
+A point of order two would generate a cubic field over $\mathbb Q$,
+impossible in $M$. Thus $P$ descends and both quotients are torsion-free.
+The assertion follows by Mordell--Weil.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dihedral}]
+For real $F$ each $B_\chi/F$ is modular by quadratic base change and
+twisting. Thus $R_{L/F}$ is entire, and its functional equation and
+\eqref{eq:quad-parity} give the parity assertion.
+Lemmas~\ref{lem:quad-count} and~\ref{lem:quad-twists} give the
+two probabilities for $g_2$ at fixed $F$. Removing the exceptional
+Galois quartics preserves the moment limits by uniform integrability.
+The factor of two for conjugate characters cancels in every average.
+The summable bound in Lemma~\ref{lem:quad-count} gives the probabilities
+also for varying $F$. Since $0\le g\le g_2$, the unconditional
+stability claim follows from Lemma~\ref{lem:quad-growth}.
+
+At each $L$ satisfying the finiteness hypothesis we have
+$s_q(B_\chi/F)=r(B_\chi/F)$ for every prime $q$, by the Kummer
+sequence and the isogeny decomposition over $F$ for $E/L$.
+In particular $g=g_2$. Choosing a large split ordinary prime as
+in Section~\ref{sec:detection} gives $R_{L/F}(1)\ne0$ if $g=0$
+by Lemma~\ref{lem:tr-detection}. For $g=g_2=1$ the order is odd.
+The table now follows, and uniform integrability at fixed $F$
+proves the moment claim. It suffices here to assume finiteness
+over $L$ at $2$ and at one such auxiliary prime for each $L$ in
+the density-one set.
+\end{proof}
+
+\subsection{An explicit family of absolute ranks one and two}
+
+\begin{corollary}\label{cor:eleven-inert}
+Let
+\[
+ E=X_0(11)\colon\quad y^2+y=x^3-x^2-10x-20 .
+\]
+Fix a real quadratic $F$ in which $11$ is inert and require the
+prime over $11$ to split in $L/F$. This condition has probability
+$121/244$ among dihedral quartics over $F$.
+Assume finiteness as in Theorem~\ref{thm:dihedral}, including the
+$11$-primary part, and use the rank-one theorem of
+Bansal--Jha--Pal--Venkat (Hypothesis R in Section~\ref{sec:varying}). Within the specified family
+\[
+        \big(g(L),\operatorname{ord}_{s=1}R_{L/F}\big)
+        =(0,0)\ \text{or}\ (1,1)
+\]
+with probability $1/2$ each. Up to a set of density zero, $(0,0)$
+occurs for mixed signature and $(1,1)$ for totally real or totally
+imaginary $L$. For $F=\mathbb Q(\sqrt2)$ the
+corresponding pairs of absolute arithmetic and analytic ranks of
+$E/L$ are $(1,1)$ and $(2,2)$. Each of these two outcomes together
+with the splitting condition has density $121/488$ over this $F$.
+\end{corollary}
+
+\begin{proof}
+The displayed model of
+\href{https://www.lmfdb.org/EllipticCurve/Q/11/a/2}{$X_0(11)$}
+has $\Delta_E=-11^5$, $c_4=496$ and $-c_6\equiv1\pmod{11}$.
+Thus its sole bad prime is $11$, of split multiplicative reduction,
+and $v_{11}(j(E))=-5$. Counting gives
+$\#E(\mathbb F_3)=\#E(\mathbb F_2)=5$. The former excludes rational
+$2$-torsion and the latter gives the Frobenius polynomial
+$T^2+2T+2$ at two, irreducible modulo $11$. Thus $E[11]$ is
+irreducible over $\mathbb Q$.
+
+For $v\mid11$ in $F$ the four local weights are $1,1,1/121,1/121$.
+Requiring $\chi_v=1$ gives the stated probability. Under this
+condition $B_\chi$ has split multiplicative reduction at $v$ and
+satisfies the residual and minimal lift hypotheses by
+Lemma~\ref{lem:dihedral-mml} below. The $11$-primary finiteness for
+$B_\chi/F$ follows from that over $L$ as above. For the rank-one
+row apply \href{https://arxiv.org/abs/2504.21799}{Bansal--Jha--Pal--Venkat,
+\emph{A $p$-Converse theorem for Real Quadratic Fields}},
+Theorem~1.3 (Theorem~9.2), with $p=11$. This is the additional
+preprint input giving a simple zero. Theorem~\ref{thm:dihedral}
+gives the other row and the probabilities.
+
+To see the signature distinction, insert the factors $\chi_w(-1)$
+in the root number product. They multiply to one by reciprocity.
+The normalized factors are one at good finite places, $-1$ at $v$,
+and $-\chi_w(-1)$ at each real place, as detailed in the proof of
+Theorem~\ref{thm:d4-all} below. Thus the sign is positive exactly
+when the two real characters differ. In particular the equality
+$E(L)=E(F)$ for almost every mixed-signature member already follows
+without finiteness from Lemmas~\ref{lem:quad-twists} and~\ref{lem:quad-growth}.
+
+For completeness, $11$ is inert in $\mathbb Q(\sqrt2)$ and
+$L(E/F,s)=L(E/\mathbb Q,s)L(E^{(2)}/\mathbb Q,s)$ there.
+The rational factors have conductors $11$ and $704=11\cdot8^2$
+and signs $+1,-1$, by the coprime twist formula with the primitive
+character $\eta_8$ of conductor eight, $\eta_8(-11)=-1$.
+We check the required nonvanishing directly. Write $a_n$ for
+the coefficients of $E$ and let
+\[
+ u=2\pi/\sqrt{11},\qquad z=2\pi/\sqrt{704},\qquad
+ I(x)=\int_x^\infty e^{-t}\,\frac{dt}{t}.
+\]
+Splitting the Mellin integrals of the weight-two forms at the
+Fricke fixed points and using their functional equations gives
+\[
+ \frac{L(E/\mathbb Q,1)}2=\sum_{n\ge1}\frac{a_n}{n}e^{-nu},
+ \qquad
+ \frac{L'(E^{(2)}/\mathbb Q,1)}2
+ =\sum_{n\ge1}\frac{\eta_8(n)a_n}{n}I(nz).
+\]
+In the second identity one differentiates at the center and uses
+$\int_1^\infty e^{-xt}\log t\,dt=I(x)/x$.
+The bound $|a_n|\le d(n)\sqrt n\le2n$, with $d(n)$ the divisor
+function, makes the first tail at most $2e^{-2u}/(1-e^{-u})<e^{-u}$.
+In the second sum the $n=3$ term is positive, and point counts give
+$a_5=1$, $a_7=-2$. Since $.23<z<1/4$ and $I(x)\le e^{-x}/x$,
+the terms from $n=5$ onwards have total absolute value at most
+\[
+ \frac{e^{-5z}}{25z}+\frac{2e^{-7z}}{49z}
+ +\frac{2e^{-9z}}{9z(1-e^{-2z})}
+ <0.45<e^{-1}\log 4<I(z).
+\]
+Both rational leading values are positive. Gross--Zagier and
+Kolyvagin therefore give $r(E/F)=1$ as well. Adding the orders and
+ranks of the relative factors proves the last assertion.
+\end{proof}

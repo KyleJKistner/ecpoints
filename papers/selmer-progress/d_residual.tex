@@ -1,0 +1,162 @@
+\section{Local norms and the joint residual law}\label{sec:dresidual}
+We use the local calculation of \S\ref{sec:dmodel}, independently
+of the mixed coefficient argument. Return to the geometric $J,C,W,U$
+of the first section. On the induced Tate lattice the geometric
+reflection is the negative of the coefficient swap with conjugation,
+by the augmentation formula. Transporting $T_\kappa/\pi$ to the
+$\pi$-torsion by division by $\pi$ reverses the sign again. Thus the
+signs used in the local residual calculation agree with the geometric
+ones on $W[\pi]$. Equivalently the map $J[\pi]\hookrightarrow
+(\Res_{F/K}E)[p]$ identifies it with the diagonal $E[p]$, respecting
+the reflection. Write
+\[
+ d_{0\pm}=\dim_{\Fp} C[p]^\pm,\qquad
+ b_\pm=\dim_{\Fp}\left(\bigoplus_v
+ E(K_v)/N_{F\otimes_K K_v/K_v}E(F\otimes_K K_v)\right)^\pm .
+\]
+Here $v$ runs over places of $K$. At a split local extension the
+product norm is onto. At a good unramified place away from $p$,
+surjectivity follows from the finite-field norm and $p$-divisibility
+on formal points. At a good, totally ramified place away from $p$
+the norm image is $pE(K_v)$ by reduction. Over a split rational prime
+$q\mid n$ the two summands are exchanged. In the inert case the
+reflection acts as the nontrivial residue automorphism on
+$E(\F_{q^2})/p$. Its positive part has dimension $w_q$ and its
+negative part has that same dimension by the two-width equality.
+Thus
+\[
+ b_\pm=b+c_\pm(\alpha),\qquad
+ c_\pm(\alpha)=\text{sign dimensions of the local terms above }S .
+\]
+In particular $c_\pm$ are bounded and determined by the fixed profile.
+
+\begin{lemma}\label{lem:ddetect}
+For every character, $d_\pm\equiv d_{0\pm}+b_\pm\bmod2$.
+With probability tending to one the subspace of $\Sel_p(E/K)$
+locally everywhere a norm under Kummer is zero, and
+$\dim(U[p]^H)^\pm=b_\pm$.
+\end{lemma}
+\begin{proof}
+Over $K_v$ call the Kummer conditions for $E[p]$ and $J[\pi]$
+$U_v'$ and $W_v'$, using the diagonal identification. Both are
+self-annihilating. Their intersection $D_v$ is the Kummer image
+of norms by [MR, Proposition 5.2]. Indeed for $pQ=P$ the lift of
+$P$ through the trace given by the diagonal $Q$ has boundary in
+$J[\pi]$. Its image in $H^1(K_v,J)$ vanishes exactly when $P$
+is a norm. The preimage of the conditions upstairs under restriction
+is $D_v^\perp=U_v'+W_v'$ by local duality, since corestriction
+takes local Kummer classes to norms.
+
+Let $Z_0,Z_1$ be the global Selmer spaces with local conditions
+$D_v,D_v^\perp$ respectively. The second is $U[p]^H$ by
+inflation--restriction and $E(F)[p]=0$. Poitou--Tate comparison for
+$D_v\subset U_v'$ gives
+\[
+ 0\to Z_0\to C[p]\to\bigoplus_v U_v'/D_v
+       \to Z_1^\vee\to C[p]^\vee\to0.
+\]
+Taking signs is exact, so $\dim Z_1^\pm=b_\pm+\dim Z_0^\pm$.
+The image of $Z_1$ in $\bigoplus_v D_v^\perp/D_v$ is isotropic
+by reciprocity and maximal by dimensions, also in each sign.
+The images of the two Kummer conditions are complementary
+maximal isotropics. In a split symmetric space of dimension $2b'$
+a maximal isotropic $Y'$ meets a complementary pair in dimensions
+summing to $b'$ modulo two. Indeed quotient the orthogonal complement
+of the two intersections by their sum. The remaining image of $Y'$
+is transverse to both remaining summands, hence the graph of a
+nonsingular alternating form and of even dimension. Apply this with
+the two intersections of dimensions $d_{0\pm}-\dim Z_0^\pm$ and
+$d_\pm-\dim Z_0^\pm$ to obtain the congruences.
+
+Each nonzero base class is detected at a positive-density set of
+rational primes split completely in $K(E[p])$. Its restriction
+there is nonzero by inflation--restriction since the central $-I$
+kills $H^1$ of the linear group with coefficients $V$. A central
+element acts trivially on group cohomology, so if its difference
+from the identity is invertible, cohomology vanishes. Use Chebotarev
+in a normal closure of the recording field, taking a conjugacy class
+containing a nonzero translation. At least one place above each such
+prime detects the class. If that prime divides $n$, the intersection
+there is zero. By the two-prime count and fixed-profile transfer of
+\S\ref{sec:dsampling} such a prime divides $n$ with probability
+tending to one. Take a union over the finitely many nonzero classes.
+\end{proof}
+
+For $i=0,1$ let $\lambda_i$ be the probability law on nonnegative
+integers of parity $i$ with weights proportional to
+\[
+             a_r=\frac{p^r}{\prod_{j=1}^r(p^j-1)} .
+\]
+\begin{theorem}[Residual approximation]\label{thm:dsplit}
+Keep $(\alpha,b)$ with its actual law and, conditionally on it,
+draw independent $r_+,r_-$ from
+$\lambda_{(d_{0\pm}+b_\pm)\bmod 2}$. The resulting joint law
+of $(\alpha,b,r_+,r_-)$ is within $o(1)$ in total variation of
+the law using $(d_+,d_-)$.
+\end{theorem}
+\begin{proof}
+Use the $k$ width-one positions of \eqref{eq:dwidths}. Start with
+unramified conditions at all of them, the final conditions elsewhere,
+then change one at a time in both signs. All the other conditions
+are fixed by the recorded vectors. For each sign let $r_i$ be the
+height after $i$ changes. Localizing at the unselected positive-width
+primes bounds the initial dimension by
+\[
+ r_0\le O_{E,K,p,S}(1)+n_1-k+2n_2\le 2k/5
+\]
+outside a set of vanishing mass. The kernel is inside the fixed
+$H^1(G_{\Q,S},V_\pm)$, and $\beta_2/\beta_1\le1/(p^2-1)$ gives
+the second inequality. At a width-one prime, the relaxed Selmer
+group has local image equal to its own orthogonal complement by
+Poitou--Tate. This is one of the two isotropic lines. Therefore the
+height rises by one exactly when the old Selmer space localizes
+to zero and otherwise drops by one.
+
+Record any bounded numbers of independent old classes in the two
+signs. Their cocycles are unramified at the unrevealed primes
+since the actions and local conditions there are still unramified.
+On the kernel of $(E[p],\eta)$ the joint translation image fills
+the product of copies of $V_\pm$. Indeed restriction is injective
+on cohomology by the central $(-I,+1)$ argument above. Any proper
+submodule would be killed by a nonzero projection to a simple
+factor, giving a linear relation within one sign because the two
+simple modules are nonisomorphic and have scalar commutants.
+Commuting these translations with a lift of $(-I,+1)$ multiplies
+them by $-2$ and fixes every reading since both inputs lie in
+$\ker\delta$. Thus even after fixing the linear element and the
+readings the evaluations in the one-dimensional Frobenius
+quotients are independent and uniform in the finite group model.
+The tests of zero are invariant. Lemma~\ref{lem:dsample} applies
+because the recording degree is bounded and its relative kernel
+is a $p$-group.
+
+When $r_i\ge2$ test two classes in that sign. On surviving histories
+the increase probability is at most $p^{-2}+o(T^{-2})\le1/8$.
+Kill exceptional histories just before their next draw and let
+$G_i$ record survival. Writing $\mathcal F_i$ for the history, this gives
+\[
+ \E(2^{r_{i+1}}\one_{G_{i+1}}\mid\mathcal F_i)
+ \le\one_{G_i}\big((11/16)2^{r_i}+4\big).
+\]
+At $k-l$ steps for each fixed $l$ the first term of the iteration
+is bounded by $(11/16)^{k-l}2^{2k/5}=o(1)$ as $k\to\infty$.
+Thus both heights are tight there, with the limiting tail bound
+uniform in fixed $l$. The discarded mass is $o(1)$.
+
+Bound these two heights by a fixed $R$, then use all the classes
+of bases for the last $l$ steps. Heights stay below $R+l+1$.
+The joint transition at each such step is within $o(1)$ of two
+independent copies of
+\[
+ P(r,r+1)=p^{-r},\qquad P(r,r-1)=1-p^{-r}.
+\]
+This comparison is integrated over the surviving histories, without
+conditioning on future survival. By detailed balance the weights
+$a_r$ are invariant up to normalization. $P^2$ on either parity is
+irreducible, aperiodic and positive recurrent, hence converges in
+total variation to $\lambda_i$ there. Take $R$ large, then $l$
+large for mixing uniformly from the bounded states, then let $X$
+grow. The final parities were fixed at the outset by
+Lemma~\ref{lem:ddetect}, since $(b,\alpha)$ are recorded. This proves
+the assertion without dividing by any small cell probability.
+\end{proof}

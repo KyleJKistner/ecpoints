@@ -1,0 +1,113 @@
+\subsection{Exact rank two for all split cubics}
+\begin{theorem}\label{thm:two}
+Let $E/\QQ$ have full rational two-torsion. Assuming rank BSD,
+$\gg_E X^{1/2}/(\log X)^4$ signed squarefree $d$, $0<|d|\le X$, have
+\[
+ r(E^{(d)})=\operatorname{ord}_{s=1} L(E^{(d)},s)=2,
+ \qquad \Sha(E^{(d)})[2]=0 .
+\]
+\end{theorem}
+We first show how to produce a twist with the smallest possible Selmer dimension. The argument is included since an assumption excluding cyclic four-isogenies here would substantially restrict the theorem.
+
+\paragraph{Changing the twist at new primes.}
+Translate the middle root to zero and clear denominators, so the roots are $0,\mu,\lambda$ with $\mu<0<\lambda$. Let $S_0$ consist of $\infty,2,3$ and the primes dividing $\mu\lambda(\mu-\lambda)$, enlarged by any fixed finite set if desired. For a current squarefree twist $h$ put $S=S_0\cup\{p:p\mid h\}$, $s=|S|$, and let $V$ be the $s$-dimensional group of rational $S$-unit squareclasses. Put $U=\FF^2$ for the two coordinate directions. Write $M=\Sel_2(E^{(h)})\subset V\otimes U$ and $m=\dim M$.
+
+If $l$ is a product of $k$ distinct primes outside $S$, locally square at $S$, let $a$ be the rank of the map evaluating $M$ at these primes by the two Legendre bits. Then
+\[
+ \dim\Sel_2(E^{(hl)})\le m+2k-2a. \tag{2}
+\]
+Indeed the kernel of the new valuation map is exactly the old subspace with zero evaluation, of dimension $m-a$. To bound the image of the new valuation map, use reciprocity. At every old place the local conditions agree, and the Kummer image is isotropic for the local Tate pairing. In these coordinates the pairing is the sum of the two crossed Hilbert symbols. At another good odd prime both inputs are unramified, so the pairing is zero there. At each new prime an old class is a pair of units and its pairing with a new class is the crossed dot product of its Legendre bits with the new valuations. Hilbert reciprocity therefore puts all new valuation vectors in the annihilator of a space of dimension $a$, proving (2). This is the standard twist comparison, also seen in \paper{1201.5408}{Klagsbrun, Proposition 2.8}.
+
+For any two linear forms $f,g\in V^*$ we can choose three different new primes realizing $f,g,f+g$ as Legendre characters on $V$. Indeed the bits on $-1,2$ prescribe the residue modulo $8$, and reciprocity and the Chinese remainder theorem prescribe the required residues at the odd primes in $S$. Apply Dirichlet's theorem. Their positive product is $1\bmod 8$ and is a square at every odd prime in $S$ by reciprocity. The evaluation rank at these three primes is just the rank of $(f,g)$ acting coordinatewise on $M$.
+
+\clearpage
+\begin{lemma}[Two minimal twists]\label{lem:minimum}
+There are twists with $m=2$ and with $m=3$, each divisible by a prescribed prime $q$ outside $S_0$ such that $(\mu\lambda/q)=-1$.
+\end{lemma}
+\begin{proof}
+Such a $q$ exists by Dirichlet since $\mu\lambda<0$. At each finite place of $S_0$ choose the squareclass of $h$ so that both $\pm h(\lambda-\mu)$ are nonsquares. This is possible since at most two of at least four local classes are forbidden. Impose odd valuation at $q$. Weak approximation and extraction of squares give a squarefree parameter.
+
+Both root numbers occur subject to these conditions. Given one such parameter one may multiply it by $-p$ for a fresh prime $p\equiv-1\bmod 8\prod_{v\in S,\ v\ {\rm odd\ prime}}v$. This preserves the finite prescriptions. The coprime twist formula $w(E^{(hD)})/w(E^{(h)})=\chi_D(-N_{E^{(h)}})$ gives a sign change for $D=-p$. Now fix either root number and minimize $m$ subject to the prescriptions and that sign. The three-prime change above preserves them all by the same formula.
+
+Suppose $m\ge4$. Evaluation by the $q$-valuation $f_0$ on the two coordinates is onto $U$ by torsion. Set $M_0=\ker(f_0|_M)$, of dimension $m-2$. If some $g$ maps $M_0$ onto $U$, the pair $(f_0,g)$ has rank four and (2) decreases $m$ by at least two. Therefore every $g$ maps $M_0$ into at most a line.
+
+It follows that $M_0\subset V\otimes P$ for a single line $P\subset U$. To see this, write a member as $(x,y)$. If $x,y$ are independent then the images of this one member, as $g$ varies, cover $U$. If another member is $(z,w)$, the determinant condition
+$g(x)g(w)=g(y)g(z)$ for all $g$ forces $z,w$ to be supported on $\langle x,y\rangle$ and then $z=cx,w=cy$, by testing the three nonzero bit pairs. This contradicts $\dim M_0\ge2$. Thus each member is a pure tensor. Two nonzero tensors in different directions in $U$ admit a functional nonzero on both scalar factors, again a contradiction.
+
+Project $M$ to $V\otimes(U/P)\simeq V$. Its image has dimension one or two, by evaluating the two-torsion at $q$ and $M_0\subset V\otimes P$. If it is two, choose $f,g$ independent on that image and on a fixed two-plane in the scalar part of $M_0$. This is possible by choosing $f$ nonzero on both planes and then $g$ outside the two inverse images of the respective spans of $f$. Two proper subspaces cannot cover a vector space. The evaluation rank would again be four. Consequently
+\[
+ \dim(M\cap(V\otimes P))=m-1,\qquad \dim(M\bmod P)=1. \tag{3}
+\]
+The proof of (3) applies to every minimizer with the stated prescriptions.
+
+\clearpage
+\noindent\textbf{Ruling out the line in (3).}
+The three possible projections modulo $P$ are the three coordinates $X-he_i$. On torsion the projected class at its own root is $(e_i-e_j)(e_i-e_k)$, with even $q$-valuation, while at the other roots its valuation is odd. By (3) that first class must be trivial, so $e_i$ is an extreme root.
+
+Let $H_S=\bigoplus_{v\in S}\QQ_v^\times/\QQ_v^{\times2}$ with the sum of the scalar Hilbert pairings. It is nondegenerate of dimension $2s$. The localized $V$ injects by valuations and sign, and $V=V^\perp$ by reciprocity and dimension. Identify $P$ with $\FF$. Write $A=\bigoplus_{v\in S} A_v$ where $A_v$ consists of scalar classes whose tensor with the generator of $P$ lies in $W_v$. At each finite place in $S$ the projection of $W_v$ modulo $P$ is nonzero. Indeed the opposite extreme torsion point has projected class $\pm h(\lambda-\mu)$, nonsquare by construction at $S_0$ and of odd valuation at extra finite places. Thus
+\[
+ \dim A\le (s-2)+2+1=s+1 .
+\]
+Let $L=V\cap A$ and $J=V\cap A^\perp$. By (3), $\dim L=m-1$. Since $J=(V+A)^\perp$,
+\[
+ \dim J=s-\dim A+\dim L\ \ge\ m-2 .
+\]
+
+Choose $f$ nonzero on $L$, $J$, and the one-dimensional projection in (3). The forbidden fractions of $V^*$ add to at most $1/8+1/4+1/2<1$. Choose $g$ independent of $f$ on $L$ and $J$, with forbidden fractions at most $1/4+1/2<1$. Use the three new primes realizing $f,g,f+g$. The old evaluation rank is three, with two directions from $L$ and one from the projection. Equation (2) and minimality show that the new dimension is again $m$.
+
+In the old direction $P$ alone, the new Selmer subspace has dimension at most $(m-1)-2+(3-2)=m-2$. In fact its valuation kernel equals the old pure classes with zero evaluation, of dimension $m-3$. Its three scalar valuations annihilate the evaluations of $J$ by \emph{scalar} Hilbert reciprocity, because the new scalar classes localize into $A$ on $S$, and $J$ into $A^\perp$. The latter evaluations have rank two. This proves the bound.
+
+Hence the new direction $P'$ in (3) differs from $P$. A nonzero old pure class survives since $m-3\ge1$. It projects nontrivially modulo $P'$ while having zero valuations at all new primes. Yet projected new torsion has nonzero valuation there, contradicting the one-dimensional projection in (3). Thus $m\le3$. The two signs give $m=2,3$ by (1), using only the Selmer parity part.
+\end{proof}
+
+\noindent\textbf{Consequence for Pan--Tian.}
+The essential Selmer dimensions are $0,1$ since the torsion images inject at $q$. Choose their $\Sigma=\Sigma_0$ before selecting $q$ and include it in $S_0$. Then $q$ is a bad prime outside $\Sigma$. For each parity take the class of the corresponding twist. Proposition 2.5 of \paper{2503.21462}{Pan--Tian} gives $\max_i t_i\le m-2$, as required by their Conjecture 1.5 for types B and C. Their Proposition 1.4 then gives positive density in each essential dimension of that parity. This step does not require rank BSD.
+
+\clearpage
+\begin{proof}[Proof of Theorem \ref{thm:two}]
+Take $h$ with $m=2$ from Lemma \ref{lem:minimum}. Take a new prime $\ell\equiv1$ modulo $8$ and all odd primes of $S_0$ and $h$. Put $D=h\ell$ and $S=S_0\cup\{p:p\mid D\}$. In coordinates for roots $0,\mu$ put
+\[
+ A=\mu\lambda,\quad B_0=\mu(\mu-\lambda),\quad C=-\mu D.
+\]
+An ordered basis for $\Sel_2(E^{(D)})$ is
+\[
+ T_1=(A,C),\quad T_2=(-C,B_0),\quad U_1=(\ell,1),\quad U_2=(1,\ell).
+\]
+The first two are torsion images. The last two are trivial at the old places and agree at $\ell$ with $T_2,T_1$ respectively, since $\ell$ splits all fixed squareclasses by reciprocity. They are unramified elsewhere. Independence follows by valuations at $q$ and $\ell$, and (2) gives the upper bound four.
+
+Set $L_0=b$, $L_1=a$, $L_2=a-\mu b$, $L_3=a-\lambda b$ and $t=a/b$. We will arrange that each $L_i$ is a fixed signed $S$-unit integer $M_i$ times a new positive prime $p_i$. Write $f(t)=t(t-\mu)(t-\lambda)$. At each place of $S$ choose a local $t$ with $f(t)$ in the class of $D$ and with
+\[
+ (Dt,D(t-\mu))=
+ \begin{cases}
+ T_1 &\text{at }q,\\
+ (1,1)&\text{elsewhere in }S
+ \end{cases}
+ \quad\text{in squareclasses}.
+\]
+Near infinity take $t=Dz^2$ of large local absolute value. At $q$ instead take $t$ close to zero of class $D/A$. Choose primitive integral local pairs at finite places and $b>0$ at the real place.
+
+Define $M_i$ by the real sign and the finite $S$-valuations of $L_i$. Their product has squareclass $D$ since $\prod L_i=b^4 f(t)$ and $D$ is supported on $S$. At $\ell$ rescale both local coordinates by a unit so $L_0/M_0$ is a nonsquare there. This changes none of the prescribed data. The Chinese remainder theorem fixes one lattice coset modulo sufficiently high powers of the finite primes of $S$, making $L_i/M_i$ integral affine forms in two variables and everywhere units at those primes. At any $p$ outside $S$, four lines cannot cover $\mathbb F_p^2$ since $p\ge5$. The four forms have pairwise independent linear parts.
+
+In a dilated box within the prescribed real cone the linear primes theorem now gives $\gg H^2/(\log H)^4$ pairs with $p_i=L_i/M_i\asymp H$ distinct primes. Equalities of two forms exclude only finitely many lines. Put $d=D\prod_i p_i$. Then $d$ and $f(t)$ have the same global squareclass, and $d/D$ is square locally at every place in $S$. Thus the twist has a point with $X=dt$, and the product of the new primes preserves the root number $+1$ by the coprime twist formula.
+
+\clearpage
+\noindent\textbf{The decisive localization.}
+Let $\chi_i(c)$ denote the additive Legendre bit at $p_i$ of an $S$-unit $c$ and $[\, ,\,]_v$ the additive Hilbert symbol. For $i=1,2$, reciprocity gives
+\[
+ \chi_i(c)+\chi_0(c)=\sum_{v\in S}[c,L_i L_0]_v
+ =[c,(T_1)_i]_q .
+\]
+Indeed $DL_i/L_0$ is the prescribed Kummer coordinate at $S$, and the contribution of $[c,D]$ sums to zero. Apply these two differences to each coordinate of the four old basis vectors. With rows for coordinates and columns for the differences, the first two matrices are
+\[
+ \begin{pmatrix}0&1\\1&[C,C]_q\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1&0\\0&[B_0,C]_q\end{pmatrix}.
+\]
+Here $[A,C]_q=1$ because $A$ is a nonsquare unit at $q$ and $C$ has odd valuation. Also $[-C,C]_q=0$. These matrices are independent. Both $U_i$ have zero differences since $\ell$ is a square at $q$, but their evaluations at $p_0$ are independent since
+$(\ell/p_0)=(p_0/\ell)=-1$. Consequently the old evaluation has rank four. Formula (2) gives a new dimension at most $4+8-8=4$.
+
+At the four new primes, the two valuation bits of the constructed point are successively $(0,0),(0,1),(1,0),(1,1)$. Torsion gives only constant patterns. The point therefore has infinite order, whereas the rank is at most two. The root number and rank BSD force even rank, hence rank two. The Selmer bound then implies $\Sha[2]=0$. A product has at most $4!$ preimages as before, so taking $H$ a small constant times $X^{1/4}$ gives the stated lower bound.
+\end{proof}
+
+\paragraph{What would be needed for every elliptic curve?}
+If the cubic is irreducible, one cannot impose the four prime conditions on rational linear forms used here. The rational two-dimensional coordinate system underlying (3) also disappears. A supply of prime values for a cubic form alone would still leave the problem of controlling its local Selmer conditions. The next subsection treats a partial splitting of the cubic.

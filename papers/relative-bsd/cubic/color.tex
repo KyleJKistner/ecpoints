@@ -1,0 +1,836 @@
+\section{Keeping a cyclic cubic coefficient field in the restriction system}
+\label{sec:color}
+
+We work relative to the constructions and comparison theorems of I.
+References to numbered statements in I use the printed theorem counter.
+In particular, the proposition entitled \emph{Restrictions over a fixed
+number field} is Proposition~6.111 in I, \S6.18.
+
+Let \(E/\mathbb Q\) be an elliptic curve and \(K/\mathbb Q\) a cyclic
+cubic extension. Write \(C=\operatorname{Gal}(K/\mathbb Q)\).
+Delete the primes ramified in \(K\) from the good primes used for the
+local comparisons in I. Write \(\mathcal P\) for the resulting cofinite
+set, \(L_p=\log p\), and \(\sigma_p\in C\) for arithmetic Frobenius.
+The underlying arithmetic system, including its degree, stays unchanged.
+In particular, the degree bounds must still pay for the ramification
+of \(K\).
+
+Take \(G=\mathrm{SU}(2)\) in quaternion coordinates in the non-CM case,
+and \(G=\mathrm{Pin}(2)=\mathbb T\cup\mathbb T j\) in the CM case, as
+in I, Chapter~9. Put
+\[
+ A=G\times C,\qquad Z=\mathbb R\times A,\qquad
+ z=(t,\gamma,c),\qquad R(z)=e^t,\qquad
+ d\kappa=dt\,d\gamma\,\frac{1}{3}\sum_{c\in C}\delta_c .
+\]
+Here \(d\gamma\) is probability Haar measure. We use the normalized
+units of I, \S10.2, dividing rank, degree and local length by the
+multiplier of each restriction factor. A profile is a bounded
+nonnegative Borel function on \(Z\) with compact support. Put
+\[
+ \mu(P)=\int P\,d\kappa,\qquad \nu(P)=\int RP\,d\kappa .
+\]
+
+\begin{theorem}[Restriction with a cubic coefficient field]
+\label{thm:colored-restrictions}
+In the construction of I, Theorem~9.1, one can retain \(c\) as a
+third coordinate of the slot projections. The following assertions
+hold simultaneously in every fixed finite number of active variables.
+
+\begin{enumerate}
+\item The projections on Borel subsets of \(Z\) commute with the
+marker maps, the packet decompositions on the active axes, the
+radices and the restrictions to subboxes, with compatibility on
+the common subbox understood. The joint rank law including age \(u\)
+is \(d\kappa\,du\), also after specialization at each good evaluation
+when length is divided by duration. At \(p\in\mathcal P\) the forward
+change of labels through \(j L_p\) is
+\[
+ z\longmapsto z\alpha_p^j,\qquad
+ \alpha_p=(L_p,r_p),\qquad r_p=(h_p,\sigma_p^{-1}),\qquad
+ 2\sqrt p\,\operatorname{Re} h_p=p+1-\#E(\mathbb F_p),
+\]
+with the same \(h_p\) at a given evaluation as in I. In particular
+the finite coordinate is constant across the evaluation space at
+a fixed \(p\). On a band \(I\) of length \(\ell\), thickness \(h\)
+and lower frequency \(N=\inf_I e^t\), the dual color summands are
+rational cuts with cost per ambient rank at \(w=h\ell\) at most
+\(O_{E,K}(Nh\log(2/\ell))\).
+\item The paired restriction formula of I, Proposition~9.6, holds
+after restriction to any one color, using its share of the mass.
+The mixed form in I, (9.3), on a Borel projection \(F\) in \(Z\) restricted to a cell is,
+in normalized units and for vertical and horizontal widths \(a,d\),
+\[
+ \frac{1}{ad}\int_{\mathrm{cell}\cap F}
+       D_0 e^{t/2}\gamma\,d\kappa\,du ,
+ \qquad D_0=\frac{(e(t)-\lambda(t)u)_+}{e^t},
+\]
+under the same admissibility conditions as there.
+\item In the sense of vague convergence,
+\[
+ \sum_{p\in\mathcal P}\frac{L_p}{p}
+              \operatorname{law}(L_p-y,r_p)
+       \ \longrightarrow\ d\kappa \qquad (y\to+\infty).
+\]
+The normalized rank of the evaluation kernel \(K_w(P)\) is
+\((w-\mu(P))_+\). The local approximation and interpolation
+assertions of I, Lemma~9.42 and Proposition~9.43, hold for these
+labels. The estimate of I, Proposition~9.46, uses
+\[
+ C_p(P,Q)=L_p\sum_{j\ge1}\int_Z
+ R(z)P(z)\,\mathbb E_p Q(z\alpha_p^j)\,d\kappa(z).
+\]
+Here \(\mathbb E_p\) denotes the expectation over local evaluations.
+\item The translation, section and kernel comparisons of I,
+Theorem~10.19, apply to the refined system. In particular for a
+lower semicontinuous \(P\) and \(w>\mu(P)\),
+\[
+ h_w(P):=-d(K_w(P))\ \ge\ (w-\mu(P))\nu(P).
+\]
+Here \(d\) applied to a cut denotes its normalized degree.
+The cost is multiplied by \(R(y)\) under translation on either
+side by \(y\). The cost and regularity statements include the
+extended value \(+\infty\) as in I.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The extra projections before adjoining markers}
+
+We use the dual convention of I, \S6.14. In this convention
+vanishing conditions form increasing subobjects. We use two facts
+about specialization repeatedly. For an interval of duration \(D\)
+the specialization of an intersection is contained in the intersection
+of the specializations, and the specialization of a sum contains the
+sum. The specialized length of a cut is \(D\) times its rank. Thus if
+\(S=\bigoplus_c U_c\) specializes to a direct sum and a cut \(Y\)
+splits in this decomposition generically, then
+\[
+ \operatorname{sp}(Y\cap U_c)=
+ \operatorname{sp}(Y)\cap\operatorname{sp}(U_c).
+ \tag{C1}
+\]
+Indeed the inclusions in this direction have independent right sides
+inside \(\operatorname{sp}(Y)\), and the lengths of their left sides
+already exhaust its length. This also proves splitting of the
+specialized \(Y\). The graph of the projector onto \(U_c\) specializes
+to the corresponding graph, by applying the same dimension argument
+to the diagonal on \(U_c\) and the first axis on its complement.
+This reasoning uses only reductions of cuts and length, so it also
+works for visible cuts by continuity. On an interval where an
+identity holds in the local category it holds in each evaluated
+length quotient.
+
+\begin{lemma}\label{lem:color-slots}
+The full restriction system constructed in I, Theorem~6.50, may be
+equipped, on the dual generic slot of every box \(B=(I,h)\), with a
+direct sum decomposition into three rational cuts \(U_c(B,w)\) of
+equal rank. The direct sum remains exact on every good interval.
+It respects subbands, age prefixes, changes of scalar width and the
+wall maps. All point packets split in it. On reduction the dual
+crossing from the upper band to the lower band at distance \(j L_p\)
+takes the \(c\)-summand into the \(\sigma_p^j c\)-summand.
+The cost bound in Theorem~\ref{thm:colored-restrictions}(1) holds.
+\end{lemma}
+
+\begin{proof}
+\emph{Subfield colors on the finite diagrams.}
+The coefficient fields \(K_0\) used in I, \S6.23, eventually contain
+each fixed number field. In Proposition~6.111 take the three parts
+of the embeddings of \(K_0\) given by restriction to \(K\). A color
+is this restriction, with the reference embedding fixed as in I,
+\S6.18. At a place above \(p\in\mathcal P\) the subfield idempotents
+separate the three parts even if \(K_0\) ramifies at \(p\).
+The map from the whole slot to the three quotients is a generic
+isomorphism and a local isomorphism at these primes. The induced
+dual summands therefore specialize independently. The change of
+the embedding in moving the band forward by \(jL_p\) is left
+multiplication by \(\sigma_p^{-j}\), by the computation following
+I, (6.68). The restriction of Frobenius to \(K\) is independent of
+the place, since \(C\) is abelian.
+
+In the first ambient of I, \S6.14, keep the flag of the empty
+frame in each of the three colors, with score
+\((h-u)_+\) there and zero elsewhere. Its strict positive support
+is the whole corresponding color part of the box. These flags are
+among the tests of I, \S6.23, with all apertures infinite in (6.78).
+For a point label defined over a second field, refine the colors in
+their compositum and sum over those extending the prescribed color
+of \(K\). This is a finite operation for each fixed label.
+The refinement and omission rules in I, Lemma~6.116, identify the
+resulting empty-frame cut with the original one. In particular
+intersecting a one-column profile support with a color gives the
+support in that color. This is a relation of actual cuts, by the
+common row coordinates of that lemma.
+
+For clarity, these flags can be used on the residual tapes of I,
+\S\S6.23--6.28. The prime projections act by scalar matrices on
+the rows. For a wall projection the rows are precomposed with the
+injection of sections in I, \S6.24. This matrix is linear over the
+coefficient field. The matrix rule of Proposition~6.111 applies on
+each part, so precomposition preserves the prescribed set of
+embeddings. For the empty frame its image gives all rows on that
+part because the section injection has full column rank. The small
+adjustments of the width in I, \S6.27, give the same cuts in the
+limit, by the rank estimates there. For a labeled frame the two
+order inclusions of \S6.27 are checked on a common refinement of
+the fields of the labels and the grid. Restricting that calculation
+to the embeddings extending \(c\) preserves both inclusions and
+their threshold errors. Thus the projected tests on the initial
+tape give the required colored supports on the residual tape.
+The identification of the projection quotient with that tape
+preserves costs and local intervals as proved in I, \S6.23.
+
+In particular for a usable box (\(h\ell\le w\)) the empty-frame
+supports have ranks \(\rho h\ell/3\), where \(\rho\) is the current
+multiplier. Writing \(\bar\nu=\ell^{-1}\int_I e^t\,dt\), their
+heights per own rank are bounded by
+\[
+ \bar\nu\{w+C_E h(\log(2/\ell)+R_K)\},
+ \qquad R_K=\tfrac13\log|\operatorname{disc}K| .
+ \tag{C2}
+\]
+This is I, (6.57), for the empty frame over \(K\). The subfield
+version of (6.65) is important here, since an estimate involving
+\(R_{K_0}\) would give no uniform bound. When \(h L_p\le w\)
+the box is active. Its three cuts on the tape then have independent
+reductions by the active slot identification and Lemma~6.118 of I.
+For two translated active bands, the same lemma with all apertures
+infinite gives the inclusion from the lower thickness \(t_0\)
+on the upper band to thickness \(t_1>t_0\) on the lower band,
+with the stated color change, through duration
+\((t_1-t_0)L_p\min(N,N')\). Here \(N,N'\) are the lower frequencies
+of the two bands. The inclusion in the other direction has inverse
+color change.
+
+\emph{Transfer by strict levels.}
+One must retain the local directness as well as the generic ranks.
+I, \S6.40, gives matching laws, heights and charges for the indicated
+tests simultaneously at all sectors. By I, Lemma~6.85, the
+correspondence on strict levels preserves order and joins, also
+after quotienting by an index cut. The common age coordinates
+including colors in Lemma~6.96 give the ranks of finite meets and
+joins for each fixed frame. This transfers the decomposition and
+its incidences with the labeled supports, including the projection
+inclusions between indices. In the latter assertion one can lift
+the inclusion to the initial tape by adjoining the target index
+cut, so that only a join and an order comparison are involved.
+
+Here is the local verification using the charge \(J_v\) of I,
+(6.46). For a nonnegative specified flag \(f\) and a specified cut
+\(V\) of finite height, the equality
+\(J_v(V,R_v(f))=\tau f\) says that the specialization of the flag
+lies in the reduction of \(V\). By the prefix description of that
+specialization this tests containment of \([f>s]\) in \(V\)
+through duration \(s\), for every \(s>0\). Use the first band's
+empty-frame score of threshold \(t_1\), restricted to the source
+color and multiplied by \(L_p\min(N,N')\). Use for \(V\) the
+target support at \(t_1\) in the matched color. The relevant
+positive levels of the flag correspond precisely to \(t_0<t_1\).
+Both boxes may be given the larger thickness when \(w\) is
+sufficiently large. This proves transfer of the crossing inclusion.
+
+To test independence take \(V\) to be the join of the preceding
+color supports and \(f\) the flag of the next support.
+The equalities \(J_v(V,R_v(nf))=0\) for all positive integers \(n\)
+are equivalent to disjointness of their reductions at all durations.
+Indeed at duration \(s\) the specialized flag contains the reduction
+of \([f>s/n]\) through that duration, and these cuts increase to
+the support in rank distance. The reverse implication follows by
+containment in the reduction of the support. Induction over the
+three parts works because for independent reductions the reduction
+of each partial join is their sum, by inclusion and length.
+These equalities of charges are among those just transferred.
+This proves directness in the second ambient.
+
+\emph{Realization and passage to every width.}
+Use the realization and averaging of I, Proposition~6.100.
+The realization preserves the cut incidences and the lengths of
+finite local lattice expressions. It can only lower the prescribed
+height bound. Take the same summands and translations of indices
+as in I, (6.61)--(6.62), keeping the three cuts in each summand.
+The unmatched summands in a fixed comparison have relative rank
+tending to zero. The bound (C2) is uniform over the remaining
+indices. Thus degree relaxation gives a rational limiting cut in
+each color, and the finite generic and local identities survive
+by the limit argument of I, \S6.15. No choice of a new threshold
+for an intersection of profiles is needed for (C2).
+
+At large scalar width dual evaluation identifies the slot
+generically with the box cut. At a fixed good prime this is also
+the identification with the reduced box cut for sufficiently large
+width, by the period rule as in I, \S6.16. Each radix between such
+widths carries a color into the same color and is a generic
+isomorphism on the slot. Equality of ranks therefore gives equality
+of the transported cuts. The commuting radices transport the cuts
+uniquely to every real slot width. Independence of the transporting
+radix follows by comparing two choices at a common larger width.
+For any local check at \(p\) use a radix at a different prime,
+which is a local isomorphism at \(p\) by sharpness. This transfers
+the splitting, restrictions and crossing rule to all widths.
+In particular each point packet splits, since the supports
+\(u+\beta y<\beta b\), truncated by the age prefix, split in the
+color decomposition and converge in rank to the packet \(y<b\)
+as \(\beta\to\infty\), exactly as in I, \S6.16.
+Formula (C1) gives the same splitting after reduction. Wall
+packets split as kernels of maps respecting the decomposition.
+
+Finally write \(m=h\ell\). The dual slot cost at a large width
+\(v\) differs from the cost of the corresponding tape cut by
+at most the fullness loss, which tends to zero. By I,
+Lemma~6.55(1), the slot cost is affine in width with slope
+\(|U_c|\bar\nu\), since \(U_c\) is invariant under the radices
+and splits under band subdivision. Subtract
+\((v-m)|U_c|\bar\nu\) from the large-width bound (C2) multiplied
+by \(|U_c|\), and let \(v\to\infty\). Using \(\bar\nu\le e^\ell N\)
+gives the asserted estimate.
+\end{proof}
+
+\subsection{Marker actions, projections and local evaluations}
+
+\begin{lemma}\label{lem:color-markers}
+The decomposition of Lemma~\ref{lem:color-slots} and its cost bound
+can be retained in I, Proposition~8.40, and in the trials of
+I, \S9.6. The resulting projectors commute with the phase
+projectors of I, Theorem~9.1. Their products give the projection
+and crossing assertions in Theorem~\ref{thm:colored-restrictions}(1)
+before identification of the joint measure.
+\end{lemma}
+
+\begin{proof}
+The projections act on slots. We do not presuppose corresponding
+projectors on the neutral tapes. We check the operations used in
+I, \S\S8.3 and 8.10, on the generic slots and their good reductions.
+
+Direct sums use the direct sums of the projectors. Tensoring with a
+neutral coefficient uses the identity on the coefficient, and scales
+all ranks and costs by its rank. Relabeling axes leaves all three
+labels \(c\) fixed, so the maps permuting the summands in the
+symmetrization intertwine the projections. Adjoining spectator axes at
+split widths uses the same empty-frame supports on the enlarged
+system. The invariance under changing unused axes is built into the
+index averaging of I, \S6.15, where unused widths are one. The bound
+(C2) is independent of their number.
+
+Consider the filtration in the transfer of the section action.
+By I, Proposition~8.18, the spectator steps are images of solution
+spaces of finite systems of linear equations on sums of generators,
+using wall maps, permutations and neutral coefficient arrows.
+Evaluation on a slot and on a good interval is exact by I,
+Theorem~6.58. Hence it computes these images of solution spaces by
+the same equations. In the dual orientation one may take annihilators,
+which interchanges kernels and images of the transposed maps.
+Every arrow used intertwines the color projectors. Applying the
+projector to every unknown therefore preserves the equations and
+their projected solutions. This proves that both the generic
+filtration and its local version split. For a filtration step
+\(V_0\subset V_1\) the induced color summand is
+\[
+       ((U_c\cap V_1)+V_0)/V_0 .
+\]
+By (C1) the intersections specialize exactly. Their images on the
+grade specialize exactly as well, by subtracting the two lengths.
+The original point packet projectors preserve the spectator steps by
+the argument of I, \S8.10. As they commute with the color projectors,
+the induced decompositions still commute on the grades. The total
+rank of each color is preserved on summing the grades. The bound on
+cost is preserved, since for one filtration boundary \(V\)
+supermodularity gives
+\[
+ d(U_c)\le d(U_c\cap V)+d(U_c+V)-d(V)
+\]
+in dual degrees. The right side is the sum of the two induced
+degrees. Iterate this inequality through the filtration. The
+bound concerns the whole associated graded with its prescribed
+normalization, so no bound on a single normalized spectator step
+is needed.
+
+The graph representatives giving the first section action are
+again projected solutions on these subquotients. A relation
+invariant under the simultaneous color projection gives a map
+intertwining the projections as soon as it becomes a graph.
+The same is true in a rank ultraproduct, since the kernel and
+cokernel defects of a graph on any part are bounded by the total
+defects. In the transfer from the narrow block to the other block
+in I, \S8.3, stabilization takes cokernels of wall arrows and uses
+transition maps induced by other walls. Every such operation
+inherits the decomposition. The restriction maps and correcting
+wall maps inverted in the limit intertwine it too. Each individual
+rescaled defect tends to zero since their sum does. Thus their
+inverses in the limit commute with the projections. This verifies
+the assertion for the second section action, including at widths
+where the intermediate stabilizations themselves need not have
+bounded rescaled length.
+
+All the limit passages in I, \S8.10, are allowed for these cuts.
+For each fixed slot, the cost bound at \(m\) gives an upper bound
+at any fixed width by the affine rule in I, Lemma~6.55(1).
+The bound scales with the multiplier. After normalization the cuts
+thus have finite limiting cost by degree relaxation. As in the
+passage to an ultrapower in that section, their specialization is
+the length limit of the component specializations. This retains
+directness and the crossing identities. In particular one may
+check intertwining by an integral marker map locally by applying
+it to the specialized rational cuts. The auxiliary quaternionic
+tests of I, \S\S8.4--8.9, are external neutral factors. They need
+no extra projections. Strong extensions preserve the transported
+cut, degree and local diagrams.
+
+Next consider the permanent trials used in I, \S9.6. Removing or
+restoring finitely many of their factors uses external tensor products of neutral
+factors and isomorphisms between sums of copies obtained from
+monomials in a pencil. These respect colors by the preceding
+argument. Thus on unfreezing a trial the color projection acts on
+the vertical system and is the identity on its auxiliary factors.
+The packet rectangles split by color. Their sums, intersections and
+rank limits do also. In particular the cones split. The pencil
+tests split because the section functor of I, Theorem~8.7, is
+natural for the projections on the generic and local modules.
+Equivalently one can apply the projections to the kernels used
+to present a completed line as in the proof of I, Lemma~9.25.
+The splitting holds at each stage of the increasing Boolean
+expressions used there. It passes to rank limits, since intersection
+with each of the three summands contracts rank distance. The
+construction of the raw phase \(\gamma_*\) after I, (9.29), uses
+such limits for both a set and its complement. The corresponding
+phase projections consequently commute with the colors.
+
+In the CM case the adjusted phase \(\gamma\) of I, \S9.9, is a
+Borel function of \(\gamma_*\). The coset projections used there
+also commute with the colors. In the adjustment of the vertical
+markers, naturality of I, Proposition~9.19, first for rational
+unit quaternions, then on each part of a finite coset partition,
+preserves the splitting. The uniform approximation and rank limit
+in that construction therefore preserve it as well.
+
+For a Borel set \(F\subset Z\) take on color \(c\) the original
+phase projection of its slice \(F_c\). Their direct sum defines
+the required projection. By (C1) and the original phase law
+on specialization, its specializations are the same products
+of projectors with the prescribed lengths. This last assertion
+also holds for evaluated lengths, since I, Theorem~6.66, assigns
+every specialized cut its generic rank times the duration.
+The transport formula in I, Proposition~9.30, and the color
+crossing of Lemma~\ref{lem:color-slots} now apply to the two
+commuting factors of each projector. Inverting the dual downward
+change gives \((\gamma,c)\mapsto(\gamma h_p^j,c\sigma_p^{-j})\)
+in the forward direction. This uses no independence between the
+two coordinates.
+\end{proof}
+
+\subsection{Calibration on the refined projections}
+
+Let \(\lambda\) denote the resulting rank measure on
+\((t,\gamma,c,u)\), in the units of I, \S9.8. It is countably
+additive since on each color its restriction to \((t,\gamma,u)\)
+is dominated by the original measure. Its \((t,u)\)-marginal is
+\(dt\,du\), and the mass over any one color in this marginal is
+\(dt\,du/3\). Each projection on a color or a refined phase part
+is stable under the packet projectors on an active axis. Apply
+the last assertion of I, Lemma~9.10, to its image \(W\).
+The paired restriction formula is unchanged with the \((t,u)\)
+mass of \(W\) in place of the ambient mass. This applies on all
+the local intervals as well. It gives the first assertion in part~2
+of the theorem.
+
+There is a useful extremality argument for the mixed form. Write
+\(\nu_0=e^t\) and \(D_0=(e(t)-\lambda_0(t)u)_+/\nu_0\) with the
+notation of I, (9.30). On a fixed cell, forget the color temporarily
+and use the uncolored phase, including the prescribed CM change of
+coordinates. Let \(\lambda_c\) be the mass of color \(c\) projected to
+\((t,\gamma,u)\), and let \(\lambda_*=\sum_c\lambda_c\). Work in
+the units of I, (9.30), dividing by the multiplier with both
+widths set to one. Paired cones split because their generating
+rectangles split, and the projections commute with the pencil maps.
+On each summand the diagonal entries are
+\(\int \nu_0D_0\,d\lambda_c\) and \(\int D_0\,d\lambda_c\)
+by differentiation of the rank formula. The normalized measure does
+not change with the active widths. Indeed in each variable the rank
+of the projected ambient piece is affine by pencil exactness and
+bounded between zero and an ambient multiple of that width on
+the whole positive half-line, which forces proportionality.
+
+Let \(M_c\) denote the quaternionic mixed entry on such subcells.
+Positivity bounds its norm by the geometric mean of these two
+diagonal entries. Subdividing in \(t\), summing, and letting the mesh
+tend to zero gives the stronger bound
+\[
+              |M_c(U)|\le\int_U \sqrt{\nu_0}D_0\,d\lambda_c .
+\]
+The entries are additive on projected parts and successive age
+grades by the pencil rank rule. The bound therefore gives finite
+vector measures on the generated sigma field, with no need for an
+age projector. Put \(g_c=dM_c/d\lambda_*\) and
+\(a_c=d\lambda_c/d\lambda_*\). The uncolored calibration in I,
+Proposition~9.29 and the CM change of coordinates give
+\[
+  \Big|\sum_c g_c\Big|=\sqrt{\nu_0}D_0,\qquad
+  \sum_c g_c=\sqrt{\nu_0}D_0\gamma,\qquad
+  |g_c|\le\sqrt{\nu_0}D_0 a_c,\qquad\sum_c a_c=1 .
+\]
+Equality holds in the triangle inequality almost everywhere. Taking
+inner products with the unit vector \(\gamma\) gives
+\(g_c=\sqrt{\nu_0}D_0 a_c\gamma\) separately for each color, including
+where \(D_0=0\). This proves the claimed calibration with the
+current measure \(\lambda\), before proving its product law.
+
+\subsection{Separating the colors and determining the joint measure}
+
+We give the interpolation argument because a marginal
+Sato--Tate assertion over \(\mathbb Q\) alone would not justify the
+needed recurrence at the identity of \(A\). For now take the mass
+\(m(P)\) and first frequency moment \(M(P)\) on
+\(\{0\le u<P(z)\}\) with respect to \(\lambda\), as in I, (9.32).
+The construction by finite partitions and increasing dyadic
+approximation in I, \S9.8, gives a slot cut for each profile and,
+on pulling back, a kernel on the tape. The colength of this kernel
+is at most \(m(P)\). The kernel distance is bounded by the measure
+of the symmetric difference of the subgraphs. For a single box
+the cost of its dual cut is
+\[
+                     wM(P)+\xi(P)
+\]
+by I, (9.33). The proof uses the radix and subband rules which
+hold for the refined projections.
+
+\begin{lemma}\label{lem:colored-separate}
+For a compact \(F\subset A\) in an open \(U\subset A\), and a
+fixed sufficiently short band length \(\ell\), there is a regular
+lower semicontinuous profile between \(h1_{I\times F}\) and
+\(h1_{I\times U}\) with \(\xi(P)\ll_{E,K,F,U,\ell} Nh^2\).
+\end{lemma}
+\begin{proof}
+Use the uncolored separating profiles \(P_c\) of I, Lemma~9.35,
+including the CM adjustment in \S9.9, for the three pairs of
+slices \(F_c\subset U_c\). Lift them to all colors. Set
+\[
+ P=\max_{c\in C}\min\{P_c,h1_{I\times G\times\{c\}}\}.
+\]
+Both arguments of each minimum have rational slot kernels. This
+property is preserved by finite minima and maxima, by the slot
+lattice rule. At \(w=h\ell\) all dual slot costs are nonnegative
+because dual evaluation into a neutral tape is generically injective.
+They are submodular, so a minimum or maximum costs at most the sum
+of the input costs. Each color cut costs \(O_{E,K,\ell}(Nh^2)\)
+by Lemma~\ref{lem:color-markers} after multiplying its per-rank
+bound by the normalized ambient rank \(h\ell\). The same estimate
+holds for each \(P_c\) by I, (9.33)--(9.34). Subtracting the
+nonnegative width term proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:colored-haar}
+The prime law in Theorem~\ref{thm:colored-restrictions}(3) holds,
+\(\lambda=d\kappa\,du\), and
+\(\lvert K_w(P)\rvert=(w-\mu(P))_+\).
+\end{lemma}
+
+\begin{proof}
+\emph{A positive lower bound near the identity.}
+The cubic field is totally real, since the image of complex
+conjugation in \(C\) is trivial. The ordinary Sato--Tate measure
+\(\eta\) on the real parts for \(E/K\) is the same as for
+\(E/\mathbb Q\). In the non-CM case this follows by applying
+Barnet-Lamb, Geraghty, Harris and Taylor, \emph{A family of
+Calabi--Yau varieties and potential automorphy II},
+Corollary~8.9, over \(K\). In the CM case the imaginary quadratic
+field \(M\) is disjoint from \(K\). The character of \(E/M\)
+pulled back by the norm from \(KM\) has nonzero angular infinity
+type, as does every positive power. Hecke equidistribution over
+\(KM\) yields the circle law at primes of \(K\) split in \(KM\)
+by counting their two lifts. Inert primes have trace zero and
+density \(1/2\). This is the CM argument of I, \S9.9, over \(K\).
+In either case \(\eta((1-\epsilon,1])>0\) for \(0<\epsilon<1\).
+
+Up to norm \(X\), at most \(O_K(\sqrt X)\) prime ideals of \(K\)
+have absolute residue degree greater than one. Outside finitely
+many primes a degree-one prime lies over a completely split
+rational prime, and each such prime occurs three times with the
+same trace. By partial summation, for any fixed \(l>0\),
+\[
+ \lim_{Y\to\infty}
+ \sum_{\substack{Y<L_p\le Y+l,\ p\in\mathcal P\\
+         \sigma_p=1,\ \operatorname{Re}h_p>1-\epsilon}}
+               \frac{L_p}{p}
+       =\frac l3\,\eta((1-\epsilon,1]).
+ \tag{C3}
+\]
+The real part is independent of the evaluation. Since
+\(|h_p-1|^2=2(1-\operatorname{Re}h_p)\), (C3) gives positive
+weight in every neighborhood of the identity of \(A\) in all
+sufficiently distant windows of any fixed positive length.
+
+\emph{Generation.}
+Write \(b_p=L_p/p\). Take a subsequential weak limit \(\zeta\) of
+\(T^{-1}\sum_{L_p\le T} b_p\operatorname{law}(r_p)\) on \(A\),
+with primes in \(\mathcal P\). This is a probability. Its projection
+to \(G\) is Haar by the uncolored I, Proposition~9.40, applied to
+the same rotations and then averaged over unit windows. Its
+projection to \(C\) is uniform by Chebotarev and partial summation.
+Let \(S=\operatorname{supp}\zeta\). By (C3), using a smaller closed
+neighborhood inside each given one, \(1\in S\). The closed subgroup
+\(H\) generated by \(S\) projects onto both factors. If
+\(H\cap(\{1\}\times C)=\{1\}\), projection \(H\to G\) is a
+continuous bijection of compact Hausdorff groups and hence an
+isomorphism. It would give a continuous surjection \(G\to C\).
+The identity component would be killed, while \(G/G^\circ\)
+has order at most two. This is impossible. As \(|C|=3\), the
+intersection is therefore the full second factor and \(H=A\).
+Positive words in \(S\) are dense in \(H\) by compactness, since
+positive powers of any group element come arbitrarily close to
+the identity.
+
+\emph{Propagation of vanishing.}
+For a continuous profile \(P\) write
+\[
+ D_P(Y,a)=\sum_{p\in\mathcal P} b_p\,\mathbb E_p
+                  P(Y-L_p,a r_p^{-1}),\qquad
+ O_P=\{a\in A:\limsup_{Y\to\infty}D_P(Y,a)>w\}.
+\]
+Take \(w>0\). The family \(D_P(Y,\cdot)\) is equicontinuous
+because the total prime weight in a window of bounded length is
+bounded. Hence \(O_P\) is open. Along the chosen subsequence,
+integrating in \(Y\) first gives
+\[
+ \frac{1}{T}\int_0^T D_P(Y,a)\,dY\longrightarrow
+             \int_A\int_{\mathbb R}P(x,a r^{-1})\,dx\,d\zeta(r).
+ \tag{C4}
+\]
+The error from the two end windows is \(O_P(T^{-1})\).
+
+The excess-vanishing estimate of I, Lemma~9.37, holds on \(A\).
+In detail, Lemma~\ref{lem:colored-separate} permits approximation
+from below to within a fixed \(\delta\) by a finite maximum of
+regular profiles. If \(D_P(Y,a)>w+\epsilon\), a slightly larger
+neighborhood of \(a\) and a short band \((Y,Y+l)\) may be chosen
+using uniform continuity. For the test quotient of height \(h\)
+supported there, the refined crossing gives vanishing through
+duration
+\[
+ e^Y b_p\big(P(Y-L_p,a r_p^{-1})-2\delta-h\big)_+
+\]
+on the regular approximating kernel, at the given evaluation.
+The image of normalized rank \(r'\) thus has saturated degree
+at least \(-O_P(1)+r'e^Y(w+\epsilon/2)\) for small \(\delta,h\),
+by the loss inequality of I, \S5.3. At width \(lh\) its cost
+bound from the test quotient is \(O(e^Yh^2)\) by separation and
+nonnegativity of the complementary quotient degree. Returning
+to width \(w\) gives the upper bound
+\(O(e^Yh^2)+r'e^{Y+l}(w+O(h))\) by the sharp depths in I,
+Lemma~6.55. Taking \(l\) sufficiently small proves that imposing
+height \(h\) on a smaller closed neighborhood in this band costs
+at most \(o(h)+O(e^{-Y})\) in rank. The constants at a fixed margin
+are uniform in \(Y\). All phase translations here are isometries
+for the maximum of the original metric and the discrete metric.
+
+We claim that \(O_P\ne\varnothing\) forces \(K_w(P)=0\).
+For a compact \(B\subset O_P\) we can increase \(P\) at arbitrarily
+small loss of rank so that there is recurring excess on \(BS\)
+and eventual excess with margin one on \(B\). Indeed at any point
+of \(B\) choose arbitrarily distant bands of the preceding estimate
+with a fixed margin. Insert continuous bumps of height \(h\)
+supported in those regions, equal to \(h\) on the middle half
+of each band times a neighborhood \(V\) of the point.
+Use a smaller neighborhood \(U\) with \(\overline U\subset V\).
+For all sufficiently large \(Y\), each bump contributes at least
+\(c_1h\) to \(D\) on \(U\) by (C3). Its limiting average in (C4)
+on \(US\) is at least \(c_2h\), since the masses under \(\zeta\)
+of balls of any fixed positive radius centered in \(S\) have
+positive infimum by compactness. Both constants are independent
+of the band position and \(h\). Cover \(B\) by finitely many such
+\(U\)'s and use \(\lceil C_0/h\rceil\) disjoint bumps per center,
+all outside the original support, with fixed \(C_0\) large enough
+for both bounds. The sum of the losses on the original kernel can
+be made arbitrarily small by taking \(h\) small and then the band
+positions large. This proves the assertion.
+
+Choose \(B\subset O_P\) compact with nonempty interior. Density of
+positive words and compactness give a finite cover by translates
+of its interior by such words. Since \(1\in S\), pad the words
+to a common length \(k\). Thus \(BS^k=A\). Repeating the preceding
+construction for \(B,BS,\ldots,BS^k\) gives eventual excess with
+a common margin everywhere at arbitrarily small total loss.
+A finite cover of \(A\) now allows us to impose full distant
+boxes of fixed small band length \(l\) and height \(h\), with
+\( \lceil w/(lh)\rceil\) disjoint bands, at arbitrarily small
+further loss by the same bound. Joint evaluation on these whole
+boxes is injective by the original restriction axioms. The
+initial kernel therefore has rank zero.
+
+\emph{Identifying both measures.}
+If \(O_P\ne\varnothing\), the claim applies also to every left
+translate in \(A\). Its mass measured by \(\lambda\) must be at
+least \(w\) by the colength bound. Average over these translates
+using the \((t,u)\)-marginal \(dt\,du\). This gives
+\(\mu(P)\ge w\). Letting \(w\) vary proves
+\[
+       \limsup_{Y\to\infty}D_P(Y,a)\le\mu(P).
+\]
+Apply this also to \(P_0-P\), where \(P_0(t)=\max_a P(t,a)\).
+The prime number theorem gives convergence to \(\mu(P_0)\) for
+\(P_0\), so \(D_P(Y,a)\to\mu(P)\). Inserting \(a=1\) and
+inverting both coordinates proves the asserted prime law.
+
+If \(w<\mu(P)\), the claim now gives a zero kernel, hence
+\(m(P)\ge\mu(P)\) on letting \(w\uparrow\mu(P)\). Approximate
+\(h1_U\) for bounded open \(U\subset Z\) by increasing continuous
+profiles. For ages below \(h\) this gives domination of \(h\,d\kappa\)
+by the projected \(\lambda\). On each bounded band the total masses
+agree, so the measures coincide. Varying \(h\) proves
+\(\lambda=d\kappa\,du\). Kernel distance is therefore bounded by
+\(L^1(d\kappa)\) distance. Approximation gives injectivity for
+every profile of mass greater than \(w\). For mass at most \(w\)
+increase the mass to \(w+\epsilon\) by adding a disjoint box.
+The Lipschitz estimate gives the upper rank bound after
+\(\epsilon\downarrow0\), and the colength bound gives the lower
+one. The case \(w=0\) is immediate.
+\end{proof}
+
+\subsection{Local approximation and the global comparison}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:colored-restrictions}]
+It remains to verify the hypotheses used for the costs, including
+the passage from actual local kernels to specializations of generic
+kernels. The preceding lemmas identify the subgraph distance with
+\(L^1(d\kappa)\) distance. Profiles respect maxima by intersection
+of the generic kernels. The finite-partition construction of the
+slot cuts has the same rank law after reduction, so the actual
+local kernel is Lipschitz in the profile with constant the duration.
+The specialized generic kernel is contained in the actual one.
+Both statements follow first for simple profiles in a common
+refinement and then by the rank and length limits.
+
+By Lemma~\ref{lem:colored-separate} the regular lower
+semicontinuous profiles approximate arbitrary profiles in \(L^1\),
+and approximate lower semicontinuous ones increasingly by covering
+the open strict subgraphs and taking successive finite maxima.
+For a point of \(Z\) shrink the band and the phase neighborhood,
+keeping a compact core of positive measure at each step. The
+separating profile has mass bounded below by a positive constant
+times its height at each fixed step, and its slot cost exceeds
+\(w\nu(P)\) by at most a constant times the square of this height.
+Taking the height small enough at each step gives the focus
+sequences of I, (10.6), since for mass below \(w\) the tape
+evaluation is generically onto the indicated slot quotient.
+For a fixed profile translated by \((-n,1_A)\), construct disjoint
+regular approximations afresh in the translated bands. At fixed
+accuracy their total slot cost is \(O(e^{-n})\) by (9.33) of I
+and the colored separation bound. If the mass is less than \(w\),
+the same upper bound holds for the cost of the approximating
+tape kernel. For mass at least \(w\) the translated kernel is
+zero. Letting the accuracy increase slowly gives the cheapness
+condition of I, \S10.1.
+
+For a compact family in \(L^1\) of uniformly bounded profiles on
+a common bounded window, include any bounded translations on
+either side before choosing a finite net. This is possible since
+translation is continuous in \(L^1\) and the closure of the
+translation range is compact. Where the mass exceeds \(w\),
+scale down to mass \(w\) for an upper bound on the excess, since
+the generic kernel remains zero. Use a net at accuracy \(\epsilon\)
+of disjoint regular pieces of total mass at most \(w\).
+For each such test the excess equals the cokernel length on the
+saturated generic quotient. The sum over primes of the ordinary
+lengths is bounded by its degree loss. Hence on
+\(\lvert L_p-n\rvert\le B\) the sum for a fixed test tends to
+zero. For the tests translated by \(-n\) the whole sum is
+\(O(e^{-n})\) at fixed accuracy. At each prime sum the evaluated
+cokernel lengths for the net at the maximum allowed duration
+\(D b_p\), where \(b_p=L_p/p\). Projection to the suffix controls
+all shorter durations. Adding \(2\epsilon D b_p\) bounds both
+Lipschitz errors. The expected sum of those errors is
+\(O_{B,D}(\epsilon)\) by the prime number theorem. This proves
+the simultaneous measurable estimate in I, Lemma~9.42, on
+letting \(\epsilon\) decrease slowly.
+
+For I, Proposition~9.43, take the common thicker slot of a pair
+of aligned bands. The sum and prefix inclusions of I,
+Lemma~6.55(2), hold on the whole slot. Apply the projector of
+any late Borel cell and the matched early projector, which agree
+on the crossings. This gives the same inclusions for actual
+kernels on these cells. In late coordinates the rate in units
+of \(b_p\) remains \(R(z)\). For two inputs \(P,Q\) the joint
+condition at scaled duration \(D\ge R(P+Q)\) implies on the
+suffix of scaled duration \(b\le D\) the condition
+\((P+Q-b/R)_+\) on either side. As in I, (9.40), this follows
+for step heights by using the supremum of \(R\) to bound \(D\)
+and the infimum to bound the output height. Subdivide the bands,
+round heights down, and multiply the inputs on each band by
+\(\inf R/\sup R\) if needed. The error goes to zero in \(L^1\).
+The projected inclusion starts with the intersection at full
+duration, before shortening. Replacing its inputs by specialized
+generic kernels preserves the inclusion, and the preceding net
+bound handles the output. The difference-of-heights comparison
+follows directly from the crossing rule with the same net bound.
+This proves the two local assertions and in particular I, (10.7).
+
+For the degree estimate, refine the masks of rounded heights on
+a row of bands aligned modulo \(L_p\) after transporting them
+to a common band by powers of \(\alpha_p\). Every step is
+measure preserving in \(dt\,d\gamma\,dc\), where \(dc\) gives
+mass \(1/3\) to each color. Thus the common cell mass in I,
+(9.43), is exactly the mass in these units. The packet inclusions
+there use only this common mass and the rates \(L_p\inf R\)
+on the earlier bands. The area inequality applies to each row.
+The generic map from \(K_w(P)\) to the new slot quotients is
+surjective on generic fibers when \(PQ=0\) almost everywhere
+and \(\mu(P+Q)\le w\), by the rank formula. There is at most
+one old cell per row for the mixed terms when \(L_p\) exceeds
+the diameter \(d_P\) of the old log-frequency support.
+The cokernel computation of I, \S9.11, consequently gives, for
+\(Q=\sum_i Q_i\) regular single-box pieces on disjoint bands,
+\[
+ \begin{aligned}
+ h_w(P+Q)\le {}&h_w(P)+w\nu(Q)+\sum_i\xi(Q_i)
+                         -\sum_{p\in\mathcal P} C_p(Q,Q)\\
+              &-\sum_{\substack{p\in\mathcal P\\ L_p>d_P}}
+                    \big(C_p(P,Q)+C_p(Q,P)\big).
+ \end{aligned}
+ \tag{C5}
+\]
+The second sum is absent when \(P=0\). In taking the mesh limit
+one uses the powers of the same local rotation and permutation
+at every crossing of the row. This is why the integrand involves
+\(c\sigma_p^{-j}\), including when \(3\mid j\).
+
+Finally, I, \S10.1, describes the phase group as a subgroup of
+the unit quaternions. For this application replace the identification
+of \(Z\) with a multiplicative group of quaternions in (10.1) by
+the abstract direct product with \(A\). We spell out the dependence
+on this change in the proof of I, Theorem~10.19.
+The frequency \(R:Z\to\mathbb R_{>0}\) is a continuous character,
+the shifts \(\tau_n=(-n,1_A)\) are central, the metric is
+bi-invariant, and \(d\kappa\) is invariant on both sides and
+under inversion. The matched label identity is
+\[
+ z\alpha_p^{-1}=z\theta_n^{-1}\tau_n,\qquad
+ \theta_n=(L_p-n,r_p).
+\]
+The germ comparisons of I, \S\S10.4--10.6, use the full limiting
+law of \(\theta_n\), the local inclusions and concentration on
+small neighborhoods. The exceptional-set estimate is unchanged:
+if the expected sum of the actual errors is \(o(1)\), the measure
+with weights \(b_p\) of errors exceeding \(\epsilon b_p\) is
+\(o(1)/\epsilon\). Every point has neighborhoods of positive
+Haar measure by Lemma~\ref{lem:colored-haar}. In the finite-test
+and optimizer arguments of I, \S\S10.7--10.9, translations
+preserve distances and mass, and arbitrarily small balls at
+the identity have strictly positive mass. A ball contained in
+one color is allowed, with its actual mass in the subdivision
+of a test weight. All estimates of frequency oscillation on a
+ball of radius \(s\) use only the log-frequency coordinate.
+In I, \S\S10.10--10.11, simultaneous right translation fixes
+\(yx^{-1}\), and the rectangle inequality
+\[
+ R(x)F_i(x)+R(y)F_j(y)\le R(y)P(yx^{-1})
+\]
+is unchanged on exchanging the variables and replacing \(P\)
+by \(\check P\) defined by \(\check P(z^{-1})=R(z)P(z)\).
+The compact-containment and approximation arguments use regularity
+of Haar measure and compactness of bounded closed windows. The
+scaling argument uses the central subgroup \(\mathbb R\times\{1_A\}\).
+These are the group properties used in those proofs. Thus the
+same section and transposition argument gives I, (10.15), and
+the other conclusions of that theorem for \(A\). Strong extensions
+retain them by I, Corollary~10.20, since all the extra projections
+were obtained by finite decompositions and rank limits and the
+prime rotations pull back along the maps on evaluations.
+\end{proof}

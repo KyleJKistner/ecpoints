@@ -1,0 +1,231 @@
+\section{Quadratic twists with a multiplicity at each ramified prime}
+\label{sec:weighted}
+For an elliptic curve $A/\Q$ write $\selt(A/\Q)$ for the
+$\Z_2$-corank of $\Sel_{2^\infty}(A/\Q)$. A quadratic character
+here may be trivial. Let $S$ be any fixed finite set of places
+containing $\infty,2$ and all primes of bad reduction of $E$. Put
+$h_S(\chi)=\prod_{q\notin S,\ \chi\ {\rm ramified\ at}\ q}q$,
+and let $\omega(h)$ denote the number of distinct prime factors.
+
+\begin{theorem}\label{thm:weighted}
+Suppose $\Gal(\Q(E[2])/\Q)=S_3$. For each fixed integer $z\ge1$,
+\[
+ \sum_{\substack{\chi:\ h_S(\chi)\le H\\
+                  \selt(E^\chi/\Q)>1}}
+             z^{\omega(h_S(\chi))}
+       =o\bigl(H(\log H)^{z-1}\bigr).
+\]
+The same upper bound holds with any prescribed local characters at
+$S$, or with any subset of the possible local types. In particular
+it holds for twists by the product of a fixed character supported at
+$S$ and the primitive quadratic characters of prime conductor $q$
+for $q\mid h$, as $h$ ranges over squarefree integers prime to $S$.
+\end{theorem}
+
+The issue is that a fixed multiplicity $z>1$ changes the typical
+number of prime factors. We use Smith's estimates on individual
+products of prime sets and verify separately how much weight these
+products carry. Throughout, Smith I and Smith II refer to
+\href{https://arxiv.org/pdf/2207.05674}{arXiv:2207.05674} and
+\href{https://arxiv.org/pdf/2207.05143}{arXiv:2207.05143}.
+
+\subsection{What is needed on one grid}
+Enlarge $S$ to a fixed $V_0$ so that the starting tuple for
+$K=\Q(E[2])$, base field $\Q$ and exponent $2$ is unpacked
+(Smith I, Proposition 3.12). It suffices to prove the estimate
+for $V_0$. The product of omitted primes in $V_0\setminus S$
+takes finitely many values, its weight is bounded, and
+$h_{V_0}\le h_S$. We use the notation $h=h_{V_0}$.
+
+Fix one globally represented tuple of local twists at $V_0$.
+On any filtered grid of good ideals of height $H$ in the sense
+of Smith II, Definition 8.3 and Notation 8.4, take the uniform
+measure on the twists of this local type whose $h$ is in the
+grid, when this set is nonempty. Then
+\begin{equation}\label{eq:weighted-grid}
+             \Prob(\selt(E^\chi/\Q)>1)=o(1)
+\end{equation}
+uniformly as $H\to\infty$. We spell out the inputs because a
+global density estimate alone would not justify the weighting.
+
+The module $E[2^\infty]$ with its elliptic curve local conditions
+is in Smith's alternating case by Smith II, Section 3.1 and
+Example 3.3. Irreducibility leaves no nonzero proper residual
+submodule to test for favorability. In particular every twist is
+favored, and $E^\chi(\Q)[2]=0$. Write
+$r_2=\dim_{\F_2}\Sel_2(E^\chi/\Q)$. Smith II, Proposition 10.3
+with $m=1$, gives $\E 2^{r_2}=3+o(1)$ on this grid. Thus we
+can discard $r_2>R$ at cost at most $(3+o(1))2^{-R}$.
+
+For each remaining fixed $r_2$, use the \emph{gridwise part}
+of the proof of Smith II, Theorem 2.14, Section 10.4,
+pp.~60--62. After passing to the refinements in Section 9
+with their constant counting multiplicity (Proposition 9.2),
+the argument there fixes one refinement of a good grid, the
+twist data and the residual rank of the permitted parity.
+For each fixed residual rank, the bounds there for small
+grid classes, failure of full residual image and deficient vectors
+bound the number of unready points of that rank by $o(\#X)$ on
+each refinement $X$. Use the unconditional counts on pp.~61--62,
+summing over the boundedly many vectors for that rank. There is
+no need to divide by the fraction of points of the given rank.
+The actual grid height in Smith I is between $\sqrt H$ and $H$,
+and the two interior bands used below work throughout this range.
+These estimates use the defining bounds of a good grid, uniformly
+in the grid, before summing over grids. In particular the
+availability of prefix and later indices uses part (7) of
+Notation 8.4. The resulting higher-rank transition law is
+Smith I, Theorem 4.18 and Definition 4.19 (the cross-reference
+in Smith II uses earlier numbering).
+
+Starting from $r_2$, each step of that law takes the nullity of
+a uniform alternating matrix over $\F_2$ of the current size.
+At every size $j\ge2$ there is a positive probability of a
+strict drop, for instance from a matrix containing a single
+nonzero alternating block of size two. Sizes never increase
+and parity is preserved. The chain therefore reaches zero or
+one almost surely. The limiting higher Selmer rank is the
+corank by the structure theorem for cofinitely generated
+$\Z_2$-modules. Equivalently one can first use only finitely
+many steps, bounding the corank by the last observed rank,
+then let the number of steps grow. Taking $R$ large proves
+\eqref{eq:weighted-grid}. All local types at $V_0$ form a
+fixed finite set.
+
+\subsection{Good grids for the weighted measure}
+Let $T=\log\log H$. Give squarefree positive integers $h\le H$
+coprime to the finite primes of $V_0$ weight $z^{\omega(h)}$.
+Use $W_z(H)$ for the total weight. For any fixed real $u>0$,
+the Selberg--Delange theorem gives
+\[
+ W_u(H)\sim c_u H(\log H)^{u-1},\qquad c_u>0.
+\]
+Indeed $\prod_{q\notin V_0}(1+u q^{-s})$ divided by
+$\zeta(s)^u$ has an absolutely convergent Euler product for
+$\Re s>1/2$ and positive value at one. In particular, for
+squarefree $d\le H$,
+\[
+ \Prob(d\mid h)\le z^{\omega(d)}W_z(H/d)/W_z(H)
+                 \ll_z z^{\omega(d)}/d ,
+\]
+where $z\ge1$ and constants may also depend on the fixed tuple.
+We check the eight conditions of Smith II, Notation 8.4.
+
+\paragraph{Size and separation, conditions (1)--(4).}
+The exponential moments $W_{z e^a}(H)/W_z(H)$ for fixed
+positive and negative $a$ show that
+$cT\le\omega(h)\le CT$ with probability $1-o(1)$ for suitable
+$c,C>0$. In Smith II, Notation 8.2, the cutoff and interval
+ratio are
+\[
+ a_0=\exp(\exp(T^{1/3})),\qquad
+ \log\alpha=\exp(-\exp(T^{1/4})).
+\]
+Small primes are fixed individually, while each remaining prime
+varies in an interval $[a_0\alpha^i,a_0\alpha^{i+1})$.
+If the cutoff is itself prime, discard the initial interval
+including that endpoint to avoid any overlap in conventions.
+The sum of reciprocals of primes in any one interval is
+$O(\alpha-1+1/a_0)$ by counting integers. The divisibility bound
+and Mertens' estimate give probability
+$O_z(T(\alpha-1+1/a_0))=o(1)$ of a repeated interval.
+The range $h>H\alpha^{-T^2}$ has negligible weight by the
+asymptotic for $W_z$. Outside these exceptions, with
+$\omega(h)\le T^2$, every choice in the product of intervals
+still has product at most $H$. Thus there is a full unfiltered
+grid. The expected counts of small and medium primes are
+$O_z(T^{1/3})$ and $O_z(T^{1/2})$, respectively, by the same
+divisibility bound and the cutoff for medium indices in
+Notation 8.2. Markov's inequality gives the required bounds
+$T^{1/3+1/100}$ and $T^{1/2+1/100}$ with probability $1-o(1)$.
+
+\paragraph{Exceptional discriminant, condition (6).}
+If the exceptional squarefree integer in Smith II, Proposition
+8.7, exists at the parameter of condition (6), it tends to
+infinity along such parameters. Each fixed quadratic field has
+a zero-free real interval immediately to the left of one.
+Removing primes in $V_0$ leaves a squarefree integer $d\to\infty$.
+The probability that $d$ divides even the full product $h$ is
+$o(1)$, since $z^{\omega(d)}/d=d^{-1+o(1)}$.
+
+\paragraph{Positions available for condition (7).}
+The range $h\le H^{3/5}$ has negligible mass, so outside it
+the minimum product in its grid is at least $\sqrt H$ for large
+$H$. Consider the two bands
+\[
+ \tfrac12T^{2/3}\le\log\log q\le\tfrac34T^{2/3},\qquad
+ \tfrac12T\le\log\log q\le\tfrac34T .
+\]
+Use only intervals entirely in each band. Their harmonic prime
+masses $M$ are respectively $\asymp T^{2/3}$ and $\asymp T$
+by Mertens' estimate. These are large indices strictly inside
+the ranges in condition (7). For either band let $Z$ be the
+number of its primes dividing $h$. Then
+\[
+        \E e^{-Z}\ll_z\exp(-z(1-e^{-1})M).
+\]
+To see this, for a nonnegative multiplicative function $a$
+supported on squarefree integers with $a(q)\le z$, one has
+\[
+  \sum_{h\le H}a(h)\ll_z
+  \frac H{\log H}\prod_{q\le H}(1+a(q)/q).
+\]
+Multiply the sum by $\log H=\log h+\log(H/h)$ term by term.
+For the first term sum over $h=mq$ using
+$\sum_{q\le y}a(q)\log q\ll_z y$. For the second use
+$\log(H/h)\le H/h$. Both are bounded by a constant times
+$H\sum_{m\le H}a(m)/m$. Apply this with the prime weights
+reduced from $z$ to $z/e$ in the band and zero on $V_0$,
+then divide by $W_z(H)$. Consequently $Z\gg_z M$ with
+probability tending to one.
+
+\paragraph{Frobenius classes, conditions (5), (7) and (8).}
+The preceding bounds permit us to retain whole unfiltered
+grids except for negligible mass. Indeed counts and small
+factors are fixed on them, the band counts used whole intervals,
+and we impose the two product bounds on the extremal products
+of the grid. Conditional on any such grid, the weight is
+constant, so the variable primes are independent and uniform
+in their intervals. The classes in Smith II, Notation 8.2,
+have probabilities $\#C/\#G_1+o(T^{-A})$ for every fixed
+$A>0$, uniformly in the medium and large indices. This follows
+by differencing effective Chebotarev estimates in the fixed
+field of that notation. The relative error from the endpoints
+is negligible since
+$\sqrt{\log a_0}=\exp(T^{1/3}/2)$ dominates
+$\log(1/(\alpha-1))\sim\exp(T^{1/4})$.
+Any exceptional zero for this fixed field is fixed as well.
+
+Concentration of the large-index counts gives (5), because
+the omitted small and medium counts are $o(T^{3/4})$.
+The identity class has fixed positive probability in each
+band, giving at least $T^{2/3-1/100}$ and $T^{1-1/100}$
+identity positions, respectively, with probability tending to
+one. This completes (7).
+
+For (8), the joint class law at large indices can be replaced
+at total variation cost $o(1)$ by independent samples of the
+fixed proportions, since there are $O(T)$ indices. For any
+nonconstant integer function $f$ on classes choose two classes
+where its values differ. Reveal which large indices hit this
+pair and all classes elsewhere. Except with exponentially
+small probability there are $\gg T$ hits. Given these data,
+the sum of $f$ over all positions has the law of a translate
+of a binomial variable multiplied by a nonzero integer.
+Its largest atom is $O(T^{-1/2})$ by Stirling's formula, with
+a constant uniform over the finitely many pairs. Thus the
+probability of absolute value below $\omega(h)^{1/4}$ is
+$O(T^{-1/4})$. Nonzero constant functions already satisfy
+the condition. The number of permitted functions is
+$\exp(O(\sqrt{\log T}))=T^{o(1)}$, so the union bound suffices.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:weighted}]
+The filtered good grids cover all but $o(W_z(H))$ of the
+weighted integers. Each $h$ occurs for at most a bounded
+number of characters since at each odd prime outside $V_0$
+there is just one nontrivial quadratic inertia character,
+and the choices supported on $V_0$ are finite. The weight is
+constant on each grid. Sum \eqref{eq:weighted-grid} over these
+grids and the finite set of local types, counting bad integers
+by the bounded multiplicity estimate. This gives the assertion.
+\end{proof}

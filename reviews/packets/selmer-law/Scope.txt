@@ -1,0 +1,5 @@
+Theorem 1.1 of Selmer_Law.pdf, version 0, 20 December 2026
+
+The reviewer was a new GPT-6.3 Astra agent with no fork of the earlier conversation. Prompt.txt records the review task. The seven files in blind_20261220 are the actual manuscript material supplied. The review was performed on LaTeX sources. This collection documents the input and does not include an independent LaTeX build.
+
+The original statement, assumptions and proof through Section 4 were included. The introduction stops immediately before the first corollary. The reviewer received the mathematical macros and the full bibliography. The title page, author's novelty discussion, applications, README, prior reviews and previous conversation were withheld. The reviewer's literature searches were independent of the author.

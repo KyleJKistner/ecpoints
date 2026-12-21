@@ -1,0 +1,37 @@
+r = 157, #E(F_r) = 165, a_r = -7
+r = 1811, #E(F_r) = 1800, a_r = 12
+anti-invariant order = 151, ring class order = 12 * 151
+reflection degree = 151, predicted rank by the theorem = 75
+r = 2003021, #E(F_r) = 2002375, a_r = 647
+r = 12022013, #E(F_r) = 12020380, a_r = 1634
+anti-invariant order = 2003669, ring class order = 6 * 2003669
+reflection degree = 2003669, predicted rank by the theorem = 1001834
+All numerical checks passed.
+Delta, c4, c6 = (37, 48, -216)   #E(F_ell) = [5, 7, 8]
+Upper bound for absolute tail of L'(1)/2 = 531/5120
+Parity 1   matrix rank mod 101 = 37, integral kernel checked
+Parity -1   matrix rank mod 101 = 37, integral kernel checked
+Even pairs = [(0, -1), (0, 0), (0, 1), (1, 0), (-1, 0)]   P_0, P_1 = [[0], [-2, 0, 2, 2, -2]]
+Odd sums J_0 through J_5 = [-2, 0, 8, -16, -8, 96]
+All finite checks passed.
+Maximal cyclic subgroup parity (3, 3, 3) labels 13
+Maximal cyclic subgroup parity (9, 3, 3) labels 21
+Maximal cyclic subgroup parity (9, 9) labels 12
+Maximal cyclic subgroup parity (25, 5) labels 10
+Maximal cyclic subgroup parity (7, 7, 7) labels 57
+Maximal cyclic subgroup parity (11, 11) labels 12
+Signed circuits checked 87380
+Frobenius determinant fibers 7 3
+Frobenius determinant fibers 11 5
+Frobenius determinant fibers 13 3
+Frobenius determinant fibers 19 9
+Frobenius determinant fibers 31 15
+Frobenius determinant fibers 43 21
+Frobenius determinant fibers 61 15
+Frobenius determinant fibers 101 25
+Numerical examples for the affine construction passed
+All finite checks passed.
+157 -7
+1811 12
+2003021 647
+12022013 1634

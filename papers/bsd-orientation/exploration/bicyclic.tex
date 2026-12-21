@@ -1,0 +1,195 @@
+\section{All elementary divisors over a product of two cyclic groups}
+\label{sec:bicycle}
+
+There is a qualitative change when two independent primes are
+used. Even if the $p$-primary Tate--Shafarevich group vanishes in
+\emph{every} cyclic subfield, it can be large in the compositum.
+We determine its group structure, including the exponents at all
+depths. No main conjecture is needed for the algebraic calculation.
+
+The order at the first level has an earlier explanation by
+Brauer relations. See A.~Bartel,
+\href{https://arxiv.org/abs/1204.1166}{\emph{Elliptic curves with
+$p$-Selmer growth for all $p$}}, (2.5) and \S4. For example,
+if the base and all cyclic subfields have trivial $p$-primary
+$\Sha$ and there is no rank growth, the order in a $C_p^2$
+extension here is $p^{r(p-1)}$. Even its exponent follows from
+summing the subgroup norms, which gives $p$ plus the full norm.
+The additional issue in (B2) is to recover individual exponents
+at arbitrary depths, including in the presence of base torsion.
+
+Assume (L1)--(L3), and $d\ge2$. Choose two distinct primes
+$\ell_1,\ell_2\in\mathscr P_n$ and let $K$ be the compositum of
+the two fields $F_{\ell_i,n}$. Disjoint ramification gives
+$\Gal(K/\Q)=(\Z/p^n)^2$. For markings of the two primes let
+$B_1,B_2$ be the matrices of Theorem \ref{thm:distribution}
+in the \emph{same} Selmer basis. Impose the condition
+\[
+ \det(xB_1+yB_2)\ne0\qquad
+       (x,y)\in\F_p^2\setminus\{(0,0)\}.                     \tag{B1}
+\]
+It is independent of the markings. Equivalently every degree-$p$
+subfield has residual Selmer dimension $d$, by the linear
+connecting map and the cyclic argument of Section \ref{sec:dist}.
+
+\begin{theorem}[Two cyclic directions]\label{thm:bicycle}
+The condition (B1) holds for a positive relative density of ordered
+pairs of distinct primes from $\mathscr P_n$, ordered in boxes.
+For every such pair and every subfield $F$ of $K$ of type
+$\Gal(F/\Q)\simeq C_{p^a}\times C_{p^b}$, $n\ge a\ge b\ge0$,
+the rank of $E$ stays unchanged and
+\[
+\begin{split}
+ \mathscr X_F\simeq {}&\Z_p^\rho\oplus
+       \bigoplus_{j=1}^{d-\rho}\Z/p^{a_j+a+b}\\
+ &{}\oplus
+       \bigoplus_{i=1}^{b}
+       \big(\Z/p^{a+b-2i+1}\big)^{d\varphi(p^i)} .
+\end{split}                                                   \tag{B2}
+\]
+Here $C_1$ is trivial, $\varphi$ is Euler's totient, and the
+$a_j$ are the base exponents in Section \ref{sec:dist}.
+If $\Sha(E/\Q)[p^\infty]$ is finite, so is $\Sha(E/F)[p^\infty]$,
+whose elementary divisors are precisely the finite ones in (B2).
+For $d=2$ the density is $(p-1)^2(p^2-1)/(2p^4)$.
+\end{theorem}
+
+\begin{proof}[Existence and density]
+Sample each prime up to an independent cutoff tending to infinity,
+and average independently over markings. The limiting law is the
+product of the two uniform distributions by Theorem
+\ref{thm:distribution}. Removing the diagonal has no effect.
+For a nonzero $u$ in $\F_{p^d}$, the form
+$(z,w)\mapsto\Tr_{\F_{p^d}/\F_p}(uzw)$ is nonsingular by
+separability. Taking two linearly independent parameters gives
+(B1) by linearity. This proves positive density, in fact exactly
+the proportion of ordered pairs of symmetric matrices satisfying
+(B1). The same construction works for any number of independent
+directions up to $d$.
+
+For $d=2$ the projective singular locus in the plane of symmetric
+matrices is the nonsingular conic $ac=b^2$. Of the $p^2+p+1$
+lines, $p+1$ are tangents and $\binom{p+1}{2}$ are secants.
+Thus $p(p-1)/2$ disjoint lines are available, each giving
+$(p^2-1)(p^2-p)$ ordered bases. Divide by $p^6$.
+\end{proof}
+
+\subsection{The two-variable calculation}
+
+Here is a module calculation that retains the information lost by
+taking the product of special values. Put
+$\omega_m(Z)=(1+Z)^{p^m}-1$ for $m\ge0$. Suppose
+$M(X,Y)$ is a square matrix of size $d$ over $\Z_p[[X,Y]]$.
+Its constant matrix is divisible by $p$ and its two linear
+coefficients modulo $p$ satisfy (B1). Write
+\[
+ T_{a,b}=\operatorname{coker} M(X,Y)/
+       (\omega_a(X),\omega_b(Y))\operatorname{coker} M(X,Y).
+\]
+We claim that
+\[
+ \begin{array}{ll}
+ pT_{a,b}\simeq T_{a-1,b} & (a>b),\\[2pt]
+ p^2 T_{n,n}\simeq T_{n-1,n-1} & (n>0),
+ \end{array}                                                \tag{B3}
+\]
+as $\Z_p$-modules. The dimensions modulo $p$ of $T_{a,b}$ and
+$pT_{n,n}$ are respectively $dp^b$ for $a\ge b$ and $dp^{n-1}$.
+The higher coefficients of $M$ need no restrictions.
+
+Let $D=\Z_p[[Y]]$. As a $D$-module, $L=\operatorname{coker}M$ is
+free of rank $d$. In fact its reduction modulo $(p,Y)$ is the
+cokernel of $X$ times an invertible matrix and the reduced map
+is injective. Weierstrass preparation on $\det M$ gives
+finiteness, and the presentation by $D$-flat modules gives
+$\operatorname{Tor}_1^D(L,\F_p)=0$, proving freeness. Use the
+images of the target basis as a $D$-basis. Multiplication by $X$
+is a matrix $A(Y)$ in $(p,Y)$ and
+\[
+ A(Y)=Y U(Y)+pC,\qquad U\in\mathrm{GL}_d(D),
+       \quad C\in\operatorname{Mat}_d(\Z_p).
+\]
+Indeed modulo $(p,Y^2)$ all higher powers of $A$ vanish, and the
+column relations read $\overline U(0)B_1+B_2=0$. Hence
+$\overline U(0)$ has no eigenvalue in $\F_p$.
+Put $F_j=\omega_j(Y)$ and $G_j=\omega_j(A)$, so
+$T_{a,b}=L/(F_b L+G_a L)$. Modulo $p$ the two relations have
+images $Y^{p^b}L$ and $Y^{p^a}L$ after reduction. This proves
+the first dimension statement.
+
+For any endomorphism $Z$ divisible by $p$ on a finite free
+$\Z_p$-module, $\omega_1(Z)=pZ$ times an invertible polynomial
+in $Z$ with rational coefficients acting integrally, by binomial
+expansion and $p>2$. If $a>b$, then $G_{a-1}$ acts by a multiple
+of $p$ on $L/F_bL$, a finite free $\Z_p$-module. Consequently
+$G_a$ there has image $pG_{a-1}(L/F_b L)$. Cancelling $p$ gives
+the first isomorphism in (B3).
+
+For $n>0$, put $q=p^n$, $e=p^{n-1}$ and take the matrix
+\[
+             H=(G_n-U(Y)^q F_n)/p .
+\]
+It is integral. Moreover
+\[
+ H\bmod p
+ =Y^e\left(\overline U(Y)^e-\overline U(Y)^q+Y V(Y)\right)
+                                                               \tag{B4}
+\]
+for a power series matrix $V$ over $\F_p$. To see this, among
+the terms of degrees $1,\ldots,q-1$ of $\omega_n$ exactly
+the degrees $ie$, $1\le i\le p-1$, have coefficient of valuation
+one, and $\binom{q}{e}/p\equiv1\bmod p$. This follows from
+$\binom qj=(q/j)\binom{q-1}{j-1}$ and the binomial expansion
+modulo $p$. In the top degree the discrepancy
+$A^q-(YU)^q$ divided by $p$ is, modulo $p$, a sum of terms
+each divisible by $Y^{q-1}$, since only one factor $pC$ can
+occur. We do not commute $C$ and $U$. Since $q-1>e$, (B4)
+follows. Its parenthesis is invertible. Indeed a nonzero
+eigenvalue $\lambda$ satisfying $\lambda^e=\lambda^q$
+would be in $\F_p$.
+
+Since $L/F_nL$ is free over $\Z_p$ and $F_n$ is scalar, we have
+\[
+ pT_{n,n}\simeq L/(F_n L+H L).
+\]
+Its dimension modulo $p$ is $de$ by (B4). In particular
+$L/HL$ itself is finite free of rank $de$ over $\Z_p$ by
+the same preparation and injectivity argument. On this module
+$F_{n-1}$ acts by a multiple of $p$, since $F_{n-1}$ reduces
+to $Y^e$. Applying the binomial observation again gives
+\[
+ p^2T_{n,n}\simeq L/(F_{n-1}L+H L).
+\]
+On $L/F_{n-1}L$ we have $pH=G_n$ and $G_{n-1}$ acts by a
+multiple of $p$. This quotient is also $\Z_p$-free. Thus the
+image of $H$ is exactly that of $G_{n-1}$, proving (B3).
+
+\begin{proof}[Proof of the group formula]
+Use the finite presentation over $\Z_p[\Gal(K/\Q)]$ as in the
+proof of Theorem \ref{thm:stability}, now with two deformation
+variables. Both additional local complexes are acyclic. The
+differential has the specified size and reduces to zero at the
+closed point. The linear coefficients modulo $p$ are the two
+connecting maps in paired bases. Reduction to any subextension is
+derived base change. For an arbitrary subfield we can first
+change the two generators of $\Gal(K/\Q)$ by elementary divisors
+so that projection to $F$ takes precisely the form of the two
+relations in $T_{a,b}$. This change is invertible modulo $p$
+and preserves (B1). Lift the differential for the full compositum in these new
+coordinates to the power series ring before imposing the two
+relations. This keeps both linear coefficients even if $b=0$.
+
+The free rank stays $\rho$ throughout by (B3). The rational
+action on the free quotient is trivial, since the coinvariants
+are $\mathscr X_\Q$ by the presentation and have the same free
+rank. As in Theorem \ref{thm:stability} this proves rank stability
+and the finiteness assertion. To read the torsion, replacing a
+module by $p$ times itself decreases each positive exponent by
+one, dropping the zeros. Its free rank stays fixed. At a square
+step $n-1,n-1$ to $n,n$, the old positive exponents increase
+by two, there are no new summands of exponent two since
+$pT_{n,n}$ and $p^2T_{n,n}$ have equal dimension modulo $p$, and
+$d(p^n-p^{n-1})$ new summands of exponent one appear. At each
+remaining step from $b,b$ to $a,b$ every positive exponent
+increases by one, with no new summands. This is exactly (B2).
+\end{proof}

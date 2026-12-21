@@ -1,0 +1,165 @@
+\input{preamble}
+\hypersetup{pdftitle={Nonabelian extensions and elliptic curves}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DOSSIER\quad / \quad ARITHMETIC GEOMETRY\hfill 20 DECEMBER 2026}\par
+\vspace{18pt}
+{\noindent\sffamily\bfseries\Huge\color{ink} Do nonabelian extensions\\[3pt] give elliptic curves new points?\par}
+\vspace{10pt}
+\noindent{\sffamily\large\color{accent} A proposed density-one result and an independent field count\par}
+\vspace{10pt}
+{\color{accent}\hrule height 1pt}
+\vspace{9pt}
+
+\noindent Start with an elliptic curve over the rational numbers.
+Enlarge the number system in which you may write the coordinates
+of its points. How often do you find a point that was missing
+before? For the families studied here the proposed answer is
+\textbf{a fraction tending to zero}. This would cover curves
+that already have infinitely many rational points.
+
+\subsection*{What has changed}
+The earlier Heisenberg argument fixed a large part of the
+extension and varied only the final step. Different choices of
+that fixed part can occur with very different frequencies.
+Even a correct theorem for each fixed choice would leave a gap
+in a statement about all fields. The new argument counts the
+whole family at once. It tracks the equations that determine
+whether each proposed intermediate field can actually occur.
+
+\subsection*{How wide is the claim?}
+Fix an odd prime $p$ and a group $G$. The groups in question
+are nonabelian, every nonidentity symmetry has order $p$, and
+commutators commute with everything. Under the additional group
+test in Part I, the draft treats all Galois extensions of the
+rationals with that group, ordered by the absolute discriminant
+of the whole field. This includes every such group of order
+through $p^6$ and infinite series of larger groups. At $p=3$ the
+first example is the Heisenberg group of order $27$.
+
+\subsection*{What the claim costs}
+The curve must have the full possible Galois action on its
+$p$-torsion points. This is stronger than excluding a rational
+$p$-isogeny, the hypothesis in the earlier abelian stability
+draft. The result concerns one group at a time. Such a family
+may be very sparse among all fields of its degree. The limit
+gives no practical bound on the first discriminant where the
+exceptional fraction is small. Equality of the Selmer coranks
+leaves finite Selmer groups free to change.
+
+\vfill
+\noindent{\sffamily\bfseries\color{accent} Status}\quad
+Proposed proofs for expert review. No new theorem in this
+dossier has a complete Lean proof or an external referee report.
+\vspace{9pt}
+
+{\noindent\small\color{muted}\sffamily Prepared with OpenAI Codex\hfill December 2026 research snapshot}
+\clearpage
+\section*{Reading order and points to check}
+The six papers retain their own pagination and notation.
+Use the document outline or select a title below. The first
+three form the Selmer argument. Parts IV and V concern field
+counting. Part VI is an earlier draft included for its lattice
+construction.
+
+\subsection*{Part I \quad Point and Selmer stability}
+Read the theorem on the first page and the obstruction in
+Section 5. The weighted Hall inequality is a finite test on $G$.
+It supplies pairs of directions needed for a dimension estimate.
+Check Lemma 3.1, where the local formula must allow two commuting
+directions that are independent. Formula (3) has a correction
+term which can be nonzero.
+
+\subsection*{Part II \quad Passing to quotients}
+The intermediate fields inherit a biased distribution. Sections
+2 and 4 work with the original fields and retain precisely the
+prime data needed to keep their lifting equations valid.
+Section 5 shows the first obstruction for the chosen lattice
+at order $p^7$. The growing residual dimension there is compatible
+with no new points.
+
+\subsection*{Part III \quad Varying the Heisenberg quotient}
+For the smallest case, check this paper first. Sections 2
+and 5 concern prime selection with many constraints. Section 6
+must preserve liftability on every switch. Appendix A uses
+duality at each finite level to identify the surviving left
+and right kernels. It supersedes the stronger matrix construction
+in Part VI.
+
+\subsection*{Part IV \quad Counting the full class}
+This is the first priority for a separate number-field referee.
+It proposes an explicit asymptotic for every group of class two
+and exponent $p$, including those failing Part I's test. Focus
+on Proposition 3.1 and the removal of exceptional supports.
+The field count makes no assumption on an elliptic curve.
+
+\subsection*{Part V \quad The Heisenberg count}
+The basic example has predicted growth $X^{1/18}(\log X)^4$
+at $p=3$. This uses the degree-27 Galois discriminant.
+Fouvry and Koymans count degree-nine fields using a different
+discriminant. The two leading terms need not agree.
+
+\subsection*{Part VI \quad The original fixed-quotient argument}
+Only Sections 1--2 supply inputs for the new work. Read the
+later sections as historical background. The earlier issue
+about a simultaneous adjoint identity is addressed by Part III,
+Appendix A.
+
+\clearpage
+\section*{Why the count is worth a separate review}
+Let $a=|G|(1-1/p)$, and let $b$ count nonidentity elements
+up to conjugation and taking nonzero powers modulo $p$.
+Part IV proposes
+\[
+       N_G(X)\sim C_G X^{1/a}(\log X)^{b-1},\qquad C_G>0.
+\]
+This would give the predicted exponents in the regular action
+for the entire specified class over $\Q$. The proposed constant
+includes the behavior at $p$. The arithmetic stability argument
+only uses the order of growth and certain local frequencies.
+It does not require the error term or the joint Gaussian limit.
+
+\subsection*{An assessment of the evidence}
+The part I would check first is the claim that a large table
+of arithmetic relations between primes can be replaced, in a
+weighted average, by independent uniform entries. Only entries
+meeting a large prime are replaced. Each Fourier test of one
+row uses a bounded-degree field, even as the row grows.
+The exceptional-field estimates have to save enough to survive
+the weighting \emph{before} imposing any of the lifting equations.
+This is a proof obligation for the proposed application of
+\link{https://arxiv.org/abs/2405.08383}{Lemke Oliver and Smith's
+Chebotarev theorem}.
+
+\link{https://arxiv.org/abs/2602.23619}{Alberts and Bucur,
+Theorem 1.12} give a general conditional result for class two,
+using a hypothesis on Hecke $L$-functions. The proposed argument
+in Part IV takes the narrower setting of odd prime exponent over
+$\Q$ and aims to avoid that hypothesis. The differing hypotheses
+and the comparison with the
+\link{https://arxiv.org/abs/2102.09465}{nonic count of Fouvry
+and Koymans} warrant a priority search by a specialist. No
+priority conclusion is assumed here.
+
+\subsection*{What was checked}
+Separate model reviews examined the counting, lifting, local
+and duality steps. They identified, among other issues, a
+dimension overstatement. Only coordinates belonging to a basis
+vector's own sign can vary. The corrected number is
+$d_0(p^n+1)/2+d_1(p^n-1)/2$. Another correction accounts for
+the bounded difference between a relaxed Selmer condition and
+its strict dual at the fixed primes.
+
+The scripts in the source archive enumerate admissible finite
+data and test kernel dimensions, sign decompositions, the
+matching inequality and its failure in a specific group.
+They also evaluate the proposed lifting formula on small
+supports. They do not independently enumerate number fields,
+compute Selmer groups over those fields or verify a limiting law.
+
+\subsection*{Decision}
+I would seek a check of Part IV and a separate check of Part III,
+Appendix A, before expanding the scope or undertaking a large
+formalization. A defect in the Selmer argument need not affect
+the count. A defect in the prime comparison could affect both.
+\end{document}

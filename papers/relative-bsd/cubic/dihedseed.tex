@@ -1,0 +1,149 @@
+\section{Simultaneous quadratic extensions and large initial ranks}
+\label{sec:dihedseed}
+
+Write $E^d$ for the quadratic twist by a squareclass $d$, with
+$E^1=E$. Throughout this section $E/\mathbb Q$ is non-CM,
+$w(E)=+1$ and $\operatorname{Gal}(\mathbb Q(E[2])/\mathbb Q)=S_3$.
+We separate the construction of a common real quadratic field
+from the use of the rank conjecture over $\mathbb Q$.
+
+\begin{lemma}\label{lem:manyseed}
+Let $D\subset\mathbb Q_{>0}^{\times}/\mathbb Q^{\times 2}$ be a
+finite subgroup such that $w(E^d)=+1$ for every $d\in D$. Put
+$K=\mathbb Q(\sqrt d:d\in D)$. Let $S$ be any finite set of rational
+primes, enlarged to contain $2$ and the bad primes of all $E^d$.
+Among real quadratic fields $F=\mathbb Q(\sqrt\eta)$ split at every
+prime of $S$, ordered by discriminant, a proportion tending to one
+satisfy $K\cap F=\mathbb Q$ and
+\begin{equation}\label{eq:manyseed}
+ \begin{gathered}
+ \#\operatorname{Sel}_{2^\infty}(E^{d\eta}/\mathbb Q)<\infty,
+ \qquad E^d(F)=E^d(\mathbb Q)\qquad(d\in D),\\
+ E(KF)=E(K).
+ \end{gathered}
+\end{equation}
+Assuming the rank conjecture over $\mathbb Q$ for the twists
+$E^{d\eta}$, these same fields satisfy
+\[
+                  L(E^{d\eta},1)\ne0 \qquad(d\in D).
+\]
+In particular the quadratic field can be taken disjoint from
+any further fixed finite extension of $\mathbb Q$.
+\end{lemma}
+
+\begin{proof}
+Represent $\eta$ by a positive squarefree integer. The splitting
+conditions say that $\eta\equiv1\bmod 8$ and that $\eta$ is a
+nonzero square modulo each odd $p\in S$. Thus $\operatorname{disc}F
+=\eta$. By M\"obius inversion in these classes the number of fields
+up to $X$ is
+\[
+      \frac{X}{\pi^2}
+        \prod_{\substack{p\in S\\p>2}}\frac{p}{2(p+1)}
+                 +O_S(\sqrt X).
+\]
+Indeed for $M=8\prod_{p\in S,\,p>2}p$ each reduced class contributes
+$(X/M)\prod_{p\nmid M}(1-p^{-2})+O_M(\sqrt X)$, and we omit $\eta=1$.
+Writing $N_d$ for the conductor of $E^d$ and $\chi_\eta$ for the
+quadratic character of $F$, the coprime twist formula gives
+\[
+              w(E^{d\eta})=w(E^d)\chi_\eta(-N_d)=+1.
+\]
+See \href{https://arxiv.org/abs/2303.07883}{Cowland Kellock--Dokchitser,
+\emph{Root numbers and parity phenomena}}, Theorem~2.15.
+
+Fix $d\in D$. Apply
+\href{https://arxiv.org/abs/2207.05143}{Smith, \emph{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}},
+Theorem~2.14, to $E^d[2^\infty]$ with the Kummer conditions and
+trivial local characters on $S\cup\{\infty\}$. Twisting preserves
+the $S_3$-action on $E[2]$, so Example~3.3 verifies the alternating
+case. Every twist is favored since the only submodules of $E^d[2]$
+are zero and the whole module, both with Tamagawa ratio one.
+The height in Definition~2.2 is precisely $\eta$.
+
+The theorem gives convergence in total variation for the entire
+sequence of Selmer dimensions at $2,4,8,\ldots$. Its eventual value
+is the $\mathbb Z_2$-corank of the $2^\infty$-Selmer group, by
+cofinite generation and the absence of rational $2$-torsion. The
+limiting chain moves from $a$ to the nullity of a uniform alternating
+$a$-by-$a$ matrix over $\mathbb F_2$. It never increases and at
+each $a\ge2$ it has positive probability of decreasing. Hence it
+almost surely ends at zero or one. Total variation then bounds
+the number of fields with corank greater than one by
+$O(X\exp(-c\sqrt{\log\log\log X}))$ for some $c>0$.
+The corank is even by the rational $2$-parity theorem
+(\href{https://arxiv.org/abs/math/0610290}{Dokchitser--Dokchitser,
+\emph{On the Birch--Swinnerton-Dyer quotients modulo squares}},
+Theorem~4.19, citing Monsky for $2$). Taking the union of the
+exceptional sets over the fixed finite group $D$ proves simultaneous
+finiteness, without any independence assumption. Kummer theory
+gives $\operatorname{rank}E^{d\eta}(\mathbb Q)=0$ for all $d$,
+which gives the asserted nonvanishing under rational rank BSD.
+
+Discard the finitely many $F$ contained in $K$ or in any other
+fixed finite extension to be avoided. Decomposing the rational
+Mordell--Weil space into the characters of
+$\operatorname{Gal}(KF/\mathbb Q)$ gives
+\[
+ \operatorname{rank}E(KF)-\operatorname{rank}E(K)
+      =\sum_{d\in D}\operatorname{rank}E^{d\eta}(\mathbb Q)=0 .
+\]
+By Northcott's theorem only finitely many torsion points on $E$
+have degree at most $2[K:\mathbb Q]$, since their canonical heights
+vanish. Each such point $P\notin E(K)$ lying in $E(KF)$ determines
+$KF=K(P)$, hence admits only finitely many possible $F$. After
+these exclusions all torsion in $E(KF)$ is defined over $K$.
+For $\sigma$ generating $\operatorname{Gal}(KF/K)$ and $P\in E(KF)$,
+the rank equality makes $\sigma P-P$ torsion. It is therefore fixed
+by $\sigma$, which also negates it. But $E(K)[2]=0$ since each
+nonzero $2$-torsion point has degree three and $[K:\mathbb Q]$ is
+a power of two. Thus $\sigma P=P$, ruling out even new halves of
+old points. The isomorphism $E^d\simeq E$ over $K$ now gives
+$E^d(KF)=E^d(K)$. Intersecting with $E^d(F)$ proves
+\eqref{eq:manyseed}.
+\end{proof}
+
+\begin{proposition}\label{prop:largeseed}
+For every $k\ge1$ one can choose such a $D$ of dimension $k$
+over $\mathbb F_2$, with $K$ split completely at any prescribed
+finite set of rational primes. There is a basis $d_1,\ldots,d_k$
+such that each $E^{d_i}(\mathbb Q)$ contains a point of infinite
+order. In particular
+\[
+ \operatorname{rank}E(K)\ge\operatorname{rank}E(\mathbb Q)+k,
+\]
+with $k$ replaced by $2k$ under rational rank BSD for the basis
+twists.
+\end{proposition}
+
+\begin{proof}
+Take an integral model $y^2=f(x)=x^3+Ax+B$ and include $2$ and
+the bad primes of $E$ in the prescribed set. At each prescribed
+$p$, for $t\in\mathbb Q_p^\times$ sufficiently close to zero,
+\[
+                f(t^{-2})=t^{-6}(1+At^4+Bt^6)
+                         \in\mathbb Q_p^{\times 2}.
+\]
+This gives an open set of $x$ near the pole at the origin with
+$f(x)$ a nonzero local square, also at $2$.
+At step $i$ choose a prime $q$ outside the prescribed set and the
+supports of the preceding squareclasses. Impose $v_q(x)=-1$.
+Then $v_q(f(x))=-3$, so the class of $f(x)$ cannot be in their
+span. This valuation condition supplies the needed irreducible
+specialization of the double cover. Weak approximation gives
+rational $x$ in all these open sets and arbitrarily large at the
+real place, where $f(x)>0$.
+
+The point $(x,\sqrt{f(x)})$ has degree two. By Northcott's theorem
+we may avoid the finitely many $x$ arising from torsion of degree
+at most two. For $d_i=[f(x)]$ the point descends to a non-torsion
+rational point on $E^{d_i}$, using the model $d_i y^2=f(x)$.
+All products of the $d_i$ are positive and locally square at the
+prescribed primes, so the same twist formula gives sign $+1$
+throughout $D$. The points belong to distinct character spaces
+in $E(K)\otimes\mathbb Q$ and are independent modulo $E(\mathbb Q)$.
+Under rational rank BSD each of these positive ranks is even by
+the functional equation. Summing the character dimensions proves
+the stronger bound.
+\end{proof}

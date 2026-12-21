@@ -1,0 +1,191 @@
+\section{Recovering the elementary divisors from one prime conductor}
+\label{sec:polygon}
+
+The algebraic polygon, including the proportion attaining every
+vertex, is [Sh, Theorem 5] for $p\ge5$. The additional step here
+is the identification with the coefficients of actual modular
+symbols via Lemma \ref{lem:unit-horizontal}. We also include $3$.
+
+Retain (L1)--(L3), and assume the analytic hypotheses of the
+comparison over $\mathcal R$ in Section \ref{sec:horizontal}:
+$E$ is semistable, the image contains $\mathrm{SL}_2(\Z_p)$,
+$p$ divides no geometric component order, and $\mu(\mathcal L_E)=0$.
+The conductor has a multiplicative prime. We require neither a
+sign condition nor any finiteness of $\Sha$. We use (H2), (H4),
+(H5) and Lemma \ref{lem:unit-horizontal} only. Their proofs do
+not use the leading-term comparison, [BMC] or the orientation.
+
+For $\ell\in\mathscr P_n$ project $Y_\ell$ to
+$\Z_p[\Gal(F_{\ell,n}/\Q)]$, choose a generator $1+X$ and take
+the unique polynomial representative
+\[
+ Y_{\ell,n}(X)=\sum_{j=0}^{p^n-1}c_j X^j .
+\]
+It is obtained from real modular symbols of denominator $\ell$.
+For a different recovery theorem via derivatives at products of
+auxiliary primes see \href{https://arxiv.org/abs/2505.09121}
+{C.-H.~Kim with an appendix by R.~Pollack}.
+Write $A_i=a_1+\cdots+a_i$, with $A_0=0$, and put $b=d-\rho$.
+The relevant lower convex boundary has vertices among
+\[
+ (j,A_{d-j}),\qquad \rho\le j\le d.                          \tag{P1}
+\]
+Its left endpoint gives $\rho$ and its successive slopes,
+read from right to left and negated, give all the $a_i$ with
+multiplicities. The statement below explains in what sense a
+single polynomial gives this boundary. There is no assertion that
+an arbitrary single prime certifies its own genericity.
+
+\begin{theorem}[Prime-conductor polygon]\label{thm:polygon}
+Assume $d>0$. Fix an integer $h>A_b$ and take
+$n\ge h+\lfloor\log_p d\rfloor$. Plot the points
+$(j,v_p(c_j))$ for $0\le j\le d$, discarding valuations $\ge h$.
+Then no point lies to the left of or below (P1). The probability
+that the lower convex boundary, including both endpoints, is
+exactly (P1) is the following relative natural density in
+$\mathscr P_n$:
+\[
+ P_\rho \prod_{a\ge1} P_{\#\{i:a_i=a\}} .                    \tag{P2}
+\]
+In particular it is positive and independent of $h,n$. The
+lower envelope over all primes recovers (P1).
+For $d=0$ the constant term is a unit.
+\end{theorem}
+
+\begin{proof}
+Write $M(X)$ for the lift in the proof of
+Theorem \ref{thm:stability}. Its reduction to the actual group ring
+agrees, after compatible basis choices, with the specialization
+at $T=0$ of the matrix in Lemma \ref{lem:free-horizontal}.
+Since the cyclotomic Euler factor in (H4) is a unit, Lemma
+\ref{lem:unit-horizontal} shows that $Y_{\ell,n}$ is a unit
+times $\det M(X)$ in the group ring. Lift the unit to a power
+series unit. The relation $(1+X)^{p^n}-1$ does not affect any
+coefficient through degree $d$ modulo $p^h$. In fact
+\[
+ v_p\binom{p^n}{j}\ \ge\ n-v_p(j)\ \ge\ h \quad(1\le j\le d).
+\]
+
+Make one integral congruence change of basis at the base so that
+the alternating $H_E(0)$ has blocks
+$p^a\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+in increasing order of $a$, followed by a zero block of size $\rho$.
+This uses the elementary divisor theorem for alternating matrices
+over $\Z_p$. Each finite exponent is therefore listed twice per
+block. The bases modulo $p$ remain dual. Write
+$M(X)=M_0+X L(X)$. In degree $j$ at least $d-j$ columns of each
+determinant term come from $M_0$. Fewer than $\rho$ moving columns
+cannot give a nonzero term. Otherwise the valuation is at least
+$A_{d-j}$ by the minors of $M_0$. Multiplication by a unit cannot
+lower this bound and does not change attainment at the vertices,
+since the bounds strictly decrease through the indicated range.
+
+At a vertex $j$ the $d-j$ least costly constant columns form an
+entire union of blocks and are forced for equality. Choosing more
+constant columns costs an extra factor of $p$ or gives zero.
+The leading residue after division by $p^{A_{d-j}}$ is therefore
+a unit times the determinant of the last $j$ rows and columns of
+$L(0)$ modulo $p$. This reasoning also covers $j=d$, and the
+empty determinant for $\rho=0$. Theorem \ref{thm:distribution}
+gives a uniform symmetric matrix for the linear coefficient
+modulo $p$. The event to be counted is simultaneous nonsingularity
+of its nested trailing submatrices at the vertices. Starting with
+the block of size $\rho$, condition on nonsingularity and take a
+Schur complement each time a block is added. Given the previous
+matrix and the rectangular cross block, the next Schur complement
+is uniform since it translates a fresh uniform symmetric block.
+This proves (P2). The tests are invariant under a common nonzero
+scalar, so markings do not affect the count. When $d=0$ the
+minimal presentation is empty and its determinant is one.
+\end{proof}
+
+The dimensions can also be specified without prior bounds. At
+degrees $j<p^n$, the first nonzero coefficient modulo $p$ is
+never earlier than $d$ and reaches $d$ on a fraction $P_d$
+of $\mathscr P_n$ for $p^n>d$. For $j\le d$ consider the
+least valuation, capped at $h$, among primes in
+$\mathscr P_{h+\lfloor\log_p d\rfloor}$, and let $h$ increase.
+Discard the values reaching the cap, and take the lower convex hull
+at each precision. For every $h>A_b$ the result is exactly (P1).
+This is a characterization by an envelope. An individual sample
+may miss some vertices.
+
+\subsection{A relative leading-coefficient formula in every layer}
+For a totally real field $L$ put
+\[
+ \mathcal A_L =
+ \frac{\operatorname{Reg}(E/L)\,\#\Sha(E/L)
+       \prod_{w\ {\rm finite}} c_w(E/L)}
+      {\# E(L)_{\rm tors}^2}.
+\]
+Use the absolute N\'eron--Tate pairing scaled by $[L:\Q]$ over
+$L$. The field discriminant factor is kept separate. A star
+denotes the first nonzero Taylor coefficient, including the factorial.
+
+\begin{theorem}[Relative $p$-part]\label{thm:relative}
+Keep the hypotheses of this section. For every prime in the
+nonsingular event of Theorem \ref{thm:stability} and every
+$L=F_{\ell,j}$, $1\le j\le n$, all nontrivial twists belonging
+to $L$ are nonzero at the centre. The analytic ratio
+\[
+ D_L^{\rm an}
+ =\frac{L^*(E/L,1)}{L^*(E/\Q,1)}
+       \frac{\sqrt{|\Delta_L|}}{\Omega_E^{[L:\Q]-1}}
+\]
+is rational and has $v_p(D_L^{\rm an})=jd$. Assuming finiteness
+of the two $\Sha$ groups, $\mathcal A_L/\mathcal A_\Q$ is
+rational and
+\[
+           v_p(D_L^{\rm an})=v_p(\mathcal A_L/\mathcal A_\Q).
+                                                               \tag{P3}
+\]
+No leading coefficient assumption on the base curve is used.
+If the rank conjecture holds at the base it holds at every such
+layer.
+\end{theorem}
+
+\begin{proof}
+At a nontrivial character of order $p^t$ take
+$\pi=\zeta_{p^t}-1$ for its value on the generator minus one.
+Since $p$ is odd, $p\in(\pi^2)$. In the proof of
+Theorem \ref{thm:stability}, $M_0$ is divisible by $p$ and
+$M_1$ is invertible. Hence $M(\pi)/\pi$ is an invertible matrix
+over $\Z_p[\zeta_{p^t}]$. The unit comparison for $Y_{\ell,n}$
+shows that its value has $\pi$-valuation exactly $d$. This is
+$\tau_\ell(\chi)L(E,\chi^{-1},1)/\Omega_E$ by primitive
+interpolation. The product over characters of exact order
+$p^t$ has $p$-valuation $d$, as there are $\varphi(p^t)$
+of them and $v_p(\pi)=1/\varphi(p^t)$.
+
+Every nontrivial character has conductor $\ell$ and is even.
+Pairing inverses gives $\tau_\ell(\chi)\tau_\ell(\chi^{-1})=\ell$.
+By the conductor-discriminant formula the product of all the
+Gauss sums equals $\sqrt{|\Delta_L|}$. Artin factorization
+therefore identifies $D_L^{\rm an}$ with the product of the
+nontrivial evaluations of the rational group-ring element.
+This proves rationality, the valuation and equality of analytic
+orders at the two fields.
+
+By (D4) the ranks are equal and the $p$-valuation of the quotient
+of $\Sha$ orders is $j(d-r)$ under finiteness. The base lattice
+has index prime to $p$ modulo torsion. Indeed the presence of a new
+$p$-division of a base point would contradict injectivity of
+restriction on $H^1(\Q,E[p])$, since $E(L)[p]=0$.
+The regulator ratio therefore has valuation $jr$. At bad primes
+the extension is unramified and the geometric component orders
+are $p$-units. At the ramified prime reduction is good. The
+torsion terms are $p$-units. The base minimal differential remains
+minimal throughout, so its total archimedean factor is
+$\Omega_E^{[L:\Q]}$. This proves (P3).
+\end{proof}
+
+For a single nontrivial character of the first layer the
+$\pi$-valuation is always at least $d$, with equality exactly on
+the nonsingular event. This follows by reducing $M(\pi)/\pi$
+modulo $\pi$. The same event works for every character in the
+whole tower. In rank two with $\Sha(E/\Q)[p]=0$ the density
+is $1-1/p$. In particular the example at $563$ gives relative
+density $2/3$ at each depth, among primes in $\mathscr P_n$.
+All assertions about relative valuations cancel the unknown
+leading coefficient at the base. They leave its absolute
+normalization open.

@@ -138,3 +138,33 @@ All nine Python scripts across the [cubic](papers/cubic-rank/README.md), [distri
 - [Primitive Twists, Theorem A](papers/all-degrees/Primitive_Twists.tex) requires $n\ge3$ odd or $n\equiv4\bmod 8$, the natural $S_n$ action, full mod-two image and disjointness of the closure and the 2-division field. Almost all twists have relative 2-primary corank zero or one, also within each finite local profile. Theorem 6.1 separately gives torsion-free quotient $E(FL)/(E(F)+E(L))$ for almost all cyclic $L/k$ of a fixed prime degree with arbitrary $F/k$ fixed.
 - [Integral Descent, Theorems A–B](papers/all-degrees/Integral_Descent.tex) proposes simultaneous control for all subextensions of a fixed normal closure. For almost all quadratic twists the torsion in $E^\chi(K)/E^\chi(J)$ is exactly $E(K)[2]/E(J)[2]$. Almost all cyclic degree-$p$ extensions $L/k$ give $\operatorname{Tr}_{JL/J}E(JL)=pE(J)$ simultaneously for those $J$. For quadratic $L$ the quotient in the preceding bullet is then free of rank equal to the relative rank of the twist. For $n\equiv4\bmod 8$ over a base with a real place, the natural $S_n$ action, full mod-two image and disjointness hypotheses of Primitive Twists A give a lower proportion of at least half with zero quotient in quadratic conductor order. Applying Sha finiteness to these draft inputs gives exactly half zero and half infinite cyclic.
 - [Extension Parity, Theorem 7.1](papers/all-degrees/Extension_Parity.tex) uses nonintegral $j$ and full mod-two image. For fixed odd $d\ge5$ and fixed $a\ge1$, almost every rational quadratic twist is predicted to have at least a constant times $X$ stable degree-$2^a d$ fields with nonsolvable closure, without the external finiteness input. The exceptional twists can depend on the degree. A density-one assertion for each fixed degree cannot be intersected over infinitely many degrees without another argument.
+
+## What the companion papers change
+
+Eight papers inside the two source packages ask different questions from the main manuscripts. They are research drafts. Their open steps do not enter the principal Relative BSD or class-two arguments.
+
+### Keeping the field fixed or changing the last step
+
+The [Relative BSD collection](papers/relative-bsd/cubic/README.md) separates the order of vanishing of a new factor from the question of whether it vanishes at all.
+
+| Paper | Claim and limit |
+| --- | --- |
+| [Affine BSD](papers/relative-bsd/cubic/Affine_BSD.pdf) | In the conductor-27 example the draft constructs degree-nine fields. Fix one such field and vary the squarefree twist parameter. It predicts that almost every twist keeps its entire rational point group over that field. The analytic conclusion also needs control of the new degree-sixteen factor. This gives no frequency over all degree-nine fields. |
+| [Artin Rank](papers/relative-bsd/cubic/Artin_Rank.pdf) | For semistable curves without rational 2-torsion, the [last-step calculation](papers/relative-bsd/cubic/towerlaw.tex) predicts growth more than half the time in quartic quadratic towers and less than half the time in tower degrees 8, 16 and higher powers of two. The denominator counts final fields by discriminant. The argument averages over penultimate fields. A separate analytic comparison has an unresolved period input. |
+| [Cubic BSD](papers/relative-bsd/cubic/Cubic_BSD.pdf) | Theorem 8.1 gives a [conditional comparison](papers/relative-bsd/cubic/conclusion.tex) for cyclic cubics. Its geometric estimates remain unverified. General cyclic cubic rank equality is still open in this project. |
+| [Dirichlet Twists](papers/relative-bsd/cubic/Dirichlet_Twists.pdf) | The central-value test asks whether a given character occurs in the point group after extending scalars. It cannot determine how often that character occurs. The proposed extension from special cases to general characters leaves an interpolation step open. |
+
+This separates two otherwise easy-to-confuse uses of the external results. Finiteness of Sha converts the last-step **corank** comparison into a rank comparison. Rational weak BSD determines the order of a rational quadratic twist. Neither determines the multiplicity of a general nonrational character in an extension.
+
+### Which field supplies the denominator?
+
+The [nonabelian package](papers/nonabelian/Nonabelian_Readme.md) contains four separate investigations outside the six parts of the dossier.
+
+| Paper | Population and proposed conclusion |
+| --- | --- |
+| [Quaternion stability](papers/nonabelian/Additional/Q8_Stability.pdf) | With full mod-two image, at least 41.94% in lower density of quaternion Galois fields ordered by discriminant preserve points **above the biquadratic field**. That field can already contain new points. |
+| [Alternating group](papers/nonabelian/Additional/A4_Residual.pdf) | The residual moment bound concerns degree-twelve Galois fields with group $A_4$. The joint equality for a quartic subfield and the Galois field uses this same ordering. It gives no such percentage among all quartic fields. Varying the cubic quotient uses an additional class-group estimate. |
+| [Frobenius fields](papers/nonabelian/Additional/Frobenius_Fields.pdf) | For the specified affine groups and surjective mod-$p$ image, density-one point stability is proposed over the rationals in the degree-$p^d$ fields. In the Galois closures the comparison is above the cyclic quotient and uses the discriminant of the closure. The step varying the quotient needs a class-group estimate. |
+| [Cubic transfer](papers/nonabelian/Additional/Cubic_Transfer.pdf) | For the stated rational 3-isogeny with kernel character neither trivial nor cyclotomic and vanishing rational 3-Selmer group, the [draft](papers/nonabelian/Source/Cubic_Transfer.tex) proposes positive lower proportions of non-Galois cubic fields with finite Selmer dimension and infinite Selmer corank both zero, and both one. Finiteness of Sha turns the **corank** into rank in each case. The transfer and counting arguments still require review. |
+
+The last claim would give exact ranks in two populations of fields for qualifying curves. This has a narrower range of curves than the parity argument over all cubics, but a stronger conclusion on those fields. It still leaves the frequency of gains of two or more undetermined.

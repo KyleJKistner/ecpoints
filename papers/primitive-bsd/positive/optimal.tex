@@ -1,0 +1,206 @@
+\section{Every odd degree in the generalized dihedral case}\label{sec:optimal}
+
+For the curve of Proposition~\ref{prop:seed}, the degree can be
+specified exactly if we allow intermediate fields. We can also
+prescribe the abelian subgroup of the normal closure.
+
+\begin{theorem}\label{thm:optimal}
+Put $E\colon y^2+y=x^3-x$, $k=\mathbb Q(\sqrt{-3})$, and let
+$B=E^{(-3)}$ be the quadratic twist by $k$. Let $H$ be any finite
+abelian group of odd order $m>1$. There are infinitely many
+extensions $N/\mathbb Q$, successively linearly disjoint over $k$,
+with
+\[
+ \Gal(N/k)=H,\qquad \Gal(N/\mathbb Q)=H\rtimes\langle c\rangle,
+ \qquad c^2=1,\quad chc^{-1}=h^{-1}\quad(h\in H).
+\]
+For each curve the analytic and Mordell--Weil ranks agree and the
+Tate--Shafarevich group is finite over every subfield of $N$.
+Over $N$ both ranks are $m$. Over
+$L=N^{\langle c\rangle}$ we have $[L:\mathbb Q]=m$ and
+\[
+ \operatorname{rank} E(L)=\frac{m+1}{2},\qquad
+ \operatorname{rank} B(L)=\frac{m-1}{2}.
+\]
+For every nonlinear irreducible representation $\rho$ of this
+group, the Artin twist of either curve by $\rho$ has a simple
+zero at $1$, and $\rho$ occurs with multiplicity one in the
+corresponding complex Mordell--Weil space over $N$.
+\end{theorem}
+
+In particular a single rank-zero curve $B$ realizes every positive
+rank $n$ in degree $2n+1$. On the rank-one curve $E$ the degree
+is $2n-1$ for $n>1$. These formulas count one new rank per pair of
+inverse nontrivial characters. They make no assertion of minimality
+among unrestricted number fields.
+
+\subsection{Auxiliary primes and the first trace}
+
+We give the image check to include the small odd primes.
+For each odd prime $p$ the mod $p$ image of $E$ is
+$\mathrm{GL}_2(\mathbb F_p)$. Indeed, if reducible, its two diagonal
+characters are unramified away from $p$ by semistability. At $p$
+the usual inertia description for semistable elliptic curves gives
+$1$ and the cyclotomic character on the diagonal. Good supersingular
+reduction would give irreducible inertia over $\mathbb F_p$ and
+so is excluded here. The two characters are thus globally $1$
+and the cyclotomic character, since $\mathbb Q$ has no nontrivial
+extension unramified at every finite prime. At $2$ this forces
+$p\mid 3-a_2=5$, and for $p=5$ the same argument at $3$ forces
+$5\mid 4-a_3=7$. This proves irreducibility.
+At $37$ the Tate parameter has valuation one. Over the unramified
+quadratic extension with $\mu_p$ adjoined it still has valuation
+prime to $p$, including when $p=37$ since the ramification index
+then equals $36$. Adjoining its $p$th root supplies a nonidentity
+transvection. A conjugate with a different fixed line exists by
+irreducibility. In a basis of the two lines their powers give both
+elementary unipotent subgroups, hence $\mathrm{SL}_2(\mathbb F_p)$.
+The determinant gives the full image.
+
+Since the commutator subgroup of $\mathrm{GL}_2(\mathbb F_p)$
+is $\mathrm{SL}_2(\mathbb F_p)$ for $p$ odd (commute diagonal
+matrices with elementary matrices), the image over $k$ contains
+$\mathrm{SL}_2(\mathbb F_p)$. For every finite abelian extension
+$T/k$ we have
+\begin{equation}\label{eq:optimal-torsion}
+ E(T)[p]=0.
+\end{equation}
+Indeed its fixed space in $E[p]$ is stable under $\Gal(\overline
+{\mathbb Q}/k)$. A nonzero fixed space would therefore be the
+whole module and the image over $k$ would be abelian.
+
+Fix $h=p^a$, $a\ge1$. We may choose arbitrarily many distinct
+primes $q$ outside any given finite set, prime to $6\cdot37p$,
+such that
+\begin{equation}\label{eq:optimal-q}
+ q\ \text{is inert in }k,\qquad 3h\mid q+1,\qquad a_q\equiv1\pmod p .
+\end{equation}
+In fact the maximal abelian subfield of $\mathbb Q(E[p])$ is
+$\mathbb Q(\mu_p)$ by the commutator calculation. The matrix
+$\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ and
+inversion on $\mu_{3h}$ agree on this intersection, so Chebotarev
+gives the claim, also for $p=3$.
+
+Use Proposition~\ref{prop:points} with $F=\mathbb Q$, omitting its
+exceptional primes throughout. For a squarefree product $b$ of
+allowed inert primes write $P_b=y_{(b)}$ and
+$u_b=[\mathcal O_b^\times:\{\pm1\}]$ for the order of conductor $b$.
+The relative field $k[b]$ is the usual ring class field since
+$\mathbb Q$ has class number one. Here $37$ splits in $k$,
+$u_1=3$, and $u_b=1$ for $b>1$. Use the integral multiples
+$Y_b=(3/u_b)P_b$. We take point identities modulo torsion.
+The inert-prime trace relation gives
+\begin{equation}\label{eq:optimal-norm}
+ \operatorname{Tr}_{k[bq]/k[b]}Y_{bq}=a_qY_b\qquad(q\nmid b).
+\end{equation}
+In the first step the $q+1$ neighbors represent the Galois
+orbit with multiplicity three, so $3\operatorname{Tr}P_q=a_qP_1$.
+The field $k$ has class number one, and $Y_1=P_1$ is nontorsion
+by Gross--Zagier and Proposition~\ref{prop:seed} at $r=0$.
+
+The ring class exact sequence here takes the form
+\[
+ \Gal(k[b]/k)\simeq
+ \left(\prod_{q\mid b}\mathbb F_{q^2}^{\times}/\mathbb F_q^\times
+ \right)\big/\operatorname{im}(\mathcal O_k^\times).
+\]
+Indeed the map to the ordinary class group has trivial target,
+and the local quotient follows by reduction modulo $b$.
+Each factor is cyclic of order $q+1$, and the image of the units
+in it has order dividing three. For $q$ as in \eqref{eq:optimal-q}
+the quotient of order $h$ kills that image. Taking such quotients
+at distinct new primes gives independent cyclic factors, independent
+also of every quotient from the old primes. Complex conjugation acts
+by inversion, since it acts on the residue group by the $q$th power.
+
+\subsection{Keeping all character components nonzero}
+
+Suppose $W\subset k[b]$ has already been constructed with all character
+projections of $Q_W=\Tr_{k[b]/W}Y_b$ nonzero. This holds at $b=1$.
+Choose $s$ new primes as in \eqref{eq:optimal-q}, with product $a'$.
+Their order-$h$ quotients give $V=(\Z/h)^s$ independently of $W$.
+Write $T$ for the compositum with $W$. For
+$Q_T=\Tr_{k[ba']/T}Y_{ba'}$ the norm to $W$ equals
+$(\prod_{q\mid a'}a_q)Q_W$ by \eqref{eq:optimal-norm}.
+The multipliers are $p$-units. Thus \eqref{eq:optimal-torsion}
+and Lemma~\ref{lem:amplify} with residue degree one allow us
+to adjoin a cyclic factor of order $h$ while preserving all projections,
+even if $p\mid[W:k]$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:optimal}]
+Apply the induction to the cyclic prime-power factors of $H$.
+The resulting $N/k$ has group $H$. Every subgroup of the ring
+class group is stable under inversion, so $N/\mathbb Q$ is Galois
+with the asserted action of complex conjugation $c$.
+All characters of $H$ have nontorsion projections. For a character
+of smaller conductor, tracing first to its exact conductor simply
+removes the unused primes by \eqref{eq:optimal-norm}, with nonzero
+multipliers. Gross--Zagier and Nekov\'a\v r's theorem therefore give
+a simple zero and a one-dimensional Mordell--Weil component for
+each character over $k$.
+
+The characters of $H$ other than $1$ pair under inversion. Each
+pair gives a distinct irreducible two-dimensional induction over
+$\mathbb Q$, whose $L$-function is the corresponding twist over
+$k$ by Artin formalism. Its multiplicity is one by restriction to
+$H$. The two linear characters are $1$ and the quadratic character
+of $k$. Their orders of vanishing and multiplicities for $E$ are
+$1$ and $0$, respectively. Indeed Proposition~\ref{prop:seed} gives
+the orders, and $E(k)$ has rank one with a nontorsion rational
+point $(0,0)$. Rational torsion is trivial by reduction at $2$ and
+$3$, where the group orders are $5$ and $7$.
+Twisting by $k$ interchanges these two characters and
+preserves each induction. Thus for either curve the two ranks over
+any subfield are the same sum of dimensions of subgroup invariants.
+Each induction has a one-dimensional $c$-fixed space, giving the
+displayed ranks over $L$. A reflection subgroup has trivial core
+since $H$ has odd order $>1$, so $N$ is the normal closure of $L$.
+
+Nekov\'a\v r's finiteness assertion for every character and
+Lemma~\ref{lem:descent} give finiteness of $\Sha(E/N)$ and of
+the Tate--Shafarevich groups over every subfield. The same
+argument applies to $B$ since $E$ and $B$ are isomorphic over $N$.
+
+Repeat with disjoint sets of conductor primes. The intersection
+over $k$ with the compositum of previous fields is abelian and
+unramified everywhere, hence trivial by class number one.
+\end{proof}
+
+\subsection{Explicit choices for the prime-degree theorem}
+
+\begin{corollary}\label{cor:examples}
+Let $E$ and $B$ be the curves of Theorem~\ref{thm:optimal}. For every
+integer $i\ge0$ and prime $p>5$ with $e=2\cdot5^i\mid p-1$, there
+is a simultaneous family as in Theorem~\ref{thm:main} for both curves,
+with $n=(p-1)/e$. In particular the following choices are possible.
+\[
+\begin{array}{rrrrr}
+\toprule
+ {}[L:\Q]&\dim\rho&\rk B(L)&\rk E(L)&\rk B(L_1L_2)\\
+\midrule
+ 101 & 50 &2&3&204\\
+ 251 & 250 &1&2&252\\
+ 4001&250&16&17&64032\\
+\bottomrule
+\end{array}
+\]
+Each listed degree has infinitely many such fields. In the last column
+$L_1,L_2$ are distinct members of a chosen sequence in that row.
+\end{corollary}
+\begin{proof}
+Take $K_i$ of Proposition~\ref{prop:seed}. The field is unramified at
+$p$ and the full mod $p$ image was proved in Section~\ref{sec:optimal}.
+Apply Theorem~\ref{thm:action} with $H=\F_p$ and the specified faithful
+scalar action. The proof of Corollary~\ref{cor:allfields} uses only the
+factor orders verified for $K_i$. Iterate as in the proof of
+Theorem~\ref{thm:main}. Over every normal closure in the sequence $E$
+and $B$ are isomorphic. The twist interchanges the two rational
+characters and fixes every nonlinear induction, since the twisting
+character factors through $\Gamma$. This gives the stated ranks,
+orders and finiteness for both curves. The last column is $n(p+1)$.
+\end{proof}
+
+These are existence results with explicit degrees, curves and
+representations. The finite calculation for the base field supplies
+no defining polynomials for the final extensions.
+

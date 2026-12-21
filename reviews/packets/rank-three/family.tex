@@ -1,0 +1,298 @@
+\subsection{Varying the base curve}
+\label{sec:many-j}
+
+The six branches in the example can vary. This requires a second prime
+theorem at the stage where we choose the curve. The extra freedom leaves
+only two undetermined quadratic residue bits in the entire descent.
+
+\begin{theorem}\label{thm:many-j}
+Assume the rank equality over \(\mathbb Q\) and the prime theorem of
+Achenjang and Woo (\href{https://arxiv.org/abs/2611.16062}{arXiv:2611.16062}, Theorem A). There are infinitely
+many distinct rational \(j\)-invariants represented by curves
+\(B/\mathbb Q\) with \(\gg_B X^{1/3}/(\log X)^6\) positive squarefree
+twists \(d\le X\) satisfying
+\[
+   \operatorname{rank} B^{(d)}(\mathbb Q)
+       =\operatorname{ord}_{s=1}L(B^{(d)},s)=3,
+   \qquad \dim_{\mathbb F_2}\operatorname{Sel}_2(B^{(d)}/\mathbb Q)=5.
+\]
+Here \(d\) can always be taken to have six prime factors.
+\end{theorem}
+
+\begin{proof}
+\textbf{Sections.}
+For integers \(m,n\) define
+\[
+\begin{aligned}
+ q&=m^2+mn+n^2, &
+ a&=n(m+n)(m+2n),\\
+ b&=m(m+n)(2m+n), &
+ c&=mn(n-m).
+\end{aligned}
+\]
+Use the ordered lists
+\[
+ r=(-a,a,-b,b,-c,c),\qquad
+ e=(-b^2c^2,-a^2c^2,-a^2b^2).
+\]
+We will avoid zeros of \(abc\). The identities
+\[
+\begin{array}{ll}
+ a-b=2(n-m)(m+n)^2, & a+b=2(m+n)q,\\
+ a-c=2nq, & a+c=2n^2(2m+n),\\
+ b-c=2m^2(m+2n), & b+c=2mq
+\end{array}
+\]
+show that the entries of each list are distinct. Put
+\(F(z)=\prod_{i=1}^6(z-r_i)\) and \(B:y^2=\prod_{j=1}^3(x-e_j)\).
+For the twist \(F(z)y^2=\prod_j(x-e_j)\) let
+\[
+ h=mn(m+n),\quad k=h(n-m)(m+2n)(2m+n),\quad
+ w=8m^4n^4(m-n)^2(m+n)^4(m+2n)^2(2m+n)^2.
+\]
+Two points are
+\[
+ \left(-\frac{(abc)^2}{z^2},\frac{(abc)^2}{z^3}\right),\qquad
+ \left(-\frac{k^2(z-h)^2}{(z+3h)^2},\frac{w}{(z+3h)^3}\right).
+\]
+For the first, clearing the denominator pairs the factors of \(F\)
+as \(\{\pm a\},\{\pm b\},\{\pm c\}\) in order. For the second,
+\[
+ -k^2(z-h)^2-e_j(z+3h)^2=(-k^2-e_j)(z-u_j)(z-v_j)
+\]
+with \((u_j,v_j)=(b,c),(-c,a),(-a,-b)\), respectively, and
+\(\prod_j(-k^2-e_j)=w^2\). All these identities follow by expansion.
+
+\medskip
+\noindent\textbf{Choosing the curve.}
+Use \(M=210^{32}\), and take
+\[
+ (m,n)\equiv(34,65)\pmod M,\qquad
+ (P_1,\ldots,P_7)=
+ \left(\frac m2,\frac n5,n-m,\frac{n+m}9,\frac{m+2n}4,
+                  \frac{2m+n}7,q\right).
+\]
+Require all seven entries to be primes, allowing negative signs as in
+Achenjang and Woo. For \(m=34+Mx,\ n=65+My\) the six affine
+forms are integral with pairwise independent directions,
+and \(q=N_{\mathbb Q(\sqrt{-3})/\mathbb Q}(m+n(1+\sqrt{-3})/2)\).
+At \(2,3,5,7\) the entries are units with reference values
+\[
+ P^0=(17,13,31,11,41,19,7591).
+\]
+At each larger prime at most eight lines through the origin in the
+\((m,n)\)-plane are excluded. There are more than eight projective
+directions. To check positivity of the singular series, observe that
+outside a finite set the
+local factor is \(1-\chi_{-3}(p)/p+O(p^{-2})\), by counting the six
+lines and the two additional lines when \(q\) splits. Here
+\(\chi_{-3}\) is the nontrivial character modulo three. Convergence to
+a positive product follows from the prime number theorem in progressions.
+
+The asymptotic in Theorem A permits all the \(|P_i|\) to be arbitrarily
+large and distinct. In a region \(q\le Y\), fixing a bounded linear
+value or equating two linear factors up to sign costs \(O(\sqrt Y)\)
+lattice points per line, and the quadratic dominates all linear factors
+outside a bounded region. Linear prime powers of exponent at least two
+cost \(O(Y^{3/4}\log Y)\) points by counting possible values. These bounds
+remain negligible with the six logarithmic weights in Theorem A.
+No sector restriction is needed. Since \(q\) is prime, \(\gcd(m,n)=1\).
+The ratio
+\[
+ \frac{e_1-e_2}{e_1-e_3}
+ =\frac{(n-m)^3(m+n)}{n(2m+n)^3}
+\]
+is a nonconstant rational function of \(m/n\), hence so is the Legendre
+\(j\)-invariant. Infinitely many such pairs therefore give infinitely many
+distinct \(j\)'s.
+
+\medskip
+\noindent\textbf{Choosing the twist.}
+Fix one such pair. We require
+\[
+ p_i=u-r_i v>0\quad(1\le i\le 6),\qquad
+ (u,v)\equiv(1,0)\pmod {840},\qquad d=\prod_i p_i
+\]
+with all six \(p_i\) distinct primes. For \(1\le j\le7\), impose
+a mask \(T_j\) of six bits. Its bit of weight \(2^{i-1}\) is one when
+\(p_i\) is a nonsquare modulo \(|P_j|\), and zero when it is a nonzero
+square. Choose the row of the following table having the same signs
+of the six linear forms in \(m,n\) as the actual pair. The twelve rows
+represent the twelve sectors of the six lines.
+\[
+\begin{array}{r|rrrrrrr}
+ (m,n)\text{ representative} & T_1&T_2&T_3&T_4&T_5&T_6&T_7\\ \hline
+ (-5,2)&0&4&48&47&0&45&38\\
+ (-3,2)&0&8&58&31&43&51&25\\
+ (-3,4)&1&12&15&63&43&30&63\\
+ (-1,4)&2&59&63&32&0&33&25\\
+ (1,2)&2&51&10&32&63&63&63\\
+ (3,2)&3&59&15&16&3&18&38\\
+ (5,-2)&0&4&15&48&23&12&38\\
+ (3,-2)&1&8&63&16&40&45&38\\
+ (3,-4)&60&0&5&0&43&30&38\\
+ (1,-4)&1&55&53&0&3&63&63\\
+ (-1,-2)&61&55&0&31&40&33&0\\
+ (-3,-2)&0&8&0&15&3&51&38
+\end{array}
+\]
+For fixed \(j\), equal residues of the \(r_i\) at \(|P_j|\) have equal
+prescribed bits. This can be checked using \(P^0\), since the factorizations
+above and those of \(a,b,c\) preserve exactly which differences vanish.
+With \(v=1\) locally, the number of admissible \(u\) for \(s\) distinct
+residues is \(|P_j|/2^s+O_s(\sqrt{|P_j|})\). Indeed expand the product
+of \(s\) quadratic-character indicators, omit the roots, and use the
+Weil bound on each nonempty product of distinct linear factors.
+Thus all seven conditions can be fixed by congruences for sufficiently
+large outer primes.
+
+By the Chinese remainder theorem these congruences and the one modulo
+\(840\) specify one lattice coset. At primes outside its modulus a
+vector with \(v=0,\ u=1\) avoids all six lines. The Green--Tao--Ziegler
+theorem on linear equations in primes now gives
+\(\gg_B H^2/(\log H)^6\) pairs in a suitable box dilated by \(H\), where
+\(v>0\), all forms are positive of order \(H\), and the section
+denominators are nonzero. We can choose the box with \(u/v\) large.
+Take \(H\) a suitably small constant times \(X^{1/6}\). Each
+\(d\le X\) occurs at most \(6!\) times, since two assigned distinct
+linear forms determine \(u,v\).
+
+\medskip
+\noindent\textbf{Lower bound by descent.}
+Specialize \(z=u/v\), so that \(F(z)=d/v^6\). Use the monic model
+with roots \(d e_j\) and the Kummer coordinates \(x-d e_1,x-d e_2\)
+there. For each section these are \(d\) times the corresponding
+differences on the displayed twist. The factors of the constant
+coefficients above are supported on \(2,3,5,7\) and the \(|P_j|\)
+(use \(w^2\) for the second point). Each \(p_i\) is coprime to \(v\).
+Record the six valuation parities in each coordinate by the same
+bit convention. The two torsion classes at the first two roots span
+the constant patterns \((63,0),(0,63)\). The sections give
+\((60,51),(23,45)\), respectively, by their displayed pairs of roots.
+These four vectors are independent. The rank is therefore at least two.
+
+\medskip
+\noindent\textbf{The local data for the upper bound.}
+Good reduction outside the indicated places allows us to use the
+following ordered list of generators for each Kummer coordinate.
+\[
+ \mathcal G=(-1,2,3,5,7,P_1,\dots,P_7,p_1,\dots,p_6).
+\]
+The \(P_i\) are \emph{signed} generators. The 18 places are ordered
+correspondingly, with \(-1\) indexing the real place. We describe the
+local images including the units so the finite calculation can be
+reproduced.
+
+\begin{itemize}
+\item At infinity the nonzero pair of sign bits is
+\(({\bf1}_{e_1\ne\min e},{\bf1}_{e_2\ne\min e})\).
+The order of the roots is constant within each sector by the difference
+formulas.
+\item At \(2,3,5,7\), \(d\) is a local square. Work on the untwisted
+curve. The following \(x\)-coordinates give a basis of each local
+Kummer image.
+\[
+\begin{array}{c|l}
+ 2&e_1,\ e_2,\ e_1+4\\
+ 3&e_1,\ 81\\
+ 5&e_1,\ 25\\
+ 7&e_1,\ e_2
+\end{array}
+\]
+At a root replace its zero difference by the product of the two other
+differences. The reference computation uses \(m=34,\ n=65\).
+Every resulting nonzero integer \(b\) has \(\operatorname{ord}_p(b)+3<32\)
+at the indicated place, so congruence modulo \(p^{32}\) preserves its
+squareclass, including the odd unit modulo eight at two. The signed
+generators \(P_i\) retain the fixed local unit classes of \(P_i^0\),
+since division removes at most two powers of a fixed prime.
+\item At \(|P_i|\), \(1\le i\le6\), two roots \(d e_j,d e_k\) have
+a difference of odd valuation \(g\), and both other differences have
+the same even valuation \(f<g\). The triples in the order \(12,13,23\)
+are
+\[
+ (2,2,3),\ (2,3,2),\ (3,0,0),\ (3,2,2),\ (0,0,3),\ (0,3,0).
+\]
+Use the torsion class at root \(j\) and a unit class with the two
+entries indexed by \(j,k\) nonsquare in the three-coordinate description.
+To see the latter, write \(p=|P_i|\) and take \(x=d e_j+p^f z\)
+with \(z\) a nonsquare unit and \(z+d(e_j-e_\ell)/p^f\) a square unit
+for the third index \(\ell\). Such a residue exists for large \(p\)
+by the same character estimate. The first generator has nonzero
+valuation pattern and the second has zero valuation pattern.
+\item At \(P_7\) all differences of scaled roots \(d e_j\) have valuation one, as they do at
+each \(p_i\). The first two torsion classes form a basis by valuations.
+\end{itemize}
+The dimensions just used are \(1\) at infinity, \(3\) at two, and \(2\)
+at the other primes, by the local group index for multiplication by
+two with full rational two-torsion.
+
+\medskip
+\noindent\textbf{Why only four symbol tables per sector are needed.}
+Write \([a]_p\) for the Legendre bit of a unit at an odd prime.
+At \(p=|P_i|\) the bits for \(-1,2,3,5,7\) are known by reciprocity
+from \(p\equiv(-1)^{s_i}P_i^0\bmod 840\), where \(s_i={\bf1}_{P_i<0}\).
+The unit part of the signed generator \(P_i\) at its own prime is
+\((-1)^{s_i}\). Let \(\eta_i=[-1]_{|P_i|}\). Reciprocity gives
+\[
+ [P_j]_{|P_i|}+[P_i]_{|P_j|}
+  =\eta_i\eta_j+s_i\eta_j+s_j\eta_i
+ \qquad(i\ne j)
+\]
+in \(\mathbb F_2\).
+
+Write \(P_i=(A_i m+B_i n)/D_i\) for \(1\le i\le6\).
+Modulo \(|P_i|\) the pair \((m,n)\) equals
+\(w_i(-B_i,A_i)\) for a nonzero scalar \(w_i\). Consequently
+\[
+\begin{aligned}
+ \relax[P_j]_{|P_i|}&=[w_i]_{|P_i|}
+   +[(A_i B_j-B_i A_j)D_j]_{|P_i|}\quad(j\le6,\ j\ne i),\\
+ [P_7]_{|P_i|}&=[A_i^2-A_i B_i+B_i^2]_{|P_i|}.
+\end{aligned}
+\]
+All the constants on the right are supported on the fixed primes.
+Choosing the single bit for \(w_1\) determines the other five by
+reciprocity with index one, and also determines all symbols involving
+\(P_7\) by the second equation and reciprocity.
+
+Since each \(p_i\equiv1\bmod 840\), all fixed generators are squares
+there, and the symbols \([P_j]_{p_i}\) are exactly the prescribed
+mask bits by reciprocity. Finally
+\[
+ [p_j]_{p_i}=[v]_{p_i}+[r_i-r_j]_{p_i}\quad(i\ne j).
+\]
+The latter difference is a product of the fixed and signed outer
+generators up to squares, by the factorizations above. Its exponents
+are obtained by factoring the same expression at the reference pair,
+using \(P^0\). This works even when some \(P_j\) are negative because
+the generators themselves carry those signs. Reciprocity with \(p_1\)
+now determines all remaining symbols from the single bit \([v]_{p_1}\).
+
+\medskip
+\noindent\textbf{Finite verification and parity.}
+The accompanying \texttt{check\_family.py} evaluates the twelve rows
+for both choices of each bit. For every place it maps the 36 global
+columns (two copies of \(\mathcal G\)) into the two local squareclass
+coordinates. It pulls back a basis of the linear functionals vanishing
+on the listed local images. This gives \(1+3+16\cdot2=36\) equations.
+The script checks the claimed local dimensions, section identities,
+residue collisions, and reciprocity in all cases. For each of the 48
+matrices binary elimination gives rank \(31\), hence
+\(\dim\operatorname{Sel}_2=5\).
+
+For clarity, no general finiteness assertion for the Tate--Shafarevich
+group is needed here. The Cassels--Tate pairing modulo the divisible
+subgroup gives
+\[
+ \operatorname{corank}_{\mathbb Z_2}\operatorname{Sel}_{2^\infty}
+ \equiv \dim\operatorname{Sel}_2-\dim B^{(d)}[2](\mathbb Q)
+ \equiv 3\pmod 2.
+\]
+Apply the two-parity theorem for curves with a rational two-isogeny
+(Dokchitser and Dokchitser, \href{https://arxiv.org/abs/0906.1815}{arXiv:0906.1815}, Corollary 5.8). Thus the root
+number is negative. By the functional equation and rank equality,
+the rational rank is odd. It lies between two and three by descent,
+so equals three. The Kummer exact sequence also gives trivial
+two-torsion in the Tate--Shafarevich group.
+\end{proof}

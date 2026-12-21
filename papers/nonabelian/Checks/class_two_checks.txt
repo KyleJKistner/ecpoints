@@ -1,0 +1,15 @@
+p 3 dim A 2 free b 5 balance True Nmax/Nmin 1 star excess per T -
+p 3 dim A 3 free b 52 balance True Nmax/Nmin 1 star excess per T -
+p 3 dim A 3 star b 25 balance True Nmax/Nmin 3 star excess per T -2/3
+p 3 dim A 4 star b 157 balance False Nmax/Nmin 9 star excess per T 43/2
+p 5 dim A 2 free b 7 balance True Nmax/Nmin 1 star excess per T -
+p 5 dim A 3 free b 186 balance True Nmax/Nmin 1 star excess per T -
+p 5 dim A 3 star b 61 balance True Nmax/Nmin 5 star excess per T -4/5
+p 5 dim A 4 star b 931 balance False Nmax/Nmin 25 star excess per T 317/3
+p 7 dim A 2 free b 9 balance True Nmax/Nmin 1 star excess per T -
+p 7 dim A 3 free b 456 balance True Nmax/Nmin 1 star excess per T -
+p 7 dim A 3 star b 113 balance True Nmax/Nmin 7 star excess per T -6/7
+p 7 dim A 4 star b 3193 balance False Nmax/Nmin 49 star excess per T 1207/4
+H3 lift-formula count at X = 100 ^18 by wild exponent [] total 0
+H3 lift-formula count at X = 1000 ^18 by wild exponent [(36, 1), (48, 2)] total 3
+H3 lift-formula count at X = 10000 ^18 by wild exponent [(0, 47), (36, 23), (48, 37)] total 107

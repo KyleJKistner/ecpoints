@@ -1,0 +1,1491 @@
+\input{preamble}
+\hypersetup{pdftitle={Varying the quotient in Heisenberg extensions}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\nc}{\mathrm{nc}}
+\newcommand{\Fbase}{\mathcal K}
+\newcommand{\cfam}{\mathcal N}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} EXPLORATORY RESEARCH NOTE\hfill 20 DECEMBER 2026}
+\vspace{12pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Varying the quotient in Heisenberg extensions\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} A proposed argument in absolute discriminant order\par}
+\vspace{8pt}
+\noindent{\color{accent}\hrule height 1pt}
+\vspace{8pt}
+
+Let $p$ be an odd prime, $H$ the Heisenberg group of order
+$p^3$ and exponent $p$, and $E/\Q$ an elliptic curve for which
+$V=E[p]$ has image $\GL_2(\Fp)$. Write
+$s(J)=\corank_{\Zp}\Sel_{p^\infty}(E/J)$.
+Count each Galois extension $F/\Q$ of group $H$ once by absolute
+discriminant.
+
+\paragraph{Proposed conclusion.} As the bound tends to infinity,
+\[
+        \Prob\big(E(F)=E(\Q),\ s(F)=s(\Q)\big)\longrightarrow1 .
+\]
+In particular both equalities would hold simultaneously for
+all intermediate fields by restriction and corestriction.
+
+\paragraph{Proof status.}
+This is a proposed proof for independent scrutiny. The appendix gives a finite-level argument for the
+higher kernel comparison. This removes the dependence on
+a simultaneous adjoint identity for the full differential.
+The arithmetic lattice and local conditions of [HF] remain
+important inputs. No formal
+verification or priority assertion is intended. The analysis
+below does not assume a counting asymptotic for Heisenberg
+extensions. Its population bounds, the use of directed power
+residue symbols and the conditional estimates for varying
+quotients are additional claims requiring scrutiny.
+
+\paragraph{Strategy.}
+Write $L=F^{Z(H)}$. Averaging a density-one statement for each
+fixed $L$ would require uniformity that the fixed-quotient
+argument does not supply. Instead, we keep track of the local
+equations for lifting the quotient. Their number grows with
+the support. We analyze the residual Selmer spaces by allowing
+\emph{both} central and noncentral ramification primes to vary.
+At higher precision, the faithful representation only needs
+central changes. Each cyclic quotient can use changes along a
+single noncentral line. In the latter construction the
+commutator of any two moving inertia images is trivial.
+This permits independent changes preserving an actual lifting
+problem.
+
+\section{Parameters and the tame height}\label{sec:params}
+Use generators $x,y,z$ of order $p$ with $z$ central and
+$yx=zxy$. Write $P=H/\langle z\rangle=\Fp^2$, identifying
+$x,y$ with the coordinate directions. A marked field is a
+surjection $\phi:G_\Q\to H$. There are $|\Aut H|$
+such markings per field in a fixed algebraic closure, because
+we count homomorphisms themselves. Let
+$\Sigma$ consist of $p$ and the primes of bad reduction of $E$,
+and include the real place implicitly for global cohomology.
+Define
+\[
+ n(F)=\prod_{\substack{q\ne p\\ q\text{ ramified in }F}}q,
+ \quad d_H=p^2(p-1),\quad
+ \cfam(Y)=\#\{\phi:n(F)\le Y\}.
+\]
+At a ramified $q\ne p$, inertia is cyclic of order $p$.
+The tame relation and exponent $p$ force $q\equiv1\bmod p$
+and make the decomposition group abelian because conjugation on
+cyclic order-$p$ inertia by a $p$-group is trivial. The tame
+exponent in the absolute discriminant is $d_H$.
+At $p$ bounded degree gives bounded discriminant exponent
+by the local different bound. Thus for a constant $C_p$,
+\begin{equation}
+     n(F)^{d_H}\le|\Disc F|\le C_p^{d_H} n(F)^{d_H}.
+     \label{eq:disc}
+\end{equation}
+Section~\ref{sec:ratio} proves the comparison of populations
+needed to use these inequalities.
+
+\subsection{Markings and lift equations}
+Fix a nonzero representative $h_d$ of each of the $p+1$
+lines $d\subset P$. For $q\equiv1\bmod p$ a marking is a
+nonzero additive character $\eta_q$ of conductor $q$. It is
+equivalently a degree-one prime $\mathfrak q$ of
+$\Fbase=\Q(\zeta_p)$ over $q$, with
+\[
+   \zeta_p^{\eta_q(r)}\equiv r^{(q-1)/p}\pmod{\mathfrak q}
+                 \qquad (r\ne q).
+\]
+Here $\eta_q(r)$ is the value on arithmetic Frobenius.
+The $p-1$ primes give all possible markings. Also fix
+one nonzero $\eta_p$ of conductor $p^2$.
+
+Each $q_i\mid n$ has a color $d_i$ equal either to a line
+(noncentral inertia) or to the symbol $0$ (central inertia).
+Put $h_i=h_{d_i}$ for a line, and $h_i=0$ otherwise.
+With an arbitrary $h_p\in P$ set
+\begin{equation}
+  \alpha=h_p\eta_p+\sum_i h_i\eta_{q_i}:G_\Q\longrightarrow P .
+  \label{eq:quot}
+\end{equation}
+The central markings will be used below in the lift.
+Kronecker--Weber and the local unit groups show that the
+noncentral part of these parameters describes every possible
+quotient map uniquely. Require the vectors, including $h_p$,
+to span $P$. For each slot put
+\begin{equation}
+ b_i=h_p\eta_p(q_i)+\sum_{j\ne i}h_j\eta_{q_j}(q_i).
+ \qquad
+             \det(h_i,b_i)=0\quad(h_i\ne0).
+ \label{eq:rows}
+\end{equation}
+One can normalize a local Frobenius lift by $\eta_{q_i}=0$
+on it. The vector $b_i$ is the quotient Frobenius with that
+choice. We call the equations in \eqref{eq:rows} the lift
+equations.
+
+\begin{lemma}\label{lem:weights}
+The spanning condition and \eqref{eq:rows} are necessary and
+sufficient for $\alpha$ to have a surjective lift. In summing
+over squarefree $n$, colors, all markings and $h_p$ subject
+to these tests, the weight for the number of marked fields
+is
+\[
+                 p^{1+m_\nc},\qquad m_\nc=\#\{i:h_i\ne0\}.
+\]
+The lift itself may be specified by a choice of these
+$p^{1+m_\nc}$ extra parameters.
+\end{lemma}
+\begin{proof}
+The central extension obstruction is the cup product of the
+two components of $\alpha$ up to sign, by multiplication in
+$H$. At $q_i\ne p$ the images of inertia and Frobenius must
+commute, which gives \eqref{eq:rows}. When the equation holds
+the local image lies in a cyclic subgroup of $P$ admitting a
+section into $H$, so the cup vanishes. At other unramified
+places the local obstruction vanishes as well. At $p$ use
+$H^2(\Q_p,\Fp)=0$ by local duality, and at infinity use
+oddness. Global vanishing follows by restriction to
+$\Fbase$, identification with $\mu_p$ there, injectivity of
+the localizations of the Brauer group, and corestriction.
+Any lift of a spanning pair is onto by commutation.
+
+Choose once for each quotient a lift unramified away from
+$p$ and the noncentral primes. To obtain one, at any extra
+ramified $q\ne p$ inertia is central and its character can be
+cancelled by a rational character of conductor $q$. Indeed
+the local image is abelian of exponent $p$, so the inertia
+coordinate extends to a character and the prescription on
+units follows by local class field theory. Choose the lift
+using the quotient alone, independently of central positions.
+All other lifts differ by a rational additive character.
+That character at each central position is the specified
+nonzero marking. Its components at each noncentral position
+are arbitrary multiples of the marking there, and at $p$
+an arbitrary multiple of $\eta_p$. These are all the choices
+by Kronecker--Weber. This proves the formula. In particular
+there is no imposed bound on the local conductor factor at
+$p$ beyond what exponent and degree already imply.
+\end{proof}
+
+\section{Uniform prime estimates with directed symbols}\label{sec:prime}
+
+Write $T=\log\log Y$, $Z_0=\exp(T^{18})$,
+$\rho=(\log Y)^{-A}$ with a fixed $A>10(p^3+1)$,
+and $a_0=p^3-1$. Use consecutive intervals $(H_0,(1+\rho)H_0]$
+starting at $Z_0$, allowing the last to exceed $Y$. Call
+primes below or equal to $Z_0$ small. We use \emph{large}
+for those in the intervals. For $Y$ sufficiently large all
+of $\Sigma$ is small.
+
+\subsection{Crude measure and cuts}
+Before imposing the equations, including the spanning condition,
+there is a counting measure of mass $p^3 a_0^{\omega(n)}$
+per eligible $n$. Indeed $p^2$ choices of $h_p$ and $p$
+central choices at $p$ are available, and the total weight
+per prime equals
+$(p-1)(1+p(p+1))=a_0$. This measure also counts formal
+parameters when no lift exists. It dominates the valid
+measure. Throughout, constants can depend on the curve,
+$p$ and any fixed degree bounds.
+
+Discard $\omega(n)>T^2$, two primes in one interval, and
+parameters for which replacing every large factor by its
+upper endpoint would violate the product bound. The total
+crude cost is $o(Y)$. Here are details. For squarefree $r$,
+even dropping the progression restrictions, the mass with
+$r\mid n$ is at most
+\begin{equation}
+   O\left(Y(\log Y)^{a_0}a_0^{\omega(r)}/r\right),
+   \label{eq:crudediv}
+\end{equation}
+by summing the cofactor with the divisor function $\tau_{a_0}$.
+Weighting by $2^{\omega(n)}$ gives total
+$O(Y(\log Y)^{2a_0})$, sufficient for the first cut. For
+collisions use \eqref{eq:crudediv} and the sum of reciprocals
+of distinct products within intervals, bounded by
+$O(\rho\log Y+1/Z_0)$ even allowing integers instead of primes.
+The boundary shell has length $O(\rho T^2Y)$, with mass bounded by
+\[
+    O\big(\rho T^2Y(\log Y)^{a_0-1}
+            +Y^{1-1/a_0}(\log Y)^{a_0-2}\big).
+\]
+Indeed count ordered $a_0$-factorizations, choosing a largest
+factor last. The other factors have product
+$O(Y^{1-1/a_0})$, so summing the interval length divided by
+their product plus one gives this bound. These cuts are used
+by retaining entire intervals, never truncated intervals.
+Given small data, the occupied intervals, colors and $h_p$,
+the large marked primes now have independent uniform choices
+in the crude measure.
+
+\subsection{Exceptional supports}\label{sec:bad}
+For a prescribed bounded degree $D$ over $\Fbase$, enlarge it
+to cover all Fourier terms to be used in one argument. Put
+$D_*=D[\Fbase:\Q]$, and choose $0<\varepsilon<1/(20D_*)$.
+For a field $U/\Fbase$ of degree $\le D$ let $r_U$ be the
+product of the rational primes outside $\Sigma$ under the
+ramified places. The local different bound gives
+$|\Disc U|\ll r_U^{D_*}$, since all sufficiently large primes
+are tame. A support is exceptional if it contains the primes
+of some $r_U$ for an $\varepsilon$-bad $U$ in the sense of
+[LOS, Definition 1.8] with absolute discriminant at least
+$\exp(T^6)$.
+
+For the full single support this event has crude mass at most
+\begin{equation}
+               O\big(Y\exp(-c T^6)\big).
+               \label{eq:bad}
+\end{equation}
+Indeed $a_0^{\omega(r)}/r\ll r^{-1/2}$ and [LOS, Theorem 1.9]
+counts at most $R^{\varepsilon+o(1)}$ bad fields of bounded
+degree with discriminant in $[R,2R)$. On each such interval
+apply \eqref{eq:crudediv} and sum the geometric tail from
+$\exp(T^6)$. The factor $(\log Y)^{a_0}$ costs only $\exp(O(T))$.
+Subsets of this support may be tested as they are exposed.
+In particular no restriction on future avoidance is needed.
+
+\subsection{The two types of evaluations}\label{sec:both}
+Consider the next large marking $\mathfrak q$ over $q$,
+with primes and markings outside the draw already known.
+Prescriptions may include any of the coordinates
+\begin{equation}
+  \eta_q(r) \quad(r\in B_1),\qquad
+  \eta_r(q)\quad(r\in B_2),
+  \label{eq:both}
+\end{equation}
+where the sets consist of other support primes or fixed primes.
+In the second list a character must have been specified,
+possibly $\eta_p$. Both sizes are at most $2T^2+O(1)$.
+The first list is read from $\Fbase(r^{1/p}:r\in B_1)$,
+the second from the compositum over $\Fbase$ of the degree-$p$
+Dirichlet fields of the $\eta_r$. Within the first list
+valuations give independence, including the valuation $p-1$
+at $p$. Within the second list use the distinct inertia
+primes. At $p$ the relevant degree-$p$ extension over $\Fbase$
+is totally ramified there. The two fields intersect trivially
+over $\Fbase$, since conjugation by $\Gal(\Fbase/\Q)$ is by the
+cyclotomic character in the first group and trivial in the
+second, and $p$ is odd. Thus these directed readings are
+independent in the uniform group model. If all the primes in
+$B_1$ lie outside $\Sigma$, the two lists together are independent
+of the action on $V$ over $\Fbase$. To see this, first use
+the determinant description of the maximal abelian subfield
+of $\Q(V)$ over $\Q$, which follows by generating
+$\operatorname{SL}_2(\Fp)$ by commutators in $\GL_2(\Fp)$.
+This gives disjointness from the second field. Any common
+quotient with the product of the two lists is a quotient
+of an elementary abelian group stable under conjugation.
+Its cyclotomic and trivial parts split because $p-1$ is
+invertible. The first field has no nonzero unramified-at-$B_1$
+quotient, since inertia at each $r\in B_1$ generates its
+separate coordinate. This proves the assertion without
+assuming the determinant-one group perfect at $p=3$.
+
+\begin{lemma}[Uniform estimate for a slot]\label{lem:slot}
+Let $\mathcal M/\Fbase$ be a Galois record field of bounded
+degree containing $\Q(V)$ with $p$-group kernel over it,
+unramified outside $\Sigma$ and a known support of product
+at most $Y^2$. Include all the primes of \eqref{eq:both}
+in the known support unless they are in $\Sigma$. Suppose
+the support is nonexceptional for the enlarged degree bound.
+For any class test on $\mathcal M$ bounded by one, possibly
+including a width indicator, and a vector of readings in
+\eqref{eq:both}, the average of the test times the vector
+indicator among all markings in the interval differs from
+its group mean by $O(\exp(-c T^9))$ in absolute value.
+The group mean uses the compositum with both reading fields.
+A feasible vector and width may be conditioned upon with
+error $O(\exp(-c' T^9))$. Omitting any of the known primes
+within the interval is allowed. Each feasible event defined
+by a conjugacy-invariant subset of $\Gal(\mathcal M/\Fbase)$
+under the conditions then has probability at least
+$1/(2[\mathcal M:\Fbase])$.
+\end{lemma}
+\begin{proof}
+Expand the indicator of the vector by finite Fourier inversion.
+The absolute sum of its Fourier coefficients is one.
+Each term requires at most two extra extensions of degree
+$p$, a single radical of a product and a single linear
+combination of Dirichlet characters. The bounded-degree field
+in each term has discriminant $Y^{O(1)}$ and the enlarged
+degree bound covers it. Its group over $\Fbase$ is an
+extension of $\operatorname{SL}_2(\Fp)$ by a $p$-group,
+so it has no quotient of order two, since the elementary
+matrices have order $p$. The exceptional-real-zero provision
+of [LOS, Theorem 6.7] is therefore vacuous. Every bad
+subfield has $\log(3|\Disc U|)=O(T^6)$. Otherwise
+its ramified support would have been detected. At both
+endpoints $\log H_0\ge T^{18}$ dominates the square of this
+bound, and $H_0$ exceeds every fixed power of the logarithm
+of the discriminant of the term field.
+
+Thus [LOS, Theorem 6.7] applies at both ends. Subtract the
+endpoint estimates for prime ideals over $\Fbase$, sum the
+bounded number of classes, and divide by the interval
+count $\asymp \rho H_0/\log H_0$ by the fixed-field prime
+ideal theorem with its classical error. Higher residue
+degrees cost $O(\sqrt{H_0})$ up to fixed logarithmic factors,
+and at most $O(\log Y)$ primes lie over the known support.
+The losses of $\rho^{-1}$ and logarithmic factors are absorbed by
+$\exp(-c\sqrt{\log H_0})$. The resulting absolute error
+survives the Fourier expansion. A feasible denominator is
+at least $1/([\mathcal M:\Fbase]p^{|B_1|+|B_2|})$, so the
+division still leaves the asserted bound. Given a vector
+the finite group projects uniformly onto a coset in the
+record group. The width cut takes a subset of the coset.
+This proves the last assertion and also shows that a
+particular rational prime has conditional probability at
+most $\exp(-c'' T^{18})$.
+\end{proof}
+
+\section{Counting typical supports}\label{sec:typical}
+
+Put $\gamma_j$ equal to the proportion of
+$\operatorname{SL}_2(\Fp)$ with fixed space of dimension $j$.
+Counting trace-two matrices gives
+$\gamma_1=1/p$, $\gamma_2=1/(p(p^2-1))$ and $\gamma_0>0$.
+At good $q_i$ let $w_i=\dim V^{\Fr_{q_i}}$.
+In this section a typical statement is in the valid marked
+measure with $n\le Y$.
+
+\begin{proposition}\label{prop:types}
+For some constant $C>0$ one has
+\[
+ Y(\log Y)^{p+1}T^{-C}\ll \cfam(Y)
+              \ll Y(\log Y)^{p+1}T^C.
+\]
+There are $o_{\Prob}(T)$ small support primes. The numbers of
+large slot types, divided by $T$, tend in probability to
+\begin{equation}
+ \begin{array}{ll}
+ \gamma_j &\text{for each noncentral line }d,\ w_i=j,\\
+ \gamma_j/p^2 &\text{for color }0,\ b_i=h,\ w_i=j
+                     \text{ for each }h\in P.
+ \end{array}
+ \label{eq:types}
+\end{equation}
+In particular each color has $T+o_{\Prob}(T)$ positions.
+\end{proposition}
+
+\subsection{The comparison of directed-symbol laws}
+Before imposing the lift equations retain the complete
+interval grids from Section~\ref{sec:prime}. Keep all small
+primes and their markings, and the colors and $h_p$.
+For an upper bound impose spanning but drop every equation
+whose row is small. For this calculation the necessary
+random variables are the widths at large primes,
+$\eta_p(q_i)$ and the values $\eta_r(q_i)$ at large $q_i$
+for marked small $r$, and \emph{both} directed symbols
+between distinct large slots. We do not require
+$\eta_{q_i}(r)$ for small $r$. Under the crude measure
+these variables can be replaced by independent uniforms
+for the $\Fp$ readings and independent widths of law
+$\gamma$ at total mass cost $O(Y\exp(-c T^6))$.
+
+Indeed expose the actual large marked primes one at a time
+in interval order. At the current slot attach both readings
+against every earlier large prime and the indicated one-way
+readings against the fixed primes. The next prime remains
+uniform in its interval given the actual earlier choices.
+The group law is the asserted product by
+Section~\ref{sec:both}, since all first-list primes are
+large. Apply Lemma~\ref{lem:slot} with $\mathcal M=\Q(V)$.
+The number of possible outputs per step is at most
+$3p^{O(T^2)}$, so the total variation error per ordinary
+history remains $O(\exp(-c' T^9))$. Stop at the first
+exceptional known support. The mass lost is bounded by
+\eqref{eq:bad} for the original full sample. To make this
+comparison explicit, at each history couple the next output
+to the indicated fresh independent law with the conditional
+total variation error, and complete the actual prime given
+its output by its original conditional law. Give the
+independent process fresh outputs even after a failure.
+A disagreement costs at most the sum of step errors and
+the original probability of a stopped history. Multiplication
+by the total crude mass $O(Y\exp(O(T)))$ for the ordinary
+step errors leaves the stated mass bound. This is an absolute
+bound before retaining any system of equations, so an event
+of unusually small conditional probability need not be
+renormalized during the comparison.
+
+For every large noncentral $i$, spanning ensures the existence
+of some other vector, possibly small or $h_p$, independent of
+$h_i$. Its directed symbol has nonzero coefficient in the
+equation at $i$. Thus each such equation has probability
+$1/p$, independently of all other large equations since
+the columns of incoming evaluations at different primes
+are disjoint. This cancels the entire factor $p$ per large
+noncentral prime in Lemma~\ref{lem:weights}. Each large
+central $b_i$ is independently uniform in $P$ by spanning
+and uses a separate column. Widths have their original laws.
+If there are no small primes, all equations have been
+imposed, so the comparison then gives a lower bound as
+well by counting any subset of these retained grids.
+
+\subsection{Lower population bound}
+Use $h_p=0$, all primes large, and the weights after
+cancellation. Dropping an absolute constant, each large
+eligible prime has weight
+\[
+                        a=(p-1)(p+2)
+\]
+with uniform colors before imposing spanning. The proportion
+of spanning color choices with at least two primes is bounded
+below by a positive constant by requiring two
+specified different noncentral lines at two positions.
+The mass of incomplete grids lost earlier was $o(Y)$ even
+for the crude measure, which also bounds the loss with
+the reduced weights. We can therefore lower bound the
+reduced sum over $n\le Y$ first and subtract this error.
+
+Take products $u$ of distinct eligible primes in
+$(Z_0,Y^{1/T^2}]$, with $1<u\le Y^{1/3}$. Then
+\[
+ \sum_u\frac{a^{\omega(u)}}u
+       \gg \left(\frac{\log Y}{T^{20}}\right)^{p+2}.
+\]
+In fact the full Euler product on that interval has this
+order by Mertens in the progression $1\bmod p$. In the
+product probability measure the expected $\log u$ is
+$O(\log Y/T^2)$ by the prime number theorem, so the upper
+cut costs $o(1)$ in relative mass and $u=1$ is negligible.
+Append an eligible prime in $[Y/(3u),Y/(2u)]$. There are
+$\gg Y/(u\log Y)$ choices uniformly and the appended
+prime is uniquely the largest. The weighted sum is
+$\gg Y(\log Y)^{p+1}T^{-20(p+2)}$. This argument uses
+the extra restrictions only to lower bound the sum of
+the reduced weights on whole grids. The comparison of
+symbols was for whole grids. Subtracting the errors proves
+the lower estimate in Proposition~\ref{prop:types}.
+
+\subsection{Upper bound and fluctuations}
+For the upper bound use the preceding comparison dropping
+the small equations. After cancellation we can also drop
+spanning, extending the product law of the types on the
+spanning part artificially to all color choices.
+For small primes use the crude weight $a_0$ on the
+progression, and for large primes the reduced weight $a$.
+
+For any nonnegative multiplicative squarefree-support
+weight $f$ with uniformly bounded prime weights,
+\begin{equation}
+ \sum_{n\le Y}f(n)\ll \frac{Y}{\log Y}
+           \exp\left(\sum_{q\le Y}\frac{f(q)}q\right).
+ \label{eq:sieve}
+\end{equation}
+For $n>\sqrt Y$ use $\log n=\sum_{q\mid n}\log q$
+and sum $f(q)\log q$ up to $Y/m$ for cofactor $m$, bounding it
+by $O(Y/m)$. Sum $f(m)/m$ by the Euler product. The small
+$n$ contribution is bounded by a fixed divisor sum and
+is negligible. Small primes in our model contribute
+$O(\log T)$ to the exponent, whereas the large ones
+contribute $(p+2)T+O(\log T)$. This proves the upper bound.
+
+For a chosen category in \eqref{eq:types} write $\nu$
+for its proposed coefficient. Multiply its weight by $e^t$
+with any fixed real $t$ near zero. The large-prime Euler
+exponent changes by $\nu(e^t-1)T+O_t(\log T)$ because
+the colors are uniform and the type probabilities are
+as above. Thus a deviation of more than $\delta T$ in
+either direction, for fixed $\delta>0$, costs at most
+\[
+   O_\delta\big(Y(\log Y)^{p+1}T^{O_\delta(1)}
+                    \exp(-c_\delta T)\big)+o(Y)
+\]
+by taking small $t$ of the appropriate sign. The absolute
+comparison errors here apply directly to the indicator
+of the event. The tilted bound is only used in the
+independent model. The same argument with a positive tilt
+on the small primes gives the asserted small-prime bound.
+The lower estimate absorbs all these errors, proving
+Proposition~\ref{prop:types}.
+
+\subsection{A bounded change of height}\label{sec:ratio}
+The powers of $T$ in the two population bounds do not
+by themselves transfer a qualitative density-one result
+to discriminant order. We use replacements to show for
+each fixed $C>1$ that
+\begin{equation}
+                    \cfam(Y)\ll_C\cfam(Y/C).
+                    \label{eq:ratio}
+\end{equation}
+Restrict to the $1-o(1)$ portion with at least $T/2$
+large central primes and at most $2(p+2)T$ support primes.
+From each object send weight $1/T$ per large central
+prime $q$ to objects replacing it by an eligible prime
+$q'\in[q/(3C),q/(2C)]$ not dividing the rest. Divide
+that weight uniformly among these primes and their
+$p-1$ markings. Keep all other parameters, including
+the choice of lift of the quotient and the extra central
+parameters. There are $\gg_C q/\log q$ primes even with
+the exclusions. The quotient and the lift equations are
+unchanged and the output height is at most $Y/C$.
+
+A receiving object has at most $2(p+2)T$ possible replacement
+positions. For a particular $q'$ the inverse choices are
+$q\in[2Cq',3Cq']$ with at most $p-1$ markings each,
+and each contributes $O_C(\log q'/(T q'))$.
+Their total is $O_C(1/T)$ by the prime number theorem.
+So the incoming mass per object is bounded and the outgoing
+mass per retained object is at least $1/2$. This proves
+\eqref{eq:ratio}. By \eqref{eq:disc} the number up to
+discriminant $X$ lies between $\cfam(Y/C_p)$ and $\cfam(Y)$
+for $Y=X^{1/d_H}$, before removing the constant number of
+markings per field. Hence it suffices to prove any
+density-zero exceptional estimate in the tame height law.
+
+\section{The residual local conditions}\label{sec:local}
+We use two kinds of twists. For a nonzero functional
+$\ell:P\to\Fp$ the ordinary cyclotomic twist associated
+with $\ell\alpha$ accounts for a cyclic subfield of
+$L=F^{Z(H)}$. For the part above $L$ use the integral
+model of [HF, \S\S1--2] pulled back by the entire map
+$\phi$. We recall the definitions to specify the new
+local calculation. Put
+\[
+ \zeta=\zeta_p,\quad \OO=\Zp[\zeta],\quad
+ \pi=\zeta-\zeta^{-1},\quad
+ \lambda^2=\pi,\quad \Lambda=\OO[\lambda].
+\]
+In the representation $X_0 b_j=b_{j+1}$, $Y_0b_j=\zeta^j b_j$
+of $x,y$ on $p$ basis vectors, $z$ acts by $\zeta$.
+Let $\mathcal B$ be the $\Lambda$-lattice with basis
+$e_j=(X_0-1)^j b_0/\lambda^j$ for $0\le j<p$.
+As proved in [HF], $\mathcal B$ is stable, and in its
+reduction $D=\Fp[u]/(u^p)$ with $e_j\leftrightarrow u^j$,
+every element above $h=(a,b)$ in $P$ acts modulo $\lambda^2$
+as
+\[
+          1+\lambda A_h,\qquad A_h=a u+(b/2)\partial_u .
+\]
+The even and odd powers give $D=D_0\oplus D_1$, the signs
+of the semilinear automorphism negating $\lambda$ and fixing
+the original basis. Write $\mathcal T=T_pE\otimes_{\Zp}\mathcal B$
+and $\mathcal D=\mathcal T[1/p]/\mathcal T$ for the faithful
+twist. Its residual coefficient on $\mathcal T/\lambda$
+is $V\otimes D$ with trivial action on $D$.
+
+For $h\ne0$ put $K_h=\ker A_h$, $I_h=\im A_h$.
+These depend only on the line of $h$.
+By [HF, Lemma 2.1] the kernel is an even line, the image
+contains $D_1$, and $K_h$ is complementary to $I_k$ for
+any $k$ independent of $h$. Indeed $[A_h,A_k]$ is then a
+nonzero scalar, and successive powers of $A_k$ applied to
+a generator of $K_h$ form a basis, ending outside $I_h$.
+
+\subsection{Noncentral inertia}
+Let $q=q_i$ be good, outside $\Sigma$, with noncentral
+color and inertia vector $h=h_i$. Choose $\tau$ in tame
+inertia with $\eta_{q_i}(\tau)=1$ and a Frobenius lift
+$\sigma$ with $\eta_{q_i}(\sigma)=0$. From the lift equation
+write $b_i=l_i h$. Then $\sigma'=\tau^{-l_i}\sigma$ maps
+to a central element. Let $F_q$ denote the action of Frobenius
+on $V$, put $U_q=V/(F_q-1)V$ and $J_q=V^{F_q}$.
+Use coordinates given by evaluation on $\sigma'$ modulo
+coinvariants and on $\tau$ in invariants, respectively.
+The description by these coordinates follows from the
+tame relation, since $q\equiv1\bmod p$ and the residual
+representation is unramified.
+
+\begin{lemma}\label{lem:nc}
+The residual Kummer space for the faithful twist in these
+coordinates is
+\begin{equation}
+             (U_q\otimes K_h)\oplus(J_q\otimes I_h).
+             \label{eq:nc}
+\end{equation}
+In particular neither central lift parameter is needed.
+\end{lemma}
+\begin{proof}
+The inertia matrix $R$ on $\mathcal B$ is noncentral.
+Conjugation multiplies it by a primitive $p$th root,
+so all $p$th roots occur as eigenvalues with multiplicity one.
+The integral map $(R-1)/\lambda$ has rank $p-1$ both over
+the fraction field and over the residue field, where it
+equals $A_h$. Its nonzero Smith factors are units.
+Write $\mathcal B=\Lambda k\oplus B'$ with $k$ a primitive
+fixed vector of $R$, reducing to a generator of $K_h$.
+After dividing by the lattice, the inertia invariants
+are the direct sum of the whole divisible module on $k$
+and the $\lambda$-torsion on the complement, with the
+untwisted Tate-module factor included. This follows by
+applying Smith reduction to $R-1$. In particular the
+complement need only be a lattice complement. The adjusted
+Frobenius acts by the untwisted matrix times a scalar
+$\zeta^c$ on the entire lattice, and therefore preserves
+this decomposition.
+
+At $q$ the infinite Kummer condition is zero. The residual
+one is the connecting image of
+$\mathcal D^{G_q}/\lambda\mathcal D^{G_q}$ in
+$H^1(\Q_q,\mathcal D[\lambda])$ with
+$\mathcal T/\lambda\simeq\mathcal D[\lambda]$
+by division. On the fixed line the resulting condition is
+the whole unramified group. Indeed the adjusted Frobenius
+minus one is invertible rationally by the good reduction
+eigenvalues, hence surjective on the divisible module.
+The unramified group on this divisible line with its Tate
+factor is zero, so the unramified residual group maps to
+zero there. Conversely connecting classes from that line
+have unramified lifts. On $B'$ the invariant generators
+are represented by $v\otimes b/\lambda$ for lifts of
+$v\in J_q$ and $b\in B'$. The residual connecting cocycle
+is $d(v\otimes b)/\lambda$ modulo $\lambda$. At $\sigma'$
+the value vanishes since $\zeta^c-1\in\lambda^2\Lambda$
+and the untwisted difference on $v$ is divisible by $p$.
+At $\tau$ the value is $v\otimes A_h\bar b$.
+This proves \eqref{eq:nc}.
+\end{proof}
+
+For the cyclic twist of $\ell\alpha$, a slot with
+$\ell(h_i)=0$ is unramified. Otherwise its character has
+value zero on $\sigma'$ and nonzero value on $\tau$.
+The same connecting calculation, now for the scalar
+order-$p$ twist modulo $\pi$, gives the entire ramified
+factor $J_q$ and zero Frobenius coordinate. Here
+$p\in\pi^2\OO$. Thus its condition is transverse to the
+unramified condition, and the adjustment $l_i$ and
+marking determine it.
+
+\subsection{Central inertia}
+At a central slot $q_i$ put $h=b_i$. For the faithful
+twist [HF, \S2] applies verbatim. At width zero there is
+no local group. At width one, using the ordinary unipotent
+basis with $(F_q-1)v_2=v_1$ and inertia normalized by
+the marking, the condition in unramified and ramified
+coordinates is
+\[
+                       \{(-A_h^2r,cr): r\in D\}
+\]
+where $c\ne0$ is the inertia scalar of [HF]. At width two
+and $h\ne0$ the condition is
+$(V\otimes I_h)\oplus(V\otimes K_h)$.
+For width two and $h=0$ the condition is a scalar graph
+$(br,r)$ with $b\in\Fp$ determined by the central Frobenius
+reading and the marking. In this last case the unramified
+reading of the lift is essential and may depend on all
+noncentral primes. Section~\ref{sec:labels} explains how to
+treat this dependence. The quotient twists are unramified
+at every central slot.
+
+\subsection{Mean increments}
+For $g$ fixed use any coefficient subspace $J\subset D^g$
+with the inverse images of the local conditions on the
+$g$ copies. The increment $\Delta_q(J)$ is the dimension
+of the allowed space minus $w_q\dim J$.
+Write
+\[
+ c_h^+(J)=\dim(J\cap K_h^g),\qquad
+ c_h^-(J)=\dim\im(J\longrightarrow D^g/I_h^g).
+\]
+By \eqref{eq:nc} the increment at a noncentral position
+is
+\begin{equation}
+                  w_q\big(c_h^+(J)-c_h^-(J)\big).
+                  \label{eq:ncdegree}
+\end{equation}
+Changing the Frobenius coordinate by inertia is an
+automorphism on the ambient cohomology preserving
+coefficient subspaces and the unramified space, so this
+dimension formula does not require knowing $l_i$.
+For different projective lines $h,k$ we have
+$c_h^+(J)\le c_k^-(J)$ by the complement property.
+Averaging over all ordered pairs of distinct lines shows
+that the mean of \eqref{eq:ncdegree} over the noncentral
+types in \eqref{eq:types} is nonpositive.
+
+For central positions put
+$d_h(J)=\operatorname{codim}_J\{r\in J:A_h^2r\in J\}$.
+The width-one increment is $-d_h(J)$ and at width two
+it is $2(c_h^+(J)-c_h^-(J))$ for $h\ne0$, zero for $h=0$.
+In fact the preceding complement inequality applies to
+the latter mean as well. The combined mean over all
+positive-width positions is strictly negative unless $J$
+is stable under every $A_h^2$. As in [HF], these squares
+generate $\End(D_0)\oplus\End(D_1)$ since they span
+$u^2,\partial_u^2,u\partial_u+\partial_u u$. The diagonal
+operator has distinct eigenvalues, and the two others
+connect consecutive indices within each parity. Thus the
+exceptional subspaces are exactly
+\begin{equation}
+   J=(D_0\otimes P_0)\oplus(D_1\otimes P_1),
+                 \qquad P_s\subseteq\Fp^g.               \label{eq:inv}
+\end{equation}
+Each such space has zero increment at every prime in the
+computation. In particular the whole spaces of either sign
+have zero increment, a fact needed even when the total
+number of noncentral positions exceeds the number of
+central ones.
+
+\section{Residual sampling with the lift equations}
+\label{sec:labels}
+
+We prove tightness of the residual dimensions for the faithful
+twist and for each $\ell\alpha$. For the faithful twist, in
+any sign bases for the residual space, all individual
+$V$-coordinate classes within the respective signs of those
+basis vectors must in
+addition be jointly linearly independent with probability
+tending to one. This last requirement concerns classes in
+$H^1(\Q,V)$, not just the vectors in $H^1(\Q,V\otimes D)$.
+
+\subsection{The data retained before exposure}
+
+In this section only, enlarge the conditions at every place
+of $\Sigma$ to the full local groups. This allows the chosen
+lift of a varying quotient to have arbitrary local behavior
+there. It suffices to establish the two assertions for the
+enlarged spaces, since the actual sign spaces are subspaces
+and bases extend. The sign decomposition of the actual
+conditions follows from [HF, \S4]. Real places cause no
+positive-degree term at odd $p$.
+
+Work in the valid marked measure on complete interval grids.
+Keep the small marked primes, colors, $h_p$, the extra lift
+parameters of Lemma~\ref{lem:weights}, the grid and all
+widths. Designate the first large central position of width
+zero. There is such a position outside an event of probability
+$o(1)$ by Proposition~\ref{prop:types}. For now leave
+\emph{every} directed symbol involving this position unspecified.
+The designation uses only colors and widths. Given all
+other actual marked primes, its law is uniform in the
+interval subject only to width zero. Its character affects
+no quotient vector or lift equation.
+
+Consider all good central positions of width two with $b_i=0$,
+including small positions. Choose Frobenius there to have
+$\eta_{q_i}$ value zero and normalize inertia to value one.
+The central Frobenius exponent of the lift at such a position
+is the sum of a fixed term given the other primes and the
+value of the designated character at $q_i$. This follows
+from the choice of base lift in Lemma~\ref{lem:weights}.
+It is well defined without a choice of conjugate, since
+the local image is central. Its scalar graph parameter
+in Section~\ref{sec:local} is this exponent in the stated
+normalization, by dividing the two first-order scalar
+differences. All these evaluations of the designated
+character are independent uniform in the group computation
+even given width zero, by Section~\ref{sec:both}. The
+cost of the replacement at nonexceptional outside support
+is $O(p^{T^2}\exp(-cT^9))$ in total variation by
+Lemma~\ref{lem:slot}. The probability of an exceptional
+outside support is $O(\exp(-c'T^6))$ by \eqref{eq:bad} and
+Proposition~\ref{prop:types}. Thus after forgetting the
+designated prime we can replace the total graph parameters
+by independent uniform labels at cost $o(1)$. No other
+residual condition outside $\Sigma$ needs that prime.
+One may keep a fresh copy of it with its original conditional
+law to test the support. It plays no role in the new labels.
+
+In this replacement measure record both directed symbols
+between every two other positions, including small ones,
+and $\eta_p(q_i)$ for all these positions. This fixes the
+lift equations, all required $b_i$ and $l_i$, and the
+indices of the replacement labels. Keep the labels as well.
+The order of exposing the remaining primes may depend on
+these data and on independent random permutations. We can
+give all width-zero primes at the start. For a cyclic
+projection also give all positions on which that projection
+is unramified. The graph replacement is unnecessary for a
+cyclic projection, but retaining the auxiliary labels is
+harmless.
+
+At a future positive-width prime use the unramified condition
+until that prime is drawn. At each draw change just that
+condition. The interim spaces are computable from the
+exposed data. In particular the coordinate adjustment at
+an exposed noncentral prime is known, even though the
+quotient character is still varying. The ambient residual
+Galois module is a sum of ordinary copies of $V$. This is
+why interim global classes need no ramification at
+future primes.
+
+\subsection{Conditional localization}
+
+Let $\mathcal F_i$ denote the indicated history through $i$
+draws. For estimates on the next prime first reveal every
+other actual prime and marking, including those in the
+future. Given this larger information the law of the next
+mark is uniform in its interval subject to width and the
+two lists of directed symbols against the other positions
+apart from the designated one, including the specified
+$\eta_p$ reading. Indeed the indicators of all lift equations
+are then constant on the fiber, as are all extra weights.
+The supplementary labels are independent. All these fibers
+are feasible. Independence of the slots given the full
+table of symbols is \emph{not} used.
+
+Fix a bounded list of linearly independent $V$-classes
+unramified away from the past and $\Sigma$, selected
+measurably from $\mathcal F_i$. Their cocycles together
+with $V$ give a bounded-degree record field of the kind
+in Lemma~\ref{lem:slot}. On $G_{\Q(V)}$ the image of their
+tuple is the full product of copies of $V$. Indeed it is
+a $\GL_2(\Fp)$-submodule. A proper submodule would be killed
+by some nonzero scalar linear combination, by simplicity
+and $\End_{\GL_2(\Fp)}(V)=\Fp$. That combination would
+inflate from $H^1(\GL_2(\Fp),V)=0$, by the central element
+$-I$ acting as negation. Take the commutator of a lift of
+$-I$ with an element of this kernel. Both belong to
+$G_{\Fbase}$ as $\det(-I)=1$. It multiplies the tuple
+by $-2$ and leaves both lists of readings unchanged, since
+both reading extensions over $\Fbase$ are abelian. Thus in
+the group law even after both lists and a linear Frobenius
+are fixed, the cocycle values are independently uniform.
+In particular their images in the Frobenius coinvariants
+are independent uniform. Only tests invariant under change
+of Frobenius representative will be used, such as nonzero
+localization or surjectivity.
+
+To descend the bound to $\mathcal F_i$, take the event
+$\mathcal E$ that the entire support is exceptional for
+the largest degree needed at this stage. This event has
+probability $O(\exp(-cT^6))$ also in the replacement law
+with the unused position restored, since its support
+marginal has not changed. Stop at any history with
+$\Prob(\mathcal E\mid\mathcal F_i)>T^{-4}$. The probability
+of ever stopping is $O(T^6\exp(-cT^6))$ by Markov's
+inequality and a union bound over at most $T^2$ draws.
+Before stopping, conditional on the history, the probability
+that the support \emph{excluding} the next prime is
+exceptional is at most $T^{-4}$ by inclusion. On every
+other completion of the outside primes use
+Lemma~\ref{lem:slot}. Averaging the resulting bounds over
+these completions proves the group estimates at the
+history with additive error
+\[
+                   T^{-4}+O(\exp(-c'T^9))=o(T^{-2}).
+\]
+This argument never conditions on future success or on a
+future avoidance event. The larger information used to
+justify a bound is discarded before selecting the next
+list of test classes.
+
+\subsection{Dimension bounds and the last exposures}
+
+We give details of the use of the estimates of [HF, \S3],
+since full local conditions at $\Sigma$ require a change in
+the duality argument. Write $S(J)$ for the enlarged residual
+space on $V\otimes J$ and its interim versions with the
+specified restricted conditions. For fixed $g$ consider
+all $J\subseteq D^g$, their dual systems on $J^\vee$ with
+annihilator conditions under local Tate duality, and
+restrictions of these dual systems to subspaces $R$. This
+is a fixed finite list. On the dual restrictions one has
+\[
+ \Delta_q^{\rm dual}(R)=
+          \Delta_q(R^\perp)-\Delta_q(J),\qquad R^\perp\subseteq J.
+\]
+Indeed the pairing restricted to $R$ tests the projection
+of the primal local space away from the coordinates
+$R^\perp$, and the total ambient dimension on $R$ is
+$2w_q\dim R$. For a cyclic projection use just the ordinary
+one-dimensional coefficient space and its subspaces, with
+the participating primes those where $\ell(h_i)\ne0$.
+All its primal increments vanish.
+
+Reserve $\lfloor\varepsilon T\rfloor$ large central positions
+of width one for the faithful twist and the same number of
+participating large width-one positions for the cyclic
+calculation. Take the first available positions of the
+specified types. In each calculation permute uniformly
+the other participating large positive-width positions,
+whose number $m$ is bounded above and below by positive
+multiples of $T$ with high probability. At the start use
+the actual small-prime rules outside $\Sigma$, including
+replacement labels where needed. For a system $A$ write
+$d_i(A)$ for the dimension after $i$ steps and $\mu_A$
+for its mean increment over the $m$ positions. The initial
+dimension is $o_{\Prob}(T)$ simultaneously for all systems.
+Indeed the kernel of restriction to inertia at the small
+support primes outside $\Sigma$ lies in a fixed global
+cohomology group unramified outside $\Sigma$. Each small
+prime costs bounded dimension. Initial Greenberg--Wiles
+terms have the same bound. By boundedness and sampling
+without replacement, every consecutive sum of increments
+differs from its length times $\mu_A$ by $o_{\Prob}(T)$,
+uniformly over this finite list. One can check prefix sums
+on any fixed mesh by the variance bound and then refine
+the mesh. These estimates on types and permutations, and
+the number of small primes, can be tested at the start.
+By Section~\ref{sec:local} and Proposition~\ref{prop:types}
+the primal means are zero on \eqref{eq:inv} and bounded
+above by $-c_0<0$ on all other $J$, for sufficiently small
+fixed $\varepsilon$ outside probability $o(1)$.
+
+For every fixed $\delta>0$ the slope estimates are
+\begin{equation}
+ i\mu_A-\delta T\le d_i(A)
+       \le i\max_{R\subseteq A}\mu_R+\delta T,\qquad 0\le i\le m,
+ \label{eq:slopes}
+\end{equation}
+simultaneously outside probability $o(1)$. The lower bound
+drops the nonnegative dual dimension in Greenberg--Wiles.
+For the upper bound suppose every coefficient hyperplane
+$R\subset A$ has $d_i(A)-d_i(R)\ge b$, for a large fixed
+integer $b$. For each nonzero coefficient functional choose
+$b$ classes with independent contractions by that functional.
+Apply conditional localization to a basis of the span of all
+their individual coordinates. A nonzero functional on
+$\Fp^{w_q}\otimes A$ has a nonzero row, and after fixing
+the other rows its vanishing on the chosen classes for that
+row imposes $b$ independent equations. The finite union
+bound gives surjectivity onto the unramified space except
+with conditional probability $O_g(p^{-b})+o(T^{-2})$.
+On surjectivity the strict kernel has codimension
+$w_q\dim A$ and the new space grows from that kernel by
+at most the dimension of the new local condition. Hence
+$d_{i+1}(A)\le d_i(A)+\Delta_q(A)$. Every change is bounded
+in absolute value, by the same strict comparison.
+
+As in [HF], the number of failed required tests before
+stopping is at most any prescribed small multiple of $T$
+with high probability for sufficiently large fixed $b$,
+by the bounded-difference martingale estimate applied to
+the indicators minus their conditional expectations.
+Induct on the coefficient dimension. At any endpoint sum
+the increment bound along the suffix after the last small
+hyperplane gap, starting at zero if there was none. At a
+small gap use the inductive estimate on that hyperplane
+plus $b$ and one bounded step. Both slopes on this
+concatenation are at most $\max_{R\subseteq A}\mu_R$.
+The errors from mesh, initial dimensions and failed tests
+can be chosen smaller than $\delta T$ in total over the
+bounded number of iterations. This proves \eqref{eq:slopes}.
+
+For $J$ containing no nonzero subspace of \eqref{eq:inv}
+one has $d_m(J)\le\delta T$, and each dual hyperplane
+gap is at least $c_0m-2\delta T$, by the dual increment
+formula and \eqref{eq:slopes}. These gaps persist above
+a positive multiple of $T$ through the reserve by bounded
+changes. First make $\varepsilon$ small enough to preserve
+the mean gap and this last property, then take
+$\delta\ll\varepsilon$. Stop paths failing these tests
+at time $m$. At each reserved step dual surjectivity
+forces every relaxed primal localization to be unramified
+by reciprocity. The new graph is transverse, so on this
+success the new space is exactly the old strict kernel.
+If $d_i(J)>0$, one nonzero contraction has nonzero
+localization with probability $1-1/p+o(T^{-2})$.
+Combining these tests by a union bound gives for
+$Z_i(J)=2^{d_i(J)}-1$
+\begin{equation}
+ \E[Z_{i+1}(J)\mid\mathcal F_i]\le
+       \kappa Z_i(J)+O_g(p^{-b})+o(T^{-2}),\qquad\kappa<1,
+ \label{eq:contract}
+\end{equation}
+with stopped paths assigned zero and $b$ sufficiently large.
+Indeed a drop at least halves $Z_i$ and a failed dual test
+costs at most a fixed multiple of $Z_i+1$.
+The bound starts at $2^{\delta T}$. Iteration over the
+reserve and then taking $b$ arbitrarily large show that
+the final space is zero with probability tending to one.
+
+For $A=D_s$ or the single cyclic coefficient space the
+outside-$\Sigma$ local conditions are self-annihilating
+under the corresponding perfect pairing of [HF] or [S].
+This holds also in the interim system, as the replacement
+graphs are actual local scalar twists. At $\Sigma$ the dual
+has strict conditions and hence is a subspace of the primal
+space of codimension at most a constant $B_\Sigma$, the sum
+of the dimensions of the ambient local groups there.
+Thus if every \emph{primal} hyperplane gap is at least
+$b+B_\Sigma$, the dual has at least $b$ independent
+contractions for each functional under the coefficient
+identification by the pairing. Both localization tests
+succeed except with probability $O_g(p^{-b})+o(T^{-2})$.
+The reserve then decreases dimension by $\dim A$.
+At smaller gaps use
+$2^{d_i(A)}\le 2^{b+B_\Sigma}2^{d_i(R)}$ for some
+hyperplane $R$. Consequently
+\[
+ \E[2^{d_{i+1}(A)}\mid\mathcal F_i]\le
+   \kappa' 2^{d_i(A)}+C_{g,b}\sum_{R\subsetneq A}2^{d_i(R)},
+                     \qquad\kappa'<1.
+\]
+All proper subspaces here satisfy \eqref{eq:contract},
+including the zero space trivially. Iteration bounds the
+final expectation on surviving paths by a constant plus
+$O_{g,b}((1+T)2^{\delta T}
+\max(\kappa,\kappa')^{\lfloor\varepsilon T\rfloor-1})$,
+which is bounded for sufficiently small $\delta$.
+This proves tightness. It does not bound the contribution
+to moments of discarded paths.
+
+Finally every $J$ splits as its largest part of the form
+\eqref{eq:inv} and a complement with no such nonzero
+subspace. Use projections on the copy indices separately
+within each parity, preserving all allowed spaces. The
+Selmer space on the complement vanishes with high
+probability simultaneously for all $J$ at fixed $g$.
+After bounding the two sign dimensions by tightness, take
+$g$ sufficiently large and put basis vectors in separate
+copies, restricting to the used signs. A relation among
+their individual coordinates would place this tuple
+in a proper coefficient hyperplane. It would then lie in
+the invariant part of that hyperplane, forcing a scalar
+relation among basis vectors within at least one sign.
+This is impossible. Letting the dimension bound increase
+and undoing the replacement proves the assertions for
+the actual law.
+
+\section{Independent switches in the actual field law}
+\label{sec:switch}
+
+Restart from the original measure on complete grids, with
+all actual characters and local conditions. Do not retain
+the residual sampling history or the table of symbols of
+Section~\ref{sec:labels}. Work separately for the faithful
+factor and each cyclic projection. It suffices to bound
+the separate exceptional probabilities in the same
+original law.
+
+\subsection{A product of conditional fibers}
+
+Fix a number $k$ of moving positions, independent of $Y$.
+A position is silent when $w_i=0$. In the faithful case take
+the first $k$ large silent central positions. In the cyclic
+case choose one line $d$ with $\ell(h_d)\ne0$ and take
+the first $k$ large silent positions of this color. Normalize
+the representative of the cyclic projection so that
+$\ell(h_d)=1$. The required counts hold with probability
+$1-o(1)$ by Proposition~\ref{prop:types}. Selection uses
+only grid order, widths and colors. Keep these, $h_p$,
+the extra parameters in Lemma~\ref{lem:weights}, and
+every actual prime and marking outside the moving positions.
+For each moving $q$ keep the following information.
+\begin{itemize}
+\item Retain $\eta_q(r)$ for all outside support primes $r$
+      and all finite places $r\in\Sigma$.
+\item Retain $\eta_r(q)$ for all marked outside support primes
+      $r$ and $\eta_p(q)$.
+\end{itemize}
+Repeated coordinates are taken only once. There is no
+reading between two moving primes. The conditional law
+of the $k$ marked primes is the product of their uniform
+laws subject separately to width zero and these two
+lists. To verify this in the cyclic case, in the row of
+a moving prime any other moving prime has coefficient
+$\det(h_d,h_d)=0$, and the remaining terms are fixed.
+In every outside row all moving terms are fixed by the
+first list. Spanning and the lift multiplicity are
+unchanged. In the faithful case moving primes have zero
+inertia in the quotient and no equations. No cut at $p$
+or at an exact discriminant has been imposed.
+
+Draw two independent copies of each position, denoted
+$q_i^0,q_i^1$ with their markings understood, in this
+conditional product. Selecting one per position by
+independent fair bits preserves the original marked
+measure on the retained grids. In the cyclic calculation
+the chosen quotient may change, and we use the lift
+specified by the extra parameters for that quotient.
+We do not require its nonabelian local data to stay fixed.
+In the faithful calculation the quotient is fixed and
+the base lift is the same throughout.
+
+For the particular factor being tested the change is
+always a scalar twist by
+\[
+               \psi_i=\eta_{q_i^1}-\eta_{q_i^0}.
+\]
+The restriction of $\psi_i$ is zero at $\Sigma$ and all
+outside ramification primes by the first list. Thus the
+active local maps used by [HF] or [S] are fixed. At
+the moving primes the full residual local groups vanish,
+including degrees zero and two. The residual basis may
+therefore be fixed in advance using only the outside
+data and the two lists. In particular tightness and the
+independence test of Section~\ref{sec:labels} can now be
+used on the actual residual space, and restricting
+to these events preserves the product description.
+No conditioning on success of the earlier probabilistic
+proof is involved.
+
+\subsection{Two-copy exceptional supports}
+
+Let $n_0,n_1$ be the two support products including
+all unchanged primes. Use the subprobability law obtained
+from the valid marked probability by retaining complete
+grids with enough moving positions and any of the common
+residual cuts just described. Either marginal has mass
+on $r\mid n_i$ at most
+\[
+       \exp(O(T))a_0^{\omega(r)}/r
+\]
+for every squarefree $r$ by \eqref{eq:crudediv} and
+Proposition~\ref{prop:types}. This uses the product
+description to identify each marginal before the cuts.
+The two supports can be highly dependent. Nevertheless
+for squarefree $r$ the union bound and Cauchy--Schwarz
+give
+\begin{align*}
+ \Prob(r\mid n_0 n_1)
+ &\le\sum_{r_0r_1=r}
+   \Prob(r_0\mid n_0)^{1/2}\Prob(r_1\mid n_1)^{1/2}\\
+ &\ll \exp(O(T))\,(2\sqrt{a_0})^{\omega(r)}r^{-1/2}
+ \ll_p\exp(O(T))r^{-1/3}.
+\end{align*}
+Here the event notation denotes divisibility. In the last
+bound absorb the fixed factor at large primes into $r^{1/6}$
+and pay a constant at the remaining primes. For a degree
+bound as in Section~\ref{sec:bad}, a dyadic discriminant
+interval $[R,2R)$ thus costs at most
+\[
+       \exp(O(T)) R^{-1/(3D_*)+\varepsilon+o(1)} .
+\]
+Summing from $\exp(T^6)$ gives $O(\exp(-cT^6))$ for the
+event that the union contains an exceptional support.
+These are bounds on the original sampled pairs. We do
+not divide by probabilities of particular outside data or
+of preceding successful trials.
+
+Expose all first copies. When drawing second copies
+successively, the known support excluding the current pair
+can be tested before the draw. It is a subset of the union
+just bounded, and its product is at most $Y^2$. Stop at
+the first exceptional such support. The probability of
+a stop is at most the full union bound, even if some
+trials are skipped adaptively. A repeated rational prime
+can only occur within a pair, by disjointness of intervals.
+Before a stop this costs $O(k\exp(-cT^{18}))$ in total
+by Lemma~\ref{lem:slot}. Unused second copies can be
+completed independently with the same bound. The growing
+number of nonswitching primes costs nothing beyond the
+Fourier conditioning in that lemma.
+
+\subsection{Realizing the mixed coefficients}
+
+Use the ordinary minimal model of Appendix~\ref{sec:shorter}.
+Fix the residual dimension bound $d_{\max}$, a precision $a$
+divisible by $2(p-1)$ and a target degree $j\ge1$. For the faithful twist include the
+actual noncentral primes among the fixed local places.
+The positive complexes for
+them use the integral Kummer construction at those places.
+Their constancy is required only through the switches.
+The number of local factors at a given $Y$ is finite.
+Neither the dimension of a local cochain presentation
+nor the number of places enters the degree of the record
+below. For the cyclic twist use the single-block version, with all outside ramification
+fixed. The uniformizer $\zeta-\zeta^{-1}$ differs by a
+unit from $\zeta-1$.
+
+Both arguments use a minimal square matrix over the
+coefficient ring modulo uniformizer power $a$ with
+$k$ group generators $g_i$ of order $p$. Setting
+$g_i=\zeta^{e_i}$ for the bits $e_i$ presents the
+elementary divisors of the corresponding finite Selmer
+group. Write $N$ for the matrix. Reduce the uniformizer
+to zero, set $g_i=1+t_i$ with $t_i^2=0$ on selected
+variables and all other $g_i=1$. For the faithful twist
+the matrix then splits by signs. For a cyclic twist
+use one block, with $\epsilon=-1$. The permitted
+degree-$j$ targets, with lower terms zero, are
+\[
+ N_s\equiv\sum_{|I|=j} B_{s,I}\,t_I
+        \pmod{\mathfrak t^{j+1}},\quad
+ t_I=\prod_{i\in I}t_i,\quad
+ B_{s,I}^t=\epsilon_s(-1)^j B_{s,I},
+\]
+where $\mathfrak t$ is the ideal of all variables and
+$\epsilon_s=-(-1)^{(p-1)/2+s}$ in the faithful case.
+These targets through degree $j$ are intrinsic once the
+residual basis is fixed. A comparison on both degrees
+is the identity residually, by the residual dual basis convention,
+and multiplication by its higher terms does not affect a
+matrix with all lower terms zero. The excision comparison
+at unused silent places is given in Appendix~\ref{sec:shorter}.
+
+For clarity consider a prefix $I_0$ of successful indices.
+Over $R=\Fp[t_i:i\in I_0]/((t_i^2:i\in I_0)+\mathfrak t^j)$,
+the old differential is zero. The next prescription
+is its first variation in the new variable, with all
+coefficients below degree $j-1$ in $R$ zero. By the
+connecting pairing calculation of Appendix~\ref{sec:shorter} it
+is, up to convention of sign and transpose, the difference
+of the corrected Frobenius matrices at the two new marked
+primes. These matrices use old lifted cocycles $x_i$
+and primitives $b_{ih}$ for their pairwise cups. For an
+old action $L_\sigma$ and the corresponding form $\beta_s$
+their entries are
+\[
+ Z_{ih}(\sigma)=b_{ih}(\sigma)
+    -\beta_s\big((L_\sigma-1)^{-1}x_i(\sigma),x_h(\sigma)\big).
+\]
+The inverse exists by silence. These are class tests over
+$\Fbase$ in the marked convention. The record comprises
+the action on $V$, the successful switch characters,
+the cocycles and their primitives. The baseline twist
+has disappeared from the global action at this reduction.
+In particular one must omit the baseline $H$-field, which
+can ramify at the moving prime. The support for the old
+lifts and primitives consists only of $\Sigma$, outside
+primes and earlier successful pairs. The current baseline
+prime is absent. Old silent primes can be removed when
+unused. Local maps at outside primes can be chosen from
+the actual fixed restrictions. In particular the old
+record is unramified at both new positions. This assertion
+is about its support, even if the choice of representatives
+uses first-copy data.
+
+We recall the degree and translation arguments to account
+for the new conditioning. Multiplication for the tuple
+and primitives has the form
+\[
+ x(uv)=x(u)+L_u x(v),\qquad
+ b_{ih}(uv)=b_{ih}(u)+\det(u|_V)b_{ih}(v)
+                  -\beta_s(x_i(u),L_ux_h(v)).
+\]
+Thus a degree bound over $\Q$ is
+$|\GL_2(\Fp)| p^{|I_0|}|R|^{2p d_{\max}+d_{\max}^2}$,
+with a $p$-group kernel over $\Q(V)$. The tuple on
+the kernel of $V$ and old directions fills all its
+coordinates within the respective signs over $R$. For sign
+dimensions $d_0,d_1$ these number $d_0(p+1)/2+d_1(p-1)/2$
+copies of $V$ in the faithful case. Opposite-sign coordinates
+are identically zero and omitted from the tuple. Indeed the joint image contains
+the central element $(-I,0)$ by taking the $p$th power
+of a lift of $-I$. Reduction of the tuple is onto by
+the residual independence proved above and the same
+inflation argument as in Section~\ref{sec:labels}.
+The additive image is an $R$-module by conjugation by
+inertia at one prime of each old pair, giving multiplication
+by $1+t_i$ or its inverse. Apply Nakayama's lemma.
+
+Commutators of two such kernel elements preserve the
+action and cocycle records and translate the primitive
+matrix by $-Q+\epsilon_s Q^\dagger$, where $Q_{ih}$ pairs
+the two tuples and $\dagger$ transposes and sends
+$t_i$ to $-t_i$. These translations add under products.
+Perfectness of the form allows elementary entries of $Q$
+one at a time, independently in the sign blocks, so all
+required translations occur by division by two. Indeed
+$Z_s^\dagger=-\epsilon_s Z_s$ by Appendix~\ref{sec:shorter}. A degree-$(j-1)$
+term with coefficient transpose sign $\epsilon_s(-1)^j$ has
+that same adjoint sign, also after transposing the coefficient.
+For each such target $T_0$ take $Q=-T_0/2$. These
+commutators lie in the commutator group of $G_{\Fbase}$.
+Consequently they preserve \emph{both} lists of readings
+of the current prime. Multiplying the first prime's
+Frobenius by the required product gives a feasible group
+element for the second prime preserving silence and all
+prescribed readings, and giving the desired variation.
+
+Lemma~\ref{lem:slot} gives a lower bound $c>0$ on this
+success probability at every history before stopping,
+given all first copies and all previously tried second
+copies. The degree bound depends only on the length of
+the desired array and the fixed data. Allocate $r$
+trials per requested index in disjoint consecutive blocks,
+taking the first success in each block. For an array
+of $s$ indices the failure probability before an exceptional
+history or repetition is at most $s(1-c)^r$, by successive
+conditioning. For each fixed finite list of arrays choose
+enough slots for the largest requirement. Apply the
+bound separately to each array, allowing reuse of the
+same sampled pairs, and take a union bound. The degree
+bound can be chosen for the largest successful prefix
+before choosing $r$. All these integers are fixed before
+$Y$ increases.
+
+\section{Averaging and eliminating the remaining kernel}
+\label{sec:end}
+
+Choose one common minimal model after drawing all pairs,
+before the fair bits. Its elementary divisor interpretation
+is independent of this choice and all successful mixed
+prescriptions hold in it. We give the averaging details
+because the conditional comparison required is weaker
+than a full law for a random matrix.
+
+\subsection{A finite Fourier comparison}
+
+Write $\varpi=\lambda$, $e=2$ in the faithful case and
+$\varpi=\pi$, $e=1$ in the cyclic case. At a depth
+$k'=ej<a$, use the additive group of matrices modulo
+$\varpi^{k'+1}$ of the given size. The increment subgroup
+consists of $\pi^j B$ with the indicated diagonal sign
+blocks of transpose type $\epsilon_s(-1)^j$, zero
+off those blocks. In the cyclic case use its single
+block. For each character $\xi$ of the ambient group
+nontrivial on this subgroup take one such $B$ with
+$\xi(\pi^j B)\ne1$. Ask for an array of $j$ rows and
+$l$ columns with target $B$ on each complete column
+and zero on all other $j$-subsets of the array, and
+all lower coefficients zero. There are only finitely
+many tests at the given precision and dimension bound.
+
+Condition on the bits outside this array. Duplicate
+each row independently, with vectors $e_i^0,e_i^1$,
+and let $\Delta N$ be the alternating sum over the
+$2^j$ choices of one version of each row. Expansion of
+an entry in the group basis gives
+\[
+ \Delta N\equiv(\zeta-1)^j B
+       \sum_{h=1}^{l}\prod_{i=1}^j(e_{ih}^0-e_{ih}^1)
+                          \pmod{\varpi^{ej+1}}.
+\]
+Indeed every row difference supplies a factor $\zeta-1$,
+and after extracting these factors its remaining linear
+term is the row sum of exponents times bit differences.
+Other coefficients reduce modulo $\varpi$. Thus picking
+one variable per row gives exactly the squarefree mixed
+coefficients, independently of the outside bits. There
+is no factorial denominator. The scalar
+$(\zeta-1)/\pi$ reduces to $1/2$, so the character is
+still nontrivial on the single-column increment.
+
+For each application of Cauchy--Schwarz move the average
+over all variables other than the next row outside the
+squared modulus, then expand the square by introducing a
+second independent row. The conjugate gives the minus
+sign in that row difference. Iterating over all rows
+yields
+\[
+ |\E_{\rm bits}\xi(N)|^{2^j}
+ \le\big|\E\xi(\Delta N)\big|
+ =\left|\E\xi\left((\zeta-1)^j B
+               \prod_{i=1}^j(e_i^0-e_i^1)\right)\right|^l
+ =\rho_\xi^l,\qquad \rho_\xi<1 .
+\]
+The equality uses independent columns and the strict
+inequality uses positive probabilities for both zero
+and one in the product. The estimate is uniform in
+the bits outside the array.
+
+Convolution by the uniform increment kills precisely
+the tested characters. Hence finite Fourier inversion
+makes the law of $N\bmod\varpi^{ej+1}$ arbitrarily
+close in total variation to this convolution, retaining
+the dimensions as well. More explicitly, for each
+dimension choice the contribution on successful pairs
+is bounded by half the sum of $\rho_\xi^{l/2^j}$ over
+the tested characters, by the triangle inequality in
+Fourier inversion. Unsuccessful pairs cost at most
+their mass. Choose $l$ large, then $r$ large, then
+$Y$ large, for the finite list of tests. This gives
+any prescribed error simultaneously at the tested
+depths, on the common dimension-truncated measure.
+The assertion controls averaged errors even on events
+specified using earlier digits. It does not require
+division by the mass of any particular earlier matrix.
+No claim of uniformity at odd $\lambda$-depths is used.
+
+\subsection{From the matrix to the field}
+
+We recall the kernel calculation of [HF, \S6]. For
+$1\le h\le a$ let $R_h$ and $L_h$ be the residue images
+of the right and left kernels modulo $\varpi^h$.
+Their common dimension $b_h$ counts Smith lengths at
+least $h$. The two spaces agree in the residual dual coordinates, and
+split by signs in the faithful case, by Lemma~\ref{lem:hshort}.
+For $h<a$ the next test on $L_h\times R_h$ is
+\[
+       (\bar w,\bar v)\longmapsto
+               \varpi^{-h}w^tNv\bmod\varpi
+\]
+using kernel lifts. It is well defined by divisibility
+on both sides and has right radical $R_{h+1}$ by Smith
+reduction. Adding $\varpi^h B$ adds the restriction
+of $B$ to this test. At a tested depth with a nonzero
+surviving vector $v$ of a symmetric sign, the value on
+$(v,v)$ becomes uniform after convolution since
+$B\mapsto v^t Bv$ is onto on that symmetric block.
+Thus the dimension drops with probability at least
+$1-1/p$ in the convolved law. This event can be read
+from the matrix through the tested digit, and the vector
+may be chosen using only the earlier digits.
+
+In the faithful case group tested depths into pairs
+$(2,4),(6,8),\ldots$. If a nonzero kernel survives at
+the start but has no vector of the symmetric sign,
+then either the dimension has dropped by the second
+depth or the same space survives and its sign is now
+symmetric. The second alternative is measurable before
+the second tested digit. In the cyclic case use single
+odd depths, all symmetric. In either case the expected
+dimension drop per group is at least $1-1/p$ times the
+mass with nonzero starting kernel minus the sum of
+the corresponding total variation errors. For $m$
+groups choose $a$ larger than all tested depths.
+Telescoping and using $b_1\le d_{\max}$ bounds the
+mass of $b_a>0$ by
+\[
+  \frac{d_{\max}+\text{sum of comparison errors}}
+       {m(1-1/p)} .
+\]
+Here we use one model for all depths at this precision.
+A positive corank forces a length-$a$ factor for every
+such precision by the finite Selmer interpretation.
+First truncate by tightness, then take $m$ large, fix
+the precision, and make the comparison errors arbitrarily
+small. This gives probability tending to zero for
+positive corank of each tested factor.
+
+Take a finite union over the $p+1$ cyclic subfields of
+$L$ and the faithful factor. Restriction and corestriction
+on rational Selmer modules and the decomposition of
+$\Q[C_p^2]$ give $s(L)=s(\Q)$. For the faithful part let
+$K=F^{\langle y,z\rangle}$ and $M=F^{\langle y\rangle}$.
+The nontrivial character orbits of $\langle y,z\rangle$
+give
+\[
+              s(F)-s(L)=p\big(s(M)-s(K)\big).
+\]
+The right-hand difference in parentheses is the corank
+contribution of the induced faithful representation before
+extension of scalars, by Shapiro and isogeny invariance.
+The lattice over $\Lambda$ has twice this $\Zp$-corank,
+as in [HF, \S\S1--2], which has the same vanishing criterion.
+Consequently $s(F)=s(\Q)$ with probability tending to
+one. The rational Kummer inclusion gives rank stability
+as well.
+
+By Northcott there are finitely many torsion points
+of degree at most $p^3$ on $E$. A new such point in $F$
+would force $F$ to contain one of finitely many fixed
+degree-$p$ fields. Indeed a proper subgroup of $H$ is
+contained in a maximal one, of index $p$, and the
+corresponding intermediate field lies in the point field.
+Every degree-$p$ subfield lies in $L$. Each projection
+$\ell\alpha$ has $(p+o_{\Prob}(1))T$ large conductor
+primes by Proposition~\ref{prop:types}, so this event
+has probability tending to zero. Once rank and torsion
+are stable, for $P'\in E(F)$ the map $g\mapsto gP'-P'$
+is a homomorphism to $E(\Q)_{\rm tors}$. It vanishes
+since $E(\Q)[p]=0$. Thus all points are rational.
+Section~\ref{sec:ratio} transfers the joint conclusion
+to absolute discriminant order, and the constant marking
+multiplicity cancels. This completes the proposed argument
+subject to the inputs described above.
+
+\section*{Inputs and scope of the argument}
+
+\begin{itemize}
+\item {[S]} denotes the companion manuscript on cyclic
+stability. We use the ordinary change of support for
+a localization fibre and the finite Kummer interpretation.
+\item {[HF]} denotes the companion fixed-quotient note
+\emph{Central twists of a fixed Heisenberg extension}. Its integral lattice, positive
+local complexes and residual conditions at central primes
+are inputs. Its paired-matrix construction is superseded here
+by Appendix~\ref{sec:shorter}.
+\item {[LOS]} denotes R.\ J.\ Lemke Oliver and A.\ Smith,
+\href{https://arxiv.org/abs/2405.08383}{\emph{Faithful
+Artin induction and the Chebotarev density theorem}},
+Definitions 1.8 and 6.3 and Theorems 1.9 and 6.7.
+\item J. Nekov\'a\v r, \link{https://www.numdam.org/item/AST_2006__310__R1_0.pdf}{Selmer complexes},
+Ast\'erisque 310, \S5.4 and Proposition 7.8.8(i), for compact
+duality and the change of support.
+\end{itemize}
+
+The main result here concerns the exponent-$p$ group of
+order $p^3$, full residual image and odd $p$. The use of
+exceptional fields, the balanced lattice, the cohomological
+comparison and the change of support deserve independent
+verification. Extensions to other groups are considered in the
+companion note on class two.
+\appendix
+\input{h_dual}
+\end{document}

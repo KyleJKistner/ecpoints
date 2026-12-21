@@ -1,0 +1,91 @@
+\section{A sharp exponent when every cyclic direction is minimal}
+\label{sec:exp}
+For the rest of the paper assume $\Sha(E/\Q)[p]=0$ and put
+$r=\rk E(\Q)=d$. Let $G$ have order $p^k$ and $s=\dim_{\Fp}G/pG$. In this section
+$r>0$. In a basis of $G/pG$ the linear part of $M$ modulo
+$(p,I_G^2)$ consists of $s$ symmetric matrices. Call the
+linear part nonsingular in every direction if
+\[
+ \det\left(\sum_{i=1}^s c_i B_i\right)\ne0
+                  \qquad (0\ne c\in\Fp^s).                    \tag{6.1}
+\]
+This is equivalent to rank $r$ and trivial $p$-primary $\Sha$ in
+each subfield of degree $p$, by (5.1) and reduction of $H$.
+The arithmetic condition includes finiteness. Under the law it
+has positive probability exactly when $s\le r$. Indeed the $B_i$
+are independent uniform symmetric matrices since the skew
+projection surjects onto these linear coefficients. Evaluation
+on one nonzero vector is injective on their span under (6.1),
+forcing $s\le r$. Conversely, use trace forms
+$(x,y)\mapsto\Tr_{\F_{p^r}/\Fp}(cxy)$ for $s$ linearly
+independent $c$.
+
+\begin{theorem}\label{thm:exp}
+Assume (6.1). For every quotient $G'$ with field $L$ the
+rank is $r$ and $T_L=\Sha(E/L)[p^\infty]^\vee$ is finite.
+Let $c(G')$ count the nontrivial cyclic subgroups of its
+character group, and put $k'=\log_p |G'|$. Then
+\[
+  \log_p |T_L|=r\big(c(G')-k'\big),\qquad
+  \exp T_L=\begin{cases}1&G'\text{ cyclic},\\
+                         p^{k'-1}&G'\text{ noncyclic}.
+          \end{cases}                                        \tag{6.2}
+\]
+In particular for noncyclic $G$ the exponent is $|G|/p$,
+independently of the individual lengths of the cyclic factors.
+\end{theorem}
+\begin{proof}
+It suffices to prove the assertion at the top, since (6.1)
+passes to quotients. At every character of order $p^j>1$ the
+specialized matrix is a uniformizer times an invertible matrix
+over $\Zp[\zeta_{p^j}]$. Indeed reduction after dividing by
+$\zeta_{p^j}-1$ gives the nonzero direction prescribed by this
+character. Thus the rational cokernel is trivial as a representation
+of dimension $r$, giving the rank and finiteness as in Section
+\ref{sec:law}. Write $R=\Lambda_G$, $I=I_G$, $N_H=\sum_{h\in H}[h]$.
+One has $T_F=I^{\oplus r}/MR^r$. On $I^{\oplus r}$ the determinant
+of $M$ has valuation $r c(G)$ since each character orbit contributes
+$r$. Replacing $MI^{\oplus r}$ by $MR^r$ divides the order by
+$p^{kr}$ because $\ker M=(\Zp N_G)^r$. This proves the order and
+the cyclic case.
+
+For $H\le G$, the additive inclusion from the quotient ring by
+summing the lifts induces an injection $\iota:\X_{F^H}\to\X_F$.
+Indeed if $Mv$ is $H$-invariant then $M([h]-1)v=0$ for $h\in H$.
+By injectivity on $I^{\oplus r}$, $v$ is itself $H$-invariant.
+Projection is surjective on $T$ by its augmentation-ideal description.
+Consequently $N_H T_F=\iota T_{F^H}$, in particular zero for
+cyclic quotients.
+
+First let $G=C_p^s$, $s\ge2$. Summing the norms of the index-$p$
+subgroups gives $p^{s-1}[0]$ plus a multiple of $N_G$. This proves
+the upper bound. For sharpness use
+\[
+ 0\to (R/\Zp N_G)^r\xrightarrow{M} I^{\oplus r}\to T_F\to0 .
+\]
+Here $H^1(G,R/\Zp N_G)\simeq H^2(G,\Zp)$ is killed by $p$,
+whereas $H^1(G,I)\simeq\Z/p^s$, by the induced module sequences.
+The image of $H^1(G,I^{\oplus r})$ in $H^1(G,T_F)$ thus has
+exponent at least $p^{s-1}$. An exponent killing $T_F$ kills
+its cohomology, proving sharpness.
+
+Finally let $s\ge2$ and $k>s$. Write $\widehat G$ for the
+character group. For each cyclic subgroup $C$ of order $p^j>1$
+its generators give the rational idempotent
+\[
+ e_C=p^{j-k}N_{C^\perp}-p^{j-1-k}N_{(pC)^\perp},
+\]
+by subtraction of the projectors for $C$ and $pC$. Hence
+\[
+ p^{k-2}[0]-p^{s-2}N_{pG}
+                 =p^{k-2}\sum_{|C|>p} e_C .                    \tag{6.3}
+\]
+The right side is an \emph{integral} linear combination of
+cyclic-quotient norms. The only possible denominator is $p$ in
+the second term when $j=2$. Each order-$p$ parent has either
+zero or $p^{s-1}$ children of order $p^2$, by counting the lifts
+of a generator and dividing by $p$. This clears the denominator.
+Acting on $T_F$ now gives $p^{k-2}T_F=\iota(p^{s-2}T_{F^{pG}})$,
+which has exponent exactly $p$ by the elementary case. This proves
+(6.2).
+\end{proof}

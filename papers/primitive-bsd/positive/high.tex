@@ -1,0 +1,373 @@
+\section{Dihedral rank growth at arbitrary initial rank}
+\label{sec:high}
+
+We allow a multiple zero at the trivial character. For the use of
+mixed derivatives compare \href{https://arxiv.org/pdf/2310.20678}{Kriz--Nordentoft, \S2.6}.
+Their Remark~1.6 announces related work on ring class twists.
+
+\begin{theorem}\label{thm:high}
+Let $E/\Q$ be a non-CM elliptic curve of conductor $N$. Fix an imaginary
+quadratic field $k$ of odd discriminant $D<-4$ in which every prime
+dividing $N$ splits. There is a set of rational primes of natural
+density $1/2$ such that for every $p$ in the set and every nontrivial
+finite abelian $p$-group $H$, there are infinitely many extensions
+$T/k$ with $\Gal(T/k)\simeq H$, jointly linearly disjoint over $k$.
+They are generalized dihedral over $\Q$, with the following properties.
+\begin{enumerate}
+\item Every nontrivial character $\chi$ of $H$ has squarefree ring
+class conductor greater than one, supported on inert primes away
+from $Np$, and satisfies
+\[
+ \ord_{s=1}L(E/k,\chi,s)
+   =\dim_{\C}(E(T)\otimes\C)^\chi=1 .
+\]
+For cyclic $H$ all nontrivial characters can have the same conductor.
+\item For every $\Q\subseteq L\subseteq T$, put $L_0=L\cap k$. Then
+\[
+ \rk E(L)-\rk E(L_0)
+ =\ord_{s=1}L(E/L,s)-\ord_{s=1}L(E/L_0,s)
+ =\frac{[L:L_0]-1}{[k:L_0]} .
+\]
+The kernel of corestriction $\Sha(E/L)\to\Sha(E/L_0)$ is finite.
+\end{enumerate}
+The conductors can avoid any prescribed finite set of primes.
+In particular a reflection field has degree $|H|$ over $\Q$ and
+both ranks increase by $(|H|-1)/2$.
+\end{theorem}
+
+\begin{proof}
+We may use the optimal curve in the rational isogeny class and its
+optimal parametrization $\pi$ taking $\infty$ to zero. Rationalized
+Mordell--Weil modules and $L$-functions are invariant under isogeny.
+The claim on $\Sha$ transfers by dual isogeny and finiteness of the
+torsion of any fixed exponent.
+
+\subsection*{Choice of primes and the residual derivative}
+Take all sufficiently large $p$ split in $k$ with $a_p(E)\notin\{0,1\}$.
+Serre's fixed-trace bound used in Lemma~\ref{lem:sieve} and Chebotarev
+give density $1/2$. By Hasse's bound these primes are ordinary with
+$p\nmid\#\widetilde E(\F_p)$. We take $p>5$ away from $N$, the class
+number of $k$, $\deg(\pi)$ and all Tamagawa numbers. Serre's open
+image theorem allows us to require the full $\GL_2(\Z_p)$ image.
+The image over $k$ is still full. Indeed the abelianization is the
+determinant and the unique quadratic field in the $p$-power division
+field is ramified at $p$. In particular $E(U)[p]=0$ for every finite
+abelian extension $U/k$, since the commutator subgroup contains
+$\mathrm{SL}_2(\F_p)$ modulo $p$.
+
+Write $H_n$ for the ring class field of conductor $n$ and $P[n]$
+for the point on $E$ in
+\href{https://web.math.ucsb.edu/~castella/Kolyvagin.pdf}{Burungale,
+Castella, Grossi and Skinner (BCGS)}, (0.2). Fix $H$ of exponent $p^b$. For
+an integer $h$ to be chosen, put $u=2h-1\ge b$. Call a prime $q$
+\emph{deep} if it is inert in $k$, prime to $Np$, and
+\[
+                     q+1\equiv a_q(E)\equiv0\pmod {p^u}.
+\]
+For a squarefree product $n$ of deep primes let $\mathcal S(n)$
+denote the classical $p$-Selmer group over $k$ with the local condition
+at each $q\mid n$ replaced by the transverse condition, the kernel of
+restriction to the corresponding completion of $H_q$. We show that
+$\dim_{\F_p}\mathcal S(1)$ is odd and, for all sufficiently large $h$,
+\begin{equation}\label{eq:high-depth}
+  \dim_{\F_p}\mathcal S(n)=1\quad\Longrightarrow\quad
+  \kappa^{\rm Heeg}_{n,1}\ne0\quad\text{in }H^1(k,E[p])
+  \qquad\text{for every such }n .
+\end{equation}
+
+We use the numbering of the
+\href{https://arxiv.org/abs/2312.09301v2}{final BCGS version}.
+Theorem~B applies by the splitting, discriminant, torsion and image
+conditions above and $p\nmid\deg(\pi)$, which gives $p$-optimality.
+The required integral main conjecture, Conjecture~1.2.10, follows by
+Theorem~1.2.13(iii) from
+\href{https://doi.org/10.1093/imrn/rnaf082}{Burungale, Castella and
+Skinner, Theorem~1.2.4(b)} since $p>3$ is good ordinary, every prime
+dividing $Np$ splits in $k$ and the residual image is surjective.
+
+Theorem~B gives divisibility index zero. To locate the residual classes,
+choose the auxiliary anticyclotomic character $\alpha\equiv1\bmod p^a$
+of BCGS, \S2.2.3, for $a$ large, with nonzero specialization of the
+Bertolini--Darmon--Prasanna function at $\alpha^{-1}$, by their
+Theorem~1.2.1 and Definition~1.2.2. Write
+$I=\operatorname{ind}(\kappa_1(\alpha))$ for the index exponent of the
+twisted bottom class. It is finite by Lemma~1.2.5. In (2.10) the
+Tamagawa terms vanish and $x=v_p(\#E(\Q_p)[p^\infty])=0$ by good
+reduction and our choice of $a_p$. Thus the finite Selmer quotient
+for the inverse twist in (2.10) has $\Z_p$-length $2I$. In the proof
+of Theorem~2.2.2 this quotient is $M(1)\oplus M(1)$, so
+$\operatorname{length}_{\Z_p} M(1)=I$.
+
+Let $S_h(n)$ be the twisted ordinary Selmer group with the same
+transverse modifications and coefficients $T_pE(\alpha)/p^h$. Its
+$p$-torsion identifies with $\mathcal S(n)$ by the paragraph after
+BCGS (2.6), which uses
+\href{https://web.math.ucsb.edu/~castella/Eisenstein.pdf}{Castella--Grossi--Lee--Skinner,
+Lemma~3.3.1}. Under surjectivity one can take the residual exponent
+there to be one, as explained after (2.8). We check the local
+conditions of BCGS, \S1.1.1.
+Away from $p$ and $n$ the twisted residual condition is unramified.
+At the bad primes this uses vanishing of the $p$-part of the twisted
+Tamagawa factors by Remark~1.2.9. These are also the classical
+conditions since $p$ divides no Tamagawa number. At the two places
+above $p$ the ordinary quotient modulo $p$ has unramified character
+with Frobenius $a_p\not\equiv1\bmod p$, hence no invariants. The
+residual ordinary condition is the kernel of passage to this quotient,
+for either twist. Indeed the invariant group of the discrete ordinary
+quotient vanishes and local duality gives $H^2$ of the integral
+ordinary submodule zero, using the same residual vanishing for the
+dual twist. Thus the ordinary image propagates to this kernel,
+which for the untwisted curve is the Kummer condition at a good
+ordinary prime. At $q\mid n$ the transverse kernel is defined directly
+on the residual module.
+
+As the twisted bottom class is nonzero, (2.5) of BCGS has
+$\epsilon=1$ and gives
+\[
+ S_h(n)\simeq\Z/p^h\oplus M^{(h)}(n)\oplus M^{(h)}(n).
+\]
+This gives odd dimension at $n=1$. For every $n$ with
+$\dim_{\F_p}\mathcal S(n)=1$, the finite module $M^{(h)}(n)$ is zero.
+
+Choose $h$ sufficiently large with $h>2I+a$ as in (2.8) and $2h-1\ge b$.
+The proof of BCGS, Theorem~2.2.2, constructs a core vertex
+$n_\rho\in\mathcal N^{(2h-1)}$ with $S_h(n_\rho)$ free of rank one
+over $\Z/p^h$. By (2.9) the index exponent of the twisted class there
+is $j=I-\operatorname{length}_{\Z_p}M(1)=0$. Now Lemma~2.2.4,
+equation (2.7), gives for \emph{every} $n\in\mathcal N^{(2h-1)}$
+\[
+ \langle\kappa_n^{(h)}(\alpha)\rangle
+    =p^{d+\operatorname{length}_{\Z_p} M^{(h)}(n)}S_h(n)
+\]
+with a common exponent $d\ge0$. At $n_\rho$ this forces $d=0$.
+Thus at every product in \eqref{eq:high-depth} of residual dimension
+one the twisted class generates a free cyclic group of order $p^h$.
+Multiplication by $p^{h-1}$ is nonzero on a generator and factors
+through reduction modulo $p$. By Lemma~1.1.5 the reduction equals
+that of the untwisted derivative times
+$(1-\alpha_p)^2(1-\beta_p)^2=(p+1-a_p)^2$, a unit, where
+$\alpha_p,\beta_p$ are the Frobenius roots. This proves
+\eqref{eq:high-depth}.
+
+\input{positive/support}
+
+\subsection*{From the derivative to individual characters}
+Fix $1\ne\chi\in\widehat H$ and work at its exact conductor
+$n=q_1\cdots q_r\mid m$ since tracing down from $m$ can give zero.
+Put $G=\Gal(H_n/k)$ and $G_i=\Gal(H_n/H_{n/q_i})=\langle\sigma_i\rangle$.
+As above $\Gal(H_n/H_1)=\prod_iG_i$ with $|G_i|=q_i+1$.
+Let $x_i:G\to\Z/p^b$ be the unique homomorphisms with
+$x_i(\sigma_j)=\delta_{ij}$, and use representatives $0\le x_i(g)<p^b$.
+
+The lattice $M=E(H_n)\otimes\Z_p$ is free. Consider the polynomial
+with coefficients in $M$
+\[
+ B(X_1,\ldots,X_r)=\sum_{g\in G}gP[n]\prod_i(1+X_i)^{x_i(g)} .
+\]
+The coefficient of $X_1\cdots X_r$ is nonzero modulo $pM$. In fact,
+choose representatives $S$ of $G/\prod_iG_i$ in the prime-to-$p$
+subgroup of $G$. Modulo $p$ this coefficient equals
+\[
+ \sum_{s\in S}s\prod_{i=1}^r
+ \left(\sum_{j=0}^{q_i}j\sigma_i^j\right)P[n].
+\]
+This is the derivative of BCGS, \S1.1.2, (1.3)--(1.4). Its Kummer
+image is the restriction of the raw residual class. The normalization
+in \href{https://doi.org/10.1112/S0010437X04000569}{Howard,
+Theorem~1.7.5} uses an automorphism on the local condition and
+chosen generators in the tensor factors, so it preserves nonvanishing. Restriction is injective by
+$E(H_n)[p]=0$, so \eqref{eq:high-depth} gives the assertion.
+
+For any subset $J$ of indices, setting $X_i=0$ for $i\in J$ makes
+the summand weights constant on cosets of $\prod_{i\in J}G_i$.
+With $n_J=n/\prod_{i\in J}q_i$ the inert trace relation in
+Proposition~\ref{prop:points}(i) gives
+$\Tr_{H_n/H_{n_J}}P[n]=(\prod_{i\in J}a_{q_i})P[n_J]$ in $M$,
+since $D<-4$. Thus each coefficient missing the variables in $J$
+lies in $p^{u|J|}M$.
+
+Choose a $\Z_p$-linear functional on $M$ carrying the mixed coefficient
+to a unit. Evaluate the scalar polynomial at $X_i=\zeta_i-1$, with
+$\zeta_i=\chi(\sigma_i)^{-1}\ne1$ by exactness of the conductor. Put
+$w_i=v_p(\zeta_i-1)$, so $0<w_i\le1/(p-1)<1$. The mixed term has
+valuation $\sum_i w_i$. Every other monomial involving all variables
+has strictly greater valuation. A monomial missing precisely the
+nonempty set $J$ has valuation at least
+$u|J|+\sum_{i\notin J}w_i>\sum_i w_i$.
+Hence the value is nonzero. Since
+$\chi(g)^{-1}=\prod_i\zeta_i^{x_i(g)}$, this proves
+$\sum_{g\in G}\chi(g)^{-1}gP[n]\ne0$, also over $\C$ by algebraicity.
+Proposition~\ref{prop:points}(ii)--(iii) over $\Q$ at level
+$n$, for the classical points of BCGS (0.2) and the optimal quotient,
+now gives the simple zero, multiplicity one, and finiteness of the
+$\chi$-eigensubgroup of $\Sha(E/H_n)\otimes R$, where $R=\Z[\mu_{p^b}]$.
+
+\subsection*{Descent from the separate conductors}
+Write $T_\chi=T^{\ker\chi}\subseteq H_n$. Taking invariants under
+$\Gal(H_n/T_\chi)$ and then inflating to $T$ gives multiplicity one
+over $T$. On $\Sha$, restriction from $T_\chi$ to $H_n$ has finite
+kernel by finite descent, also after tensoring with $R$. Consequently
+the $\chi$-eigensubgroup over $T_\chi$ is finite. The endomorphism
+$e_\chi=\sum_{g\in H}\chi(g)^{-1}g$ on $\Sha(E/T)\otimes R$ factors through this finite group. Indeed
+one first takes corestriction to $T_\chi$, then the character sum
+for $H/\ker\chi$, then restriction, by the norm identity. Every
+nontrivial sum therefore has finite image. On the corestriction
+kernel for $T/k$ the trivial sum is zero. As all sums add to
+$|H|$ times the identity and $\Sha(E/T)[|H|]$ is finite, this
+kernel is finite.
+
+Conjugation acts by inversion, so $T/\Q$ is generalized dihedral.
+Successive avoidance of previous conductors gives joint linear
+disjointness over $k$. Indeed an intersection would be unramified
+and abelian of $p$-power degree, whereas $p\nmid[H_1:k]$.
+
+For any $L$ as in the theorem put $U=Lk$ and $C=\Gal(U/k)$.
+Inflating nontrivial characters of $C$ to $H$ gives multiplicity one
+on $E(U)\otimes\C$ and simple zeros. Thus over $U/k$ the rank increases
+are $|C|-1$, by invariants and Artin formalism. The corestriction
+kernel for $U/k$ restricts into that for $T/k$, since the composite
+of restriction and corestriction to the starting field is multiplication
+by $[T:U]$. Its restriction kernel is finite.
+
+If $L$ does not contain $k$, then $[L:\Q]=|C|$ and $L$ is the fixed
+field of a reflection in $\Gal(U/\Q)$. Restriction sends the
+corestriction kernel for $L/\Q$ into that for $U/k$ by the base
+change formula, again with finite kernel. Reflection invariants of
+the trivial $C$-component give $E(\Q)\otimes\C$, and each pair
+$\{\chi,\chi^{-1}\}$ of nontrivial characters of $C$ contributes
+one invariant dimension. Artin formalism gives the same count since
+\[
+ L(E/L,z)=L(E/\Q,z)
+ \prod_{\{\chi,\chi^{-1}\},\ \chi\ne1} L(E/k,\chi,z).
+\]
+This proves the formula for every intermediate field.
+\end{proof}
+
+\begin{corollary}\label{cor:densityone}
+For every non-CM $E/\Q$, for \emph{every} sufficiently large prime
+$p$ with $a_p(E)\notin\{0,1\}$ there exists a single $k=k(p)$ for which
+Theorem~\ref{thm:high} holds at $p$ for every finite abelian $p$-group.
+In particular the admissible degrees $p$ for a rank increase
+$(p-1)/2$ have natural density one among primes.
+\end{corollary}
+
+\begin{proof}
+The conditions on $p$ in the preceding proof which involve $k$ are
+splitting in $k$, the discriminant restrictions and $p\nmid h_k$.
+All level primes must also split. The depth of the auxiliary primes
+may depend on both $k$ and $p$.
+
+For $1\le j\le p$ put $m_j=8Nj-1$. Exactly $(p-1)/2$ of $-m_j$
+are nonzero squares modulo $p$ since $p\nmid 8N$. The number of
+indices with $m_j$ divisible by a square of a prime is at most
+\[
+       p\sum_{l\ge3} l^{-2}+O_N(\sqrt p)<(p-1)/2
+\]
+for sufficiently large $p$. Indeed no prime dividing $8N$ can occur
+and for every other prime $l\le\sqrt{8Np}$ there are at most
+$p/l^2+1$ indices. Thus we can take $D=-m_j$ fundamental, negative,
+congruent to $1$ modulo $8N$, and a nonzero square modulo $p$.
+It gives all required splittings, with $D<-4$.
+Minkowski's bound gives $h_k\ll\sqrt{|D|}\log(2|D|)$ by counting
+integral ideals of norm $O(\sqrt{|D|})$, since the coefficient at
+each norm is bounded above by the divisor function. Hence
+$h_k\ll_N\sqrt p\log p<p$ eventually. All remaining exclusions
+depend only on $E$. Serre's bound from Lemma~\ref{lem:sieve} proves
+the density assertion.
+\end{proof}
+
+
+\begin{corollary}\label{cor:thick}
+Fix $p,k$ as in the proof of Theorem~\ref{thm:high} and one of its
+constructions with $H$ of exponent $p^b$ and conductor $m$.
+We may prescribe arbitrary additional inertia maps to $H$ at any
+finite set of fresh good inert primes $q$ with
+$q\equiv-1\bmod p^b$ and $p\nmid a_q(E)$, excluding the fixed bad
+places of the point system. Keeping the old maps unchanged, the
+resulting extension satisfies the simple-zero, rank and corestriction
+conclusions of that theorem.
+
+In particular, for each prime of Corollary~\ref{cor:densityone},
+the number of degree-$p$ fields of absolute discriminant $\le X$
+with dihedral closure, rank increase $(p-1)/2$ on both sides,
+and finite corestriction kernel is at least
+\[
+       \gg_{E,p,k} X^{1/(p-1)}
+              (\log X)^{(p-2)/(2(p-1))-1}.
+\]
+\end{corollary}
+
+\begin{proof}
+Use the same ring class sequence and $p\nmid h_k$ to extend the
+maps. For a fixed nontrivial character of $H$, let $n$ denote its
+old exact conductor and $l$ the product of the additional primes
+where it is nontrivial. Its new conductor is $nl$. Repeat the
+polynomial argument at $H_{nl}$ with variables only for primes of
+$n$, multiplying each term by the inverse character from the new
+primes. This latter character is defined on the full class group by
+the same prime-to-$p$ class number argument. Reduce the mixed
+coefficient modulo the maximal ideal of $\Z_p[\mu_{p^b}]$. All new
+weights become one. Tracing first to $H_n$ leaves the old mixed
+coefficient times $\prod_{q\mid l}a_q(E)$, still nonzero by saturation
+and the unit conditions. For a monomial missing any subset of the
+old variables, the new weights are constant on the omitted inertia
+groups. Hence exactly the same divisibility by $p^{u|J|}$ holds.
+The strict valuation comparison proves the assertion. The descent
+argument uses the new exact conductors separately.
+
+For $H=C_p$ the fresh primes have density
+$(p-2)/(2(p-1)^2)$ by the computation in Section~\ref{sec:count}
+with $e=2$. Each fresh prime of the added support allows $p-1$
+nonzero maps. The old maps are fixed and surjective, so distinct
+choices yield distinct kernels. The discriminant bound and the
+elementary weighted count from that section give the lower bound,
+with the old conductor contributing a constant factor.
+\end{proof}
+
+
+\subsection{A simple abelian variety over the rational field}
+
+We record a consequence of the rank formulas using the standard
+construction by twisting powers of an elliptic curve. Compare
+\link{https://arxiv.org/abs/math/0609066}{Mazur--Rubin--Silverberg,
+\emph{Twisting commutative algebraic groups}, \S6}.
+
+\begin{corollary}\label{cor:tracezero}
+For every prescribed $n\ge1$, there are $\Q$-simple abelian varieties
+$A$ in unbounded dimensions $p-1$ with
+\[
+ \rk A(\Q)=\ord_{z=1} L(A/\Q,z)=n,\qquad |\Sha(A/\Q)|<\infty .
+\]
+One can keep the same non-CM elliptic curve $E$ with
+$A_{\overline\Q}\simeq E_{\overline\Q}^{\,p-1}$ throughout.
+In the prime-degree case of Theorem~\ref{thm:high} the analogous
+variety has both ranks $(p-1)/2$ and finite $\Sha$ even if no
+finiteness or rank equality is assumed for $E/\Q$.
+\end{corollary}
+\begin{proof}
+For a prime-degree field $L$ from either theorem put
+\[
+      A=\ker\bigl(\Res_{L/\Q} E\xrightarrow{\mathrm{Tr}}E\bigr).
+\]
+Over the algebraic closure the map is addition on $p$ factors,
+so the kernel is connected. Its rational rank and $L$-order are the
+two increments by restriction of scalars and the isogeny splitting
+induced by the diagonal. Under the Shapiro identification
+$\Sha(\Res_{L/\Q}E/\Q)=\Sha(E/L)$, the trace induces corestriction.
+The map $\Sha(A/\Q)\to\Sha(E/L)$ has finite kernel by the isogeny
+splitting, so finiteness of the corestriction kernel suffices.
+
+To see simplicity, the integral representation on
+$\operatorname{Hom}_{\overline\Q}(E,A)$ is the augmentation lattice of
+the affine action on $p$ letters since $\End_{\overline\Q}(E)=\Z$.
+The translation subgroup alone acts irreducibly over $\Q$ on the
+rationalization. More precisely a generator acting as $\zeta_p$
+identifies the lattice with $(\zeta_p-1)\Z[\zeta_p]$. Endomorphisms
+commuting with translations are multiplication by $\Z[\zeta_p]$.
+The complement $\Gamma$ acts by the corresponding field automorphisms,
+so $\End_\Q A=\Z[\zeta_p]^\Gamma$. Its fraction field has degree
+$(p-1)/|\Gamma|$, the rank increment. The absence of nontrivial
+rational idempotents proves simplicity over $\Q$ by complete
+reducibility. The rank over the rational endomorphism field is one. Over $\overline\Q$ these varieties are products.
+\end{proof}
+

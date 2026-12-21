@@ -1,0 +1,122 @@
+\section{An explicit curve of rank three}\label{sec:curve}
+The preceding theorems apply simultaneously to
+\[
+ E:\quad y^2+xy+y=x^3+x^2-10x+6,\qquad p=3.
+\]
+For example the cyclic cubic probability in (5.2) for
+$(\Z/3^k)^6$ is $(52/81)\,3^{-9k}$ for every $k\ge0$.
+We verify the hypotheses over $\Q$. The Iwasawa-theoretic
+input below serves only to certify this particular base curve.
+
+The finite checks below are reproduced by
+\texttt{verify18097.py}, with no database inputs.
+We have $(c_4,c_6,\Delta)=(481,-8945,18097)$.
+The discriminant is prime, so $N=18097$ and the geometric
+component groups are trivial. Reduction at $N$ is nonsplit
+multiplicative since $8945$ is a nonsquare there. Thus $w(E)=-1$
+and $\#E_{\rm ns}(\F_N)=N+1$ is prime to three.
+Also $a_2=a_3=-1$. Frobenius at $2$ has irreducible characteristic
+polynomial modulo three. By Tate uniformization, inertia at
+$N$ supplies a full elementary unipotent subgroup over $\Z_3$
+since $v_N(\Delta)=1$. A conjugate has a different residual
+fixed line by irreducibility. Using the two lines as a basis
+gives both elementary unipotent groups, hence
+$\mathrm{SL}_2(\Z_3)$. The determinant is cyclotomic. This gives
+\textup{(H1)--(H3)}.
+
+Take
+\[
+ P=(-4,2),\qquad Q=(-1,-4),\qquad R=(0,2).
+\]
+At $7,11,19$ the group orders are $9,18,24$.
+Reduce the points and multiply by one third of the group order.
+In units of $(2,6),(9,0),(13,5)$, respectively, the resulting
+rows are $(1,1,1),(1,2,1),(1,1,2)$. These maps vanish on $3E(\Q)$,
+so the three points are independent modulo three.
+
+To bound the full Selmer dimension we need just one primitive
+cyclotomic level. The curve is optimal because it has
+no rational prime cyclic isogeny. By Mazur's semistable
+isogeny theorem [Ma, Theorem 4] it is enough to exclude
+$2,3,5,7,11$. For primes
+$2,3,5,7,11$, respectively, Frobenius at $3,2,2,3,5$
+has irreducible characteristic polynomial modulo the indicated
+prime. Use [Ce] for the Manin constant. Put
+$I(z)=\sum_{n\ge1}a_n e^{2\pi i n z}/n$ in the upper half-plane,
+with limiting values at the cusps. Since $I(0)=L(E,1)=0$,
+the two cusps have the same image. Thus the cusp integrals are
+periods. Here $\Omega_E$ is the integral of the absolute N\'eron
+differential over all real components. The lattice is rectangular as $\Delta>0$, so
+$J(u)=2\Re I(u)/\Omega_E$ is integral.
+The primitive real period $\Omega_E/2$ exceeds one. Indeed, if
+$e_1>e_2>e_3$ are the roots of $4x^3+5x^2-38x+25$, they lie
+in $(1,2),(0,1),(-5,0)$. The period is
+\[
+ 2\int_{e_1}^\infty\frac{dx}{\sqrt{4(x-e_1)(x-e_2)(x-e_3)}}
+ \ \ge\ \frac{\pi}{\sqrt{e_1-e_3}}>1 ,
+\]
+by replacing $x-e_2$ by $x-e_3$ in the denominator.
+
+For $j=0,\ldots,8$ we find
+\[
+ \big(J(4^j/27)\big)_j=(-1,1,-1,-1,1,0,-1,1,1).
+\]
+Here is a certificate of the small integers. For $u$ prime to $27$
+choose $c$ with $Nuc\equiv-1\pmod{27}$. The matrix with rows
+$((1+Nuc)/27,u)$ and $(Nc,27)$, composed with the Fricke
+involution, takes $(c+i/\sqrt N)/27$ to $(u+i/\sqrt N)/27$
+and $\infty$ to $u/27$. The Fricke eigenvalue is $+1$, so
+with $z=\exp(-2\pi/(27\sqrt N))$,
+\[
+ \Re I(u/27)=\sum_{k\ge1}\frac{a_k z^k}{k}
+ \left(\cos\frac{2\pi ku}{27}-\cos\frac{2\pi kc}{27}\right).
+\]
+The bound $|a_k|\le2k$ gives a tail of at most
+$4z^{6501}/(1-z)<1/25$ after $6500$ terms. Rational intervals
+including this tail put the nonzero entries, after the displayed
+sign, in $(1.8,1.9)$ before period division, and the remaining
+entry in $(-1,1)$. Integrality now gives the asserted list.
+
+
+Let $T=[4]-1$ in the ordinary cyclotomic Iwasawa algebra
+$\Lambda=\Z_3[[T]]$ and $\varpi=\zeta_9-1$, so
+$v_\varpi(3)=6$. At the primitive character of conductor $27$
+taking $4$ to $\zeta_9$, the interpolation formula and Gauss
+sum identity give the ordinary $3$-adic $L$-value up to a unit as
+\[
+             \sum_{j=0}^8 J(4^j/27)(1+\varpi)^j .
+\]
+Indeed the sum is the even-character sum of the cusp integrals
+divided by $\Omega_E$, and the ordinary factor is a power of
+the unit root. Using the inverse character gives the same
+valuation. The polynomial in $T$ reduces to $2T^3$ modulo
+$(3,T^4)$, so the value has valuation exactly three.
+
+For precision, take $\Sigma=\{3,N\}$ and the relaxed ordinary
+cyclotomic dual $X^\Sigma$ of [SU]. The omitted Euler factor
+at $N$ has augmentation $1+1/N\in\Z_3^\times$, and the canonical
+period agrees up to a $3$-adic unit by residual irreducibility
+[SU, \S3.6.7]. Kato's torsion and integral divisibility results
+[SU, Theorems 3.3.7, 3.5.6] and [SU, Corollary 3.3.20(iii)]
+give
+\[
+    (\mathcal L_E^\Sigma)\subseteq
+        \operatorname{char}_\Lambda X^\Sigma
+      = \operatorname{Fitt}_{\Lambda,0}X^\Sigma .
+\]
+The form has weight two, ordinary good reduction, distinct
+ordinary characters modulo three on inertia, and the image
+contains $\mathrm{SL}_2(\Z_3)$ as checked above. Restriction
+injects $\Sel_3(E/\Q)$ into the discrete relaxed group killed
+by $(3,T)$. Indeed there is no residual torsion over the
+cyclotomic pro-$3$ extension, the condition at $N$ is relaxed
+and Kummer classes satisfy the ordinary condition at three.
+Thus $X^\Sigma$ needs at least $d$ generators, so its zeroth
+Fitting ideal lies in $(3,T)^d$ by a minimal presentation.
+Evaluating at $\varpi$ gives $d\le3$. The three independent
+points therefore prove rank three and
+$\Sha(E/\Q)[3^\infty]=0$.
+
+This certificate verifies the input to the distribution. It
+does not enumerate the fields in its support. The existence of
+the fields follows from the positive limiting probabilities.

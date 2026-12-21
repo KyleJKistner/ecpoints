@@ -1,0 +1,52 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[margin=1.05in,top=1.03in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{accent}{HTML}{006859}
+\definecolor{muted}{HTML}{526674}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=false,pdftitle={Rank growth in cyclic cubic fields}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\sffamily\footnotesize ARITHMETIC GEOMETRY\quad / \quad CYCLIC CUBIC BASE CHANGE}
+\fancyhead[R]{\color{muted}\sffamily\footnotesize 19 DECEMBER 2026}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Research draft \enspace $\cdot$ \enspace Subject to verification}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{8pt}{10pt}
+\titlespacing*{\subsection}{0pt}{13pt}{5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setlist{itemsep=3pt,topsep=5pt}
+\renewcommand{\contentsname}{Guide to the argument}
+\emergencystretch=1.7em
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\input{cubic/front}
+\clearpage
+\input{cubic/color}
+\clearpage
+\input{cubic/analytic}
+\vspace{.6em}
+\input{cubic/volume}
+\clearpage
+\input{cubic/inverse}
+\clearpage
+\input{cubic/frames}
+\clearpage
+\input{cubic/upper}
+\clearpage
+\input{cubic/conclusion}
+\clearpage
+\input{cubic/end}
+\end{document}

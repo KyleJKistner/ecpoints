@@ -1,0 +1,111 @@
+\section{The full discriminant family}\label{sec:transfer}
+The action of $\Delta$ on $A$ is irreducible over $\Fp$ by the
+definition of $d$. No nonidentity multiplier fixes a nonzero vector.
+The translation subgroup is characteristic, all complements are
+conjugate, and a complement is maximal. Each $G$-extension gives
+one isomorphism class of $L$, and its normal closure recovers $F$.
+We have $d\ge3$ since $\ell$ divides neither $p-1$ nor $p+1$.
+
+Fix a cyclic degree-$\ell$ field $K$ with conductor $f$, and choose
+$\Gal(K/\Q)\simeq\Delta$. This makes $A$ a $G_\Q$-module, where
+$G_M$ denotes the absolute Galois group of $M$. Restriction gives
+\[
+ H^1(\Q,A)\simeq \Hom_{\Delta}(G_K^{\rm ab},A)
+\]
+by inflation--restriction and $p\nmid\ell$. A nonzero class is
+surjective on $G_K$ by irreducibility. Its crossed cocycle together
+with the given quotient cuts out $F$. For a fixed action, classes
+with the same kernel on $G_K$ differ by the invertible commutant
+$\F_P^\times$. There are $(\ell-1)/d$ isomorphism classes of actions,
+corresponding to the choices of generator up to Frobenius on
+$\F_P$. Their families are disjoint for this fixed $K$, since the
+conjugation action on the normal subgroup is intrinsic. Every
+action gives the same permutation group up to labeling.
+
+Let $n$ be the product of rational primes $q\ne p$ ramified in
+$F/K$. If $q\mid f$, inertia has no translation part. At $q\ne\ell$
+inertia there is tame cyclic and any element mapping nontrivially
+to $\Delta$ has order $\ell$. At $q=\ell$ the wild subgroup is a
+complement and its normalizer is itself. The decomposition group at
+any prime of $f$ must likewise normalize a complement, so equals
+that complement. At a prime dividing $n$ tame inertia has order $p$.
+Frobenius acts on its line by multiplication by $q$ modulo $p$.
+No nontrivial multiplier in $\Delta$ has an eigenvalue in $\Fp$.
+Thus every $q\mid n$ splits completely in $K(\mu_p)$.
+
+The two discriminants are therefore of the form
+\begin{equation}\label{eq:cost}
+      |\Disc|=D_p f^{b_0} n^{a_0},\qquad
+ \begin{array}{c|cc}
+    & a_0& b_0\\ \hline
+ F& \ell P(1-1/p)&P(\ell-1)\\
+ L& P(1-1/p)&(P-1)(1-1/\ell)
+ \end{array}
+\end{equation}
+where $D_p$ is a bounded power of $p$ by finiteness of local
+extensions of bounded degree. The translation exponents are the
+indices of order-$p$ elements. At primes of $f$ restrict the
+permutation representation to $\Delta$. There are $P$ regular
+copies in the Galois action and one trivial plus $(P-1)/\ell$
+regular copies in the affine action. Use the conductor--discriminant
+formula $|\Disc K|=f^{\ell-1}$, including the wild prime $\ell$.
+In both rows $r=b_0/a_0>1$. In the second this is equivalent to
+$(\ell-p)P>p(\ell-1)$.
+
+\subsection{A summable bound for large quotient conductors}
+Put $b_*=(P-1)/(\ell(p-1))$, a positive integer.
+For prescribed squarefree $n$ the number for this $K$,
+including all actions, is at most
+\[
+       C_{p,\ell}\ \#\mathrm{Cl}(K)[p]\ (P-1)^{\omega(n)} .
+\]
+A local inertia map at a split prime is specified by one
+nonzero vector on one choice of prime over it. The other maps
+are its translates. At $p$ a bounded number of choices suffices
+by local class field theory. Characters with identical inertia data
+differ by an equivariant everywhere unramified map. These maps
+factor through $\mathrm{Cl}(K)/p$. This $\Fp[\Delta]$-module
+is semisimple and each copy of $A$ contributes $P$ choices, so
+their number is at most the order of the class group modulo $p$.
+
+For $w(n)=(P-1)^{\omega(n)}$ on squarefree products of primes split
+completely in $M=K(\mu_p)$ and zero otherwise, uniformly for $Y\ge1$,
+\[
+   \sum_{n\le Y}w(n)\ll_{p,\ell}
+          Y(\log(2Y))^{b_*-1}(\log(3f))^{O_{p,\ell}(1)} .
+\]
+Indeed sum $w(n)\log n$ by factoring off each prime in turn and
+using $\sum_{q\le t}\log q\ll t$. For $n>\sqrt Y$ this gives the
+bound $O(Y/\log Y)\prod_{q\le Y}(1+w(q)/q)$, and the smaller
+range is bounded by $\sqrt Y$ times the product. With
+$s=1+1/\log Y$, replacing $q^{-1}$ by $q^{-s}$ in the partial
+prime sum costs $O_{p,\ell}(1)$ by Chebyshev. Since
+$[M:\Q]=\ell(p-1)$, the sum of $w(q)q^{-s}$ is at most
+$b_*\log\zeta_M(s)$. Factor into Dirichlet functions. A nonprincipal
+factor has absolute value $\ll\log(3pf)$ by summing up to the
+modulus and using periodicity beyond it. This proves the estimate
+for $Y\ge2$, and the smaller range is immediate.
+
+The only varying-field input we need is
+\begin{equation}\label{eq:class}
+ \sum_{K\ \mathrm{cyclic},\ [K:\Q]=\ell}
+               \#\mathrm{Cl}(K)[p]\, f^{-r}(\log(3f))^{C}<\infty
+\end{equation}
+for the preceding fixed logarithmic exponent. By [AAC],
+$\#\mathrm{Cl}(K)[p]\ll_{p,\ell,\eps}|\Disc K|^\eps$ for each
+$\eps>0$. Specifically take the parameter $g$ arbitrarily large
+in \texttt{ClassGroupTorsionWith}, keeping the degree and torsion
+prime fixed. The number of possible $K$ of conductor $f$ is
+$O_\ell(\ell^{\omega(f)})$ by Dirichlet characters. This proves
+\eqref{eq:class}. With $Y=X^{1/a_0}f^{-r}$ it follows that the
+count for $f>Z$ is bounded by
+\[
+   O_{p,\ell,\eps}\left(
+ X^{1/a_0}(\log(2X))^{b_*-1} Z^{1-r+\eps}\right).
+\]
+The fixed-$K$ count below has order $X^{1/a_0}(\log X)^{b_*-1}$
+with positive constant. Hence a probability-one limit for each
+fixed $K$ gives the full limit by first truncating to $f\le Z$,
+then letting $Z$ tend to infinity. This is the only use of [AAC]
+in the general theorem. One may instead read the full-family
+statement as conditional on \eqref{eq:class}.

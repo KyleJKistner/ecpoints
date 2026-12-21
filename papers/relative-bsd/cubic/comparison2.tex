@@ -1,0 +1,500 @@
+\section{A comparison by varying the finite characters}
+\label{sec:comparison}
+
+We give a proposed comparison for the cyclotomic specialization of
+Wan's measure. Its purpose is to compare zeros, including their
+multiplicities, after inverting $p$. It does not require agreement of
+the normalizations of periods. The main device is to vary three
+characters simultaneously in the intended interpolation region of
+Wan's Theorem 82. We explicitly isolate a hypothesis on the local
+normalizations below. The argument specializes a power series identity to
+weight two. Merely substituting weight two in the interpolation
+formula would go outside Wan's Definition 78.
+
+\subsection{The fields and the measures}
+
+Let $F/\mathbb Q$ be a totally real abelian extension of even degree
+$d$ containing $K$. Take an imaginary quadratic field $D$ in which
+all rational primes dividing $\operatorname{disc}(F)N_E$ split.
+For instance take discriminant $-q$ for a prime
+$q\equiv -1\bmod 8N_E|\operatorname{disc}(F)|$. Set $M=FD$. Thus
+$M/\mathbb Q$ is abelian of degree $2d$, and $M/F$ splits at every
+prime of the tame level $\mathfrak n$ of the base change $f$ of
+$f_E$ to $F$. It ramifies at a finite place, so is disjoint from the
+narrow Hilbert class field of $F$ over $F$. This verifies the
+splitting and class field hypotheses in Wan, Section 1.1.
+The only uses of $K\subset F$ are in the application.
+For an arbitrary even Dirichlet character one can take $F$ to contain
+its field, adjoining a real quadratic field if necessary. For an odd
+character $\chi'$ use the even character $\chi'\epsilon$ and the
+quadratic twist $E^\epsilon$, where $\epsilon$ is any odd quadratic
+character. The resulting twisted representations agree.
+
+Assume $E$ is non-CM. Fix a finite set of tame primes $\Sigma_0$
+of $F$ containing the divisors of $\mathfrak n$ and all primes above
+the discriminant of $M/\mathbb Q$. Take $p$ sufficiently large, split completely
+in $M$ and good ordinary for $E$. In particular take $p>5$ prime
+to $2d$, the class numbers of $M,D,F$, and all the residue
+characteristics in $\Sigma_0$. We also exclude the prime divisors of
+the nonzero integers
+\[
+      (\operatorname{N}w)^2 P_w(E,(\operatorname{N}w)^{-1}),
+                    \qquad w\mid\Sigma_0 ,
+\]
+where $P_w(E,X)$ is the local inverse Euler polynomial over $M$.
+These are fixed independently of $p$. Such ordinary split primes
+exist by the Chebotarev argument in
+Proposition~\ref{prop:cubic-positive}, now with $M$ in place of $K$.
+Put $\Sigma=\Sigma_0\cup\{v\mid p\}$.
+
+We verify the auxiliary hypotheses of Wan, Theorems 8 and 101.
+For all sufficiently large $p$, Serre's open image theorem gives
+the full residual image over $\mathbb Q$. Its restriction over any
+abelian extension contains $\operatorname{SL}_2(\mathbb F_p)$ by
+the commutator calculation. This applies over $F$, $M$ and
+$F(\zeta_p)$. In particular the solvable base change is cuspidal,
+since a noncuspidal base change would give a reducible restricted
+Galois representation. The residual ordinary characters are distinct
+on inertia. The inert part of $\mathfrak n$ is $1$ and $d$ is even,
+so the parity and ramification requirements at inert level primes
+hold. We may take $p>1+\operatorname{N}v$ at every $v\mid\mathfrak n$.
+This suffices for the local norm condition since elsewhere inertia
+acts either trivially or, at $p$, with a stable line.
+
+For the minimal lift condition use Fujiwara,
+arXiv:math/0602606, Definitions 3.3 and 6.11. The weight-two form
+$f$ itself supplies a minimal lift for these sufficiently large $p$.
+Indeed its central character is trivial, its determinant is the
+required cyclotomic power, and at $p$ it is spherical ordinary of
+weight two with unramified ordinary type. At $v\nmid p$ of
+potentially good reduction the inertia image has bounded finite
+order, prime to $p$ for large $p$. Its character projectors, after
+finite scalar extension, commute with reduction. Thus for any
+residual twist type the fixed subspace after the Teichm\"uller
+twist is a direct summand with the same rank as after reduction.
+At a place of potentially multiplicative reduction twist by the
+quadratic character giving multiplicative reduction. Over a fixed
+splitting extension the Tate parameter has fixed nonzero valuation,
+which we can require prime to $p$. Hence the unipotent inertia
+action stays nontrivial on reduction, and its fixed line is a direct
+summand with unchanged dimension. This also proves the required
+condition before untwisting since the quadratic character is its
+own Teichm\"uller lift. The determinant is unramified away from $p$.
+These checks give the finite local deformations of Definition 3.3.
+The even degree removes the odd-degree Ihara lemma condition in
+Wan's Theorem 8. We therefore have the Gorenstein input in that
+theorem.
+
+We use the parallel nearly ordinary Hecke branch through $f$,
+with normal coefficient ring $\mathbb I$ finite integral over Wan's
+parallel weight algebra. The ordinary stabilization of $f$ determines
+a point $x_0$. Use tame level $\mathfrak n$ and the trivial tame
+character. We take the branch of the actual ordinary Hecke algebra,
+so its classical specializations are supplied by Hida control.
+The parallel weight algebra in Wan, Section 2.3.2, has \emph{two}
+variables. Both diagonal characters on principal units factor
+through the norm. We retain both variables, including the twists of
+the ordinary family by characters of $p$-power conductor. The
+parallel branch is finite over the full weight algebra via its
+parallel quotient, as in Wan, Definition 13 and Theorem 101. Equivalently
+one can first restrict the nearly ordinary family to this quotient
+and then normalize the chosen component. The full residual tame
+conductor is $\mathfrak n$ for the large primes chosen here. Indeed
+the inertia invariant dimensions are preserved as above and the
+wild inertia images at tame places have order prime to $p$, so the
+Swan conductors are unchanged as well. Thus the tame level cannot
+drop on specialization. We use the
+branch with weight-two point and the trivial fixed character $\xi$
+of Wan's Theorem 82(ii). The letter $\xi$ below denotes the
+\emph{varying} character. Write $W$ for his integral
+$\Sigma$-imprimitive function.
+
+For $J=M,D$ let $\Gamma_J$ be the Galois group of the compositum of
+the cyclotomic and anticyclotomic $\mathbb Z_p$-extensions of $J$,
+as in Wan, Section 1.1. Restrict the character variable of $W$ by
+pullback from $\Gamma_D$ along the norm. The two local principal
+unit characters at the primes of $D$ over $p$ can vary independently.
+Indeed the class number assumption and the absence of $p$-power
+roots of unity in $D$ identify the two principal unit groups with
+the free pro-$p$ ray class group at $p$ by class field theory.
+At every $v\mid p$ of $F$, label the two primes of $M$ by their
+restrictions to $D$. Then norm pullback repeats the same pair at
+each $v$. The cyclotomic direction is given by pullback of
+characters of $\Gamma=\operatorname{Gal}(\mathbb Q_\infty/\mathbb Q)$.
+Use compatible reciprocity maps for all the norm pullbacks. Equivalently,
+use principal units, normalizing a simultaneous diagonal generator by
+its norm, which takes a $d$-th root of the product generator if the
+latter has norm $(1+p)^d$. This is an invertible coordinate change
+since $p\nmid d$.
+
+With a generator $\gamma$ of $\Gamma$ write $T=\gamma-1$ and
+$T^\iota=(1+T)^{-1}-1$. Let $W_0$ denote specialization to $x_0$ and
+this cyclotomic direction. Enlarge the coefficient ring $\mathcal O$
+of integers of a finite extension of $\mathbb Q_p$ as necessary. Put
+\[
+ R=\mathcal O[[T]][1/p],\qquad
+ P(T)=\prod_{\psi\in\widehat{\operatorname{Gal}(M/\mathbb Q)}}
+                      P_{f_E\otimes\psi}(T).
+\]
+The factors are the ordinary cyclotomic functions of the primitive
+twists, centered as in Section~\ref{sec:cubic-ordinary}, using $p$
+in place of $3$. A simultaneous inversion of the cyclotomic character
+does not affect the assertion.
+
+\begin{proposition}\label{prop:cubic-sym}
+With these choices, $W_0\ne0$ and the interpolation hypothesis in
+Section~\ref{subsec:wan-scope}, the proposed comparison is
+\[
+       \big(W_0(T)W_0(T^\iota)\big)
+                  = \big(P(T)P(T^\iota)\big)\qquad\text{in }R .
+\]
+\end{proposition}
+
+\subsection{The auxiliary function and its normalization}
+
+Use Disegni, \emph{$p$-adic $L$-functions via local-global interpolation},
+arXiv:2102.02591, Theorem A. We describe the pullback of his function
+that we need. At a classical point $x$ of the Hilbert family write $k$
+for the parallel weight, $\pi_x^u$ for the unitary representation,
+and $\chi_x$ for its central character. For a finite order character
+$\xi$ in our CM variable take
+\[
+ \pi_x=\pi_x^u|\det|^{-(k-2)/2},\qquad
+ \omega_x=\chi_x|\cdot|^{-(k-2)},\qquad
+ \eta_{x,\xi}=\xi\,(\omega_x^{-1}\circ N_{M/F}).
+\]
+Here $\pi_x^u|\det|^s$ denotes the twist by $|\det|^s$.
+These formulas specify complex realizations. The character in the
+pullback is formed using the full $p$-adic central character. In
+particular no analytic extraction of the finite part of a varying
+weight is required. In the arithmetic normalization of Wan's
+Theorem 82 one has
+\begin{equation}\label{eq:cubic-disegni}
+ L(1/2,\pi_{x,M}\otimes\eta_{x,\xi})
+       = L_M(f_x,\bar\chi_x\xi,k-1)
+\end{equation}
+for the finite factors. Indeed the net absolute-value twist on the
+unitary representation is $(k-2)/2$, and passage to arithmetic
+normalization adds $(k-1)/2$. The contracted weight of Disegni is
+$(k-2,(k)_v,(0)_v)$, on the boundary allowed by (1.1.7).
+The point $(x_0,1)$ is self-dual.
+
+For more detail on the family identification, use the geometric
+Frobenius convention of Wan, Section 2.3.3, and write $\rho$ for his
+big representation. The Hecke normalization in Disegni,
+Section 1.1.1, gives $V_{\pi_x}=\rho_x(1)$, as is seen at unramified
+places by comparing $L(V_{\pi_x},s)$ with $L(s+1/2,\pi_x)$.
+In particular the $p$-adic avatar of $\omega_x$ is
+$\det(\rho_x)\kappa_{\rm cyc}$, where $\kappa_{\rm cyc}$ denotes the
+cyclotomic character. The representation in the numerator of
+Disegni's interpolation, restricted to $M$ before induction, is
+$\rho_x^\vee\otimes\xi$ since
+$\rho_x(1)\otimes(\det(\rho_x)\kappa_{\rm cyc})^{-1}=\rho_x^\vee$.
+The map to the ordinary Hecke space uses the same ordinary
+eigenforms with these Hecke normalizations. In fact the spherical
+Hecke eigenvalue at $v\nmid p\mathfrak n$ is
+$(\operatorname{N}v)^{1/2}$ times the sum of the two parameters of
+$\pi_{x,v}$, hence $a_v(f_x)$. At $p$ the normalizing exponent
+$(-w_0-w_v+2)/2$ for $U^\circ$ is zero since $w_0=2-k$, $w_v=k$.
+Thus the unit-root operator and its diagonal unit characters are
+the ordinary ones for the normalized Fourier coefficients. In
+particular the $U^\circ_p$ eigenvalue at a split place is
+$p^{(k-1)/2}\mu_{1,v}(p)$ by the normalization following Wan's
+Theorem 82. See Disegni, Sections 2.3--2.4, especially
+(2.3.4)--(2.3.5) and (2.4.2), and Wan, Sections 2.3.2--2.3.3.
+This describes the pullback on the
+Hecke generators. Equivalently the relations can be checked on
+the dense classical set and then hold in the branch ring.
+For the character space use the universal central character just
+described. Take a component of the full ordinary space containing
+this image. Theorem A applies since the image contains $(x_0,1)$.
+
+Denote the resulting meromorphic function by $B^{\rm prim}$. It is a
+fraction of bounded series on the restricted family. Indeed the
+Hecke spaces are spectra of finite algebras over power series
+rings with $p$ inverted (Disegni, Sections 1.1.4 and 2.4.2).
+Theorem A gives regularity at $(x_0,1)$, so we can choose a
+denominator nonzero there before restriction. This is important
+because the pullback has smaller dimension. We will use the
+interpolation formula only off the polar locus.
+
+Multiply $B^{\rm prim}$ by the tame omission factors
+\[
+ C(x,\xi)=\prod_{w\mid\Sigma_0}
+ \det\!\left(1-\xi(\operatorname{Fr}_w)\operatorname{Fr}_w
+                      \mid(\rho_x^\vee)^{I_w}\right),
+ \qquad B=C B^{\rm prim}.
+\]
+We use geometric Frobenius and the corresponding avatar of $\xi$.
+Here is a verification that the displayed factors interpolate.
+Increase the lower bound for $p$ so that at the finitely many bad
+places of $E/F$ the dimensions of inertia invariants on the residual
+representation equal those in characteristic zero. For potentially
+good reduction this follows by averaging over the finite inertia
+image. In the potentially multiplicative case it follows by the
+Tate curve description after quadratic twist, excluding prime
+divisors of the fixed nonzero valuation of the Tate parameter.
+At good places all members are unramified away from the tame level
+and $p$. At bad places the extension $M/F$ is split. If the residual
+invariant dimension is zero it stays zero by a unit minor. If it is
+one then the tame conductor exponent is one. Since the tame level
+has that exponent, the dimension is at least one at every classical
+point, by the conductor formula and local-global compatibility.
+Concretely stack the equations $(h-1)v=0$ for inertia elements $h$.
+A finite selection gives a maximal-rank minor modulo the maximal
+ideal. All larger minors vanish on the dense classical set, hence
+vanish identically. The kernel is a direct summand commuting with
+specialization. This proves the claimed interpolation. At $(x_0,1)$
+the local determinants are the excluded nonzero Euler values,
+so $C(x_0,T)$ is a unit of $\mathcal O[[T]]$.
+
+\subsection{Generic points with an extra cyclotomic variable}
+
+For a finite local character let its conductor exponent be the
+least $n\ge0$ for which the conductor divides $p^n$. At $p$ all
+the local fields in use are $\mathbb Q_p$. For a character $\varphi$
+of $\Gamma$ write $\xi\varphi$ for multiplication by its norm
+pullback to $M$.
+
+\begin{lemma}\label{lem:cubic-gauss}
+Let $\nu$ have conductor exponent $n$ and let $\varphi$ have
+exponent $t$ with $n>2t$. Then for the same choice of additive
+character in all three sums,
+\[
+ G(\nu\varphi)G(\nu\varphi^{-1})=G(\nu)^2.
+\]
+The same identity holds for local epsilon factors of a fixed
+quasicharacter with smooth unit restriction $\nu$, twisted by
+$\varphi$ and $\varphi^{-1}$.
+\end{lemma}
+\begin{proof}
+For $t>0$ write
+$\nu(1+p^{n-t}z)=\exp(2\pi i b z/p^t)$ with $b$ a unit modulo $p$.
+This is an additive character in $z$ since $2(n-t)\ge n$, and
+primitivity gives the unit condition. In a Gauss sum over units $u$
+modulo $p^n$, average the substitution
+$u\mapsto u(1+p^{n-t}z)$ over $z\bmod p^t$. The twist is unchanged
+under this substitution, and orthogonality leaves just one residue
+class of $u\bmod p^t$, namely $u\equiv-b$ for the positive standard
+exponential. On that class the two twists are inverse constants.
+Other primitive additive characters change the residue class in
+the same way for all three sums. The additional uniformizer and
+different factors in the local epsilon formula cancel in the pair.
+The unramified case $t=0$ is immediate.
+\end{proof}
+
+Fix a single integer $k>6$ with $k\equiv2\bmod 2(p-1)$. We use
+smooth unit restrictions, after removing the algebraic powers at
+arithmetic weights. Denote these restrictions for Wan's
+$\mu_1,\mu_2$ by $\rho_1,\rho_2$, respectively. They are repeated
+at all $v\mid p$ on the parallel branch. Choose wild characters
+$\varphi,\rho_1,\beta,u,\lambda,\rho_2$ with respective conductor
+exponents $t,r,c,a,b,N$ satisfying
+\begin{equation}\label{eq:cubic-spread}
+           2\le t,\qquad 2t<r<c<a<b<N.
+\end{equation}
+In this calculation $a$ and $b$ are conductor exponents.
+Put $\omega=\rho_1\rho_2$ on principal units and take
+\begin{equation}\label{eq:cubic-characters}
+       \xi=(u,\omega/\lambda),\qquad
+       \psi_1=u\beta,\qquad \psi_2=\omega/\psi_1.
+\end{equation}
+The pair for $\xi$ is realized by the norm construction from $D$.
+The last two expressions prescribe the wild parts of the auxiliary
+character in Wan, Definition 78. At fixed weight and fixed central
+restriction the first anticyclotomic factor in Wan, Definition 20,
+allows multiplication of the auxiliary by every finite
+anticyclotomic $p$-character. Indeed his map $\alpha$ in Section 3.1
+is the identity on that factor. By class field theory the minus part
+of the product of local principal units maps isomorphically to
+$\Gamma_M^-$ in this setting. The class group has order prime to
+$p$ and the quotient of the global units by the units of the
+totally real subfield has order prime to $p$ in its minus part,
+since a unit divided by its complex conjugate is a root of unity.
+Thus we can prescribe $\psi_1$ on principal units at each $v$ and
+the central restriction forces $\psi_2$. The auxiliary variable does
+not occur in $W$ itself.
+
+With the convention $\xi=\psi/\tau$ of Wan, Section 4.1.3, the two
+components of $\tau$ on principal units are $\beta,\lambda/\psi_1$.
+Consequently the conductor exponents in the order
+\[
+             (\mu_2,\psi_2,\tau_2,\psi_1,\tau_1,\mu_1)
+\]
+are $(N,N,b,a,c,r)$. These are exactly the generic inequalities in
+that section. The same auxiliary works after replacing $\xi$ by
+$\xi\varphi^{\pm1}$, since the two exponents $b,c$ are larger than
+$t$. Every factor to which we will apply the Gauss sum lemma has
+exponent larger than $2t$. In particular $\bar\chi_x\xi$ has
+exponents $N,b$ and the four characters obtained by multiplying
+$\xi$ by the inverses of the inducing characters of $\pi_x^u$ have
+wild parts
+\[
+        u/\rho_1,\quad u/\rho_2,\quad
+        \rho_2/\lambda,\quad\rho_1/\lambda
+\]
+of exponents $a,N,N,b$. This covers either ordering of the ordinary
+filtration. The local $L$-factors at $p$ of the numerator in
+\eqref{eq:cubic-disegni} are all one.
+
+\begin{lemma}\label{lem:cubic-grid}
+The indicated triples $(x,\xi,\varphi)$ are Zariski dense on the
+parallel branch times the two-variable character space of $D$ and
+the cyclotomic character space.
+\end{lemma}
+\begin{proof}
+On the weight algebra at the chosen fixed $k$, use the two finite
+unit characters as coordinates. The passage from torus weights to
+these coordinates at fixed $k$ amounts to translation by fixed
+algebraic powers, with inversion if the inverse convention for
+diamond operators is used. These are invertible transformations of
+the principal unit variables. In particular no condition is imposed
+on their conductors except \eqref{eq:cubic-spread}. Change the second
+CM coordinate to $\lambda=\rho_1\rho_2/\xi_2$. This also is an
+invertible transformation of the power series ring. The auxiliary
+$\beta$ is not a coordinate.
+
+For fixed $\varphi,\rho_1,u,\lambda$ in the indicated ranges the
+character $\rho_2$ runs through infinitely many distinct torsion
+points. A bounded series vanishing there vanishes identically in
+that variable by Weierstrass preparation. Repeat on the coefficients
+in the variables $\lambda,u,\rho_1,\varphi$ in this order. At the
+$u$ step leave the gap $r<c<a$, which still allows infinitely many
+conductors. This proves density in the five base variables. All the
+weight points used here are classical by ordinary control, including
+their lifts to the normalized branch. A proper closed subset of
+the irreducible finite cover cannot dominate the base, since a
+nonzero ideal in a finite integral domain extension contracts to a
+nonzero ideal. This proves density on the branch as well.
+\end{proof}
+
+\subsection{Interpolation input and its scope}
+\label{subsec:wan-scope}
+
+Here is the precise additional input in the comparison. Identify
+complex and $p$-adic values by a fixed field isomorphism as in the
+interpolation formulas. Write $\zeta_0=\xi$ and
+$\zeta_\pm=\xi\varphi^{\pm1}$. On a dense subset of the grid just
+constructed assume that the measure used in Wan's Theorem 101 has
+the three specializations
+\begin{equation}\label{eq:wan-input}
+ W(x,\zeta_i)=b_i L_M^\Sigma(f_x,\bar\chi_x\zeta_i,k-1),
+ \qquad b_+b_-=b_0^2,\qquad b_i\ne0.
+\end{equation}
+Here the multipliers include the periods. This is weaker than a
+formula for any one of them. It allows a common scalar depending
+arbitrarily on the weight, the first form and all the conductor
+exponents. The formula of Wan's Theorem 82(ii), p.~67, implies
+\eqref{eq:wan-input} if it applies to these triples. Indeed the
+factorials, periods, unit-root powers and conductor norms are
+constant within the triple. The Gauss sums obey
+Lemma~\ref{lem:cubic-gauss} at each place over $p$, and evaluations
+at fixed ideles cancel by multiplicativity.
+
+We record two reasons to check the scope of that formula before
+removing the hypothesis.
+\begin{enumerate}
+\item On an anticyclotomic principal unit $(z,z^{-1})$, the
+algebraic factor in Wan's Definition 78, p.~65, contributes $z^k$
+for the chosen embedding. To obtain a smooth finite component one
+must cancel this with $z^{-k}$. If $z$ is the first component in
+Definition 20, p.~18, the displayed exponent $k/2$ there supplies
+only $z^{-k/2}$ through the inverse reciprocity character. Using
+the quotient of the two components, $z^2$, in that exponent gives
+the required value. The change on the auxiliary principal unit
+coordinate is invertible for odd $p$ and does not change the range
+of wild twists. This explains the use of the smooth unit characters
+in \eqref{eq:cubic-characters}. It does not by itself check that
+the interpolation construction uses this convention throughout.
+\item Wan, Proposition 69, p.~53, asks that the local conductor
+of $\psi$ divide the conjugate conductor of $\xi$. With the
+notation $\xi=\psi/\tau$ of Section 4.1.3 the exponents of
+$\psi$ and $\xi$ are both $(a,N)$. Those of the conjugate
+conductor are $(N,a)$, and $N>a$. Hence that sufficient condition
+fails on the grid. Theorem 82(ii) states its formula for the generic
+points of Definition 78 without separately imposing the divisibility,
+but its proof invokes Corollary 70, which follows Proposition 69.
+One must verify the local pullback in these conventions or justify
+a compatible change of convention to deduce the needed formula by
+that proof.
+\end{enumerate}
+We do not claim those checks here. Neither discrepancy alone proves
+that the stated interpolation result is false.
+
+\subsection{The identity and specialization}
+
+At a grid point satisfying \eqref{eq:wan-input} off the three polar
+loci, apply that formula and Disegni, Theorem A, at
+$\xi,\xi\varphi,\xi\varphi^{-1}$.
+Their complex finite values agree by \eqref{eq:cubic-disegni} with
+the same omissions. In Disegni's
+(1.1.3)--(1.1.5) the adjoint and archimedean terms are fixed.
+The character-dependent local factors at $p$ reduce to inverse
+epsilon factors since all the corresponding characters are ramified.
+They satisfy the same product identity. We therefore obtain
+\begin{align}
+ &W(x,\xi\varphi)W(x,\xi\varphi^{-1}) B(x,\xi)^2 \nonumber\\
+ &\hspace{18mm}=
+ B(x,\xi\varphi)B(x,\xi\varphi^{-1}) W(x,\xi)^2 .
+ \label{eq:cubic-second}
+\end{align}
+We have not divided by a complex value. In particular this comparison
+does not require nonvanishing at generic points. Clear denominators
+in \eqref{eq:cubic-second}. The excluded loci are proper since the
+three denominators are nonzero at $(x_0,1,1)$. By
+Lemma~\ref{lem:cubic-grid} the identity holds on the whole restricted
+family.
+
+\begin{proof}[Proof of Proposition~\ref{prop:cubic-sym}]
+Write $B_0$ for the specialization of $B$ to $x_0$ and the cyclotomic
+direction. We first show that $B_0$ is nonzero and that its product
+with its inverse-variable transform generates the ideal of
+$P(T)P(T^\iota)$. Put $B'_0=B_0/C(x_0,T)$. At a nontrivial finite
+cyclotomic character $\xi$ outside the poles, Disegni's Theorem A
+applies with weights $(0,2,0)$. By Artin formalism the complex
+value is the product of the values for the primitive twists
+$f_E\otimes\psi$ further twisted by $\xi$. All the characters $\psi$
+are locally trivial at $p$. The denominator of $B'_0$ has only
+finitely many zeros in the open unit disk. The product of complex
+values is nonzero for all but finitely many such characters by
+Rohrlich's cyclotomic nonvanishing theorem (Kato, 13.5(2)),
+so $B'_0,P\ne0$.
+
+Use inverse characters in pairs. For $\xi$ primitive of conductor
+$p^n$ and $n$ sufficiently large, the product
+$B'_0(\xi)B'_0(\xi^{-1})$ is proportional to
+$P(\xi)P(\xi^{-1})$ by a nonzero constant depending only on $n$.
+Indeed in Kato, Theorem 16.2, the two Gauss sums pair to $p^n$
+because the characters are even. In Disegni's interpolation, each
+local ordinary line is an unramified character times the
+cyclotomic twist in Weil--Deligne normalization, so the same Gauss
+sum identity applies and the uniformizer factors depend only on
+$n$. All periods are fixed. Write $H^\#(T)=H(T)H(T^\iota)$ and
+$[s]T=(1+T)^s-1$ with $s=1+p$. Since $\xi$ and $\xi^s$ have equal
+conductor, clearing denominators and using Weierstrass preparation
+gives
+\[
+       (B'_0)^\#(T) P^\#([s]T)=(B'_0)^\#([s]T)P^\#(T).
+\]
+A Laurent series invariant under $T\mapsto[s]T$ is constant.
+The first nonzero term must have exponent zero since $s$ has
+infinite order. Subtract its constant term and repeat.
+Thus $(B'_0)^\#/P^\#$ is a nonzero constant, and $B_0^\#$ differs
+from it times $P^\#$ by the unit $C(x_0,T)C(x_0,T^\iota)$.
+
+Finally specialize \eqref{eq:cubic-second} at $x_0$, with $\xi$ and
+$\varphi$ both in the cyclotomic direction. Set $X=\xi(\gamma)-1$,
+$Y=\varphi(\gamma)-1$. View the identity in Laurent series in $X$
+over the field of Laurent series in $Y$. The factors evaluated at
+$\xi\varphi^{\pm1}$ have order zero in $X$ since their values at
+$X=0$ are nonzero functions of $Y$. Comparison first of orders
+and then of leading coefficients gives
+\[
+ \operatorname{ord}_0 W_0=\operatorname{ord}_0 B_0,\qquad
+ W_0^\#(Y)=
+  \left(\frac{\text{leading coefficient of }W_0}
+              {\text{leading coefficient of }B_0}\right)^2 B_0^\#(Y).
+\]
+This proves the claimed ideal identity even when both central values
+vanish.
+\end{proof}

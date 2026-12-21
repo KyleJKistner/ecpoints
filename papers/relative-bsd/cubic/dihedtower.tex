@@ -1,0 +1,220 @@
+\section{Propagation of nonvanishing and of point groups}
+\label{sec:propagate}
+
+\subsection{Descent at an inert pair}
+
+Use the choices of Section~\ref{sec:dihedstep}. Fix any even
+$s\ge\max_{d\in D}s_d$. Take $T$ from Lemma~\ref{lem:anti-critical},
+excluding all previously prescribed primes. We claim
+\begin{equation}\label{eq:transfer}
+                     \mathcal S_T(B;E^d)=0\qquad(d\in D).
+\end{equation}
+To prove this, fix $d$ and write $C=\Gal(B/F)$. At each $v$ above
+$T$ there is exactly one place $w$ of $B$. Local restriction on
+$H^1$ is injective since $\ell\nmid m$, and it is an isomorphism
+since both spaces have dimension two. It preserves the unramified
+line. The pairing scales by $m$, so it preserves the other
+isotropic line as well. In particular $C$ acts trivially on the
+entire local space over $B_w$. At all other places the ordinary
+conditions descend as in Lemma~\ref{lem:resold}.
+
+Consequently the $C$-invariant part of $\mathcal S_T(B;E^d)$
+equals $\mathcal S_T(F;E^d)=0$. For any element of the former
+modified group, subtract its average over $C$. The result has zero
+localization above $T$, so belongs to $\Sel_\ell(E^d/B)$. That
+ordinary Selmer group is entirely invariant by
+Lemma~\ref{lem:resold}. But the difference has average zero.
+It vanishes, giving \eqref{eq:transfer}. Inertness is what makes
+this argument apply after earlier layers have been adjoined.
+
+\subsection{One new cyclic factor}
+
+To prescribe factors of smaller orders we may also choose any
+finite list $0<b_v<n$, indexed by new rational primes $v\in U_*$.
+Choose these primes split completely in $FK\mathbb Q(E[h])$ and
+inert at both places of $F$ in $B/F$, with all preceding exclusions.
+This follows by Chebotarev and the disjointness in
+Lemma~\ref{lem:anti-critical}, prescribing a generator on $B/F$
+and the identity on $K\mathbb Q(E[h])$. The list may be empty.
+
+In Lemma~\ref{lem:anti-global} put $K_0=K$, $D_0=B$. Include
+all primes ramified in $BK$, all bad primes of the twists, the
+prescribed primes and $2,\ell$ in $S$. Use the construction with
+only the two auxiliary primes acting by $-I$, or use
+Remark~\ref{rem:anti-base-count} to keep every auxiliary place
+silent over $B$. The extension $M=BW$ is cyclic over $F$ of
+degree $mh$ by coprimality, and is dihedral over $\mathbb Q$
+since every reflection acts by inversion in both factors.
+It is totally real. The extension $M/B$ satisfies the splitting
+and ramification conditions of Lemma~\ref{lem:anti-local}. At
+$T$ unramified base change preserves total ramification and gives
+the required Frobenius matrix by Section~\ref{subsec:anti-critical}.
+At $U_*$ the unramified base change has degree $m$ prime to
+$\ell$, hence leaves the full decomposition and inertia orders
+unchanged. All twists have trivial action on their $h$-torsion
+locally at these places.
+
+The restriction of the mod-$\ell$ representation of $E$ to
+$G_{KM}$ contains $\operatorname{SL}_2(\mathbb F_\ell)$ since
+$KM/\mathbb Q$ is solvable and this subgroup is perfect. This
+also gives irreducibility for our twists over every subfield of
+$KM$. By Lemma~\ref{lem:anti-local} and \eqref{eq:transfer} we have
+\[
+ \operatorname{rank}E^d(M)=\operatorname{rank}E^d(B),
+ \qquad
+ \Gal(M/B)\text{ acts trivially on }\Sel_{\ell^\infty}(E^d/M).
+\]
+The action assertion uses Lemma~\ref{lem:aug}. Decomposing with
+respect to the characters of $K$ gives equality of ranks over
+$KM$ and $KB$, because $K\cap M=\mathbb Q$ as in the proof of
+Lemma~\ref{lem:anti-critical}.
+
+In fact $E(KM)=E(KB)$. For each rational prime $p$ choose one
+of the two fully ramified auxiliary primes different from $p$.
+It splits in $K$ and remains totally ramified in $KM/KB$ at
+every place above it. Inertia acts trivially on the $p$-power
+torsion by good reduction and surjects onto $\Gal(KM/KB)$.
+Hence no new torsion appears. For any point $P$ the differences
+$gP-P$ are torsion by rank equality, and therefore fixed. They
+define a homomorphism from the group of order $h$ to the old
+torsion. This homomorphism vanishes since $E(KM)[\ell]=0$.
+The argument applies as well to $E^d(M)=E^d(B)$ for every $d$.
+
+\subsection{Testing the new factors}
+
+Choose a reflection of $M$ extending $\tau$. Its fixed field
+$R_M$ has odd degree $mh$. On $\Sel_{\ell^\infty}(E^d/M)$ the
+minus eigenspace for this reflection has corank zero. To see this in
+detail, restriction
+\[
+ H^1(B,E^d[\ell^\infty]) \ \simeq\
+ H^1(M,E^d[\ell^\infty])^{\Gal(M/B)}
+\]
+is an isomorphism since there is no $\ell$-torsion over $M$.
+A descended Selmer class has local obstructions killed by $h$ by
+local corestriction. Multiplying by $h$ thus puts it in the
+ordinary Selmer group over $B$. The latter has zero minus part by
+\eqref{eq:indhyp}, \eqref{eq:forward} and the choice of $\ell$.
+Thus the minus part over $M$ is killed by $h$. It is finite by
+cofinite generation, which gives the required \emph{corank} zero.
+In particular this argument permits nonzero finite groups.
+
+Restriction for the quadratic extension $M/R_M$ identifies this
+minus part with $\Sel_{\ell^\infty}(E^{d\eta}/R_M)$.
+Our prime $\ell$ splits completely in $M$ since it splits in $B$
+and the places above it in $F$ split in $W$. The twist $E^{d\eta}$
+is locally isomorphic to $E$ at $\ell$, and the irreducibility
+was checked above. Applying \eqref{eq:backward} now gives
+\begin{equation}\label{eq:next}
+                    L(E^{d\eta}/R_M,1)\ne0\qquad(d\in D).
+\end{equation}
+This restores precisely \eqref{eq:indhyp}.
+
+The nontrivial complex irreducibles of $\Gal(M/\mathbb Q)$
+are $\eta$ and the two-dimensional
+$\rho_\chi=\operatorname{Ind}_{\Gal(M/F)}^{\Gal(M/\mathbb Q)}\chi$
+for nontrivial rotation characters, one per inverse pair.
+This follows by restriction to the rotation group, or by the
+sum of squares of the degrees. Each $\rho_\chi$ has one
+reflection-fixed line and is unchanged under twisting by $\eta$.
+Consequently Artin formalism gives
+\[
+ L(E^{d\eta}/R_M,z)
+    = L(E^{d\eta}/\mathbb Q,z)
+                \prod_{\{\chi,\chi^{-1}\}} L(E^d,\rho_\chi,z).
+\]
+Here and below $L$ denotes the primitive function. Each factor
+in the product is entire, being the standard function of the
+modular base change of $E^d$ to $F$ twisted by the finite order
+Hecke character $\chi$. The base change is cuspidal by the
+non-CM hypothesis. The identity at ramified places follows by
+induction of the local parameters. Thus \eqref{eq:next} certifies
+nonvanishing of every factor in the product, including those of
+mixed order involving both $m$ and $h$.
+
+\subsection{All finite subfields and the infinite extension}
+\label{subsec:infinite}
+
+Repeat this step indefinitely, starting at $F$. At each stage
+we may prescribe the next $n_i\ge1$, take a new prime $\ell_i$
+larger than all previous ones from the allowed set and impose
+any finite list of additional splitting conditions over $F$.
+Write $\mathcal M$ for the union of the dihedral layers.
+Compatible choices of reflections exist by surjectivity on
+reflection cosets. Taking inverse limits gives
+\[
+ \Gal(K\mathcal M/\mathbb Q)=
+ \Gal(K/\mathbb Q)\times
+ \left(\prod_i C_{\ell_i^{n_i}}\rtimes C_2\right)
+\]
+with simultaneous inversion. At each stage a new fully ramified
+auxiliary prime can avoid any fixed finite list. Branch into two
+extensions so that one ramifies there and the other stays
+unramified there. In the latter branch keep the prime among
+the splitting conditions at every future step. Two paths
+separating at that branch give distinct fields. An infinite
+binary tree thus gives continuum many such fields, already for
+fixed $F$ and $K$. By starting with $E(KF)=E(K)$ we have
+$E(K\mathcal M)=E(K)$.
+
+Every finite subfield $H$ of this union lies in some $KM$. Its
+points are exactly $E(H\cap K)$, since coordinates belong to both
+fields. The irreducibles for $KM$ are products of characters from
+$K$ with the dihedral irreducibles just listed. The factors of
+the permutation representation for $H$ are entire, and all have
+nonzero central value except possibly the characters through $K$.
+A character through $K$ occurs with multiplicity one if its
+quadratic field lies in $H$ and zero otherwise, with the trivial
+character always counted once. The same characters occur over
+$H\cap K$. Thus
+\[
+           \ord_{z=1}L(E/H,z)=\ord_{z=1}L(E/(H\cap K),z).
+\]
+This proves the rank assertion under rational rank equality
+for just the $E^d$, $d\in D$. When $D=\{1\}$ the count at the
+first step follows from Lemma~\ref{lem:anti-global}. Every such
+first step can be continued.
+
+\subsection{Finiteness of the relative Tate--Shafarevich groups}
+
+We also prove that restriction from $H\cap K$ to $H$ on $\Sha$
+has finite kernel and cokernel, independently of finiteness over
+$K$. In the rational permutation module for $H$ take the
+orthogonal complement $P$ to the one for $H\cap K$ embedded by
+pullback. Each irreducible of $P$ occurs in a sum of copies of
+\[
+ \bigoplus_{d\in D} d\eta\otimes
+                 \mathbb Q[\Gal(M/\mathbb Q)/\langle\tau\rangle].
+\]
+Here $d$ denotes its quadratic character. Indeed each summand
+has constituents $d\eta$ and $d\rho_\chi$, one per inverse pair.
+Taking sufficiently many copies gives a rational direct summand
+isomorphic to $P$, by semisimplicity and comparison after
+extension to $\mathbb C$. Equivalently the corresponding rational
+space of equivariant maps contains an injection, since its
+complexification does and full rank is an open condition.
+
+Tensor the lattices with $E$ by descent and clear denominators.
+The complement in $\Res_{H/\mathbb Q} E_H$ is then an isogeny
+factor of a power of the product over $d$ of
+$\Res_{R_M/\mathbb Q} E^{d\eta}_{R_M}$. This product has finite
+$\Sha$ by \eqref{eq:next}, \eqref{eq:forward} and Shapiro.
+Isogenies induce maps with finite kernel and cokernel on $\Sha$.
+Indeed a reverse isogeny composes to multiplication by an integer,
+and the kernel and cokernel of that multiplication are finite
+by cofinite generation at each prime dividing the integer.
+The addition isogeny from the old factor and its complement
+restricts on the old factor to the actual pullback. This proves
+the assertion.
+
+For $K=\mathbb Q$ with the starting field chosen above, the
+restriction is even injective. It suffices to treat $M$ itself.
+A kernel class comes from
+$H^1(\Gal(M/\mathbb Q),E(M))=\operatorname{Hom}(C_2,E(\mathbb Q)[2])$.
+Choose an odd prime ramified in $F$, necessarily of good reduction.
+An inertia reflection there would map to a nonzero rational
+two-torsion point for a nonzero homomorphism. Local triviality
+would write that point as $\sigma P-P$ for an inertia element
+$\sigma$ and a point over the completion of $M$. Its reduction
+would be zero, impossible on prime-to-residue-characteristic
+torsion. This also proves injectivity for every intermediate $H$.

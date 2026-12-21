@@ -1,0 +1,84 @@
+\section{The cyclic case and unbounded exponent}\label{sec:cyclic}
+First suppose $\Sha(E/\Q)[p]=0$, so $D=0$
+and $d=r=\rk E(\Q)$. Let $G=C_p$. Put
+$\OO=\Zp[\zeta_p]$, $\pi=\zeta_p-\zeta_p^{-1}$, and use the
+involution sending $\zeta_p$ to $\zeta_p^{-1}$.
+Evaluation at $\zeta_p$ identifies $I_G$ with $\pi\OO$.
+Indeed the kernel of evaluation on $\Lambda_G$ is spanned by
+the full norm, which has nonzero augmentation. The image of
+the augmentation generator generates $\pi\OO$. Consequently
+\[
+      H=\pi^{-1}M(\zeta_p)
+\]
+is a Haar Hermitian $r$ by $r$ matrix over $\OO$. Conversely
+every such $H$ occurs in the model since $\pi^*=-\pi$. The
+augmentation exact sequence gives
+\[
+ 0\longrightarrow\coker_\OO H\longrightarrow
+         \coker_{\Lambda_G} M\longrightarrow\Zp^r
+         \longrightarrow0 .                                   \tag{5.1}
+\]
+In fact the image of the presentation in $I_G^{\oplus r}$
+identifies with $\pi H\OO^r$. The sequence splits additively.
+Almost surely $\det H\ne0$ and the left term is the entire
+torsion. Its Pontryagin dual has the limiting $\Sha$ law.
+
+\begin{proposition}[Elementary divisors]\label{prop:hermitian}
+Start with $h_0=r$. At step $i\ge0$ choose a uniform $h_i$ by
+$h_i$ matrix over $\Fp$, symmetric for even $i$ and alternating
+for odd $i$, conditionally independently given $h_i$. Write
+$h_{i+1}$ for its nullity. Then $h_i$ for $i\ge1$ counts the
+$\OO$-elementary divisors of length at least $i$ in the law
+of the left term of (5.1). In particular every partition of
+length at most $r$ with odd parts of even multiplicity occurs
+with positive probability, and these are all possibilities.
+\end{proposition}
+\begin{proof}
+Reduction of the Haar Hermitian or skew-Hermitian matrix modulo
+$\pi$ is uniform on the indicated space by the two projections
+using $2^{-1}$. Given the reduction, choose a basis lifting a
+complement to its radical followed by the radical. The first
+block is invertible. Eliminate it by congruence. Conditional
+on the other blocks the Schur complement is Haar on the
+matrices of the same symmetry divisible by $\pi$, since the
+bottom block is uniform there and the translation is in that
+space. Dividing by $\pi$ switches symmetry and decreases all
+remaining lengths by one. Iteration proves the counts.
+Alternating ranks are exactly the even possibilities and
+symmetric ranks are unrestricted. Termination holds almost
+surely by nonsingularity over the fraction field.
+\end{proof}
+
+For the underlying abelian group write $e=p-1$ and $m=qe+s$,
+$0\le s<e$. A length $m$ contributes
+\[
+              (\Z/p^{q+1})^s\oplus(\Z/p^q)^{e-s},
+\]
+as follows by taking the lengths of the successive $p$-layers.
+This gives explicit probabilities for every abelian group.
+For example at rank one, $\Sha[p^\infty]$ is distributed as the
+additive group of $\OO/(\pi^{2j})$ with probability
+$(1-p^{-1})p^{-j}$ for each $j\ge0$.
+
+\begin{proof}[Proof of Corollary \ref{cor:fixed}]
+The group in (1.3) requires all $r$ lengths, padded with zeros,
+to equal $k(p-1)$. This is equivalent to $H=p^kH_0$ with $H_0$
+unimodular. The Hermitian lattice has $\Zp$-rank
+$r^2(p-1)/2$. Thus the exact relative density is
+\[
+ \boxed{\displaystyle
+ p^{-kr^2(p-1)/2}
+       \prod_{i=1}^{\lceil r/2\rceil}(1-p^{1-2i}) .}             \tag{5.2}
+\]
+The product is the nonsingularity probability for a uniform
+symmetric matrix over $\Fp$. For a quick count let $s_j$ be
+this probability in size $j$. Pivot at the first diagonal entry
+if nonzero. If it is zero but the rest of that row is nonzero,
+pivot on a nonsingular two by two block after a basis change.
+In either case the remaining symmetric block is uniform. Thus
+$s_j=(1-p^{-1})s_{j-1}+p^{-1}(1-p^{1-j})s_{j-2}$ with
+$s_0=1$, $s_1=1-p^{-1}$, giving the product. Excluding all
+primes in the previously chosen conductors at each step proves
+the disjointness assertion by Section \ref{sec:law}.
+\end{proof}
+

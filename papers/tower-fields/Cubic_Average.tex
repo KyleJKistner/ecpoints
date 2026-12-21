@@ -1,0 +1,284 @@
+\input{style}
+\hypersetup{pdftitle={An average over all cubic extensions}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\avg}{\operatorname{Avg}}
+\newcommand{\ph}{\widehat\phi}
+\newcommand{\mD}{\mathfrak d}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad ARITHMETIC STATISTICS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} An average over all cubic extensions\par}
+\vspace{4pt}
+\noindent{\sffamily\large\color{muted} Selmer groups of degree-two isogenies and bounds for rank growth\par}
+\vspace{9pt}\hrule\vspace{11pt}
+
+Fix a number field $k$ and a degree-two isogeny $\phi:E\to E'$ of elliptic curves over $k$.
+Choose uniformly among \emph{all} cubic extensions $F/k$ up to $k$-isomorphism of relative discriminant norm at most $X$.
+The normal closure and the quadratic resolvent both vary. The base curve may have arbitrary rank.
+
+\paragraph{The counting formula.}
+The new part $R_\phi(F)$ is the kernel of corestriction of the isogeny Selmer group to $k$.
+At a place $v$ of $k$ put
+\[
+ c_v(\phi)=\frac{\#(E'(k_v)/\phi E(k_v))}{\#E(k_v)[\phi]},\qquad
+ 2^{t(F)}=\prod_v\frac{\prod_{w\mid v}c_w(\phi)}{c_v(\phi)}.
+\]
+Only infinity, the places over two and bad reduction can matter. Our proposed first moment on every positive-density stratum $t(F)=t$ is
+\[
+ \boxed{\qquad\lim_{X\to\infty}\avg\# R_\phi(F)=1+2^t.\qquad}
+\]
+It also holds after specifying the cubic completions at any fixed finite list of places, with $t$ fixed. We give a local counting formula for individual Selmer elements. The proof counts quartic fields using Bhargava--Shankar--Wang. It requires no random-matrix hypothesis.
+
+\paragraph{Consequences.}
+Let $g$ be the Mordell--Weil rank increase and $s$ the $2^\infty$-Selmer corank increase. With $m=|t|$, for every integer $j\ge1$,
+\[
+ \limsup\Prob(g\ge m+2j)\le\limsup\Prob(s\ge m+2j)
+       \le \frac{2^{-m}}{2^j-1}.
+\]
+In particular the average rank increase is bounded in the full family. For every elliptic curve over $\Q$ with a rational point of order two, a positive lower proportion of all cubic fields have $s=1$ and $g\le1$. For an infinite twist family we obtain a lower proportion $3/8$ for this event. The rank and corank bounds on each stratum transfer to all $S_3$-Galois sextics ordered by their own discriminants, measuring growth above the quadratic subfield in units of two.
+
+\paragraph{Limitation.}
+The mean in the balanced case $t=0$ permits a one-dimensional group in every field. It gives no positive lower bound for the probability of zero. Corank one permits a genuine new independent point or a divisible contribution to the Tate--Shafarevich group.
+
+\vfill
+\noindent{\footnotesize\color{muted}Prepared with OpenAI Codex for specialist review. These are proposed deductions, with no claim of priority or end-to-end formal verification. No BSD, finiteness of $\Sha$, or Riemann hypothesis is used.}
+\newpage
+\section{The relative group and the theorem}
+For a number field $J$ containing $k$ write $S_\phi(J)=\Sel_\phi(E/J)$.
+Both an order-two kernel and its Cartier dual are constant, identified with $\mu_2$. We use $H^1(J,\mu_2)=J^\times/J^{\times 2}$. Write $S$ for a finite set containing the infinite places, those above two and those of bad reduction. A profile specifies $A_v=F\otimes_k k_v$ up to isomorphism at each $v\in S$.
+
+For any cubic $k_v$-algebra $A$ that is a product of fields, put
+\[
+ V(A)=\ker\big(A^\times/A^{\times2}\xrightarrow{\mathrm N} k_v^\times/k_v^{\times2}\big),\quad
+ h(A)=2^{r(A)-1},
+\]
+where $r(A)$ counts the field factors. Let $W_\phi(A)$ be the intersection of $V(A)$ with the local Kummer image of $E'(A)/\phi E(A)$. The norm and the diagonal map respect Kummer images by functoriality of the connecting map under restriction and corestriction. Their composite is multiplication by three, hence the identity on squareclasses. Thus
+\begin{equation}
+ \frac{\#W_\phi(A)}{h(A)}
+ =\frac{\prod_{B\mid A}c_B(\phi)}{c_v(\phi)}. \label{eq:ratio}
+\end{equation}
+Here $B$ runs over field factors with multiplicity and each kernel has size two. Likewise $S_\phi(F)$ is the direct sum of the image of $S_\phi(k)$ and $R_\phi(F)$. Outside $S$ the local Kummer image is precisely the unramified group by good reduction and the prime-to-residue-characteristic isogeny. The norm on unramified squareclasses is onto by the same diagonal splitting. Its kernel has size $h(A)$.
+
+\begin{theorem}[Local form]\label{thm:main}
+Fix a profile. For each $v\in S$ let $B_v\subseteq W_\phi(A_v)$ be any subset invariant under $\Aut_{k_v}(A_v)$. Then
+\[
+ \lim_{X\to\infty}\avg_F
+ \#\{0\ne z\in R_\phi(F):\loc_v z\in B_v\text{ for every }v\in S\}
+ =\prod_{v\in S}\frac{\# B_v}{h(A_v)}.
+\]
+In particular the limiting mean of $\#R_\phi(F)$ is $1+2^t$ and that of $\#R_{\ph}(F)$ is $1+2^{-t}$.
+\end{theorem}
+
+The averages count each cubic field once. The formula describes the expected number of classes with the given readings. Sampling a field and then a uniform class in that field weights the data differently. With no imposed profile, take the finite mixture with independent local weights proportional to
+\[
+ \frac{|\Disc(A/k_v)|_v}{\#\Aut_{k_v}(A)}
+\]
+at each finite place, omitting the discriminant factor at infinity. This follows from [BSW, Theorem 2]. Equation~\eqref{eq:ratio} gives the unrestricted mean by multiplying the local averages of the ratios and adding one.
+
+\paragraph{A more general use.}
+The proof applies without change to the norm kernel in the group of squareclasses unramified outside $S$, with arbitrary invariant subsets of $V(A_v)$ as tests. No elliptic curve enters that counting statement. The isogeny identifies a particular collection of tests for which the product has an arithmetic interpretation.
+\newpage
+\section{An affine action on four letters}
+
+Let $F/k$ first be non-Galois and $\rho:G_k\twoheadrightarrow S_3$ its action on the embeddings. Define
+\[
+ M=\ker\big(\F_2^3\xrightarrow{\sum}\F_2\big).
+\]
+The permutation module splits into $M$ and the constants by odd degree. Shapiro's lemma identifies $H^1(k,M)$ with the norm kernel of squareclasses over $F$. The same holds over every completion, with any cubic \'etale algebra and the corresponding permutation action. The three nonzero vectors in $M$ are permuted as the three embeddings. The affine group $M\rtimes S_3$ acts faithfully on the four elements of $M$ and equals $S_4$. Its quotient on the three partitions into two pairs is the original $S_3$.
+
+\begin{lemma}[Global correspondence]
+Nonzero classes in $H^1(k,M)$ correspond bijectively to isomorphism classes of $S_4$-quartic fields with cubic resolvent isomorphic to $F$.
+\end{lemma}
+\begin{proof}
+For a cocycle $z$ use the affine action $g:x\mapsto\rho(g)x+z(g)$. Translation conjugacy is precisely passage modulo coboundaries. The image on $\ker\rho$ is an $S_3$-submodule of $M$. If zero, $z$ inflates from $H^1(S_3,M)=0$, by inflation--restriction at the normal $C_3$ of order prime to two with no invariants. Otherwise simplicity forces the entire translation group and hence image $S_4$. Conversely any such quartic action has this form after its resolvent is identified with $F$. There is no remaining ambiguity from automorphisms of a non-Galois cubic field.
+\end{proof}
+
+\begin{lemma}[Local mass]\label{lem:mass}
+For a local cubic algebra $A$ and an automorphism-invariant subset $B\subseteq V(A)$, the sum of $1/\#\Aut(D)$ over quartic \'etale algebras $D$ above $A$ arising from $B$ equals
+\[
+ \frac{1}{\#\Aut(A)}\,\frac{\# B}{h(A)}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a representative $\rho$ of the local action. Classes modulo translations are $V(A)$ by the same argument. Forgetting the labeling of the resolvent quotients by the centralizer of $\rho$ in $S_3$, i.e.\ $\Aut(A)$. The automorphisms of a lift map onto the stabilizer of its class in that centralizer. Indeed, any element fixing the class can be corrected by a translation to commute with the lift. The kernel is translation by $M^{G_{k_v}}$, of size $h(A)$ because the invariant permutation vectors are constant on each field factor and the sum map is split. Summing over orbits proves the formula.
+\end{proof}
+
+This mass calculation includes split algebras, archimedean places, and wild ramification. It explains why simply counting the number of isomorphism classes of local lifts would give an incorrect formula. For example over a split real cubic algebra there are four allowed relative squareclasses before any Kummer condition. One is trivial and the other three lie in a single orbit. The two quartic algebras have masses $1/24$ and $1/8$ respectively, adding to $1/6$.
+\newpage
+\section{Discriminants and the global average}
+
+\subsection{The comparison away from the prescribed places}
+For $v\notin S$ a class is unramified on every factor of $A$ exactly when its restriction in $H^1(I_v,M)$ vanishes. Indeed restrict the split permutation module to inertia and apply Shapiro to each orbit. The stabilizers are conjugates of the inertia groups of the factors. Vanishing for the permutation module is equivalent to vanishing on its relative summand for a relative class.
+
+The affine action of inertia therefore has a fixed point. After translating that point to zero, its action is the cubic one together with one fixed letter. The same translation works on every ramification subgroup, so the Artin conductors of the two permutation representations agree. Thus the discriminant ideals agree away from $S$ by the conductor--discriminant formula.
+
+The resulting local specifications for the quartic count are acceptable in [BSW]. Unramified actions are allowed, and a single transposition has a fixed point, so all the required simply ramified actions at large places are allowed. Conversely the condition used in the sieve is precisely that inertia have a fixed letter. For each local cubic algebra the allowed set has size $h(A)$ before quotienting by automorphisms, by the unramified calculation in Section 1. Lemma~\ref{lem:mass} thus identifies the two local masses, including the discriminant weights, outside $S$.
+
+\subsection{The ratio of the counts}
+Use [BSW, Theorem 4] in degrees three and four, imposing the indicated local conditions. The norm cutoff on the discriminant away from $S$ is $X$ divided by the norm of the prescribed cubic discriminant part at $S$. This cutoff is the same for both counts. No quartic discriminant factor at a place in $S$ enters the ratio. Both global automorphism groups are trivial. The degree-independent residue and numerical constant cancel, and all factors outside $S$ cancel. Those in $S$ are the masses of Lemma~\ref{lem:mass}. This proves the claimed product for non-Galois cubic fields. An empty $B_v$ is immediate. For the dual identity use the isogeny Selmer ratio formula
+\[
+ \frac{\# S_\phi(J)}{\# S_{\ph}(J)}
+   =\frac{\# E(J)[\phi]}{\# E'(J)[\ph]}\prod_{w} c_w(\phi)
+   =\prod_w c_w(\phi),
+\]
+from finite-module global duality and the locally dual Kummer conditions. Dividing the instances for $F$ and $k$ gives $\dim R_\phi-\dim R_{\ph}=t$ field by field.
+
+\subsection{The cyclic contribution}
+There are $O_{k,\eps}(X^{1/2+\eps})$ cyclic cubic extensions. Their conductor norm is at most $\sqrt X$ and each conductor $\mathfrak f$ supports $O_{k,\eps}((\Nm\mathfrak f)^\eps)$ characters by class field theory. There are at most three inertia choices per tame prime, boundedly many above three and at most $\#\cl(k)[3]$ unramified choices. Squareclasses unramified outside the places over $S$ number $O_{k,S}(\#\cl(F)[2])$ by the $S$-unit sequence. The uniform power saving of [BSTTTZ, Theorem 1.1] for degree $3[k:\Q]$ makes their sum $o(X)$, since the absolute discriminant is $O_k(X)$. Every fixed profile has positive linear count. This completes the proof.
+\newpage
+\section{Rank and Selmer corank}
+Write $s_2(E/J)=\corank_{\Z_2}\Sel_{2^\infty}(E/J)$, $s=s_2(E/F)-s_2(E/k)$ and $g=\rk E(F)-\rk E(k)$. Let $a=\dim R_\phi(F)$, $b=\dim R_{\ph}(F)$, $l=\min(a,b)$ and $m=|a-b|$. Dimensions of finite elementary groups here are over $\F_2$.
+
+\begin{proposition}\label{prop:rank}
+We have $0\le g\le s\le m+2l$. If $m=1$ and $l=0$, then $s=1$. For each fixed profile and $j\ge1$,
+\[
+ \limsup_{X\to\infty}\Prob(l\ge j)\le \frac{2^{-m}}{2^j-1},
+ \qquad
+ \limsup_{X\to\infty}\avg s\le m+2^{1-m}.
+\]
+In particular every positive power of $g$ or $s$ has bounded average. Even $\avg 2^{s/2}$ has limit superior at most $2^{m/2}(1+2^{-m})$.
+\end{proposition}
+
+\begin{proof}
+The first comparison uses the Kummer sequence and injectivity of restriction on $2$-primary $\Sha$ by odd degree. No new $2$-torsion occurs over $F$: the other two nonzero geometric points are already rational or conjugate over a quadratic field. Use
+\[
+0\to E(J)[2^\infty]/2 E(J)[2^\infty]\to\Sel_2(E/J)
+ \to \Sel_{2^\infty}(E/J)[2]\to0.
+\]
+The left term has dimension $\dim E(J)[2]$, so the dimension of the relative $2$-Selmer group is the increase in $\dim\Sel_{2^\infty}[2]$, which bounds $s$ by the split restriction map.
+
+The exact sequence for $\ph\phi=[2]$, on taking relative summands, gives
+\[
+ 0\longrightarrow R_\phi(F)\longrightarrow
+    \ker\big(\Sel_2(E/F)\to\Sel_2(E/k)\big)
+    \longrightarrow R_{\ph}(F).
+\]
+Indeed the left correction $E'(F)[\ph]/\phi E(F)[2]$ comes from $k$. Projection to the kernel of corestriction is functorial, using the idempotent $1-\mathrm{res}\,\mathrm{cor}$ on groups killed by two. The same holds with the two curves interchanged. This gives $s\le a+b$. Coranks agree for isogenous curves, since the compositions act by two. If $(a,b)=(1,0)$ the middle term has dimension one. Over each field the dimension of $\Sel_{2^\infty}[2]$ differs from its corank by an even number. Indeed the finite quotient modulo the divisible part is the reduced $2$-primary $\Sha$, with perfect alternating Cassels--Tate pairing for elliptic curves. Thus $s$ is odd and equals one. Use the other curve for $(0,1)$.
+
+Theorem~\ref{thm:main} on the smaller side gives $\avg(2^l-1)\to2^{-m}$. Use $l\le 2^l-1$ for the mean and Markov's inequality for the tail. The exponential bound follows from $2^{s/2}\le2^{m/2}2^l$.
+\end{proof}
+
+\paragraph{The remaining obstruction at balance.}
+When $m=0$ the limiting first moment is two. Exactly
+$\Prob(l=0)=2-\avg 2^l+\avg(2^l-2)_+$.
+For a positive lower density of $l=0$ this method needs positive excess from groups of dimension at least two. The calculation of one marked nonzero class does not supply it.
+\newpage
+
+\section{An event for every rational two-isogeny}
+
+\begin{theorem}\label{thm:odd}
+Let $E/\Q$ have a rational point of order two. Among all cubic fields, ordered by absolute discriminant, the lower proportion with $s=1$ and $g\le1$ is at least
+\[
+ b_2\prod_{\substack{q\mid N_E\\q\text{ odd}}}\frac{q^2+3}{3(q^2+q+1)},\qquad
+ b_2=\begin{cases}3/8 & E\text{ has good reduction at }2,\\
+                   1/14 & \text{otherwise}.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Choose a complex cubic field, so $A_\infty=\mathbb R\times\C$. The relative local exponent is $-1$ since the complex isogeny is onto with kernel of order two. At each odd bad prime require a single field of degree three. There $V(A)=0$: both squareclass groups have dimension two and the norm splits. Hence the local ratio is one.
+
+If $E$ has bad reduction at two, require the unramified cubic there. The squareclass kernel has dimension $[A:\Q_2]-1=2$ by the dyadic squareclass formula. It has no $C_3$-invariants, since averaging over this odd order identifies invariant squareclasses with the base ones. As an $\F_2[C_3]$-module it is irreducible, so its stable Kummer subspace is zero or the whole plane. With $h(A)=1$ the exponent is zero or two.
+
+For good reduction at two use every cubic algebra. The ratio on a finite extension $B/\Q_2$ is $|\alpha|_B^{-1}$ for the scalar on minimal differentials. Indeed the component groups are trivial and the two reductions have the same order. Good reduction preserves minimal differentials under base change. The valuations of the two dual scalars over $\Q_2$ are nonnegative and sum to one, so the relative exponent is zero or two again. Consequently $|t|=1$ throughout the selected family. Apply Proposition~\ref{prop:rank} with $j=1$.
+
+The complex share is $3/4$. At an odd prime $q$ the mass for a single cubic field is $1/3+q^{-2}$ out of $1+q^{-1}+q^{-2}$, by the unramified mass and the totally ramified mass formula, including $q=3$. At two the unramified cubic share is $(1/3)/(1+1/2+1/4)=4/21$. Multiply the independent shares by $1/2$.
+\end{proof}
+
+\paragraph{A simultaneous version.}
+In the unramified inert dyadic profile above, removing the relative Kummer condition at two on one side and imposing zero on the other leaves the same pair of spaces for every curve with the indicated restrictions at its bad primes. More explicitly at two the two images are mutual annihilators under the perfect relative Tate pairing, so one is zero and the other is all of $V(A)$. At the real place $V(A)=0$. At every other place the condition is unramified or $V(A)=0$. Thus imposing the listed prime conditions for the union of bad primes gives the $1/14$ bound with that union for simultaneous $s=1$ for any fixed finite list of such curves.
+\newpage
+\section{An infinite family with a uniform bound}
+
+Consider a fixed squarefree $d\equiv1\bmod 4$, positive for the moment. Twist
+\[
+ E:\ y^2+xy=x^3+16x^2+65x,\qquad T=(0,0)
+\]
+by $d$ and use the isogeny with kernel generated by $T$. Write $E_d$ for the resulting curve.
+For every complex cubic field $t=-1$, and for every totally real cubic field $t=-2$. In particular
+\[
+\begin{array}{lccc}
+\toprule
+\text{Family}&\lim\avg\#R_\phi&\lim\avg\#R_{\ph}&\limsup\avg g\\
+\midrule
+\text{Complex}&3/2&3&2\\
+\text{Totally real}&5/4&5&5/2\\
+\text{All cubic fields}&23/16&7/2&17/8\\
+\bottomrule
+\end{array}
+\]
+There is a lower proportion $3/8$ of all cubic fields with $s=1$ and a disjoint lower proportion $3/16$ in the totally real family, measured among all cubic fields, with $s\le2$. Thus at least $9/16$ in lower proportion have $g\le2$.
+
+\subsection{Checking the local ratios}
+Complete the square and write the twist in the form $y^2=x^3+a x^2+b x$. For the two curves the coefficients are
+\[
+ (a,b)=(65d/4,65d^2),\qquad
+ (a',b')=(-65d/2,65d^2/16).
+\]
+These follow from $a'=-2a$, $b'=a^2-4b$. Both discriminants are $65^3d^6$, the $j$-invariants are $17^3$ and $257^3$, and both $2$-division fields are $\Q(\sqrt{65})$.
+
+At two the original integral model has odd discriminant and the kernel is \'etale since $T$ specializes away from infinity. The twist is unramified there. Good reduction and the \'etale kernel persist over every extension, giving ratio one. At any odd finite place of any number field the two curves have potentially good reduction. Good reduction gives ratio one. Otherwise both have additive reduction and the $2$-primary subgroups of local points have order at most four by the component group bound and unique $2$-divisibility on the identity subgroup. If $65$ is a square, full $2$-torsion forces order four on both. Otherwise neither distinguished point has a half, since the duplication formula $x(2P)=(x(P)^2-b)^2/(4y(P)^2)$ would force $b$ to be a square, and likewise for $b'$. Both groups have order two. The local ratio is one in either case, since the kernel and cokernel are computed on the finite $2$-primary parts.
+
+Both real curves have two components. The root zero is largest on the source for $d>0$, so $T$ lies in the identity component. The map surjects on that component and induces an isomorphism on component groups. Thus $c_{\mathbb R}=1/2$, and $c_{\C}=1/2$. The asserted values of $t$ follow. For $d<0$ the root is smallest instead and $c_{\mathbb R}=1$, changing the real cubic exponent to zero while preserving the complex result.
+\newpage
+\section{All \texorpdfstring{$S_3$}{S3} normal closures in their own discriminant order}
+
+Let $M/k$ range over all $S_3$-Galois extensions. Let $K$ be its quadratic field and $F$ any cubic subfield. Count $M$ once, by $\Nm\mD_{M/k}\le X$. The cubic subfields are conjugate and determine $M$ up to isomorphism. We do not fix $K$. The rank and corank increments above $K$ are $2g$ and $2s$ respectively. Indeed, on rationalized points and on the rational dual of the $2^\infty$-Selmer group, taking subgroup invariants computes the ranks over the corresponding fixed field. For Selmer this follows by restriction and corestriction, whose composition upstairs is the subgroup norm. Each standard constituent contributes two above $K$ and one above $k$ in $F$. Trivial and sign constituents contribute zero to these differences.
+
+\begin{theorem}\label{thm:gal}
+For a fixed cubic profile as in Section 1, Proposition~\ref{prop:rank}'s probability bounds and the bound $\limsup\avg s\le m+2^{1-m}$ hold in this ordering. For each $0<\eta<1/6$ the averages of $2^{\eta s}$ are bounded. The proportions $3/8$ and $3/16$ in Section 6 carry over for the respective events on $s$. We do not assert the exact first moment of $\#R_\phi$ in this ordering.
+\end{theorem}
+
+\begin{proof}
+Enlarge the profile to include all places over three. Put $f$ equal to the squarefree ideal supported on the places outside $S$ totally ramified in $F$, and $Y=X^{1/3}$. At tame places with inertia a transposition the exponents in the cubic and regular representations are $1,3$. For inertia of order three they are $2,4$. The local closure at each place of $S$ is determined by the local cubic action. Thus for some fixed $C>0$ the cutoff is exactly
+\[
+ \Nm\mD_{F/k}\le C Y(\Nm f)^{2/3}.
+\]
+For a fixed $f$ the requirement of no other total ramification outside $S$ is acceptable in [BSW]. In the quartic count pull it back through the cubic resolvent, keeping the inertia fixed-point condition. All simply ramified and unramified quartic actions outside $S$ and $f$ are still allowed. The local factors cancel there and at the places of $f$ by Section 3. Thus the original moment formula and all its consequences hold for each fixed $f$. The field count is asymptotic to a positive constant times $Y$ for each such profile and $f$.
+
+The uniform count of noncyclic cubic fields totally ramified at the places of a squarefree ideal $f$, of discriminant norm at most $Z$, is $O_{k,\eps}(Z/(\Nm f)^{2-\eps})$ [DW, Proposition 6.2, as stated in W, Theorem 4.1]. Thus the number in the dyadic range $U\le\Nm f<2U$ is $O(YU^{-1/3+\eps})$. Summing proves tightness of $f$ and transfers each probability bound.
+\par The proof of the moment assertion and the normalization of signatures continues on the next page.
+\newpage
+\subsection{Control of unbounded quantities}
+For clarity, the same dyadic range has sum of $2^l$ at most $O(YU^{2/3})$, by the unconditioned cubic first moment up to $C Y(2U)^{2/3}$, since $2^l\le \#R_\phi$. For $0<\theta<1/3$ H\"older's inequality bounds the sum of $2^{\theta l}$ by
+\[
+ O\left(YU^{(-1/3+\eps)(1-\theta)+(2/3)\theta}\right).
+\]
+The exponent is negative for sufficiently small $\eps$. Summing gives a bounded exponential moment of $s\le m+2l$ with $\eta=\theta/2$ and uniform integrability of $s$. The contribution of large $f$ to the average of $s$ therefore vanishes uniformly. Truncation proves the mean bound in Theorem~\ref{thm:gal}.
+
+The discriminant correction at the places of $S$ depends only on the finite part of the profile. For each fixed $f$ and fixed finite data the ratio of complex to totally real cubic fields over $\Q$ is still $3:1$ by [BSW]. Summation gives the same ratio for the cubic subfields in this ordering. This proves the remaining numerical assertion. In particular in the family of Section 6, the $2^\infty$-Selmer corank above the quadratic field rises by exactly two in lower proportion at least $3/8$, and the rank gain on those fields is at most two. \end{proof}
+
+\section{What this method leaves open}
+
+\paragraph{Points.}
+A relative corank of zero gives equality of ranks. Among cubic extensions all but finitely many rank-stable extensions of a fixed base preserve all points. Indeed $3P-\Tr_{F/k}P$ is torsion in the cubic case. There are finitely many possible torsion values by bounded degree and Northcott. Modulo $E(k)$ one can also restrict the trace to finitely many representatives modulo $3E(k)$. Finiteness of the fibres of $[3]$ now gives finitely many possible representatives, and any non-base representative generates its cubic field. The difficulty lies in proving the frequency of corank zero.
+
+\paragraph{The next counting problem.}
+For a balanced profile write $Z=\#R_\phi(F)-1$. To force positive lower density of trivial groups it would suffice to prove a positive lower bound for $\avg(Z-1)_+$. With $M$ again the module of Section 2, counting ordered pairs of distinct nonzero classes introduces the group $(M\oplus M)\rtimes S_3$ of order $96$, instead of $S_4$. Indeed the restriction to the kernel of the cubic action is a submodule of $M^2$. A proper one is annihilated by a nonzero equivariant map to $M$ since $\End_{S_3}M=\F_2$. This would give a nontrivial linear dependence as in Section 2. A positive second moment of $Z$ alone need not control rare large values. An upper-tail estimate or a truncated count would also be required.
+
+\paragraph{Curves without a rational two-isogeny.}
+The relative module for ordinary $2$-descent is $E[2]\otimes M$. Without a rational line there is no reduction by the present argument to one copy of $M$. A theorem about all elliptic curves over the original base remains open here.
+\newpage
+\section*{Sources and verification}
+
+\noindent\textbf{Field counts.}
+\begin{itemize}[leftmargin=4.7em]
+\item[{\bfseries BSW}] M. Bhargava, A. Shankar and X. Wang,
+\emph{Geometry-of-numbers methods over global fields I: Prehomogeneous vector spaces},
+\link{https://arxiv.org/pdf/1512.03035}{arXiv:1512.03035}, Theorems 2 and 4. We need the version using the discriminant away from a finite set. The hypotheses of acceptability are checked in Sections 3 and 7.
+\item[{\bfseries BV}] M. Bhargava and I. Varma, \emph{On the mean number of $2$-torsion elements in the class groups, narrow class groups, and ideal groups of cubic orders and fields}, \link{https://arxiv.org/abs/1402.5738}{arXiv:1402.5738}. See also Z. Klagsbrun, \link{https://arxiv.org/abs/1701.02838}{arXiv:1701.02838}, on local restrictions and quotients of class groups.
+\item[{\bfseries BSTTTZ}] M. Bhargava, A. Shankar, T. Taniguchi, F. Thorne, J. Tsimerman and Y. Zhao, \emph{Bounds on $2$-torsion in class groups of number fields and integral points on elliptic curves}, \link{https://arxiv.org/pdf/1701.02458}{arXiv:1701.02458}, Theorem 1.1.
+\item[{\bfseries DW}] B. Datskovsky and D. Wright, \emph{Density of discriminants of cubic extensions}, J. reine angew. Math. 386 (1988), 116--138. For the precise uniform estimate used here see J. Wang [W], \link{https://arxiv.org/pdf/1705.00044}{arXiv:1705.00044}, Theorem 4.1.
+\item[{\bfseries B}] M. Bhargava, \emph{Mass formulae for extensions of local fields, and conjectures on the density of number field discriminants}, IMRN (2007), \link{https://doi.org/10.1093/imrn/rnm052}{rnm052}. We use the degree-three masses.
+\end{itemize}
+\noindent\textbf{Arithmetic and comparison.}
+The global ratio is the Greenberg--Wiles formula for the kernel of an isogeny with its local Kummer conditions. See R. Paterson, \emph{The failure of Galois descent for $p$-Selmer groups of elliptic curves}, Theorem 4.2, for the finite-module comparison, or use Poitou--Tate duality. Local input includes the isogeny formula on minimal differentials and Tate's algorithm. The evenness used here follows from the Cassels--Tate pairing on an elliptic curve modulo its maximal divisible subgroup.
+
+The shape of the answer has a precedent in M. Bhargava, Z. Klagsbrun, R. J. Lemke Oliver and A. Shnidman, \link{https://arxiv.org/abs/1709.09790}{arXiv:1709.09790}, Theorem 2.1, for degree-three isogenies and quadratic twisting. The varying object here is a cubic field. The local counting method is a specialization of the classical correspondence with quartic fields. The new application proposed here is to norm kernels of isogeny Selmer groups with their actual local tests.
+
+\paragraph{Review priorities.}
+Check the mass with automorphisms at split and wild places, the omission of $S$ from the discriminant, and uniform integrability in the Galois ordering. The companion calculation checks finite permutation identities and numerical constants only. Neither the older abelian manuscript nor the positive-proportion construction with a three-isogeny is an input to this paper.
+\end{document}

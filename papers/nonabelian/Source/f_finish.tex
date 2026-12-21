@@ -1,0 +1,117 @@
+\section{From homogeneous coefficients to point stability}
+We include the probabilistic step because the availability of
+a single symmetric digit at arbitrarily high precision would
+not by itself justify a limit.
+
+\subsection{A translation law for every odd digit}
+Fix a bound $m\le M_1$ and the precision $n_0$.
+Let $\mathcal M_j=\pi\Mat_m(\OO/\pi^{j+1})$ for odd
+$1\le j<n_0$. We can choose one model and sampling experiment
+whose prefix laws on these groups are simultaneously arbitrarily
+close to their convolutions with the uniform laws on
+$\pi^j\Sym_m(\Fp)$, for all sufficiently large $Y$. Use
+subprobabilities for each bounded $m$, so no lower bound for the
+probability of a given dimension is needed.
+
+Indeed for any additive character $\chi$ of $\mathcal M_j$
+nontrivial on this translation subgroup, choose a symmetric
+$H$ with $\chi((\zeta-1)^j H)\ne1$. Take a rectangular array of
+$j$ rows and $l$ columns of pairs. Prescribe \eqref{eq:fhom}
+with $H$ on each complete column and zero on other $j$-sets.
+Allow $r$ trials for each position, allocating disjoint slots
+using just interval order and labels. Use separate arrays for
+the finitely many characters and dimensions. There are enough
+silent positions with high probability. Reveal the baseline,
+then the alternatives successively. On the high probability
+independence event of Proposition~\ref{prop:tight} within the
+dimension cutoff, each attempt on retained histories has success
+probability bounded below by a constant $c>0$ independent of $r$.
+Indeed the testing field records only earlier successes in that
+array, with all other silent slots omitted. Previous failures
+may thus be ignored. The total failure cost per array is at most
+$jl(1-c)^r+o(1)$, including stopping at exceptional histories.
+
+Take the common model for \emph{all} pairs, even failed trials,
+before choosing independent fair bits on all of them. This
+preserves the field law regardless of search success. Each
+successful prescription holds in that model after the indicated
+specialization, by the comparison for terms killed by the
+maximal ideal. Condition on the pairs and the bits outside a
+successful array. Take two copies of the bits in each row
+and form the alternating difference across rows. Expansion
+in group elements in $\Lambda$ gives
+\[
+ \Delta_{\rm rows}\Phi_e\equiv(\zeta-1)^jH
+       \sum_{b=1}^l\prod_{i=1}^j(e^0_{ib}-e^1_{ib})
+              \pmod{\pi^{j+1}} .
+\]
+Each row contributes at least one power of $\zeta-1$, with
+leading coefficient the linear combination of the bit
+differences by the group exponents. The products of exponents
+using distinct rows are exactly the square-free coefficients
+of \eqref{eq:fhom}. Outside factors reduce to one.
+Repeated Cauchy--Schwarz on row averages bounds
+\[
+ |\E_e\chi(\Phi_e)|^{2^j}
+ \le \left(1-2^{-j}(1-\Re\chi((\zeta-1)^jH))\right)^l .
+\]
+Indeed each column product vanishes with probability $1-2^{-j}$
+and is equally likely to have either sign otherwise.
+Choose $l$ large, then $r$ large and then $Y$ large.
+Finite Fourier inversion gives the claim.
+
+\subsection{Eliminating all free factors}
+For exact prefix invariance put the prefix modulo $\pi^j$
+in Smith form by invertible operations depending only on that
+prefix. If any directions remain unpivoted, their bottom block
+is zero modulo $\pi^j$. At the next digit eliminating the old
+pivots affects this block only modulo $\pi^{2j-(j-1)}$ since
+both off-diagonal blocks are zero modulo $\pi^j$. The old block
+retains its valuations by factoring its diagonal on the left.
+Choose one nonzero remaining left and one nonzero remaining right
+direction modulo $\pi$. A linear form nonzero on both exists
+since two proper hyperplanes cannot cover the whole space.
+Its square is a symmetric translation nonzero on the pair.
+Thus, conditional on this prefix, the chance of no new pivot
+is at most $1/p$ at every odd digit while a direction remains.
+Summing expected drops over $N$ odd digits bounds the probability
+of a factor surviving through all of them by
+$M_1/(N(1-1/p))$. The same holds in the upper limit for the
+actual truncated laws. Indeed on the finite matrix set take a
+subsequence attaining the upper limit and experiments of accuracy
+tending to zero, then pass to an exactly invariant subsequential
+limit. Elementary divisors always have the correct marginal.
+First taking $M_1$ large by tightness, then $N$ large at a
+sufficient fixed precision, proves that the maximal length is
+tight, counting a free factor as infinite. In particular the
+probability of positive $\OO$-rank tends to zero.
+
+\subsection{All subfields and integral points}
+Repeat for all nonzero functionals $a$ on $A$, a fixed finite
+set. By Shapiro and the rational decomposition of the regular
+representation of $C_p$, the $\Zp$-corank contribution of
+$Y_\kappa$ is $s(F^{\ker a})-s(K)$. Indeed the rational twist
+lattice is the augmentation summand of the restriction of
+scalars from that degree-$p$ field over $K$. Taking the opposite
+character gives the same rational summand. Every nontrivial
+character of $A$ factors through such a quotient. On rational
+Selmer modules fixed spaces compute the groups downstairs
+by restriction and corestriction. Thus $s(F)=s(K)$ with
+probability tending to one. The rational Kummer inclusion
+then gives rank stability as well.
+
+For fixed $K$ the torsion points of degree over $\Q$ at most
+$\ell P$ form a finite set by Northcott. A new one in $F$
+would give an intermediate degree-$p$ field over $K$ in one
+of finitely many fixed extensions. But each such field ramifies
+above every $q\mid n$ at some place, since the translates
+of its inertia mark span $A$. As the support size tends to
+infinity in probability this has vanishing probability. For
+any $P'\in E(F)$, once rank and torsion stabilize the differences
+$\sigma P'-P'$ form a homomorphism $A\to E(K)_{\rm tors}$.
+It vanishes since $E(K)[p]=0$. This proves integral equality.
+Now $L\cap K=\Q$ gives $E(L)=E(\Q)$, and taking $\Delta$-fixed
+vectors on the rational Selmer module gives $s(L)=s(\Q)$.
+The summable bound in Section~\ref{sec:transfer} completes
+the passage to both full families.
+\clearpage

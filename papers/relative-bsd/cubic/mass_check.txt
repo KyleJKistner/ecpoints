@@ -1,0 +1,6 @@
+60786 fundamental discriminants
+scaled total W [0.172138442, 0.172328892]
+scaled bias numerator J [0.001205764, 0.001210987]
+rank growth [0.503498439, 0.503517479]
+selected simple-zero contribution [0.083050528, 0.083326354]
+selected exact-rank coverage [0.579533050, 0.579827915]

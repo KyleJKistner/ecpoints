@@ -1,0 +1,212 @@
+\section{The multiquadratic law}
+\label{sec:multi}
+Fix $G=\F_2^r$ with $r\ge1$, put $n=2^r$ and $d=n-1$,
+and let $E/\Q$ have conductor $N$ and full mod-two image.
+We give each $G$-extension $F/\Q$ of conductor at most $X$
+equal weight. A marking identifies $\Gal(F/\Q)$ with $G$.
+For $\lambda\in G^\vee=\Hom(G,\F_2)$ let $\chi_\lambda$
+be the quadratic character induced by $(-1)^\lambda$.
+Write $W(A)$ for the global root number of $A/\Q$, and
+use the notation $\selt(A/J)$ for the corank of its
+$2^\infty$-Selmer group over $J$. Put
+\[
+        B(F)=\#\{\lambda\ne0:W(E^{\chi_\lambda})=-1\}.
+\]
+This count does not depend on the marking.
+
+\begin{theorem}\label{thm:multi}
+With probability tending to one, simultaneously for all
+$\lambda\ne0$,
+\[
+   \selt(E^{\chi_\lambda}/\Q)
+       =\frac{1-W(E^{\chi_\lambda})}{2}.
+\]
+Consequently on this event
+\[
+  \selt(E/F)-\selt(E/\Q)=B(F),\qquad
+  0\le\rk E(F)-\rk E(\Q)\le B(F).
+\]
+The same conclusions hold on every intermediate field using
+the characters factoring through its Galois group. Outside an
+additional event of probability $o(1)$, $B(F)=0$ implies
+$E(F)=E(\Q)$. If Mordell--Weil rank has the root-number parity
+for the twists in question, the rank increment equals $B(F)$
+on the displayed event. Finiteness of their $2$-primary
+Tate--Shafarevich groups also suffices.
+\end{theorem}
+
+\begin{proof}
+Set $P=\{p:p\mid 2N\}$ and $S=P\cup\{\infty\}$.
+By Kronecker--Weber we can first count continuous homomorphisms
+$\widehat{\Z}^{\,\times}\to G$, and then impose surjectivity.
+At $p\in P$ prescribe maps $a_p:\Z_p^\times\to G$.
+The tuple $a=(a_p)_{p\in P}$ has conductor
+$c_a=\prod_{p\in P}p^{f_p(a_p)}$, where $f_p$ is the least
+conductor exponent, zero for a trivial map. Only finitely many
+tuples occur, since the odd-prime maps factor modulo $p$ and
+the map at two factors modulo eight. At each $q\notin P$ the
+choice is a label $v_q\in G$, the image of the nontrivial
+element in the quotient by squares. Put $m=\prod_{v_q\ne0}q$
+over these primes. The conductor is $c_a m$, with
+$d^{\omega(m)}$ choices over each squarefree $m$ prime to $P$.
+Hence the number for fixed $a$ is asymptotic to
+$C(X/c_a)(\log X)^{d-1}$ by the weighted counting estimate
+above, with $C>0$ independent of $a$.
+
+Nonsurjections land in one of finitely many proper subgroups.
+For each nontrivial such subgroup the exponent $d-1$ decreases,
+and the trivial subgroup contributes at most one map. Thus
+surjections have full limiting proportion, even with $a$
+fixed. Every field has $|\GL_r(\F_2)|$ markings. This justifies
+passing from all maps to equally weighted fields with a
+uniform random marking. A condition on $a$ that depends on
+the marking is always interpreted in this latter space.
+
+Fix $\lambda\ne0$. Let $h$ be the product of those primes of
+$m$ for which $\lambda(v_q)=1$, and let $b=m/h$.
+The numbers of available labels are respectively
+$z=n/2$ and $t=n/2-1$. The character $\chi_\lambda$
+is determined by $h$ and $a$. For each $q\mid h$ its factor
+is the Legendre character of conductor $q$. Thus the weighted
+exception count of $h\le H$ with corank greater than one is
+$B_z(H)=o(H(\log H)^{z-1})$ by Theorem~\ref{thm:weighted}.
+Dropping the coprimality between $h$ and $b$, the total number
+of exceptional maps with the fixed data is at most
+\[
+   \sum_{\substack{b\le X/c_a\\(b,\prod_{p\in P}p)=1}}
+      \mu^2(b)t^{\omega(b)}B_z(X/(c_a b)).
+\]
+When $t=0$ only $b=1$ contributes. Otherwise
+$\sum_{b\le X}\mu^2(b)t^{\omega(b)}/b\ll(\log X)^t$.
+For $X/(c_a b)\ge H_0$ the sum is therefore
+$\ll\epsilon X(\log X)^{z+t-1}$ once $H_0$ is large
+enough. For arguments below $H_0$ the cost is
+$O_{H_0}(X(\log X)^{t-1})$. Since $z+t=d$, the total is
+negligible. Take the finite union over $\lambda$ and $a$.
+
+For each rational elliptic curve $A$ the parity theorem of
+T.~and V.~Dokchitser
+(\href{https://annals.math.princeton.edu/2010/172-1/p11}{Annals of
+Mathematics 172 (2010), Theorem 1.4}) gives
+$(-1)^{\selt(A/\Q)}=W(A)$. Thus corank at most one gives
+the stated value. The rational character decomposition gives
+a $\Q$-isogeny
+\[
+       \Res_{F/\Q}E_F\ \sim_\Q\
+       \prod_{\lambda\in G^\vee}E^{\chi_\lambda}.
+\]
+Indeed the character table is invertible over $\Q$ and
+identifies the regular representation with the sum of all the
+sign representations. Restriction of scalars identifies the
+Selmer groups by Shapiro and local Kummer compatibility.
+Isogeny preserves corank, including for isogenies of even
+degree, by composing in both directions to get multiplication
+by a nonzero integer. The same decomposition computes rank.
+Each twist has rank bounded by its Selmer corank, with equality
+in the asserted cases. Passing to a quotient of $G$ keeps
+exactly the characters trivial on the corresponding subgroup.
+
+Finally, torsion of bounded degree on $E$ is finite by
+Northcott's theorem and the bounded difference of canonical
+and naive heights. Any new torsion point in such a field
+generates a nontrivial multiquadratic subextension, hence gives
+one of finitely many fixed quadratic subfields. For any fixed
+quadratic character and fixed $\lambda\ne0$, requiring
+$\chi_\lambda$ to equal it fixes $h$. The same count over $b$
+is $O(X(\log X)^{t-1})$ for $t>0$, and $O(1)$ otherwise.
+Thus torsion is unchanged with probability tending to one.
+If rank is unchanged as well, $gP'-P'$ is rational torsion for
+every $P'\in E(F)$ and $g\in G$. It is a homomorphism in $g$
+and must vanish since $E(\Q)[2]=0$.
+\end{proof}
+
+\subsection{A finite description of the limiting distribution}
+Extend $a$ trivially at primes outside $P$, and write
+$A_\lambda$ for the twist of $E$ by the projection $(-1)^{\lambda\circ a}$.
+Let $N_\lambda$ be its conductor, supported on $P$.
+Use the following finite experiment.
+\begin{enumerate}
+\item Draw $a$ with probability $c_a^{-1}/\sum_{a'}c_{a'}^{-1}$.
+\item Independently draw uniform elements $g_j$ of $G$, one for
+each $j\in\{-1\}\cup P$.
+\item For all $\lambda\ne0$ form
+\[
+   w_\lambda=W(A_\lambda)\,(-1)^{
+      \lambda\left(g_{-1}+\sum_{p\in P}
+                 \ord_p(N_\lambda)g_p\right)} .
+\]
+Set $B=\#\{\lambda\ne0:w_\lambda=-1\}$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:multilaw}
+The joint signs and $a$ for uniformly marked fields converge
+in total variation to this experiment. Thus the corank increment
+has limiting law $B$, also conditionally on any fixed $a$.
+In this experiment, conditional on $a$, the mean and variance
+of $B$ are $d/2$ and $d/4$, and $\Prob(B=0\mid a)\le 1/n$.
+\end{proposition}
+
+\begin{proof}
+For a homomorphism with labels $v_q$ define
+\[
+        g_j=\sum_{\substack{q\notin P,\ v_q\ne0\\
+                         (\frac{j}{q})=-1}}v_q.
+\]
+The remaining part of $\chi_\lambda$ has conductor $h$ prime
+to $N_\lambda$. The coprime quadratic twist formula multiplies
+$W(A_\lambda)$ by that character evaluated at $-N_\lambda$
+(see Cowland Kellock--Dokchitser,
+\href{https://arxiv.org/pdf/2303.07883}{Theorem 2.15}).
+This gives the displayed signs exactly.
+
+Fix $a$. A Fourier test on the tuple of $g_j$ is specified by
+$\ell_j\in G^\vee$. For $v\ne0$ write
+$\eta_v(q)=\prod_j(\frac{j}{q})^{\ell_j(v)}$, a Dirichlet
+character outside $P$. If the test is nontrivial, at least one
+$\eta_v$ is nonprincipal because $-1$ and the distinct positive
+primes in $P$ are independent rational squareclasses.
+The sum of the test up to $X/c_a$ is the coefficient sum of
+\[
+    \prod_{q\notin P}
+        \left(1+\sum_{v\ne0}\eta_v(q)q^{-s}\right)
+       =D(s)\prod_{v\ne0}L^P(s,\eta_v),
+\]
+where the Euler factors at $P$ are omitted. The correction
+$D(s)$ has absolutely summable Dirichlet coefficients weighted
+by $m^{-\sigma}$ for every $\sigma>1/2$, by cancellation of
+the first-order terms. A nonprincipal factor has bounded
+partial sums. For $d\ge2$, summing that factor first and
+bounding the other $d-1$ character factors absolutely gives
+$O(X(1+\log X)^{d-2})$ by the elementary divisor bound for
+the sum of the $(d-1)$-fold divisor function. Convolving with
+$D$ preserves this estimate. For $d=1$ the result is $o(X)$
+by absolute convergence of the correction at one and dominated
+convergence. All nontrivial Fourier averages therefore tend
+to zero. The count in Theorem~\ref{thm:multi} gives the
+probabilities of $a$ and permits removal of nonsurjections.
+
+Even after fixing all $g_p$ for positive $p$, each sign is a
+fair bit from $g_{-1}$ and any two are independent since
+distinct nonzero linear forms over $\F_2$ are independent.
+This proves the two moments of $B$. The requirement that
+every sign be positive prescribes all values of linear forms
+on $g_{-1}$, hence at most one element of $G$.
+\end{proof}
+
+\subsection{Conductors coprime to $2N$}
+Here $a=0$, a condition of positive limiting probability.
+The signs are $W(E)(-1)^{\lambda(g)}$ for a single uniform
+$g=g_{-1}+\sum_{p\in P}\ord_p(N)g_p$. Counting linear forms gives
+\[
+\begin{array}{c|cc}
+ &g=0\quad(1/n)&g\ne0\quad(1-1/n)\\ \hline
+ W(E)=+1 & B=0 & B=n/2\\
+ W(E)=-1 & B=n-1 & B=n/2-1
+\end{array}
+\]
+For example, when $r=2$ and $W(E)=+1$, the limiting Selmer
+corank increment is zero in one quarter of this family and
+two in three quarters. If $r\ge2$ and $W(E)=-1$ it is always
+positive in the limiting law. These are assertions about
+corank. The rank conclusions have the qualifications in
+Theorem~\ref{thm:multi}.

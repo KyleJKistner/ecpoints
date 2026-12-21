@@ -1,0 +1,162 @@
+\subsection{Entireness}
+
+For $J\subseteq\{1,\ldots,k\}$, Artin formalism gives
+\begin{equation}\label{eq:affine-L}
+      L(E^d/U_J,s)=\prod_{I\subseteq J}L(E^d,\rho_I,s).
+\end{equation}
+The equality includes the primitive local polynomials at every
+ramified prime by the tensor identity for induction. To see that
+each factor is entire, let $M_I$ be the compositum of the $M_i$
+with $i\in I$. By Lemma~\ref{lem:affinedecomp} and its proof,
+$\rho_I$ is induced from a character of $\prod_{i\in I} V_i$,
+where $V_i$ is the normal subgroup of order nine. The corresponding
+fixed field in $M_I$ is totally real, Galois over $\mathbb Q$
+with group a product of quaternion groups. By cyclic base change
+for $\mathrm{GL}_2$ (Langlands, \emph{Base Change for
+$\mathrm{GL}(2)$}, Annals of Math.\ Studies 96), successively
+along quadratic steps, $E^d$ is modular over this field with a
+cuspidal representation. Indeed loss of cuspidality in a quadratic
+step would require induction from a character of that step. At
+a real place the local induction from the two real places above
+it would have reducible parameter, which the weight-two discrete
+series does not. Twisting the base change by the finite order
+Hecke character gives an entire standard $L$-function. Compatibility
+of base change with the local parameters gives precisely the
+primitive factors in \eqref{eq:affine-L}. For $I=\varnothing$
+use modularity over $\mathbb Q$.
+
+For the test below we also need modularity over $U$ itself.
+For any elliptic curve $A/\mathbb Q$ take its polarized
+$\ell$-adic representation on $H^1_{\mathrm{\acute et}}(A_{\overline{\mathbb Q}},
+\overline{\mathbb Q}_\ell)$, with multiplier the inverse cyclotomic
+character. Its restriction to $M$ is irreducible by Faltings's
+semisimplicity and endomorphism theorems. Indeed
+$\operatorname{End}_M(A)=\mathbb Z$, even in the CM case, since
+$M$ is totally real and complex conjugation acts nontrivially on
+the imaginary quadratic endomorphism algebra. Both $M/\mathbb Q$
+and $M/U$ are solvable Galois extensions. Starting from modularity
+over $\mathbb Q$, apply
+\href{https://doi.org/10.4007/annals.2014.179.2.3}{Barnet-Lamb--Gee--Geraghty--Taylor,
+\emph{Potential automorphy and change of weight}}, Lemma~2.2.2,
+first up to $M$ and then down to $U$. The Hodge--Tate weights
+and determinant give parallel weight two and trivial central
+character. Theorem~2.1.1 there identifies local parameters away
+from $\ell$. Varying $\ell$ gives the same form by strong
+multiplicity one, since its good Euler factors are those of $A$.
+Thus all primitive factors agree.
+
+\subsection{A test over the degree-$9^k$ field}
+
+\begin{lemma}\label{lem:affine-wan}
+Let $A/\mathbb Q$ be an elliptic curve. If $r(A/U)=0$ and its
+Tate--Shafarevich group over $U$ is finite, then $L(A/U,1)\ne0$.
+\end{lemma}
+\begin{proof}
+Take a sufficiently large good rational prime $p>5$ splitting
+completely in $M\mathbb Q(A[5])$ and also in the CM field when
+applicable. Chebotarev permits this. The trace of Frobenius on $A$
+is $2$ modulo five, so is nonzero, and Hasse's bound shows it is
+prime to $p$. This gives ordinary reduction at every prime of $U$
+above $p$. The residual representation on $A[p]$ over $U$ is
+absolutely irreducible. In the non-CM case Serre's open image
+theorem over the fixed field $U$ gives full mod-$p$ image for
+all sufficiently large $p$, leaving only finitely many exclusions
+from the splitting condition. In the CM case let $D$ be the CM
+field and omit primes dividing the index of the endomorphism order. Over
+$UD$ the two CM eigenlines have distinct inertia characters at
+$p$, namely $1$ and the mod-$p$ cyclotomic character. They are
+the only possible invariant lines over the algebraic closure of
+the residue field, and complex conjugation over $U$ interchanges
+them.
+
+We now apply \href{https://doi.org/10.1017/fms.2015.16}{Wan,
+\emph{The Iwasawa main conjecture for Hilbert modular forms}},
+Theorem~102, pp.~89--90. The degree of $U$ is odd, so condition
+(iii) does not arise. The theorem explicitly discharges its
+conjectural hypothesis in weight two. If $L(A/U,1)=0$, then
+$H^1_f(U,V_pA)$ is nonzero. Its dimension is $s_p(A/U)$, which
+is zero by the Kummer sequence and the hypotheses. This proves
+the assertion. In fact it suffices to assume finiteness at one
+such $p$.
+\end{proof}
+
+\begin{lemma}\label{lem:rational-converse}
+If $A/\mathbb Q$ has finite Tate--Shafarevich group over
+$\mathbb Q$ and $r(A/\mathbb Q)\le1$, then
+$a(A/\mathbb Q)=r(A/\mathbb Q)$.
+\end{lemma}
+\begin{proof}
+For rank zero apply the preceding proof with $M=U=\mathbb Q$.
+For rank one see
+\href{https://doi.org/10.1007/s00208-022-02511-8}{C.-H.~Kim,
+\emph{Math.\ Ann.} 387 (2023), 1961--1968},
+\href{https://arxiv.org/pdf/2109.12344\#page=2}{Corollary~1.4
+and the discussion following Remark~1.5}. In the non-CM case,
+choose a good prime $p>5$ splitting in $\mathbb Q(A[5])$,
+large enough for $A[p]$ to be irreducible by Serre's theorem.
+As above, Chebotarev and Hasse give such an ordinary prime.
+Finiteness supplies the required finiteness at $p$.
+For CM curves take $p>5$ of good reduction splitting in the CM
+field and $\mathbb Q(A[5])$. It is again ordinary. Finiteness
+gives $s_p(A/\mathbb Q)=1$, so the CM rank-one converse of
+\href{https://doi.org/10.1007/s00222-019-00929-7}{Burungale--Tian,
+\emph{Invent.\ Math.} 220 (2020)} applies.
+\end{proof}
+
+\subsection{Changing the rational sign without changing the factor}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}(2) and (3)]
+Fix $d$ satisfying \eqref{eq:affine-good}, with finiteness over
+$L$ as in part (2). This gives finiteness for $E^{d\mu}/U$ for
+every character $\mu$ of $C$. Indeed $E^{d\mu}$ is isomorphic to
+$E^d$ over $L$ and the kernel of restriction on the
+Tate--Shafarevich group is finite. The kernel is contained in the
+first cohomology of the finite Galois group of $L/U$ with values
+in a finitely generated group. The same argument works over
+$\mathbb Q$ using a normal closure for the kernel if needed.
+Thus in particular $m_\varnothing(d\mu)=t_\varnothing(d\mu)$.
+
+Fix $I\ne\varnothing$ and $\lambda\in\widehat{\operatorname{Gal}(C/\mathbb Q)}$.
+Choose $i\in I$. Exactly one $\mu$ of $\lambda,\lambda\eta_i$
+has $w(E^{d\mu}/\mathbb Q)=1$, by \eqref{eq:flip}.
+Equations~\eqref{eq:affine-sums} and \eqref{eq:affine-good}
+now imply $r(E^{d\mu}/U)=0$. By Lemma~\ref{lem:affine-wan},
+\[
+               0\ne L(E^{d\mu}/U,1)
+                    =\prod_J L(E^{d\mu},\rho_J,1).
+\]
+Since all factors are entire, the factor indexed by $I$ is
+nonzero. By Lemma~\ref{lem:affinedecomp} it is exactly
+$L(E^{d\lambda},\rho_I,1)$ for either choice of $\mu$.
+
+Every $H$ in the statement now has analytic rank accounted for by
+the linear constituents of its permutation module. This proves (2).
+For (3), the calculation of $m_\varnothing(d\mu)$ and
+\eqref{eq:affine-good} give rational rank zero or one for every
+$E^{d\mu}$. Finiteness over $\mathbb Q$ was proved above, so
+Lemma~\ref{lem:rational-converse} applies to every linear
+constituent. Part (1) and the multiquadratic decomposition over
+$H\cap C$ now give \eqref{eq:allfields}. For $H=L$, the map
+$\lambda\mapsto\lambda\eta_1$ pairs the $[C:\mathbb Q]$ rational
+characters with opposite signs. This proves the constant-rank
+claim. Finally the upper bound
+\[
+      r(E^d/L)\le s_2(E^d/L)
+             =\sum_{\lambda\in\widehat{\operatorname{Gal}(C/\mathbb Q)}}
+                           \sum_I t_I(d\lambda)
+\]
+and Proposition~\ref{prop:affine-smith} bound averages of any
+fixed power of the right hand side, since the changes of twist
+parameter have bounded distortion. Uniform integrability proves
+the arithmetic moment assertion. We claim no corresponding
+bound on high analytic orders on the exceptional set.
+\end{proof}
+
+\begin{remark}
+Finiteness over $\mathbb Q$ used above can be obtained directly
+by restriction to $C$ and to $L$. More generally if $F'/F$ is
+any finite extension, the restriction kernel on $H^1(F,A)$
+embeds in the restriction kernel for a Galois closure of $F'$,
+which is finite by inflation--restriction. This does not require
+finiteness over the normal closure.
+\end{remark}

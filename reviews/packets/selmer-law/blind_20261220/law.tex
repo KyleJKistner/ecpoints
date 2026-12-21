@@ -1,0 +1,185 @@
+\section{From auxiliary primes to the limiting law}\label{sec:law}
+Fix $a\ge1$. Put $B=(\Z/p^a)[G]$, let $I$ be its augmentation
+ideal and write $\mathcal K_j$ for the skew-Hermitian matrices
+with entries in $I^j$, $j\ge1$. All the $\mathcal K_j$ are
+finite, and $I$ is nilpotent since $B$ is Artinian local.
+Reduction of $\mathcal K_G$ onto $\mathcal K_1$ is surjective
+by the skew projection.
+
+\subsection{A character estimate uniform in the other primes}
+Write $G$ additively and denote its basis elements in $B$ by
+$[x]$. Temporarily fix a conductor $m=\prod_{\ell\in T}\ell$
+and choose a homomorphism $f:H_T\to G$ nonzero on each
+factor, uniformly and without requiring surjectivity. Its
+generator images are independent, each uniform on
+$G[p^{b_\ell}]\setminus\{0\}$. Write $f_*$ for the ring map.
+
+Independently sample $V$ uniformly in the finite group
+$1+\Mat_d(I)$ and use the random representative
+\[
+                        V^\dagger f_* M_T V .
+\]
+All its projected cokernels agree with the original ones. For each
+conductor we may now replace $M_T$ by any congruence over
+$\Lambda_T$ trivial at augmentation, even one chosen for a
+particular Fourier estimate. Indeed conditional on $f$ the change
+is absorbed by left multiplication of $V$ by a fixed group
+element, preserving its uniform law. This observation is needed
+only when (1.1) is omitted.
+
+Fix a nontrivial additive character $\lambda$ of $\mathcal K_1$.
+Take $j$ largest such that $\lambda$ is nontrivial on
+$\mathcal K_j$. Extend $\lambda$ to all matrices over $I$ by
+composing with $P\mapsto(P-P^\dagger)/2$, so it is trivial on
+matrices over $I^{j+1}$. The involution acts by $(-1)^j$ on
+$I^j/I^{j+1}$, which is killed by $p^b$ for $b=\min(n,a)$
+since $p^n([x]-1)\in I^2$. Products of $j$ generators
+$[x]-1$ span this quotient additively. Projecting elementary
+matrices times such products, we find a matrix $B_0$ over
+$A=\Z/p^b$, $B_0^t=(-1)^{j+1}B_0$, and $y_i\in G$ with
+\[
+           \lambda\left(B_0\prod_{i=1}^j([y_i]-1)\right)\ne1.
+                                                               \tag{4.1}
+\]
+Lifts of $B_0$ are immaterial in this evaluation.
+
+For a fixed positive integer $L$ apply Lemma \ref{lem:general}
+to $jL$ positions arranged in $j$ rows and $L$ columns, prescribing
+$B_0$ on the $j$-sets forming columns, zero on all other $j$-sets.
+Suppose $m$ contains such a marked array. Choose the basis
+change of Lemma \ref{lem:general} on its factors, lift it to
+the integral group ring and include it into $\Lambda_T$. Write
+$M'_T$ for this congruent matrix. Put $Z=V^\dagger f_* M'_T V$.
+Condition on $V$ and all generator images outside the array and write $x_{ik}$ for those inside.
+Each is uniform on $G\setminus\{0\}$. Take two independent
+copies of each row and form the alternating difference $\Delta$
+over the $2^j$ row choices with signs $(-1)^{|\eta|}$,
+$\eta\in\{0,1\}^j$. Then
+\[
+ \Delta(Z-D)\equiv
+    \sum_{k=1}^{L} B_0\prod_{i=1}^j([x^0_{ik}-x^1_{ik}]-1)
+                    \pmod {I^{j+1}} .                         \tag{4.2}
+\]
+Indeed expand $M'_T$ in the group basis. The fixed outside
+multipliers $V^\dagger,V$ act as the identity on matrices over
+$I^j$ modulo $I^{j+1}$. A term with exponents
+$e_{ik}$ contributes the product over rows of the differences
+of $[\sum_k e_{ik}x_{ik}]$ between the two copies, times the
+outside group element. Each difference belongs to $I$ with
+linear part $\sum_k e_{ik}([x^0_{ik}-x^1_{ik}]-1)$.
+The outside element can therefore be replaced by $1$.
+The coefficient of one chosen index in each row is precisely
+the square-free coefficient from Lemma \ref{lem:general}, by
+compatibility under forgetting the remaining factors. This
+proves (4.2), even for $j\ge p$.
+
+Repeated Cauchy--Schwarz, successively duplicating the rows,
+gives the box inequality
+\[
+ \left|\E_x\lambda(Z-D)\right|^{2^j}
+ \le \left|\E_{x^0,x^1}\lambda\big(\Delta(Z-D)\big)\right|
+ =\delta^L
+\]
+where $\delta$ is defined by $\delta=|\E\lambda(B_0\prod_i([x^0_i-x^1_i]-1))|$ for
+one column. Every difference has full support on $G$ since
+$|G|\ge3$. The phase can be $1$ and can take the value (4.1).
+Thus $\delta<1$, uniformly in the conductor and outside images.
+One must select the array and markings using the conductor alone,
+before sampling the images.
+
+\subsection{Why the arrays occur}
+By Kronecker--Weber the conductor of a tame abelian $p$-extension
+here is square-free. Counting all the homomorphisms above gives
+the weight
+\[
+ w(m)=\mu^2(m)\prod_{\ell\mid m}w_\ell,\qquad
+ w_\ell=\begin{cases}|G[p^{b_\ell}]|-1&\ell\in\cP,\\
+                         0&\text{otherwise}.\end{cases}
+\]
+The $w_\ell$ are bounded Frobenius functions in a fixed finite
+extension and have positive prime mean $\tau$ by Chebotarev.
+In fact $\cP_n$ has positive density by the central element
+argument in Section \ref{sec:mixed}. Wirsing's theorem [W]
+applies since the prime-power weights beyond the first vanish.
+It gives
+\[
+ \sum_{m\le X}w(m)\sim
+ \frac{e^{-\gamma\tau}}{\Gamma(\tau)}\frac{X}{\log X}
+            \prod_{\ell\le X}(1+w_\ell/\ell).
+\]
+The same asymptotic holds with any fixed finite set of Euler
+factors omitted on both sides. Hence under this weighting the
+indicators $\mathbf1_{\ell\mid m}$ converge on every finite
+list to independent Bernoulli variables with probabilities
+$w_\ell/(\ell+w_\ell)$. To see inclusion of specified primes,
+factor their product out of $m$ and omit them from the remaining
+sum. Replacing $X$ by $X/c$ for fixed $c$ changes the Euler
+product by a factor $1+o(1)$ by boundedness and the prime number
+theorem. The same argument works after any fixed finite exclusions.
+
+In the infinite independent process every successful marked
+prefix has, almost surely, infinitely many permissible new primes
+present. Indeed the continuation set in Lemma \ref{lem:general}
+has divergent sum of reciprocal primes, and there are only
+countably many finite prefixes. Apply Borel--Cantelli and then
+induct from the empty prefix. For fixed $L$ the event of finding
+an array is an increasing union of events using only finitely
+many primes, with limiting probability one in this process.
+Finite-list convergence thus gives probability tending to one
+for conductors up to $X$. No bound uniform in the prefix on
+the density or least prime is required.
+
+The limsup of the absolute Fourier average is at most
+$\delta^{L/2^j}$ for every $L$. Letting $L$ grow proves
+uniformity on $\mathcal K_1$ by Fourier inversion. Also the
+number of factors in $\cP_n$ tends to infinity in probability.
+The independent nonzero images from these factors generate
+$G$ with probability tending to one by a union bound over its
+maximal subgroups. Conditioning on surjections therefore leaves
+the limit unchanged. Each surjection corresponds to exactly one
+marked field. Finally, allowing all tame primes would strictly
+increase $\tau$, since the identity Frobenius in the joint
+extension gives excluded primes of positive density. The ratio
+of Euler products tends to zero, verifying the density
+qualification in Section \ref{sec:intro}.
+
+\subsection{Integral cokernels}
+\begin{proof}[Conclusion of the proof of Theorem \ref{thm:main}]
+The finite precision result gives convergence on all congruence
+cylinders to the Haar model. Here one may lift $V$ by sampling Haar
+measure on $1+\Mat_d(I_G)$, which reduces to the finite uniform
+law at every precision. Almost surely $M$ is invertible
+at every nontrivial character over $\overline\Q_p$. Indeed for
+a character nontrivial on $g$, perturbing by
+$z([g]-[-g])\operatorname{Id}_d$ gives a determinant polynomial
+in $z\in\Zp$ with nonzero leading coefficient since $p$ is odd.
+Average over $z$ and use translation invariance. This applies
+simultaneously to the finitely many characters of $G$.
+
+At any such matrix the image contains $p^c I_G^{\oplus d}$
+for some $c$, by rational decomposition and finite generation.
+A perturbation by $p^{c+1}\Mat_d(I_G)$ has image inside $p$
+times the old image. Hence the new image equals the old one by
+Nakayama. Its projections to every subfield agree as well.
+These good matrices therefore have neighborhoods on which the
+whole tuple is constant. A finite union of such cylinders covers
+all but arbitrarily small Haar mass. Refining to disjoint
+cylinders and applying finite precision convergence gives total
+variation convergence, since the mass left outside controls
+the error uniformly over all events.
+
+For the good matrices the rational module is trivial as a
+$G$-representation and has dimension $\rho$. The Kummer
+sequence then forces the rational Mordell--Weil representation
+to be trivial, so the rank is unchanged. If the base $p$-primary
+$\Sha$ is finite, $\rho$ is the base rank and hence the full
+rank. The $p$-primary $\Sha$ in every subfield has corank zero
+and is cofinitely generated, so is finite. Its dual is precisely the $\Zp$-torsion of $\X$ by the Kummer sequence. This proves the last
+assertion, including the trivial case $d=0$.
+\end{proof}
+
+The proof gives the same limiting law after excluding finitely
+many additional conductor primes, or fixing the nonzero generator
+images on inertia at finitely many required conductor primes. The law in
+subfields records coinvariant control, so its randomness comes
+entirely from the top presentation.

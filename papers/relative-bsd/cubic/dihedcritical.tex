@@ -1,0 +1,184 @@
+\subsection{Changing both local conditions above a split prime}
+\label{subsec:anti-critical}
+
+Let $F/\mathbb Q$ be real quadratic with nonidentity automorphism
+$\tau$. Let $B/F$ be cyclic of odd degree
+$m$, with $B/\mathbb Q$ Galois and $\tau$ acting by inversion on
+$\operatorname{Gal}(B/F)$. We allow $B=F$. Let $D$ be a finite
+subgroup of the positive rational squareclasses and put
+$K=\mathbb Q(\sqrt d:d\in D)$. Assume $K\cap F=\mathbb Q$.
+For a non-CM elliptic curve $E/\mathbb Q$ we will use the same
+primes for all the twists $E^d$ with $d\in D$.
+
+Fix $n\ge1$ and a prime $\ell\ge5$ prime to $m$, unramified in
+$FK$, for which the action on $T_\ell E$ has image
+$\operatorname{GL}_2(\mathbb Z_\ell)$. Put $R=\mathbb Z/\ell^n\mathbb Z$.
+Enlarge the finite set $S$ of excluded rational primes to contain
+$2,\ell$, the primes of bad
+reduction of $E$ and those ramified in $BK$.
+
+Call a rational prime $q\notin S$ critical here if it splits completely in $FK$,
+both primes over it are inert in $B/F$, and
+\[
+ q\equiv 1\pmod{\ell^n},\qquad
+ \operatorname{Fr}_q|_{E[\ell^n]}\ \sim\
+ u=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+           \quad\text{in }\operatorname{GL}_2(R).
+\]
+For $m=1$ the inertness requirement is vacuous. For each $v\mid q$
+in $F$ the Frobenius at the unique place of $B$ over $v$ acts by
+the $m$th power of the matrix at $v$. Since $m$ is a unit in $R$,
+$u^m$ is conjugate to $u$ by $\operatorname{diag}(m,1)$.
+Thus the places in both fields are critical
+in the sense of Section~\ref{subsec:anti-local}. Since $q$ splits
+completely in $K$, all the $E^d$ are locally isomorphic to $E$
+there. The two choices of a square root of $d$ induce the same
+identification of lines. For a finite set $T$ of such primes,
+write $\mathcal S_T(F;E^d)$ for $\mathcal S_T(F)$ formed with
+$E^d$. It uses the common transverse line $D'_v$ in place of the
+ordinary unramified line $D_v$ at both primes above each $q\in T$. By
+Lemma~\ref{lem:anti-local} the same line works for all totally
+ramified layers of degrees $\ell^j$ with $1\le j\le n$.
+
+\begin{lemma}\label{lem:anti-critical}
+Suppose that for every $d\in D$ the eigenspaces for $\tau$ satisfy
+\[
+  s_d=\dim_{\mathbb F_\ell}\operatorname{Sel}_\ell(E^d/F)^+
+     \equiv0\pmod 2,\qquad
+  \operatorname{Sel}_\ell(E^d/F)^-=0 .
+\]
+For every even integer $s\ge\max_{d\in D}s_d$ there is a set $T$
+of exactly $s$ critical rational primes for which
+\[
+                   \mathcal S_T(F;E^d)=0\qquad(d\in D).
+\]
+For $s=0$ take $T=\varnothing$. In particular, for $D=\{1\}$ one
+can obtain $\mathcal S_T(F)=0$ with $|T|=s_1$.
+\end{lemma}
+
+\begin{proof}
+The maximal abelian subfield of $B/\mathbb Q$ is $F$, since
+commutators with a lift of $\tau$ give all squares in the cyclic
+group of odd order $m$. Thus $B\cap K=\mathbb Q$, and the maximal
+abelian subfield of $BK$ is $FK$.
+Put $C=\mathbb Q(E[\ell^n])$. By hypothesis and the Weil pairing,
+$\operatorname{Gal}(C/\mathbb Q)=\operatorname{GL}_2(R)$,
+with determinant cutting out $\mathbb Q(\mu_{\ell^n})$.
+The kernel $\operatorname{SL}_2(R)$ is perfect. Indeed the
+elementary upper and lower unipotents generate it by elimination
+over the local ring $R$. Conjugation by $\operatorname{diag}(2,2^{-1})$
+scales their parameters by $4$ and $4^{-1}$ respectively. Since
+both differ from $1$ by a unit, every such generator is a commutator.
+Every solvable quotient therefore factors through the determinant.
+As $BK/\mathbb Q$ is solvable, $BK\cap C$ is contained in
+$FK\cap\mathbb Q(\mu_{\ell^n})=\mathbb Q$, by total ramification
+of the cyclotomic field at $\ell$.
+
+Put $P=BKC$, $\Gamma=\operatorname{Gal}(P/F)$ and
+$V_d=E^d[\ell]$. For each $d$ choose an independent list of classes
+$c_{d,1},\ldots,c_{d,a_d}\in H^1(F,V_d)$, allowing an empty list.
+We claim that infinitely many critical $q$ have all the selected
+classes unramified and nonzero at one common prime $v\mid q$.
+The direct product
+\[
+ \Gamma=\operatorname{Gal}(B/F)\times\operatorname{Gal}(K/\mathbb Q)
+                    \times\operatorname{Gal}(C/\mathbb Q)
+\]
+acts on $V_d$ through $E[\ell]\otimes\chi_d$, where $\chi_d$ is
+the quadratic character of the middle factor associated to $d$.
+Thus the $V_d$ are simple with endomorphism field $\mathbb F_\ell$,
+and are pairwise nonisomorphic by the distinct scalar characters
+of the middle factor.
+
+The central element acting by $-I$ on $E[\ell^n]$ and trivially on
+$BK$ and $\mu_{\ell^n}$ acts by $-1$ on every $V_d$. Consequently
+$H^1(\Gamma,V_d)=0$, since a central element acts trivially on
+cohomology and $2$ is invertible. By inflation--restriction each
+list restricts to independent homomorphisms on $G_P$. Together
+they give a surjection
+\[
+           G_P\longrightarrow\bigoplus_{d\in D}V_d^{a_d}.
+\]
+Indeed the image is a $\Gamma$-submodule. A proper submodule of
+this semisimple module would be killed by a nonzero map to some
+$V_d$. Such a map is a linear combination of the projections for
+that $d$ alone, contradicting independence of its list.
+
+Choose $\sigma\in G_F$ inducing a generator on $B/F$, the identity
+on $K$ and precisely $u$ on $E[\ell^n]$. Its action on
+$\mu_{\ell^n}$ is trivial since $\det u=1$. On every $V_d$ it
+acts by the reduction $\bar u$ of $u$. Multiplying $\sigma$ on
+the left by an element of $G_P$ preserves all these actions.
+By the joint surjectivity we may thus arrange that every
+$c_{d,i}(\sigma)$ has nonzero image in $V_d/(\bar u-1)V_d$.
+Take the normal closure
+over $\mathbb Q$ of the finite extension of $P$ cut out by the
+restricted homomorphisms. Chebotarev supplies infinitely many
+rational primes with a place in this closure having Frobenius equal
+to the image of $\sigma$. At the prime $v$ below this place in $F$
+the residue degree is one, giving the asserted localizations.
+At the conjugate prime the Frobenius on $B/F$ is the inverse
+generator. This proves the claim with any finite exclusions.
+
+For a single $d$, write $s^+,s^-$ for the current dimensions of the
+two $\tau$-eigenspaces of $\mathcal S_T(F;E^d)$. This group is
+$\tau$-stable because the two transverse lines are exchanged.
+At a fresh critical $q$,
+relax both conditions above $q$ and let $W$ be the localization
+image of this relaxed group in
+\[
+                 H_q=\bigoplus_{v\mid q}H^1(F_v,V_d).
+\]
+Then $W=W^\perp$ by Poitou--Tate duality applied to the strict
+and relaxed structures, as all conditions away from $q$ are their
+own annihilators. This is the orthogonality assertion of
+Mazur--Rubin, \emph{Kolyvagin systems}, Theorem~2.3.4, as used in
+\href{https://arxiv.org/abs/1503.04642}{\emph{Diophantine stability}}
+at (9.18).
+
+Identify the two summands of $H_q$ by $\tau$. The eigenspaces
+$H_q^\pm$ consist of $(x,\pm x)$ and are orthogonal hyperbolic
+planes, each with twice the local form. Thus $W^\pm$ is an
+isotropic line in $H_q^\pm$. In each sign it is either the old
+line or the new one. The kernel of localization is the strict
+group in both cases. Consequently adjoining $q$ to $T$ changes
+$s^\pm$ by $-1$ if the old eigenspace localizes nontrivially,
+and by $+1$ if it localizes trivially.
+
+Initially the dimensions are $(s_d,0)$ for each $d$. At the start
+of each pair of changes they have the form $(a,0)$ with $a$ even
+and possibly different for each twist. Use the claim to choose a
+single fresh prime detecting one nonzero plus class for each twist
+with $a>0$. For $a=0$ both signs automatically gain a dimension.
+Every twist now has both signs present, so choose a second fresh
+prime detecting one nonzero class of each sign for each twist.
+The two classes for a given twist are independent. The transitions
+are consequently
+\[
+ \begin{aligned}
+ (a,0)&\longrightarrow(a-1,1)\longrightarrow(a-2,0)
+                                  &&(a\ge2),\\
+ (0,0)&\longrightarrow(1,1)\longrightarrow(0,0).
+ \end{aligned}
+\]
+After $s/2$ pairs all the groups vanish simultaneously.
+\end{proof}
+
+\begin{remark}[Local norms at the chosen primes]\label{rem:anti-norm}
+Let $k$ be the completion of $F$ or $B$ at any place above $T$,
+and let $L/k$ be totally ramified of degree $\ell^j$ with
+$1\le j\le n$. For every $d\in D$ we have
+\[
+ E^d(k)/N_{L/k}E^d(L)
+       =E^d(k)/\ell^j E^d(k)\simeq\mathbb Z/\ell^j\mathbb Z .
+\]
+Indeed the norm contains the multiples of $\ell^j$ and induces
+multiplication by $\ell^j$ on reduction, since the residue field
+is unchanged. Good reduction and unique $\ell$-divisibility of
+the kernel of reduction give equality of the two subgroups.
+The Kummer quotient identifies with the unramified cohomology
+of $E^d[\ell^j]$, hence with the Frobenius coinvariants. These
+are cyclic of order $\ell^j$ by the prescribed matrix $u$
+modulo $\ell^j$, including over $B$ by the conjugacy of $u^m$
+and $u$.
+\end{remark}

@@ -1,0 +1,675 @@
+% Body only. Requires amsmath, amssymb, amsthm and hyperref.
+% Environments: theorem, lemma, proposition, corollary, remark.
+\section{The orientation of the cyclotomic main conjecture}
+\label{sec:orientation}
+
+In the introduction to \emph{Organizing the arithmetic of elliptic
+curves}, Mazur and Rubin ask how the analytic generator of a determinant
+line compares with its canonical orientation. The ambiguity of an
+orientation is a norm of a unit. We calculate this invariant by passing
+to an imaginary quadratic field and comparing two restrictions of the
+same two-variable determinant. The comparison uses the first
+\emph{nonzero} term on the anticyclotomic line, whatever its order.
+In particular, a conjectural nonvanishing of a derived height is
+unnecessary.
+
+\subsection{Conventions and statements}
+
+Let $A/\mathbb Q$ be an elliptic curve, let $\omega_A$ be a minimal
+N\'eron differential and put
+\[
+ \Omega_A=\int_{A(\mathbb R)}|\omega_A|,\qquad
+ C(A)=\prod_{\ell<\infty}c_\ell(A),\qquad
+ m_A=\#\pi_0(A(\mathbb R)).
+\]
+Use the cyclotomic $\mathbb Z_p$-extension, let $\gamma$ correspond to
+$1+p$ under the cyclotomic character and put
+$\Lambda=\mathbb Z_p[[T]]$, $T=\gamma-1$.
+The involution $*$ sends each group element to its inverse.
+At an odd prime of good ordinary reduction write $\alpha$ for the
+unit root of $X^2-a_p(A)X+p$.
+Normalize $\mathcal L_A=L_p(A)$ using the \emph{total} period $\Omega_A$.
+Our convention at a nontrivial finite-order character $\psi$ of conductor
+$p^s$ uses the ordinary Gauss sum $\tau(\psi)$ and gives
+\[
+ \mathcal L_A(\psi)=
+ \alpha^{-s}\tau(\psi)\frac{L(A,\psi^{-1},1)}{\Omega_A},
+ \qquad
+ \mathcal L_A(1)=(1-\alpha^{-1})^2\frac{L(A,1)}{\Omega_A}.
+\]
+Here evaluation at the trivial character means $T=0$. Write
+$w(A)$ for the global root number. The functional equation is
+$\mathcal L_A^*=w(A)b_A\mathcal L_A$ for a group element $b_A$.
+Indeed the conductor factor for the complex twist is the value
+of $\psi$ on the prime-to-$p$ conductor or its inverse according to
+reciprocity, and
+$\tau(\psi)\tau(\psi^{-1})=p^s$ since $\psi$ is even.
+Interpolation gives the identity of bounded measures.
+Put $\mathcal L_A^{\mathrm{sym}}=b_A^{1/2}\mathcal L_A$, so that
+$(\mathcal L_A^{\mathrm{sym}})^*=w(A)\mathcal L_A^{\mathrm{sym}}$.
+The square root is unique in the pro-$p$ group.
+
+Use the following convenient hypotheses throughout the integral
+comparison for $E/\mathbb Q$ of conductor $N$.
+\begin{enumerate}
+\item $p$ is odd, $E$ has good ordinary reduction at $p$, and
+$p\nmid\#\widetilde E(\mathbb F_p)$.
+\item The image on $T_p E$ contains $\mathrm{SL}_2(\mathbb Z_p)$.
+\item There is a prime $q\parallel N$. At every bad prime $\ell$
+the order of the \emph{geometric} component group of $E$ is prime
+to $p$.
+\end{enumerate}
+At $q$ the last condition says $p\nmid n$ where
+$n=v_q(\Delta_E)$ for the minimal discriminant. It implies
+ramification of $E[p]$ at $q$ by the Tate curve description over
+an unramified extension. For a semistable $E$ these hypotheses hold
+for all sufficiently large ordinary non-anomalous primes.
+
+For each curve $A$ occurring below let $H_A(T)$ be a basic
+skew-Hermitian matrix for its cyclotomic Nekov\'a\v r complex in the
+sense of Mazur--Rubin [MR, \S\S6--7]. Write
+\[
+ D_A(T)=\det H_A(T),\qquad
+ U_A(T)=\frac{\mathcal L_A(T)}{D_A(T)},\qquad
+ \mathfrak o(A)=[U_A(0)]\ \in\mathbb Q_p^\times/\mathbb Q_p^{\times 2}.
+\]
+Here and below square brackets around a scalar denote its square
+class. We use the sign of the self-duality for which the induced
+cyclotomic Bockstein pairing is the $p$-adic height $h_\gamma$
+in the $p$-adic BSD formula, with the cyclotomic logarithm divided
+by $\log_p(1+p)$. Simultaneously reversing this sign changes
+$\mathfrak o(A)$ by $[w(A)]$, which has no effect on the even-sign
+result or the product comparison. The ratio is taken in the fraction
+field before evaluation, even when both arguments vanish.
+
+\begin{theorem}[Comparison with a quadratic twist]
+\label{thm:orient-product}
+Assume the three hypotheses above. Let $K$ have negative fundamental
+discriminant $-D$ prime to $6Np$, with $q$ inert and every prime
+dividing $pN/q$ split. Put $E'=E^{(-D)}$. Then
+\[
+ \boxed{\ \mathfrak o(E)\mathfrak o(E')=[C(E)C(E')]\ }.
+\]
+Equivalently, the two invariant units
+$\mathcal L_A^{\mathrm{sym}}/(C(A)D_A)$, for $A=E,E'$, represent
+the same class modulo $\{vv^*:v\in\Lambda^\times\}$.
+No assumption about ranks, finiteness of Tate--Shafarevich groups
+or nondegeneracy of heights enters this comparison.
+\end{theorem}
+
+\begin{corollary}[Orientation for positive sign]
+\label{cor:orientation-positive}
+Suppose $w(E)=+1$. Assume for one such $K$ that $L(E',1)\ne0$
+and that the rank-zero square-class formula
+\[
+ \frac{L(E',1)}{\Omega_{E'} C(E')}\in\mathbb Q^{\times 2}
+ \tag{O1}
+\]
+holds. Then a unit $v\in\Lambda^\times$ satisfies
+\[
+ \mathcal L_E^{\mathrm{sym}}=C(E)D_E\,vv^*.
+ \tag{O2}
+\]
+The input (O1) follows from the exact low-corank formula of [Low]
+and the Cassels--Tate pairing. A nonvanishing twist can be
+chosen by [FH]. The condition (O1) can
+also be checked separately on a single auxiliary curve.
+\end{corollary}
+
+\begin{proof}[Reduction to Theorem \ref{thm:orient-product}]
+The quadratic twist formula gives
+$w(E')=w(E)\chi_{-D}(-N)=w(E)$.
+The splitting prescriptions, including the unramified local condition
+at $2$, are congruences on $-D$ in invertible residue classes. They
+define a set of positive density among signed squarefree integers
+by the elementary squarefree sieve. Choose one quadratic character of
+this type, so its twist has root number $+1$. By [FH, Theorem B(1)]
+there are infinitely many quadratic characters agreeing with it
+locally at $\infty$ and all finite primes dividing $6Np$ whose
+twists have nonzero central value.
+For analytic rank zero, the one-variable main conjecture and
+$\mathcal L_{E'}(1)\ne0$ imply $D_{E'}(0)\ne0$. It is the
+determinant of a nonsingular alternating matrix, hence a square.
+Consequently $\mathfrak o(E')=[C(E')]$ by (O1). The theorem
+now gives (O2). If the period used is instead the integral on a
+positive generator of $H_1(E(\mathbb C),\mathbb Z)^+$, the factor
+in (O2) becomes $m_E C(E)$.
+\end{proof}
+
+\subsection{Matrices, units and the two restrictions}
+
+For the curves $E,E'$ over $\mathbb Q$, and $E$ over $K$, the
+hypotheses of [MR, Theorems 7.5, 7.7] hold. We give the checks.
+The restriction to the quadratic field still contains
+$\mathrm{SL}_2(\mathbb Z_p)$: this subgroup is generated by
+elementary unipotents, which are in pro-$p$ subgroups and survive
+passage to a subgroup of index two. The same containment follows
+for the twist. In each case over $\mathbb Q$ the determinant
+is cyclotomic and surjective, giving the full general linear group.
+In particular there are no global points of order
+$p$ over the base fields in question. Above $p$ all residue fields
+are $\mathbb F_p$. The geometric component orders are unchanged
+by unramified twisting and unramified extension. At primes dividing
+$D$ the twist of good reduction has type $I_0^*$ and geometric
+component group of order four. Thus for each bad place $v$ the
+$p$-primary subgroup over the maximal unramified local extension
+is divisible. Indeed it is that of the connected special fibre
+over the algebraic closure of the residue field, since the formal
+group is uniquely $p$-divisible there. Perfect control follows from
+[MR, Corollary A.3]. The cotorsion hypothesis follows from
+[SU, Theorems 3.6.5 and 3.6.9], using the injection of the primitive
+Selmer group into its relaxed version and the nonzero cyclotomic
+restriction. The ordinary residual characters at $p$ are distinct
+on inertia. The inert level in [SU] is precisely $q$, where
+residual ramification was checked above. Twisting at $q$ does not
+change inertia.
+
+The one-variable theorem in [SU, \S3.6.7] gives
+$U_A\in\Lambda^\times$ for each $A=E,E'$.
+Indeed $H_A$ presents the dual Selmer module, the N\'eron period
+agrees up to a $p$-unit with the period used there under residual
+irreducibility, and $p$ is odd. A change of basis in an organizing
+module multiplies its determinant by a norm. Since the paired
+module is unique up to isometry [MR, Theorem 7.5], the square class
+is well-defined. If $d_A$ is its size, then
+$D_A^*=(-1)^{d_A}D_A$.
+Applying the involution to $\mathcal L_A=D_AU_A$ and evaluating
+the quotient at $0$ gives $(-1)^{d_A}=w(A)$.
+It follows that $\mathcal L_A^{\mathrm{sym}}/D_A$ is invariant
+under $*$. An invariant $\Lambda$-unit is a norm if and only if its
+augmentation is a square in $\mathbb Q_p$. Necessity is immediate.
+For sufficiency lift a square root of its residue by Hensel's lemma.
+The root is invariant by uniqueness for that residue, so its square
+is also its norm.
+
+Write $R=\mathbb Z_p[[T,S]]$ for the Iwasawa algebra of the composite
+of the cyclotomic and anticyclotomic $\mathbb Z_p$-extensions of $K$.
+Here $S$ is an anticyclotomic generator minus one. Inversion in both
+variables is $*$, and complex conjugation $\sigma$ fixes $T$ and
+inverts $1+S$. Let $H_K$ be the two-variable organizing matrix
+and $D_K^{\rm alg}=\det H_K$. Use a superscript to distinguish this
+determinant from a field discriminant.
+
+\begin{lemma}[Restrictions of the algebraic determinant]
+\label{lem:orient-restrict}
+There is a unit $a(T)\in\Lambda^\times$ with $[a(0)]=1$ such that
+\[
+ D_K^{\rm alg}(T,0)=a(T)D_E(T)D_{E'}(T).
+ \tag{O3}
+\]
+If $D_K^{\rm alg}(0,S)$ is nonzero then its first nonzero coefficient
+has square class $[w(E)]$.
+\end{lemma}
+
+\begin{proof}
+We spell out the compatibility of the pairings that is needed here.
+For $A=E,E'$ write $\mathcal C_A$ for the cyclotomic ordinary
+Selmer complex with coefficients $T_pA$, and write $\mathcal C_K$
+for its two-variable counterpart for $E/K$. All complexes use
+the same cup-product and local-invariant conventions. The
+cyclotomic specialization identifies
+\[
+ \mathcal C_K\otimes_R^{\mathbf L}\Lambda
+ \simeq \mathcal C_E\oplus\mathcal C_{E'}.
+ \tag{O4}
+\]
+For clarity, the Selmer complex is the shifted cone of the map
+from global cochains and the chosen local subcomplexes to local
+cochains. In its Iwasawa cochain model, passage to the indicated
+quotient is derived base change [N, \S\S8--9]. Equivalently one
+takes the cone of multiplication by $S$ on the cochains with
+Iwasawa coefficients. The coefficient quotient is the cyclotomic
+one. Away from $p$ the Iwasawa characters are unramified, so the
+inertia invariants in the unramified subcomplex commute with this
+quotient. Above $p$ the same assertion holds for the ordinary
+direct summand. Apply Shapiro to the resulting complex, using
+the two eigenspaces of the permutation module
+$\mathbb Z_p[\mathrm{Gal}(K/\mathbb Q)]$.
+At ramified primes away from $p$ the same identification on local
+conditions follows by taking inertia invariants on the induced
+representation. The inertia quotient of order two has exact
+invariants since $2$ is invertible. At $p$ the two split factors
+give the ordinary local condition on both eigenspaces.
+
+On the right of (O4) the pairing from $K$ is twice the orthogonal
+sum of the original pairings, with the isomorphism taken from right
+to left by restriction and the twist isomorphism. Indeed the
+permutation pairing on the two cosets is the sum of coordinate
+products, and the two vectors $(1,1),(1,-1)$ are orthogonal of
+norm two. Equivalently, the trace of the cup product of two
+restricted classes is twice its original trace. At a place $v$
+this follows from $\operatorname{inv}_w\circ\operatorname{res}_{w/v}
+=[K_w:\mathbb Q_v]\operatorname{inv}_v$ and summation over $w\mid v$.
+The comparison of determinants below only requires the pairing
+identity on the closed fibre. The degree-one
+twist isomorphism preserves the Weil pairing. These assertions are
+identities of the derived pairings since the same trace and cup
+products define the pairings on the local cones. In particular
+the two idempotents are also orthogonal at the closed point.
+Complex conjugation acts on the two summands by $+1,-1$.
+
+All models here are minimal two-term complexes concentrated in
+degrees $1,2$. Specialization preserves minimality. Thus
+$d_K=d_E+d_{E'}$ is even. Represent the map from right to left
+by a chain map $F=(F_1,F_2)$. The matrices are invertible since
+the reduction of a quasi-isomorphism between minimal complexes
+over the residue field is an isomorphism. The chain map gives
+\[
+ H_K(T,0)F_1=F_2\operatorname{diag}(H_E,H_{E'}).
+\]
+In the basic model [MR, Definition 6.3 and the display following
+it], the pairing between degrees $2$ and $1$ is the identity.
+After reduction modulo $(p,T)$ all differentials are zero, so
+the pairing compatibility gives $\overline F_2^{\,t}\overline F_1=2I$.
+The unit $a=\det F_2/\det F_1$ therefore has square residue
+$2^{d_K}/(\det\overline F_1)^2$, proving (O3).
+
+Specialize next to $T=0$ and denote the differential by $M$.
+On this line $\sigma$ acts on the coefficients as $*$. The
+semilinear conjugation is an isometry with the same action on
+the value ring by functoriality of cup product and the trace.
+Conjugation acts also on the Tate twist in the Weil pairing.
+The local invariant maps are natural under the induced field
+isomorphisms, so permuting the places introduces no sign.
+Composing the second entry of the skew-Hermitian degree-three
+pairing with conjugation gives a \emph{bilinear} alternating
+degree-three pairing in the derived category. In fact
+$\langle \sigma x,\sigma y\rangle=\langle x,y\rangle^*$ and
+$\sigma^2=1$, giving the required sign on transposition.
+Represent it on the free model by a chain pairing and take half
+its difference with its graded transpose. This gives a strictly
+alternating representative of the same derived pairing. If $B$
+is the matrix on degrees $(2,1)$, the matrix on $(1,2)$ is
+$-B^t$. The chain identity is
+\[
+ M^tB+B^tM=0.
+\]
+Thus $B^t M$ is alternating and
+$\det(B)\det M=\operatorname{Pf}(B^tM)^2$.
+The reduction of $B$ modulo $(p,S)$ is conjugation on degree one
+in the closed fibre of (O4), since the original pairing there is
+the identity on $(2,1)$. Its determinant is $(-1)^{d_{E'}}=w(E)$.
+The matrix $B$ is consequently invertible, with
+$[\det B(0)]=[w(E)]$. Taking first nonzero coefficients in the
+Pfaffian identity proves the second assertion.
+\end{proof}
+
+\subsection{The common analytic normalization}
+
+Let $f$ be the normalized newform of $E$. Write $(f,f)$ for
+$\int_{\Gamma_0(N)\backslash\mathfrak H}|f(z)|^2\,dx\,dy$.
+On the definite quaternion algebra of discriminant $q$ choose a
+rational Jacquet--Langlands eigenfunction $g$ of Eichler level $N/q$.
+For the ideal classes $x$ let $w_x$ be the order of the unit group
+of the associated order modulo $\{\pm1\}$. Use
+\[
+ (g,g)_{\rm def}=\sum_x g(x)^2/w_x,\qquad
+ B_K=\frac{8\pi^2(f,f)}
+  {\sqrt D\,\Omega_E\Omega_{E'}(g,g)_{\rm def}}.
+ \tag{O5}
+\]
+The calculation below will show $B_K\in\mathbb Q_{>0}$. Rescaling
+$g$ by a nonzero rational number changes $B_K$ by a square.
+
+Take a finite set $\Sigma$ of rational primes including the divisors of
+$ND$ and excluding $p$, and set $S_{\rm SU}=\Sigma\cup\{p\}$.
+Write $F^\Sigma$ for the two-variable
+series of [SU, \S3.4.6 and Theorem 3.6.5] with omitted set
+$S_{\rm SU}$. At $p$ the Selmer condition stays ordinary, and
+the $p$-Euler factors are one at the ramified characters used
+below. One can extend the
+coefficient ring as in that theorem. Let $P^\Sigma$ be the product
+of the polynomials removing the Euler factors above $\Sigma$ at
+$s=1$ for the base change to $K$, with the corresponding universal
+characters. Its value $P_0$ at the trivial character is nonzero.
+This follows from the bounds on good Frobenius roots and from the
+local factors at bad reduction. We retain this product throughout
+the comparison.
+
+\begin{lemma}[One scalar for the two axes]
+\label{lem:orient-analytic}
+There is a single nonzero scalar $b$ such that the restrictions are
+\begin{align*}
+ F^\Sigma(T,0)&=b\,P^\Sigma(T,0)\,b_+(T)
+      \mathcal L_E(T)\mathcal L_{E'}(T),\\
+ F^\Sigma(0,S)&=b\,P^\Sigma(0,S)\,b_-(S)
+      w(E)\,B_K\,\Theta(S)^2 .
+\end{align*}
+Here $b_+(0)=b_-(0)=1$ and $\Theta$ is a nonzero bounded
+$\mathbb Q_p$-valued distribution on the anticyclotomic group.
+Inverting a chosen reciprocity variable on either line is harmless,
+provided it is done consistently.
+\end{lemma}
+
+\begin{proof}
+Use the ordinary stabilization $f_\alpha$ with $a(p,f_\alpha)=\alpha$
+and prime-to-$p$ level $N$ in [SU]. At weight two the interpolation formula in [SU, \S3.4.6] is
+\[
+ F^\Sigma(\xi)=b_0\,\alpha^{-2s}\,
+        \mathfrak g_K(\xi)\,P^\Sigma(\xi)\,L(E/K,\xi,1)
+ \tag{O6}
+\]
+for sufficiently ramified finite characters on either line whose
+conductor at each of the two primes over $p$ is $p^s$.
+All periods and the unit depending only on $f$ in that formula
+are included in the single constant $b_0$. These identities are
+read using fixed compatible comparison embeddings as in [SU].
+In the following calculation they are only used in ratios in which
+the transcendental periods cancel.
+
+For the cyclotomic line let the Hecke character be induced by the
+Dirichlet character $\psi^{-1}$ under the norm.
+Its $L$-function is the product of the two twists by $\psi^{-1}$.
+At the split prime $p$ the Gauss sum in [SU, \S8.1.3] has two
+identical factors with product $\tau(\psi)^2$. Indeed the two
+local characters on units are $\psi$, each is trivial on the
+uniformizer $p$, and changing the sign of the additive character
+has no effect for these even characters. Away from $p$, the
+different contributes evaluation on a fixed idele. This is a
+group element in the measure algebra with augmentation one.
+To define $b$, divide the cyclotomic specialization at one
+sufficiently ramified character by the nonzero right side of the
+first identity with $b$ omitted. Compare every other formula with
+that one by division. The formal expression $b_0\Omega_E\Omega_{E'}$
+thus always means a ratio of algebraically normalized values.
+With inverse reciprocity the argument just replaces $\psi$ by
+$\psi^{-1}$ in the parametrization of this line.
+
+On the anticyclotomic line the two local characters at $p$ are
+inverse under the identifications $K_v=\mathbb Q_p$. Their values
+on powers of $p$ cancel. The Gauss sum product is now $p^s$ by
+the primitive Gauss sum identity, since $-1$ is killed by characters
+of odd order. Again the different contributes only evaluation on
+a fixed idele. In particular there is no scalar ambiguity between
+the two calculations.
+
+For clarity we describe the theta measure and the absolute
+normalization separately. On ring class groups of conductor $p^s$
+use the weight-two regularized Gross points of [CH, Definition 4.1
+and Lemma 4.2], formed with $g$ and the unit root $\alpha$, and
+project to the anticyclotomic $\mathbb Z_p$-quotient. For a
+character $\xi$ of exact conductor $p^s$, $s\ge2$, one has
+\[
+ \Theta(\xi)=\alpha^{-s}
+   \sum_{t\in\operatorname{Pic}(\mathcal O_{p^s})}
+        g(x_s(t))\xi(t).
+ \tag{O7}
+\]
+In fact the second summand in the $p$-stabilization factors
+through conductor $p^{s-1}$ and the primitive character kills it.
+The distribution relation makes this a bounded measure, since
+$\alpha$ is a unit and $g$ has a bounded denominator. Its
+coefficients are in $\mathbb Q_p$. Theorems B and C of [CH] give
+\[
+ \Theta^*=w(E)b_1\Theta,\qquad b_1(0)=1,\qquad\Theta\ne0 .
+ \tag{O8}
+\]
+Here $p\nmid N$, the tame branch is trivial, $(D,N)=1$ and the
+residual representation is absolutely irreducible. Replacing a
+$p$-optimal rational eigenfunction by any nonzero rational multiple
+preserves the functional equation and nonvanishing.
+
+Use [CST, Theorem 1.2] with conductor $p^s$. The unit index of the
+nonmaximal order is one. The only inert prime of the level is
+$q\parallel N$, and $\xi$ is trivial on the rational ideal $(q)$.
+There are no common prime factors of $D$ and $N$. With
+$P_\xi(g)=\sum_t g(x_s(t))\xi(t)$, the formula is
+\[
+ p^sL(E/K,\xi,1)=
+ \frac{8\pi^2(f,f)}{\sqrt D\,(g,g)_{\rm def}}\,
+ P_\xi(g)P_{\xi^{-1}}(g).
+ \tag{O9}
+\]
+The divisor convention in [CST] associates to the function $g$
+the vector $\sum_x g(x)[x]/w_x$. Its norm is exactly the one
+in (O5). Changing the initial Gross point by an ideal class
+multiplies the last two factors by inverse character values.
+Inserting (O7)--(O9) in (O6) proves the second formula with the
+\emph{same} $b$. Each finite-character identity proves the
+corresponding series identity. The first identity evaluated at
+one sufficiently ramified character with nonzero value puts $b$
+in a finite coefficient extension. Such a character exists by the
+one-variable main conjecture and Weierstrass preparation. After
+clearing denominators each difference is a bounded one-variable
+series over a finite extension and has infinitely many distinct
+zeros, so it vanishes by the same preparation theorem.
+\end{proof}
+
+\subsection{The period and the local factors}
+
+\begin{lemma}\label{lem:orient-period}
+One has
+\[
+ [B_K]=[m_E n]=[C(E)C(E')]
+       \quad\text{in }\mathbb Q^\times/\mathbb Q^{\times2}.
+ \tag{O10}
+\]
+\end{lemma}
+\begin{proof}
+Let $\phi:X_0(N)\to E$ be a modular parametrization of degree
+$\delta$, with $\phi^*\omega_E=c_\phi\,2\pi i f(z)\,dz$.
+The area $A_E=\frac i2\int_{E(\mathbb C)}\omega_E\wedge
+\overline{\omega_E}$ satisfies
+\[
+ 4\pi^2 c_\phi^2(f,f)=\delta A_E .
+ \tag{O11}
+\]
+The definite eigenvector satisfies
+\[
+ (g,g)_{\rm def}\in\delta n\,\mathbb Q^{\times2}.
+ \tag{O12}
+\]
+Here is the monodromy argument keeping track of the square class.
+The geometric character group of $J_0(N)$ at $q$ identifies with
+degree-zero divisors on the supersingular points with level
+$\Gamma_0(N/q)$, and its monodromy form is the restriction of
+$\operatorname{diag}(w_x)$ [R, \S\S2--3]. The supersingular
+description identifies this set with the above definite ideal
+classes. The Hecke action on divisors is the transpose of that
+on functions for the evaluation pairing. The monodromy form
+identifies a divisor with coefficients $v_x$ with the function
+having values $w_xv_x$. At primes away from $N$ the Hecke
+operators are self-adjoint for this form.
+Let $\pi:J_0(N)\to E$ be induced by $\phi$ and $e$ a generator of
+the geometric character group of $E$ at $q$. Functoriality of
+the monodromy pairing and $\pi\pi^\vee=[\delta]$ give
+\[
+  (\pi^*e,\pi^*e)_{J_0(N)}
+    =(e,(\pi^\vee)^*\pi^*e)_E=\delta(e,e)_E=\delta n .
+\]
+The last equality uses the geometric component order at
+multiplicative reduction. The image lies on the $f$-eigenline
+by Hecke equivariance away from $N$. This line is one-dimensional
+over $\mathbb Q$ by multiplicity one and newness at the full
+level. It therefore corresponds to a rational multiple of $g$,
+proving (O12). No saturation or optimality of the quotient is
+required.
+
+For the real periods,
+\[
+ \sqrt D\,\Omega_E\Omega_{E'}=2m_E A_E .
+ \tag{O13}
+\]
+Indeed the twist isomorphism over $K$ identifies the lattices
+up to the scale $1/\sqrt{-D}$ and sign. For minimal differentials
+there is no extra rational scale. Outside $D$ this follows by
+unramified base change for N\'eron models, and at $\ell\mid D$
+the original curve has good reduction, $\ell\ge5$, and the
+twisted discriminant has valuation $6$, already minimal.
+For $m_E=2$ the period lattice is rectangular and the product of
+the primitive real and absolute imaginary periods is $A_E$.
+For $m_E=1$ the rectangular sublattice they span has index two
+and the product is $2A_E$. Each total real period contributes
+$m_E$ components, since twisting preserves the discriminant sign.
+This proves (O13). Equations (O11)--(O13) give
+$B_K\in (m_E n)^{-1}\mathbb Q^{\times2}$.
+
+At split bad primes the local product of Tamagawa numbers is a
+square. At $q$ one curve has split and the other nonsplit
+multiplicative reduction, giving product $n\gcd(2,n)$.
+At $\ell\mid D$ Tate's algorithm for $I_0^*$ gives
+$c_\ell(E')=\#\widetilde E[2](\mathbb F_\ell)$, since the residual
+cubic is the good cubic up to a change of scale. This contributes
+a factor $2$ modulo squares exactly when Frobenius is a
+transposition on the three nonzero two-torsion points.
+The parity of the number $t$ of these transpositions is given by
+\[
+ (-1)^t=\left(\frac{\Delta_E}{D}\right)
+       =\operatorname{sgn}(\Delta_E)\chi_{-D}(|\Delta_E|)
+       =\operatorname{sgn}(\Delta_E)(-1)^n .
+\]
+The middle identity is quadratic reciprocity, including its
+supplement at $2$, since $D\equiv3\bmod4$. Hence the exponent of
+$2$ in $2^t\gcd(2,n)$ is odd exactly when $\Delta_E>0$, that is,
+when $m_E=2$. This proves (O10).
+\end{proof}
+
+\subsection{Proof of the comparison and the leading-term consequence}
+
+\begin{proof}[Proof of Theorem \ref{thm:orient-product}]
+Over a sufficiently large finite coefficient extension $L/\mathbb Q_p$
+the two series $F^\Sigma$ and $D_K^{\rm alg}$ generate the same
+ideal in $L[[T,S]]$. To see this, use [SU, Theorem 3.6.5] for the
+imprimitive Fitting ideal, and [MR, Theorem 7.7] for the primitive
+presentation. Localizing at the augmentation and completing
+discards the difference of the two Selmer conditions. Indeed
+away from $p$ the rational specialization of the local cochain
+complex and of its unramified subcomplex is acyclic. There are
+no invariants of $V_p E$ over a finite local field away from $p$
+by finiteness of local $p$-power torsion, the second cohomology
+vanishes by duality, and the local Euler characteristic gives
+vanishing of the first. On inertia invariants Frobenius minus one
+is invertible. Equivalently the dual local correction modules
+are killed after completion by Euler polynomials with nonzero
+augmentation. In the ordinary condition at $p$ the unramified
+quotient has no invariants at the rational special fibre, since
+$\alpha\ne1$. Thus the usual ordinary and strict ordinary conditions
+also agree there. Fitting ideals commute with this base change.
+If the dual action uses inverse reciprocity the algebraic determinant
+is replaced by its involute, which here equals itself since $d_K$
+is even.
+
+Write $F^\Sigma=W D_K^{\rm alg}$ for a unit $W$ over the completed
+coefficient ring. The restrictions of $W$ have the same constant
+term. On the cyclotomic line, (O3) and
+Lemma \ref{lem:orient-analytic} give
+\[
+ \frac{W(0,0)}{bP_0}=\frac{U_E(0)U_{E'}(0)}{a(0)}.
+ \tag{O14}
+\]
+In particular this ratio belongs to $\mathbb Q_p^\times$.
+For a nonzero series $G(S)$ write $\operatorname{in}(G)$ for the
+scalar coefficient of its lowest nonzero power. Nonvanishing in
+(O8) implies that $D_K^{\rm alg}(0,S)$ is nonzero. On this axis
+we have
+\[
+ \frac{W(0,0)}{bP_0}=
+ \frac{w(E)B_K\,\operatorname{in}(\Theta)^2}
+      {\operatorname{in}(D_K^{\rm alg}(0,S))}.
+ \tag{O15}
+\]
+Every quantity on the right is already in $\mathbb Q_p^\times$.
+This order of comparison is important. A nonsquare in $\mathbb Q_p$
+can become a square after coefficient extension.
+By Lemma \ref{lem:orient-restrict} the two signs in (O15) cancel
+modulo squares, and $[a(0)]=1$. Combining (O14), (O15) and (O10)
+proves the theorem.
+\end{proof}
+
+\begin{corollary}[Leading coefficient up to a square unit]
+\label{cor:orient-leading}
+Suppose (O2) holds and $\operatorname{Sha}(E/\mathbb Q)$ is finite.
+Write $r=\operatorname{rank}E(\mathbb Q)$ and let
+$\operatorname{Reg}_\gamma(E)$ be the determinant of $h_\gamma$
+on a basis modulo torsion. Then $\mathcal L_E\in T^r\Lambda$ and
+there exists $u\in\mathbb Z_p^\times$ with
+\[
+ [T^r]\mathcal L_E
+ =u^2(1-\alpha^{-1})^2\operatorname{Reg}_\gamma(E)
+   \frac{\#\operatorname{Sha}(E/\mathbb Q)\,C(E)}
+        {\#E(\mathbb Q)_{\rm tors}^2}.
+ \tag{O16}
+\]
+The identity includes the possibility of a zero regulator.
+At $p=3$ the quotient of the left side by the predicted leading
+coefficient, when defined, is consequently $1\bmod 3$.
+\end{corollary}
+\begin{proof}
+Choose an integral basis at $T=0$ starting with a basis of the
+kernel of $H_E(0)$, and lift it to $\Lambda$. By [MR, Theorem 7.7]
+this kernel identifies with the completed free Mordell--Weil group,
+and the torsion of the cokernel has order
+$\#\operatorname{Sha}(E/\mathbb Q)[p^\infty]$.
+The matrix at $0$ is alternating, with a nonsingular complementary
+block $J$. The determinant of $J$ is a square and has valuation
+$v_p(\#\operatorname{Sha})$. The degree-one term on the kernel is
+$h_\gamma$ by the Bockstein formula. Expanding the determinant,
+all terms have order at least $r$ and the degree-$r$ coefficient
+is $\det J\,\operatorname{Reg}_\gamma(E)$ in this basis. A basis
+change contributes only a square unit at zero. The finite
+Tate--Shafarevich group has square order by the alternating perfect
+Cassels--Tate pairing, so $\det J/\#\operatorname{Sha}$ is a
+square unit. Both $1-\alpha^{-1}$ and the torsion order are
+$p$-units by hypothesis. This proves (O16) from (O2), including
+the zero case. At $3$ every unit square reduces to one.
+\end{proof}
+
+\subsection{Scope and sources}
+
+The product comparison is independent of the recent low-rank BSD
+and finiteness claims. For positive sign the individual orientation
+uses the rank-zero square class for just one twist.
+The resulting square class does not determine the full unit.
+The argument neither identifies the complex leading coefficient
+in rank two nor proves that its ratio to the real regulator and
+period is rational. A related square-class result for the
+$p$-adic quotient of rank-two CM curves, via derived Heegner
+classes and under additional hypotheses, appears in [CF]. The
+multiplicative prime in the comparison here excludes those curves.
+
+\begin{description}
+\item[{[MR]}] B.~Mazur and K.~Rubin,
+\href{https://www.math.uci.edu/~krubin/preprints/organization.pdf}
+{\emph{Organizing the arithmetic of elliptic curves}},
+Adv.\ Math.\ 198 (2005), 504--546. See the orientation question
+in the introduction, Propositions 6.5--6.6, Theorems 7.3, 7.5,
+7.7 and Corollary A.3.
+\item[{[N]}] J.~Nekov\'a\v r,
+\href{https://www.numdam.org/item/AST_2006__310__R1_0/}
+{\emph{Selmer complexes}}, Ast\'erisque 310 (2006),
+\S\S6--9 and 11, for derived control, self-duality and heights.
+\item[{[SU]}] C.~Skinner and E.~Urban,
+\href{https://oar.princeton.edu/bitstream/88435/pr1px18/1/MC.pdf}
+{\emph{The Iwasawa main conjectures for $\mathrm{GL}_2$}},
+Invent.\ Math.\ 195 (2014), 1--277. See the odd-prime convention
+in \S2, \S\S3.4.4--3.4.6, 3.6.7, 8.1.3 and Theorems 3.6.5,
+3.6.9.
+\item[{[CH]}] M.~Chida and M.-L.~Hsieh,
+\href{https://www.math.ntu.edu.tw/~mlhsieh/research/central.pdf}
+{\emph{Special values of anticyclotomic $L$-functions for modular forms}},
+J.\ Reine Angew.\ Math.\ 741 (2018), 87--131.
+We use the construction in \S4 and Theorems B and C.
+\item[{[CST]}] L.~Cai, J.~Shu and Y.~Tian,
+\href{https://arxiv.org/pdf/1408.1733}
+{\emph{Explicit Gross--Zagier and Waldspurger formulae}},
+Theorem 1.2, for the absolute normalization of the toric periods.
+\item[{[R]}] K.~Ribet,
+\href{https://math.berkeley.edu/~ribet/Articles/invent_100.pdf}
+{\emph{On modular representations of
+$\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)$ arising
+from modular forms}}, Invent.\ Math.\ 100 (1990), 431--476,
+\S\S2--3.
+\item[{[Low]}] OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{\emph{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}},
+October 2026 preprint, used as a hypothesis.
+\item[{[FH]}] S.~Friedberg and J.~Hoffstein,
+\href{https://annals.math.princeton.edu/1995/142-2/p04}
+{\emph{Nonvanishing theorems for automorphic $L$-functions on
+$\mathrm{GL}(2)$}}, Ann.\ of Math.\ 142 (1995), 385--423.
+\item[{[CF]}] M.~Calonge Fabregat,
+\href{https://arxiv.org/abs/2611.09192}
+{\emph{Elliptic units, derived Heegner classes and the $p$-adic
+Birch and Swinnerton-Dyer quotient of CM elliptic curves of rank two}},
+November 2026 preprint, Theorems 6.2 and 6.4.
+\end{description}

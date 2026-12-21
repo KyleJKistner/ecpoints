@@ -7,7 +7,7 @@ Keep an elliptic curve fixed and allow its coordinates to use a larger number sy
 - [Research handoff](AGENTS.md) gives other agents a starting point and the unresolved step for each line of work.
 - [Results and hypotheses](RESULTS.md) separates the individual claims from the [deductions across papers](SYNTHESIS.md).
 - [Proof audit](AUDIT.md) and [verification guide](VERIFICATION.md) identify assumptions, independent calculations and checks reported by earlier authors.
-- [Inventory](INVENTORY.md) and [machine-readable catalog](catalog.csv) locate all 78 saved items and identify which originals are missing.
+- [Inventory](INVENTORY.md) and [machine-readable catalog](catalog.csv) link all 78 originals to the working sources and reading copies.
 
 ### Source code and papers
 
@@ -17,7 +17,9 @@ Keep an elliptic curve fixed and allow its coordinates to use a larger number sy
 | [Cubic fields](papers/cubic-rank/README.md) | 12 papers on parity, exact rank, height and Selmer bounds. Start with [Cubic Rank](papers/cubic-rank/Cubic_Rank.pdf). |
 | [Rank distribution](papers/rank-distribution/README.md) | Nine papers on new and inherited points. Start with [Rank Distribution](papers/rank-distribution/Rank_Distribution.pdf). |
 | [Fields of arbitrary degree](papers/all-degrees/README.md) | Seven papers on stability, solvable counts and twists, including the earlier moments supplement. |
-| [Original downloads](originals/README.md) | Preserved downloads, checksums, source versions and any gaps. The working projects above are already unpacked. |
+| [Prescribed ranks](papers/primitive-bsd/positive/README.md) and [relative BSD](papers/relative-bsd/cubic/Research_Review.md) | Prime-degree constructions, changes in Sha, and [four separate investigations](RESULTS.md#what-the-companion-papers-change). |
+| [Towers](papers/tower-fields/README.md) and [nonabelian fields](papers/nonabelian/Nonabelian_Readme.md) | Distinguish new points in the final step from ones inherited from a smaller field. |
+| [Original downloads](originals/README.md) | 42 PDFs, ten reviews, 24 ZIPs, the Lean Git bundle and a [subtitled video](originals/README.md#video). The source guide maps 17 unpacked packages and seven earlier Lean snapshots. |
 
 ## What we have learned
 
@@ -38,7 +40,7 @@ For any fixed elliptic curve over the rationals, the [all-cubic calculation](SYN
 
 The idea is to construct the desired group over a smaller field and then count the extensions that preserve every point. The [tower calculation](TRANSFER.md) explains why a single lower field can matter and where this argument fails. The claim depends on the manuscript proofs and has not been formally verified. The [audit](AUDIT.md) traces the inputs and gives a shorter count for the numerical examples.
 
-**Research status · December 2026.** These are AI-assisted drafts, computational studies and model-generated reviews. This collection makes no priority claim. [OpenAI's family 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) supplies weak BSD over $\mathbf Q$ and finiteness of Sha over all number fields. [Independent checks](https://math.mit.edu/~drew/openai-bsd/) cover those external Lean theorems. The [Selmer proof record](VERIFICATION.md#reading-the-replay-record) concerns selected algebraic steps. The arithmetic arguments and statistical claims still need independent review.
+**Research status · December 2026.** These are AI-assisted drafts, computational studies and model-generated reviews. This collection makes no priority claim. [OpenAI's family 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) supplies weak BSD over $\mathbf Q$ and finiteness of Sha over all number fields. [Independent checks](https://math.mit.edu/~drew/openai-bsd/) cover those external Lean theorems. A [fresh Lean kernel replay](VERIFICATION.md#reading-the-replay-record) passed for the Selmer model. It verifies algebraic implications under stated assumptions. The arithmetic arguments and statistical claims still need independent review.
 
 ## Which arguments bear on each question?
 

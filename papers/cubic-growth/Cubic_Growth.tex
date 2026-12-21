@@ -1,0 +1,1045 @@
+\input{preamble}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \hfill 20 DECEMBER 2026}
+\vspace{17pt}
+
+\noindent{\sffamily\bfseries\LARGE\color{ink} Rank growth across cubic fields\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} Parity, small Selmer groups and varying quadratic resolvents\par}
+\vspace{7pt}{\color{accent}\hrule height 1pt}
+\vspace{10pt}
+Fix an elliptic curve $E/\Q$. Count cubic fields $L$ once up to isomorphism,
+in order of absolute discriminant. Write $\Delta r=\rk E(L)-\rk E(\Q)$.
+A positive lower proportion means a positive limit inferior in this full
+family. Here are the main proposed deductions.
+
+\status{Every curve.}
+The proportion of fields with odd $3^\infty$-Selmer corank gain has
+an explicit limit. It lies between $11/28$ and $3/4$. Using the recent
+finiteness result [O] as an external input, the same limit holds for
+odd rank gain. No condition on $E[3]$ enters this calculation.
+
+\status{Points of order eleven.}
+For $X_1(11)$ the limit is $64/133$. Thus, using [O], at least
+$48.12\%$ of all cubic fields support infinitely many elliptic curves
+with distinct $j$-invariants and a point of order eleven. The other
+fields may include some of even positive rank. For pure cubics,
+$11\mid m$ gives positive rank for \emph{every} $L=\Q(\sqrt[3]{m})$
+with $m>1$ cube-free, using [O].
+
+\status{Exact gains on two positive proportions.}
+Start with \emph{any} elliptic curve over $\Q$ having a rational
+$3$-isogeny. For a positive lower proportion of its quadratic twists,
+fix the twist $E$. Then $\Sel_3(E/L)$ has dimension zero and one
+on two respective positive lower proportions of cubic fields.
+Its $3^\infty$-Selmer corank has the same values. Rank zero follows
+directly, and rank one follows using [O]. The base rank is zero.
+We include a specific such twist in \S5. A separate result applies
+to every curve with a rational point of order two.
+
+\status{Proof dependencies.}
+Sections 1--7 use neither the common matrix in the previous pure cubic
+draft [P] nor its prime-selection estimates. Section 8 discusses extending
+that method and has a different verification status. The precise
+density of rank growth among all cubic fields remains open here.
+The new paper arguments have not been refereed. Only a finite
+linear algebra step has been checked in Lean in this work.
+
+\vfill
+\noindent{\small\color{muted} Prepared with OpenAI Codex. The references and verification
+notes distinguish external results, new deductions and open verification questions.}
+\clearpage
+\section{What the finiteness result changes}
+For a number field $J$, put $s_p(J)=\cor_{\Z_p}\Sel_{p^\infty}(E/J)$
+and $d_p(J)=\dim_{\F_p}\Sel_p(E/J)$. Write $w_J=w(E/J)$ for the
+global root number. When the curve is changed, indicate it explicitly.
+The Kummer sequences give
+\[
+\begin{aligned}
+s_p(J)&=\rk E(J)+\cor_{\Z_p}\Sha(E/J)[p^\infty],\\
+d_p(J)&=\rk E(J)+\dim_{\F_p}E(J)[p]+\dim_{\F_p}\Sha(E/J)[p].
+\end{aligned}
+\]
+In particular,
+\[
+  d_p(J)-\dim E(J)[p]-s_p(J)\quad\text{is nonnegative and even}. \tag{1}
+\]
+Indeed this is the dimension of the $p$-torsion in the finite
+quotient of $\Sha[p^\infty]$ by its divisible subgroup. The
+Cassels--Tate pairing there is perfect and alternating for elliptic
+curves. A zero or one for $d_p(J)-\dim E(J)[p]$
+therefore determines $s_p(J)$ even without finiteness.
+
+\status{External input [O].}
+The December 19 manuscript states finiteness of $\Sha$ for abelian
+varieties over every number field. The accompanying formalization
+scope explicitly includes equality of Selmer corank and rank.
+Throughout this note, using [O] means taking that assertion as
+an input. We have not rechecked the full Lean dependency tree or
+audited the translation of its definitions into the classical ones.
+The rank equality over $\Q$ alone would not justify this step over $L$.
+
+For any cubic $L$ the normal closure is a $3$-extension of an abelian
+extension of $\Q$. Theorem 1.11 of [DD] gives
+\[
+ (-1)^{s_3(L)-s_3(\Q)}=w_L/w_\Q.                    \tag{2}
+\]
+Restriction followed by corestriction is multiplication by three,
+so the corank gain is nonnegative. With [O] the same sign determines
+the parity of $\Delta r$. Finiteness is only needed on the new part,
+since the base contribution cancels.
+
+\status{When a rank statement gives equality of points.}
+Only finitely many cubic fields with $\Delta r=0$ can contain a
+new point. If $P\in E(L)$ then some positive multiple is rational,
+so $3P-\Tr_{L/\Q}P$ is torsion. There are finitely many torsion
+points of degree at most three by Northcott. Translating $P$ by
+$E(\Q)$ makes its trace belong to a finite list of representatives
+modulo $3E(\Q)$. Multiplication by three has finite fibres.
+Each nonrational representative generates its cubic field.
+\clearpage
+\section{Odd growth in the entire cubic family}
+For each finite bad prime $p$, let $A=\prod_i J_i$ run through
+the cubic \'etale $\Q_p$-algebras. Define
+\[
+ b_p(A)=\frac{\prod_i w(E/J_i)}{w(E/\Q_p)},\qquad
+ \mu_p=\frac{\sum_A b_p(A)/(|\operatorname{Aut} A|\,D_p(A))}
+                  {\sum_A 1/(|\operatorname{Aut} A|\,D_p(A))},
+\]
+where $D_p$ is the absolute discriminant power of $p$. Good primes
+have relative sign one even after ramified base change.
+\begin{theorem}\label{thm:mass}
+For every $E/\Q$ the limiting proportion with $s_3(L)-s_3(\Q)$ odd is
+\[
+ P_E=\frac12+\frac14\prod_{p\mid N_E}\mu_p ,
+              \qquad \frac{11}{28}\le P_E\le\frac34.           \tag{3}
+\]
+The count has the form $P_E X/(3\zeta(3))+O_E(X^{5/6})$ up to
+absolute discriminant $X$. With [O], the formula counts odd rank
+gain and bounds the lower proportion with any rank gain from below.
+\end{theorem}
+\begin{proof}
+Bhargava--Taniguchi--Thorne [BTT, Theorem 1.3] give the product
+of the local masses at a fixed list of places, with signature
+probabilities $1/4$ totally real and $3/4$ complex. The relative
+infinite sign is respectively $+1$ and $-1$, since every real or
+complex place has sign $-1$. Hence the expected relative sign tends
+to $-\half\prod\mu_p$. Now use (2). Summing over the finitely many
+local choices gives the error term by absorbing the secondary terms.
+The five splitting types have the following mass numerators.
+\[
+\begin{array}{lccccc}
+\toprule
+&111&12&3&\text{partially ramified}&\text{totally ramified}\\
+\midrule
+(p^2+p+1)\Pr &p^2/6&p^2/2&p^2/3&p&1\\
+\bottomrule
+\end{array}
+\]
+The first and third types always have $b_p=1$. For the third
+use invariance under odd unramified extension [C, Corollary 4.6].
+Even assigning $-1$ to every other type gives
+$\mu_p\ge-(p+1)/(p^2+p+1)\ge-3/7$. A negative product has at
+least one such negative factor and all factors have modulus at
+most one. This proves (3).
+\end{proof}
+The argument also gives a joint parity law for any fixed finite
+list of curves. For a sublist, multiply their $b_p$ before taking
+the local means, inserting one at primes of good reduction.
+The archimedean mean is $-1/2$ for an odd sublist and $1$ otherwise.
+These products are all Fourier coefficients of the joint sign law.
+\clearpage
+\subsection{A modular consequence for all cubic fields}
+For $E=X_1(11)$ use $y^2+y=x^3-x^2$. Its discriminant is $-11$,
+and reduction at 11 is split multiplicative. Its rational
+group has order five [D, Example 4]. The relative local sign at
+11 is $(-1)^{g-1}$ where $g$ is the number of places over 11.
+Thus the types with $g$ even are precisely $12$ and partial ramification.
+\[
+ \begin{array}{lccc}
+ \toprule
+  &\text{relative sign at 11}&\text{local mass}&
+    \text{signature giving odd gain}\\
+ \midrule
+ 111,\ 3,\ \text{total}&+1&123/266&\text{complex}\\
+ 12,\ \text{partial}&-1&143/266&\text{totally real}\\
+ \bottomrule
+ \end{array}
+\]
+Consequently
+\[
+ P_{X_1(11)}=\frac34\frac{123}{266}
+             +\frac14\frac{143}{266}=\frac{64}{133}.          \tag{4}
+\]
+Each positive-rank field supplies infinitely many noncuspidal points.
+The modular interpretation gives elliptic curves over that field with
+a point of exact order eleven, and the finite $j$-map gives infinitely
+many distinct $j$-invariants. Conversely a rank-zero field can have
+such a curve only if it acquires a new torsion point on $X_1(11)$,
+since all five rational points are cusps [N]. There are only finitely
+many such cubic fields. Using [O], the lower density is therefore
+at least $64/133$. The ordinary density exists and equals this value if
+and only if even positive rank has density zero. Formula (4) alone gives no such upper bound.
+
+\subsection{Contrasting the two populations}
+For $L=\Q(\sqrt[3]{m})$ with $m>1$ cube-free, the signature is complex.
+For $11\nmid m$ the factorization at 11 has type $12$ since cubing
+is bijective on $\F_{11}^\times$ and there is no primitive cube root
+of unity. For $11\mid m$ there is total ramification. Hence
+\[
+ (-1)^{s_3(L)}=-1\quad\Longleftrightarrow\quad 11\mid m .
+\]
+With [O] every field in the second case has positive rank.
+The second case has limiting share $2/13$ in field order and
+$12/133$ in cube-free radicand order [P, \S7]. These shares are
+lower bounds on the corresponding frequencies of positive rank.
+They become exact if one also accepts the proposed minimal-growth
+argument of [P]. The lower bounds use none of that argument.
+In fact [D, Lemma 5] proves infinitely many positive-rank
+exceptions with $11\nmid m$.
+\clearpage
+\section{From a quadratic twist to a cubic field}
+Let $M/\Q$ have group $S_3$. Write $K=\Q(\sqrt D)$ for its quadratic
+field, $L$ for a cubic subfield, $\sigma$ for a generator over $K$,
+and $\tau$ for the transposition fixing $L$. Use the following conditions.
+\begin{enumerate}[label={(\roman*)},leftmargin=2.2em]
+\item $\Sel_3(E/\Q)=0$ and $E(K)[3]=0$.
+\item Every place of $K$ over $3N_E$ splits completely in $M/K$.
+\item If $v$ ramifies in $M/K$, then $\widetilde E(k_v)[3]=0$.
+\end{enumerate}
+Here $k_v$ is the residue field and (ii) ensures good reduction in (iii).
+
+\begin{theorem}\label{thm:transfer}
+Write $t=\dim_{\ff}\Sel_3(E^{D}/\Q)$ for the quadratic twist.
+Under (i)--(iii) there is an injection
+\[
+         \Sel_3(E/L)\hookrightarrow\Sel_3(E^{D}/\Q),\qquad
+         d_3(L)\equiv t \pmod 2.                              \tag{5}
+\]
+If $t=0$ or $1$, then $d_3(L)=s_3(L)=t$. With [O] also $\rk E(L)=t$
+and $\Sha(E/L)[3^\infty]=0$. The conclusions for $t=0$ need no [O].
+\end{theorem}
+\begin{proof}
+Put $U=\Sel_3(E/M)$. Since a nonzero module in characteristic three
+for a cyclic group of order three has invariants, $E(M)[3]=0$.
+Restriction identifies $U^{\tau=1}=\Sel_3(E/L)$ by coprime descent.
+We also have
+\[
+ U^{\sigma=1}=\Sel_3(E/K)=\Sel_3(E^{D}/\Q)
+\]
+via restriction and the minus eigenspace for $\tau$. The last equality
+uses quadratic descent, since the plus eigenspace vanishes by (i).
+
+For the first equality, inflation--restriction gives the assertion for
+global $H^1$ with coefficients $E[3]$. Locally a class becomes Kummer
+precisely when its image in $H^1(K_v,E)[3]$ dies on restriction.
+The kernel is zero at split places and at good unramified places
+away from 3 by the unramified Kummer description. At a ramified
+place local duality identifies the dual kernel with the norm
+quotient. The norm contains the triples, and multiplication by
+three is surjective on $E(K_v)$ by (iii) and the formal group.
+This proves the local assertion. In particular $U$ has no joint
+fixed vector other than zero.
+\clearpage
+For $x\in U^{\tau=1}$, the orbit sum $x+\sigma x+\sigma^{-1}x$
+is jointly fixed, hence zero. Thus in characteristic three
+\[
+   N x=\sigma x-\sigma^{-1}x\quad\text{satisfies}\quad
+   \sigma N x=N x .
+\]
+If $N x=0$ then $\sigma x=x$, so $x=0$. This proves the injection.
+For the parity, at every bad place and at infinity we have
+$L\otimes\Q_v\simeq\Q_v\times(K\otimes\Q_v)$ by (ii), since
+the decomposition group embeds into the order-two quotient.
+The same root number identity holds at good primes since all
+local signs are one. Consequently $w_L=w_\Q w_K$.
+Theorem 6.4 of [DD] gives
+\[
+   (-1)^{s_3(\Q)+s_3(K)+s_3(L)}=w_\Q w_K w_L=1.
+\]
+Apply (1) and $E(M)[3]=0$. When $t\le1$ the parity and the
+injection force equality. The Kummer sequences give the remaining
+statements, including rank zero directly if $d_3(L)=0$.
+\end{proof}
+
+\begin{corollary}[The group over the closure]\label{cor:closure}
+If $t=1$, the dual of $\Sel_{3^\infty}(E/M)$ is free of rank one
+over $\zz[\langle\sigma\rangle]$. A generator can be chosen on which
+$\tau$ acts by $-1$. This conclusion is independent of [O].
+\end{corollary}
+\begin{proof}
+The operator $\sigma-1$ on $U$ has cube zero and one-dimensional
+kernel, so $\dim U\le3$. In the rationalized dual, invariants under
+a subgroup give the Selmer corank over its fixed field by restriction
+and corestriction up to isogeny. The trivial, sign and standard
+representations therefore have multiplicities $0,1,1$ respectively.
+The corank is three. Since $E(M)[3]=0$, $U$ is the subgroup killed
+by three in the divisible-coefficient Selmer group. The dual thus
+has $\zz$-rank three and dimension three modulo three. It has no
+finite torsion. Its reduction modulo $(3,\sigma-1)$ is dual to
+$U^{\sigma=1}$ and has sign $-1$ under $\tau$. Lift a generator
+and project by $(1-\tau)/2$. Nakayama over the local group ring
+gives a surjection from the regular module, an isomorphism by rank.
+\end{proof}
+This calculation is related to the regular representation result
+of Mazur--Rubin [MR, Theorem 7.3]. Here all places over three split,
+and the elementary operator also bounds the finite Selmer group
+over the non-Galois subfield.
+\clearpage
+\section{Linear counts by varying the quadratic field}
+Call a prime $q\nmid 3N_E$ silent here if $q\equiv1\bmod 3$
+and $\widetilde E(\F_q)[3]=0$. Let $S$ be the rational primes
+dividing $3N_E$ and choose a fixed set $T$ of $|S|+2$ silent primes.
+
+\begin{lemma}\label{lem:ring}
+For every quadratic field $K$ split at $T$, other than
+$\Q(\sqrt{-3})$, there is an $S_3$ extension $M/\Q$ with quadratic
+subfield $K$, satisfying (ii)--(iii), whose cubic subfield has
+\[
+  |\disc L|\le |\disc K|\left(\prod_{q\in T} q\right)^2 .        \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Let $f=\prod_{q\in T}q$. The ring class group of the order of conductor
+$f$ contains the quotient of
+\[
+ \prod_{q\in T}(\OO_K/q\OO_K)^\times/\F_q^\times
+           \ \simeq\ \prod_{q\in T}\F_q^\times
+\]
+by the image of $\OO_K^\times$, by the order class group exact
+sequence. Each factor contributes one to the $3$-rank. Units cost
+at most one by Dirichlet's theorem and the exclusion of $\Q(\sqrt{-3})$.
+The ambient finite abelian group has at least this $3$-rank, as seen
+on subgroups killed by three. Its space of characters to $\ff$
+therefore has dimension at least $|S|+1$.
+
+Conjugation inverts the ideal classes since the product with the
+conjugate is generated by a rational number prime to the conductor
+on representatives coprime to $f$. For each $p\in S$, killing the
+Frobenius at one place kills it at all the places above $p$.
+These $|S|$ linear equations leave a nonzero character. Its cyclic
+cubic field over $K$ is Galois over $\Q$ with inversion action,
+thus has group $S_3$ over $\Q$. Ramification over $K$ occurs only
+above $T$ and satisfies (iii). If the character conductor is
+$f'\OO_K$, then $f'\mid f$ by conjugation and square-freeness.
+The discriminant of the cubic subfield has absolute value
+$|\disc K|(f')^2$ by the conductor formula for the induced
+character, the standard constituent of the permutation representation.
+This proves (6).
+\end{proof}
+This uses the ring class construction in [G] with extra primes to
+make splitting automatic under the selected character. It also
+works for real quadratic fields. Distinct $K$ produce distinct cubic
+fields, since their normal closures recover $K$.
+\clearpage
+\begin{theorem}[Curves admitting a rational $3$-isogeny]\label{thm:isog}
+Suppose $E/\Q$ admits a degree-three isogeny over $\Q$ with kernel
+character $\lambda$, where $\lambda\ne1,\epsc$ and $\epsc$ is
+the mod-three cyclotomic character. Suppose $\Sel_3(E/\Q)=0$.
+For $i=0,1$ there are constants $c_i(E)>0$ such that for all
+sufficiently large $X$,
+\[
+ \#\{L:|\disc L|\le X,\ d_3(L)=s_3(L)=i\}\ \ge c_i(E)X.          \tag{7}
+\]
+The fields may be chosen non-Galois with pairwise distinct
+quadratic resolvents for each $i$. In the case $i=1$ they satisfy
+Corollary~\ref{cor:closure}. For every elliptic curve over $\Q$
+admitting a rational $3$-isogeny, a positive lower proportion of
+its quadratic twists, ordered by absolute square-free parameter,
+satisfy the hypotheses on $E$.
+\end{theorem}
+\begin{proof}
+The two constituents of $E[3]$ are $\lambda$ and $\lambda\epsc$.
+Take $q$ split in $\Q(\mu_3)$ with $\lambda(q)=-1$. Such primes
+have positive density by the character hypothesis, and both
+eigenvalues are $-1$. Fix $T$ as above. Outside finitely many $K$
+we have $E(K)[3]=0$, since $E(\Q)[3]=0$ and only finitely many
+quadratic fields occur in $\Q(E[3])$.
+
+Write $E^D$ for the twist by a square-free integer $D$, and $\phi_D$
+for the twisted isogeny. The proof of [BKLOS, Theorem 2.6(i)] over
+$\Q$ gives nonempty finite local conditions on $D$ making the global
+Selmer ratio $c(\phi_D)$ equal to $1$, and another choice making
+it $3$ or $1/3$. One can use the same finite places and change the
+real sign. These conditions are at the bad places, 3 and infinity.
+Also require $D$ locally square at every $q\in T$. This preserves the
+ratios since the primes are good away from three and the twist there
+is trivial. Both sets have positive density by elementary
+square-free counting.
+
+On the first set [BKLOS, Theorem 2.1] gives mean isogeny Selmer
+size two. Thus at least half in lower proportion have size one.
+By Cassels' ratio formula the dual group is then trivial too,
+after omitting the finitely many parameters giving rational
+kernel points on either side. The isogeny exact sequence gives
+$d_3(E^D/\Q)=0$. On the second set choose the isogeny or its dual
+with ratio $1/3$. Its mean size is $4/3$, so at least $5/6$ in
+lower proportion have trivial group on this side.
+\clearpage
+The other group then has dimension one. The exact sequence gives
+$d_3(E^D/\Q)\le1$ and the parity in [BKLOS, \S9.2] gives equality.
+The parity applies to the original twist whichever direction was
+used for the mean. This step is why one can impose all the
+auxiliary splitting requirements without an independence assumption.
+
+For each good $D$, use Lemma~\ref{lem:ring} with $K=\Q(\sqrt D)$
+and apply Theorem~\ref{thm:transfer}. Since $|\disc K|\le4|D|$,
+taking $|D|\le X/(4f^2)$ suffices. This gives (7). To obtain the
+last assertion of the theorem, first apply the ratio-one argument
+to the starting curve with no auxiliary splitting conditions. Remove
+the at most two squareclasses making the kernel character trivial
+or cyclotomic. For each remaining base twist with vanishing Selmer
+group, apply (7) with that curve fixed. The constants are allowed
+to depend on this first twist.
+\end{proof}
+
+\subsection{How much of the argument uses the isogeny?}
+For an arbitrary $E$ with $\Sel_3(E/\Q)=0$ and infinitely many
+silent primes, a sufficient condition for the conclusion of (7) for
+a given $i$ is a positive lower proportion of square-free $D$
+with $d_3(E^D/\Q)=i$. No splitting requirements on these $D$
+are needed. Choose a large but fixed pool of silent primes.
+Among square-free integers the indicators for splitting at those
+primes are asymptotically independent with probabilities
+$q/(2(q+1))$. Make the limiting proportion with fewer than
+$|S|+2$ split primes smaller than half the hypothesized lower
+proportion. Take $T$ from the split primes for each remaining $D$.
+The product of the entire fixed pool bounds $f$ in (6).
+
+This applies as a reduction to $X_1(11)$, whose image is full
+and whose base $3$-Selmer group vanishes [D, P]. We have not
+established this quadratic twist input for that curve.
+A statement about the \emph{rank} of the twists alone does not give
+the required bound on $\Sel_3$, even with [O].
+
+\status{Relation to prior work.}
+Graham [G] treats particular twists of $19\mathrm a3$ and obtains
+both analytic and algebraic results. We use the same idea of a
+bounded conductor over varying quadratic fields. The deduction
+above works across every rational $3$-isogeny twist family and
+controls finite Selmer groups. It makes no claim about analytic
+rank over cubic fields. We have not established priority.
+\clearpage
+\section{A concrete example outside the full-image case}
+Put
+\[
+ E_0:\ y^2=x(x+32)(x+5),\qquad E=E_0^{(-10)} .
+\]
+Thus $E$ has a model $y^2=x(x-320)(x-50)$. The point $(4,36)$
+on $E_0$ has tangent slope $7$, and doubling negates it. Let
+$\phi$ be the twist of the resulting rational $3$-isogeny. Its
+kernel character $\lambda$ cuts out $B=\Q(\sqrt{-10})$, distinct
+from the trivial and cyclotomic cases. The possible bad primes are
+$2,3,5$, by the discriminant of the displayed models.
+
+\begin{proposition}\label{prop:base}
+$\Sel_3(E/\Q)=0$. Hence (7) holds for this specific curve.
+\end{proposition}
+\begin{proof}
+At 2 and 5 the characters $\lambda$ and $\lambda\epsc$ are
+ramified. Both local first cohomology groups vanish by local
+duality and the Euler characteristic formula. At 3, $E_0$ has
+split multiplicative reduction. The reduced equation is
+$y^2=x(x-1)^2$, with a split node, and the discriminant valuation
+is six with unit $c_4$. The kernel point reduces to the node.
+For the Tate description over $\Q_3$, the subgroup is generated
+by a cube root of the Tate parameter $q_0$ modulo $q_0^\Z$.
+Indeed $\Q_3$ contains no primitive cube root of unity, and a
+generator or its inverse has valuation one third that of $q_0$
+modulo the period. The quotient map is induced by the identity
+on the multiplicative group with target period $q_0^{1/3}$.
+It is surjective over the unramified quadratic extension, which
+splits the twist. Its cokernel over $\Q_3$ after twisting is
+therefore killed by two by trace, and also by three, so it vanishes.
+
+The forward Selmer classes restrict to everywhere unramified
+cubic characters over $B$ by these calculations and good reduction
+away from $2,3,5$. Restriction is injective. The class number of
+$B$ is prime to three. Indeed the Minkowski bound is
+$2\sqrt{40}/\pi<4.1$, 3 is inert and 2 ramifies, so every class
+is represented by the unit ideal or a power of the prime above 2,
+whose square is principal. This kills the forward group.
+
+For the dual isogeny the restricted classes are in
+$(B^\times/B^{\times3})^-$ by Kummer theory. Valuations outside
+$2,3,5$ vanish modulo three. Each remaining prime is unique over
+its rational prime, so anti-invariance forces its valuation to
+vanish modulo three too. The class group calculation and
+$\OO_B^\times=\{\pm1\}$ then kill the dual group. The isogeny
+sequence proves the claim.
+\end{proof}
+
+\status{Concrete choices in the counting proof.}
+Here one can take $T=\{31,43,61,67,73\}$. Each is $1\bmod3$
+and has $(-10/q)=-1$. Require $D$ to be a local square at these
+five primes and at $2,3,5$. The finite bad ratios then remain one
+by the calculations above. At other finite primes twists of good
+reduction contribute ratio one [BKLOS, \S10]. At infinity the kernel
+is nontrivial on real points exactly for $D<0$, giving ratio $1/3$
+there and one for $D>0$. Thus in (7) we may take totally real
+fields for $i=0$ and complex fields for $i=1$. The factor $f^2$
+in (6) makes the resulting numerical lower bounds very small.
+\clearpage
+\section{An independent route through a point of order two}
+Let $E/\Q$ have a rational point of order two. Put $S_2=\{p:p\mid
+2N_E\}$. No condition on the image modulo three is required.
+\begin{theorem}\label{thm:two}
+Among all cubic fields a lower proportion of at least
+\[
+          \frac38\prod_{p\in S_2}\frac{p^2}{3(p^2+p+1)}
+                                                               \tag{8}
+\]
+satisfies $s_2(L)-s_2(\Q)=d_2(L)-d_2(\Q)=1$.
+On the same family $\Delta r\le1$ and, using [O], $\Delta r=1$.
+For $y^2=x^3-x$ the bound is $1/14$. For the curve in \S5 it
+is at least $25/5642$.
+\end{theorem}
+\begin{proof}
+Take complex cubic fields with all primes in $S_2$ inert and
+unramified. By [BTT] these have proportion $3/4$ times the product
+in (8). Within these conditions at least half in lower proportion
+have odd class number by Bhargava--Varma [BV, Theorem 1]. Fix such
+a field. For any of our Selmer groups killed by two, use its
+relative part, the kernel of corestriction. It is the image of the
+idempotent $1-\mathrm{res}\,\mathrm{cor}$ because $[L:\Q]=3$.
+Restriction and corestriction preserve Kummer conditions and
+commute with the isogeny maps. Taking this summand preserves exactness.
+
+Let $\phi:E\to E'$ be the rational $2$-isogeny. Each of the two
+relative isogeny Selmer groups embeds in the norm kernel of
+$L^\times/L^{\times2}$ since both kernels identify with $\mu_2$.
+All valuations of a representing element are even. Away from $S_2$
+this follows from the good unramified condition for both curves,
+and over $S_2$ it follows from the norm since the single residue
+degree is three. Odd class number makes every such squareclass a
+unit class. Units modulo squares have dimension two by the signature,
+and $-1$ has norm $-1$, so the norm kernel has dimension one.
+
+The exact sequence $\Sel_\phi(E/L)\to\Sel_2(E/L)\to
+\Sel_{\hat\phi}(E'/L)$ now bounds the relative dimension by two.
+The $2$-torsion is unchanged since the remaining two points have
+degree at most two. By [C] the bad finite signs are unchanged and
+the relative infinite sign is negative. The $2$-parity theorem
+[DD, Theorem 1.8] makes the corank gain odd. It is nonnegative
+by restriction and at most the relative dimension by the finite
+Kummer sequences and the same idempotent. By (1) the two gains
+have the same parity and must both be one. The rank bound follows
+by the relative Kummer sequence.
+\end{proof}
+
+\clearpage
+\subsection{Several modular curves over the same cubic field}
+The proof of (8) works simultaneously for any finite list with
+rational two-torsion by taking the union of the exceptional primes.
+At a multiplicative prime one can also allow total ramification.
+The single residue degree remains odd, and split or nonsplit
+multiplicative reduction is preserved since that residue degree is
+one. In (8) the corresponding factor becomes
+$(p^2/3+1)/(p^2+p+1)$.
+
+For example, consider the following genus-one modular curves,
+with equations as in [N, proof of Theorem 3], up to changing $y$
+to $-y$. The discriminants are those of the displayed equations.
+\[
+\begin{array}{lrr}
+\toprule
+\text{curve}&\text{model}&\Delta\\
+\midrule
+ X_1(11)&y^2+y=x^3-x^2&-11\\
+ X_1(14)&y^2+xy+y=x^3-x&-28\\
+ X_1(15)&y^2+xy+y=x^3+x^2&-15\\
+ X_1(2,10)&y^2=x^3+x^2-x&80\\
+ X_1(2,12)&y^2=x^3-x^2+x&-48\\
+\bottomrule
+\end{array}
+\]
+All bad odd primes are multiplicative by $c_4$. The last four
+curves have rational points of order two, respectively $(-1,0)$,
+$(-1,0)$, $(0,0)$ and $(0,0)$.
+In particular for $X_1(14)$ the refined bound is
+$(3/8)(1/3)(52/171)=13/342$ for gain exactly one using [O].
+
+For a simultaneous conclusion, require complex signature, 2 inert
+or totally split, and an odd number of places at each of $3,5,7,11$.
+Each finite relative sign is positive. By (2) all five gains are odd
+in Selmer corank and, using [O], in rank. The share of these
+sufficient local conditions is
+\[
+ \frac34\frac27\prod_{p\in\{3,5,7,11\}}
+ \frac{p^2+2}{2(p^2+p+1)}>0.00816 .
+\]
+Thus on more than $0.81\%$ of all cubic fields in lower density,
+each of the five indicated torsion structures occurs on infinitely
+many elliptic curves with distinct $j$-invariants, using [O].
+These are five separate families over each field. We assert
+containment of the indicated torsion, with no exclusion of extra
+torsion. Requiring odd class number, 2 inert, and one place above
+each of $3,5,7$ instead gives exact gain one on the last four
+and odd gain on the first, with lower proportion at least
+$(3/8)(4/21)(4/13)(28/93)(52/171)(123/266)=656/705033$.
+\clearpage
+\section{A direct check for pure cubic fields}
+We give an infinite family of both signs for $X_1(11)$ where one
+can prove the minimal Selmer statement without a common matrix.
+Write $K=\Q(\mu_3)$, $L=\Q(\sqrt[3]{m})$ and $M=KL$, with $m>1$
+cube-free. In this section allow $q$ of either residue class modulo
+three and impose
+\[
+ \widetilde E(\F_q)[3]=0 \quad(q\mid m,\ q\ne3,11).           \tag{9}
+\]
+\begin{proposition}\label{prop:pure}
+Under (9), $d_3(L)=s_3(L)=\mathbf 1_{11\mid m}$. Each sign occurs
+for $\gg\sqrt X(\log X)^{1/8}$ distinct pure cubic fields up to
+absolute discriminant $X$. With [O] these are also the ranks.
+\end{proposition}
+\begin{proof}
+By [D, Example 4], $\Sel_3(E/K)=0$. In particular $E(K)[3]=0$,
+so $E(M)[3]=0$ as before. For $U=\Sel_3(E/M)$ the same local
+comparison as in Theorem~\ref{thm:transfer} injects $U^{\sigma=1}$
+into the sum of the local kernels on $H^1(K_v,E)[3]$.
+At a good ramified prime away from three, (9) still holds over
+the residue field of $K$. For inert $q$, the determinant is $-1$
+modulo three, so an eigenvalue $-1$ would also force $+1$.
+At 3, $\#\widetilde E(\F_3)=5$ and $a_3=-1$. The ordinary
+non-anomalous case of [B, Proposition 5.9] gives zero kernel.
+At the unique place over 11 the split Tate uniformization gives a
+quotient of the multiplicative norm quotient, of order at most
+three. If unramified, a period of valuation one generates this
+quotient before passing to the curve, so the kernel vanishes.
+
+Thus $\dim U^{\sigma=1}\le\mathbf1_{11\mid m}$. The trace
+$1+\sigma+\sigma^2=(\sigma-1)^2$ is zero on $U$ by corestriction
+to $K$. Hence $\dim U\le2\mathbf1_{11\mid m}$. Over the closure,
+$s_3(M)=2s_3(L)$ by the three rational representations, since
+$s_3(K)=0$. By \S2 and (1), $s_3(L)=\mathbf1_{11\mid m}$.
+For odd sign the dimension bound on $U$ is attained by its corank,
+so its finite reduced part vanishes. Coprime descent to $L$ gives
+$d_3(L)=s_3(L)$ for both signs.
+\end{proof}
+\clearpage
+\subsection{Counting fields satisfying the direct check}
+For clarity we supply the count in the proposition. The mod-three
+image of $X_1(11)$ is full [D, P]. Of its 48 matrices, 27 have
+no fixed nonzero vector. Thus the allowed primes away from $3,11$
+have Chebotarev density $\delta=9/16$. Set $Y=\sqrt{X/27}/11$.
+Use square-free supports $n\le Y$ made of allowed primes, assigning
+exponent one or two independently. One may either add a factor 11
+with exponent one or leave it out. The discriminant is at most
+$27(11n)^2$, and each field has at most two positive cube-free
+representatives [H].
+
+To estimate $\sum_{n\le Y}2^{\omega(n)}$ on those supports, first
+use products $h$ of allowed primes up to $Y^{1/16}$ and give $h$
+weight $2^{\omega(h)}/h$. Their total weight is
+$\prod_q(1+2/q)\asymp(\log Y)^{2\delta}$ by fixed-field
+Chebotarev and partial summation. The weighted mean of $\log h$
+is bounded by the all-primes sum $\sum_{q\le Y^{1/16}}2\log(q)/q
+=(1/8+o(1))\log Y$. At least half the weight is on
+$h\le Y^{1/3}$ for large $Y$. Append an allowed prime in
+$(Y/(2h),Y/h]$. There are $\gg Y/(h\log Y)$ choices uniformly
+by fixed-field Chebotarev, and this prime is uniquely largest.
+This proves the bound $Y(\log Y)^{2\delta-1}$ up to a positive
+constant, as asserted. It is a lower bound on a thin subfamily.
+
+\subsection{What the direct results leave open}
+The expected number of new points is a misleading target because
+a single rank gain already supplies infinitely many. The outstanding
+density question for $X_1(11)$ in the full cubic family is whether
+even positive rank and odd rank at least three have density zero.
+The former alone would make (4) the exact frequency for admitting
+a point of order eleven on some elliptic curve. The latter would
+also determine the typical positive rank.
+
+The full family cannot be covered by fixing a short list of quadratic
+resolvents. For example the number of pure fields is of order
+$\sqrt X\log X$, whereas [BTT] counts order $X$ cubic fields.
+The construction of \S4 deliberately varies the resolvent and
+keeps the relative conductor bounded. This avoids requiring many
+totally ramified primes in a typical cubic field.
+\clearpage
+\section{Extending the switching method}
+\status{Status of this section.}
+The following are proposed extensions relative to the common
+presentation, mixed-coefficient calculation and sampling proof
+of [P]. This section records the changes needed to that argument.
+It does not certify the original comparison. None of the preceding
+results need this section. Two extensions are of interest.
+\begin{enumerate}
+\item Keep the full mod-three image and fix \emph{any} quadratic
+field $K$. Among $S_3$ cubic fields of quadratic resolvent $K$
+ordered by absolute discriminant, the proposed conclusion is
+\[
+ s_3(L)-s_3(\Q)=(1-w_L/w_\Q)/2
+       \quad\text{outside a set of relative density zero}.      \tag{10}
+\]
+With [O] the same equality holds for $\Delta r$. This changes the
+resolvent one at a time and carries no uniform error in $K$.
+\item In the pure cubic case the argument for (10) extends to
+image of order 16 in $\GL_2(\ff)$. We give a partial replacement
+for the irreducible image of order eight. Neither case requires
+surjectivity.
+\end{enumerate}
+The first extension addresses the restriction to the particular
+quadratic field $\Q(\mu_3)$ in [P]. Keliher--Park [KP] study fixed
+resolvents under a disjointness hypothesis and a different order.
+The proposed conclusion here concerns natural discriminant order.
+
+\subsection{Parametrizing the fields for a fixed resolvent}
+Write $\chi=\chi_K$, $\delta=\epsc\chi$, $H=K(\mu_3)$,
+$A=\ff(\chi)$ and $B=\ff(\delta)$. These modules are Tate dual.
+A nonzero class in $H^1(\Q,A)$ gives a crossed character
+$\kappa$ with $\kappa(gh)=\kappa(g)+\chi(g)\kappa(h)$.
+On $G_K$ it cuts out a cyclic cubic extension inverted by
+conjugation. Restriction identifies these classes with the
+anti-invariant characters by coprime descent. Dividing by the
+two choices of nonzero scalar therefore counts each cubic field
+once. Fix $\tau_0$ with $\chi(\tau_0)=-1$ and normalize every
+representative by $\kappa(\tau_0)=0$ using a coboundary.
+This is a linear choice even when $K$ is real.
+
+Enlarge the finite set $S$ containing $3N_E\disc K$ to include
+rational primes under places generating the class group of $H$
+modulo three. Real places are implicit throughout. For $C=A,B$,
+localization of $H^1(G_{\Q,S},C)$ at $S$ is injective. Indeed
+restriction to $H$ is injective by its degree. A class in the
+kernel restricts to an unramified additive character vanishing on
+the chosen generators and hence vanishes by class field theory.
+\clearpage
+The same argument works with any larger $S$. By Poitou--Tate
+duality the localization of $H^2$ is also injective. The
+change-of-places sequence for a disjoint set $U$ consequently gives
+\[
+ 0\to H^1(G_{\Q,S},C)\to H^1(G_{\Q,S\cup U},C)
+   \to\bigoplus_{q\in U}H^0(\Q_q,C(-1))\to0 .
+\]
+Indeed the map on $H^2$ under enlargement is injective by comparing
+its localizations at $S$. For $C=A$ the allowed ramification
+primes have $\delta(q)=1$ and each has two possible nonzero inertia
+values. Choose a linear left inverse $p$ of localization at $S$ for
+$A$. There is a unique single-prime lift $\alpha_{q,a}$ of each
+inertia value $a$ with $p(\mathrm{loc}_S\alpha_{q,a})=0$.
+Each class is now uniquely a base class supported on $S$ plus the
+sum of such single-prime terms, one per prime dividing a square-free
+support $n$ outside $S$.
+
+Every ramified prime outside $S$ is tame totally ramified in $L$.
+Thus $|\disc L|=c\,n^2$, with $c$ in a fixed finite set determined
+by the $S$-local classes. A zero-density loss in support order
+remains such in discriminant order by bounding between two cutoffs.
+For $\delta=1$ the support sum has order $Y\log Y$ as in [P].
+Otherwise the series for support order is
+\[
+ \prod_{q\notin S,\ \delta(q)=1}(1+2q^{-s})
+       =\zeta(s)L(s,\delta)G(s),
+\]
+where $G$ converges absolutely for $\Re s>1/2$ by matching
+the linear terms. The summatory function is $c_0Y+
+O_{S,\epsilon}(Y^{1/2+\epsilon})$ with $c_0>0$, by the hyperbola
+method for $1*\delta$ and convolution. For either order, the
+probability of divisibility by square-free $r$ is
+$\ll_S 2^{\omega(r)}/r$. For one or two allowed primes between
+$T=\log\log Y$ and $Y^{1/T}$ it is asymptotic to $2^{\omega(r)}/r$
+uniformly by the same counting and removal of repetitions.
+
+When $\delta\ne1$ the character $\chi$ is independent of the
+full residual representation. Its only quadratic quotient is
+$\epsc$. Thus the allowed primes have half the density in each
+residual class. Multiplying by the two inertia choices compensates
+for this factor. The width frequencies and number of selectable
+primes in [P, (12)] have the constants there with $l=1$.
+For $\delta=1$ they have $l=2$.
+\clearpage
+\subsection{Preserving the local classes under a switch}
+Let $U$ now be the outside primes where the local class is to stay
+fixed, and $q\notin S\cup U$ an allowed prime. Record the local
+classes of $\alpha_{q,a}$ on $S\cup U$. For a basis of
+$H^1(G_{\Q,S\cup U},B)$ the corresponding readings can be taken
+to be
+\[
+                          a\, y(\mathrm{Fr}_q).                  \tag{11}
+\]
+Here $a$ is interpreted in the dual of $B$, with the local
+invariant convention fixed once. Indeed reciprocity pairs the
+local vector on $S\cup U$ with $y$ by the negative of the invariant
+at $q$. The latter is the displayed contraction since $y$ is
+unramified there. If two such readings agree for every $y$, the
+difference of the local vectors is global by Poitou--Tate. At $U$
+it is unramified, so that global class belongs to $H^1(G_{\Q,S},A)$
+and is killed by $p$. Thus the readings determine the vector.
+The converse follows from the same pairing.
+
+For a Frobenius representative $\sigma$ with $\delta(\sigma)=1$,
+changing it by conjugation by $\gamma$ multiplies
+$y(\sigma)$ by $\delta(\gamma)$. Transport the inertia choice
+by this same sign. Equivalently, average uniformly over the two
+orientations at every prime. Any invariant function of the pair
+then has a class function as its orientation average. This is
+needed because the individual $B$-valued readings need not be
+abelian over $\Q$.
+
+For completeness consider the conditional estimate in [P, \S4].
+The reading dimension is $O_S(1+|U|)$ by the excision sequence.
+Expanding an exact vector indicator in additive characters has
+coefficient absolute sum one. Each term uses a single linear
+combination of the $y$'s, hence enlarges a field containing $H$
+by degree at most three. First multiply the test function on
+oriented elements by that term and then average the two orientations.
+The result is a bounded class function on this bounded-degree
+compositum. In the full compositum, conditional on a linear action
+label, the two signs and the prescribed readings, every feasible
+projected event in a field of degree $\le D_0$ has probability
+at least $1/(2D_0)$ before analytic errors. To see this, fix
+orientation and an element of the projected group compatible with
+$\delta=1$. The joint reading cocycle on the kernel of the
+projection is additive and has fixed image. Each feasible pair
+has the same number of lifts with the given reading. Summing over
+orientations gives the bound.
+\clearpage
+The joint mass before conditioning is at least
+$(2D_0 3^{O_S(1+|U|)})^{-1}$ when feasible. Quadratic subfields
+come from the fixed field $\Q(E[3])K$ since the kernel over it is
+a $3$-group. Ramification is supported at $S$, the outside support
+and the previously revealed primes. The exceptional-field estimate
+of [P, Lemma 4.1] therefore applies with the enlarged constants.
+Specifically the probability that $r$ divides the union of two
+supports is $\ll_S r^{-1/3}$ by Cauchy--Schwarz. If $D_*=3D_0$,
+a degree $\le D_*$ field ramified outside $S$ at product $r$ has
+discriminant $\ll_{S,D_*}r^{D_*}$. The dyadic exceptional cost
+above the cutoff of [P] is $O(Y_0^{\epsilon_0-1/(3D_*)+o(1)})$
+for discriminants of size $Y_0$, with $\epsilon_0<1/(12D_*)$.
+Below the cutoff, [LOS, Theorem 6.7] applies as in [P].
+On $|U|\le T^2$ the absolute error there absorbs the inverse
+mass and leaves $o(T^{-2})$. Use $1/(4D_0)$ after errors.
+All cuts exclude histories in the original experiment. Independent
+switches choose a second oriented prime in the same cell with the
+same readings. A fair choice of the two copies preserves the marginal.
+
+\subsection{The changed coefficient calculation}
+In [P, (3)] use $\chi$ for the permutation of copies and for
+$JL_g=\chi(g)L_gJ$. Use $\epsc$ for the Weil multiplier.
+The positive local conditions on the induced module come from
+the twist over $K$ as in [P]. The diagonal gauge at a fixed
+place is formed from the local coboundary with coefficient $\chi$.
+The auxiliary cup now has integral target $\OO(1)\chi$,
+reducing to $B$ after reduction modulo $\pi$. Its local vanishing
+uses restriction of degree at most two to kill $\chi$ before
+the torsion-free trace argument. The primary skew pairing still
+has target $\OO(1)$, so the matrix symmetries in [P, (4)] are
+unchanged. The two signs are $V=E[3]$ and $V\chi$.
+They have equal fixed-space dimensions at allowed good primes
+because $\chi(q)=\epsc(q)$ there.
+
+In the mixed coefficient calculation use silent primes split
+in both $K$ and $\Q(\mu_3)$. Global auxiliary primitives exist
+by the injectivity of $H^2$ for $B$. The primitive law becomes
+\[
+ b(gh)=b(g)+\delta(g)b(h)-(\{x_i(g),L_gx_s(h)\})_{is}.
+\]
+The projected transpose correction commutes with this sign.
+At old marks the inertia of the corrected primitive can be
+cancelled by $B$-valued classes by the same excision sequence.
+\clearpage
+At a split silent prime the corrected primitive $Z$ of [P, (7)]
+transforms as $Z(\gamma\sigma\gamma^{-1})=\delta(\gamma)Z(\sigma)$
+by the displayed law. The fixed-place contribution is still
+$-\mathrm d(c_v\cup b)$ since the coefficients of $c_v$ and $b$
+now multiply to $\chi\delta=\epsc$. The local invariants at the
+two marks therefore give the leading matrix
+\[
+                (a_1 Z(\sigma_1)-a_0 Z(\sigma_0))^t .           \tag{12}
+\]
+Each contraction is invariant on oriented pairs. For a feasible
+target one may keep the original orientation in the chosen
+Frobenius coordinates.
+
+For the image argument in [P, (9)] work on the common kernel of
+the representation on $V$, $\chi$ and the old crossed characters.
+The residual first coordinates are independent on $G_K$ by
+Shapiro. The quotient over $K$ contains a central lift of $-I$
+acting trivially on all old characters, by cubing a lift. It
+kills the first cohomology with coefficients $V$. The action over
+$K$ contains $\mathrm{SL}_2(\ff)$, so simplicity and scalar
+commutant give all residual first coordinates simultaneously.
+Inertia at the old split marks and Nakayama then give the full
+coefficient image, just as in [P]. The commutators are taken in
+$G_H$, on which every dual reading is additive. They preserve
+(11), and (10) of [P] supplies every allowed direction of (12).
+Likewise in the dimension argument the commutator with a lift
+of $(-I,\chi=1)$ in $G_H$ preserves the readings. Thus the two
+stage arguments of [P, \S\S5--6] have the required drift and
+reachability inputs. The sign is determined by (2).
+
+\status{Remaining dependency.}
+The derivation of (10) still requires the common local and global
+complex of [P, (4)] with these coefficients, its comparisons under
+omission, and the identification of the differential with (12)
+in one system of residual coordinates. This is a proposed adaptation
+of that proof. Uniformity as $K$ varies is absent. In particular
+one cannot sum the exceptional sets over all $K$ and deduce a
+density-one statement for the full cubic family.
+\clearpage
+\subsection{Proper irreducible images in the pure family}
+Let $G$ be the image on $V$, and suppose it acts irreducibly. If
+$3\mid |G|$ it contains a transvection. Conjugating one to a
+different fixed line gives generators of $\mathrm{SL}_2(\ff)$,
+and the determinant is surjective. Otherwise $G$ is a $2$-group
+containing complex conjugation and lies in a Sylow subgroup of
+order 16. The enumeration in the source bundle gives the following
+table. The $w_i$ columns count elements with fixed dimension $i$,
+and $H_0=G\cap\mathrm{SL}_2(\ff)$.
+\[
+\begin{array}{rrrrcc}
+\toprule
+ |G|& w_0&w_1&w_2&H_0&\End_{H_0}(V)\\
+\midrule
+ 48&27&20&1&\mathrm{SL}_2(\ff)&\ff\\
+ 16&11&4&1&Q_8&\ff\\
+ 8&3&4&1&C_4&\F_9\\
+\bottomrule
+\end{array}
+\]
+In both smaller cases $-I\in H_0$, $\End_G(V)=\ff$, and split
+silent elements occur. In the drift argument of [P] use three
+independent classes of one sign at height at least three.
+Translations are full by the central element argument over $\Q$.
+An up-step has conditional probability at most $1/27+o(1)<1/24$.
+The factor for $2^{r_i}$ is at most $9/16$. The initial ratio
+$r_0/k$ is at most $(1/20+2/4)/(1-1/20)+o(1)=11/19+o(1)$.
+Since $(9/16)2^{2/3}<1$, the proof gives tightness for each sign.
+Replace the single possible quadratic subfield in [P, \S4] by the
+finite set of quadratic subfields of the fixed representation field.
+The degree and conductor bounds are otherwise unchanged.
+
+For order 16, $V$ is absolutely irreducible over $H_0$ with scalar
+commutant. This is precisely the input in [P, (9)] over
+$\Q(\mu_3)$, so the rest of the proposed proof of (10) carries over.
+The Gaussian calculation of [P, \S8] also uses only single-sign
+drift in both smaller cases. There is no $3$-torsion in the closure
+since the cubic extension of $K$ cannot shrink the $2$-group
+over $K$, which contains $-I$. For the two smaller images the proposed
+centering and squared normalization in discriminant order are
+$12\log\log X/|G|$ and $16\log\log X/|G|$, from the first and
+second moments of $w$ with the support weight two.
+\clearpage
+\subsection{Why the last pair matters at order eight}
+Here is a partial argument for the dihedral image of order eight.
+It predicts a corank gain at most two with relative density one,
+hence exactly one for odd sign outside a set of density zero.
+Here $D$ denotes the diagonal sign matrix in [P].
+
+Let $A$ generate $H_0=C_4$. Then $A^2=-I$ and reflection
+conjugation sends $A$ to $-A$. Thus $A$ identifies $V$ with
+$V\epsc$. The spaces of plus and minus residual classes, written
+inside $H^1(\Q,V)$ using $A^{-1}$ on the latter, may intersect.
+For a shared class the first coordinates on the old kernel can
+be $X$ and $AX$ modulo the variable ideal. In the cross entry
+of the first commutator the sum
+$-[X,AY]-[AX,Y]$ vanishes since $A$ is symplectic and
+$A^{-1}=-A$. The full-coordinate argument has lost a direction.
+
+For each even degree $j$ we can nevertheless obtain an arbitrary
+alternating block in \emph{either chosen sign}, with some compatible
+block in the other. Choose a rational basis for the sum of
+the two spaces. The values of its cocycles on the common kernel
+are unrestricted by simplicity over $\Q$, the scalar commutant and
+the lift of $-I$ with all old characters zero. This lift is
+central in the quotient recording the linear action and crossed
+characters since its determinant is one. Values in the other
+coordinates are determined residually by this tuple and $A$. Lift two
+such tuples to the old kernel. Multiply the second tuple by
+$t_U$ for $|U|=j-1$ using the old inertia operators on the
+first coordinates, as in [P, (9)]. In the truncated ring the
+higher errors disappear. In [P, (10)] the two diagonal blocks
+then restrict the same alternating form on the rational sum,
+using $[AX,AY]=[X,Y]$. All alternating forms on this sum are
+spanned by taking single-coordinate tuples, and the projection
+doubles the desired entries. Thus, even with the linkage, each
+chosen sign has a surjective projection. This description is
+independent of the old lifts and can be used for every required
+square-free coefficient.
+
+\status{From coefficients to a bound.}
+At fixed precision and bounded dimensions carry out the array
+test of [P, \S6] for every character of every truncation which is
+nontrivial on these even-degree translations in the last digit.
+Choose the arrays before tossing the bits. Fourier inversion gives
+asymptotic invariance under those translations at each such truncation.
+The sign spaces and their overlap in coordinates are retained as
+finite labels. No independence of successive digits is assumed.
+\clearpage
+For any fixed precision horizon take a subsequential limit
+of the bounded-dimensional matrix laws, retaining the labels.
+In this finite limit each stated translation invariance is exact,
+and it persists conditional on earlier digits because these
+are unchanged by translation. As in [P] first choose enough columns
+for all tests and then enough attempts for each position. More
+precisely, for accuracy $1/m$ choose both counts and then a field
+cutoff beyond which the errors are $\le 1/m$. Use these choices
+until the next cutoff. The cokernel law is independent of the
+chosen presentation, so this diagonal choice is legitimate.
+
+For the alternating matrix $B=DM$ define $K_j$ as the reductions
+modulo $\pi$ of solutions of $Bx=0\bmod\pi^j$. Its dimension
+counts elementary divisors of length at least $j$, including free
+ones. It is $D$-stable by the semilinear involution. The form
+\[
+      (\bar x,\bar y)\longmapsto \pi^{-j}x^t B y\bmod\pi
+          \quad\text{on }K_j
+\]
+is well-defined on such lifts and has radical $K_{j+1}$.
+Indeed, in an alternating elementary divisor basis the blocks
+are $\pi^e\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+up to units and zero blocks. Only $e\ge j$ and free blocks survive
+in $K_j$, and exactly $e=j$ pairs contribute to the form.
+Translation at digit $j$ adds the restricted alternating block.
+
+If $\dim K_j\ge3$, some sign has dimension at least two in it.
+For even $j$, translation makes the value on a chosen independent
+pair of that sign uniform in $\ff$. Thus with conditional probability
+at least $2/3$ the dimension falls by at least two. Starting at
+dimension at most $d_0$, after $h$ even tests the chance of still
+having dimension at least three is at most
+$\Pr(\mathrm{Bin}(h,2/3)\le\lfloor d_0/2\rfloor)$
+by successive conditional domination. First pass to the field limit
+at fixed $h,d_0$, then let $h$ grow and finally remove the dimension
+cut by tightness. A free rank of at least three would survive every
+test. This yields the proposed upper bound two.
+
+A final pair of opposite signs on the same line is invisible to
+these even tests. No minimal-growth conclusion for the positive
+sign is claimed for this image. This extension, including the
+simultaneous finite Fourier comparisons, needs separate review.
+\clearpage
+\section{Verification notes and references}
+\noindent The file \texttt{Transfer.lean} checks that the difference
+operator in (5) lands in the required fixed space and is injective,
+and proves the dimension bound over any field of characteristic
+three. Its input is two linear automorphisms with the displayed
+group relations and zero joint invariants. The cohomological
+identifications, global duality, field counts and all rank statements
+are outside that proof. The Python script checks exact finite
+counts and rational arithmetic. Neither check constitutes a
+verification of [O] or [P].
+
+\small
+\begin{description}[style=multiline,leftmargin=4.9em,font=\sffamily\bfseries\color{accent},itemsep=3pt]
+\item[{[O]}] OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}{\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}}, December 19, 2026, Theorem 1.1 and Corollary 1.8. See the \href{https://github.com/openai/math/blob/main/lean/docs/386.md}{Lean scope for family 386} and \href{https://math.mit.edu/~drew/openai-bsd/}{A.\ Sutherland's comparator exports}.
+\item[{[DD]}] T.\ and V.\ Dokchitser,
+\href{https://arxiv.org/pdf/0906.1815}{\emph{Root numbers and parity of ranks of elliptic curves}},
+Theorems 1.8, 1.10, 1.11 and 6.4.
+\item[{[C]}] K.\ \v Cesnavi\v cius, \href{https://arxiv.org/pdf/1402.2939}{\emph{The $\ell$-parity conjecture over the constant quadratic extension}}, Corollary 4.6.
+\item[{[BTT]}] M.\ Bhargava, T.\ Taniguchi and F.\ Thorne, \href{https://arxiv.org/pdf/2107.12819}{\emph{Improved error estimates for the Davenport--Heilbronn theorems}}, Theorems 1.1, 1.3 and Table 1.
+\item[{[D]}] T.\ Dokchitser, \href{https://arxiv.org/pdf/math/0510533}{\emph{Ranks of elliptic curves in cubic extensions}}, Example 4 and Lemma 5.
+\item[{[N]}] F.\ Najman, \href{https://arxiv.org/pdf/1108.3709}{\emph{Torsion of elliptic curves over cubic fields}}, proof of Theorem 3.
+\item[{[MR]}] B.\ Mazur and K.\ Rubin, \href{https://arxiv.org/pdf/math/0512085}{\emph{Finding large Selmer rank via an arithmetic theory of local constants}}, \S\S5, 7.
+\item[{[G]}] P.\ Graham, \href{https://hexagonmath.org/pdf/2612.00556v1}{\emph{Elliptic curves with rank zero and rank one over positive proportions of cubic fields}}, December 2026 preprint, \S1. Used for comparison and the ring class idea.
+\item[{[BKLOS]}] M.\ Bhargava, Z.\ Klagsbrun, R.\ J.\ Lemke Oliver and A.\ Shnidman, \href{https://arxiv.org/pdf/1709.09790}{\emph{Three-isogeny Selmer groups and ranks of abelian varieties in quadratic twist families over a number field}}, \S\S9--11 and Theorems 2.1, 2.5, 2.6.
+\item[{[BV]}] M.\ Bhargava and I.\ Varma, \href{https://arxiv.org/pdf/1402.5738}{\emph{On the mean number of 2-torsion elements in the class groups, narrow class groups, and ideal groups of cubic orders and fields}}, Theorem 1.
+\item[{[B]}] J.\ Brau, \href{https://arxiv.org/pdf/1401.3304}{\emph{Selmer groups of elliptic curves in degree $p$ extensions}}, \S5.
+\item[{[H]}] R.\ Harron, \href{https://arxiv.org/pdf/1509.01627}{\emph{The shapes of pure cubic fields}}, \S2.
+\item[{[KP]}] D.\ Keliher and S.\ W.\ Park, \href{https://arxiv.org/pdf/2502.05705}{\emph{Rank growth of elliptic curves over $S_3$ extensions with fixed quadratic resolvents}}, Theorems 1.1--1.2.
+\item[{[LOS]}] R.\ J.\ Lemke Oliver and A.\ Smith, \href{https://arxiv.org/pdf/2405.08383}{\emph{Faithful Artin induction and the Chebotarev density theorem}}, Theorems 1.9 and 6.7.
+\item[{[P]}] \emph{Minimal Selmer growth in pure cubic fields}, earlier research draft, December 20, 2026. Included in the source bundle. Its original warning about rank one is updated in \S1 above.
+\end{description}
+\end{document}

@@ -1,0 +1,136 @@
+\section{Comparison and limitations}
+
+The rational rank input in this paper is the statement
+$\operatorname{rank} A(\mathbb Q)=\ord_{z=1} L(A/\mathbb Q,z)$
+for the particular elliptic curves $A$ specified in each application.
+We distinguish the December 19 manuscripts
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$}}
+and
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex}{\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}}.
+We do not certify either proof. The first supplies the rational
+rank comparisons if accepted. The second would make the initial
+primary group zero for almost all primes for each fixed initial
+curve. Neither is used for the elementary-divisor transition
+in Lemma~\ref{lem:growth-step}. No Riemann hypothesis is used.
+
+\subsection*{Which part needs rank BSD?}
+
+There is an independent input for the first use of rational
+rank BSD in Theorem~\ref{thm:products}. The 5 December version of
+\href{https://arxiv.org/pdf/2611.11566v2}{Burungale--Tian,
+\emph{A rank-zero 2-converse to the Gross--Zagier and Kolyvagin
+theorem for elliptic curves}, Theorem~A} states that
+$2^\infty$-Selmer corank zero gives nonvanishing for
+\emph{every} elliptic curve over $\mathbb Q$. Thus accepting
+this preprint in place of rational rank BSD at that step gives
+\eqref{eq:manycompanions} directly. For the finite intersection
+argument see also \href{https://arxiv.org/abs/2612.09182}{Diaconu,
+\emph{Goldfeld's conjecture implies simultaneous non-vanishing}},
+Sections~5.2--5.3. We claim no novelty for that step.
+
+With this substitution the field construction, the exact point
+comparison, the nonvanishing of all twists outside $K$, and
+stability of each rank relative to its own initial value all
+work independently of the December 19 rank manuscript.
+The algebraic lower bound over $K$ then gives an increase of
+at least $b$. The analytic increase is at least $2b$, since
+a non-torsion point forces a zero by \eqref{eq:forward}, and
+the sign makes its order even. The second use of rational rank
+BSD identifies the two ranks at every subfield of $K$, including
+positive orders beyond the rank-one theory. It is this step that
+gives the absolute equalities and the stronger algebraic bound
+in Theorem~\ref{thm:products}. The same distinctions apply to
+Theorem~\ref{thm:simulcurves} with $\lfloor b/r\rfloor$ in place
+of $b$. The count without the absolute conclusions concerns the
+relative assertions alone.
+
+\subsection*{Related results}
+
+\href{https://arxiv.org/abs/1503.04642}{Mazur--Rubin} prove
+Diophantine stability in cyclic prime-power extensions, with
+local conditions and quantitative bounds. Their local modifications
+are central to the present argument. See also their
+\href{https://arxiv.org/abs/2004.08989}{construction of large-degree
+fields with finitely many points}. Our calculation uses the
+kernel of the norm all the way down to the base, retaining the
+order-$\ell^n$ diagonal kernel of the difference operator.
+The dihedral construction additionally coordinates both local
+conditions in each conjugate pair and uses a quadratic twist
+to certify the new complex central values.
+
+\href{https://arxiv.org/abs/2401.13582}{Pathak--Ray} construct
+nonabelian extensions using rank-zero and residual Selmer conditions.
+\href{https://arxiv.org/abs/2502.05705}{Keliher--Park} study
+growth in $S_3$-cubic extensions with fixed quadratic resolvents.
+Their distribution and ordering are different from the lower
+bound here. Compare
+\href{https://arxiv.org/abs/2411.15663}{Bell} on the orders of
+Tate--Shafarevich groups in dihedral extensions away from the
+primes dividing the rotation order.
+
+For growth of the group in extensions see
+\href{https://msp.org/ant/2010/4-2/ant-v4-n2-p02-s.pdf}{Clark--Sharif,
+Theorem~3},
+\href{https://doi.org/10.1112/S0010437X22007734}{Ouyang--Xie}
+and \href{https://arxiv.org/abs/2306.13365}{Vavasour--Wuthrich}.
+The issue here is to determine all elementary divisors at the
+specified prime while retaining the exact point group and
+analytic order. The section on cyclic extensions compares two
+recent preprints on this more precise question.
+
+\subsection*{Abelian groups and point stability}
+
+\href{https://arxiv.org/abs/2606.31646}{Fischer--Nordentoft,
+Theorem~1.1} treat finite abelian groups with sufficiently large
+prime factors for modular abelian varieties over $\mathbb Q$ of
+analytic rank zero. See also
+\href{https://arxiv.org/abs/2504.15945}{Pathak--Ray,
+Theorem~1.1} for arbitrary finite $\ell$-groups with a vanishing
+residual Selmer hypothesis. The latter allows nonabelian groups.
+Theorem~\ref{thm:all} here starts over any number field with a
+non-CM elliptic curve, allows positive rank and gives exact
+point equality with a prime threshold independent of the finite
+abelian group. For mixed abelian groups and positive initial
+rank that theorem gives no analytic comparison. In
+Theorem~\ref{thm:products}, the reflection fields give an
+additional way to test nonvanishing, including for tensor
+products of the new two-dimensional representations.
+
+\subsection*{Relative leading terms and valuations}
+
+For comparison with recent results on the leading-coefficient
+conjecture see
+\href{https://arxiv.org/abs/2509.13894}{Bullach--Burns,
+Corollaries~9.7 and~9.9} for abelian settings in rank zero,
+and the recent manuscript of
+\href{https://hexagonmath.org/2612.02053v1}{Alderliefste}
+for a relative leading-term formula for a rank-two curve in
+167 cyclotomic towers. Our comparison permits all intermediate
+fields in an abelian $\ell$-extension under the stated hypotheses
+at $\ell$. It treats a finite quotient even when the divisible
+part of the upper primary group is nonzero.
+
+For bounded valuations in twist families see
+\href{https://arxiv.org/abs/2310.20678}{Kriz--Nordentoft,
+Corollary~5.20}. For related Selmer statistics compare
+\href{https://arxiv.org/abs/2607.01126}{Keliher--Park}
+and \href{https://arxiv.org/abs/2207.05143}{Smith,
+Example~3.9}. Our fixed-valuation asymptotic gives a constant
+for each individual finite valuation. It misses the range
+needed for a density-one nonvanishing theorem. Indeed summing
+the unrestricted conductor weights by the same argument as
+\eqref{eq:silent-total} gives order $X(\log X)^{n-1}$ for
+characters of exact order $\ell^n$, after subtracting the
+lower orders. Each fixed valuation therefore has density zero.
+
+\subsection*{What remains open}
+
+The fields are constructed to make the new relative factors
+nonzero. The arguments give no formula for the positive order
+of a new nonlinear factor in an arbitrary extension. They leave
+open rank BSD for all rational curves over a prescribed cyclic
+cubic field, and the general leading-coefficient formula.
+Prescribing one primary group makes no assertion about the other
+primary groups. The general mixed construction does not require
+$L/\mathbb Q$ to be cyclic. No priority claim is made. This is
+a proposed proof for specialist scrutiny, without formal verification.

@@ -1,0 +1,74 @@
+
+ work/referee_check.py
+Fixed flip 0 rank sequence [1, 4, 6, 8, 10, 12, 14, 16, 17, 17, 17] fifth (1062, 172) projections [(0, 63), (63, 0), (60, 51), (43, 30), (33, 5)]
+Fixed flip 1 rank sequence [1, 4, 6, 8, 10, 12, 14, 16, 17, 17, 17] fifth (1062, 172) projections [(0, 63), (63, 0), (60, 51), (43, 30), (33, 5)]
+Family root valuations [(2, 2, 3), (2, 3, 2), (3, 0, 0), (3, 2, 2), (0, 0, 3), (0, 3, 0), (1, 1, 1)]
+Family maxima for root-convention Kummer differences at 2,3,5,7 [15, 10, 5, 3]
+Sector (-5, 2) matrix ranks [31, 31, 31, 31]
+Sector (-3, 2) matrix ranks [31, 31, 31, 31]
+Sector (-3, 4) matrix ranks [31, 31, 31, 31]
+Sector (-1, 4) matrix ranks [31, 31, 31, 31]
+Sector (1, 2) matrix ranks [31, 31, 31, 31]
+Sector (3, 2) matrix ranks [31, 31, 31, 31]
+Sector (5, -2) matrix ranks [31, 31, 31, 31]
+Sector (3, -2) matrix ranks [31, 31, 31, 31]
+Sector (3, -4) matrix ranks [31, 31, 31, 31]
+Sector (1, -4) matrix ranks [31, 31, 31, 31]
+Sector (-1, -2) matrix ranks [31, 31, 31, 31]
+Sector (-3, -2) matrix ranks [31, 31, 31, 31]
+Family projections [(0, 63), (63, 0), (60, 51), (23, 45)]
+All 50 descent cases passed.
+
+ work/rubin_silverberg_check.py
+Family normal forms verified.
+Fixed curve is the (1,2) specialization after scaling.
+Translation and rational 3-isogeny model verified, with B = 8*K*(K + 27)/3 and C = 16*K**2*(K + 27)/27
+Rubin--Silverberg g(3C/t) = (4 B^2 C^2 K / t^3)^2 F.
+Their points map to Q and Q-2R. The displayed pair Q,R thus halves a difference.
+
+ work/integer_examples.py
+Fixed off-diagonal reversal bit {0}
+Fixed pair (17, 6)
+Certified six primes [73, 107, 19, 53, 11, 23]
+d = 1990016281 rank = 17 nullity = 5
+Fixed off-diagonal reversal bit {1}
+Fixed pair (34457, 17646)
+Certified six primes [230233, 299147, 71419, 140333, 16811, 52103]
+d = 604619398617032380937891021641 rank = 17 nullity = 5
+Family pair (417134039234129642041, 361413154735920)
+Certified six primes [798547797953135454841, 35720280515123829241, 578930757519996835801, 255337320948262448281, 441894454465087521241, 392373624003171762841]
+d = 731097089804000279123058720164081438913635675000092428151477799543014878831616852881089442900875977504756688845987208762641 rank = 31 nullity = 5
+
+ attachments/check_twists.py
+Primes: (73, 107, 19, 53, 11, 23) product: 1990016281
+Nonsingular minor and fifth class verified
+flip = 0  ranks by place = [1, 4, 6, 8, 10, 12, 14, 16, 17, 17, 17]  Selmer dimension = 5
+Rows in hex: 000801 001000 36a800 1e6002 002004 3a5f4f 000008 000576 0080ad 0568bd 000358 1ac020 02007b 01d800 000147 0e3800 0004ae 257000 1002f3 079a00 0003d9 3ec800
+Nonsingular minor and fifth class verified
+flip = 1  ranks by place = [1, 4, 6, 8, 10, 12, 14, 16, 17, 17, 17]  Selmer dimension = 5
+Rows in hex: 000801 001000 36a800 1e6002 002004 3a5f4f 000008 000576 0080ad 0568bd 0004b8 25c020 02079b 3cdf9b 0006a7 313800 00034e 1a7000 100513 289f13 000439 01c800
+
+ attachments/check_family.py
+sector (-5, 2) matrix ranks [31, 31, 31, 31]
+sector (-3, 2) matrix ranks [31, 31, 31, 31]
+sector (-3, 4) matrix ranks [31, 31, 31, 31]
+sector (-1, 4) matrix ranks [31, 31, 31, 31]
+sector (1, 2) matrix ranks [31, 31, 31, 31]
+sector (3, 2) matrix ranks [31, 31, 31, 31]
+sector (5, -2) matrix ranks [31, 31, 31, 31]
+sector (3, -2) matrix ranks [31, 31, 31, 31]
+sector (3, -4) matrix ranks [31, 31, 31, 31]
+sector (1, -4) matrix ranks [31, 31, 31, 31]
+sector (-1, -2) matrix ranks [31, 31, 31, 31]
+sector (-3, -2) matrix ranks [31, 31, 31, 31]
+All 48 matrices have 36 columns and nullity 5.
+
+ comparison/compare_RS.py
+Fixed and varying models match
+Corollary 3.5 and differential ratio verified
+The two sextics differ by a square and the first point maps to Q
+The second point maps to Q - 2R, exactly
+
+Integral determinants of the indicated minors in the original checker
+flip 0 determinant 3
+flip 1 determinant 3

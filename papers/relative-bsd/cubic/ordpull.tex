@@ -1,0 +1,176 @@
+\subsection{An alternative using the ordinary branch and the classical pullback}
+\label{subsec:ordinary-pull}
+
+We give a second sufficient condition for the conclusion of
+Proposition~\ref{prop:cubic-sym}. In this version the conductor
+divisibility in Wan, Proposition 69, holds. The remaining
+identification is about a family of modular forms. It can be
+formulated before evaluating any complex $L$-function.
+
+Inside the parallel branch put the first diagonal weight equal to
+one. Take a component through $x_0$ dominating the resulting
+one-variable weight algebra. Such a component exists by going down
+for the finite integral extension of the regular weight algebra,
+applied to the prime of $x_0$ and the prime cutting out the first
+diagonal weight. On this component keep $k>6$ as before and use
+ordinary points $y$ with $\mu_1$ unramified and central
+character $\chi_y$ of wild conductor exponent $r\ge2$ at all
+$v\mid p$. The local level exponent of the newvector is $r$
+by the principal series conductor formula. Take $\zeta$ cyclotomic
+of conductor $p^n$ with $n>r$. Its two components at each split
+place coincide. Use an auxiliary $\psi$ with central restriction
+$\chi_y$, infinity type as in Wan, Section 4.2, and wild exponents
+at most $r$. The same $\psi$ works for all $\zeta$ at this $y$.
+
+For clarity, the existence of these classical auxiliaries does not
+require any convention for Wan's arithmetic points. Let
+$z_\infty\mapsto\prod_\sigma(z_\sigma/|z_\sigma|)^{-k}$ be the
+archimedean type, over the chosen CM type. On principal units at
+each split place take $(1,\chi_{y,v})$. On torsion units above $p$
+choose fixed characters extending the prescribed central
+restriction and cancelling the archimedean type on global units.
+Indeed for a global unit $e$, the quotient $e/\bar e$ is a root of
+unity and the archimedean type is the product of the selected
+embeddings of $(e/\bar e)^{-k/2}$. Its inverse factors through
+the ratios of the torsion components by reduction at $p$ and
+Teichm\"uller lifting. These ratios are one on diagonal units.
+The wild factor on $e$ is the wild factor of $\chi_y$ on the
+principal part of $(e\bar e)^{1/2}$, computed in local principal
+units. Its square is one by the global character relation on
+$e\bar e$, so it is one since it has $p$-power order.
+Here $\chi_y$ has trivial tame part by the choice of $k$ and the
+branch.
+
+To ensure the central restriction also on ideal classes, prescribe
+$\chi_y$ on the ideles of $F$ before extending to the ideles of $M$.
+For an element of $M^\times$ whose finite ideal comes from $F$,
+its quotient by its conjugate is again a unit of absolute value one
+at every embedding. The same torsion cancellation works, and the
+wild part agrees with the required value by squaring and applying
+the character relation to its norm, after division by the square
+of the representing $F$-idele. In this argument $\chi_y$ has
+$p$-power order globally. Indeed the residual determinant on
+the branch is fixed, and the cyclotomic powers at $y$ and $x_0$
+are congruent modulo $p$ because $k\equiv2\bmod(p-1)$.
+Thus $\chi_y$ reduces to the trivial character of $x_0$.
+The prescriptions agree
+on all relations. The remaining quotient is finite, so the
+character extends by extracting roots. This constructs a unitary
+$\psi$ unramified outside $p$ and infinity.
+
+\begin{lemma}\label{lem:ordinary-pull}
+For these data, with $\xi=\zeta$ and $\tau=\psi/\zeta$, the
+$m=1$ classical pullback has the required local conductor properties
+at every $v\mid p$. In particular it is unnecessary to impose the
+generic inequalities of Wan, Section 4.1.3, for the local
+calculation in this case.
+\end{lemma}
+\begin{proof}
+The exponents of $\zeta,\zeta^c,\bar\chi_y\zeta$ are all $(n,n)$.
+Take $x_v=(p^n,p^n)$. Thus $x_v$ belongs to the conductor ideal of
+$\psi_v$, $x_v\bar x_v$ has exponent $2n>r$, and
+$p\mid\mathfrak f_{\chi_y}$. This verifies the conductor tests of
+Wan, Propositions 62, 63, 68(ii), 69 and Corollary 70.
+
+There is a point to check because Wan, Proposition 56, is stated
+in the generic case. Use the actual local result of Skinner and
+Urban, \emph{The Iwasawa main conjectures for $\mathrm{GL}_2$},
+in the long version
+\href{https://oar.princeton.edu/bitstream/88435/pr1px18/1/MC.pdf}{MC.pdf},
+Section 11.4.19, Lemma 11.4.21 and Proposition 11.4.23.
+Here $F_v=\mathbb Q_p$ and $M_v=\mathbb Q_p\times\mathbb Q_p$,
+and the change $\xi^c\mapsto\mu_1^{-1}\xi^c$ described by Wan
+at the start of Section 6.5.5 is trivial on units. The auxiliary
+characters denoted by $\psi_1,\tau_1$ in Section 11.4.19 are
+$\bar\psi,\psi^c\bar\psi\bar\tau^c$, respectively. Their conductors
+divide $(x_v)$ in the sense of conductor exponents, since the
+second character is $\bar\psi\zeta^c$. Their quotient is
+$\bar\zeta^c$. These are precisely the tests of Proposition
+11.4.23, including positive level of the vector. Its $m=1$ proof
+uses the local functional equation and Proposition 11.4.17.
+The generic hypothesis in Lemma 11.4.22 is for the higher
+Fourier--Jacobi calculation. Any unramified evaluations on
+$x_v$ are constant for fixed $y,n$.
+\end{proof}
+
+Here is a concrete check on specialization of the Fourier
+coefficients. In Wan's sum just before Section 6.8 the local
+character on $a$ is $\mu_1^{-1}\zeta^c\tau$. The factor
+$\bar\tau(a)$ in Lemma 61 cancels $\tau(a)$, leaving the
+primitive character $\zeta^c$ on units. Writing $b$ for the
+off-diagonal entry there and taking the standard additive
+character $e_v$, the normalized local sum is
+\[
+ \frac{\displaystyle\sum_{a\in((\mathbb Z/p^n)^\times)^2}
+           \zeta^c(a)e_v(\operatorname{Tr}(ab/x_v))}
+      {\displaystyle\sum_{a\in((\mathbb Z/p^n)^\times)^2}
+           \zeta^c(a)e_v(\operatorname{Tr}(a/x_v))}
+ =
+ \begin{cases}
+ \bar\zeta^c(b)& b\in(\mathbb Z_p^\times)^2,\\
+ 0 & b\in\mathbb Z_p^2\setminus(\mathbb Z_p^\times)^2.
+ \end{cases}
+\]
+For a unit $b$ this follows by substitution, and otherwise by
+primitivity in the nonunit component. The denominator is nonzero.
+In particular this part of the Fourier expansion specializes by
+evaluation of a group element or by zero. It needs no analytic
+continuation of a Gauss sum as its conductor varies.
+
+\paragraph{The remaining identification.}
+Let $J(y,\zeta)$ denote the left side of Wan, Corollary 70, with
+the normalizing Fourier coefficient of that corollary. At the
+places over $p$ the level in the pairing has exponent $2n$.
+The factor $\zeta\circ\det$ on the unitary group is trivial because
+the determinant has norm one. Consider the condition
+\begin{equation}\label{eq:ord-pull}
+ W(y,\zeta)=c(y,n)J(y,\zeta)
+ \quad\text{for all sufficiently large }n\text{ at each }y,
+\end{equation}
+where $c(y,n)$ is independent of the character of exact conductor
+$p^n$. Even $c(y,n)=0$ is allowed. Thus one need only identify
+the projection in the proof of Theorem 82 with the classical
+Petersson functional up to a common scalar at each level.
+
+The model for this step is Skinner and Urban, Section 12.1,
+Proposition 12.2.5 and the proof of Theorem 12.3.1 in the cited
+long version. Their set $\mathcal X'_D$ imposes the conductor
+conditions verified above. Their Fourier family specializes
+on $\mathcal X'_D$, which is larger than their generic set.
+Wan, p.~66 after Lemma 81 and pp.~67--68 around (7.1), refers
+to the analogous construction for Hilbert modular forms. However,
+the stated interpolation set of Theorem 82 does not contain
+the ordinary points just used. The classical calculation alone
+does not identify the specialization of the family in (7.1),
+including the extension from the unitary group and the auxiliary
+weight convention, with the pairing on these points. We retain
+\eqref{eq:ord-pull} as an explicit alternative hypothesis.
+
+\begin{proposition}
+In Proposition~\ref{prop:cubic-sym} one may replace
+\eqref{eq:wan-input} by \eqref{eq:ord-pull}.
+\end{proposition}
+\begin{proof}
+Fix $y$ and a finite cyclotomic character $\varphi$ of conductor
+exponent $t$. Take $n>\max(r,2t)$ sufficiently large and $\xi$
+of exponent $n$. Apply Corollary 70 and Proposition 69(ii) to
+$\zeta=\xi,\xi\varphi,\xi\varphi^{-1}$. The ordinary pullback
+calculation in Lemma~\ref{lem:ordinary-pull} applies to all three.
+The complex values are those in \eqref{eq:cubic-disegni} with the
+same omissions. All the powers of the ordinary eigenvalues,
+conductors and periods are common. The two local Gauss sums
+at each split place have conductor exponents $n,n$ and obey
+Lemma~\ref{lem:cubic-gauss}. In Disegni's factors all four
+characters also have exponent $n$, since $n>r$. Multiplication
+as in \eqref{eq:cubic-second} proves that identity, even when
+$c(y,n)$ vanishes.
+
+These triples are dense on the one-variable branch times two
+cyclotomic variables. After clearing denominators, use
+Weierstrass preparation first in $\xi$ at fixed $y,\varphi$,
+then in $\varphi$, then use the infinitely many wild characters
+at fixed $k$ on the ordinary weight line and finiteness of the
+branch over this line. As before the denominators are nonzero
+at $(x_0,1,1)$. Specialization and the leading coefficient
+argument of Proposition~\ref{prop:cubic-sym} now apply.
+\end{proof}

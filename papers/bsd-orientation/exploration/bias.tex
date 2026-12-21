@@ -1,0 +1,97 @@
+\section{A signed statistic and a test of the remaining unit}
+\label{sec:bias}
+
+For comparison, \href{https://arxiv.org/abs/2401.09927}{D.~Angdinata}
+studies residues of central twists in analytic rank zero.
+\href{https://manvirjaswal.github.io/papers/congruent-rank-two/}{M.~Jaswal}
+studies a common scalar and its square class for congruent
+number curves of rank two, using a tame pairing in a CM setting.
+Here we use the determinant of a full symmetric form on the residual
+Selmer group for a non-CM curve.
+
+Keep the assumptions of Section \ref{sec:polygon} and impose
+the orientation {\rm(A4)}. Suppose $d=2k>0$, allowing arbitrary
+$\Sha$ and arbitrary Mordell--Weil rank compatible with these
+hypotheses. Let $\psi$ be any character of exact order $p$ and
+conductor $\ell\in\mathscr P_1$. Fix a primitive $p$-th root of
+unity $\zeta$, and put $\pi=\zeta-1$. Consider the residue
+\[
+ z_\ell=\frac{\psi(Y_\ell)}{(a_\ell-2)\pi^d}\bmod\pi\quad\in\F_p.
+\]
+The denominator factor $a_\ell-2$ is a unit, and integrality
+follows from the last paragraph of Section \ref{sec:polygon}.
+Changing either choice scales $z_\ell$ by a $d$-th power. Its
+quadratic character is therefore intrinsic.
+
+\begin{theorem}[Signed density]\label{thm:sign}
+With $\eta$ the quadratic character of $\F_p^\times$, the
+relative densities within $\mathscr P_1$ are
+\[
+ \Pr(z_\ell=0)=1-P_{2k},\qquad
+ \Pr(\eta(z_\ell)=\pm1)=
+ \frac{P_{2k}}2\left(1\pm
+         \frac{\eta((-1)^k C(E))}{p^k}\right).
+                                                               \tag{S1}
+\]
+\end{theorem}
+
+\begin{proof}
+Choose a generator $\sigma$ of the quotient of order $p$ with
+$\psi(\sigma)=\zeta$. In the paired bases of Lemma
+\ref{lem:free-horizontal} the minimal matrix at $T=0$ has
+constant coefficient divisible by $p$ and linear coefficient
+modulo $p$ equal to $B_\chi$ for the marking $\chi(\sigma)=1$,
+up to the overall duality sign. Since $p\in(\pi^2)$, division of
+the specialized matrix by $\pi$ and reduction gives that very
+matrix up to sign. The sign disappears in even dimension.
+The quotient $W$ modulo the maximal ideal equals
+$(a_\ell-2) U_E(0)$ by (H5), and the factor in (H4) reduces to
+$(1-\alpha^{-1})^2$. Thus
+\[
+             z_\ell \in C(E)\det(B_\chi)\,\F_p^{\times 2}
+\]
+by (A4), since a paired change of basis contributes a square.
+No step here uses [BMC]. By Theorem \ref{thm:distribution} it
+remains to compute the determinant character of a uniform symmetric
+matrix. The determinant character is unchanged by scaling the
+matrix, so we may average over the markings.
+
+For completeness write $D_j$ for the mean quadratic character
+of the determinant of a uniform symmetric $j$-by-$j$ matrix, with
+character extended by zero at zero and $D_0=1$. A nonzero
+first diagonal entry contributes mean zero by the one-dimensional
+pivot. A zero first diagonal and nonzero remaining row contribute
+$p^{-1}(1-p^{1-j})\eta(-1)D_{j-2}$ by the two-dimensional pivot,
+whose determinant is a negative square. Thus
+$D_{2k}=\eta((-1)^k)P_{2k}/p^k$. Multiplying by $\eta(C(E))$
+gives (S1).
+\end{proof}
+
+For the curve of Section \ref{sec:example}, $p=3$, $C(E)=1$
+and $k=1$. Among the eligible primes the relative densities of
+$z_\ell=0,1,2$ are respectively $1/3,2/9,4/9$. In this example
+$d=r=2$ and the auxiliary twist was checked independently, so
+the proof can use the residual argument without any of the
+recent BSD hypotheses. In particular the same residual statement
+is obtained if $\Sha(E/\Q)$ is only known to have trivial
+$3$-primary subgroup.
+
+\subsection{Detecting the full multiplier at finite precision}
+Assume again the hypotheses of Theorem \ref{thm:common}.
+For a cyclic group of order $p^n$ with generator $1+X$, the element
+$X^r$ generates $I^r/I^{r+1}$ of order exactly $p^n$ for $r\ge1$.
+Indeed the first term of $(1+X)^{p^n}-1$ is $p^n X$,
+so each relation starting in degree $r$ has leading coefficient divisible
+by $p^n$, and $p^n X^r$ vanishes in this quotient.
+Take $h=v_p(h_E)$. For each $a\ge1$ set $n=a+h$.
+By Corollary \ref{cor:all-depth}, on a proportion $P_r$ of
+$\mathscr P_n$ the matrix of the projected Mazur--Tate pairing
+on the rational lattice is invertible modulo $p$. In this event
+the right side of (H1) without $s_{E,p}$ has additive order
+$p^a$ in $I^r/I^{r+1}$. Consequently its comparison with the
+left side determines $s_{E,p}$ modulo $p^a$ uniquely. In
+particular the unscaled equality for one such prime at each
+unbounded precision is equivalent to $s_{E,p}=1$.
+This identifies a limitation of the square-class argument.
+For $a>1$, even at $p=3$, being a square unit does not force
+congruence to one modulo $p^a$.

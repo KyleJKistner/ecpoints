@@ -1,0 +1,655 @@
+\input{preamble}
+\hypersetup{pdftitle={Counting regular Heisenberg extensions by discriminant}}
+\fancyhead[L]{\color{muted}\sffamily\footnotesize ARITHMETIC STATISTICS\quad / \quad NUMBER FIELDS}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HHp}{H_p}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad NUMBER FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\bfseries\LARGE\color{ink} Counting regular Heisenberg extensions\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Absolute discriminant, directed residue symbols and the wild factor\par}
+\vspace{7pt}
+{\color{accent}\hrule height 1pt}
+\vspace{9pt}
+
+Fix an odd prime $p$. Let $\HHp$ be the group of upper unitriangular
+$3$ by $3$ matrices over $\Fp$. We count $\Q$-isomorphism classes of
+\emph{Galois} extensions $F/\Q$ with group $\HHp$ by the absolute
+discriminant of the entire degree-$p^3$ field. Write $N_p(X)$ for
+their number up to $X$. All estimates in the argument hold for fixed $p$.
+
+\section{Statement and scope}
+Put
+\[
+ a=p^2(p-1),\quad Y=X^{1/a},\quad k=\Q(\zeta_p),\quad
+ W=(p-1)(p+2).
+\]
+Let $\mathcal P$ consist of the rational primes $q\equiv1\bmod p$.
+Define
+\begin{align*}
+ C_{\rm tame}
+ &=\lim_{s\downarrow1}(s-1)^{p+2}
+                      \prod_{q\in\mathcal P}(1+Wq^{-s}),\\
+ C_{\rm wild}
+ &=1+(p-1)p^{-2}
+    +p(p^2-1)\left(\frac{p^{-2}}p+
+                       \frac{p-1}{p}\,p^{-2(p+1)/p}\right).
+\end{align*}
+An absolutely convergent expression for the first factor is given
+in \eqref{eq:euler}.
+
+\begin{theorem}[Proposed]\label{thm:main}
+As $X\to\infty$,
+\[
+ N_p(X)=
+ \frac{C_{\rm tame}C_{\rm wild}}{p^2|\GL_2(\Fp)|(p+1)!}
+       Y(\log Y)^{p+1}+O_p\big(Y(\log Y)^p\big).
+\]
+Thus in the convention $X^{1/a}(\log X)^{p+1}$ the leading constant
+has the additional factor $a^{-(p+1)}$.
+\end{theorem}
+
+The regular action gives the same index $a$ for every nonidentity
+element. The nonidentity rational conjugacy classes consist of the
+central class and one class for each of the $p+1$ lines in $\HHp/Z(\HHp)$.
+This explains the predicted logarithmic exponent $p+1$.
+For $p=3$ the proposed order is $X^{1/18}(\log X)^4$.
+In this case the tame weight is $10$, the wild discriminant
+exponents are $0,36,48$ and $C_{\rm wild}=19/9+16\cdot3^{-8/3}$.
+
+\paragraph{Proof status.}
+This is a proposed unconditional proof for independent review.
+Its main step replaces the directed residue symbols meeting a large
+prime by independent uniform entries \emph{in a weighted average over
+supports}. We prove the comparison before imposing any embedding
+conditions, retaining sufficient accuracy to count the configurations
+that pass every condition. No priority claim is made.
+
+\clearpage
+\subsection{Comparison with earlier counts}
+
+Fouvry--Koymans [FK] count nonic fields with Heisenberg normal
+closure for $p=3$. Kl\"uners--Wang [KW] treat degree-$p^2$ towers
+of two cyclic extensions of degree $p$. The discriminant of the
+Galois closure is a different ordering. In particular a tame central
+inertia group and a tame noncentral one contribute equal exponents
+to our discriminant. We use the local and cohomological results
+of [FK], which hold for general odd $p$.
+
+Koymans--Pagano [KP, Theorem 1.1] give an asymptotic in the regular
+action when all elements of order the least prime divisor are central.
+Their Theorem 1.3 gives a general upper bound and Theorem 1.4 a
+sharper one under pairwise commutation. The nilpotent-group criterion
+of Alberts--Lemke Oliver--Wang--Wood [ALWW, Corollary 1.2] also
+uses commutation of the minimum-index elements. Here these elements
+generate the nonabelian group $\HHp$. The general class-two result
+of Alberts--Bucur [AB, Theorems 1.11--1.12] gives a conditional
+comparison under a conductor-aspect hypothesis on Hecke $L$-functions.
+The analytic input used here is instead the exceptional-field bound
+and Chebotarev theorem of Lemke Oliver--Smith [LOS].
+
+\section{Parameterizing marked homomorphisms}
+
+Write $V=\Fp^2$. In coordinates $(h,c)\in V\times\Fp$ the group law is
+\[
+       (h,c)(h',c')=(h+h',c+c'+\tfrac12\det(h,h')).
+\]
+This is the matrix group above after subtracting half the product of
+the two adjacent entries from the upper-right entry. Its center and
+commutator subgroup are both $\{0\}\times\Fp$. A subgroup projecting
+onto $V$ contains the center by commutation, hence equals $\HHp$.
+Each matrix $g\in\GL_2(\Fp)$ acts by $(h,c)\mapsto(gh,\det(g)c)$.
+The kernel on the quotient consists of adding a linear form in $h$
+to $c$. Thus each field gives exactly
+\[
+          |\Aut(\HHp)|=p^2|\GL_2(\Fp)|=p^2(p^2-1)(p^2-p)
+\]
+surjections $G_\Q\longrightarrow\HHp$. All homomorphisms are
+continuous. We count these surjections until the final division.
+
+At a ramified prime $q\ne p$, inertia is cyclic of order $p$.
+Conjugation by Frobenius raises its generator to the $q$th power.
+The image of the decomposition group in $\Aut(C_p)$ is trivial
+by its order, so $q\in\mathcal P$. Let $n$ be the squarefree product
+of all such primes, including those with central inertia.
+
+\subsection{Characters and the embedding equations}
+
+For every $q\mid n$ choose a prime $\mathfrak q$ of $k$ above $q$.
+Use the additive character $\chi_q$ of conductor $q$ defined for
+integers $r$ prime to $q$ by
+\[
+            \zeta_p^{\chi_q(r)}
+                  \equiv r^{(q-1)/p}\pmod{\mathfrak q}.
+\]
+We use arithmetic Frobenius for Dirichlet characters. The $p-1$
+markings give the $p-1$ nonzero characters. We \emph{average} over
+the markings independently, with factor $(p-1)^{-\omega(n)}$, where
+$\omega(n)$ counts distinct prime divisors. Every fixed choice is
+already a complete coordinate system. At $p$ fix a nonzero character
+$\chi_p$ of order $p$ and conductor $p^2$. Write $I=\{p\}\cup\{q:q\mid n\}$.
+By Kronecker--Weber the quotient homomorphism to $V$ is uniquely
+\[
+             \bar\phi=\sum_{q\in I} h_q\chi_q,\qquad h_q\in V.
+\]
+Indeed each tame prime supplies one character direction, and
+$(\Z/p^j\Z)^\times$ supplies exactly one for $j\ge2$. We require that
+the $h_q$ span $V$. Set
+\[
+        a_{qr}=\chi_r(q)\quad(q,r\in I,\ q\ne r),\qquad
+        f_q=\sum_{r\in I\setminus\{q\}}h_r a_{qr}.
+\]
+In these coordinates $h_q$ is the projection of an inertia element
+with $\chi_q=1$. The vector $f_q$ is the projection of an arithmetic
+Frobenius lift chosen with $\chi_q=0$. We make these choices also at $p$.
+
+\begin{lemma}\label{lem:lift}
+A spanning quotient has a lift to $\HHp$ precisely when
+\begin{equation}\label{eq:rows}
+               \det(h_q,f_q)=0\qquad(q\mid n,\ h_q\ne0).
+\end{equation}
+When these equations hold, fix at each $q\in I$ the above inertia
+element. The central coordinate $c_q$ of its image can be prescribed
+independently, with no ramification outside $I$. Each prescription
+gives a unique lift with that ramification restriction. The allowed
+numbers of choices at a tame prime for exact support $n$ are
+\[
+       m(h)=\begin{cases}p-1&h=0,\\p&h\ne0.\end{cases}
+\]
+At $p$ all $p$ choices are allowed.
+\end{lemma}
+
+\begin{proof}
+The criterion is [FK, Lemma 2.9]. For completeness, the group law
+identifies the obstruction with the alternating cup class in
+$H^2(\Q,\Fp)$ of the two quotient coordinates. Restriction to $k$
+is injective by corestriction since $[k:\Q]=p-1$. After identifying
+$\Fp$ with $\mu_p$ over $k$, Brauer reciprocity shows that local
+vanishing suffices. At $p$ local duality gives $H^2(\Qp,\Fp)=0$
+because $\mu_p(\Qp)$ is trivial. At infinity the same vanishing
+follows from oddness. At an unramified quotient prime the class
+factors through the unramified group of cohomological dimension
+one at $p$. At a tame ramified quotient prime the two quotient
+coordinates are linearly dependent locally precisely when
+$\det(h_q,f_q)=0$. The cup then vanishes by graded commutativity.
+Necessity follows from commutation of Frobenius and inertia in
+any local lift.
+
+Any two lifts differ by a central character. Given a lift, its
+extra ramified primes outside $I$ have central inertia and belong
+to $\mathcal P$. Subtract the corresponding multiples of their
+conductor-prime characters to remove this ramification. The
+characters unramified outside $I$ form the direct sum of the
+directions $\chi_q$ above. Adding them adjusts each $c_q$ freely
+and uniquely. At a tame prime the chosen inertia element generates
+the maximal order-$p$ tame inertia quotient, so precisely the
+choice $(h,c)=(0,0)$ must be removed.
+\end{proof}
+
+\subsection{The wild factor for the Galois field}
+\begin{lemma}\label{lem:wild}
+For a lift counted by Lemma~\ref{lem:lift}, one has
+\[
+ |\Disc F|=n^a p^{d_p},\qquad
+ d_p=\begin{cases}
+ 0 &(h_p,c_p)=(0,0),\\
+ 2a &(h_p,c_p)\ne(0,0),\ \det(h_p,f_p)=0,\\
+ 2p(p^2-1)&\det(h_p,f_p)\ne0 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Tame inertia of order $p$ contributes $p^3(1-1/p)=a$.
+The local projection at $p$ is generated by $h_p,f_p$. If these
+are dependent, the local group lies in the inverse image of a
+line and is elementary abelian. By local class field theory its
+inertia is generated by the chosen inertia element, as the order-$p$
+quotient of $\Zp^\times$ is cyclic and $\chi_p$ detects it. For
+nontrivial inertia the group over its maximal unramified subfield
+has order $p$. The latter base is unramified over $\Qp$, so each
+nontrivial ramified character there of order $p$ has conductor
+exponent two. Indeed the $p$th powers of principal units are
+precisely the second principal units, by the $p$-adic logarithm.
+The local relative different exponent is $2(p-1)$. Multiplication
+by the residue degree and the number of completions gives
+$2p^2(p-1)$.
+
+If the vectors are independent, the local group is all of $\HHp$
+and there is just one completion. Theorem 2.7 of [FK] gives its
+discriminant exponent $p(p+1)(2p-2)$. One can also see this directly.
+The inertia image in $V$ is a line and inertia contains the
+commutator subgroup since the unramified quotient is cyclic.
+Inertia therefore has order $p^2$ and is elementary abelian.
+Over the unramified degree-$p$ subfield the extension is totally
+ramified with $p^2-1$ nontrivial characters, each of conductor
+exponent two by the same unit calculation. Taking the norm to
+$\Qp$ gives $2p(p^2-1)$ as claimed.
+\end{proof}
+
+Consequently the possible cutoffs for $n$ are $cY$ with
+\[
+               c\in\mathcal C=\{1,p^{-2},p^{-2(p+1)/p}\}.
+\]
+In particular, the full local Heisenberg image gives a separate
+cutoff even from the other wild ramification case.
+
+\section{Preparing the support before the embedding test}
+
+We sum over squarefree $n\le Y$ supported on $\mathcal P$, average
+the markings, and sum all labels $h_q,c_q$ permitted by the local
+multiplicities in Lemma~\ref{lem:lift}. At this stage omit the
+spanning constraint, equations \eqref{eq:rows} and the wild cutoff.
+This defines a positive measure of mass $p^3 B^{\omega(n)}$ over
+each $n$, where $B=p^3-1$. The exact marked count is the integral
+of the three omitted indicators, with the cutoff chosen using
+Lemma~\ref{lem:wild}. The labels have no extra dependence on the
+markings in this unrestricted measure.
+
+Put
+\[
+    T=\log\log Y,\qquad Z_0=\exp(T^{12}),\qquad
+    A=2B+20,\qquad \xi=(\log Y)^{-A}.
+\]
+Call a tame prime large when $q>Z_0$. Use consecutive intervals
+$(H,(1+\xi)H]$ starting at $Z_0$, up to and including the first
+one whose right endpoint reaches or exceeds $Y$.
+
+\begin{lemma}\label{lem:cuts}
+At cost $o(Y)$ in the unrestricted measure we can retain just
+configurations with at most $T^2$ prime factors, at most one
+prime in each interval and all three cutoff indicators constant
+under arbitrary changes inside the occupied intervals.
+\end{lemma}
+\begin{proof}
+Let $d_j$ denote the $j$-fold divisor function. For $U\ge1$ the
+sum of $d_j$ up to $U$ is at most $U(1+\log U)^{j-1}$ by summing
+over $j-1$ coordinates. On squarefree numbers $B^{\omega(n)}=d_B(n)$.
+The mass with more than $T^2$ factors is at most
+$O_p(2^{-T^2}Y(1+\log Y)^{2B-1})$. For squarefree $r$ the mass of
+multiples of $r$ is
+\begin{equation}\label{eq:div}
+     \ll_p Y(1+\log Y)^{B-1}B^{\omega(r)}/r .
+\end{equation}
+For each large $q$, the sum of reciprocals of the other integers in
+its interval is $O(\xi+1/Z_0)$. Summing \eqref{eq:div} for pairs
+with Mertens' estimate costs
+$O_p(Y(1+\log Y)^{B-1}(1+T)(\xi+1/Z_0))$.
+
+With the small primes and occupied intervals fixed, discard a box
+if its lower and upper endpoint products straddle any $cY$, allowing
+equality. Every support in such a box lies within
+$O_p(Y T^2\xi)$ of $cY$. For a strip of length $h$ there, the sum
+of $d_B$ is
+\[
+   \ll_p h(1+\log Y)^{B-1}
+             +Y^{1-1/B}(1+\log Y)^{B-2}.
+\]
+Indeed choose a largest coordinate of a product of $B$ positive
+integers. The product $m$ of the others is $O_p(Y^{1-1/B})$ and
+there are at most $h/m+1$ choices of the largest. Sum using
+$d_{B-1}(m)$ and the harmonic estimate. All the asserted costs
+are $o(Y)$.
+\end{proof}
+
+In the retained boxes fix the small primes and their markings, the
+occupied intervals, and the labels attached to each position,
+including $p$. The large marked primes are now independent uniform
+degree-one prime ideals of $k$ in their respective norm intervals.
+Indeed each eligible rational prime supplies $p-1$ such ideals with
+equal mark weight, and the cutoff at $Y$ is constant in the box.
+
+\section{The joint distribution of directed symbols}
+\label{sec:symbols}
+We compare the integral of a bounded test of the box data and
+the directed table $(a_{qr})$ with an auxiliary experiment. Keep
+$p$ among the small indices. In the experiment, keep all entries
+with two small indices fixed, and replace all entries meeting at
+least one large index by independent uniform elements of $\Fp$.
+The small-to-large and large-to-small entries are separately drawn.
+
+\begin{proposition}\label{prop:table}
+For every test of absolute value at most one depending only on
+the retained box data (excluding the identities and markings of
+large primes) and this table indexed by slots, the two integrals against
+the unrestricted measure on the retained boxes differ by $o(Y)$,
+uniformly in the test. In particular this comparison applies to
+the joint test of spanning, liftability and the wild cutoff.
+\end{proposition}
+
+\begin{proof}
+Order the occupied intervals by increasing norm. When a new
+marked prime $\mathfrak q$ above $q$ is exposed, let $R$ be the set
+of earlier rational primes including all small indices, and
+$P=\prod_{r\in R\setminus\{p\}}r$. The readings needed at this
+step are
+\begin{equation}\label{eq:direct}
+        \big(\chi_r(q),\chi_q(r)\big)_{r\in R}.
+\end{equation}
+
+\paragraph{The group model.}
+For the first coordinates take over $k$ the compositum of the
+cyclic fields cut out by the $\chi_r$. Independence follows from
+their separate inertia coordinates over $\Q$ and the coprime
+degree $[k:\Q]$. For the second take the fields $k(r^{1/p})$.
+Independence follows from valuations, including $v_{\mathfrak p}(p)=p-1$
+at the prime over $p$. Arithmetic Frobenius on $r^{1/p}$ acts by
+$\zeta_p^{\chi_q(r)}$ by definition of the marking. The two
+elementary abelian groups over $k$ have respective conjugation
+actions of $\Gal(k/\Q)$ given by the trivial and cyclotomic
+characters. Every common quotient would carry both, so it is
+trivial since $p$ is odd. Thus uniform Frobenius gives the full
+uniform vector in $\Fp^{2|R|}$.
+
+\paragraph{Discarding exceptional histories.}
+Write $D=p(p-1)$ and fix $0<\epsilon<1/(12D)$. Use the
+$\epsilon$-bad extensions of $k$ of [LOS, Definition 1.8].
+For any degree-$p$ cyclic extension $U/k$, let $r_U$ be the product
+of the rational primes other than $p$ under its ramification.
+Its absolute discriminant satisfies
+\[
+                 |\Disc U|\ll_p r_U^D .
+\]
+Indeed the extensions are tame away from $p$ and the contribution
+over $p$ is bounded in fixed degree by the local different bound.
+Before a draw declare the history exceptional if some such bad
+$U$ has $|\Disc U|\ge\exp(T^4)$ and $r_U\mid P$. This event
+depends only on previously exposed primes and the small data.
+
+For $Z\le|\Disc U|<2Z$, Theorem 1.9 of [LOS] gives
+$O_{p,\epsilon}(Z^{\epsilon+o(1)})$ bad fields. A history ever
+declared exceptional has $r_U\mid n$ in the completed sample.
+As $B^{\omega(r)}\ll_p r^{1/3}$, \eqref{eq:div} bounds the dyadic
+cost by
+\[
+     \ll_{p,\epsilon} Y(1+\log Y)^{B-1}
+                  Z^{\epsilon-2/(3D)+o(1)} .
+\]
+Summing from $\exp(T^4)$ bounds the total mass of such histories
+by $O_p(Y\exp(-c_1T^4))$ for some $c_1>0$. This charges failures
+in the original experiment. Earlier draws have not been conditioned
+on the absence of failures at later steps.
+
+\paragraph{Single-step accuracy.}
+Every nontrivial Fourier character of \eqref{eq:direct} factors
+through a \emph{single} cyclic degree-$p$ extension $U/k$,
+unramified outside $pP$. Hence $|\Disc U|\ll_p Y^D$.
+For an interval endpoint $H$ one has $\log H\ge T^{12}$, so
+$H>(\log\Delta)^{2+p/(2\epsilon)}$ for all sufficiently large
+$Y$, with $\Delta$ a fixed multiple of $Y^D$ bounding these
+discriminants. At a nonexceptional history every bad nontrivial
+subextension of $U/k$ is $U$ itself with
+$(\log(3|\Disc U|))^2\ll T^8=o(\log H)$. The extension of odd
+prime degree has no quadratic subextension over $k$. These
+verify the hypotheses of [LOS, Theorem 6.7].
+
+The resulting character sum is $O_p((H/\log H)\exp(-c_2\sqrt{\log H}))$, by summing
+the conjugacy-class estimates against the character. The fixed-field
+prime ideal theorem gives
+$\asymp \xi H/\log H$ degree-one prime ideals in the interval,
+by differencing its classical zero-free-region estimate. Prime
+ideals of higher residue degree up to the upper endpoint cost
+$O_p(\sqrt H)$ and those over $pP$ cost $O_p(1+T^2)$. After
+differencing and normalizing, the character mean is bounded by
+$\exp(-c_3 T^6)$, since $\xi^{-1}=\exp(AT)$.
+All positive constants here can depend on $p$ and the fixed
+choice of $\epsilon$.
+
+Fourier inversion bounds the total variation distance of the next
+vector from uniform by $p^{2(T^2+1)}\exp(-c_3T^6)$. The estimate
+is conditional on the actual earlier prime identities. No bound
+on the degree of the entire vector field is needed.
+
+\paragraph{Passing to the table.}
+In each box couple the next vector to a fresh uniform vector using
+a maximal coupling conditional on the real history and on the
+auxiliary past. Sample the real prime with its genuine conditional
+law given the vector. On exceptional histories use independent
+draws with the correct respective marginals. Each auxiliary
+vector remains uniform given all earlier information. The mass
+of a mismatch somewhere is at most the exceptional mass plus
+\[
+   O_p\left(Y(1+\log Y)^{B-1}
+        T^2 p^{2(T^2+1)}\exp(-c_3T^6)\right)=o(Y).
+\]
+The same bound up to a factor two applies to test integrals.
+This proves the proposition.
+\end{proof}
+
+\section{Summation and the main term}
+
+\subsection{The elementary support count}
+
+For $j\ge2$ an integer let $W_j=(p-1)j$. Put
+\[
+    S_j(U)=\sum_{\substack{n\le U\ {\rm squarefree}\\
+                     q\mid n\ \Rightarrow\ q\in\mathcal P}}
+                   W_j^{\omega(n)},\qquad
+    \kappa_k=\Res_{s=1}\zeta_k(s).
+\]
+Let $\zeta_{k,q}(s)$ be the Euler factor at the rational prime
+$q$, including all primes of $k$ over $q$. Then
+\begin{equation}\label{eq:euler}
+ \begin{split}
+ G_j(s)&=\prod_q
+   (1+\ind_{q\in\mathcal P}W_j q^{-s})\zeta_{k,q}(s)^{-j},\\
+ C_{\rm tame}&=\kappa_k^{p+2}G_{p+2}(1).
+ \end{split}
+\end{equation}
+Explicitly $\zeta_{k,p}(s)=(1-p^{-s})^{-1}$ and, for $q\ne p$,
+$\zeta_{k,q}(s)=(1-q^{-f s})^{-(p-1)/f}$ with
+$f=\ord_{(\Z/p\Z)^\times}(q)$. Equivalently
+$\kappa_k=\prod_{\chi\bmod p,\ \chi\ne\chi_0}L(1,\chi)$.
+All prime terms of $G_j$ away from $p$ cancel to first order.
+Its Dirichlet series converges absolutely in $\Re s>1/2$
+and the product at one is strictly positive.
+
+\begin{lemma}\label{lem:sum}
+For fixed $j\ge2$ and $U\ge2$,
+\[
+ S_j(U)=\frac{\kappa_k^j G_j(1)}{(j-1)!}
+       U(\log U)^{j-1}
+      +O_{p,j}\big(U(1+\log U)^{j-2}\big).
+\]
+\end{lemma}
+\begin{proof}
+The series on the left is $\zeta_k(s)^jG_j(s)$. To give the
+needed error explicitly, use the classical ideal-counting estimate
+$\sum_{\Nm\mathfrak a\le x}1=\kappa_k x+O_k(x^{1-1/[k:\Q]})$.
+Partial summation gives, for every fixed integer $i\ge0$,
+\[
+ \sum_{\Nm\mathfrak a\le x}
+      \frac{(\log(x/\Nm\mathfrak a))^i}{\Nm\mathfrak a}
+  =\frac{\kappa_k}{i+1}(\log x)^{i+1}
+          +O_{k,i}\big((1+\log x)^i\big).
+\]
+For two ideals, summing the ideal-counting estimate over the first
+ideal gives $\kappa_k^2 x\log x+O_k(x)$, since the summed power
+errors are $O_k(x)$. Induction using the displayed formula now
+gives the assertion for the coefficients of $\zeta_k(s)^j$
+with $G_j(1)$ replaced by one. Convolving with the coefficients
+of $G_j(s)$ restores that factor. Their absolute convergence at
+$3/4$ bounds both the tail and the error from replacing
+$(\log(U/m))^{j-1}$ by $(\log U)^{j-1}$ for $m\le U$.
+\end{proof}
+
+\subsection{Why the extra central choices cancel}
+
+Work first in the auxiliary table experiment of
+Proposition~\ref{prop:table}. Suppose the vectors of the large
+primes alone span $V$. For every tame row with $h_q\ne0$ choose a
+large index $r$ with $h_r$ independent of $h_q$. Necessarily
+$r\ne q$. Its entry $a_{qr}$ has a nonzero coefficient in
+\eqref{eq:rows}. These entries for distinct rows are independent
+and occur only in their respective rows. This is true also for
+small tame rows, regardless of the fixed small-small symbols.
+Thus with $m$ nonzero tame vectors the probability of all the
+equations is exactly $p^{-m}$.
+
+After summing the central coordinates, each tame vector has
+effective weight
+\[
+   \wt(h)=\begin{cases}p-1 & h=0,\\ 1 & h\ne0.\end{cases}
+   \qquad \sum_{h\in V}\wt(h)=W.
+\]
+The entries $a_{pr}$ for large $r$ have not been used in any
+equation. Their coefficient vectors span $V$, so $f_p$ is uniform
+on $V$ independently of success. For $h_p=0$ there is one
+unramified choice and $p-1$ ramified central choices. For
+$h_p\ne0$ there are $p(p^2-1)$ choices of $(h_p,c_p)$ in total,
+and the probability of $f_p\in\langle h_p\rangle$ is $1/p$.
+Consequently the function of the support remaining from $p$ is
+\begin{align}
+ L(n)={}&\ind_{n\le Y}+(p-1)\ind_{n\le p^{-2}Y}\nonumber\\
+        &+p(p^2-1)\left(
+             \frac1p\ind_{n\le p^{-2}Y}
+            +\frac{p-1}{p}\ind_{n\le p^{-2(p+1)/p}Y}
+                          \right). \label{eq:wildmass}
+\end{align}
+On each retained box this function is constant, so it can be
+integrated using the actual support without recovering the
+individual prime identities from the simulated table.
+
+\subsection{Large vectors contained in a line}
+
+It is important to bound this case before using the cancellation
+for every row. Fix a line $\ell\subset V$ and suppose all large
+vectors lie in it. To obtain a surjection, some small vector,
+possibly $h_p$, must lie outside $\ell$. Each nonzero large
+row then has an independent uniform entry from that small
+index with nonzero coefficient. This costs $1/p$ per such row
+even if some of the small-row constraints are insoluble.
+Drop all small-row constraints and the wild cutoff. Now the
+total weight per large prime is at most $2(p-1)$, comprising
+$p-1$ central choices and $p-1$ nonzero vectors in $\ell$.
+If there are no large nonzero vectors the same bound holds.
+Keep the original bound $B$ for the small tame primes.
+
+Summing over the $p+1$ lines and writing $d$ for the small
+tame part, the contribution is bounded by
+\begin{equation}\label{eq:line}
+ \ll_p \sum_{\substack{d\le Y\ {\rm squarefree}\\q\mid d\Rightarrow q\le Z_0}}
+  B^{\omega(d)} S_2(Y/d)
+ \ll_p Y(1+\log Y)\prod_{q\le Z_0}(1+B/q)
+ \ll_p Y(1+\log Y) T^{12B}.
+\end{equation}
+We used Lemma~\ref{lem:sum}, the trivial bound for arguments below
+two, and Mertens' theorem. This is $o_p(Y(\log Y)^p)$.
+The same estimate applies to extending the \emph{effective}
+weights $\wt(h)$ and $L(n)$ to all vectors without the large-span
+restriction. Indeed each line has total effective weight $2(p-1)$
+and $L(n)$ is bounded in terms of $p$. This second use requires
+no surjectivity.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The box cuts and the comparison of tables cost $o(Y)$ by
+Lemma~\ref{lem:cuts} and Proposition~\ref{prop:table}. On the
+spanning large supports the preceding calculation gives
+$\prod_{q\mid n}\wt(h_q)$ times \eqref{eq:wildmass}. The two
+bounds in \eqref{eq:line} allow us to extend this expression
+to all label vectors. Summing the vectors gives $W^{\omega(n)}$.
+The cuts can be removed once more because $W\le B$ and $L(n)$
+is bounded. The marking averages of the resulting support
+function are one per support. Thus
+\begin{align*}
+  |\Aut(\HHp)| N_p(X)
+    ={}& S_{p+2}(Y)+(p-1)S_{p+2}(p^{-2}Y)\\
+      &+p(p^2-1)\left(\frac{S_{p+2}(p^{-2}Y)}p
+         +\frac{p-1}{p}S_{p+2}(p^{-2(p+1)/p}Y)\right)
+          +o_p\big(Y(\log Y)^p\big).
+\end{align*}
+For each of the three fixed scales $cY$,
+Lemma~\ref{lem:sum} gives leading term
+$c C_{\rm tame}Y(\log Y)^{p+1}/(p+1)!$ with error
+$O_p(Y(\log Y)^p)$. The weighted sum of the three scale
+factors is precisely $C_{\rm wild}$. Dividing by the number
+of surjections per field finishes the calculation.
+\end{proof}
+
+\section{Two consequences for ramification}
+
+For a fixed identification of the Galois group with $\HHp$ there
+are $p+2$ possible nontrivial tame inertia types up to conjugacy
+and change of generator, indexed by $Z(\HHp)$ and the lines of $V$.
+Use a uniform identification when referring to a specific line.
+
+\begin{corollary}\label{cor:types}
+For every fixed finite set of primes $q\in\mathcal P$, the
+ramification types are asymptotically independent. At such a
+prime the limiting probability of no ramification is $q/(q+W)$
+and that of each specified nontrivial type is $(p-1)/(q+W)$.
+For each type the number of its tame prime factors divided by
+$\log\log X$ tends to one in probability.
+\end{corollary}
+
+\begin{proof}
+Fixed primes are eventually small. Their specified events are
+tests of the box data and labels. Repeat the argument above with
+these indicators inserted. Restricting at a prime replaces its
+Euler factor $1+Wq^{-s}$ by $1$ or $(p-1)q^{-s}$. Equivalently
+one may omit these finitely many primes from the support series
+in Lemma~\ref{lem:sum}, replace their local factors in $G_j$
+directly and rescale the argument for each forced factor.
+The resulting ratios at one give the assertion.
+
+For the second assertion the comparison and line estimates
+apply to every bounded test of the number of factors of each
+type, since those numbers are determined by the labels. It
+suffices to prove concentration under the effective measure
+at each cutoff $U=cY$. There the types are independent uniform
+given $n$. For $r$ a product of at most two distinct primes from
+$\mathcal P$ in $[T,U^{1/T}]$, Lemma~\ref{lem:sum} gives
+\[
+        \Prob(r\mid n)=\frac{W^{\omega(r)}}r
+                           \big(1+O_p(1/T)\big).
+\]
+Indeed count the cofactor up to $U/r$, removing repetitions
+by the upper bound $\Prob(s\mid n)\ll_p W^{\omega(s)}/s$
+for squarefree $s$, which follows by the same cofactor count.
+The prime number theorem in the fixed progression, by partial
+summation, gives mean $(p+2)T+o_p(T)$ and variance $o_p(T^2)$
+for the number of factors in this range. The omitted extremes
+contribute $O_p(1+\log T)$ in expectation by the upper bound.
+Hence $\omega(n)/T$ tends to $p+2$ in probability. Conditional
+binomial variance gives the asserted concentration for each
+type, since $T=\log\log X+O_p(1)$.
+\end{proof}
+
+The proof uses no uniformity in $p$. In particular,
+Proposition~\ref{prop:table} controls averages over supports.
+A single support with its primes fixed can have a deterministic
+obstruction to lifting. The exceptional-field estimate is applied
+while the large primes are still available to vary.
+
+\subsection*{References}
+\small
+Theorem and lemma numbers below refer to the linked preprints.
+\begin{description}[leftmargin=4.7em,labelwidth=4.2em,itemsep=6pt]
+\item[{[AB]}] B. Alberts and A. Bucur,
+\href{https://arxiv.org/abs/2602.23619}{\emph{Counting number fields
+using multiple Dirichlet series}}, 2026.
+\item[{[ALWW]}] B. Alberts, R. J. Lemke Oliver, J. Wang and M. M. Wood,
+\href{https://arxiv.org/abs/2501.18574}{\emph{Inductive methods for
+counting number fields}}, \href{https://doi.org/10.1515/crelle-2025-0074}
+{\emph{J. reine angew. Math.}}
+\item[{[FK]}] \'E. Fouvry and P. Koymans,
+\href{https://arxiv.org/abs/2102.09465}{\emph{Malle's conjecture for
+nonic Heisenberg extensions}},
+\href{https://doi.org/10.5802/aif.3779}{\emph{Ann. Inst. Fourier}}.
+\item[{[KP]}] P. Koymans and C. Pagano,
+\href{https://arxiv.org/abs/2103.17223}{\emph{On Malle's conjecture
+for nilpotent groups}}, Trans. Amer. Math. Soc. Ser. B \textbf{10}
+(2023), 310--354.
+\item[{[KW]}] J. Kl\"uners and J. Wang,
+\emph{Id\'elic approach in enumerating Heisenberg extensions},
+La Matematica \textbf{2} (2023), 1022--1044.
+\item[{[LOS]}] R. J. Lemke Oliver and A. Smith,
+\href{https://arxiv.org/abs/2405.08383}{\emph{Faithful Artin induction
+and the Chebotarev density theorem}}, especially Definition 1.8
+and Theorems 1.9 and 6.7.
+\end{description}
+\end{document}

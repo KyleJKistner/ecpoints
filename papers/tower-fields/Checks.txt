@@ -1,0 +1,9 @@
+Checked affine fixed points and centralizer kernels for all 30 subgroups of S4.
+Modulus 3, principal units 3, minus units 3, exponent three.
+Modulus 9, principal units 27, minus units 9, exponent three.
+Checked the quotient map, discriminants, residue tests and both reductions at three.
+Tame bound as a fraction of all cubic fields 0.0017480994106587421
+Combined bound as a fraction of all cubic fields 0.010586609862331233
+Checked degree-two pair and cubic mixture constants.
+Checked a simple tangent example and four iterated wreath-product orders.
+These tests do not verify any asymptotic or general Selmer theorem.

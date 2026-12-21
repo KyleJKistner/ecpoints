@@ -1,0 +1,238 @@
+\section{A distribution of complex twist values indexed by the analytic rank}
+\label{sec:law}
+
+This section states precisely how a rank theorem over $\Q$ enters
+the results. It also gives a finite counting formula for the
+density of (B1).
+
+Fix a semistable $E/\Q$ and an odd prime $p$ as in
+Section \ref{sec:polygon}. Fix $n\ge1$ and choose an ordered pair
+of distinct primes of $\mathscr P_n$ as in Theorem \ref{thm:bicycle}.
+The compositum has $p+1$ degree-$p$ subfields $L$. For each $L$
+let $\psi$ be a character defining it, of primitive conductor $f$.
+Put
+\[
+ V(L)=v_p\left(
+  \operatorname{Norm}_{\Q(\zeta_p)/\Q}
+      \left(\tau_f(\psi)L(E,\psi^{-1},1)/\Omega_E\right)
+             \right)
+\]
+with $V(L)=+\infty$ at zero. This statistic is independent of the
+generator. It is defined entirely by complex central values.
+Let $d=\dim_{\F_p}\Sel_p(E/\Q)$ as before and set
+$J=\#\{L: V(L)>d\}$. No orientation or finiteness statement
+is needed for the finite-$p$ law.
+
+\begin{theorem}[Exceptional directions]\label{thm:law}
+Every $V(L)$ is either $d$ or at least $d+2$, including
+infinite valuation in the latter case. Define two power series by
+\[
+ W_q(t)=\frac{1}{1-qt}\prod_{i\ge0}\frac1{1-q^{-2i}t^2},
+ \qquad
+ U_q(t)=\frac{1}{1-t}\prod_{i\ge0}\frac1{1-q^{-2i-1}t^2}.
+\]
+The coefficients are real, with the infinite products interpreted
+coefficientwise. For $0\le j\le p$ the relative density is
+\[
+ \Pr(J=j)=
+ \frac{p+1}{p+1-j}\,\frac{P_d}{[t^d]W_p(t)}\,
+ \binom pj\,[t^d]\left(
+    \frac{W_p(t)}{U_p(t)^p}(U_p(t)-1)^j\right).
+                                                               \tag{L4}
+\]
+The remaining mass is at $p+1$. The law is independent of $n$.
+Its total variation distance from the law of the number of
+fixed points of a uniform random permutation on $d$ letters
+is at most $1/(p-1)+\mathrm e^2/p$, uniformly in $d$.
+\end{theorem}
+
+\begin{proof}
+Apply (R2) to each degree-$p$ field. If the norm is nonzero,
+(R1) and Cassels--Tate duality modulo divisible subgroups give
+$V(L)\equiv\rho\equiv d\bmod 2$, since the finite torsion
+subgroups of the dual Selmer groups have square order.
+By the equality criterion in (R2), $J$ counts the singular
+projective directions in a pair of independent uniform symmetric
+$d$-by-$d$ matrices over $\F_p$. This is a statement about the
+limiting box densities, using Theorem \ref{thm:distribution}
+and invariance under changes of markings. We give the count
+to include repeated factors of the determinant polynomial.
+
+For the related counts with fixed form see
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v21i2p4}
+{Brouwer--Gow--Sheekey, \emph{Counting symmetric nilpotent matrices}},
+and for finer classification see
+\href{https://arxiv.org/abs/2612.05737}{T\'oth--Z\'abr\'adi,
+\emph{Symmetric transformations of inner product spaces}}.
+
+First work over any odd finite field $\F_q$ and insist that
+the first matrix $A$ be nonsingular. A second symmetric
+matrix $B$ amounts to an endomorphism $T=A^{-1}B$ self-adjoint
+for the symmetric form $A$. Count all such pairs in dimension
+$m$ with weight $1/|\mathrm{GL}_m(\F_q)|$ for each pair.
+Their total weight is
+\[
+ \frac{q^{m(m+1)}\prod_{i=1}^{\lceil m/2\rceil}(1-q^{1-2i})}
+      {|\mathrm{GL}_m(\F_q)|}
+   =\frac{q^m}{\prod_{i=1}^{\lfloor m/2\rfloor}(1-q^{-2i})}.
+\]
+The generating function is $W_q$ by summing even and odd terms
+separately. For instance the series for the products of
+reciprocal factors follows by comparing coefficients in
+$(1-z)F(z)=F(q^{-2}z)$ with constant term one.
+
+Let $U_q^{\,0}$ denote the generating function for the same
+weighted count with $T$ nilpotent. Then
+\[
+ W_q(t)=\prod_f U_{q^{\deg f}}^{\,0}(t^{\deg f}),
+\]
+over monic irreducibles $f$ of $\F_q[X]$. Indeed primary
+summands are orthogonal by the polynomial idempotents in $T$.
+On an $f$-primary summand the semisimple part of $T$ generates
+the field $\F_{q^{\deg f}}$ with the specified element $X\bmod f$.
+Both this part and the nilpotent part are polynomials in $T$
+over the ground field by separability. The form is balanced
+over that field. Equivalently it is the trace of a unique
+symmetric form over the extension, by perfectness of the trace
+pairing applied to $a\mapsto A(ax,y)$. Nondegeneracy and
+self-adjointness of the nilpotent part are preserved. Isometries
+commuting with $T$ are exactly the extension-linear isometries
+commuting with its nilpotent part. Since the weight of an
+isomorphism class is the reciprocal order of its automorphism
+group, the product follows. This argument introduces no extra
+factor for the choice of a root of $f$.
+
+The series $U_q$ in the theorem solve this product identity
+by $\prod_f(1-z^{\deg f})^{-1}=(1-qz)^{-1}$. They are its unique
+solution for all odd prime powers simultaneously with constant
+term one. Induct on degree $m>0$. Only the $q$ linear factors
+involve the unknown coefficient in degree $m$, and its total
+multiplier is $q$. Thus $U_q^0=U_q$.
+
+Given $A$ nonsingular, the singular directions correspond to
+distinct eigenvalues in $\F_q$. For exactly $j$ of them choose
+the $j$ linear factors and replace each by $U_q-1$, omitting
+all other linear factors. This gives the coefficient in (L4)
+divided by the total weight, with the binomial factor. To
+remove the conditioning, given $j$ singular directions a
+particular direction is nonsingular with probability
+$(q+1-j)/(q+1)$ by the action of $\mathrm{GL}_2(\F_q)$
+on the pair. Its unconditional probability is $P_d$ at $q=p$.
+This proves (L4).
+
+Each fixed monic characteristic polynomial of degree $d$ has
+weight at least one, since every coefficient of $U_{q^e}$ is at
+least one. Thus the conditional characteristic polynomial law
+contains the uniform monic polynomial law with weight at least
+$q^d/[t^d]W_q(t)\ge1-1/(q^2-1)$. Removing the conditioning
+costs at most $1-P_d\le q/(q^2-1)$ in total variation.
+
+If $Z$ counts the distinct roots of a uniform monic polynomial,
+$\mathbb E\binom Zj=\binom qj q^{-j}$ for $0\le j\le d$, by
+imposing $j$ distinct roots. For the number of fixed points of
+a uniform permutation the same moments are $1/j!$.
+The difference is bounded by $\binom j2/(qj!)$ by a union bound
+on collisions, also for $j>q$. Binomial inversion bounds the
+total variation distance by
+$\frac{1}{2q}\sum_{j\ge0}2^j\binom j2/j!=\mathrm e^2/q$.
+Adding the preceding bounds proves the claim.
+\end{proof}
+
+\begin{corollary}[The analytic rank as a parameter]\label{cor:analyticlaw}
+Let $E/\Q$ be semistable with analytic rank $r\ge2$.
+Assume the rank equality over $\Q$, finiteness of $\Sha(E/\Q)$,
+and the all-but-finitely-many ordinary primes assertion of
+\href{https://arxiv.org/abs/2612.29268}{H.~Geng and S.~Zhai,
+\emph{On Greenberg's conjecture for elliptic curves}},
+December 17, 2026 preprint. For all sufficiently large good
+ordinary non-anomalous $p$, Theorem \ref{thm:law} holds with
+$d=r$. In particular, first taking box densities in the two
+auxiliary primes, then letting $p$ tend to infinity through
+these primes, the probability that \emph{every} $V(L)$ equals
+$r$ tends to
+\[
+                   \sum_{j=0}^r\frac{(-1)^j}{j!}.
+\]
+On this event (B2) and (R1) hold in every subfield at the
+specified depth, with $\rho=d=r$ and no base torsion summands.
+\end{corollary}
+
+\begin{proof}
+A semistable curve over $\Q$ has a multiplicative prime and
+is non-CM. Serre's open image theorem gives the required
+image for all large $p$. The fixed bad local orders and
+component orders exclude only finitely many primes.
+The cited $\mu$ assertion transfers to the analytic series
+by [SU]. For large $p$ finiteness gives $\Sha(E/\Q)[p]=0$
+and there is no rational $p$-torsion. Kummer theory and
+the rank equality now give $d=\rho=r$. The sum is the
+probability of a permutation with no fixed points, by
+inclusion-exclusion. The equality case of (R2) identifies this
+event on the arithmetic side with (B1) at each prime $p$.
+\end{proof}
+
+There is also a limit of the matrix laws at fixed $p$ as
+$d\to\infty$. Write $P_\infty=\prod_{i\ge1}(1-p^{1-2i})$.
+Then $J$ tends in distribution to
+$\operatorname{Binomial}(p+1,1-P_\infty)$.
+Indeed the pole of $W_p$ at $t=1/p$ is simple, and all the
+other factors in the coefficient quotient in (L4) are analytic
+on a larger disk about zero. The ratio therefore tends to the
+value of the multiplier there. Using $1/U_p(1/p)=P_\infty$
+and $\binom pj(p+1)/(p+1-j)=\binom{p+1}j$ gives the limit,
+including the remaining mass by subtraction. This concerns
+finite-field counts and does not presume unbounded ranks.
+
+As finite checks, \texttt{check3/law.py} enumerates all pairs for
+$(p,d)=(3,1),(3,2),(5,2),(3,3)$ and compares them to (L4).
+At $(3,2)$ the counts at $J=0,1,2,3,4$ divided by their total
+are $(48,88,96,0,11)/243$.
+
+For rank two the limiting probabilities of zero, one and two
+exceptional directions are $1/2,0,1/2$. These are iterated
+limits. There is no uniform error estimate for the prime cutoffs
+as $p$ or $n$ grows in this argument. At fixed $p$ and $n$ the
+density with no exceptional direction in this rank and $d=2$
+is the exact proportion in Theorem \ref{thm:bicycle}.
+
+The rank equality in this corollary has a precise role. It
+converts a Selmer dimension into the order of a complex zero.
+The orbit norms cancel the base leading coefficient, so their
+distribution cannot by itself normalize that coefficient.
+
+\subsection{What can be recovered about the arithmetic coefficient}
+For even positive analytic rank there is a second consequence
+if one also assumes (O1) for the needed twists, for instance
+by [Low]. Put
+\[
+       B_E=\frac{\#\Sha(E/\Q)C(E)}{\#E(\Q)_{\rm tors}^2}
+\]
+and let $\Delta_p$ denote the relative density in (S1) with
+positive character minus the one with negative character. Under
+the hypotheses of Corollary \ref{cor:analyticlaw}, for $r=2k$
+and all sufficiently large ordinary non-anomalous primes,
+\[
+       \left(\frac{B_E}{p}\right)
+       =\left(\frac{-1}{p}\right)^k
+          \frac{p^k\Delta_p}{P_{2k}}.                         \tag{L5}
+\]
+In particular the signed distributions of the normalized complex
+central twists determine the \emph{rational square class} of
+the arithmetic coefficient predicted by BSD after removing
+the period and regulator.
+
+Indeed the functional equation gives positive sign, so [FH]
+and (O1) supply the orientation. Equation (S1) applies with
+$d=r$. The Cassels--Tate pairing implies $[B_E]=[C(E)]$ in
+$\Q^\times/\Q^{\times2}$, proving (L5). The primes used here
+have density one. For large primes the excluded good primes
+have trace zero or one by the Hasse bound. For each fixed
+large auxiliary prime $\lambda$ the fraction of matrices
+in $\mathrm{GL}_2(\F_\lambda)$ with either of these traces is
+$O(1/\lambda)$. Apply the open image theorem and Chebotarev
+and let $\lambda$ grow. If two possible rational classes in
+(L5) differ, their quotient has quadratic character $-1$ at
+a set of primes of density $1/2$, which is impossible.
+
+This uniqueness result supplies no finite sampling bound and does
+not prove the rationality of the complex quotient.

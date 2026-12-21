@@ -1,0 +1,272 @@
+\section{Rank BSD in families with prescribed generalized dihedral group}
+\label{sec:general}
+
+The construction of Section~\ref{sec:all} has an analogue with
+inversion by an involution. Here the quadratic companion supplies
+the analytic conclusion for \emph{mixed} orders too. We write
+$\operatorname{Dih}(G)=G\rtimes C_2$ with inversion action for
+a finite abelian group $G$ of odd order. The prime set in the
+next statement is independent of the number of generators, the
+exponents and the chosen splitting conditions.
+
+\begin{theorem}\label{thm:general}
+Let $E/\mathbb Q$ be non-CM with $w(E)=+1$. Let $G$ be any
+nontrivial finite abelian group such that every prime $\ell$
+dividing $|G|$ is greater than five, good ordinary for $E$ and
+has full image on $T_\ell E$. These primes have density one.
+Given any finite set of primes, there are infinitely many totally
+real Galois extensions $M/\mathbb Q$ with group
+$\operatorname{Dih}(G)$, split at those primes, such that for
+\emph{every} subfield $J$ we have
+\begin{equation}\label{eq:general}
+         E(J)=E(\mathbb Q),\qquad
+         \ord_{z=1}L(E/J,z)=\ord_{z=1}L(E/\mathbb Q,z).
+\end{equation}
+Every nontrivial irreducible Artin twist through $M$ is entire
+and nonvanishing at one. Restriction on $\Sha$ from $\mathbb Q$
+to $J$ has finite kernel and cokernel.
+Thus rank BSD for $E/\mathbb Q$ implies rank BSD simultaneously
+over all these subfields.
+
+More generally take $D,K,F=\mathbb Q(\sqrt\eta)$ as in
+Theorem~\ref{thm:simultaneous}, and assume the primes dividing
+$|G|$ split completely in $KF$. We may fix $F$ as the quadratic
+field of $M$ and prescribe splitting at any finite set split in
+$F$. Then $K\cap M=\mathbb Q$ and for every $J\subset KM$,
+\begin{equation}\label{eq:generalK}
+  E(J)=E(J\cap K),\qquad
+  \ord_{z=1}L(E/J,z)=\ord_{z=1}L(E/(J\cap K),z).
+\end{equation}
+Restriction on $\Sha$ from $J\cap K$ has finite kernel and cokernel.
+\end{theorem}
+
+\begin{corollary}\label{cor:largegeneral}
+Assume rational rank BSD. For $E$ as above with full $S_3$
+image on $E[2]$, every $G$ as in Theorem~\ref{thm:general} and
+every $b\ge1$, we can obtain infinitely many extensions with group
+\[
+                    (C_2)^b\times\operatorname{Dih}(G)
+\]
+over $\mathbb Q$, satisfying rank BSD over \emph{every} subfield.
+The common rank over $K$ and $KM$ is at least
+$\operatorname{rank} E(\mathbb Q)+2b$. Any fixed finite set
+of rational primes can split completely throughout.
+\end{corollary}
+
+\begin{proof}
+Choose $K$ by Proposition~\ref{prop:largeseed} and $F$ by
+Lemma~\ref{lem:manyseed}, including the prime divisors of $|G|$
+in the splitting conditions. Apply Theorem~\ref{thm:general}.
+The character decomposition over $J\cap K$ uses only rational
+quadratic twists, so rational rank BSD and \eqref{eq:generalK}
+give the result.
+\end{proof}
+
+\subsection{The multiplicities over the previous field}
+
+For the first assertion take $K=\mathbb Q$ and choose $F$ by
+Section~\ref{sec:dihedstep}, imposing the specified splitting
+and splitting above every prime divisor of $|G|$. We prove the
+two assertions together. Start with $B=F$ and in subsequent
+steps write $B/\mathbb Q$ for the previous generalized dihedral
+field with odd abelian rotation group $G_0$. Its intersection
+with $K$ is trivial, since the maximal abelian subfield is $F$.
+Keep splitting above all the prime divisors of $|G|$ and assume
+\[
+    E(KB)=E(K),\qquad L(E^{d\eta}/R_B,1)\ne0\quad(d\in D)
+\]
+where $R_B$ is the fixed field of a reflection. This holds at
+the initial step. Take a new Sylow factor $P$ of $G$ for the
+prime $\ell$ and write $h=\exp P$. Set
+\[
+ H=\Gal(KB/\mathbb Q)=\Gal(K/\mathbb Q)\times
+          \operatorname{Dih}(G_0),\qquad
+ U=\Sel_\ell(E/KB).
+\]
+Here $\ell\nmid |H|$. The group algebra over $\mathbb F_\ell$
+is semisimple, with every absolutely irreducible representation
+orthogonal of dimension one or two. Indeed the characters of
+$K$ act by signs. The two-dimensional representations come from
+distinct inverse pairs of nontrivial characters of $G_0$,
+with the reflection interchanging the eigenlines. They preserve
+the symmetric form pairing those lines. Over the field of
+definition of an inverse pair these representations and forms
+exist as well. If the characters are not individually defined
+there, realize the two-dimensional module on their quadratic
+coefficient extension, with rotations acting by multiplication,
+the reflection by conjugation, and form the polarization of
+the norm. Thus the simple blocks are matrix rings over finite
+fields and duality fixes each block.
+
+Every such irreducible has even multiplicity in $U$.
+To prove this, first rationalize the dual of the
+$\ell^\infty$-Selmer group. For each $d$ the reflection-minus
+part over $B$ of the $d$-component has corank zero by the
+inductive nonvanishing and \eqref{eq:forward}. Indeed the
+corresponding group is the Selmer group for $E^{d\eta}/R_B$
+by coprime descent and twisting. Hence the reflection acts
+trivially on that rationalized component. Its conjugates
+generate $\operatorname{Dih}(G_0)$ since $G_0$ has odd order.
+The remaining multiplicities are the Selmer coranks of
+$E^d/\mathbb Q$ and are even by the rational parity theorem
+and $w(E^d)=+1$. The same is true for the $\ell$-torsion
+of the divisible part, since the involution and its conjugates
+already act trivially there and the quadratic projectors are
+integral.
+
+The finite quotient by the divisible part has a perfect
+invariant alternating pairing. For clarity, if $Z$ denotes this
+finite group, the space
+\[
+  Z[\ell^i]\big/\big(Z[\ell^{i-1}]+\ell Z[\ell^{i+1}]\big)
+\]
+has a nondegenerate alternating form induced by multiplying
+the pairing by $\ell^{i-1}$. Indeed the annihilator of
+$Z[\ell^i]$ in $Z$ is $\ell^i Z$, so this description of
+the radical follows by lifting $\ell^{i-1}x=\ell^i y$.
+These spaces are the successive quotients of the filtration
+of $Z[\ell]$ by $\ell^{i-1}Z[\ell^i]$. In an orthogonal simple
+type an invariant alternating form induces a nondegenerate
+alternating form on the multiplicity space, forcing even
+multiplicity. Summing gives the assertion for the finite part.
+Here $E(KB)[\ell]=0$ by the special linear image over a solvable
+extension, so the two parts account for all of $U$.
+
+\subsection{The simultaneous local construction in dimension two}
+
+The proof of Lemmas~\ref{lem:relaxedchoice} and~\ref{lem:colors}
+works with $KB$ in place of $B$ and noncommutative
+$\mathbb F_\ell[H]$. We give the details of the changes to
+the linear algebra. Here critical primes are split completely in $KB$ with standard
+unipotent Frobenius on $E[h]$, as in Section~\ref{sec:all}.
+They replace the inert primes used for paired ramification earlier.
+At such a rational prime
+the ordinary and transverse spaces are copies of the regular
+left module $R=\mathbb F_\ell[H]$. Identify them by the group
+basis dot product. An equivariant map into $R$ is still determined
+by the identity coordinate. The proof of
+Lemma~\ref{lem:relaxedchoice} goes through since solvability
+of $KB$ leaves the full special linear subgroup in the image.
+
+Choose reference primes and a section of the adjoint of their
+joint localization as in \eqref{eq:reference}. Replace $c_i$
+by the equivariant map $R\to H^1(KB,E[\ell])$ that assigns to
+$z$ the normalized class with transverse coordinate $z$ at $i$,
+coordinate $-j f_i^\dagger(z)$ at the references and reference
+ordinary coordinates orthogonal to $j(U^\dagger)$. The proof
+using duality and the section works word for word over
+$\mathbb F_\ell$, and uniqueness makes the map equivariant.
+Then $B_{ij}=x_i c_j\in\operatorname{End}_H(R)$ satisfies
+$B_{ij}=-B_{ji}^\dagger$ with the ordinary dot-product adjoint.
+The class maps from the copies of $R$ together with $U$ are
+still a direct sum. Thus every off-diagonal block can be
+prescribed and the finite selection argument applies with
+diagonal colors in $\operatorname{End}_H(R)$. The equations
+are precisely \eqref{eq:system}, with entries acting as maps.
+
+In a simple type of dimension $d_0=1$ or $2$ over its coefficient
+field, the regular representation has multiplicity $d_0$.
+On that multiplicity space $W$ the group basis dot product
+induces a nondegenerate symmetric form. Indeed after extension
+to a splitting field the invariant symmetric form on the simple
+module is unique up to scalar, so the dot product is its tensor
+product with a symmetric form on $W$. This description descends
+to the indicated coefficient field by the explicit models above,
+or equivalently by taking the field trace in the pairing.
+Adjoints of equivariant endomorphisms here are the adjoints
+on $W$.
+
+Choose $s$ even and at least three more than every multiplicity
+in $U$. Take $s$ lists indexed by the maximal cyclic subgroups of
+$P$. In a type of multiplicity $a_0$ in $U$, identify its
+multiplicity space with $a_0/d_0$ copies of $W$, possible
+by evenness for $d_0=2$. Use projection to one such copy per
+list on the first $a_0/d_0$ lists and zero thereafter. Choose
+diagonals constant on each list as before. In an active
+projection list use the constant diagonal map in every entry
+plus $J\otimes1_W$ in the notation of Section~\ref{sec:all}.
+The first equation says the sum of the selected vectors is
+zero, by nondegeneracy of the form on $W$. Successive differences
+in the second equation again give alternating vectors, hence
+only the zero solution when the selected labels are odd in number.
+
+For the other lists couple equal labels in pairs or triples.
+If $d_0=1$ there are an even number of such lists, so pairs
+suffice. For $d_0=2$ an invertible skew-adjoint off-diagonal
+array on two or three copies of $W$ exists. To see this,
+choose bases, and pair basis positions in different copies
+by an alternating form. For three copies, take one pair across
+each of the three edges of the triangle, using each basis
+position once. The form is nondegenerate and zero within each
+copy. Use the given symmetric form on each copy to convert
+this array into a skew-adjoint operator with zero diagonal
+blocks. Add a scalar multiple of this operator to the fixed
+diagonal. Its determinant as a polynomial has degree at most
+six with nonzero leading coefficient. Some scalar in
+$\mathbb F_\ell$ works since $\ell>5$. This proves vanishing
+of the modified Selmer group over $KB$ for any common odd
+subset of labels, exactly as in Section~\ref{sec:all}.
+
+\subsection{The field and the induction}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:general}]
+Construct $W_0/F$ with group $P$, anti-invariant under the
+nonidentity automorphism of $F$. Impose splitting in $W_0/F$
+above $2$, every prime dividing $|G|$, all bad primes of the
+twists, every prime ramified in $KB$ and the required splitting
+set. These are relative conditions even at places that do not
+split in $F$. Choose the selected primes away from these sets
+and the finitely many class group generators.
+At each selected rational prime
+use the full local maps from Theorem~\ref{thm:abelian} at one of
+the two places, and their negative conjugates at the other.
+Thus decomposition equals inertia with the designated label.
+Include all these places in the unit calculation, along with
+the reference places, primes generating the class group and
+required splitting places. The correction on the units is
+anti-invariant. In each coordinate use an auxiliary place
+prescribing half the desired correction and its negative
+conjugate, as in Lemma~\ref{lem:anti-global}. Use a second pair
+with zero unit restriction for that coordinate. Require the
+auxiliary primes to split in $KB$ and have Frobenius $-I$ on
+$E[h]$. This is possible since over $F(\mu_h)$ the abelian
+extension $KB(\mu_h)$ has degree prime to $\ell$, disjoint
+from the unit Kummer extension. Their compositum is abelian
+and disjoint there from the special linear extension by
+perfectness. The field $F$ splits at $\ell$, so the determinant
+has full image over $F$. This verifies the required simultaneous
+Chebotarev prescriptions.
+
+The resulting compositum $M=BW_0$ is generalized dihedral over
+$\mathbb Q$, with rotation group $G_0\times P$ by coprimality.
+Inversion implies that a lift of the nonidentity automorphism
+of $F$ has square of order dividing two in the odd rotation
+group, hence is a reflection. The field is totally real by
+oddness over $F$. Splitting at all the required primes persists.
+Over $KB$, each nontrivial cyclic quotient of $KM/KB$ sees
+the same odd subset of labels in every list by
+Lemma~\ref{lem:maximalcyclic}. All selected and auxiliary primes split in $KB$ before
+adjoining $W_0$. Thus Lemma~\ref{lem:primitive}
+and the preceding local calculation give zero primitive Selmer
+groups over $KB$. We obtain $E(KM)=E(KB)$ and equality of the
+Selmer coranks by the isogeny and torsion arguments of
+Theorem~\ref{thm:abelian}.
+
+After rationalizing the Selmer dual, restriction identifies
+the old representation with the whole new one, by
+restriction and corestriction and equality of dimensions.
+Thus the reflection-minus part in every $d$-component still
+has corank zero. By \eqref{eq:backward}, using complete
+splitting of $\ell$ in the odd-degree reflection field,
+$L(E^{d\eta}/R_M,1)\ne0$. This proves the induction.
+The decomposition into one-dimensional and induced
+two-dimensional representations and the proof for subfields
+in Section~\ref{sec:propagate} use only that the rotation
+group is abelian of odd order. In particular every nontrivial
+rotation character is distinct from its inverse, and the
+induced representation has exactly one reflection-fixed
+line. They give \eqref{eq:generalK} and the assertion on
+$\Sha$ by the same argument. Infinitely many extensions are
+obtained by varying a last auxiliary ramified prime outside
+any fixed finite set. The density assertion follows as in
+Theorem~\ref{thm:single}.
+\end{proof}

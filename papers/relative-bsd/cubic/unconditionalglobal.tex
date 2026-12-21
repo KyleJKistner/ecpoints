@@ -1,0 +1,212 @@
+\subsection{Counting the remaining primes by a sieve}
+
+Write
+\[
+ M_F(V)=\prod_{\substack{v\notin S\\q_v\le V}}(1+q_v^{-1}).
+\]
+We use the normalized estimate from the preceding argument. For every
+$\eta>0$ and every $h>0$ it gives
+\begin{equation}\label{eq:normalized-support}
+ \frac{1}{M_F(V)}
+ \sum_{\mathfrak a\in\mathcal A(V)}
+ \frac{\mathbb E_\omega b^{r(\mathfrak a,\omega)}}{\mathrm N\mathfrak a}
+ \ll_{E,h,\eta}D^\eta \qquad (V\ge1).
+\end{equation}
+The normalization will cancel the cost of excluding small prime factors
+from the remaining ideal.
+
+The odd valuations of a global squareclass outside $S$ specify a
+squarefree ideal of norm at most $X$ when the relative discriminant
+has norm at most $X$. Each such support occurs for
+$O_{E,\eta}(D^\eta)$ squareclasses. Indeed, first choose the valuation
+parities at the finite places of $S$, then apply the unit and class
+group bound of Lemma~\ref{lem:tower-bounds}.
+
+Put $\rho=1/100$. For the sieve suppose $D\le X^\rho$, take
+$1<Y\le X^\rho$ and fix a squarefree ideal $\mathfrak a$ coprime
+to $S$ with $\mathrm N\mathfrak a\le X^\rho$.
+Write $k=k(\mathfrak a)$ and $Z=X/\mathrm N\mathfrak a$.
+Fix the ramified local squareclasses at all primes of $\mathfrak a$.
+We claim that the number of possible complementary ideals
+$\mathfrak c$ in the support $\mathfrak a\mathfrak c$, with all
+prime divisors of $\mathfrak c$ of norm greater than $Y$, is
+\begin{equation}\label{eq:rough-complement}
+               \ll_{E,\eta} 2^{-k} D^\eta Z/M_F(Y).
+\end{equation}
+
+Use the ray class group with finite modulus $\mathfrak a$ and no
+infinite part, and put
+\[
+ A=\operatorname{Cl}_{\mathfrak a}/
+    \langle\operatorname{Cl}_{\mathfrak a}^{\,2},
+         [v]\ (v\in S\text{ finite})\rangle .
+\]
+The ray sequence embeds $(\mathcal O_F/\mathfrak a)^\times$ modulo
+the image of global units into the ray group. This subgroup has
+$2$-rank at least $k-n$ since all primes of $\mathfrak a$ are odd
+and the unit group modulo squares has dimension at most $n$.
+Comparing the subgroups killed by two and then killing the primes
+in $S$ gives $\#A\gg_E 2^k$.
+All the possible $\mathfrak c$ have the same class $\gamma$ in $A$.
+Indeed the ratio of two corresponding global squareclasses is locally
+square at each $v\mid\mathfrak a$. By weak approximation multiply a
+representative by a global square so that it is congruent to one at
+all these primes. Its principal ideal is $\mathfrak c_1/\mathfrak c_2$
+times a square of a fractional ideal prime to $\mathfrak a$ and a
+product supported on $S$.
+
+We now count all nonzero integral ideals coprime to $\mathfrak a$ in
+this class, dropping the squarefree condition. For an integral ideal
+$\mathfrak d$ coprime to $\mathfrak a$, character orthogonality gives
+\begin{align}
+ \sum_{\substack{(\mathfrak c,\mathfrak a)=1,\ [\mathfrak c]=\gamma\\
+                 \mathfrak d\mid\mathfrak c}}
+       e^{-\mathrm N\mathfrak c/Z}
+ &=\frac{Z}{\mathrm N\mathfrak d}\,
+   \frac{\operatorname{Res}_{s=1}\zeta_F(s)}{\# A}
+       \prod_{v\mid\mathfrak a}(1-q_v^{-1})
+   + O_n\big((D\,\mathrm N\mathfrak a)^2 Z^{1/2}\big).
+ \label{eq:ray-smooth}
+\end{align}
+For details, factor out $\mathfrak d$ and use Mellin inversion on
+$\Re s=2$ with $\Gamma(s)(Z/\mathrm N\mathfrak d)^s$ times the
+Hecke $L$-function of each character of $A$, omitting the factors at
+$\mathfrak a$. Shift to $\Re s=1/2$. Only the trivial character
+contributes a residue. The primitive functions have conductor norm
+at most $\mathrm N\mathfrak a$. By the functional equation
+in \href{https://arxiv.org/pdf/1803.02823}{Thorner--Zaman,
+\emph{A unified and improved Chebotarev density theorem}}, (2.15),
+and the same interpolation as in Lemma~\ref{lem:tower-bounds},
+they are bounded on this line by
+$O_n(D\,\mathrm N\mathfrak a\,(2+|\Im s|)^{O_n(1)})$.
+For instance one can interpolate from $-1/4$ and $5/4$ after
+removing the possible pole. Omitting the local factors costs at
+most $2^k\le\mathrm N\mathfrak a$. Averaging the errors over the
+characters proves \eqref{eq:ray-smooth}.
+
+To apply Selberg's upper sieve, let $\mathcal D$ consist
+of all squarefree ideals prime to $\mathfrak a$ of norm at most $Y$,
+and put $\phi(\mathfrak d)=\prod_{v\mid\mathfrak d}(q_v-1)$ for
+$\mathfrak d\in\mathcal D$. With the ideal M\"obius function $\mu$ set
+\[
+ G=\sum_{\mathfrak m\in\mathcal D}\frac1{\phi(\mathfrak m)},\qquad
+  \frac{\lambda_{\mathfrak d}}{\mathrm N\mathfrak d}
+ =\frac1G\sum_{\substack{\mathfrak m\in\mathcal D\\
+                          \mathfrak d\mid\mathfrak m}}
+    \frac{\mu(\mathfrak m/\mathfrak d)\mu(\mathfrak m)}{\phi(\mathfrak m)}.
+\]
+Then $\lambda_{(1)}=1$, $|\lambda_{\mathfrak d}|\le\mathrm N\mathfrak d$,
+and inversion gives
+\[
+ \sum_{\mathfrak d,\mathfrak e\in\mathcal D}
+ \frac{\lambda_{\mathfrak d}\lambda_{\mathfrak e}}
+      {\mathrm N\operatorname{lcm}(\mathfrak d,\mathfrak e)}
+ =\sum_{\mathfrak m\in\mathcal D}\phi(\mathfrak m)
+   \left(\sum_{\substack{\mathfrak d\in\mathcal D\\
+                    \mathfrak m\mid\mathfrak d}}
+          \frac{\lambda_{\mathfrak d}}{\mathrm N\mathfrak d}\right)^2
+ =\frac1G .
+\]
+For the first equality expand the norm of the greatest common
+divisor as a sum of $\phi$ over its divisors.
+Moreover,
+\[
+ G\gg_n\prod_{\substack{q_v\le Y\\v\nmid\mathfrak a}}(1-q_v^{-1})^{-1}.
+\]
+Indeed first form this product up to $Y^\xi$ with $\xi>0$ small
+depending only on $n$. With weights proportional to $1/\phi$, its
+terms select each prime independently with probability $1/q_v$.
+The expected log norm is at most $C_n\xi\log Y$ by the rational
+Chebyshev bound. Choose $\xi$ so at least half the mass has norm at
+most $Y$. Extending the product to $Y$ costs a bounded factor by
+the rational Mertens bound, separating the primes of residue degree
+at least two whose reciprocal norms have bounded sum.
+
+Multiply the summand on the left of \eqref{eq:ray-smooth} for
+$\mathfrak d=(1)$ by
+$\mathrm e(\sum_{\mathfrak d\in\mathcal D,\,\mathfrak d\mid\mathfrak c}
+\lambda_{\mathfrak d})^2$.
+This majorizes the required indicator for $\mathrm N\mathfrak c\le Z$
+with all prime factors of norm greater than $Y$. Expanding the square
+and using \eqref{eq:ray-smooth}, the main term is at most
+\[
+ \frac{eZ\operatorname{Res}_{s=1}\zeta_F(s)}{\# A\,G}
+   \prod_{v\mid\mathfrak a}(1-q_v^{-1})
+ \ll_{E,\eta} \frac{2^{-k}D^\eta Z}{M_F(Y)} .
+\]
+Here the local factors at $\mathfrak a$ replace those missing from
+the product for $G$, and the residue bound is from
+Lemma~\ref{lem:tower-bounds}. Since
+$\#\mathcal D\le Y^2\zeta_F(2)\ll_n Y^2$, the error is
+$O_n((D\,\mathrm N\mathfrak a)^2 Z^{1/2}Y^6)=O_n(X^{3/5})$.
+This is absorbed since $Z\ge X^{1-\rho}$,
+$2^k\le X^\rho$ and $M_F(Y)\ll_n(\log(2X))^n$.
+This proves \eqref{eq:rough-complement}.
+
+\subsection{Summation over the retained primes}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:uniform}]
+For $X\le D^{1/\rho}$ or $X$ bounded, sum over supports using
+\eqref{eq:initial} and the pointwise dimension bound behind
+\eqref{eq:trivial-u}. Changing conditions at $S$ costs $O_E(1)$.
+Inserting $X$ divided by the support norm to majorize the cutoff gives
+\[
+ \ll_{E,h,\eta}D^{2\eta}X\prod_{q_v\le X}(1+b^2/q_v)
+ \ll_{E,h,\eta}D^{2\eta}X(\log(2X))^{nb^2}.
+\]
+This suffices on choosing $\eta$ small. Henceforth $D\le X^\rho$
+and $X^{\rho/2}\ge2$.
+
+For $V\ge2$, $t\ge0$ and any fixed $R>0$,
+\begin{equation}\label{eq:heavy-support}
+ \sum_{\substack{\mathfrak a\in\mathcal A(V)\\
+                  \log\mathrm N\mathfrak a\ge t\log V}}
+   \frac{U(\mathfrak a)}{\mathrm N\mathfrak a}
+ \ll_{E,h,\eta,R} D^\eta M_F(V)e^{-Rt}.
+\end{equation}
+In the normalized model the expectation of
+$(\mathrm N\mathfrak a)^{2R/\log V}$ is bounded by
+\[
+ \exp\left(\frac{e^{2R}-1}{\log V}
+                \sum_{q_v\le V}\frac{\log q_v}{q_v}\right)
+ \ll_{n,R}1
+\]
+by convexity of the exponential and the rational Chebyshev bound.
+Apply Cauchy--Schwarz with \eqref{eq:normalized-support} at $2h$.
+
+Order the primes of each support by increasing norm, breaking ties
+arbitrarily. Retain the longest initial segment $\mathfrak a$ of
+primes of norm at most $V_0=X^{\rho/2}$ whose product has norm
+at most $X^\rho$. Write $\mathfrak c$ for the remaining product.
+If all primes of $\mathfrak c$ have norm greater than $Y>1$,
+then $k(\mathfrak c)\le\log X/\log Y$. By \eqref{eq:drift-one},
+adding them costs at most $2k(\mathfrak c)$ dimensions. At fixed
+$\mathfrak a$, sum \eqref{eq:rough-complement} over all $2^{k(\mathfrak a)}$
+assignments with weights $b^{r(\mathfrak a,\omega)}$, using also
+the squareclass multiplicity bound. The factor $2^{-k(\mathfrak a)}$
+turns this sum into $U(\mathfrak a)$. Thus the contribution for
+this $\mathfrak a$ and cutoff $Y$ is
+\[
+ \ll_{E,h,\eta}
+ D^{2\eta} X\, b^{2\log X/\log Y}
+       \frac{U(\mathfrak a)}{M_F(Y)\,\mathrm N\mathfrak a}.
+\]
+
+If all remaining primes exceed $V_0$ in norm, including when
+$\mathfrak c=(1)$, take $Y=V_0$ and sum by
+\eqref{eq:normalized-support} to get $O_{E,h,\eta}(D^{3\eta}X)$.
+Otherwise the first omitted prime has norm $p\le V_0$ and
+$\mathrm N\mathfrak a>X^\rho/p\ge V_0$.
+For $j\ge0$ put $V_j=V_0^{2^{-j}}$. Choose the unique $j$ with
+$V_{j+1}<p\le V_j$ and use $Y=V_{j+1}$. Then
+$\mathfrak a\in\mathcal A(V_j)$ and
+$\log\mathrm N\mathfrak a\ge2^j\log V_j$. Also
+$M_F(V_j)/M_F(V_{j+1})\ll_n1$ by the same Mertens bound.
+By \eqref{eq:heavy-support} the contribution for this $j$ is
+\[
+ \ll_{E,h,\eta,R} D^{3\eta}X
+     \exp\big((8\rho^{-1}\log b-R)2^j\big).
+\]
+Choosing $R>8\rho^{-1}\log b$ makes the sum convergent.
+Taking $3\eta<\varepsilon$ proves the assertion.
+\end{proof}

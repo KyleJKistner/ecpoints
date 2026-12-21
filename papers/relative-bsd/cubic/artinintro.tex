@@ -1,0 +1,100 @@
+\vspace*{.8em}
+{\color{accent}\sffamily\bfseries RESEARCH DRAFT \quad / \quad ELLIPTIC CURVES}\par
+\vspace{.65em}
+{\sffamily\bfseries\color{ink}\fontsize{27}{31}\selectfont
+Rank growth in quadratic towers\\
+and dihedral quartic fields\par}
+\vspace{1em}
+
+\noindent Fix an elliptic curve $E/\mathbb Q$. When we pass from a
+number field $F$ to a quadratic extension $L$, how often do we gain
+an independent point? How often does that gain equal the extra
+order of vanishing of the $L$-function? We study both questions
+when $F$ varies with $L$. Fields are counted up to isomorphism in
+order of absolute discriminant.
+
+\subsection*{A change in the direction of the bias}
+
+Suppose $E$ is semistable and has no rational point of order two.
+Take all fields $L$ of a fixed degree $2n=2^{k+1}$ obtainable by
+successive quadratic steps. Almost every such $L$ has a unique
+subfield $F$ of index two. Put $g=\operatorname{rank}E(L)-
+\operatorname{rank}E(F)$. Assuming $2$-primary Tate--Shafarevich
+finiteness over $L$, we obtain
+\[
+ \Pr(g\in\{0,1\})\longrightarrow 1,\qquad
+ \lim\Pr(g=1)
+ \begin{cases}
+   =1/2 & [L:\mathbb Q]=2,\\
+   >1/2 & [L:\mathbb Q]=4,\\
+   <1/2 & [L:\mathbb Q]=8,16,32,\ldots .
+ \end{cases}
+\]
+The limiting frequency is also the limit of every positive integer
+moment of $g$. Both results for Selmer coranks are unconditional.
+We prove a bound uniform in the discriminant of $F$. For the curve
+$X_0(11)$ the quartic probability lies between $0.503498439$ and
+$0.503517479$.
+
+\subsection*{The rank conjecture over a nonabelian family}
+
+For a dihedral quartic $L$, its quadratic subfield $F$ accounts
+for two one-dimensional factors. Only the faithful two-dimensional
+factor remains. We use its two different realizations as induced
+quadratic characters. Under the rational rank and finiteness
+announcements and a separate real quadratic rank-one converse,
+we obtain the following conclusion for every $\epsilon>0$.
+For a proportion tending to one of elliptic curves ordered by
+height, the lower density of dihedral quartics satisfying
+\[
+ \boxed{\ \operatorname{rank}E(L)=
+                 \operatorname{ord}_{s=1}L(E/L,s)\ }
+\]
+exceeds $1-\epsilon$. The field limit is taken first. This leaves
+open the assertion for every fixed curve. The additional rank-one
+input is discussed on the next page.
+
+\clearpage
+{\sffamily\bfseries\Large\color{ink}What each argument uses\par}
+\medskip
+\noindent\textbf{Fixed curve.}
+Theorem~\ref{thm:support} detects the presence of every irreducible
+constituent in a Galois $2$-extension with commuting complex
+conjugations. It uses the published theorems of Shimura,
+Nekov\'a\v r and Wan and a finiteness assumption in one direction.
+This result has no restriction on the rational rank. It detects
+vanishing and does not determine a positive order.
+
+\medskip
+\noindent\textbf{Distribution and moments.}
+Theorems~\ref{thm:d4-all} and \ref{thm:tower-law} combine Smith's
+fixed-field distribution, parity, and the distribution of the last
+quadratic step. Theorem~\ref{thm:uniform} controls all
+fixed moments of the size of the $2$-Selmer group of the twist,
+with loss at most $|\operatorname{disc}F|^\epsilon$. This allows the
+subfield to vary even for unbounded statistics. The formula for the
+absolute quartic rank law uses rational rank equality for all
+quadratic twists.
+
+\medskip
+\noindent\textbf{Exact positive orders.}
+Theorem~\ref{thm:iterated} and the simple-zero examples take
+Theorem~1.3 of the preprint by Bansal, Jha, Pal and Venkat as a
+separate input. Section~\ref{sec:varying} checks a local norm issue
+in the dihedral setting. The comparison of periods as the weight
+varies in that preprint has not been independently verified here.
+Section~\ref{sec:period} gives a conditional alternative for the order comparison. It leaves the generic interpolation hypothesis open. The Selmer statistics, arithmetic rank law and central-value tests
+are independent of this rank-one converse. None of the arguments
+in this manuscript assumes the two separate proposed comparisons
+for cyclic cubic fields or Dirichlet twists.
+
+\medskip
+\noindent\textbf{Research status.}
+The cited December manuscripts are used according to their stated
+scope. The results here are proposed deductions subject to expert
+review. The statistical theorems concern the family specified in
+each statement. In particular these arguments leave the general
+rank conjecture for cyclic cubic fields unresolved.
+
+\smallskip
+\clearpage\tableofcontents

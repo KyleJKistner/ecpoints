@@ -1,0 +1,66 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[margin=1.04in,top=1.06in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{accent}{HTML}{006859}
+\definecolor{muted}{HTML}{526674}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Three questions after rank BSD}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\sffamily\footnotesize ARITHMETIC GEOMETRY\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\color{muted}\sffamily\footnotesize 19 DECEMBER 2026}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Conditional arguments \enspace $\cdot$ \enspace Working draft}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.5em}
+\raggedbottom
+\emergencystretch=1.5em
+\begin{document}
+\noindent{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink} Three questions after rank BSD\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{accent} Quadratic twists, conductor averages and the original prime product\par}
+\vspace{15pt}
+\noindent Rank BSD gives the order of vanishing of $L(E,s)$ at $s=1$ and leaves the leading coefficient open. The most useful feature here is that a sign in the functional equation can supply one more rationally independent point, once a descent has confined the possible ranks to two consecutive integers.
+
+\subsection*{1\quad Which higher ranks recur among twists of one curve?}
+One construction gives, for the single curve
+\[
+ B:\quad y^2=(x+36)(x+225)(x+8100),
+\]
+at least a constant times $X^{1/3}/(\log X)^6$ positive squarefree twists $d\le X$ of \emph{exact} rational and analytic rank three. The proof uses six linear prime values, two explicit points, and two small binary matrices. It also proves that $\Sha(B^{(d)})[2]=0$ for every twist constructed. A second construction extends the rank-three result to infinitely many distinct $j$-invariants, using an additional theorem on prime values of quadratic forms.
+
+For rank two we give a separate argument applying to \emph{every} curve over $\QQ$ with full rational two-torsion. It gives $\gg_E X^{1/2}/(\log X)^4$ signed squarefree twists with $|d|\le X$ and both ranks two. A step in the proof also answers the Selmer question posed by Pan and Tian in their Conjecture 1.5. We also treat some nonsplit cubics and reduce the universal rank-two statement to two open cases of Bunyakovsky’s conjecture on prime values.
+
+\subsection*{2\quad Is the mean rank in conductor order one half?}
+We obtain $\limsup\,\mathbb E r<0.975$ when elliptic curves over $\QQ$ are ordered by conductor. The proof controls all exponential moments of the rank and pairs curves of opposite parity using the twist by $-3$. This falls short of the predicted mean. The argument uses additional recent inputs on heights, curve counts and Selmer averages.
+
+\subsection*{3\quad Does the original BSD product work at every cutoff?}
+For $x=b^n$ we obtain the asymptotic and a limiting law for fluctuations, simultaneously for every rational elliptic curve outside one set of bases $b>1$ of Hausdorff dimension zero. This still allows specific bases to be exceptional. We identify the bound needed to pass to arbitrary cutoffs.
+
+\subsection*{Status and inputs}
+These are proposed proofs for review. We take the rank theorem in
+\href{https://github.com/openai/math/blob/main/history.md}{OpenAI's December 19 release, family 386}, as an input. Sections 2 and 3 also use elliptic RH. Section 2 assumes the truncated Vojta inequality. The finite computations check the linear algebra and polynomial identities only. No independent verification of the release, formalization of the deductions, or claim of priority is intended.
+\clearpage
+\input{twists}
+\clearpage
+\input{conductor}
+\clearpage
+\input{product}
+\end{document}

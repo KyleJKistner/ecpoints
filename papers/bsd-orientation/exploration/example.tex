@@ -1,0 +1,209 @@
+\section{A nonzero quadratic term at conductor 563}
+\label{sec:example}
+We now exhibit an instance where the finite congruence determines
+a nonzero class. The auxiliary twist in this section is verified
+directly. This section uses the $3$-primary normalization of $h_E$.
+
+\begin{proposition}\label{prop:example}
+Put
+\[
+ E:\quad y^2+xy+y=x^3+x^2-15x+16,\qquad p=3.
+\]
+Then $E$ has algebraic and analytic
+rank two, $\Sha(E/\Q)[3^\infty]=0$, and it satisfies the base-curve
+hypotheses of Theorem \ref{thm:common}. For
+$F=\Q(\zeta_7)^+$, if $\sigma$
+is the image of $3$ in $G$, and $X=\sigma-1$, then
+\[
+ \theta_{F,\{7,563\}}=2X^2,\qquad R_F=2X^2
+       \quad\text{in } I^2/I^3\simeq\F_3 .
+\]
+There are examples
+with nonzero quadratic term and Galois group $(\Z/3)^k$ for every
+$k\ge1$.
+\end{proposition}
+
+\subsection{Arithmetic and modular symbols}
+The file \texttt{check3/verify563.py} supplies all the finite integer
+and rational checks used below. The invariants are
+$(c_4,c_6,\Delta)=(721,-19385,-563)$. The curve has split
+multiplicative reduction at $563$ with $c_{563}=1$, hence sign
+$+1$. At $2,3,7,13,17$ its group orders are $4,5,13,12,21$.
+Thus $a_3=-1$, $3\nmid562$, and the non-anomaly and local
+conditions hold. The two points $P=(1,1),Q=(4,4)$ are independent
+modulo $3$. Their images under multiplication by $4$ modulo $13$
+are $P,O$ and under multiplication by $7$ modulo $17$ are both
+$(13,13)$. These maps factor through reduction modulo $3$ in the
+corresponding groups, and detect the two coefficients successively.
+
+Frobenius at $2$ has irreducible characteristic polynomial modulo
+$3$. Inertia at $563$ supplies a full unipotent subgroup over
+$\Z_3$ by Tate uniformization and $v_{563}(\Delta)=1$.
+A conjugate has a different residual fixed line by irreducibility.
+Using generators of the two lines as a basis gives both elementary
+unipotent groups, hence $\mathrm{SL}_2(\Z_3)$, and the determinant
+is cyclotomic.
+
+For the precise real and imaginary normalizations, $E$ is the
+optimal curve in its isogeny class. Indeed, no prime
+$\ell=2,3,5,7$ admits a rational isogeny by the irreducible
+Frobenius polynomials at $3,2,2,3$ respectively. The other primes
+are excluded by
+\href{https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf}
+{Mazur's semistable isogeny theorem, Theorem 4}.
+Any nontrivial isogeny from $E$, after factoring off full
+multiplication maps, would give a prime cyclic isogeny.
+Use [Ce] for the Manin constant. Write $\Omega^-$ for the
+absolute value of the primitive purely imaginary period and put
+\[
+ J^+(x)=2\Re I_f(x)/\Omega_E,\qquad
+ J^-(x)=2\Im I_f(x)/\Omega^- .
+\]
+The check gives the following normalized values.
+\[
+\begin{array}{cll}
+ \toprule
+ \text{symbol}&\text{arguments}&\text{values}\\
+ \midrule
+ J^+ &0,\ 1/3&0,\ 0\\
+ J^+ &1/7,\ 2/7,\ 3/7&1,\ 1,\ -2\\
+ J^+ &1/9,\ 2/9,\ 4/9&1,\ 1,\ -2\\
+ J^- &1/11,\ 2/11,\ 3/11,\ 4/11,\ 5/11&0,\ 0,\ 0,\ 4,\ 0\\
+ \bottomrule
+\end{array}
+\]
+
+Here are details certifying the scale and sign. Index the
+unimodular edges by their bottom rows in $\mathbb P^1(\F_{563})$.
+For each parity the program forms the two Manin relations and
+reflection at all $564$ indices, and imposes
+\[
+ I_f(x)+I_f(2x)+I_f(x/2)+I_f((x+1)/2)=0
+\]
+at $0$ and $1/j$ for $1\le j\le100$, using $a_2=-1$. Paths are
+decomposed by continued fractions. The rank of these $1793$ rows
+modulo $101$ is $563$. A nonzero primitive integral solution is
+checked over $\Z$ itself, so it spans the line over $\Q$ and over
+$\mathbb R$. Both period projections are nonzero. The vanishing
+at zero now follows independently of scale. There are two cusps
+since the level is prime, and their images agree by this vanishing.
+The edge integrals are therefore periods, and together they span
+all periods since the optimal quotient has connected kernel.
+As $\Delta<0$, the projections of the lattice on the axes are
+$\Omega_E\Z/2$ and $\Omega^-\Z/2$. Thus the primitive solutions
+are exactly $J^\pm$ up to sign.
+
+For the even sign use $Wz=-1/(563z)$ and
+$\gamma=\left(\begin{smallmatrix}161&1\\1126&7\end{smallmatrix}\right)$.
+With $z=(2+i/\sqrt{563})/7$ one has
+$\gamma Wz=(1+i/\sqrt{563})/7$. The Fricke eigenvalue is $-1$
+and $\gamma W\infty=1/7$, hence $I_f(1/7)=I_f(z)+I_f(\gamma Wz)$.
+The first $140$ terms in the real part give more than $2.5$ and
+the remaining absolute contribution is less than $0.53$.
+
+The discriminant $d=-11$ gives the twist
+$[1,-14,1,-1755,-21629]$ in Weierstrass notation. It has
+$\Delta'= -563\cdot 11^6$, $3$ split and $563$ inert in
+$\Q(\sqrt d)$. At $11$ the $I_0^*$ cubic, up to a change of
+scale, is $4x^3+5x^2-58x+65$ with roots $3,7,8$. Thus
+$C(E')=4$. The twist has sign $+1$. The first $250$ terms of
+\[
+ L(E',1)/2=\sum_{n\ge1}\left(\frac n{11}\right)\frac{a_n}{n}
+                         e^{-2\pi n/(11\sqrt{563})}
+\]
+give more than $0.7$ with a tail below $0.21$. This identity is
+the Mellin integral split at the Fricke fixed point. The bounds
+in both sign checks use $|a_n|\le d(n)\sqrt n\le 2n$ and rational
+intervals for the elementary functions. The odd Gauss transform
+with Gauss sum $i\sqrt{11}$ now fixes the other sign and gives
+\[
+ \frac{L(E',1)}{\Omega_{E'}}
+ =\frac{\sqrt{11}L(E',1)}{\Omega^-}
+ =\frac12\sum_{a=1}^{10}\left(\frac a{11}\right) J^-(a/11)=4.
+\]
+In particular (O1) holds without a rank-zero BSD assumption.
+
+\subsection{Ranks and the nonzero residue}
+For a direct check of the analytic rank, write $f(q)=qB(q)$
+in the Fourier variable. Put $z_0=77/100>e^{-2\pi/\sqrt{563}}$.
+The partial sums $\sum_{n=2}^j(n-1)a_n z_0^{n-2}$ are all at
+most $-1$ for $2\le j\le40$. Abel summation at $q/z_0$ gives the
+same bound for the polynomial derivative at every $0\le q\le z_0$.
+The remaining terms of $B'(q)$ have absolute sum at most
+\[
+ 2\cdot40\cdot41\,z_0^{39}/(1-42z_0/40)<0.65 .
+\]
+Consequently $B$ is strictly decreasing on this interval.
+The completed $L$-function at $1+t$ is
+\[
+ \sqrt{563}^{\,1+t}(2\pi)^{-1-t}\Gamma(1+t)L(E,1+t)
+ =\int_1^\infty f(iu/\sqrt{563})(u^t+u^{-t})\,du .
+\]
+The integral at $t=0$ vanishes. Its integrand changes sign exactly
+once from negative to positive since $B(0)=1$ and $B$ is strictly
+decreasing. Weighting by $\log^2 u$ gives a strictly positive
+integral, proving analytic rank two.
+
+For the first cyclotomic layer use the generator $\gamma=[4]$
+modulo $9$ up to sign. The table and the vanishing at denominator
+$3$ give precisely $\alpha^{-2}(\gamma-1)^2$ for the projection of
+$\mathcal L_E$. Modulo $3$ this has order exactly two in
+$\F_3[T]/(T^3)$. Thus $\mu=0$ and $\lambda=2$. Since $D_E$ differs
+from the series by a unit, minimality gives $d_E\le2$ (the
+determinant modulo $3$ is divisible by $T^{d_E}$).
+The two independent points force $d_E\ge2$ by control. This proves
+the algebraic rank and the assertion on $\Sha[3^\infty]$, since
+the dual Selmer group at the base has two generators and rank two.
+
+Finally $\pi_F Y_7=X^2$ by the same table with generator $\sigma=[3]$.
+The correction at $7$ acts only on the trivial character and so
+does nothing. The factor at $563$ has augmentation $562/563\equiv
+2\bmod3$. Thus $\theta_{F,S}=2X^2$ in $I^2/I^3$.
+One sees $X^2\ne0$ by reduction to $\F_3[X]/X^3$. The coefficient
+on $R_F$ in the exact congruence is
+$-(13/7)(562/563)A_E\equiv1\bmod3$, proving the claimed value.
+
+\paragraph{Independent height calculation.}
+Here is a second check of $R_F$ using the integral biextension
+description of the Mazur--Tate pairing. At every finite prime
+the component group is trivial. On the identity components the
+rigidified Poincar\'e bundle pulled back to the diagonal is
+$\mathcal O([O])^{\otimes 2}$ or its inverse, according to the
+identification with the dual. Indeed for the symmetric rigidified
+line $\mathcal D=\mathcal O([O])$ this pullback is
+$[2]^*\mathcal D\otimes\mathcal D^{-2}$ by the theorem of the cube.
+The rigidified identity extends integrally because the fibres of
+the smooth identity model are irreducible and the section at $O$
+fixes the possible vertical factor.
+
+All three points $R=13P,13Q,13(P+Q)$ reduce to $O$ at $7$.
+Write $x(R)=a/d(R)^2$ in lowest terms with $d(R)>0$.
+The divisor section of $\mathcal D$ evaluated at $R$ and divided
+by $d(R)$ generates the integral fibre. At each finite prime the
+valuation of the section is the intersection multiplicity with
+$O$, namely the valuation of $d(R)$ by the formal parameter
+$t=-x/y$. Hence the local unramified splittings contribute
+nothing. At $7$ the tame splitting uses the rigidification on
+the special fibre, so the resulting units are
+$t(R)/d(R)\bmod 7$, up to a common exponent $\pm 2$ from the
+diagonal pullback and the reciprocity convention. This follows
+also by writing the divisor section as $t$ times a local frame
+with rigidified value one at $O$.
+
+The script finds $3,2,6$ respectively before that exponent.
+Their logarithms in $\F_7^\times/\{\pm1\}$ relative to $3$ are
+$1,2,0$. Polarization gives zero off the diagonal and determinant
+$2$ modulo $3$. Neither the common exponent, multiplication of
+the points by $13$, nor a change of basis over $\Z_3$ changes
+this determinant, since each contributes a unit square.
+
+Choose further primes $\ell$ with $\ell\equiv1\bmod3$ and
+$3\nmid\#E(\F_\ell)$, omitting all previous primes and $3,563$.
+There are infinitely many, by Chebotarev applied to the class of
+$-I$ on $E[3]$. Adjoin the unique cubic subfields of
+$\Q(\zeta_\ell)$ for any $k-1$ distinct such primes. Disjoint
+ramification gives the claimed group. Projection of the raw
+symbols to conductor $7$ multiplies $X^2$ by units, by the tame
+Hecke relations. The corrections also have unit augmentation.
+Therefore the resulting class is nonzero at every such level.
+This completes the proof of Proposition \ref{prop:example}.

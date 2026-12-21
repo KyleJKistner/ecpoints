@@ -1,0 +1,187 @@
+\section{Individual twists and local norm indices}
+\label{sec:norm}
+We keep all the hypotheses of Theorem~\ref{thm:relative}. This
+section gives a formula involving only the new abelian variety
+and local norm indices. It will let us count individual central
+values, including twists of conductor divisible by $\ell$.
+
+\begin{proposition}\label{prop:normlocal}
+Suppose $s_L=s_M$, and write $A$ for the norm kernel in
+Corollary~\ref{cor:absolute-kernel}. For each place $v$ of $M$
+choose $w$ of $L$ over it. Write $N_v$ for the norm image from
+$E(L_w)$, $e_v$ for the ramification index and $k_v$ for the
+residue field at a finite place. Then
+\begin{align}
+ v_\ell(\mathcal B_{L/M})
+ &=v_\ell |\Sha_\ell(A/\mathbb Q)|+
+          \sum_v v_\ell [E(M_v):N_v] \notag\\
+ &=v_\ell |\Sha_\ell(A/\mathbb Q)|+
+       \sum_{v\nmid\ell\infty,\ e_v>1}
+               v_\ell |\widetilde E(k_v)[e_v]| .\label{eq:normlocal}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Set $U=X_M\times A$, $V=X_L$ and $d=[L:M]$. For the isogeny
+$\phi$ of Corollary~\ref{cor:absolute-kernel} we have
+\[
+ \frac{\Omega_U C_U}{\Omega_V C_V}
+   =\prod_{p\le\infty}
+       \frac{|\ker\phi(\mathbb Q_p)|}
+       {|V(\mathbb Q_p)/\phi U(\mathbb Q_p)|}.
+\]
+Indeed write $\phi^*\omega_V=c\omega_U$ for generators of the
+N\'eron top differentials. At finite primes the right hand factor
+is $|c|_p c_p(U)/c_p(V)$ by
+\href{https://arxiv.org/abs/1507.08324}{Schaefer,
+\emph{Class groups and Selmer groups}, Lemma~3.8}.
+The real factor is $|c|_\infty\Omega_U/\Omega_V$ by change of
+variables. The absolute values cancel.
+
+In the local product decompose by $v$ above $p$. The norm image
+from the product over $w\mid v$ equals $N_v$ by conjugacy.
+The kernel at $v$ is $E(M_v)[d]$ and the cokernel is
+$N_v/dE(M_v)$ by the norm sequence. Their size quotient is
+\[
+                [E(M_v):N_v]\, |d|_v
+\]
+with product-formula absolute values, since multiplication by
+$d$ on $E(M_v)$ has derivative $d$. This holds at the real places
+as well. Multiply over $v$. Both $A$ and $A^t$ become powers of
+$E$ over $L$, so neither has rational $\ell$-torsion. Using
+Corollary~\ref{cor:absolute-kernel} and the period and component
+computations in its proof gives the first equality.
+
+Unramified local extensions have trivial index by the norm
+argument in Proposition~\ref{prop:kurihara-square}, as the
+index divides a power of $\ell$. At good primes away from $\ell$
+the norm is onto on the formal group and acts on reduction as
+the finite-field norm followed by multiplication by $e_v$.
+This gives the stated index. At places over $\ell$ pass through
+a chain of cyclic degree-$\ell$ steps. At every stage the
+reduction remains ordinary and non-anomalous. Indeed the residue
+degree is an $\ell$-power and the unit Frobenius eigenvalue
+modulo $\ell$ is unchanged upon raising to such a power.
+For a totally ramified step the formal norm is onto by
+\href{https://arxiv.org/abs/math/0512085}{Mazur--Rubin,
+\emph{Finding large Selmer rank via an arithmetic theory of
+local constants}, Appendix B, Proposition B.2 and (B.1)}.
+Here $1-u$ in their notation is a unit. On the residue group
+multiplication by $\ell$ is bijective. Transitivity of norms
+finishes the proof.
+\end{proof}
+
+\subsection{The exact range of valuations}
+We always replace a power of a character by its primitive
+inducing character, even if it loses its entire wild conductor.
+Let $\chi$ be a primitive Dirichlet character of order $\ell^n$,
+$n\ge1$. Write $L$ for its cyclic field and $M$ for the unique
+subfield of index $\ell$. Define
+\[
+ V(\chi)=v_{\pi_n}\!\left(\tau(\chi^{-1})
+                   \frac{L(E,\chi,1)}{\Omega_E}\right),\qquad
+ \pi_n=\zeta_{\ell^n}-1,\quad v_{\pi_n}(\pi_n)=1,
+\]
+with $v_{\pi_n}(0)=+\infty$. As in Corollary~\ref{cor:bridge},
+the faithful characters are conjugate, giving
+\begin{equation}\label{eq:twist-rel}
+ V(\chi)<\infty\iff s_L=s_M,\qquad
+ V(\chi)=s_M+v_\ell(|B_L|/|B_M|)
+                 \quad\text{if finite}.
+\end{equation}
+For $q\ne\ell$ in the conductor of $\chi$ put
+$d_q=\dim_{\mathbb F_\ell}\widetilde E(\mathbb F_q)[\ell]$ and set
+\[
+       D(\chi)=\sum_{q\mid f_\chi,\ q\ne\ell} d_q,
+       \qquad a=\dim_{\mathbb F_\ell}\Sel_\ell(E/\mathbb Q).
+\]
+
+\begin{theorem}\label{thm:range}
+For each fixed $n\ge1$, the finite values of $V(\chi)$ are
+precisely $a+2\mathbb Z_{\ge0}$. Each occurs infinitely often.
+Moreover $V(\chi)\ge D(\chi)$. If $V(\chi)=D(\chi)$ and
+every $d_q\le1$, each prime with $d_q=1$ must have full inertia
+in $L$. Under this full inertia condition, writing
+$T=\{q:d_q=1\}$, we have
+\begin{equation}\label{eq:width-test}
+ V(\chi)=D(\chi)
+    \quad\Longleftrightarrow\quad
+ \mathcal S_T(\mathbb Q;E)=0
+             \qquad\text{when all } d_q\le1.
+\end{equation}
+Here the right side has the transverse lines of
+Section~\ref{subsec:anti-local}, including the ordinary
+condition at $\ell$.
+\end{theorem}
+
+\begin{proof}
+Let $S$ be the primes dividing $f_\chi$ away from $\ell$.
+Specialize the square matrix in Proposition~\ref{prop:kurihara-square}
+at $\chi^{-1}$. Its determinant has valuation $V(\chi)$, since
+$\chi$ is faithful. Modulo $\pi_n$ this is the augmentation
+matrix modulo $\ell$. Its nullity $b$ is the dimension of
+$\Sel^S_{\ell^\infty}(E/\mathbb Q)[\ell]$, hence at least $a$.
+In fact $b\ge D(\chi)$ too. The group is the relaxed
+$\ell$-Selmer group by absence of rational $\ell$-torsion.
+Poitou--Tate gives
+\[
+ b=a+D(\chi)-\dim\operatorname{im}\left(
+ \Sel_\ell(E/\mathbb Q)\to
+   \bigoplus_{q\in S} E(\mathbb Q_q)/\ell E(\mathbb Q_q)\right).
+\]
+Smith normal form gives $V(\chi)\ge b$.
+For parity, the finite groups $B_L,B_M$ have perfect alternating
+pairings. The rationalized Selmer dual over $M$ has invariant
+dimension $s_{\mathbb Q}$ by restriction and corestriction up
+to isogeny. Its other irreducibles have even dimension, since
+each nontrivial orbit has size $\varphi(\ell^j)$ for some $j>0$.
+Thus \eqref{eq:twist-rel} gives $V(\chi)\equiv s_{\mathbb Q}
+\equiv a\pmod2$ when finite. Corollary~\ref{cor:bridge} with
+$P=(\mathbb Z/\ell^n)^m$ realizes $a+2m$ infinitely often.
+
+Suppose now all $d_q\le1$. Write $\chi_1=\chi^{\ell^{n-1}}$.
+The valuations of the determinants of the same matrix specialized
+at $\chi^{-1}$ and $\chi_1^{-1}$ are simultaneously equal to
+$D(\chi)$ or simultaneously different from it. Indeed this
+is automatic if $b>D(\chi)$. If $b=D(\chi)$, equality says that
+all $b$ nonunit elementary factors have valuation one. It is
+detected modulo the square of the respective uniformizer.
+Choose the roots of unity compatibly. Both truncated rings
+identify with $\mathbb F_\ell[x]/(x^2)$ by sending the respective
+$\pi$ to $x$, and both specializations of a group element have
+identical images there.
+
+At $\chi_1^{-1}$ the determinant valuation equals $V(\chi_1)$
+plus the valuations of the extra Euler factors of
+\eqref{eq:kurihara-general} for dropped primes. For a dropped
+$q$ with $d_q=1$ this contribution is at least two.
+Indeed $q\equiv1$ and $a_q(E)\equiv2\pmod\ell$, so the
+polynomial in the root of unity reduces to a unit times
+$(x-1)^2$ modulo $\ell$, and $v_{\pi_1}(\ell)=\ell-1$.
+Each dropped silent prime contributes zero. Since
+$V(\chi_1)\ge D(\chi_1)$, equality requires every critical prime
+to survive, precisely the full inertia condition. If each survives,
+equality is equivalent to $V(\chi_1)=|T|$.
+
+Let $L_1$ be the degree-$\ell$ field of $\chi_1$ and $A_1$ the
+norm kernel to $\mathbb Q$. By Corollary~\ref{cor:absolute-kernel}
+and \eqref{eq:normlocal}, $V(\chi_1)=|T|$ is equivalent to
+$\Sel_{\ell^\infty}(A_1/\mathbb Q)=0$. This in turn is equivalent
+to vanishing of the $\lambda$-Selmer group for
+$\lambda=\sigma-1$ as in Lemma~\ref{lem:anti-local}. The reverse
+implication there uses nilpotence. For the forward implication
+use Kummer theory, as $A_1(\mathbb Q)$ is then finite of order
+prime to $\ell$ and $\lambda$ divides $[\ell]$.
+
+The proof of that lemma computes the local conditions at the
+critical and silent primes. At a remaining place $v$, including
+a possibly ramified $\ell$, the local norm is onto by the proof
+of Proposition~\ref{prop:normlocal}. Consequently
+$H^1(\mathbb Q_v,A_1)\to H^1(\mathbb Q_v,X_{L_1})$ is injective.
+The composite on $H^1(\mathbb Q_v,E[\ell])$ through the former
+group is the map to $H^1(\mathbb Q_v,E)$ followed by restriction
+to the completions of $L_1$. That restriction is injective by
+local duality and the norm surjectivity. Its composite therefore
+has the ordinary Kummer kernel. This verifies the local condition
+also at the bad primes and proves \eqref{eq:width-test}.
+\end{proof}

@@ -1,0 +1,114 @@
+\vspace*{.2em}
+{\sffamily\bfseries\color{accent}RESEARCH DRAFT \quad / \quad ELLIPTIC CURVES}\par
+\vspace{.75em}
+{\sffamily\bfseries\color{ink}\fontsize{26}{30}\selectfont
+Prescribed ranks over fields\\
+of prime degree\par}
+\vspace{.65em}
+\noindent Can a fixed elliptic curve gain an arbitrary prescribed number
+of independent points in an extension with no proper intermediate fields,
+with every new rank accounted for by a simple zero? We propose an
+affirmative answer when the initial analytic rank is zero or one.
+The proof also gives a different result for arbitrary initial rank.
+
+\section{Results and scope}
+
+\begin{theorem}\label{thm:main}
+Fix a non-CM elliptic curve $E/\Q$ of analytic rank $r\in\{0,1\}$,
+and an integer $n\ge1$. There is a set of primes $p$ of positive
+natural density among primes such that, for each such $p$, there
+are infinitely many degree-$p$ fields $L$ with
+\[
+ \boxed{\displaystyle
+      \rk E(L)=\ord_{z=1} L(E/L,z)=r+n,\qquad |\Sha(E/L)|<\infty .}
+\]
+Their normal closures $T$ have group $C_p\rtimes C_e$, with faithful
+action and $e=(p-1)/n$. Every subfield of $T$ satisfies rank BSD for
+$E$ and has finite Tate--Shafarevich group. Each of the $n$ nonlinear
+irreducible representations has dimension $e$, occurs once in
+$E(T)\otimes\C$, and gives a twist with a simple zero at $1$.
+
+One can choose a single infinite sequence of these fields such that
+the compositum $M$ of any $j$ of them satisfies
+\[
+       [M:\Q]=p^j,\qquad
+       \rk E(M)=\ord_{z=1} L(E/M,z)
+                =r+n(1+p+\cdots+p^{j-1}).
+\]
+Rank BSD and finiteness hold over every finite subfield of the
+compositum of all their normal closures.
+\end{theorem}
+
+\noindent For example, take $n=1$. Each degree-$p$ field supplies
+one new rank, from a single irreducible twist of dimension $p-1$.
+Two members of the simultaneous sequence supply $p+1$ new ranks together.
+Each prime-degree field has one real place. The theorem specifies a positive-density
+set of \emph{degrees}. Section~\ref{sec:count} counts fields for a fixed
+degree by discriminant. Section~\ref{sec:million} specifies a field of degree
+$2\,003\,669$ over which $X_0(11)$ has rank $1\,001\,834$.
+
+\medskip
+\noindent{\color{accent}\rule{\linewidth}{.6pt}}\par
+\noindent\small{\sffamily\color{muted}Status as of 20 December 2026.
+These are proposed proofs. The main theorem uses existing rank-zero
+and rank-one results. The arbitrary-rank application on the next page
+makes explicit where rational rank BSD is required.}\normalsize
+\clearpage
+
+\subsection*{What rational rank BSD adds}
+For a non-CM $E/\Q$ of \emph{any} initial rank, choose an imaginary
+quadratic field $k$ of odd discriminant $<-4$ splitting the conductor.
+Theorem~\ref{thm:high} gives a set of primes of density $1/2$ such that
+for any finite abelian $p$-group $H$ and infinitely many generalized
+dihedral extensions $T/\Q$ with $\Gal(T/k)=H$, every subfield $L$ satisfies
+\[
+ \rk E(L)-\rk E(L_0)
+   =\ord_{z=1}L(E/L,z)-\ord_{z=1}L(E/L_0,z)
+   =\frac{[L:L_0]-1}{[k:L_0]},\qquad L_0=L\cap k .
+\]
+In particular a degree-$p$ reflection field gains $(p-1)/2$ ranks.
+Allowing $k$ to vary gives this conclusion for every sufficiently
+large prime $p$ with $a_p(E)\notin\{0,1\}$, hence a density-one
+set by Corollary~\ref{cor:densityone}.
+This equality of increments uses no rational rank conjecture.
+If we assume the rank equality of the
+\link{https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture}{19 December rational rank manuscript}
+for $E$ and its quadratic twist by $k$, it follows over \emph{all}
+subfields, since the only base fields are $\Q$ and $k$. The kernel of
+corestriction on $\Sha$ is finite. Absolute finiteness in this application
+requires the corresponding base finiteness. We do not verify the December
+manuscript or prove the general leading-coefficient formula here.
+
+\subsection*{How the proofs differ}
+Sections~\ref{sec:preparation}--\ref{sec:prime} first produce a cyclic
+CM field $K/\Q$ of degree $e$ over which the order is exactly one.
+The choice $e=(p-1)/n$ would be restrictive if the primes dividing
+$e/2$ had to be chosen successively larger. A parity argument for
+modular symbols removes this dependence. We next construct a quotient
+of a ring class group carrying a prescribed action, retaining a
+nontorsion point in every character. Gross--Zagier and an Euler system
+then determine both ranks and give finiteness.
+
+Section~\ref{sec:high} deals with the possibility that the trace at
+conductor one vanishes. It selects ramification using the two signs of
+complex conjugation on residual Selmer groups. A mixed coefficient of a
+Heegner point sum detects all the desired characters at their respective
+exact conductors. Sections~\ref{sec:seed}--\ref{sec:optimal} give an
+explicit rank-zero curve realizing every rank $n$ in degree $2n+1$
+with any prescribed odd abelian group of that order as the rotation
+subgroup. Composite degrees here can have intermediate fields.
+
+\subsection*{Relation to earlier work}
+Mazur and Rubin studied
+\link{https://arxiv.org/abs/math/0703363}{Selmer rank growth in nonabelian extensions}.
+Burns and Macias Castillo treat
+\link{https://arxiv.org/abs/1909.03959}{refined dihedral identities in \S12},
+including a $p$-indivisibility condition in Theorem 12.2(ii).
+Choi and Im used growing traces to obtain
+\link{https://arxiv.org/abs/2502.18761}{infinite rank in fixed fields}.
+The present question asks for exact increments in finite primitive
+extensions, with simultaneous analytic and algebraic control. Darmon and Tian give a conditional exact result in
+\link{https://www.math.mcgill.ca/darmon/pub/Articles/Research/47.Tian/paper.pdf}{Kummer towers,
+Theorems 1.8--1.9}, where the rank is tied to the layer.
+We make no claim of exhaustive priority.
+

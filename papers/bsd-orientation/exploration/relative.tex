@@ -1,0 +1,256 @@
+\section{The relative complex leading term}
+\label{sec:relative}
+
+The restriction to the nonsingular event and to one ramified
+prime in (P3) can be removed. This uses the integral comparison
+of determinants but does not require the orientation. It determines
+valuations of \emph{relative} leading coefficients even if the base
+curve has arbitrarily high rank.
+
+Keep the base hypotheses of Section \ref{sec:polygon}, including
+$\mu=0$. Let $F$ satisfy the conductor and local conditions of
+Section \ref{sec:horizontal} with $G=\Gal(F/\Q)$, without any
+sign, rank or finiteness assumption. Set
+$\rho_F=\rk_{\Z_p}\mathscr X_F$ and
+$h_F^0=\#(\mathscr X_F)_{\rm tors}$, and use the definition of
+$D_F^{\rm an}$ preceding (P3). Write $\rho=\rho_\Q$.
+
+\begin{theorem}[Relative formula without a rank jump]\label{thm:relativegeneral}
+The following are equivalent.
+\begin{enumerate}
+\item $\rho_F=\rho$.
+\item $L(E,\chi,1)\ne0$ for every nontrivial character of $G$.
+\item The analytic order over $F$ equals the analytic order over $\Q$.
+\end{enumerate}
+In this case the Mordell--Weil rank stays unchanged,
+$D_F^{\rm an}\in\Q^\times$ and
+\[
+ v_p(D_F^{\rm an})=\rho\,v_p(|G|)+v_p(h_F^0/h_\Q^0).           \tag{R1}
+\]
+When the base $p$-primary $\Sha$ is finite it stays finite, and
+(R1) is precisely the relative $p$-part of the complex BSD formula.
+In particular, assuming the rank equality over $\Q$, the two
+leading terms compared here are the coefficients at the common
+Mordell--Weil rank. Under finiteness of both $p$-primary groups,
+the analytic order goes up if and only if the Mordell--Weil
+rank goes up. The sizes of positive jumps are not determined.
+\end{theorem}
+
+\begin{proof}
+Take the finite differential $M_F=M|_{T=0}$ of Lemma
+\ref{lem:free-horizontal} in its original group ring.
+It presents $\mathscr X_F$, with augmentation $M_0$ presenting
+$\mathscr X_\Q$, by the local vanishing and duality argument
+of Theorem \ref{thm:stability}. By (H4) and Lemma
+\ref{lem:unit-horizontal} its determinant is a unit times
+$\pi_F Y_m$. At a nontrivial character $\chi$ of primitive
+conductor $f_\chi$ the latter equals
+\[
+ \tau_{f_\chi}(\chi)\frac{L(E,\chi^{-1},1)}{\Omega_E}
+ \prod_{\ell\mid m/f_\chi}
+ (a_\ell-\chi_{\rm prim}(\ell)-\chi_{\rm prim}^{-1}(\ell)).
+\]
+All factors in the product are units at $p$. Decomposing
+over $\overline{\Q}_p$ proves the first equivalence and triviality
+of the rational Galois action on the dual Selmer group in that
+case. This also proves rank stability. Artin factorization and
+holomorphy give the other equivalence. Pairing inverse characters
+and applying the conductor-discriminant formula as in (P3)
+identifies the product of the primitive evaluations with
+$D_F^{\rm an}$. This number is rational since each orbit product
+is rational by modular symbols.
+
+Let $I$ be the augmentation ideal. With the equivalent conditions
+in force, $M_F$ is injective on $I^{\oplus d}$. The additive
+order of its cokernel $B$ there has valuation $v_p(D_F^{\rm an})$,
+by taking the determinant on the nontrivial rational summands.
+The augmentation sequence gives
+\[
+ 0\longrightarrow\ker M_F\longrightarrow\ker M_0
+   \longrightarrow B\longrightarrow
+   \mathscr X_F\longrightarrow\mathscr X_\Q\longrightarrow0.
+\]
+The image of the first map is exactly $|G|\ker M_0$. Indeed
+the rational kernel is invariant, so its integral vectors are
+multiples of the norm element in each coordinate, and
+$M_F$ acts on those vectors by $M_0$. The final surjection
+is an isomorphism on the free quotients, so its kernel has
+order $h_F^0/h_\Q^0$. This proves (R1).
+
+If $\Sha(E/\Q)[p^\infty]$ is finite, then $\rho=r$, and the
+Kummer sequence gives finiteness over $F$ and identifies the
+two $h^0$ with the orders of these $p$-primary groups. The
+regulator ratio has valuation $r v_p(|G|)$ by the restriction
+argument of (P3), with the same checks on periods, torsion
+and local factors. This proves the last statements.
+\end{proof}
+
+\subsection{The minimum and its equality case}
+Let $c(G)$ count nontrivial cyclic subgroups of the character
+group of $G$. With zero allowed to have infinite valuation, write
+$D'_F$ for the product of the primitive nontrivial evaluations
+in the preceding proof, even when there is a rank jump. Then
+\[
+                     v_p(D'_F)\ge d\,c(G).                     \tag{R2}
+\]
+Indeed a character of order $p^t$ evaluates the entries of
+the minimal matrix into $(\zeta_{p^t}-1)$. The $\varphi(p^t)$
+generators of its cyclic group each contribute at least
+$d/\varphi(p^t)$. Equality in (R2) holds exactly when every
+nonzero additive character $\chi:G\to\F_p$ gives a nonsingular
+$B_\chi$. To see this, write the multiplicative character as
+$g\mapsto\zeta_{p^t}^{h(g)}$. Dividing the matrix by
+$\zeta_{p^t}-1$ and reducing gives $B_{h\bmod p}$ since
+$p\in(\zeta_{p^t}-1)^2$. Conversely all the additive characters
+occur already for $t=1$.
+
+For $d>0$, equality requires
+$\dim_{\F_p}G/pG\le d$. In fact evaluating the linear family
+of matrices on a fixed nonzero vector embeds the parameter
+space into $\F_p^d$. For every abelian $p$-group with at most
+$d$ generators, equality occurs for a positive proportion of
+ordered tuples of primes specifying independent cyclic factors,
+by the trace forms in the proof of Theorem \ref{thm:bicycle}.
+When the base $p$-primary group is finite this gives the sharp
+bound, in the case of no Selmer corank increase,
+\[
+ v_p\#\Sha(E/F)[p^\infty]\ \ge\
+ v_p\#\Sha(E/\Q)[p^\infty]+d\,c(G)-r\log_p|G| .
+                                                               \tag{R3}
+\]
+This order bound also follows algebraically from the restricted
+determinant argument without the Iwasawa main conjecture. In
+two directions (B2) determines the group itself.
+
+For $G=C_{p^a}\times C_{p^b}$ with $a\ge b$, counting characters
+of each exact order gives
+\[
+ c(G)=(p+1)\frac{p^b-1}{p-1}+(a-b)p^b .
+\]
+Thus for all fields of Theorem \ref{thm:bicycle}, with the
+analytic assumptions of this section, the normalized relative
+leading coefficient has valuation $d$ times this expression.
+This is also the sum of the increments of the exponents in
+(B2) plus $\rho(a+b)$.
+
+\subsection{Four cubic subfields and their compositum}
+For the curve of Section \ref{sec:example}, let $F$ be the
+compositum of the cyclic cubic fields of conductors $7$ and $37$.
+In the basis $P,Q$ of the $3$-adic lattice, the tame matrices,
+up to nonzero scalars, are
+\[
+ B_7=\begin{pmatrix}1&0\\0&2\end{pmatrix},\qquad
+ B_{37}=\begin{pmatrix}0&2\\2&0\end{pmatrix}.
+\]
+For the second calculation $\#E(\F_{37})=44$. The three units
+for the $44$-fold multiples in the procedure of Section
+\ref{sec:example} are $11,27,25$. Their exponents modulo cubes
+relative to $2$ are $0,0,1$. Proposition \ref{prop:direct} and
+polarization give the stated matrices. The determinant of the
+pencil is $2x^2-y^2$, nonzero off the origin in $\F_3^2$.
+Consequently (B2) gives
+\[
+ \boxed{\quad
+ \Sha(E/L)[3^\infty]=0\ \text{for each cubic } L\subset F,
+ \qquad \Sha(E/F)[3^\infty]\simeq(\Z/3)^4 .
+ \quad}
+\]
+All the ranks are two. Independently, here are the primitive
+modular-symbol calculations. A direction $(i,j)$ is the
+character with exponents $i,j$ in the indicated two markings.
+The three entries are the coefficients of twice the projection
+of $Y_f$ in the group basis, for the primitive conductor $f$.
+The norm in the last column is for the undoubled evaluation.
+\[
+\begin{array}{cccc}
+\toprule
+(i,j)&f&2Y_f\ \text{projected}&\mathrm{Norm}\\ \midrule
+(1,0)&7&(2,-4,2)&9\\
+(0,1)&37&(-8,4,4)&36\\
+(1,1)&259&(-2,4,-2)&9\\
+(1,2)&259&(-2,4,-2)&9\\ \bottomrule
+\end{array}
+\]
+The table is checked in \texttt{check3/verify563.py}. All eight
+twists are nonzero, so the analytic ranks also stay two.
+The product $D_F^{\rm an}=26244=4\cdot3^8$ has exactly the
+predicted $3$-part. Four powers of $3$ come from the regulator
+ratio and four from the new Tate--Shafarevich group. This
+calculation does not verify the remaining factor at $2$ or
+the absolute leading term of $E/\Q$.
+
+\subsection{Two tests at higher depth}
+
+For each row take the subfields of degree $3^n$ at the two
+specified prime conductors and form their compositum $F$.
+Both pencils satisfy (B1). The table gives the resulting
+$3$-primary $\Sha$ over $F$ and the valuation computed by
+taking the product of the primitive modular-symbol evaluations.
+In each case the $3$-primary group is trivial in every cyclic
+subfield, and both ranks stay two.
+\[
+\begin{array}{ccccc}
+\toprule
+n&(\ell_1,\ell_2)&[F:\Q]&\Sha(E/F)[3^\infty]&v_3(D_F^{\rm an})\\
+\midrule
+2&(19,73)&81&(\Z/27)^4\oplus(\Z/3)^{12}&32\\
+3&(541,1297)&729&(\Z/243)^4\oplus(\Z/27)^{12}\oplus(\Z/3)^{36}&104\\
+\bottomrule
+\end{array}
+\]
+Here is how to reproduce the two independent computations.
+
+\paragraph{Heights.}
+For each prime use the marking sending $2$ to $1$ modulo $3$.
+Represent a symmetric matrix by its entries $(a,b,c)$ on the
+upper triangle in row order, omitting a common nonzero scalar.
+The script \texttt{check3/heights.py} gives
+\[
+\begin{array}{crcc}
+\toprule
+\ell & m=\#E(\F_\ell) & \text{squared units for }P,Q,P+Q & (a,b,c)\\
+\midrule
+19&23&(6,4,5)&(1,0,1)\\
+73&68&(8,36,65)&(0,1,1)\\
+541&529&(222,211,418)&(2,1,1)\\
+1297&1300&(987,691,368)&(1,0,2)\\
+\bottomrule
+\end{array}
+\]
+The four projective determinants in directions $(1,0),(1,1),
+(1,2),(0,1)$ are $(1,1,2,2)$ for the first pair and $(1,2,1,2)$
+for the second.
+
+For the computation let $S$ be one of the three integral points
+and use the usual division polynomials $\psi_m$. Then
+$d(mS)=|\psi_m(S)|$. Indeed the quotient of the pullback of
+the divisor section by its $m^2$-th power is $\pm\psi_m$ by
+the divisor and the leading coefficient in the normalized
+parameter at $O$. The cubical isomorphism is integral as in
+Proposition \ref{prop:direct}. Since $S$ avoids $O$ at every
+finite place, the valuation of the quotient is the intersection
+multiplicity of $mS$ with $O$. In particular this argument works
+at $563$, where the model has trivial component group. Now
+\[
+  x(mS)=x(S)-\frac{\psi_{m-1}(S)\psi_{m+1}(S)}{\psi_m(S)^2},
+  \qquad
+  \left(\frac{t(mS)}{d(mS)}\right)^2
+     \equiv \frac{-1}{\psi_{m-1}(S)\psi_{m+1}(S)}\pmod\ell
+\]
+because $x t^2$ has value one at $O$. This permits a calculation
+entirely modulo $\ell$. Taking exponents modulo cubes and dividing
+by two recovers the units in additive notation.
+
+\paragraph{Analytic products.}
+The script \texttt{check3/towers.py} computes the symbols at
+the two prime denominators and their product. For each order
+$q=3^j$ the Galois orbits of characters are represented by
+$(1,v)$ for $0\le v<q$ and $(u,1)$ for $0\le u<q$ divisible by
+$3$. Each orbit uses its own primitive conductor. For the
+cyclotomic norm take the determinant of multiplication modulo
+$X^{2q/3}+X^{q/3}+1$ by exact integer elimination. Each norm
+has $3$-valuation two. At depth three this checks $4+12+36=52$
+orbits. Thus the $104$ powers of $3$ split into $12$ from the
+regulator and $92$ from $\Sha$ by (B2). The norms independently
+check the total valuation. They alone cannot distinguish the
+elementary divisors.

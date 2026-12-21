@@ -1,0 +1,588 @@
+\section{Division points and restrictions to a fixed coefficient field}
+\label{sec:cubicframes}
+
+We give the changes to the arithmetic input for the implication from points to
+vanishing. We use the restriction and selection theorems of II and III
+as inputs. The field supporting the coefficients of a restriction varies
+in III. We denote it by \(F\) in the arithmetic calculations below and
+reserve \(K\) for the fixed cyclic cubic field. We use \(F_{\rm sc}\)
+for the precision called \(F\) in III when both occur together.
+Set \(C=\operatorname{Gal}(K/\mathbb Q)\),
+\(H=\operatorname{Gal}(F/K)\), and \(m_0=\operatorname{rank}E(K)\).
+For the construction with points assume \(m_0>0\). By a color \(g\in C\)
+we mean the set of branches \(\sigma\in\operatorname{Gal}(F/\mathbb Q)\)
+with \(\sigma|_K=g\). In particular the identity color is \(H\).
+The horizontal weights over a rational prime still sum to one.
+
+\subsection{A uniform choice of frames}
+
+Write \(\Theta=\mathcal O_E([0])\) with the rigidification and canonical
+metric of III, lines 2934--3047, and let \(h\) be its absolute canonical
+height. Put \(P(x,y)=\Theta(x+y)-\Theta(x)-\Theta(y)\), in additive
+notation for lines. Take \(\Gamma=m_{\rm tor} E(K)\) with \(m_{\rm tor}\) divisible by
+the exponent of the finite torsion subgroup. This is a Galois-stable
+free group of rank \(m_0\). Fix a basis. In this subsection \(D\) is a
+power of two, \(L\) is the product of powers of 5 and 7 each exceeding
+\(D\), and
+\[
+ {\cal T}=[D]^{-1}\Gamma+E[L].
+\]
+An ordinary point belongs to \([D]^{-1}\Gamma\). An ordinary torsion
+point is killed by \(D\). We take a fixed finite Galois extension
+\(K_0/\mathbb Q\) containing \(K\) and the fixed field required in III,
+lines 3306--3320. In particular the curve has good or split multiplicative
+reduction above two over \(K_0\).
+
+\begin{lemma}\label{lem:cubicframes}
+There is an integer \(h_0>0\), independent of both levels, with the
+following properties. Put \(s=h_0DL\). A finite Galois extension
+\(F/\mathbb Q\) containing \(K_0\) and all points of \({\cal T}\) can be
+chosen with degree \(L^{O(1)}\), unramified outside a fixed set of
+rational primes. The log root discriminant and the absolute log singular
+values of an integral basis matrix are bounded by a fixed polynomial
+in \(1+\log L\). Each \(t\in{\cal T}\) has a frame \(e_t\) of
+\(\Theta(t)\) over \(F\) such that
+\[
+ \log\|e_t\|_v=
+ \begin{cases}
+ 0 & v\text{ finite},\\
+ -h(t)+s^{-2}\delta_{st,v|_K} & v\text{ infinite},
+ \end{cases}
+ \qquad |\delta_{x,w}|\le C_K,\qquad \delta_{0,w}=0 .
+\]
+At zero use the rigidification. The error at a fixed embedding is
+identical for two arguments differing by \(DL\)-torsion.
+\end{lemma}
+
+\begin{proof}
+At the bad finite places of \(K\) the argument with duplication on
+a small open subgroup in III, lines 3090--3101, works over \(K_w\).
+In detail, choose a continuous local frame extending the
+rigidification. The scalar relating its fourth power to the frame
+at the double is a unit sufficiently near zero. Shrinking to a
+compact open subgroup, the log norm is bounded and its value at
+a point is a quarter of its value at the double. Iteration gives
+log norm zero. The subgroup has finite index. At every good
+finite place outside the exceptions for the chosen model, a
+model frame has norm one. Thus after multiplying the points by
+a fixed integer \(b\), the finite norms of a \(K\)-frame are
+represented by a fractional ideal of \(K\). If \(c\) annihilates the
+class group, the isometry \([c]^*\Theta\simeq\Theta^{\otimes c^2}\)
+shows that the corresponding ideal at the multiple by \(c\) is
+principal up to the choice of frame. Take \(h_0=bc\).
+
+For each \(x\in h_0\Gamma\) we can now choose a \(K\)-frame \(f_x\)
+of finite norms one. Its archimedean log norms plus \(h(x)\) have
+weighted sum zero by the product formula. Dirichlet's unit theorem
+allows us to multiply it by a unit so that this vector lies in a
+bounded fundamental domain in that hyperplane. This defines
+\(\delta_{x,w}\), with \(f_0=1\). These choices are made once per
+point, with no requirement of equivariance.
+
+Adjoin the \(D\)-division points of the fixed basis and \(E[DL]\)
+to \(K_0\), together with \(\mu_{2s^2}\). The resulting field is
+normal since \(\Gamma\) is stable under conjugation. The degrees of
+the torsion and division extensions are polynomial in \(DL\), by
+their actions on two torsion generators and on the \(m_0\) division
+fibers. Outside a fixed set, multiplication by the levels is finite
+\'etale on the good model, so this field is unramified there.
+For \(t\in{\cal T}\), take an \(s^2\)-th root of \(f_{st}\) under the
+rigidified multiplication isomorphism. Its norms have exactly the
+claimed form by the isometry and quadraticity of \(h\).
+
+We check the field needed for all these roots. The group \({\cal T}\)
+has a bounded list of generators \(t_i\). Adjoin the roots at
+\(t_i,t_i+t_j\) and \(s^2\)-th roots of generators of
+\(\mathcal O_K^\times\), including its torsion. Indeed the cube
+isomorphism
+\[
+ \Theta\Big(\sum_i n_i t_i\Big)
+  \simeq \sum_i n_i^2\Theta(t_i)+\sum_{i<j}n_i n_j P(t_i,t_j)
+\]
+commutes with multiplication by \(s\) by rigidified uniqueness.
+The resulting frame raised to the power \(s^2\) therefore differs
+from the prescribed frame downstairs by a \(K\)-unit. The unit
+roots suffice to correct it. All roots are then present, since
+\(\mu_{s^2}\) is present. Under conjugation the frames downstairs
+again differ by units, because their finite norms are one. Thus
+the field is normal and its degree remains polynomial. At a good
+place outside the fixed set, choose integral frames for the fibers.
+The roots being extracted there are roots of units of order prime
+to the residue characteristic, so they give unramified extensions.
+
+Finally, writing \(d_F=[F:\mathbb Q]\), each exceptional \(p\)
+contributes \(O(\log p+\log d_F)\) to the log root discriminant by
+the different bound \(e-1+e v_p(e)\). The integral basis argument
+of III, lines 3150--3217, uses only this bound and \(d_F\).
+It applies to \(F\) with its full set of embeddings. In particular
+the log singular values are bounded in absolute value by
+\(O(1+\log^2 d_F+d_F^{-1}\log|\operatorname{disc} F|)\).
+\end{proof}
+
+The size and the torsion invariance of the frame error serve
+different purposes. The logarithmic estimates of III, lines
+3511--3537, allow an additive polynomial in \(1+\log L\) at infinity.
+For \(m\mid D\), \(d=m^2/2\), the error for \(d\Theta(t)\) is at most
+\(d C_K/s^2=O_K(1)\). The error for \(P(b',t)\) is zero if \(b'\)
+is killed by \(DL\). For \(H(t)=d\Theta(t)+P(b',t)\), the errors at
+\(t\) and \(t+z\) agree for \(z\in E[m]\). Consequently the translation
+corrections on a division fiber have norm exactly one at every place.
+The same cancellation applies to the two members of the pencil
+with arguments \(w-b'\pm T\) for \(T=0,2b'\). Thus the equal-norm
+comparisons and Fourier changes of basis in III, lines 3603--3712
+and 3740--3878, retain their statements. For collision and product
+estimates one uses the two-sided scalar bounds of III. The bounded
+error on a row, and the sum of those errors on a product, are within
+the allowed bounds, including the polynomial dependence on the
+number of factors in the product estimate. Local depths and their
+weighted sums use the canonical section itself and are unchanged.
+
+At a good test prime \(p\) the residue degree in \(K\) divides three.
+Thus the reduction of an ordinary point is killed by
+\(D\#E(\mathbb F_{p^3})\). In the test-unit arguments of III, lines
+3350--3355, 3504--3509, 3650--3658 and 31891--31897, require
+\(\#E(\mathbb F_{p^3})\) to be less than each prime power in \(L\).
+This suffices since \(D\) is coprime to both. The bound
+\(\#E(\mathbb F_{p^3})\le(1+p^{3/2})^2\) leaves the entire stated
+test range available at the master levels of III. The exceptional
+set also includes the primes ramified in \(K_0\), those dividing
+\(h_0\) and the fixed exceptions in the geometric formulas. All are
+fixed before choosing any test prime.
+
+The approximation of the \(m_0\) orthonormal directions in III,
+lines 3390--3430, uses only the positive definite real height form
+on the chosen lattice. The normalized rounding error remains
+\(O_\Gamma((M\sqrt{h_*})^{-1})\) in the notation there. In particular
+the labels \(y_i\) satisfy \(My_i\in\Gamma\). On the branch set \(H\)
+one has \(M\sigma^{-1}y_i=My_i\), so the marker correction and
+the constant shift of III, lines 10520--10549, are defined there
+without any change.
+
+\subsection{Permutations of the dyadic grid}
+
+Here \(M\) is the dyadic grid order, \(T=E[M]\), and
+\(Z=\operatorname{End}(T)\oplus T^{m_0}\) is an additive group. Choose a
+lift \(b_g\in\operatorname{Gal}(F/\mathbb Q)\) of each \(g\in C\)
+with \(b_1=1\). In the full arithmetic system replace the permutation
+parameter of III, lines 4891--4909, by
+\[
+ z_\sigma=\Big(\sigma^{-1}|_T,
+        \big(\sigma^{-1}y_i-b_{\sigma|_K}^{-1}y_i\big)_{i=1}^{m_0}\Big)
+        \in Z .
+\]
+This is well defined since multiplication by \(M\) kills each
+difference. We will only need moving point labels on \(H\).
+The extension to the other two colors permits us to apply the
+same estimates before cutting down the system.
+
+\begin{lemma}\label{lem:cubicprobes}
+The probe and slicing estimates of III, lines 4979--5112 and
+5134--5641, hold with \(z_\sigma\), uniformly in the division field
+and the proportion of the selected interval. Constants may depend
+on \(E,K_0,m_0\).
+\end{lemma}
+
+\begin{proof}
+The binomial and Newton operations use a permutation representation
+of \(Z\) with the parameter \((ui+v)z_\sigma\) in row \(i\).
+Their proofs need neither multiplicativity in \(\sigma\) nor a
+section of the restriction map that is a group homomorphism.
+At odd ramified primes separate the branches using the compositum
+of \(K_0\) and the normal closure of the grid and the labels.
+The permutation is constant on every resulting block. Above
+\(K_0(E[2])\) the grid extension has degree a power of two,
+and after adjoining the grid the conjugate division fibers have
+translation groups of order a power of two. Thus the odd part of
+the degree is bounded. Away from the fixed exceptional primes the
+fibers are finite \'etale. The different bound in the preceding proof
+shows that the total odd contribution to the log root discriminant
+of this separating field is \(O_{E,K_0,m_0}(1)\).
+
+At two first separate according to \(K_0\), as in III, lines
+5245--5283. On a fixed \(K_0\)-block and vertical component
+choose a reference branch \(\tau\). For all \(\sigma\) on this
+block, the label coordinates of \(z_\sigma-z_\tau\) are
+\(\sigma^{-1}y_i-\tau^{-1}y_i\). The grid coordinates have the
+same expression on a basis of \(T\). For any such argument \(x\),
+the points \(x\) and the vertical point \(\tau^{-1}x\) have equal
+\(M\)-multiples after identification over the common local base
+of \(K_0\). Indeed \(Mx\in E(K)\) and the embeddings on \(K_0\)
+agree. This is the condition used in the character construction
+of III, lines 5349--5421.
+
+More explicitly, on good reduction the difference on the tensor
+product of the two rings of integers over that common base belongs
+to the finite flat kernel of \([M]\). Its character given by the
+Weil pairing with a vertical torsion section extends there.
+Lifting the horizontal coefficients through the untilt gives a
+unit on the block, since its \(M\)-th power is one modulo all
+first layers and the intersection of their ideals is nilpotent
+on the thick block. In split multiplicative reduction the ratio
+of the horizontal and vertical Tate representatives has
+valuation zero and \(M\)-th power one. The valuation is zero
+because \(\sigma,\tau\) induce the same vertical place. The
+same Teichm\"uller numerator and vertical denominator construction
+of III applies. Removing paired uniformizer powers leaves a
+vertical denominator dividing two, uniformly in the integral
+power taken. Restoring the constant \(\chi(z_\tau)\) for a
+character \(\chi\) of \(Z\) gives the unit \(u_\chi\) in the
+localized lattice of III with \(2u_\chi^j\) integral for all
+integers \(j\) and first-layer value \(\chi(z_\sigma)\).
+
+For clarity, the remaining index argument uses exactly these
+two properties. The character projectors and the inverse
+multipliers have common clearing factor \(2|Z|\), of negligible
+normalized log size. After clearing, the error factor in row
+\(i\) is the truncated expansion of
+\((\chi(z_\sigma)/u_\chi)^{ui+v}\). Its term of order \(j\)
+vanishes to order at least \(j\) on the branch and has polynomial
+degree at most \(j\) in \(i\). With ramp slack \(b_*\), lowering
+the thresholds by \(b_*\) therefore contains the corrected probe.
+For a slot starting at \(a\), of thickness \(t\) and length \(\mu\),
+with used lane fraction counted with copies \(\alpha\), the
+ambient index loss is at most
+\[
+ O_{E,K_0,m_0}\left(
+ (1+R_F)\frac{t}{a}\alpha\mu\,\frac{b_*}{nt}\right),
+ \qquad R_F=[F:\mathbb Q]^{-1}\log|\operatorname{disc}F|.
+\]
+The sign and subdivision arguments of III use triangularity,
+preservation of the cuts by branch permutations, and the common
+\(K_0\)-block lattices. They therefore apply to the new permutation.
+For an interval of ordinary proportion \(f_*>0\) take
+\(0<b_* /(nt)\le f_* /(1+R_F)\) in the ordinary residue.
+Replace the thresholds \(h(j)\) by the running minimum of
+\(h(i)+j-i\) over \(i\le j\), rounded down in multiples of \(b_*\).
+The normalized bound after subdivision is \(O(\alpha\mu t/a)\).
+Restoring the thresholds costs the same order, since each was
+lowered by at most \(2nt/(1+R_F)\). This proves the dyadic estimate
+with the required uniformity. Adding the bounded odd separation
+cost gives the claimed probe estimates.
+\end{proof}
+
+\subsection{Projected slots in the selected arithmetic system}
+
+We use the full system of III, lines 9978--10044, with the above field
+and probe data. Its construction from II, Sections 14--18, is carried
+out before any projection. The estimates for the embedding matrix,
+its inverse and the discriminant in Lemma~\ref{lem:cubicframes}
+are exactly the size hypotheses of III, lines 4677--4697 and
+5643--5749, at the same master levels. The changes to the
+permutations concern the probes, with their estimates given above.
+Synchronization in III, lines 6149--6290, already allows arbitrary
+branch matrices and ensures the natural-cut proportions on subsets
+of branches. In particular no new simultaneous selection over
+different solutions of a minimax problem is needed.
+
+Let a band be \(I=(a,b)\), of log length \(l\le .54\) and positive
+thickness \(t\) with \(nt\) integral. Write
+\[
+ \mu=tl,\qquad \nu=t(1/a-1/b).
+\]
+Here \(t\) is always the physical thickness, so that \(nt\) is the
+exponent in the station ideal. At every finite prime separate
+according to \(K\) by the lattice option of II, Section 16.1.
+Denote by \(S_g[w]\) the image in this lattice, at width \(w\), of
+the branch projector for \(g\). At unramified primes of \(K\) the
+lattice is unchanged. The following bounds are for this fixed
+splitting, before any further options.
+
+\begin{proposition}\label{prop:cubicslots}
+On \(S_g[w]\) the two lengths and the degree satisfy
+\[
+ \begin{gathered}
+ \mu_g=\frac{\mu}{3},\qquad \nu_g=\frac{\nu}{3},\qquad
+ \deg S_g[w]=w\nu_g+\Delta_g,\\
+ -\mu_g\nu_g\le\Delta_g\le C_K' t\nu_g\log(2/l).
+ \end{gathered}
+\]
+The constant is independent of \(F\), the choice of band, and
+the interval proportion. Joint critical evaluation from the
+original space of sections has critical width the sum of the
+selected lengths, provided that different bands use disjoint
+colors on every overlap. All branch actions, vertical scalar
+actions, radial decompositions and restrictions used on a
+single color are obtained by restricting the corresponding
+maps. An arbitrary integral-basis matrix is still used on the
+full space of sections. Only matrices preserving the selected
+summand act on that summand.
+\end{proposition}
+
+\begin{proof}
+The rank assertion and joint critical evaluation are the branch
+assertions in II, Section 16.1 and III, lines 9188--9194 and
+10011--10020. Separation makes the three projectors and their
+complements integral and compatible with reduction. The nested
+lattice and width rules continue after passage to the selected
+interval by II, Theorem 16.13 and III, lines 5151--5234 and
+9294--9369. On a radial piece the length is exactly the same
+fraction \(1/3\) of its full length, by the rank rule for one
+joint projector. Applying II, Theorem 16.10, to the summand,
+the slope of degree is the integral of \(1/s\) against this
+radial length. It equals \(\nu_g\). The projected critical
+evaluation is integral and generically an isomorphism at
+\(w=\mu_g\), so its target has nonnegative degree there.
+
+Let \(R_{K,p}\) be the local contribution to
+\(R_K=\frac13\log|\operatorname{disc}K|\). By II, Section 16.3,
+the depth for this splitting is at most \(2tR_{K,p}/a\).
+Indeed, the product of the other subfield branch generators
+modulo a given one has valuation given by the different. A
+Teichm\"uller lift of that valuation belongs to the ideal generated
+by this product and the given generator. In the \(2nt\)-th power
+of the lift, each term contains the \(nt\)-th power of one or
+the other. This gives the conductor inclusion before truncating
+on bars. Extension to the larger field is finite free locally,
+so the bound uses only \(R_{K,p}\). The degree gain on the full
+slot is at most \(2\mu tR_K/a\), summing with weights of total
+one above \(p\). Since the separated summands split integrally,
+\[
+ \Delta_g\le C t\nu\log(2/l)+2\mu tR_K/a+2\mu\nu/9 .
+\]
+Here the last term bounds the negatives of the other two
+constant terms. As \(\nu\ge e^{-l}\mu/a\), this is the stated
+estimate. The same estimates apply on decreasing the order
+or restricting the band, with the respective parameters.
+
+At critical width every induced quotient has nonnegative
+degree, by the section bound on kernels. The power lattices
+at two then give the lower bound for a quotient of length
+\(m\) at any width \(w\),
+\[
+ m\left(\min_{s\in[a,b]}\frac{w-\mu_g}{s}
+                      -\frac{t\log 2}{a}\right).
+\]
+This is the proof of II, Theorem 16.10, with the projected
+critical width. The slack can be dropped with the ratio option.
+The pole of a restriction at matching widths is bounded by
+the degree at the projected critical width, by factoring
+through inverse critical evaluation there and using the
+simultaneous twist at other widths. The pole of a radial
+projector is \(O_K(t\nu_g\log(2/l))\) by factoring through
+the splitting into the interval and at most two complementary
+pieces, as in II, Section 16.2. Thus the estimates on subdegrees
+and restrictions have the same orders in the projected
+normalization.
+\end{proof}
+
+The probe estimate at width zero on color \(g\) is
+\[
+ \deg P_i^{(g)}\ge
+ -C_{E,K_0,m_0}'\frac{\alpha\mu_g}{a}
+       \left(L'\log(2B')+t\log(2/l)\right),\qquad i=0,1 ,
+\]
+with \(L',B'\) the row bounds of III, lines 4912--4920, and
+\(P_0,P_1\) the plain and permuted probes. To check this,
+the probes commute with the color decomposition in the sense
+that their images split by the color idempotents. The plain
+bound follows from the quotient, restriction and degree
+bounds just proved, using the increasing thresholds and the
+same binomial matrix on each color. Specifically, start at
+offset \(-x\) with \(x=O(L'\log(2B'))\). The suffix kernel
+has degree bounded below by the source degree minus the target
+degree and the pole of restriction, hence by
+\(-O_K((\mu_g/a)(x+t\log(2/l)))\). Its degree on a lane
+subset is the corresponding fraction by integral splitting
+and lane permutation symmetry. Summing and mapping integrally
+to offset zero proves the assertion for \(P_0^{(g)}\).
+
+For \(P_1^{(g)}\), the nonnegative loss on going from \(J\)
+to the fully split lattice with the adjunction, denoted
+\(B_*\) in III, lines 5250--5333, is additive over the three
+colors. Both lattices are already split over \(K_0\), and the
+triangular argument for the sign applies to each summand.
+Thus the loss on any one color is bounded by the full loss
+from Lemma~\ref{lem:cubicprobes}, with at most the fixed factor
+\(\mu/\mu_g=3\). The remaining changes from the \(K\)-split
+lattice to \(J\) and from full separation to \(B_*\) have
+depth \(O_{K_0}(t/a)\). The odd-prime changes were bounded
+in the same way. This proves the projected bound and its
+persistence under enlargement. The order thresholds still
+refer to \(nt\). In particular replacing \(t\) by \(t/3\)
+inside a station ideal or a ramp would give a different probe.
+
+Optimization on the projected summand is available from the
+same system. A candidate cut there is an ambient cut intersected
+with the image of the projector. This is a fixed linear relation
+and ranges over every cut in the summand. Its degree is the
+induced subdegree. A change of lattice adds the local index
+terms on the fixed finite support of the separation. The
+rules for images under fixed relations and for lattice
+modifications in III, lines 9610--9646 and 9792--9808, express
+these terms by the permitted local tests. In particular no
+variable-dependent choice of places is required. The same
+construction works on tuples and in legal families. A natural
+leaf on the full system restricts to a leaf with the same
+length proportion by II, Section 18, lines 41170--41212,
+and III, lines 6264--6287. At projected critical width its
+section leaf maps onto it by integrality and equality of
+lengths, so the leaf has nonnegative degree at that width.
+
+\subsection{Lengths at a crossing}
+
+Let \(p\) be an unramified test prime. Fix a horizontal realization
+\(\iota_v\) of \(F\) and a coefficient component \(\kappa\).
+In the convention of III, lines 10241--10260 and 10682--10695,
+the branch at shift \(i\) satisfies
+\(\iota_v\sigma_i=\operatorname{Frob}_p^i\kappa\).
+Consequently the color changes on going from frequency \(s\)
+to \(p^js\) by multiplication by \(\sigma_p^j\), where
+\(\sigma_p\in C\) denotes arithmetic Frobenius. The convention
+with inverse indexing in I, Proposition 6.111, yields the
+same test for a return to the initial color. The cubic group is
+abelian, so the test is independent of the horizontal realization.
+
+For lower and upper colors \(g,g'\), and physical thicknesses
+\(t_1,t_2\), respectively, the node length on the overlap is
+\begin{equation}\label{eq:cubicnode}
+ \frac{\mathbf 1_{\{g'=\sigma_p^jg\}}}{3}
+ t_1t_2\int\frac{\log p}{p^js}\,d\log s .
+\end{equation}
+Indeed, the lower projector selects one third of the components.
+On those components either every upper projector condition is
+met or none is. On a matching component the two simple factors
+\(p-\Theta_{\ell p^{-i}}\) and \(p-\Theta_{\ell p^{-i-j}}\),
+\(\ell=\log p\), differ by a unit times
+\(\Theta_{\ell p^{-i-j}}\). The simple common quotient has
+valuation length \(\ell p^{-i-j}\). Filtering by the two
+powers supplies \(n^2t_1t_2\) copies. Integration on the
+shell with the normalization in III, lines 10176--10244,
+gives \eqref{eq:cubicnode}. On a selected interval the same
+calculation is valid by the proportionality of the local
+component masks in III, lines 5180--5234. The projections
+to the common quotient agree on sections since both factor
+through the same sufficiently tall digit rectangle. The
+formula counts the vertical components once. Summation over
+horizontal places leaves it unchanged.
+
+For a digit quotient of thickness \(d'\) the corresponding
+length is \(d'(\log p)\nu_g\). For a stable subobject \(Q\)
+the length is \(d'(\log p)\ell^h(Q)\), where \(\ell^h\)
+weights its radial length by \(1/s\). Indeed the power-lattice
+description commutes with the projector, and the projected
+length is additive in \(d'\) by the same prefix and suffix
+argument as in III, lines 26254--26313. Subdividing radially
+and taking arbitrary multiples of \(d'\) removes the bounded
+slack in the power-lattice estimate. On a matching pair with
+\(t_2>t_1\) and lower band \((u,b)\), the initial bar of
+depth
+\[
+                   h_*=\frac{(t_2-t_1)\log p}{p^j b}
+\]
+with the rounding of III, lines 26336--26370, is still a common
+quotient of the low station and the high digit lens. This follows
+componentwise from the same two binomial expansions. Its length
+is \(\mu_g h_*\), using the length of the low projected slot.
+At excluded ramified primes we keep the preceding degree and
+lattice estimates and do not impose a Frobenius crossing.
+
+For example, a slot on \(H\) with physical thickness \(3t\)
+has the same lengths as a full slot of thickness \(t\).
+For two such slots the crossing term relative to the full
+formula at the original thicknesses is
+\(3\mathbf 1_{\{\sigma_p^j=1\}}\). A projected slot against a
+full digit rectangle has only the one thickness factor, so
+there is no corresponding factor of three in that comparison.
+
+\subsection{The high anchor and transfer from the register}
+
+We record why it suffices to use the identity color for the
+high anchor in the specialization argument of III, lines
+21877--23684. The transfer there is formulated for an abstract
+pool. Its interface is the list of conditions in III, lines
+22003--22055. Here we verify the changes to this interface
+using the prime sum for matching colors given in the upper
+bound argument below. This verification is conditional on
+that prime estimate and uses no distribution statement for
+the varying field \(F\).
+
+Consider a low identity slot of physical thickness \(w\),
+band \((u,b)\) of log length \(l\), and a high identity slot
+of physical thickness \(t>w\), starting at \(U\), of log
+length \(l'\). Write \(N=U/u\) and
+\(\mu_1=wl/3,\ \mu_2=tl'/3\). Use precisely the first-power
+crossings split in \(K\). For a stable subobject of \(k'\)
+copies of the high slot, the aggregate of its projected
+lengths is
+\[
+ \frac{\mu_1}{u}\big(\operatorname{len} Q+
+        O_K(k'\mu_2\epsilon)\big),\qquad
+ \epsilon=\frac{l}{l'}+\frac{w}{t}+
+                 \frac{t}{Nw}+\frac{N^{-2/5}}{l}.
+\]
+This is Lemma~\ref{lem:upper-bridges} below, based on
+\eqref{eq:upper-primes}. In particular
+\(\sum h_*=(\mu_2/u)(1+O_K(\epsilon))\).
+The prime estimate and the proof of that lemma are independent
+of the transfer of minimizers.
+
+For the comparison of linear relations in III, lines
+27925--28122, a calculation with size \(S\), including arities,
+and vertical cost bound \(c\) has total gain in degree at most
+\[
+ O_K\big(S(w\log(2/l)+c)\mu_1/u\big)
+\]
+on the low slot. This follows from the preceding subdegree
+bounds, the nonnegative degree of a natural leaf at critical
+width and the graph pole bound \(c\nu_g\). The same estimate
+holds on the high slot with the corresponding replacements.
+The direct sums and shears used here are on lane and tuple
+coordinates. They commute with the projector. Each grading
+has its projection deficit bounded by the separation rebate
+as in III. Passing from the high lens to the common bar adds
+at most the kernel length on the projected-out coordinates,
+of relative size \(O_K(\epsilon)\). The natural leaves on
+both sides are images of the same section leaf, and the
+vertical graphs specialize identically. Dividing the sum of
+the rebates and kernel errors by the aggregate mass gives
+the discrepancy bound
+\[
+ O_K(S)\left(\epsilon+
+    \frac{w\log(2/l)+c}{\mu_2}+
+    \frac{t\log(2/l')+c}{N\mu_1}\right).
+\]
+This uses only the active components. To compare with the
+register at arbitrary precision choose \(l'=1/2\) and
+\(t=6a_0\) for a power of two \(a_0\), so that \(\mu_2=a_0\).
+The trimming bound of III, lines 10046--10072, applies on
+the unchanged section object of width \(a_0\). Under critical
+evaluation the trimmed graphs are restrictions of the
+vertical graphs on the summand. The cost of trimming is
+\(O(S(1+c)/a_0)\). Subdivide the low band first, increase
+\(a_0\) next and then increase \(U\), as in III. This yields
+the same register comparison at \(F_{\rm sc}\).
+
+For the actual high anchor choose physical thickness
+\(3\cdot 2Ak_A\lambda^{.98}\) up to mesh rounding, and for
+the low remote slot take \(w\sim\lambda^2\). Then
+\(\mu_1\asymp\lambda^{2.1}\), \(\mu_2\gg\lambda^{1.02}\),
+and \(N\gtrsim\lambda^{-8}\). The height bounds and
+discrepancies in III, lines 28155--28184, change by bounded
+factors, so they still vanish at the required precision.
+The active high lengths sum to the same amount as in III.
+In particular the denominator \((u/\lambda)\sum h_*\)
+in the specialization of operations still dominates every
+fixed power of the register comparison scale. The argument
+with copying graphs, intersection rebates and projections
+in III, lines 28185--28237, therefore preserves the normalized
+pair laws, grading and the stated matrix operations.
+
+Finally, at each crossing the allowed local ring in III,
+lines 22011--22021, permits a partial product of vertical
+places. A local matrix may be lifted at that prime using
+the identity on omitted places, followed by reduction of
+the integral basis coefficients modulo \(p^{\lceil 2nw\rceil}\).
+The exponent suffices since \(t/p<w\). The cost bound and
+the determinant condition at every place above the prime
+are the same as in III, lines 22260--22279 and 27882--27924.
+For each lift, low reduction contracts the normalized mean
+absolute displacement and the register comparison applies.
+Averaging with the actual bridge weights gives the required
+upper bound for displacement, as in III, lines 28238--28252.
+Consequently the hypotheses used for transfer of a minimum
+to the pool require no additional high anchor colors.
+This conclusion concerns the register and the pool. A
+separate argument that identifies a \emph{full} digit
+rectangle with simultaneous station bars must use all its
+components, for example by adjoining the other two static
+colors with the same physical thickness.

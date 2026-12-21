@@ -1,4 +1,5 @@
 """Check the restored originals, expanded sources and Selmer Git tree offline."""
+import argparse
 import csv
 import hashlib
 from pathlib import Path
@@ -69,26 +70,52 @@ def check_bundle(path):
             require(mode == ("100755" if name == "lean/check.sh" else "100644"), name)
 
 
+def check_video(path, row, save):
+    name = row["original_name"]
+    require(name == "Three_New_Points.mp4" and path.name == name + ".parts", path)
+    parts = [path / f"part{i:02}" for i in range(1, 4)]
+    require(sorted(path.glob("part*")) == parts, "Expected exactly three video parts")
+    require(all(p.is_file() and not p.is_symlink() for p in parts), path)
+    data = b"".join(p.read_bytes() for p in parts)
+    require(len(data) == int(row["original_bytes"]), "Video size mismatch")
+    require(hashlib.sha256(data).hexdigest() == row["sha256"], "Video checksum mismatch")
+    if save:
+        target = ROOT / name
+        if target.exists():
+            require(not target.is_symlink() and digest(target) == row["sha256"],
+                    f"Won't replace an existing file at {target}")
+        else:
+            with target.open("xb") as stream:
+                stream.write(data)
+        print(f"Verified video at {target}")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--video", action="store_true",
+                        help="Also assemble Three_New_Points.mp4 at the repository root")
+    args = parser.parse_args()
     with (ROOT / "catalog.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     names = {r["original_name"] for r in rows}
-    require(len(names) == len(rows), "Duplicate catalog entry")
+    require(len(names) == len(rows) == 78, "Expected 78 distinct catalog entries")
     originals = members = 0
     for row in rows:
-        if not row["original_path"]:
-            continue
+        require(row["original_path"], row["original_name"])
         path = (ROOT / row["original_path"]).resolve()
         require(path.is_relative_to(ROOT / "originals"), path)
-        require(path.name == row["original_name"], path)
-        require(path.stat().st_size == int(row["original_bytes"]), path)
-        require(digest(path) == row["sha256"], path)
+        if row["coverage"] == "original_in_parts":
+            check_video(path, row, args.video)
+        else:
+            require(path.name == row["original_name"], path)
+            require(path.stat().st_size == int(row["original_bytes"]), path)
+            require(digest(path) == row["sha256"], path)
         if path.suffix == ".zip":
             members += check_zip(path, row["expanded_path"], row["archive_prefix"])
         if path.name == "Selmer_Lean.bundle":
             check_bundle(path)
         originals += 1
-    require(originals > 0, "No original files found")
+    require(members == 878, "Expected the full set of 878 expanded files")
     print(f"Verified {originals} original files and {members} expanded files.")
 
 

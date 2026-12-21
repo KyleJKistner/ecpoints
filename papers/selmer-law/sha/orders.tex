@@ -1,0 +1,106 @@
+\subsection{A closed law for the order, including base torsion}
+Return temporarily to arbitrary $D$ and $d$ from Section
+\ref{sec:intro}, still with $G=C_p$. Put
+$h_L=v_p(\#(\X_L)_{\Zp\text{-tors}})$, so $h_L$ is the
+valuation of the $p$-primary order of $\Sha$ when finite.
+
+\begin{theorem}\label{thm:order}
+Let $Z_i$ be independent random variables with
+$\Prob(Z_i=j)=(1-p^{1-2i})p^{(1-2i)j}$ for $j\ge0$. Then
+\[
+ \boxed{\displaystyle
+ h_F \quad\Longrightarrow\quad h_\Q+d-\rho
+                  +2\sum_{i=1}^{\lceil d/2\rceil}Z_i .}        \tag{5.3}
+\]
+In particular for $d>0$ and finite base $p$-primary $\Sha$,
+the exponent is unbounded even on rank-stable cyclic fields
+with finite $p$-primary $\Sha$. The mean of the order on those
+fields tends to infinity.
+\end{theorem}
+\begin{proof}
+Since $p\mid D$ entrywise, $H=\pi^{-1}M(\zeta_p)$ is still
+Haar Hermitian in size $d$, translated by the fixed integral
+Hermitian matrix $\pi^{-1}D$. Almost surely $M$ is injective
+on $I_G^{\oplus d}$, with cokernel there of $\Zp$-length
+$d+v_\pi(\det H)$ by evaluation. The augmentation sequence for
+the domain and range of $M$ gives the exact sequence
+\[
+ 0\to\ker M\to\ker D\to I_G^{\oplus d}/MI_G^{\oplus d}
+            \to\coker M\to\coker D\to0.
+\]
+The first map has image $p\ker D$ because the rational kernel
+is invariant and the integral invariant vectors are norm vectors.
+The last surjection is an isomorphism on free quotients. Thus
+the model gives $h_F=h_\Q+d-\rho+v_\pi(\det H)$ in distribution.
+
+Here is a derivation of the determinant law. Put $q=p^{-1}$,
+$Q=q^2$, $x=t^2$, and use
+\[
+ (z;Q)_m=\prod_{i=0}^{m-1}(1-zQ^i),\qquad
+ \genfrac[]{0pt}{}{m}{h}_Q=\frac{(Q;Q)_m}{(Q;Q)_h(Q;Q)_{m-h}}
+\]
+with the latter zero outside $0\le h\le m$. Let $F_n(t),K_n(t)$
+be the generating functions $\E t^{v_\pi(\det)}$ in size $n$
+for Haar Hermitian and skew-Hermitian matrices respectively.
+Both determinants are nonzero almost surely by scalar perturbation.
+With $s_n=(q;Q)_{\lceil n/2\rceil}$ the recursions from the
+Schur complement calculation are
+\[
+\begin{aligned}
+ F_n&=\sum_{j=0}^n \genfrac[]{0pt}{}{n}{j}_q q^{j(j+1)/2}
+                       s_{n-j}\,t^j K_j,\\
+ K_n&=\sum_{\substack{0\le j\le n\\n-j\ {\rm even}}}
+        \genfrac[]{0pt}{}{n}{j}_q q^{j(j-1)/2}s_{n-j}\,t^j F_j .
+\end{aligned}
+\]
+Indeed choose the radical and a nonsingular form on the quotient.
+The number of possible radicals is $q^{-j(n-j)}\genfrac[]{0pt}{}{n}{j}_q$.
+For alternating matrices the even-size nonsingularity probability
+is $s_{2m}$ by pivoting on a nonzero first row. These equations
+and $F_0=K_0=1$ determine the series, since the two terms of
+index $n>0$ carry a positive power of $t$.
+
+We claim
+\[
+ F_n=\frac{s_n}{(qx;Q)_{\lceil n/2\rceil}},\qquad
+ K_{2m}=F_{2m},\qquad K_{2m+1}=tF_{2m+1}.                      \tag{5.4}
+\]
+For verification use
+\[
+ \sum_{h=0}^m \genfrac[]{0pt}{}{m}{h}_Q
+       \frac{z^h Q^{h(h-1)}}{(z;Q)_h}=\frac1{(z;Q)_m}.
+                                                               \tag{5.5}
+\]
+This counts partitions with parts of size at most $m$, weighted
+by $z$ per part and $Q$ per box beyond the first in each part.
+Split off the largest square of side $h$ in the top left corner
+of the diagram. The portion to the right is then in an $h$ by $(m-h)$ rectangle
+and contributes the Gaussian binomial. The portion below has
+parts of size at most $h$ and contributes $1/(z;Q)_h$.
+
+Substitute (5.4) in the second recursion. After division by
+$s_{2m}$ the even case is (5.5) with $z=qx$. For the odd case
+divide by $ts_{2m+1}$, remove $1/(1-qx)$ and use (5.5) with
+$z=q^3x$. In the first recursion put $n=2m$ or $2m+1$, divide
+by $s_n$ and group $j=2h,2h-1$. The common factor is
+$(qx)^h Q^{h(h-1)}/(qx;Q)_h$. For even $n$ the coefficients
+add to
+\[
+ Q^h\genfrac[]{0pt}{}{m}{h}_Q+(1-Q^h)\genfrac[]{0pt}{}{m}{h}_Q=\genfrac[]{0pt}{}{m}{h}_Q.
+\]
+For odd $n$ the sum is
+$Q^h\genfrac[]{0pt}{}{m}{h}_Q+\genfrac[]{0pt}{}{m}{h-1}_Q=\genfrac[]{0pt}{}{m+1}{h}_Q$.
+These cancellations follow from
+$(q;q)_{2h}=(Q;Q)_h(q;Q)_h$. This proves (5.4) by (5.5).
+The product $F_d$ is exactly the generating function of twice
+the sum in (5.3).
+
+Finally the torsion submodule needs at most $pd$ generators
+over $\Zp$ by the presentation. Unbounded order in the limit
+therefore forces unbounded exponent for actual fields. Each
+specified finite value of the sum has positive limiting mass.
+For $d>0$ the limiting order already has infinite expectation
+from $Z_1$ alone. Apply convergence to arbitrary bounded
+truncations of the order, using the density-one rank and
+finiteness conclusions. This proves divergence of the means.
+\end{proof}

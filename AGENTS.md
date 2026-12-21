@@ -4,7 +4,7 @@ Start with [Results](RESULTS.md) to find the precise hypotheses of an individual
 
 ## Where the working sources live
 
-Start with the [formalization](formalization/selmer/README.md), [cubic fields](papers/cubic-rank/README.md), [rank distribution](papers/rank-distribution/README.md) or [arbitrary degrees](papers/all-degrees/README.md). These directories preserve the submitted layouts. The [catalog](catalog.csv) distinguishes standalone originals, archive paths and text copies. For equations and theorem numbers prefer the typeset paper and TeX. The Selmer package calls its **79-page revision** [Cyclic_Stability.pdf](formalization/selmer/paper/Cyclic_Stability.pdf). That revision corresponds to [Selmer Dichotomy](text/selmer/Selmer_Dichotomy.txt). The [49-page Cyclic Stability](text/selmer/Cyclic_Stability.txt) is earlier.
+Start with the [formalization](formalization/selmer/README.md), [cubic fields](papers/cubic-rank/README.md), [rank distribution](papers/rank-distribution/README.md) or [arbitrary degrees](papers/all-degrees/README.md). See the [package map](originals/README.md#working-packages) for the other working sources and the [version table](originals/README.md#selmer-versions) before following an older citation. The [referee packets](reviews/packets/) contain historical prompts and review inputs. The [catalog](catalog.csv) distinguishes standalone originals, archive paths and text copies. For equations and theorem numbers prefer the typeset paper and TeX. For the earlier pure cubic argument, use [Appendix A of the 50-page draft](papers/pure-cubic/reference/Cyclic_Stability.pdf). The current Selmer package calls its **79-page revision** [Cyclic_Stability.pdf](formalization/selmer/paper/Cyclic_Stability.pdf). That revision corresponds to [Selmer Dichotomy](text/selmer/Selmer_Dichotomy.txt). The [49-page Cyclic Stability](text/selmer/Cyclic_Stability.txt) is earlier.
 
 ## What can be used directly?
 
@@ -21,6 +21,10 @@ Treat the project’s original theorems as drafts. When reporting a result, iden
 - **Nonabelian extensions.** Use the [dossier guide](RESULTS.md#how-far-does-the-nonabelian-argument-go) for corrected arguments and repeated sections. Check the weighted prime comparison in Part IV. The claim covering every subfield requires an additional group condition beyond the count.
 - **Formalization.** The [point model](formalization/selmer/Selmer_Point_Model.md) supersedes the [arithmetic progress report](reviews/Selmer_Arithmetic_Progress.md) for the matrix inputs and replay totals. It records 433 modules plus the import root. For [norm_family](formalization/selmer/lean/Selmer/FrameNormSigned.lean), check the site witnesses for the constructed frame and the two injectivity conditions. The actual twist, local comparisons, global duality and uniform estimates still need arithmetic justification.
 
+## Distinguish the field families
+
+The [eight companion papers](RESULTS.md#what-the-companion-papers-change) separate varying the twist from varying the field. Check which discriminant orders the sample. In particular, a bound for the final quadratic step in a quaternion extension measures stability above the biquadratic subfield. The related alternating-group argument counts degree-twelve Galois fields. Neither gives a frequency over all quartics.
+
 ## Find evidence
 
 The [catalog](catalog.csv) provides dates, copy status and paths. Use `python3 tools/paper.py --find "Theorem 7.1"` for page references, then `python3 tools/paper.py Selmer_Dichotomy 1-3` to read a range. Use `git grep -n -i "specialization" -- reviews` for review history.
@@ -33,4 +37,4 @@ From the repository root, run
 python3 -B -m unittest discover -s checks -v
 ```
 
-The [verification guide](VERIFICATION.md#checking-the-restored-packages) separates the source integrity checks, archived transcripts, nine paper calculations, Selmer audit and Lean build. Run `python3 tools/verify_sources.py` on an unmodified checkout to compare it with the originals. Use `python3 tools/check_papers.py` with SymPy for the paper calculations. Neither command proves the distribution results.
+The [verification guide](VERIFICATION.md#checking-the-restored-packages) separates the source integrity checks, twelve finite calculations, Selmer audit and Lean replay. Run `python3 tools/verify_sources.py` on an unmodified checkout to compare it with the originals. Use `python3 tools/check_papers.py` with SymPy for the paper calculations. Neither command proves the distribution results.

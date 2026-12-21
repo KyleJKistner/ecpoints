@@ -1,0 +1,65 @@
+E = 37a1, y^2+y=x^3-x, p=7, #E(F_7) = 9
+Primitive plus Manin symbol (0:1),...,(36:1),(1:0)
+[0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0]
+Fricke +1 and Hecke eigenvalues verified at 2, 3, 5, 7.
+V_sym uses primitive integral normalization. See script for period assumptions.
+Assume Sel_7(E/Q) is spanned by P=(0,0). P zero means P in 7E(F_q).
+This finite experiment does not verify all global hypotheses or prove BSD.
+
+All primitive characters of order 7 or 49 through conductor 30000
+Conductors 612 {'mixed': 19, 'prime': 530, 'tame composite': 61, 'wild only': 2}
+Histograms by V_sym in Galois orbits (inf denotes exact zero)
+Order 7, 993 orbits, 5958 characters
+  all                           1=869  3=105  5=13  7=4  9=1  inf=1
+  D=0                           1=608  3=96  5=12  7=4  inf=1
+  D=1, full, P nonzero          1=261
+  D=1, full, P zero             3=4  9=1
+  D=2                           3=5  5=1
+Order 49, 153 orbits, 6426 characters
+  all                           1=111  3=39  5=1  7=2
+  D=0                           1=100  3=7  5=1  7=1
+  D=1, full, P nonzero          1=11
+  D=1, full, P zero             3=2  7=1
+  D=1, partial, P nonzero       3=30
+Examples as (order, V_sym) -> (conductor, factors, local orders, exponents)
+  (7, 1) -> (29, (29,), (7,), (1,))
+  (7, 3) -> (659, (659,), (7,), (1,))
+  (7, 5) -> (3053, (43, 71), (7, 7), (1, 2))
+  (7, 7) -> (16633, (16633,), (7,), (1,))
+  (7, 9) -> (20287, (20287,), (7,), (1,))
+  (7, inf) -> (1421, (49, 29), (7, 7), (1, 5))
+  (49, 1) -> (197, (197,), (49,), (1,))
+  (49, 3) -> (4999, (4999,), (49,), (1,))
+  (49, 5) -> (10193, (10193,), (49,), (1,))
+  (49, 7) -> (20287, (20287,), (49,), (1,))
+All tests passed, including the functional equation for every orbit.
+
+Separate selected examples (may overlap a custom bound)
+Factors [(45767,), (29, 2647), (29, 8429), (343, 2647), (343, 8429), (343, 43, 71), (43, 71, 701)]
+Conductors 7 {'mixed': 3, 'prime': 1, 'tame composite': 3}
+Histograms by V_sym in Galois orbits (inf denotes exact zero)
+Order 7, 49 orbits, 294 characters
+  all                           1=6  3=41  5=1  7=1
+  D=1, full, P nonzero          1=6
+  D=1, full, P zero             3=4  5=1  7=1
+  D=2, some d_q=2               3=1
+  D=3                           3=36
+Order 49, 145 orbits, 6090 characters
+  all                           1=48  3=42  5=43  7=6  9=6
+  D=1, full, P nonzero          1=48
+  D=1, full, P zero             3=41  5=7
+  D=1, partial, P nonzero       7=6
+  D=1, partial, P zero          9=6
+  D=2                           5=36
+  D=2, some d_q=2               3=1
+Examples as (order, V_sym) -> (conductor, factors, local orders, exponents)
+  (7, 1) -> (76763, (29, 2647), (7, 7), (1, 1))
+  (7, 3) -> (45767, (45767,), (7,), (1,))
+  (7, 5) -> (244441, (29, 8429), (7, 7), (1, 2))
+  (7, 7) -> (244441, (29, 8429), (7, 7), (1, 6))
+  (49, 1) -> (76763, (29, 2647), (7, 49), (7, 1))
+  (49, 3) -> (45767, (45767,), (49,), (1,))
+  (49, 5) -> (1047179, (343, 43, 71), (49, 7, 7), (1, 7, 7))
+  (49, 7) -> (907921, (343, 2647), (49, 7), (1, 7))
+  (49, 9) -> (2891147, (343, 8429), (49, 7), (1, 7))
+All tests passed, including the functional equation for every orbit.

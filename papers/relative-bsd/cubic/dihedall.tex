@@ -1,0 +1,375 @@
+\section{Point stability for arbitrary finite abelian groups}
+\label{sec:all}
+
+We now treat groups whose orders have several prime divisors.
+The proof in this section is purely arithmetic. In particular
+it uses neither the recent manuscripts on BSD nor the
+Iwasawa-theoretic inputs of Section~\ref{sec:cyclic-values}.
+
+\begin{theorem}\label{thm:all}
+Let $k$ be a number field and $E/k$ a non-CM elliptic curve.
+For every finite abelian group $G\ne1$ whose prime divisors
+$\ell$ are at least five, unramified in $k$, and satisfy
+\[
+          \operatorname{im}(G_k\longrightarrow
+                \operatorname{Aut} T_\ell E)
+                     =\operatorname{GL}_2(\mathbb Z_\ell),
+\]
+there are infinitely many successively linearly disjoint
+$G$-extensions $L/k$ with $E(L)=E(k)$, split completely at
+any given finite set of places. In particular the conclusion
+holds whenever the least prime divisor of $|G|$ is sufficiently
+large in terms of $E/k$ alone.
+For $k=\mathbb Q$, if $p$ is the least prime divisor of $|G|$,
+the number of such extensions of absolute discriminant at most
+$X$, without requiring mutual disjointness, is
+\[
+ \gg X^{p/(|G|(p-1))}
+        (\log X)^{\frac{|G[p]|-1}{p-1}(1-p/(p^2-1))-1}.
+\]
+\end{theorem}
+
+We will prove the following stronger one-step statement. In
+contrast with taking a cyclic extension directly over $B$, here
+the new extension descends to $k$.
+
+\begin{proposition}\label{prop:coprime}
+Let $B/k$ be abelian with group $H$ of odd order prime to
+$\ell$. Suppose $E/k,\ell$
+satisfy the image and prime hypotheses in Theorem~\ref{thm:all}.
+Given a finite abelian $\ell$-group $P\ne1$, we can construct
+a $P$-extension $L/k$, split at any prescribed finite set of
+places and disjoint from any specified finite extension, such
+that
+\[
+             E(BL)=E(B),\qquad r_\ell(E/BL)=r_\ell(E/B).
+\]
+For every nontrivial cyclic quotient of $BL/B$ its primitive
+norm kernel over $B$ has zero $\ell^\infty$-Selmer group.
+\end{proposition}
+
+\subsection{The local linear algebra over the group ring}
+
+Write $h=\exp P$, $V=E[\ell]$, $R=\mathbb F_\ell[H]$, with
+involution $*$ induced by inversion in $H$. Since $H$ is abelian
+of order prime to $\ell$, $R$ is a product of finite fields.
+The involution permutes the factors. A factor on which it acts
+as the identity is necessarily the trivial one, since its
+character would otherwise have order two. For a module $U$
+write $U^\dagger$ for its linear dual over $\mathbb F_\ell$
+with contragredient $H$-action. On a free module use
+\[
+    \langle x,y\rangle=[1]\sum_i x_i^* y_i ,
+\]
+where $[1]$ takes the coefficient of the identity. This is the
+ordinary dot product on the group basis. Orthogonality to an
+$R$-submodule is equivalent to vanishing of the whole
+$R$-valued form, by testing translates.
+
+Put $U=\Sel_\ell(E/B)$. Then $U\simeq U^\dagger$.
+Here are the details. The image on $T_\ell E$ over $B$ contains the full
+$\operatorname{SL}_2(\mathbb Z_\ell)$, since $B/k$ is abelian
+and the special linear group at every finite level is perfect.
+Consequently $E(B)[\ell]=0$, and the central scalar, scalar
+endomorphisms and unipotent used in the localization argument
+below are all available even if $B$ meets the cyclotomic field.
+The rationalized Selmer dual over $B$ is self-dual by
+\href{https://arxiv.org/abs/0705.1899}{Dokchitser--Dokchitser,
+\emph{Self-duality of Selmer groups}, Theorem~2.1}.
+The corresponding free lattice reduced modulo $\ell$ is
+self-dual as an $R$-module. Indeed $\mathbb Z_\ell[H]$ is a
+product of unramified integer rings, and the ranks in dual factors
+agree before reduction. The finite quotient of the discrete
+Selmer group by its divisible part carries the perfect
+$H$-invariant Cassels--Tate pairing. Its subgroup killed by
+$\ell$ is dual to its quotient modulo $\ell$, and those two
+modules have the same multiplicities by the elementary divisor
+theorem over the integer rings. Taking $\ell$-torsion in the
+divisible and finite parts therefore gives the claimed
+self-duality of $U$. For a field factor $\alpha$ of $R$ let
+$a_\alpha$ denote its multiplicity in $U$. Thus
+$a_\alpha=a_{\alpha^*}$.
+
+Use only critical places of $k$ split completely in $B$, with
+standard unipotent Frobenius on $E[h]$. Over such a place the
+local cohomology summed over places of $B$ is $R\oplus R$,
+with coordinates $(x,y)$ for ordinary and transverse lines,
+respectively. The pairing of two vectors is the coefficient of
+the identity in $x^* y'+y^*x'$. To obtain this normalization
+choose dual generators at one place and transport by $H$.
+In this section the ordinary line is $y=0$ and the transverse
+one is $x=0$.
+
+\begin{lemma}\label{lem:relaxedchoice}
+For any finite-dimensional $H$-stable subspace
+$W\subset H^1(B,V)$ and any $R$-linear $f:W\to R$ we can
+choose a new critical place as above at which all classes are
+unramified and their localization in the ordinary coordinate
+is $f$. We can avoid any given finite set.
+\end{lemma}
+\begin{proof}
+An $H$-equivariant map to $R$ is determined by its identity
+coordinate, an arbitrary $\mathbb F_\ell$-linear functional.
+Take the latter functional on a basis of $W$ over $\mathbb F_\ell$.
+The same restriction argument as in Lemma~\ref{lem:anti-critical}
+over $B$ gives a joint surjection on $G_{B(E[h])}$, using the special
+linear subgroup just checked. Choose a lift in $G_B$ of the required
+unipotent, and alter it by that joint surjection to realize
+the functional in the one-dimensional coinvariant quotient.
+Take the normal closure over $k$ of the finite field used for
+these cocycles. Chebotarev gives a prime of $k$ with a place
+above it realizing that element. The prime splits in $B$, so
+the chosen place gives the desired functional and its translates
+give $f$.
+\end{proof}
+
+\subsection{Prescribing all entries except the diagonal}
+
+Choose a fixed set $D$ of reference places as in
+Lemma~\ref{lem:relaxedchoice} so that ordinary localization
+$f_D:U\hookrightarrow R^D$ is injective. This is possible by
+semisimplicity, taking sufficiently many maps to $R$. Fix an
+$R$-linear section $j:U^\dagger\to R^D$ of the adjoint
+$f_D^\dagger$. These reference places will split completely
+in the extension being constructed.
+
+We choose further places $q_i$ one at a time. Their maps
+$f_i:U\to R$ can be prescribed. Use the coordinates
+$x_i,y_i$ above the $i$th place, and similarly $x_D,y_D$.
+For each $i$ there is a unique class $c_i$ relaxed only at
+$D$ and $q_i$ satisfying
+\begin{equation}\label{eq:reference}
+ y_i(c_i)=1,\quad y_D(c_i)=-j f_i^\dagger(1),\quad
+                  x_D(c_i)\perp j(U^\dagger).
+\end{equation}
+Indeed finite Poitou--Tate duality says that the possible
+transverse coordinates are exactly the kernel of the adjoint
+of the joint ordinary localization. The first two prescriptions
+lie in this kernel. The ambiguity is addition of an element
+of $U$. Pairing $f_D(U)$ with $j(U^\dagger)$ is perfect by
+the section property. Thus the last condition determines the
+correction uniquely. These assertions are equivariant, so
+multiplication by $z\in R$ gives the solution with $y_i=z$.
+
+Put $B_{ij}=x_i(c_j)$, using $B_{ij}$ only for matrix entries.
+Global reciprocity for $c_i,c_j$ and their translates gives
+\begin{equation}\label{eq:skew}
+                   B_{ij}=-B_{ji}^* .
+\end{equation}
+The terms at $D$ vanish by the normalization and all unmarked
+terms pair two ordinary classes. At a new place we may prescribe
+the entire row against previous $c_i$ arbitrarily, in addition
+to the new $f_i$. Indeed $U$ and the old $R c_i$ form a direct
+sum with the latter free of rank one each, by their transverse
+coordinates. Apply Lemma~\ref{lem:relaxedchoice}. The diagonal
+entry may be unknown. We only use that it is anti-invariant.
+
+For a subset $I$ of chosen places impose transverse conditions
+on $I$ and ordinary conditions elsewhere, including $D$. The
+Selmer group with these conditions is exactly the solution
+space in $u\in U$, $z\in R^I$ of
+\begin{equation}\label{eq:system}
+        f_I^\dagger z=0,\qquad f_I(u)+B_{I,I}z=0,
+                 \qquad f_I=(f_i)_{i\in I}.
+\end{equation}
+Indeed each class has a unique expression $u+\sum_{i\in I}z_i c_i$
+by its transverse coordinates, since the condition on $D$
+amounts to the first equation by \eqref{eq:reference}. For the
+converse description, a class ordinary at $D$ and elsewhere
+outside $I$ has $f_I^\dagger z=0$ by reciprocity with $U$,
+so subtracting the indicated classes does leave an element of
+$U$. The second equation imposes the vanishing of ordinary
+coordinates on $I$.
+
+\subsection{Selecting a submatrix after the diagonal is known}
+
+The diagonal of a candidate depends on that place and the
+fixed normalization at $D$, independently of the other places
+selected. This leads to the following elementary selection
+argument.
+
+\begin{lemma}\label{lem:colors}
+Fix finitely many types of places, each specifying a map
+$f:U\to R$. One can fix a diagonal value $d_f\in R$ with
+$d_f^*=-d_f$ for each type, so that afterwards one can realize
+any finite ordered pattern of places of those types with those
+diagonal values and any off-diagonal entries satisfying
+\eqref{eq:skew}.
+\end{lemma}
+\begin{proof}
+Include the choice of place above a prime and of local
+coordinates in the candidate data. For one type, a condition
+consists of a finite excluded set of primes, a finite set of
+previously specified candidates at distinct other places, and
+prescribed entries of the new row against them. The new place
+is to be distinct from all these primes. Such a condition
+always admits candidates, by Lemma~\ref{lem:relaxedchoice}
+on the direct sum above. Among all conditions choose one
+minimizing the number of diagonal values realized. This number
+is positive and finite. Every refinement by further exclusions
+or prescriptions against additional distinct candidates realizes
+the very same set of values, by minimality. Fix one of them.
+
+Make these finite choices for every type before constructing
+the requested pattern. Avoid all the primes appearing in any
+of the minimizing conditions. At each step refine the condition
+for the required type by prescribing entries against the
+already chosen places. The fixed diagonal is still available.
+The opposite entries follow from \eqref{eq:skew}.
+This proves the lemma without a distribution assumption on the
+diagonal.
+\end{proof}
+
+\subsection{Simultaneous vanishing in every cyclic quotient}
+
+Choose $s\ge\max_\alpha a_\alpha+3$ with
+$s\equiv a_{\rm triv}\pmod2$. Let $e_r\in R$ be the idempotent
+for the set of factors with $a_\alpha\ge r$. Then
+$e_r^*=e_r$, and we can identify $U$ with
+$\bigoplus_{r=1}^s e_r R$. Use one list of places for each
+$r$, indexed by the maximal cyclic subgroups $\mathcal C$
+of $P$. At every place in list $r$ take $f_i(u)=u_r$,
+viewed in $R$. Use Lemma~\ref{lem:colors} with the list as type
+to fix the diagonal $d_r$ for that entire list. For the first
+equation of \eqref{eq:system} the condition in coordinate $r$
+is exactly
+\[
+                   e_r\sum_{i\in I\text{ in list }r} z_i=0 ,
+\]
+since $e_r$ is self-adjoint. We specify the off-diagonal entries
+so that \eqref{eq:system} has only the zero solution whenever
+the \emph{same} odd subset of labels is active in every list.
+We work on each orbit of factors under $*$ separately. In that
+orbit put $a_0=a_\alpha$, the common multiplicity.
+
+For $r\le a_0$ prescribe within the list the block
+\[
+                 d_r\,\mathbf 1\mathbf 1^t+J,\qquad
+ J_{ij}=\begin{cases}1&i<j,\\-1&i>j,\\0&i=j.\end{cases}
+\]
+Here $\mathbf 1$ is a column of ones. All entries linking this
+list to another are zero on this orbit. On the selected positions
+the first equation says $\sum z_i=0$. Thus the constant term of
+the matrix drops out, and $u_r+(Jz)_i=0$ on each selected position,
+where $J$ is restricted to these positions. Subtracting successive
+equations gives $z_{i+1}=-z_i$ in their induced ordering. An odd
+number of alternating entries with zero sum are all zero, and
+then $u_r=0$.
+
+For $r>a_0$ the map $f_i$ is zero on this orbit. For each fixed
+label separately group these $s-a_0$ positions into pairs and,
+if needed, one triple. There is no triple on the trivial factor.
+Keep the prescribed diagonals. Each pair or triple can be
+completed to an invertible skew-Hermitian matrix. For a pair
+add a scalar multiple of
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+to the diagonal. For a triple use a scalar multiple of
+\[
+             \begin{pmatrix}0&1&z\\-1&0&1\\-z^*&-1&0\end{pmatrix},
+\]
+where $z-z^*$ is a unit on the orbit. Such $z$ exists for a
+nonidentity field involution or two interchanged fields.
+In each case the determinant polynomial in the scalar has
+degree two or three with invertible leading coefficient.
+Choosing the scalar in $\mathbb F_\ell$ is possible since
+$\ell\ge5$ and singularity in two interchanged factors is
+equivalent by the skew-Hermitian relation. Keep all other
+entries zero. Each such small block is retained or removed in
+its entirety. This proves vanishing on the remaining lists,
+and finishes the specification of the skew-Hermitian matrix.
+Lemma~\ref{lem:colors} realizes these choices. In particular the
+desired modified group over $B$ is zero for every stated subset.
+
+\subsection{Descent of the extension}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coprime}]
+Include all the prescribed places, the primes above $2\ell$,
+the primes of bad reduction, generators of the class group
+and the primes ramified in $B$ in the initial exclusions.
+Construct the selected places as above and add the reference
+places to the required splitting set. Apply the idele construction
+in Theorem~\ref{thm:abelian} over $k$ with group $P$. Prescribe
+decomposition and inertia both equal to the label at each selected
+place. The auxiliary places with Frobenius $-I$ can also be
+required to split in $B$. Indeed over $k(\mu_h)$ the unit-root
+extension has $\ell$-power degree, disjoint from $B k(\mu_h)$
+by coprimality. Their compositum over $k(\mu_h)$ is abelian,
+so it is disjoint there from $k(E[h])$ by perfectness. Thus
+we can impose the identity on $B$ in the auxiliary Chebotarev
+argument. As before, two auxiliary places per coordinate can
+be taken outside any finite set, giving the disjointness
+assertion.
+
+Over $B$ the ramified places of $BL/B$ are precisely the
+translates of the selected and auxiliary places. For a nontrivial
+cyclic quotient of $P$, the active labels are the same in
+every list and odd in number by Lemma~\ref{lem:maximalcyclic}.
+The preceding argument gives zero modified group over $B$.
+Apply Lemma~\ref{lem:primitive} over $B$.
+The isogeny decomposition and the two auxiliary inertia groups
+per coordinate now give both equalities as in
+Theorem~\ref{thm:abelian}. In particular the free quotient is
+unchanged in rank and the old torsion has no $\ell$-part.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Write $G$ as the product of its Sylow subgroups. Apply
+Proposition~\ref{prop:coprime} successively, starting with $B=k$
+and replacing $B$ each time by the compositum just obtained.
+Require complete splitting throughout at the places above all
+prime divisors of $|G|$ and at the originally specified places.
+The orders of the old group and the new factor are coprime,
+so the Galois group is the required product. Each step preserves
+the entire point group and can avoid any fixed previous finite
+compositum. Taking all new generating inertia primes unramified
+in that compositum proves disjointness of the entire product.
+Serre's open image theorem gives the uniform threshold.
+
+For the count over $\mathbb Q$, take the $p$-primary part last,
+keeping the earlier field $B$ fixed. Add the silent primes of
+Corollary~\ref{cor:abeliancount}, excluding those ramified in
+$B$. To keep them silent over $B$ we must take account of the
+residue degree. When $p$ is the smallest prime divisor, every
+other prime divisor of $|G|$ exceeds $p$ and hence is coprime
+to $p^2-1=(p-1)(p+1)$, since $p+1$ is even. Thus raising
+eigenvalues in $\mathbb F_{p^2}^\times$ to these residue degrees
+cannot introduce a fixed vector. For the reserved corrections
+we may again require splitting in $B$. All other local data are
+unchanged. Each varying prime contributes discriminant exponent
+$|G|(1-1/p)$ in the full extension and the $p$-primary subfield
+is determined by that extension. The same summation proves the
+bound.
+\end{proof}
+
+\begin{corollary}\label{cor:profinite}
+Let $(P_i)_{i\ge1}$ be any sequence of nontrivial finite abelian groups
+of prime-power order for distinct primes satisfying
+Theorem~\ref{thm:all}. There are continuum many Galois extensions
+$L/k$ with group $\prod_i P_i$, with the given finite set split
+and $E(L)=E(k)$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:coprime} successively. We only
+need splitting in the new extension above the current prime.
+There is no requirement to prescribe infinitely many split
+places at any stage. Choose two different extensions at every stage. The
+subextension for each prime-primary factor is intrinsic to
+the final field, giving distinct limits for the binary paths.
+Every point in the union occurs at a finite stage.
+\end{proof}
+
+\begin{corollary}\label{cor:allzero}
+For $k=\mathbb Q$ with $L(E/\mathbb Q,1)\ne0$, suppose in
+addition that all the prime divisors of $|G|$ exceed five and
+are good ordinary for $E$. Then the extensions of
+Theorem~\ref{thm:all} may be required to satisfy $L(E/L,1)\ne0$.
+\end{corollary}
+\begin{proof}
+Require all these primes to split completely throughout.
+At each step \eqref{eq:forward} gives Selmer corank zero
+at the next prime over the old field. Proposition~\ref{prop:coprime}
+preserves this corank. Apply \eqref{eq:backward} over the
+new field, which is totally real of odd degree. The special
+linear image survives the abelian extension. This proves the
+claim by induction.
+\end{proof}

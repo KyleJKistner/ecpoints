@@ -1,0 +1,36 @@
+\subsection{Numerical consequence with only one lift}
+
+Fix any local profile $\alpha$. By Lemma~\ref{lem:ddetect} and the
+parity theorems it fixes $h=m\bmod 2$. Proposition~\ref{prop:dgauss}
+shows that the two splits of the parities consistent with $h$
+are equally likely in the limit. A sufficient condition for $m=h$
+in Proposition~\ref{prop:dfirst} is $|d_+-d_-|=h$ and full rectangular
+rank. By Theorem~\ref{thm:dsplit}, writing $\lambda(r)=
+\lambda_{r\bmod 2}(\{r\})$, we obtain
+\[
+ \liminf_{X\to\infty}\Prob(m=h\mid\alpha)
+ \ \ge\ \frac12\sum_{\substack{r,s\ge0\\|r-s|=h}}
+ \lambda(r)\lambda(s)
+ \prod_{j=0}^{\min(r,s)-1}\big(1-p^{j-\max(r,s)}\big).
+\]
+Indeed the product counts ordered independent vectors. Take the
+dimension cutoff to infinity by tightness. This yields the following
+lower bounds rounded down. Each applies if the corresponding parity
+occurs, with no uniformity in the fixed field $K$.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$p$ & Even $m$, probability of $m=0$ & Odd $m$, probability of $m=1$\\
+\midrule
+3 & $54.91\%$ & $93.15\%$\\
+5 & $72.44\%$ & $98.50\%$\\
+7 & $80.00\%$ & $99.44\%$\\
+11 & $87.02\%$ & $99.85\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script in the source bundle sums through index 26. The remaining
+weight in either parity is bounded by twice the last weight since
+the successive ratios are $p/(p^{r+1}-1)$.
+The even conclusion gives point stability apart from finitely many
+fields by the argument at the end of the next section.

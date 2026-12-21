@@ -1,0 +1,596 @@
+\input{preamble}
+\hypersetup{pdftitle={Point and Selmer stability in nonabelian p-extensions}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\imR}{\operatorname{im}}
+\newtheorem*{headline}{Main theorem}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad NONABELIAN EXTENSIONS\hfill 20 DECEMBER 2026}\par
+\vspace{14pt}
+\noindent{\sffamily\LARGE\bfseries\color{ink} Point and Selmer stability in nonabelian\\[2pt] $p$-extensions\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} Arbitrary generator rank and a test using commutator pairings\par}
+\vspace{7pt}
+{\color{accent}\hrule height 1pt}
+\vspace{9pt}
+
+Fix an odd prime $p$ and an elliptic curve $E/\Q$ with surjective
+mod-$p$ representation. Let $G$ be a finite nonabelian group of
+nilpotency class two and exponent $p$. Every commutator is
+central and every nonidentity element has order $p$. Sample all
+Galois extensions $F/\Q$ with group $G$ by $|\Disc F|\le X$,
+counting each field once. Set
+$s(J)=\corank_{\Zp}\Sel_{p^\infty}(E/J)$.
+
+\begin{headline}[Proposed]
+Suppose $G$ is a direct product of groups of the following forms,
+in any combination.
+\begin{enumerate}
+\item Groups as above in which the largest noncentral conjugacy
+class is at most $p$ times the size of the smallest noncentral
+class.
+This includes the cases $|[G,G]|\le p^2$ or $|G/Z(G)|\le p^3$.
+\item Elementary abelian $p$-groups.
+\end{enumerate}
+Then as $X\to\infty$,
+\[
+   \Prob\big(E(F)=E(\Q),\quad s(F)=s(\Q)\big)\longrightarrow1.
+\]
+Both statements then hold simultaneously at all intermediate fields.
+\end{headline}
+
+In particular this covers \textbf{every group in the stated class
+of order at most $p^6$}. Indeed if $|[G,G]|\ge p^3$ then
+$|G/Z(G)|\le |G/[G,G]|\le p^3$ in that range.
+Examples of unbounded order include the Heisenberg groups of order $p^{2n+1}$ for
+every $n\ge1$ and the free class-two exponent-$p$ groups on
+every $m\ge2$ generators, of order $p^{m(m+1)/2}$. Neither
+the number of generators nor the degree of an irreducible
+representation is bounded in this list. Each limit fixes $G$.
+No field inside $F$ is held fixed.
+
+\paragraph{Status.}
+This draft extends [CT] to higher-dimensional representations.
+It depends on the counting and conditional sampling arguments
+of [CC], [CT] and [HD], and the finite-level argument of [HD,
+Appendix A]. It has no complete formal proof or external peer
+review. Section~\ref{sec:checks} identifies the main tests for
+a specialist. We make no claim of priority.
+\vfill
+{\small\color{muted}\sffamily Prepared with OpenAI Codex. Research draft, 20 December 2026.}
+\clearpage
+
+\section{The finite group criterion}
+Write $C=[G,G]$, $A=G/C$ and use the group law of [CC]
+\[
+ (h,c)(h',c')=(h+h',c+c'+\tfrac12\beta(h,h'))
+\]
+in additive coordinates $A\times C$ for the alternating
+commutator map $\beta$. For $0\ne\tau\in C^\vee$, the form
+$\tau\beta$ has some rank $2n>0$. Take its nondegenerate quotient
+$\rho:A\to P$, with alternating form $\omega$. Put
+\[
+  K(h)=\ker\beta(h,\cdot),\quad
+  U(v)=\sum_{\rho h=v}|K(h)|,\qquad
+  Z(v)=\sum_{\rho h=v}|K(h)\cap\ker\rho|,\qquad v\in P.
+\]
+These are positive weights, including at zero. For a nonzero $v$
+one has $Z(v)\le U(v)/p$, since $h\in K(h)$ maps to $v$.
+We will test only the restriction to $P^\times=P\setminus\{0\}$.
+We retain the values at zero for taking products.
+
+For a weight $M$ on $P^\times$ write $M(S)$ for its sum over
+the nonzero vectors in a subset $S$. Define
+\[
+ \alpha=\frac{2(p-1)}{p(p^2+1)},\qquad M=U+\alpha Z.
+\]
+The test for $\tau$ is
+\begin{equation}\label{eq:hall}
+ M(R)\le M(P\setminus R^\perp)
+          \quad\text{for every totally isotropic subspace }R\subset P.
+\end{equation}
+
+\begin{theorem}\label{thm:general}
+The proposed conclusion on points and corank holds if
+\eqref{eq:hall} is satisfied for every nonzero $\tau$.
+\end{theorem}
+
+\begin{lemma}\label{lem:hall}
+For any positive rational weights $M$, \eqref{eq:hall} is
+equivalent to a coupling with both marginals proportional to $M$
+and supported on pairs $(v,w)$ with $\omega(v,w)\ne0$.
+In particular $\max M/\min M\le p^n$ suffices, on nonzero vectors.
+\end{lemma}
+\begin{proof}
+Use the bipartite graph given by nonorthogonality and Hall's
+theorem after replicating vertices on both sides according
+to the cleared integer weights. Every subset spanning $T$
+has neighborhood $P\setminus T^\perp$. It is enough to test
+the full subspaces $T$. The difference of the two sides of
+the Hall inequality is
+\[
+ M(T)-M(P\setminus T^\perp)
+   = M(T\cap T^\perp)-M\big(P\setminus(T\cup T^\perp)\big).
+\]
+Here $R=T\cap T^\perp$ is isotropic and
+$T\cup T^\perp\subset R^\perp$. This proves sufficiency,
+and necessity follows by taking $T=R$. If $\dim R=j>0$,
+the right side of \eqref{eq:hall} involves $p^{2n-j}(p^j-1)$
+vectors, the left $p^j-1$, and $j\le n$.
+\end{proof}
+
+\subsection{Groups satisfying the criterion}
+Put $r(h)=\dim\beta(h,A)$, the base-$p$ logarithm of the
+conjugacy class size above $h$. Suppose the spread of $r(h)$
+on $A\setminus\ker\rho$ is at most one. Then the ratio of
+largest to smallest $U$ on nonzero vectors is at most $p$ by
+equal fiber sizes. This works for every weight $U+tZ$ with
+$0\le t\le\alpha$. Indeed for $n\ge2$ its ratio is at most
+$p(1+\alpha/p)\le p^n$. For $n=1$, $K(h)$ maps onto the
+line through $\rho h$ when $\rho h\ne0$, so $Z=U/p$ there.
+Thus the test holds in each case. The same proof for $n\ge2$
+allows spread at most $n-1$.
+
+In particular $1\le r(h)\le\min(\dim C,\dim G/Z(G)-1)$
+on this set. This proves the criterion when $|C|\le p^2$
+or $|G/Z(G)|\le p^3$, and constant noncentral class size is
+also sufficient. For the free group take $A=\Fp^m$,
+$C=\bigwedge^2 A$ and $\beta(h,k)=h\wedge k$. This group
+is free in the indicated variety by choosing images of the
+basis and their brackets in the additive coordinates. Here
+$r(h)=m-1$ for $h\ne0$. In the Heisenberg case $\beta$ is a
+nondegenerate alternating form with one-dimensional target, so
+$r(h)=1$ for $h\ne0$.
+
+For a direct product, $P$ is the orthogonal sum of the
+corresponding quotients $P_i$, using $P_i=0$ on factors where
+$\tau_i=0$. The kernels $K(h)$ and $\ker\rho$ are products,
+so $U(v)=\prod U_i(v_i)$ and $Z(v)=\prod Z_i(v_i)$ including
+zero components. Draw $v$ with weights $M$ on nonzero vectors.
+Condition on the first nonzero component index $i$ and every
+other component value. The conditional weight on $v_i\ne0$
+is proportional to
+\[
+        U_i(v_i)+t Z_i(v_i),\qquad
+        t=\alpha\prod_{j\ne i}Z_j(v_j)/U_j(v_j)\in[0,\alpha].
+\]
+Couple this component as above and leave all others unchanged.
+The resulting vector has the desired marginal and the pairing
+is nonzero since each unchanged component contributes zero.
+This proves the main theorem from Theorem~\ref{thm:general}.
+
+\input{n_extra}
+\section{Representations and integral lattices}
+Let $H(P)=P\times\Fp$ with bracket $\omega$ and the same
+half-bracket law. For each $\tau$ and linear $L:A\to\Fp$ use
+\[
+             \theta:G\to H(P),\qquad
+             (h,c)\mapsto(\rho h,\tau c+L(h)).
+\]
+As in [CT], any irreducible representation over $\overline{\Q}_p$
+with central character $\zeta_p^\tau$ on $C$ factors through
+such a map. Elements above $\ker\rho$ act by scalars and their
+exponents on $(h,0)$ extend to $L$. Linear characters are
+treated by [CT, Proposition 1.1], which handles the abelianization
+inside the original field measure for every such $G$.
+
+Choose symplectic coordinates $(a,b)$ with
+$\omega((a,b),(a',b'))=b\cdot a'-a\cdot b'$.
+Let $\zeta=\zeta_p$. Act on the basis $b_j$ for $j\in\Fp^n$ by
+\[
+ X_a b_j=b_{j+a},\quad Y_b b_j=\zeta^{b\cdot j}b_j,\qquad
+ R(a,b,c)=\zeta^{c+(a\cdot b)/2}X_aY_b .
+\]
+The factor $1/2$ in the exponent is in $\Fp$. The multiplication
+law follows from $Y_bX_a=\zeta^{b\cdot a}X_aY_b$. This is the
+unique irreducible with this action of the center. Indeed the
+$Y_b$ have distinct simultaneous weights and the shifts permute
+them transitively. In any such irreducible, translating one
+weight vector supplies this entire basis. Its conjugates by
+$\Gal(\Q_p(\zeta)/\Q_p)$ exhaust the nontrivial central characters.
+The contragredient occurs among them as well.
+
+Let $\pi=\zeta-\zeta^{-1}$, $\lambda^2=\pi$,
+$\Lambda=\Zp[\zeta,\lambda]$. With $X_i$ the $i$th basic
+shift use the tensor lattice $\mathcal B$ with basis
+\[
+       e_J=\lambda^{-|J|}\prod_{i=1}^n(X_i-1)^{J_i} b_0,
+       \qquad 0\le J_i<p .
+\]
+This is a tensor product of the integral shift and phase
+lattices of [HF, Section 2] over the same coefficient ring.
+It is defined over the global order $\Z[\zeta,\lambda]$.
+For one factor stability follows from the binomial expansion
+of $X_i^p=1$ with $v_\lambda(p)=2(p-1)$, and from the formula
+$Y_i(X_i-1)=(\zeta(X_i-1)+\zeta-1)Y_i$.
+Thus all tensor products and central scalar actions are integral.
+
+Twisting a product of $E$ by the resulting global integral
+representation of $G$ gives an abelian variety over $\Q$ with
+Tate module $\mathcal T=T_pE\otimes\mathcal B$, tensor over $\Zp$.
+The involution fixing the original $b_j$ and negating $\lambda$
+preserves this variety and commutes with the action. Denote it
+by $\mathcal C$. Put $V=E[p]$. Modulo $\lambda$ the module is
+$V\otimes D$, where
+\[
+ D=\Fp[u_1,\ldots,u_n]/(u_i^p),\qquad e_J\leftrightarrow u^J.
+\]
+The action on $D$ is trivial and $\mathcal C$ splits it by
+total parity as $D_0\oplus D_1$. The lattice action above
+$v=(a,b)$ is $1+\lambda A_v$ modulo $\lambda^2$, where
+\[
+           A_v=\sum_i \big(a_i u_i+(b_i/2)\partial_{u_i}\big).
+\]
+For $v\ne0$ let $K_v=\ker A_v$, $I_v=\im A_v$.
+These refer to $D$, as distinct from $K(h)\subset A$.
+
+\begin{lemma}\label{lem:weyl}
+For $v\ne0$ the operator $A_v$ has $p^{n-1}$ blocks, each
+of length $p$. Whenever $\omega(v,w)\ne0$ the map $K_v\to D/I_w$
+is an isomorphism. The algebra generated by the squares $A_v^2$
+is $\End(D_0)\oplus\End(D_1)$.
+\end{lemma}
+\begin{proof}
+Expanding $R^p=1$ and dividing by $\lambda^p$ gives $A_v^p=0$.
+The commutator $[A_v,A_w]=\omega(v,w)/2$ is a nonzero scalar
+for such a pair. For a basis $k_i$ of $K_v$ the vectors
+$A_w^j k_i$, $0\le j<p$, are independent by applying the
+highest power of $A_v$ first.
+Since $\dim K_v\ge\dim D/p$, they form
+a basis. This proves the block and complement assertions. Taking
+homogeneous $k_i$ also gives
+$\dim(K_v\cap D_0)-\dim(K_v\cap D_1)=1$ since $p$ is odd and
+$\dim D_0-\dim D_1=1$.
+
+By polarization the squares generate $2u_i\partial_i+1$,
+whose eigenvalues distinguish the $p$ powers in each variable.
+Thus the algebra contains every monomial projector. It also
+contains $u_i^2,\partial_i^2$, and $u_i u_j,\partial_i\partial_j,
+u_i\partial_j$ for distinct indices. These moves, isolated by
+the projectors, connect the monomials within each total parity.
+Indeed remove pairs of powers and pairs of odd exponents,
+then move a remaining single power to the first variable. All
+reverse moves have nonzero coefficients since the exponents
+are below $p$. This gives all matrix units in each sign.
+\end{proof}
+
+\subsection{The pairing}
+Set $m_0=n(p-1)/2$. Use the involution on the basis just
+described and the scalar automorphism $*$ of [HD, Appendix A],
+adjoining $\iota^2=-1$ unramified if necessary. Thus
+$\lambda^*=\iota\lambda$, $\zeta^*=\zeta^{-1}$ and
+$\iota^*=\iota$. On the permutation coordinates take
+\[
+        [x,y]=\pi^{m_0}\sum_j\langle x_j,y_j^*\rangle_E .
+\]
+This uses one Weil pairing and the tensor product of $n$
+scalar Gram forms of [HD]. Each scalar Gram matrix is integral,
+with reduction supported on the anti-diagonal $j_i+k_i=p-1$
+and units there. The tensor product is therefore perfect.
+On total parity $s$ normalize the reduction by $\iota^s$.
+The entries are then over $\Fp$, the signs are orthogonal
+and the transpose sign is
+$\epsilon_s=-(-1)^{m_0+s}$.
+In fact the ratio of the swapped
+scalar entries on the anti-diagonal is
+$\iota^{|K|-|J|}=(-1)^{m_0-|J|}$.
+All Kummer comparisons in [HD, Appendix A] apply with
+$p^n$ copies of $V$, so the positive conditions are
+self-annihilating separately in each sign. In particular
+at each finite level the residual images of the left and
+right kernels coincide in the indicated coordinates.
+This follows by pairing a lifted right class against degree
+two at that level, then projecting the resulting functional
+to the original coefficient ring and using equal dimensions
+in Smith form. The coefficient extension is made only once.
+
+\section{Ramification with independent commuting directions}
+At a good tame prime $q$ of the original support write $h,c,f$
+for the marked inertia and quotient Frobenius data of [CT].
+Put $v=\rho h$ and $z=\rho f$. We have $\omega(v,z)=0$.
+Write $F_q$ for the untwisted residual Frobenius on $V$,
+$J_q=V^{F_q}$, $U_q=V/(F_q-1)V$ and $w=\dim J_q=\dim U_q$.
+Use coordinates of local $H^1$ in
+\[
+          (U_q\otimes D)\oplus(J_q\otimes D)
+\]
+given by evaluation at the chosen Frobenius and tame inertia.
+The natural map $J_q\to U_q$ is denoted by $a\mapsto\bar a$.
+It has rank zero at width one and rank two at width two.
+
+\begin{lemma}\label{lem:local}
+If $v\ne0$ the full residual Kummer condition is
+\[
+ (U_q\otimes K_v,0)+
+  \operatorname{span}\{(\bar a\otimes A_z b,\ a\otimes A_v b):
+                    a\in J_q,\ b\in D\}.
+\]
+In particular it needs no scalar coordinate of the lifted
+Frobenius. It allows nonproportional $v,z$.
+\end{lemma}
+\begin{proof}
+Let $R_0$ be the lattice inertia matrix. Conjugation multiplies
+it by any prescribed $p$th root of unity, hence every eigenvalue
+occurs $p^{n-1}$ times. The map $(R_0-1)/\lambda$ therefore has
+rank $p^n-p^{n-1}$ in both characteristics by Lemma~\ref{lem:weyl}.
+Its nonzero Smith factors are units, and the saturated fixed
+lattice $\mathcal B^0$ reduces onto $K_v$. It is Frobenius stable
+since the two images commute.
+
+Write $\mathcal D=\mathcal T[1/p]/\mathcal T$. The infinite
+local Kummer image at $q$ is zero. Thus the residual condition
+is the kernel of the map into $H^1(\Q_q,\mathcal D)$ under
+division by $\lambda$. On the divisible group from
+$T_pE\otimes\mathcal B^0$, Frobenius minus one is surjective
+by the good reduction eigenvalues and the finite order of the
+lattice action. The unramified classes in the first summand
+of the formula therefore map to zero.
+For $a,b$ as stated take integral lifts. The class of
+$a\otimes b/\lambda$ is locally invariant in $\mathcal D$.
+Its connecting cocycle is $\mathrm d(a\otimes b)/\lambda$
+modulo $\lambda$. The elliptic action on the lift of $a$ differs
+from the identity by a multiple of $p$ at Frobenius, and both
+lattice actions have the indicated linear terms. This gives
+the displayed pair. The span has inertia image $J_q\otimes I_v$
+and contains the full $U_q\otimes K_v$ in its kernel after the
+first summand is included. These dimensions sum to $wp^n$,
+the full local positive dimension. This proves equality.
+\end{proof}
+
+\subsection{Excess of a restricted condition}
+For $J\subseteq D^g$ let $\delta_q(J)$ be the dimension on
+$V\otimes J$ of the pulled-back condition minus $w\dim J$.
+Use the notation
+\[
+  t_v(J)=\dim(J\cap K_v^g)-\dim\im(J\to D^g/I_v^g).
+\]
+In the case $v\ne0$, the formula just proved gives
+\begin{align}
+ \delta_q(J)&= w\,t_v(J)-
+    \rk(J_q\to U_q)\,\rk\Phi_{v,z,J}\le w\,t_v(J), \label{eq:strict}\\
+ \Phi_{v,z,J}&:J\cap I_v^g\longrightarrow D^g/(J+K_v^g),
+                  \quad A_v b\longmapsto A_z b .\nonumber
+\end{align}
+The map is defined since $A_z$ preserves $K_v$ by commutation.
+Indeed the unramified kernel contributes $w\dim(J\cap K_v^g)$.
+The possible inertia values in $J_q\otimes(J\cap I_v^g)$ must
+satisfy exactly the displayed tensor obstruction to lifting into
+$U_q\otimes J$. For instance, take $n=2$, $A_v=u_1$,
+$A_z=u_2$, $J=\langle u_1\rangle$ and $w=2$. Then $t_v(J)=0$
+but $\Phi_{v,z,J}$ has rank one since the class of $u_2$
+survives. The excess is $-2$.
+
+For $v=0$ and trivial projected inertia use the unramified
+condition. For $v=0$ with nontrivial projected inertia let
+$c_0=(\zeta^{\tau c+L(h)}-1)/\lambda^2\bmod\lambda$, nonzero.
+The central calculations of [HF, Section 2] give
+\begin{itemize}
+\item At $w=1$, a graph $(-A_z^2 b,c_0 b)$ in unramified and
+ramified coordinates. The excess is
+$-\operatorname{codim}_J\{b\in J:A_z^2 b\in J\}$.
+\item At $w=2$ and $z\ne0$, the condition
+$(V\otimes I_z)\oplus(V\otimes K_z)$ with excess $2t_z(J)$.
+\item At $w=2$ and $z=0$, a scalar graph with excess zero.
+At $w=0$ there are no local terms.
+\end{itemize}
+For clarity, inertia forces divisibility representatives of
+invariants to have the form $b'/\lambda^2$. At width one the
+numerator modulo $\lambda^2$ has form
+$a_1\otimes b-\lambda a_2\otimes A_z b+\lambda a_1\otimes b''$
+with $(F_q-1)a_2=a_1$. Its connecting value in coinvariants
+uses only the $a_2$ term at second order, giving the stated graph.
+At width two and $z\ne0$ the image $I_z$ comes from numerators
+divisible by $\lambda$. Every vector of $K_z$ lifts to a
+Frobenius-fixed vector of the lattice factor by the same Smith
+rank calculation as for $R_0$, including any central phase.
+This gives the second summand since $p\in\lambda^3\Lambda$.
+For $z=0$ both lattice operators are scalar.
+
+\section{Counting the increments and using the prime switches}
+The marked law of [CT, Lemma 2.1] is on the \emph{original}
+$G$-extensions. With $T$ the logarithm of the logarithm of
+the tame support bound, every admissible $(h,c,f)$ has limiting
+frequency per $T$ equal to $1/((p-1)|A|)$, further multiplied
+by $\gamma_w$ for width $w$, where
+$\gamma_1=1/p$, $\gamma_2=1/(p(p^2-1))$.
+This uses the weighted symbol comparison before imposing lift
+equations. It permits $o_{\Prob}(T)$ small primes. The fact
+that the group $H(P)$ is now larger does not change these
+frequencies. In particular the following mass formulas count
+each element, without identifying scalar multiples.
+
+For each nonzero $v\in P$,
+\begin{itemize}
+\item There are $|C|U(v)$ admissible triples with $\rho h=v$.
+\item There are $|C|(p-1) Z(v)/p$ admissible triples with
+$\rho h=0$, nontrivial projected inertia and $\rho f=v$.
+Indeed sum first over $f$ and use
+$h\in\ker\rho\cap K(f)$. The scalar $\tau c+L(h)$ must be
+nonzero, leaving $|C|(p-1)/p$ choices even for $h=0$.
+\end{itemize}
+Thus the upper bound for the combined noncentral excess and
+the width-two central excess, summed and divided by $T$, is
+\[
+ \frac{|C|(\gamma_1+2\gamma_2)}{(p-1)|A|}
+             \sum_{v\ne0} (U(v)+\alpha Z(v))\,t_v(J)+o_{\Prob}(1).
+\]
+The sum is nonpositive. For coupled $v,w'$ as in
+Lemma~\ref{lem:hall}, Lemma~\ref{lem:weyl} gives
+$\dim(J\cap K_v^g)\le\dim\im(J\to D^g/I_{w'}^g)$.
+Take the mean with the two common marginals.
+At width one the central contribution is strictly negative in
+the limit unless $J$ is stable under every $A_z^2$, since
+$Z(z)>0$ for all $z\ne0$. By Lemma~\ref{lem:weyl} the exceptions
+are precisely
+\[
+                J=(D_0\otimes B_0)\oplus(D_1\otimes B_1)
+                   \quad(B_i\subseteq\Fp^g).
+\]
+They have zero excess at each good prime. For the noncentral
+formula, both $A_v,A_z$ are odd, so $\Phi_{v,z,J}=0$ on
+each such $J$ by choosing preimages of the opposite parity
+with the same multiplicity indices as the input.
+Also $t_v(J)=0$ there by the isomorphism $K_v\to D/I_{w'}$,
+which preserves parity, and the equality of parity dimensions
+for all $K_{w'}$ in Lemma~\ref{lem:weyl}. The central formulas
+give zero immediately. All actual increments, including the
+correction in \eqref{eq:strict}, depend only on the retained
+labels and widths.
+
+\subsection{Application of the residual argument}
+We detail which assertions are needed from the companion proofs.
+Use the localization systems on subspaces of $V\otimes D^g$
+obtained from all $J\subset D^g$, and their dual restrictions.
+For each fixed $g$ there are finitely many. Enlarge the conditions
+at the fixed places to full cohomology for this calculation.
+Select a silent slot with $h=0$ and $\tau c=1$ by labels,
+width and interval order, before revealing any of its readings.
+This removes the dependence of all width-two scalar graphs with
+$v=z=0$ and nontrivial projected central inertia on the unrecorded central
+Frobenius values, by [CT, Section 4]. In fact this slot is
+absent from every bracket equation. Its character values at the
+relevant good primes translate the graph parameters independently
+in the group model. No other condition needs this slot by
+Lemma~\ref{lem:local}. After replacement omit this slot and its readings. The two lists of directed
+symbols determine both $v,z$ for every other slot. These steps
+have the same error $o(1)$ in total variation as in [CT].
+
+On revealing the primes as in [HD, Section 5], the residual
+coefficient is a sum of copies of $V$ and the test fields are
+generated by a bounded list of $V$-cocycles. Thus the conditional
+localization estimate there applies, including at $p=3$.
+The dimension proof uses only bounded jumps, negative mean on
+all nonexceptional spaces, zero increments on the exceptions,
+and dual excess on a restricted space $R\subseteq J^\vee$ equal
+to $\delta_q(R^\perp)-\delta_q(J)$. These have just been verified
+or, for the last identity, follow from local duality.
+The width-one central reserve is transverse. A sufficiently small
+positive multiple of $T$ such slots leaves all strict gaps
+intact for the fixed finite list.
+Consequently the subspace and
+dual estimates of [HD, Section 5] give vanishing in probability
+on every $J$ containing no nonzero exceptional space. On each
+whole sign the local conditions are self-annihilating outside
+the fixed set. The codimension bound there for the strict dual
+therefore holds here as well. The reserve argument gives tight
+residual dimensions and joint independence in $H^1(\Q,V)$ of
+the coordinates within each basis vector's own sign, jointly across
+both signs, with probability
+tending to one, first for enlarged conditions and hence also
+for the true ones.
+
+\subsection{Higher lifts and descent}
+Restart with the actual sample. For each projection separately
+use silent positions with $h=0$ and the same fixed $c$ satisfying
+$\tau c=1$. Keep both external lists as in [CT, Section 4].
+There are no bracket equations involving these slots, so two
+draws per slot and independent bits preserve the measure. Each
+change acts as a scalar switch by $\zeta^{\psi_i}$ on the
+lattice, trivial at the required fixed places. The finite-level
+comparison and the mixed term in [HD, Appendix A] apply using
+the pairing above. In particular, over the square-free ring
+$R'$ before introducing the next variable, the reduced global
+action is the common action on $V$ times the old scalar switches.
+The original $H(P)$-action is trivial there. No projected
+field ramifying at a trial slot occurs in the testing field.
+
+For precision, the proof in [HD, Section 6] uses the image
+of the tuple of old cocycles on the kernel of the action on
+$V$ and old switches. Write $d_s$ for the residual dimensions
+in the two signs and $d_*=d_0+d_1$. The image in the
+coordinates of the respective signs fills
+\[
+ (V\otimes R')^{N},\qquad
+ N=d_0(p^n+1)/2+d_1(p^n-1)/2.
+\]
+The opposite-sign coordinates of each vector vanish identically
+and are omitted. The following three steps prove surjectivity. Modulo the maximal ideal independence
+persists since the joint linear and switch quotient contains
+the central $(-1,0)$ by a $p$th power. Simplicity and scalar
+endomorphisms give full residual image. Conjugation by inertia
+at an old mark multiplies by $1+t_i$ or its inverse, making
+the image an $R'$-submodule. Apply Nakayama.
+
+For $k$ old slots the record degree is thus bounded above by
+$|\GL_2(\Fp)|p^k|R'|^{2p^n d_*+d_*^2}$. Commutators on this
+kernel preserve both sets of readings and translate the
+primitive matrices by $-Q+\epsilon_s Q^\dagger$ on sign $s$.
+The two perfect residual forms and the full tuple allow all
+elementary $Q$ independently in the signs. This gives the
+targets of [HD, Section 6] with exactly the transpose signs
+$\epsilon_s(-1)^j$ at mixed degree $j$. The Fourier argument
+therefore applies, with precision and dimension bounds fixed
+before the number of trials is taken. At depths $2j$ in
+$\lambda$ the two signs alternate which one has the full
+symmetric block. The equality of kernel reductions and their
+sign splitting give a probability of a drop at least $1-1/p$
+over each pair of tested digits while the kernel survives,
+up to the averaged errors of [HD, Section 7]. Telescoping
+as there gives probability tending to zero for a free factor
+of the twist Selmer dual.
+
+To see the exact corank implication, write $F_\theta=F^{\ker\theta}$
+and $L_\theta$ for its maximal abelian subfield. Let $B$ be the
+abelian subgroup of $H(P)$ generated by phases and the center.
+Put $K'=F_\theta^B$ and $M'=F_\theta^{\{\mathrm{phases}\}}$,
+where the latter subgroup consists of $(0,b,0)$.
+On the rational Selmer module the characters of $B$ nontrivial
+on the center are grouped by their kernels into $p^n$ orbits
+under scalar powers, all conjugate by shifts. Thus
+\[
+        s(F_\theta)-s(L_\theta)=p^n(s(M')-s(K')).
+\]
+The induced representation of the central-coordinate character
+of $B$ is exactly the shift and phase representation. By Shapiro,
+the augmentation decomposition over $K'$, and isogeny invariance,
+the $\Zp$-corank of the integral twist used here is
+$2(s(M')-s(K'))$.
+The factor two comes from adjoining
+$\lambda$ once to the cyclotomic coefficient field. Vanishing
+therefore rules out the contribution of every irreducible
+factoring through this projection and nontrivial on its center.
+Take the finite union over $\tau,L$. The linear contributions,
+descent of torsion by the ramification of each cyclic quotient,
+and passage from equal rank to equal points are exactly the
+arguments of [CT, Section 1]. That paper's support-to-discriminant
+comparison applies to the original $G$. This proves
+Theorem~\ref{thm:general} subject to the indicated companion proofs.
+
+\section{Boundaries and verification priorities}\label{sec:checks}
+The criterion is substantive. For $A=\Fp\oplus\Fp^3$, $C=\Fp^3$,
+$\beta((a,y),(a',y'))=ay'-a'y$, a nonzero central character has
+a plane as its symplectic quotient. One line has mass $p^2$
+times each of the other $p$ lines, violating \eqref{eq:hall}.
+By [CT, Section 5] a restricted residual Selmer dimension actually
+grows at least linearly in $\log\log X$ in probability in this
+example. It gives no lower bound for Mordell--Weil rank. The
+method here handles higher ranks of the commutator form. It
+does not eliminate the imbalance in this example. Groups having
+elements of order $p^2$, groups of higher nilpotency class,
+and the prime two also lie outside this theorem.
+
+The central points to audit are the weighted comparison of
+directed symbols in [CC], the conditional exposure under the
+actual lifting constraints in [HD] and [CT], the compatible
+finite-level comparison of [HD, Appendix A], and
+Lemma~\ref{lem:local} here. The count is an independent question.
+Neither its explicit leading constant nor its Gaussian limit
+is needed for the Selmer conclusion.
+
+\subsection*{Companion drafts}
+\begin{description}[leftmargin=3.5em]
+\item[{[CC]}] \emph{Counting Galois extensions of class two}.
+Especially the lift parametrization and Proposition 3.1. The
+analytic input is Lemke Oliver and Smith,
+\link{https://arxiv.org/abs/2405.08383}{Faithful Artin induction
+and the Chebotarev density theorem}, Theorems 1.9 and 6.7.
+\item[{[CT]}] \emph{Selmer stability for groups of class two}.
+The $2$-dimensional projection case. Sections 2 and 4 give
+the distribution and switch argument inside the original family.
+\item[{[HD]}] \emph{Varying the quotient in Heisenberg extensions}.
+Sections 5--7 and Appendix A are the principal dependencies.
+\item[{[HF]}] \emph{Central twists of a fixed Heisenberg extension},
+Sections 1--2. Use [HD, Appendix A] for the higher argument.
+\end{description}
+\end{document}

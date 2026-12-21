@@ -1,0 +1,424 @@
+\section{Explicit weights for the cyclic quintic intermediate field}
+\label{sec:fcount}
+
+This appendix gives a direct count, including the wild factor, for
+$p=3$, $A=(\F_{81},+)$ and $G=A\rtimes C_5$, with a generator acting
+by multiplication by a primitive fifth root in $\F_{81}$. For a
+normal $G$-field $F/\Q$ put $K=F^A$ and $L=F^{C_5}$. We count
+fields up to $\Q$-isomorphism, without a specified isomorphism
+of the Galois group with $G$. The complement has trivial core
+and all complements are conjugate. Thus $L$ determines $F$ by
+normal closure, and each $F$ contributes one $L$.
+
+Here $B$ indexes the two fields $F,L$. Write $D_B=|\Disc(B/\Q)|$ and use the parameters
+\[
+\begin{array}{c|rrr}
+  B & a_B & b_B & r_B=b_B/a_B\\ \hline
+  F &270&324&6/5\\
+  L & 54& 64&32/27
+\end{array}
+\]
+and let $N_B(K,X)$ count the fields with this quintic field and
+$D_B\le X$. Put $N_B(X)=\sum_K N_B(K,X)$ over all cyclic quintic
+fields. For each $K$ let $f=f(K)$ be its conductor, $R=K(\zeta_3)$,
+and $\mathcal P_K$ the rational primes splitting completely in $R$.
+Set
+\begin{align}
+ w_K&=\begin{cases}
+       2 &\text{if $3$ splits in $K$},\\
+       80/27 &\text{if $3$ is inert in $K$},
+       \end{cases}
+ \qquad
+ C_K=\lim_{s\downarrow1}(s-1)^8
+           \prod_{q\in\mathcal P_K}(1+80q^{-s}), \nonumber\\
+ W_B(K)&=f^{-r_B}(1+80\cdot 3^{-w_K})C_K,
+ \qquad
+ T_B(X)=\frac{X^{1/a_B}(\log X)^7}{80\cdot81\cdot7!\,a_B^7}.
+ \label{eq:fweights}
+\end{align}
+
+\begin{theorem}[Counts and limiting weights]\label{thm:fcount}
+For either ordering $0<C_K<\infty$ and
+$0<\sum_K W_B(K)<\infty$. As $X\to\infty$,
+\[
+ N_B(K,X)\sim W_B(K)T_B(X)\quad(K\text{ fixed}),\qquad
+ N_B(X)\sim T_B(X)\sum_K W_B(K).
+\]
+The distribution of $K$ converges in total variation to the
+probabilities $W_B(K)/\sum_{K'}W_B(K')$. For $X\ge2$,
+$Z\ge1$ and $0<\eps<r_B-1$,
+\begin{equation}\label{eq:ftail}
+  \sum_{f(K)>Z} N_B(K,X)
+       \ll_\eps T_B(X) Z^{1-r_B+\eps}.
+\end{equation}
+The uniform estimate uses the class group torsion result specified
+in \S\ref{sec:fglobal}. The fixed-$K$ calculation and convergence of
+the series of weights are independent of that input.
+\end{theorem}
+
+\subsection{Local coordinates and discriminants}\label{sec:flocal}
+
+Fix $H=\Gal(K/\Q)$ and a faithful action of $H$ on $A$ as
+above. Since $3$ has order four modulo five, the group ring
+$\F_3[H]$ is $\F_3\times\F_{81}$. The nontrivial simple module is
+unique up to isomorphism. Write $V^{(A)}$ for the second summand of
+an $\F_3[H]$-module $V$, viewed as an $\F_{81}$-space. By class
+field theory the markings of the fields over $K$ are precisely
+the nonzero continuous $H$-equivariant maps
+\[
+                   \chi:\mathbb A_K^\times/K^\times\longrightarrow A .
+\]
+Indeed any such map is onto by simplicity and its kernel is stable
+under $H$. The extension of $H$ by $A$ splits by coprimality.
+Conversely conjugation on $\Gal(F/K)$ gives the indicated module,
+and there are exactly $|\End_H(A)^\times|=80$ choices of an
+identification with $A$. Equivalently restriction identifies
+$H^1(\Q,A)$ with $\Hom(G_K,A)^H$ by inflation--restriction.
+For the reciprocity and conductor formulas used here see
+J.~S.~Milne, \link{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class
+Field Theory}, Ch.~V, Theorem~3.27 and \S5, especially Summary~5.10.
+
+For a rational prime $q$ write
+\[
+ U_q=\prod_{v\mid q}\OO_v^\times/(\OO_v^\times)^3,\qquad
+ P_q=\prod_{v\mid q}K_v^\times/(K_v^\times)^3 ,
+\]
+with completions of $K$. The valuation quotient $P_q/U_q$ is the
+permutation module on the primes above $q$. Its $A$-summand is
+one-dimensional over $\F_{81}$ exactly when $q$ splits in $K$,
+and is zero otherwise. At a split prime use $q$ itself for a
+uniformizer to split this quotient.
+
+For $q\ne3$, principal units are cubes and each residue unit group
+modulo cubes has dimension at most one over $\F_3$. At a nonsplit
+prime there is just one place and $H$ acts trivially on this
+quotient, since $|\F_3^\times|=2$. This includes primes ramified in
+$K$, even $5$. At split primes the unit module is regular when
+$q\equiv1\bmod3$ and zero otherwise. Consequently
+$U_q^{(A)}$ has dimension one over $\F_{81}$ for
+$q\in\mathcal P_K$ and vanishes at every other $q\ne3$.
+
+The prime $3$ is unramified in $K$ since $\Z_3^\times$ has no
+quotient of order five. At $v\mid3$ the residue units have order
+prime to three, and the logarithm identifies the principal units
+modulo cubes with $3\OO_v/9\OO_v$. Thus $U_3$ is regular in the
+split case and also in the inert case by the finite field normal
+basis theorem. Every ramified local character of order three has
+conductor exponent two at these places, since it kills $1+9\OO_v$
+and is nontrivial on $1+3\OO_v$. Fix identifications of the
+one-dimensional $A$-summands with $\F_{81}$. An inertia coordinate
+$t_q\in\F_{81}$ then specifies the map on $U_q$ whenever it can be
+nonzero. At each split prime of $K$ a further coordinate
+$u_q\in\F_{81}$ specifies the valuation part.
+
+Let $n$ be the product of the $q\in\mathcal P_K$ with $t_q\ne0$.
+The exact absolute discriminant is
+\begin{equation}\label{eq:fdisc}
+ D_B=f^{b_B}\left(n\,3^{w_K{\bf1}_{t_3\ne0}}\right)^{a_B}.
+\end{equation}
+To verify this, the four nontrivial characters of $H$ have the
+same conductor, so $D_K=f^4$. At $q\mid n$ each of five places
+has inertia of order three, since a nonzero equivariant map on
+the regular module is nonzero on every coordinate line. Of the
+$81$ characters of $A$, exactly $81-27$ are ramified there, each
+with conductor exponent one. This contributes $5(81-27)=270$
+to $\ord_q D_F$ by the relative conductor--discriminant formula.
+At $3$ with $t_3\ne0$ the inertia dimension $d$ over $\F_3$ is
+one at each split place and four at the unique inert place. In the
+latter case the unit group of this place maps onto $A$. The sum
+of residue degrees is five in both cases, hence
+\[
+   \ord_3 D_F=5\cdot 2(81-3^{4-d})=
+       \begin{cases}540&\text{split},\\800&\text{inert}.\end{cases}
+\]
+There is no other relative ramification. The tower contributes
+$D_K^{81}=f^{324}$. Finally, as permutation characters,
+\[
+  \C[G]\oplus{\bf1}^{\oplus5}
+       \simeq \C[G/A]\oplus\C[G/C_5]^{\oplus5}.
+\]
+Indeed a nonzero translation fixes no affine point, and an
+element outside $A$ fixes exactly one. Applying the Artin conductor
+formula for permutation representations gives $D_F=D_K D_L^5$,
+including at wild primes. In particular the two positive exponents
+of $3$ in $D_L$ are $108$ and $160$. This proves \eqref{eq:fdisc}.
+
+\subsection{The exact constraints over a fixed quintic field}\label{sec:fconstraint}
+
+Fix any finite set $S$ of rational primes containing $3$ and
+prescribe the local equivariant maps $\beta=(\beta_q)_{q\in S}$
+on $P_q$. Write $m$ for the part of $n$ outside $S$ and
+$s_K(S)$ for the number of primes in $S$ split in $K$.
+With $\OO_{K,S}$ formed by inverting all places over $S$, put
+\[
+ \mathcal T_S=\{x\in K^\times/(K^\times)^3:
+        \ord_v x=0\bmod3\ \text{for finite }v\nmid S\},
+ \quad V_S=\mathcal T_S^{(A)},\quad
+ h_S=|\operatorname{Cl}(\OO_{K,S})[3]|.
+\]
+The identity
+\begin{equation}\label{eq:fsize}
+                     |V_S|=81^{1+s_K(S)}h_S
+\end{equation}
+accounts for the class group in the leading constant.
+Indeed the $S$-ideal of $x$ is a cube, giving the exact sequence
+\[
+  0\longrightarrow \OO_{K,S}^\times/(\OO_{K,S}^\times)^3
+   \longrightarrow\mathcal T_S
+   \longrightarrow\operatorname{Cl}(\OO_{K,S})[3]
+   \longrightarrow0.
+\]
+The norm sum in $\Z[H]$ annihilates the class group since the
+extended norm ideal is principal. Thus both its $3$-torsion and
+its quotient by $3$ are entirely of type $A$ and have size $h_S$.
+The $S$-units have no $3$-torsion since $K$ is totally real.
+By the $S$-unit theorem their rank is
+$4+|S|+4s_K(S)$, and the invariant rank is $|S|$ by descent to
+$\Q$. Averaging over $H$ on the $3$-adic lattice commutes with
+reduction modulo three. Subtraction of these ranks proves
+\eqref{eq:fsize}.
+
+Let $\lambda_q:V_S\to\F_{81}$ at $q\mid m$ be localization into
+$U_q^{(A)}$, using the chosen coordinates. Valuations there are
+multiples of three, so a local cube removes them. Write
+$\beta(x)=\sum_{q\in S}\beta_q(x)$ for the sum of local values.
+A tuple $(\beta,(t_q)_{q\mid m})$, all $t_q\ne0$ for $q\mid m$,
+comes from a map unramified outside $S$ and $m$ precisely when
+\begin{equation}\label{eq:fconstraint}
+       \beta(x)+\sum_{q\mid m}t_q\lambda_q(x)=0
+                        \qquad(x\in V_S).
+\end{equation}
+There are then $h_S$ maps, including the zero map if applicable.
+
+For a proof, let $J$ be the idele class group modulo cubes,
+the archimedean factors and all unit factors outside $S$ and $m$.
+There is an exact sequence
+\[
+ \mathcal T_S\longrightarrow
+  \bigoplus_{q\in S}P_q\ \oplus\!\bigoplus_{q\mid m}U_q
+     \longrightarrow J
+     \longrightarrow \operatorname{Cl}(\OO_{K,S})/3
+     \longrightarrow0.
+\]
+The last map uses valuations away from $S$. An idele representing
+the trivial class there can be adjusted by a principal idele and
+a cube to have zero valuations away from $S$. A relation among
+the resulting local factors must come from a principal idele
+with valuations divisible by three away from $S$, exactly as in
+the first arrow. All groups after $\mathcal T_S$ are finite and
+the quotient defining $J$ is open by the local unit descriptions.
+Projection to the $A$-summand is exact. Linear extension of a
+functional over $\F_{81}$ gives \eqref{eq:fconstraint}, with
+$h_S$ choices on the remaining quotient.
+
+\subsection{Summation over the support}\label{sec:fsum}
+
+Write $\psi$ for any nontrivial additive character of $\F_{81}$.
+For a linear functional $\ell:V_S\to\F_{81}$ the average of
+$\psi(\ell(x))$ over $x\in V_S$ is the indicator of $\ell=0$.
+Summing over the nonzero marks at $q\mid m$, the exact number of
+maps with fixed $\beta,m$, including zero when applicable, is
+\begin{equation}\label{eq:ffourier}
+  \frac{1}{81^{1+s_K(S)}}\sum_{x\in V_S}\psi(\beta(x))
+        \prod_{q\mid m}
+        \begin{cases}
+           80&\lambda_q(x)=0,\\
+           -1&\lambda_q(x)\ne0.
+        \end{cases}
+\end{equation}
+In particular the coefficient of the trivial term no longer
+depends on $h_S$.
+
+For any nonnegative multiplicative $g$ supported on squarefree
+integers with $g(1)=1$ and $g(q)\le80$ at primes, one has
+for $Y\ge1$
+\begin{equation}\label{eq:fmean}
+ \sum_{m\le Y}g(m)\ll
+ \frac{Y}{\log(2Y)}\prod_{q\le Y}\left(1+\frac{g(q)}q\right).
+\end{equation}
+In fact $\sum_{m\le Y} g(m)\log m$ is at most
+$\sum_{l\le Y}g(l)\sum_{q\le Y/l}80\log q
+\ll Y\sum_{l\le Y}g(l)/l$ by Chebyshev.
+This bounds the part $m>\sqrt Y$ after division by
+$\tfrac12\log Y$ for $Y\ge2$. The smaller part is at most
+$\sqrt Y\sum_{l\le Y}g(l)/l$.
+For a Galois field $M/\Q$ of degree $d_M$ put
+$\sigma=1+1/\log(2Y)$. Then
+\begin{equation}\label{eq:fsplit}
+  \sum_{\substack{q\le Y\\q\ {\rm split\ completely\ in}\ M}}\frac1q
+      \le \frac{\log\zeta_M(\sigma)}{d_M}+O(1).
+\end{equation}
+The cost of replacing $q^{-1}$ by $q^{-\sigma}$ is bounded by
+$(\sigma-1)\sum_{q\le Y}(\log q)/q\ll1$, with an absolute constant.
+The split primes contribute at least $d_M q^{-\sigma}$ each to
+the logarithm of the Euler product.
+
+For $0\ne x\in V_S$ the conjugates of $x$ span a copy of $A$ because
+$\F_3[H]$ acts on $V_S$ through the field $\F_{81}$. Their span
+injects into $R^\times/(R^\times)^3$ by the norm, since $[R:K]=2$.
+Let $M_x$ be obtained from $R$ by adjoining cube roots of all these
+conjugates. Kummer theory gives a Galois extension of $\Q$ of
+degree $10\cdot3^4=810$. For $q\in\mathcal P_K\setminus S$,
+$\lambda_q(x)=0$ exactly when $q$ splits completely in $M_x$.
+Indeed the localization of $x$ lies entirely in $U_q^{(A)}$.
+Vanishing means it is a cube at every place over $q$, hence so
+are all conjugates, and the completions of $K$ and $R$ here are
+$\Q_q$. Thus the absolute value of the local factor in
+\eqref{eq:ffourier}, set to zero off the allowed primes, is
+bounded by
+\[
+        {\bf1}_{q\ {\rm split\ in}\ R}
+            +79\,{\bf1}_{q\ {\rm split\ in}\ M_x}.
+\]
+By \eqref{eq:fmean}--\eqref{eq:fsplit} and the simple poles of the
+two fixed Dedekind zeta functions, the sum of the absolute values
+over $m\le Y$ is
+\[
+ \ll_{K,S,x}Y(\log(2Y))^{1/10+79/810-1}
+             =Y(\log(2Y))^{-65/81}.
+\]
+Here $K,S$ are fixed and only finitely many $x$ occur.
+
+For $x=0$ the series for the product in \eqref{eq:ffourier} is
+\[
+    P_{K,S}(s)=\prod_{q\in\mathcal P_K\setminus S}(1+80q^{-s})
+         =\zeta_R(s)^8 H_{K,S}(s).
+\]
+The Euler factors of $H_{K,S}$ at split primes outside $S$ are
+$(1+80q^{-s})(1-q^{-s})^{80}$. At other unramified primes
+outside $S$ the residue degree is at least two. The product
+therefore converges locally uniformly for $\Re s>1/2$, with
+the finitely many exceptional factors included, and is positive
+at $1$. This proves the assertion about $C_K$. The series has
+nonnegative coefficients and is regular on $\Re s=1$ apart from
+its pole of order eight at $1$. Applying
+\link{https://doi.org/10.24033/asens.1023}{H.~Delange,
+Généralisation du théorème de Ikehara} (1954),
+Theorem~III, pp.~235--236, to $P_{K,S}(s)/s$, the Laplace
+transform of the partial sum at $e^t$, gives
+\begin{equation}\label{eq:fmain}
+ \sum_{\substack{m\le Y\ {\rm squarefree}\\q\mid m\Rightarrow
+                 q\in\mathcal P_K\setminus S}}80^{\omega(m)}
+     \sim \frac{C_K}{7!}\,
+       \prod_{q\in S\cap\mathcal P_K}(1+80/q)^{-1}
+           Y(\log Y)^7 .
+\end{equation}
+Here $\omega(m)$ counts distinct prime factors.
+
+For fixed $\beta$ put
+\[
+ d(\beta)=3^{w_K{\bf1}_{t_3\ne0}}
+          \prod_{\substack{q\in S\cap\mathcal P_K\\t_q\ne0}}q,
+ \qquad Y=X^{1/a_B}f^{-r_B}/d(\beta).
+\]
+Then $m\le Y$ by \eqref{eq:fdisc}. For marked fields with these
+data the asymptotic is the right side of \eqref{eq:fmain} divided
+by $81^{1+s_K(S)}$, by \eqref{eq:ffourier} and the error bound.
+Removing the zero map costs at most one. All $81$ values of each
+valuation coordinate are available. Summing the factor
+$1/d(\beta)$ over the inertia coordinates gives
+\[
+          (1+80\cdot3^{-w_K})
+                 \prod_{q\in S\cap\mathcal P_K}(1+80/q).
+\]
+Since $\log Y\sim(\log X)/a_B$ with the prescribed data fixed,
+division of the total by $80$ gives the first asymptotic in
+Theorem~\ref{thm:fcount}.
+
+\begin{corollary}[Local law with a uniform marking]\label{cor:flocal}
+For fixed $K$ and either discriminant ordering, choose uniformly
+one of the $80$ markings of each field. On any fixed finite set
+the available coordinates are independent in the limit. Valuation
+coordinates are uniform on $\F_{81}$. For $q\in\mathcal P_K$ put
+$z_q=q^{-1}$, and set $z_3=3^{-w_K}$. The inertia probabilities are
+\[
+   \Prob(t_q=0)=\frac1{1+80z_q},\qquad
+   \Prob(t_q=c)=\frac{z_q}{1+80z_q}\quad(c\in\F_{81}^\times).
+\]
+For unmarked fields one pushes this distribution forward to data
+invariant under common rescaling.
+\end{corollary}
+
+\subsection{Uniform control as the conductor grows}\label{sec:fglobal}
+
+We now prove the part of Theorem~\ref{thm:fcount} involving all
+$K$. For real $1<\sigma\le 1+1/\log 2$, the abelian field
+$R$ has degree ten and is contained in $\Q(\zeta_{3f})$.
+Its Dedekind zeta function factors into the Riemann zeta function
+and nine nonprincipal Dirichlet $L$-functions of conductors at
+most $3f$. Each of the latter is $\ll\log(3f)$ in absolute
+value, by summing up to its conductor and using the zero sum on
+each period followed by partial summation. In particular
+\[
+      \zeta_R(\sigma)\ll(\sigma-1)^{-1}(\log(3f))^9 .
+\]
+The Euler product defining $C_K$ before multiplication by
+$(s-1)^8$ is at most $\zeta_R(s)^8$ for real $s>1$.
+Hence $C_K\ll(\log(3f))^{72}$. There are at most $4^{\omega(f)}$
+cyclic quintic fields of conductor $f$. Indeed primitive Dirichlet
+characters of order five have at most four nontrivial choices
+locally at each prime dividing $f$, including $5$ since the
+$5$-part of $(\Z/5^e\Z)^\times$ is cyclic. As
+$4^{\omega(f)}\ll_\eps f^\eps$ and $r_B>1$, the series of
+weights converges.
+
+For a uniform upper bound take $Y_0=X^{1/a_B}f^{-r_B}$, dropping
+the cost of ramification at $3$. There are no fields if $Y_0<1$.
+For each $n\le Y_0$ allowed by \eqref{eq:fdisc}, specifying all
+unit maps gives at most $81\cdot80^{\omega(n)}$ choices. Two
+extensions of the same maps differ by an everywhere unramified
+character, of which there are $|\operatorname{Cl}(K)[3]|$ by the
+norm argument above. Thus \eqref{eq:fmean}--\eqref{eq:fsplit} for
+$R$, using $\sigma=1+1/\log(2Y_0)$, give
+\begin{align}
+ N_B(K,X)
+ &\ll |\operatorname{Cl}(K)[3]|
+      \frac{Y_0}{\log(2Y_0)}\zeta_R(\sigma)^8 \nonumber\\
+ &\ll |\operatorname{Cl}(K)[3]|\,Y_0
+        (\log(2Y_0))^7(\log(3f))^{72}.
+ \label{eq:funiform}
+\end{align}
+The constants in this estimate are absolute. No uniform
+Tauberian remainder or uniform distribution of splitting primes
+has been used.
+
+\paragraph{The external torsion input.}
+We use the class group part of the Alp\"oge--Anonymous--Claude
+formal theorem
+\link{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/ClassGroupsAndFields.lean}{\texttt{ClassGroupsAndFields.Statement}}
+(December 2026), specifically the conjunct
+\texttt{ClassGroupTorsionWith} of \texttt{AllCountsWith} in
+\texttt{countsSixExponentials}.
+The linked statement file gives the definitions. For the proof
+and comparison with that statement see A.~V.~Sutherland's
+\link{https://math.mit.edu/~drew/alpoge-anon-claude/projects/11-abc-roth-subspace-class-groups/index.html}{verification
+report for project~11}, entry \texttt{ClassGroupsAndFieldsProved}
+(16 December 2026). The formal check concerns the cited input.
+The counting argument here is a separate deduction.
+For integers $g\ge5$ the statement applies with torsion exponent
+$p=3\le g$ and $[K:\Q]=5\le g$, giving
+\[
+        |\operatorname{Cl}(K)[3]|
+          \le C(g)D_K^{1/(g+1)}=C(g)f^{4/(g+1)} .
+\]
+In particular an arbitrarily small positive exponent of $f$ is
+available by choosing $g$ first, independently of $K$ and $X$.
+
+Use $4/(g+1)<\eps/3$ and absorb $4^{\omega(f)}$ and
+$(\log(3f))^{72}$ into the remaining $f^{2\eps/3}$ up to a
+constant. Since $\log(2Y_0)\ll\log X$ for $X\ge2$, summing
+\eqref{eq:funiform} gives
+\[
+ \frac{1}{T_B(X)}\sum_{f(K)>Z} N_B(K,X)
+       \ll_\eps\sum_{f>Z} f^{-r_B+\eps}
+       \ll_\eps Z^{1-r_B+\eps}.
+\]
+This is \eqref{eq:ftail}. Truncate to $f\le Z$, apply the fixed
+field limit to this finite sum and then let $Z\to\infty$.
+The same truncation controls the sum of the absolute differences
+of the normalized probabilities, proving total variation
+convergence. In particular any bounded statistic with a limit of
+its mean on every fixed-$K$ family has a limiting mean on the
+full family, obtained by averaging those limits with the weights
+in \eqref{eq:fweights}. No rate of convergence in the individual
+families is needed.

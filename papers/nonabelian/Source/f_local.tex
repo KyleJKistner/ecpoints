@@ -1,0 +1,102 @@
+\section{The coupled local conditions}\label{sec:layers}
+Fix a nonzero functional $a:A\to\Fp$. Its conjugates
+$a_i$ indexed cyclically by $\Delta$ are pairwise nonproportional,
+since $\ell>p$ and the orbit spans the nontrivial simple dual.
+Use the permutation module $D=\Fp^\Delta$, with its coordinate
+dot product. The map $v\mapsto (a_i(v))_i$ embeds $A$ in $D$.
+Write $\zeta=\zeta_p$, $\OO=\Zp[\zeta]$, $\pi=\zeta-\zeta^{-1}$,
+and $*$ for conjugation. Use the integral cyclotomic twist over
+$K$ of $E\otimes_{\Z}\Z[\zeta]$ by $\zeta^{-a\kappa}$, and
+let $Y_\kappa$ be its restriction of scalars to $\Q$. Its Tate
+lattice $\mathcal T_\kappa$ is the induced representation.
+In $\ell$ copies of $T_p E\otimes\OO$ the action is by the
+permutation of $\Delta$, the common elliptic action and the diagonal
+multipliers $\zeta^{-a_i(\kappa(g))}$ after permutation, indexing
+$a_i$ so the embedding is equivariant. This is a representation by
+the crossed identity and is induced by inspection over $G_K$.
+It preserves the sum of the Weil forms with conjugation on the
+second coefficient. Reduction modulo $\pi$ gives $V\otimes D$.
+
+Write $X_\kappa=\Sel_{p^\infty}(Y_\kappa/\Q)^\vee$.
+Its number of $\OO$-generators is the dimension of the residual
+Selmer group $\mathcal S\subset H^1(\Q,V\otimes D)$ with the
+$\pi$-Kummer conditions. More generally the finite Selmer group
+at $\pi^j$ equals the $\pi^j$-torsion in the infinite one under
+division by $\pi^j$ on coefficients. Indeed both local conditions
+are pulled back from the kernel of the map to $H^1$ of the abelian
+variety. The global divisible coefficients have zero invariants,
+since the residual module has none even on $G_K$.
+
+The residual local conditions are self-annihilating. Here are
+the integral details, also used for the higher calculation.
+For the Tate lattice at a finite place $v$, the completion of local
+points inside $H^1(\Q_v,\mathcal T_\kappa)$ contains all torsion
+and has torsion-free quotient by the Kummer sequence. The local
+invariants of the lattice are zero. Hence reduction of the
+completed group modulo $\pi^j$ gives precisely the finite Kummer
+image, and the residual dimension is
+$\dim H^0(\Q_v,V\otimes D)+\ell\ind_{v=p}$ by local analytic
+dimension. This is half the local cohomology dimension. Integral
+positive cups vanish by restriction to a finite splitting field,
+where each coordinate comes from points on $E$. Use local
+duality there and injectivity of restriction on the scalar
+$H^2(\Q_v,\OO(1))$ by corestriction and torsion-freeness.
+This also proves vanishing for the coordinate cup projected to
+$\Hom(A,\Fp)(1)$ in characteristic $p$, as used below. Indeed
+first restrict to the field killing $\Delta$, of degree prime to
+$p$, and there use the integral calculation on each coordinate
+before reduction. At real places the terms vanish since $p$ is odd.
+
+At $q\mid n$ index the coordinates by the primes above $q$ and let
+$I=I(t)=\{i:a_i(t)\ne0\}$, using a local trivialization of the
+Tate twist of $t$. Write $U_q$ for the unramified subspace in
+$H^1(\Q_q,V)$, of dimension $w_q$. The coordinates off $I$ use $U_q$.
+On $I$ they use transverse subspaces of the same dimension.
+Indeed for a ramified component with lattice $T'$ the inertia
+invariants of $T'[1/p]/T'$ are exactly the $\pi$-torsion.
+The local infinite Kummer image is zero. The residual connecting
+classes for lifts $z$ of residual fixed vectors are $\dd z/\pi$.
+Their inertia restrictions are nonzero scalar multiples of the
+corresponding vectors, with the same scalar for the component.
+At width one the transverse line is unique by isotropy in a split
+symmetric plane in odd characteristic. Thus it is the same in
+all active components under the split identification. At width
+two no such uniqueness is required. Silent primes have acyclic
+residual local cochains by duality and Euler characteristic.
+At good unramified primes the condition is unramified.
+
+\subsection{A loss on every proper system of coordinates}
+Fix an integer $g\ge1$. Write $D^g=D\otimes\Fp^g$. For a
+$\Delta$-stable subspace $J\subset D^g$ use the inverse images
+of the $g$ copies of the local conditions on $V\otimes J$.
+The inclusion is split by semisimplicity. In particular the Selmer
+space is precisely the intersection in cohomology.
+For a newly exposed $q$ define
+\[
+  \delta_q(J)=\dim L_q(J)-w_q\dim J,\quad
+  J_I=J\cap(\Fp^I\otimes\Fp^g)
+\]
+with $L_q(J)$ the new local condition and $\Fp^I$ supported on $I$.
+Mapping to inertia first bounds the image by $w_q\dim J_I$ and
+the kernel by $w_q\dim J_{I^c}$. Thus
+\[
+  \delta_q(J)\le w_q(\dim J_I+\dim J_{I^c}-\dim J)\le0.
+\]
+Equality in the first inequality holds at width one by the common
+transverse line. Equality in the second for positive width means
+stability under projection onto the coordinates in $I$.
+
+The sets $I(t)$ separate any two indices, since the functionals
+are nonproportional. Hence their projections generate all diagonal
+projections, by intersecting subsets and complements. Invariance
+under all of these forces $J$ to split over the individual
+coordinates, and the transitive permutation forces the same
+multiplicity subspace at each coordinate. We conclude that
+\[
+ J\ne D\otimes B_0\ \text{for every }B_0\subset\Fp^g
+ \quad\Longrightarrow\quad
+ \delta_q(J)\le-1\ \text{at some width-one mark orbit}.
+\]
+The property is invariant under changing the chart since $J$
+is $\Delta$-stable. Each such orbit occurs a positive multiple of
+$T$ times with probability tending to one.

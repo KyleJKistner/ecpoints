@@ -1,0 +1,127 @@
+\input{exploration/preamble}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{accent}\bfseries RESEARCH DRAFT\hfill 20 DECEMBER 2026}
+\vspace{12pt}
+
+{\sffamily\bfseries\LARGE\color{ink} Leading terms after the rank conjecture\par}
+\vspace{6pt}
+{\sffamily\large\color{muted} A square class in the cyclotomic main conjecture, tame heights\\
+and the Tate--Shafarevich group in two cyclic directions\par}
+\vspace{8pt}
+{\color{accent}\hrule height 1.1pt}
+\vspace{10pt}
+
+The unresolved target is already present at rank two. For a
+rational elliptic curve $E$ of rank two, can one prove
+\[
+ \frac{L''(E,1)}{2\Omega_E\operatorname{Reg}(E/\Q)}
+                  \in\Q^\times\ ?
+\]
+Given the algebraic rank, the rank conjecture gives nonvanishing. Rationality and the exact
+value of this quotient remain open in this work.
+
+\paragraph{What the arguments give.}
+For suitable good ordinary odd primes we compare two restrictions
+of one main conjecture to calculate a square class in a question
+of Mazur and Rubin. With one rank-zero twist as input, the
+remaining unit for positive sign is a norm. Transferring the
+comparison to finite extensions gives an exact leading congruence
+at $3$ in a family of elementary abelian extensions. The proof
+works even if the ordinary $p$-adic height determinant vanishes.
+
+A separate integral calculation gives all elementary divisors of
+the dual Selmer group over two cyclic extensions with a nonsingular
+pencil of first derivatives. For example, over the cubic fields of
+conductors $7$ and $37$ and the other two cubic subfields of
+their compositum, the curve of conductor $563$ studied below has
+trivial $3$-primary Tate--Shafarevich group. Over the compositum
+the group at $3$ is $(\Z/3)^4$. We compute the corresponding
+complex leading-term ratio by exact modular symbols. At higher
+depth we find an example with $3$-primary group of order $3^{92}$
+and exponent $243$, still trivial in every cyclic subfield.
+For this curve, at every fixed depth $n$, the two-direction
+formula holds on a relative proportion $16/81$ of the eligible
+prime pairs at $p=3$.
+
+\paragraph{A consequence for complex twists.}
+Assuming the rank and finiteness claims and a recent $\mu$-vanishing
+claim, we obtain a law for pairs of auxiliary primes. Of the $p+1$
+degree-$p$ subfields, count those whose primitive twist norm has
+$p$-valuation larger than the analytic rank $r$. In an iterated
+limit the count has the law of the number of fixed points of a
+uniform permutation of $r$ letters.
+
+\paragraph{Status and priority.}
+These are proposed proofs, subject to specialist verification.
+The cyclic distribution and polygon arguments for $p\ge5$
+have priority in B.~Shaibat's December 17 preprint [Sh].
+We include them to cover $3$ and to track the analytic
+normalizations. The two-variable elementary divisor calculation
+starts in Section \ref{sec:bicycle}. The direct comparison with
+tame heights in Section \ref{sec:direct} eliminates an auxiliary
+finiteness hypothesis. No absolute complex leading-term formula
+is claimed.
+
+\vfill
+{\small\color{muted}\sffamily Prepared with OpenAI Codex. The accompanying source contains the
+exact Python checks for the examples. Numerical checks concern the
+stated finite calculations only.\par}
+\clearpage
+\tableofcontents
+
+\subsection*{Which hypotheses enter where}
+The December 19
+\href{https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}
+{rank preprint} and the separate
+\href{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}
+{finiteness preprint} are treated as hypotheses where relevant.
+The former identifies the analytic Taylor order at the base in
+Sections \ref{sec:relative} and \ref{sec:law}. The latter would supply all finiteness
+conditions used here. The main calculations do not require these
+preprints. The square-class input (O1) follows from a different
+low-corank claim [Low] or can be verified on one twist, as in
+Section \ref{sec:example}. Appendix \ref{sec:period-rank} is
+independent of the preceding proofs and assumes a separate
+period statement (PO).
+
+\subsection*{Reading the comparisons}
+The key point of Section \ref{sec:orientation} is to compare two
+values of the \emph{same} unit at the augmentation. The
+anticyclotomic restriction supplies two squares and a local
+factor. The cyclotomic restriction then supplies the desired
+square class. In Section \ref{sec:horizontal} we use the same
+principle with a finite Galois group in place of one variable.
+An orientation fixes only a square class. At exponent three
+that is enough to fix a positive-degree leading term exactly.
+
+For the group structure, Sections \ref{sec:dist} and
+\ref{sec:bicycle} may be read separately, using the finite
+Selmer presentation in Lemma \ref{lem:free-horizontal}.
+The later analytic applications use the unit comparison of
+Lemma \ref{lem:unit-horizontal}. The signed density also uses
+the orientation. The relative comparison cancels the unknown
+leading coefficient over $\Q$. Section \ref{sec:law} uses the rank
+equality to predict a distribution of central twist values.
+\clearpage
+\input{exploration/orientation}
+\clearpage
+\input{exploration/horizontal}
+\clearpage
+\input{exploration/example}
+\clearpage
+\input{exploration/distribution}
+\clearpage
+\input{exploration/bicyclic}
+\clearpage
+\input{exploration/polygon}
+\clearpage
+\input{exploration/bias}
+\clearpage
+\input{exploration/relative}
+\clearpage
+\input{exploration/law}
+\appendix
+\clearpage
+\input{exploration/period}
+\end{document}

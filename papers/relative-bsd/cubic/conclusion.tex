@@ -1,0 +1,109 @@
+\section{What suffices for the rank equality}\label{sec:conclusion}
+
+The following implication separates the estimates used at the end of
+the argument from the proposed constructions of their inputs. We use
+the rational rank theorem of III and the multiplier and extraction
+results of I and III invoked in Lemma~\ref{lem:cubic-split-descent}.
+
+\begin{theorem}[Conditional comparison]\label{thm:conditional}
+Let $E/\mathbb Q$ be an elliptic curve, $K/\mathbb Q$ cyclic cubic and
+$\chi$ a nontrivial character of its Galois group. Put
+$m_0=\operatorname{rank}E(K)$ and $r=\operatorname{ord}_{s=1}L(E/K,s)$.
+Use primitive local factors. Assume the following three statements.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.35em,itemsep=5pt]
+\item The estimate in Lemma~\ref{lem:short} holds for the indicated
+rotations, with $B_{p,k}=3\mathbf1_{\sigma_p^k=1}$, uniformly in the
+interval separation and clipping radii. The scalar rectangle estimate
+I, (11.8), holds over $\mathbb Q$. Both allow omission of one further
+prime outside a fixed finite exceptional set.
+
+\item If $r>0$, the data of Lemma~\ref{lem:cubic-split-descent} exist
+on $r$ axes in a common system. More precisely, the rational linear
+translations $A_i$ with Euclidean values $\mu_i$ satisfy hypothesis~1
+of III, \S15.1. This includes transfer of the entire finite multiplier
+diagram before taking cuts, trivial budgets at the tested place and
+joint semistability of slope $-\min_Z Q(Z,\mu)$ for mixed forms with
+positive definite marker block, including repeated axes.
+
+On each axis take a good prime $p_i$, a rational $W_i>0$ and a rate
+$R_i$ sufficiently large in terms of $E$ as in that criterion. Require
+$\operatorname{Gram}(\mu_i)\succeq200r\,\operatorname{diag}(R_i)$.
+For $\epsilon=10^{-300}$ there is a positive-rank subbundle of
+$\mathcal L[W_i(Z-A_i)^2]$ of slope at least $-\epsilon R_i W_i$
+with relative gap at most $\epsilon$ to the origin packet of thickness
+$\epsilon W_i$ through duration $R_i W_i$ at $p_i$.
+
+For each sufficiently large integer $n$ on that axis there is
+$0<\rho<10^{-4}$ such that for every sufficiently large prime $q$
+split in $K$, both coordinate pencils satisfy III, (14.1), through
+duration $\rho\log q$. For \emph{any} admissible pair at widths
+$n,qn$, even chosen after $q$, the reduced product has relative gap
+at most $0.02$ to the kernel of shortening by
+$(U_0H_1^q-U_1H_0^q)^{0.03nD^2}$ at internal level $D^2$.
+At width $b$ admissibility in $\mathcal L[b(Z-A_i)^2]$ means rank fraction at least
+$10^{-41}$, slope at least $-10^{-40}R_i b$ and gap at most $10^{-27}$
+to the origin packet of thickness $10^{-8}b$ through duration
+$10^{-13}R_i b$ at $p_i$.
+
+\item If $m_0>0$, use the laws of Lemma~\ref{lem:upper-rails} on
+absolute frequency progressions, fixed before the shifts and cuts
+of Section~\ref{sec:cubic-upper}. For every fixed positive integer
+$\lambda$ and all sufficiently large $L$, take the layouts there
+with a trace-zero prime $P$ outside the exceptions, $\log P>20L$.
+For every layout there are real column sums $W_j$ (local notation)
+satisfying simultaneously
+\[
+ \sum_{j=1}^N W_j\ge 2m_0e^{-m_0/\lambda}-o(1),\qquad
+ NW_j\le2h_j\big(m_0 A_\lambda+\mathcal Q+o(1)\big).
+\]
+These are \eqref{eq:upper-row} and Lemma~\ref{lem:upper-column}
+with errors tending to zero uniformly in the layout and column.
+Here $\mathcal Q$ is the measurable prime sum defined there using
+these laws, $h_j=(j+2)/N$ and $A_\lambda=\lambda(e^{2/\lambda}-1)/2$.
+\end{enumerate}
+Then \textup{(B)} gives $m_0\ge r$, while \textup{(A)} and
+\textup{(C)} give $m_0\le r$. Together they imply
+\[
+ \operatorname{rank}E(K)-\operatorname{rank}E(\mathbb Q)
+   =2\operatorname{ord}_{s=1}L(E,\chi,s).
+\]
+\end{theorem}
+
+\begin{proof}
+For $r>0$ apply Lemma~\ref{lem:cubic-split-descent} with $a=r$.
+It produces $r$ independent points over $K$. For $r=0$ the lower
+bound is immediate.
+
+For the upper bound suppose $m_0>0$. Since $2\sum_j h_j=N+5$,
+eliminating the $W_j$ in each layout gives
+\[
+ \mathcal Q\ge\frac{2N}{N+5}m_0e^{-m_0/\lambda}
+                       -m_0 A_\lambda-o(1).
+\]
+Only $\mathcal Q$ has to be measurable in the layout. No selection
+of the witnesses $W_j$ enters the average. By (A), the proof of
+Proposition~\ref{prop:analytic} gives its rectangle estimates and
+Corollary~\ref{cor:long} follows. The averaging calculation in the proof
+of Proposition~\ref{prop:cubic-upper} now uses just these estimates
+and the fixed laws in (C). Averaging the cuts before the origin bits
+gives $\mathbb E\mathcal Q=r+o(1)$. Let $L\to\infty$ and then
+$\lambda\to\infty$. Since $N\to\infty$ in the first limit and
+$A_\lambda\to1$ in the second, $r\ge2m_0-m_0=m_0$.
+This also holds if $m_0=0$. Finally subtract
+$\operatorname{rank}E(\mathbb Q)=\operatorname{ord}_{s=1}L(E,s)$
+from $m_0=r$ and use Artin factorization and conjugation.
+\end{proof}
+
+\subsection*{What remains to verify}
+Section~\ref{sec:color} proposes a common strong extension retaining
+the three projections through the marker construction. For (A) the
+critical checks are the crossing law and the incremental degree
+inequality. For (B) the masks, determinant variation and translated
+packets must coexist in the same system at all widths. The comparison
+at the second prime must be uniform over admissible pairs.
+
+For (C) one must verify that the projected returns preserve the
+variational comparison for every competitor and that active and
+passive tests share one center in \eqref{eq:upper-interp}. The
+prime weights alone do not establish this simultaneous assertion.
+These extensions of I and III remain to be independently verified.

@@ -1,0 +1,231 @@
+\subsection{Exact growth of the primary groups}
+\label{subsec:anti-growth}
+\providecommand{\Sha}{\mathop{\mathrm{III}}}
+
+For an elliptic curve $A$ over a number field $k$ put
+\[
+ r_\ell(A/k)=\operatorname{corank}_{\mathbb Z_\ell}\Sel_{\ell^\infty}(A/k),
+ \quad a_\ell(A/k)=\dim_{\mathbb F_\ell}\Sel_\ell(A/k),
+ \quad \Sha_\ell(A/k)=\Sha(A/k)[\ell^\infty].
+\]
+We abbreviate $r_\ell(A/\mathbb Q)$ to $r_\ell(A)$.
+The next calculation determines the whole primary group, including
+the change in orders of old elementary divisors. We state it over
+a general base to permit iteration at a single prime.
+
+\begin{lemma}\label{lem:growth-step}
+Let $B=k$ or let $B/k$ be quadratic, and let $M/B$ be cyclic of
+degree $h=\ell^n$. In the quadratic case assume $M/k$ is dihedral
+with the indicated rotation subgroup. Set $R=M$ if $B=k$ and
+$R=M^{\langle\tau\rangle}$ for a reflection $\tau$ otherwise.
+Suppose the elliptic curve $A/k$ satisfies the hypotheses of
+Lemma~\ref{lem:aug} over $B$, including $A(M)[\ell]=0$ and
+$\mathcal S_T(B;A)=0$. Take $T_B$ and $U_{*,B}$ to consist of all places over
+disjoint finite sets $T,U_*$ of primes of $k$ split completely in
+$B$, with $s=|T|$. Each place over $v\in U_*$ has full
+decomposition group and ramification index $\ell^{b_v}$,
+$1\le b_v<n$, and Frobenius at $v$ acts trivially on $A[h]$. Set
+\[
+           P_*=\bigoplus_{v\in U_*}\mathbb Z/\ell^{b_v}\mathbb Z .
+\]
+Write $Z=\Sha_\ell(A/k)$ and $Y=\Sha_\ell(A/R)$.
+Then restriction is injective and
+\begin{equation}\label{eq:old-image}
+     \operatorname{res} Z=hY,\qquad
+     Y/hY\simeq(\mathbb Z/h\mathbb Z)^{s-r_\ell(A/k)}\oplus P_*^{\oplus 2}.
+\end{equation}
+If $Z$ has divisible corank $u$ and finite elementary divisors
+$\ell^{b_i}$, $1\le i\le b$, then
+\begin{equation}\label{eq:growth-full}
+ Y\simeq(\mathbb Q_\ell/\mathbb Z_\ell)^u
+ \oplus(\mathbb Z/h\mathbb Z)^{s-a_\ell(A/k)}
+ \oplus\bigoplus_{i=1}^b \mathbb Z/\ell^{n+b_i}\mathbb Z
+ \oplus P_*^{\oplus 2}.
+\end{equation}
+At degree $\ell^j$, replace $n$ by $j$, $h$ by $\ell^j$ and
+$P_*$ by $\ell^{n-j}P_*$. For $0\le i\le j\le n$, restriction
+from degree $\ell^i$ to degree $\ell^j$ is injective with image
+$\ell^{j-i}$ times the latter primary group.
+In the quadratic case the lemma applies equally to the twist of
+$A$ by $B/k$. Neither sign of the original Selmer group over $B$
+is required to vanish.
+\end{lemma}
+
+\begin{proof}
+Let $J=T\cup U_*$. Put $d_v=n$ on $T$,
+$d_v=b_v$ on $U_*$ and $d_v=0$ elsewhere. Write
+\[
+ Y_J(A)=\{c\in H^1(k,A)[\ell^\infty]:
+                      \ell^{d_v}c_v=0\ \text{for every place }v\}.
+\]
+Restriction identifies $Y_J(A)$ with $Y$. To prove this, first
+use Lemma~\ref{lem:aug} to descend any locally trivial
+$\ell$-primary class over $M$ uniquely to a Weil--Ch\^atelet class over $B$.
+If $B/k$ is quadratic, take $\tau$-invariants.
+Restriction and corestriction for $M/R$ and $B/k$ identify
+$\ell$-primary groups with invariants. The same holds for local
+groups, taking the sum over places.
+The support assertion in Lemma~\ref{lem:aug} accounts for places
+outside $J$. At $v\in J$ each completion of $B$ is $k_v$.
+The local norm reduces to the finite-field norm followed by
+multiplication by the inertia order $\ell^{d_v}$. The finite-field
+norm is surjective by Lang's theorem and cyclic cohomology.
+The local norm image contains the formal group since multiplication
+by $h$ is invertible on it. It is therefore exactly
+$\ell^{d_v}A(k_v)$. By local Tate duality the restriction kernel
+there is $H^1(k_v,A)[\ell^{d_v}]$, proving the identification.
+
+For any positive integer $a$ and subset $I\subseteq J$ write
+\[
+ P_{\ell^a}(I)=\bigoplus_{v\in I} H^1(k_v,A)[\ell^a],
+ \qquad
+ U_{\ell^a}(I)=\bigoplus_{v\in I} A(k_v)/\ell^a A(k_v).
+\]
+These groups are Pontryagin dual. For $1\le j\le n$ each summand
+of $U_{\ell^j}(J)$ is free over $\mathbb Z/\ell^j\mathbb Z$,
+of rank one on $T$ and rank two on $U_*$. Indeed the local
+Kummer image identifies with the unramified subgroup
+$A[\ell^j]/(\operatorname{Fr}_v-1)A[\ell^j]$, and the specified
+Frobenius has a unit off the diagonal on $T$ and acts as the
+identity on $U_*$.
+
+Write $M_a=\Sel_{\ell^a}(A/k)$ and $M_0=0$.
+For $1\le j\le n$ the localization $M_j\to U_{\ell^j}(T)$ is
+injective. First, a class in the kernel for $j=1$ restricts over $B$
+to a class of $\mathcal S_T(B;A)$ by its zero localization above
+$T$. The latter group vanishes by hypothesis,
+and restriction is injective since $\ell\nmid[B:k]$. For general $j$, the
+absence of rational $\ell$-torsion identifies $M_j$ with
+$\operatorname{Sel}_{\ell^\infty}(A/k)[\ell^j]$ by the
+Kummer sequence. Its subgroup killed by $\ell$ is $M_1$.
+On the local Kummer quotients the corresponding inclusion of
+coefficients induces multiplication by $\ell^{j-1}$ from
+$U_\ell(T)$ to $U_{\ell^j}(T)$, which is injective by freeness at
+level $h$. This proves the assertion by testing on elements
+of order $\ell$.
+
+Poitou--Tate duality for the ordinary Selmer structure and the
+one relaxed at $J$ gives exactness at the middle term of
+\[
+ \Sel_{\ell^a}^{\,J}(A/k)
+ \longrightarrow P_{\ell^a}(J)
+ \longrightarrow M_a^\vee .
+\]
+The superscript $J$ permits arbitrary local classes at these primes.
+The last map is dual to localization of the ordinary Selmer group
+in $U_{\ell^a}(J)$ by self-duality of the Kummer conditions
+(Mazur--Rubin, \emph{Kolyvagin systems}, Theorem~2.3.4).
+The Kummer sequence identifies the image of the first arrow with
+the localizations of Weil--Ch\^atelet classes killed by $\ell^a$
+and trivial away from $J$. Its intersection with
+\[
+     \bigoplus_{v\in J}H^1(k_v,A)[\ell^{\min(a,d_v)}]
+\]
+is the localization of $Y_J(A)[\ell^a]$. By compatibility of local
+pairings this intersection is the annihilator of the projection of
+$M_a$ to $\bigoplus_{v\in J}A(k_v)/\ell^{\min(a,d_v)}A(k_v)$.
+Put $j=\min(a,n)$. This projection factors through $M_j$,
+since all local exponents are at most $j$. On the $T$-coordinates
+alone the map from $M_j$ is injective. Thus the additional
+coordinates at $U_*$ do not change the order of the projected
+image. The map $M_a\to M_j$ is multiplication by $\ell^{a-j}$
+in the infinite Selmer group, so this order is $|M_a|/|M_{a-j}|$.
+
+Write $Z=\Sha_\ell(A/k)$ and $r=\operatorname{rank} A(k)$.
+Kummer theory gives $|M_a|=\ell^{ar}|Z[\ell^a]|$. The local
+group in the last display has order
+$\ell^{js}|P_*[\ell^a]|^2$, so
+\begin{equation}\label{eq:growth-sizes}
+ \begin{aligned}
+ |Y_J(A)[\ell^a]|
+ &= |Z[\ell^a]|\,\ell^{js}|P_*[\ell^a]|^2\frac{|M_{a-j}|}{|M_a|}\\
+ &= \ell^{j(s-r)} |Z[\ell^{a-j}]|\,|P_*[\ell^a]|^2 .
+ \end{aligned}
+\end{equation}
+For $a=n+t$, $t\ge1$, division by the formula at $a=n$ gives
+$|(hY_J(A))[\ell^t]|=|Z[\ell^t]|$. Since $hY_J(A)\subseteq Z$,
+these groups agree at every level and hence $hY_J(A)=Z$.
+
+Both $Z$ and $Y_J(A)$ are cofinitely generated over $\mathbb Z_\ell$.
+For $Y_J(A)$ this follows also from its finite quotient by $Z$.
+The group on the right of \eqref{eq:growth-full} has precisely the
+orders in \eqref{eq:growth-sizes}. Indeed
+$a_\ell(A/k)=r+u+b$ by Kummer theory, and
+$\min(a,n+b_i)=j+\min(a-j,b_i)$. These orders determine the
+isomorphism type. The successive differences of their base-$\ell$
+logarithms count the divisible summands plus the finite cyclic
+summands of order at least $\ell^a$. This proves
+\eqref{eq:growth-full}, and passage to the quotient by $hY$
+gives \eqref{eq:old-image} since $r_\ell(A/k)=r+u$.
+
+At degree $\ell^j$ the image of inertia at $v\in J$ has order
+$\ell^{d_v(j)}$ with $d_v(j)=\max(0,d_v-(n-j))$.
+Any $v\in J$ with $d_v(j)=0$ is unramified at that level.
+The remaining hypotheses persist on restriction, so the calculation
+applies with $P_*$ replaced by $\ell^{n-j}P_*$. Via descent the
+restriction maps identify the primary groups at these levels with
+nested groups $Y_j\subset H^1(k,A)[\ell^\infty]$ defined by the
+exponents $d_v(j)$, including $Y_0=Z$. For $i\le j$ the local
+bounds give $\ell^{j-i}Y_j\subseteq Y_i$. For every $a\ge1$
+the order of the subgroup killed by $\ell^a$ on the left is
+\[
+ \frac{|Y_j[\ell^{a+j-i}]|}{|Y_j[\ell^{j-i}]|}
+      = |Y_i[\ell^a]|
+\]
+by \eqref{eq:growth-sizes}, using
+$d_v(i)=\max(0,d_v(j)-(j-i))$. Equality follows.
+\end{proof}
+
+\begin{proposition}\label{prop:anti-growth}
+Write $F=\mathbb Q(\sqrt\eta)$ and take $T,U_*$ and $W$ as in
+Lemmas~\ref{lem:anti-critical} and~\ref{lem:anti-global}
+with $K_0=K$. Require that every $v\in U_*$ split completely
+in $KF$ and act trivially by Frobenius on $E[h]$.
+Put $s=|T|$, define $P_*$ as above and take
+$R=W^{\langle\tau\rangle}$ for a reflection $\tau$.
+For every $d\in D$,
+\begin{align}
+ \Sha_\ell(E^d/R)\big/\operatorname{res}\Sha_\ell(E^d/\mathbb Q)
+     &\simeq (\mathbb Z/h\mathbb Z)^{s-r_\ell(E^d)}
+                  \oplus P_*^{\oplus 2},\label{eq:growth-old}\\
+ \Sha_\ell(E^{d\eta}/R)
+     &\simeq (\mathbb Z/h\mathbb Z)^s
+                  \oplus P_*^{\oplus 2}.\label{eq:growth-eta}
+\end{align}
+Restriction on the old $\ell$-primary groups is injective.
+Formula~\eqref{eq:growth-full} gives the entire group in the first
+line with $a_\ell(E^d/\mathbb Q)=s_d$. Over the composita we have
+\begin{align*}
+ \Sha_\ell(E/KR)\big/\operatorname{res}\Sha_\ell(E/K)
+  &\simeq (\mathbb Z/h\mathbb Z)^{s|D|-\sum_{d\in D} r_\ell(E^d)}\oplus P_*^{\oplus 2|D|},\\
+ \Sha_\ell(E/KW)\big/\operatorname{res}\Sha_\ell(E/K)
+  &\simeq (\mathbb Z/h\mathbb Z)^{2s|D|-\sum_{d\in D} r_\ell(E^d)}\oplus P_*^{\oplus 4|D|} .
+\end{align*}
+All formulas hold at each intermediate dihedral level of degree
+$2\ell^j$ with $1\le j\le n$, replacing $h$ by $\ell^j$ and
+$P_*$ by $\ell^{n-j}P_*$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:growth-step} to $E^d$ and $E^{d\eta}$ with
+$k=\mathbb Q$, $B=F$ and $M=W$. Both curves agree over $F$.
+Their $\ell$-torsion over $W$ vanishes, since the residual image
+over the solvable field $KW$ contains the perfect group
+$\operatorname{SL}_2(\mathbb F_\ell)$. Auxiliary ramification
+is silent for every twist since the auxiliary primes split in $K$.
+The ordinary Selmer groups over $\mathbb Q$ are the two signs
+over $F$, of dimensions $s_d$ and zero respectively. This gives
+\eqref{eq:growth-old} and \eqref{eq:growth-eta}.
+
+Finally $K\cap W=\mathbb Q$, since $F$ is the maximal abelian
+subfield of $W$. The character decompositions for $KR/R$ and
+$KW/R$ are integral at $\ell$ since both degrees are powers of two.
+By restriction and twisting, the corresponding parts of $\Sha_\ell$
+are exactly the groups over $R$ for the twists indexed by $D$ and
+$D\cup\eta D$, respectively. Restriction from $K$ is componentwise
+restriction on the $D$-parts. This gives the two formulas.
+All the hypotheses persist on descending to any nontrivial
+dihedral level, including the prescribed Frobenius modulo $\ell^j$.
+\end{proof}
+
+

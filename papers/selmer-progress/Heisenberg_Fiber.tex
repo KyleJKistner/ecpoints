@@ -1,0 +1,1141 @@
+\input{preamble}
+\hypersetup{pdftitle={Central twists of a fixed Heisenberg extension}}
+\newcommand{\iw}{\iota}
+\newcommand{\Frob}{\operatorname{Fr}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} EXPLORATORY RESEARCH NOTE\hfill 20 DECEMBER 2026}
+\vspace{12pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Central twists of a fixed Heisenberg extension\par}
+\vspace{7pt}
+\noindent{\color{accent}\hrule height 1pt}
+\vspace{8pt}
+
+Fix an odd prime $p$ and an elliptic curve $E/\Q$ with $V=E[p]$ of
+full $\GL_2(\Fp)$ image. Let $H$ have generators $x,y,z$ of order $p$
+with $z$ central and $yx=zxy$. This is the Heisenberg group of order
+$p^3$. Put $Z=\langle z\rangle$ and fix a continuous surjection
+$\phi:G_\Q\to H$. Write $L$ for the field cut out by $\phi\bmod Z$.
+For a continuous character $\chi:G_\Q\to\Fp$ write $F_\chi$ for the
+field of $\phi_\chi=\phi z^\chi$. Put
+$s(J)=\corank_{\Zp}\Sel_{p^\infty}(E/J)$.
+
+\paragraph{Proposed conclusion.}
+For characters of conductor at most $X$, with equal weight, the target is
+\[
+ \Prob\big(s(F_\chi)=s(L),\ E(F_\chi)=E(L)\big)\longrightarrow 1 .
+\]
+A proof would allow arbitrary rank over $L$. It would leave open both
+growth from $\Q$ to this fixed $L$ and the statistics as $L$ varies.
+In particular the ordering here gives no asymptotic for all $H$-fields.
+
+\paragraph{Status.}
+This is a candidate argument for review. It uses the supporting
+constructions of [S] and [PC] listed at the end. The proposed new
+steps are the choice of integral lattice, simultaneous control of
+subspaces of a repeated residual representation, an adjoint using
+a scalar automorphism of order four, and a partial randomization
+argument. None has received independent verification as a chain.
+The conclusion should be treated as open pending these checks.
+There is no Lean proof of this note.
+
+\section{Which rank needs to be controlled?}
+
+Let $B=\langle y,z\rangle$, let $K$ be the degree-$p$ field
+of the quotient $H/B$, and let $M_\chi/K$ be the field of
+the $z$-coordinate of $\phi_\chi|_{G_K}$. Every $\phi_\chi$
+surjects, since its image maps onto $H/Z$ and contains $z$
+by commutation. Two characters give the same field precisely when
+their difference factors through $\Gal(L/\Q)$. Indeed the
+automorphisms over $H/Z$ change $x,y$ by central factors and fix
+$z$. Over $K$ the $p+1$ degree-$p$ subfields correspond to $L$
+and the $p$ conjugates of $M_\chi$. Each nontrivial character of $B$
+has exactly one index-$p$ kernel. Consequently, for $r=s$ or
+Mordell--Weil rank,
+\begin{equation}
+ r(F_\chi)-r(L)=p\big(r(M_\chi)-r(K)\big). \label{eq:rank}
+\end{equation}
+Use subgroup invariants on the rationalized points or rational
+Tate module of the Selmer group, by restriction and corestriction.
+
+Write $\zeta=\zeta_p$, $\OO=\Zp[\zeta]$, $\pi=\zeta-\zeta^{-1}$.
+The character defining $M_\chi/K$ is $\theta_0+\chi|_{G_K}$,
+where $\theta_0$ is fixed. The cyclotomic twist over $K$ by this
+character accounts for the gain on the right of \eqref{eq:rank}
+by the rational decomposition of $\Q[C_p]$. Its restriction
+of scalars to $\Q$ uses the representation induced from the
+$z$-character of $B$. On a basis $b_j$ indexed by $\Fp$ this is
+\[
+ X_0 b_j=b_{j+1},\qquad Y_0 b_j=\zeta^j b_j,\qquad z b_j=\zeta b_j,
+\]
+where $x,y$ act by $X_0,Y_0$ respectively. This follows by using
+the coset representatives $x^j$. The whole action is pulled back by
+$\phi$ and multiplied by $\zeta^\chi$. Inverting the central
+character throughout gives an equivalent rational representation.
+Shapiro's lemma, compatibility with local Kummer maps, and invariance
+of corank under isogeny identify the Selmer corank of this
+restriction of scalars with $s(M_\chi)-s(K)$.
+
+\paragraph{An obstruction to the simplest descent.}
+For comparison take the usual $\pi$-Selmer group of the cyclotomic
+twist over $K$. Exclude a fixed set $\Sigma$ containing $p$, bad
+reduction primes and ramification of $\phi$. At a remaining $q$
+ramified in $\chi$ put $w=\dim V^{\Frob_q}$. Then $q\equiv1\bmod p$.
+At an inert prime of $K$ with $w=1$, the untwisted action $F$ on $V$
+is nonidentity unipotent, $F^p=1$ and $\sum_{j=0}^{p-1}F^j=0$.
+The character on an upstairs Frobenius lifted as a $p$th power
+vanishes since $H$ has exponent $p$. Thus, by the connecting
+cocycle for division by $\pi$ (as in [S], the local calculation),
+the upstairs Kummer condition is the plane with Frobenius value
+zero and arbitrary inertia value. Indeed $(F_{\rm int}^p-1)/\pi$
+vanishes modulo $\pi$ for the integral untwisted Frobenius
+$F_{\rm int}$ because $p\in\pi^2\OO$. The restriction of
+\emph{every} downstairs local class belongs to that plane, by
+the vanishing of the sum. This gives one extra dimension over
+the unramified condition. At a split width-one prime all the
+upstairs conditions equal the unique isotropic line transverse to the
+unramified line in the same split plane, so the downstairs condition
+has dimension one. At width two impose zero downstairs, losing at
+most two. Elsewhere outside $\Sigma$ impose the unramified condition,
+and at $\Sigma$ impose zero.
+
+Restriction injects on global $H^1$ since $V^{G_K}=0$, and
+Greenberg--Wiles applied to these downstairs conditions bounds the
+upstairs dimension below, with high probability, by
+\[
+ \left(\frac{p-1}{p^2}-\frac{2}{p(p^2-1)}-o(1)\right)\log\log X .
+\]
+Here the frequencies come from Section~\ref{sec:sampling} below.
+The coefficient is positive even for $p=3$. Many short torsion
+factors could account for all this growth. We change lattices
+before attempting to bound the number of generators.
+
+\section{An integral lattice with two residual summands}
+Put $n=(p-1)/2$, $\lambda^2=\pi$, $\Lambda=\OO[\lambda]$.
+This is a discrete valuation ring with uniformizer $\lambda$.
+On extending scalars choose the lattice with basis
+\begin{equation}
+ e_j=\lambda^{-j}(X_0-1)^j b_0,\qquad 0\le j<p .\label{eq:lattice}
+\end{equation}
+Its involution $C$ sends $\lambda$ to $-\lambda$ and fixes the
+original basis. Thus $Ce_j=(-1)^j e_j$. It commutes with the
+Galois action. The lattice is stable since $X_0 e_j=e_j+\lambda
+e_{j+1}$ for $j<p-1$ and $(X_0-1)e_{p-1}\in\lambda^p\sum\Lambda e_j$
+by $X_0^p=1$ and $v_\lambda(p)=2(p-1)$. Also
+\[
+ Y_0 e_j=\sum_{a=0}^j \binom{j}{a}\zeta^a
+                  ((\zeta-1)/\lambda)^{j-a}e_a .
+\]
+Use this same basis over the global order $\Z[\zeta,\lambda]$.
+The displayed formulas are integral there, since
+$\pi$ generates the same ideal as $\zeta-1$ and divides $p$
+to the indicated order. The global free abelian lattice is
+stable under $H$, multiplication by the order and $C$. Twisting a
+product of copies of $E$ by its integral matrices defines an
+abelian variety $A_\chi$. Its rational lattice is two copies of
+the preceding one as a rational $H$-representation.
+Thus $\corank_{\Zp}\Sel_{p^\infty}(A_\chi/\Q)=
+2(s(M_\chi)-s(K))$. Write $\mathcal T$ for its $p$-adic Tate
+module and $\mathcal D=\mathcal T[1/p]/\mathcal T$.
+
+Let $D=\Fp[u]/u^p$, with $D_0,D_1$ the even and odd powers
+respectively. In the basis $e_j\leftrightarrow u^j$ the residual
+module $\mathcal T/\lambda$ is $V\otimes D$ with trivial action
+on $D$. An element projecting to $h=(a,b)$ in $H/Z$ acts on
+the lattice factor by
+\[
+       1+\lambda A_h+O(\lambda^2),\qquad
+ A_h=a u+(b/2)\partial_u.
+\]
+In particular $C$ acts by its indicated signs on the residual
+multiplicities. We always use signs on $\mathcal T/\lambda$.
+Identification with $\mathcal D[\lambda]$ by division reverses
+them.
+
+\begin{lemma}\label{lem:osc}
+For $h\ne0$, $A_h$ has one nilpotent block of length $p$.
+Its kernel is even and its image contains $D_1$.
+For $h,k$ linearly independent, $A_k^{p-1}$ maps $\ker A_h$
+isomorphically onto a complement of $\im A_h$.
+The algebra generated by all $A_h^2$ is
+$\End(D_0)\oplus\End(D_1)$.
+\end{lemma}
+\begin{proof}
+If $R$ denotes any lift acting on the lattice, $R^p=1$.
+Dividing the binomial expansion by $\lambda^p$ and reducing
+gives $A_h^p=0$. For independent $h,k$ the commutator of the two
+operators is a nonzero scalar $c$. From any nonzero
+$v\in\ker A_h$, the vectors $A_k^jv$ for $0\le j<p$
+form a basis since $A_h A_k^jv=jc A_k^{j-1}v$.
+Parity alternates in this basis, starting with even since
+$\dim D_0=n+1$. This gives the assertions on image and kernel.
+The squares span $u^2,\partial_u^2,u\partial_u+\partial_u u$.
+The last has distinct eigenvalues $2j+1$ in $\Fp$, so the algebra
+contains every coordinate projector. The first two operators
+connect consecutive indices of each parity in both directions.
+\end{proof}
+
+\subsection{Local conditions at a conductor prime}
+At finite places use the Kummer conditions for division by
+$\lambda^m$, with $\mathcal T/\lambda^m\simeq\mathcal D[\lambda^m]$.
+The powers of $\lambda$ and $p$ are cofinal up to units. The
+condition at a good unramified place is unramified. At $q$
+ramified in $\chi$, $q\notin\Sigma$, set $h=\phi(\Frob_q)\bmod Z$.
+Choose a tame inertia element $\tau$ with $\chi(\tau)\ne0$
+and write $c=(\zeta^{\chi(\tau)}-1)/\lambda^2\bmod\lambda$,
+a unit. The inertia invariants in $\mathcal D$ are exactly its
+$\lambda^2$-torsion. Full invariants are represented by
+$w/\lambda^2$ with $w$ Frobenius-fixed modulo $\lambda^2$.
+At this prime the infinite Kummer condition is zero, so the residual
+image is given by $dw/\lambda^2\bmod\lambda$. Use coordinates
+(Frobenius in coinvariants, inertia in invariants) on local $H^1$.
+These follow from the tame relation since $q\equiv1\bmod p$ and
+the residual action is unramified.
+
+\begin{enumerate}
+\item For width zero the local group is zero.
+\item For width one choose $v_1,v_2$ with $(F-1)v_2=v_1$,
+$(F-1)v_1=0$. The lifts modulo $\lambda^2$ have form
+\[
+ w=v_1\otimes r-\lambda v_2\otimes A_h r+
+                     \lambda v_1\otimes r',\qquad r,r'\in D.
+\]
+Here and below use arbitrary integral lifts of the residual
+vectors. In the Frobenius coordinate take the $v_2$ component,
+in the inertia coordinate the $v_1$ component.
+The local condition is the graph
+\begin{equation}
+                \{(-A_h^2 r,c r):r\in D\}.\label{eq:graph}
+\end{equation}
+Indeed the second-order action on $v_1\otimes r$ is invisible
+in coinvariants, and the integral untwisted matrix differs
+from the chosen unipotent lift by a multiple of $p$.
+\item For width two and $h\ne0$ the local condition is
+\[
+   (V\otimes\im A_h)\ \oplus\ (V\otimes\ker A_h).
+\]
+The first part comes from $w=\lambda w'$.
+For the second choose a primitive vector fixed by the
+twisted Frobenius on the lattice factor. Such a vector exists
+since a noncentral element has all $p$th roots of unity as
+eigenvalues, by the shift and phase formulas or conjugation
+by an element with nontrivial commutator. Modulo $\lambda$ this
+vector spans $\ker A_h$. Its tensor with each lifted $V$ vector
+gives zero Frobenius coordinate, as $p\in\lambda^3\Lambda$.
+Conversely $A_h\bar w=0$ for any allowed lift, so these vectors
+exhaust the condition.
+\item For width two and $h=0$ the lattice Frobenius is scalar,
+so the condition is a scalar graph $(b r,r)$ on $V\otimes D$.
+Here $b$ depends on the unramified reading and the inertia
+normalization. In all cases the rules split by parity.
+\end{enumerate}
+
+\section{Simultaneous bounds on the residual classes}
+
+Let $g$ be a fixed positive integer and $U=D^g$. For any
+$\Fp$-subspace $J\subset U$ use the representation $V\otimes J$
+with the inverse images of the $g$ copies of the local conditions.
+Cohomology on these coefficient inclusions is injective since
+multiplicity inclusions split. Denote the resulting Selmer space
+by $S(J)$. Write $W_q(J)$ for the local condition and define
+\[
+ \Delta_q(J)=\dim W_q(J)-w_q\dim J.
+\]
+For width one it equals $-d_h(J)$ where
+$d_h(J)=\operatorname{codim}_J\{b\in J:A_h^2b\in J\}$, using the diagonal
+actions on $U$. For width two it is zero if $h=0$ and otherwise
+\[
+ 2\big(\dim(J\cap\ker A_h)-\dim\im(J\to U/\im A_h)\big).
+\]
+If $k$ is independent of $h$, this expression is at most
+$2n d_k(J)$. Indeed in $J\cap\ker A_h$ require each of the
+first $n$ iterates of $A_k^2$ to lie in $J$. Each successive
+test costs at most $d_k(J)$ dimensions. The last iterate
+injects the remaining subspace into $U/\im A_h$ by
+Lemma~\ref{lem:osc}.
+
+\paragraph{The decisive inequality.}
+Average over uniform $h\in\Fp^2$ independently of the positive
+widths, with relative frequencies $p^2-1$ to $1$ for widths
+one and two. For $h\ne0$ average the preceding estimate over
+$k$ independent of $h$, which makes $k$ uniform among nonzero
+vectors when $h$ is uniform nonzero. Since $2n=p-1<p^2-1$,
+the mean $\mu(J)$ of $\Delta_q(J)$ is strictly negative
+unless $J$ is invariant under every $A_h^2$. By
+Lemma~\ref{lem:osc} the invariant spaces are exactly
+\begin{equation}
+ J=(D_0\otimes P_0)\oplus(D_1\otimes P_1),
+      \qquad P_s\subseteq\Fp^g. \label{eq:copies}
+\end{equation}
+For these spaces each increment is zero. For the dual Selmer
+conditions on $V\otimes J^\vee$ use annihilators for local
+Tate duality via the Weil form. On restricting those conditions
+to $R\subset J^\vee$, the corresponding increment is
+\begin{equation}
+       \Delta_q^{\rm dual}(R)=\Delta_q(R^\perp)-\Delta_q(J),
+               \qquad R^\perp\subset J . \label{eq:dual}
+\end{equation}
+This is the dimension formula for the annihilator of the
+projection of $W_q(J)$ to $H^1(\Q_q,V)\otimes(J/R^\perp)$.
+
+\subsection{The sampling inputs}\label{sec:sampling}
+
+Set $T=\log\log X$. Include $p$, the bad primes and all primes
+ramified in the fixed lift in $\Sigma$. We detail the usages of
+[S] to separate the probabilistic issue from the linear algebra.
+Fix the finite conductor characters at $\Sigma$, initially
+without the contributions to unramified readings from outside.
+Outside $\Sigma$ the squarefree conductor has multiplicity
+$\prod_{q\mid m}(p-1)$ over primes $q\equiv1\bmod p$, with one
+marking per degree-one prime of $\Q(\zeta)$ over $q$.
+Choose an arbitrarily small fixed $0<\eta<1/20$, with intervals
+of ratio $1+(\log X)^{-2}$ between $\exp((\log X)^\eta)$
+and $X^{1/4}$. Use [S], the marked inertia count and conditional
+Frobenius sampling for several inertia orders, specialized to $C_p$.
+
+The frequencies among conductor factors, normalized by $T$,
+of widths $1,2$ are respectively
+$1/p,1/(p(p^2-1))$. The proportions according to $h$ are
+uniform within each width. In fact the joint image on $V$ and
+$H$ is the product. Any nontrivial common quotient would have
+a cyclic quotient of order $p$, whereas the abelianization of
+$\GL_2(\Fp)$ is detected by the determinant, also at $p=3$
+by commutating elementary matrices with diagonal matrices.
+Count the $p^2-1$ nonidentity unipotents and the identity in
+$\operatorname{SL}_2(\Fp)$. The total frequency is multiplied by
+$1-\eta$ in the intervals, up to $o_{\Prob}(1)$. These estimates
+follow from the one- and two-divisor counts in [S] by fixed-field
+Chebotarev. One may keep the full Frobenius class of the fixed
+lift where needed. Discard collisions of conductor primes in an
+interval, more than $T^2$ factors, and products too near the
+cutoff to permit changing primes within their intervals. The
+cost is $o(1)$ by [S]. Conditional on the occupied intervals,
+their types and outside factors, the marked primes are independent
+uniform choices of the prescribed types.
+
+The conditional sampling assertion used below concerns any
+bounded number of global cocycles with unramified support in
+$\Sigma$ and already known primes. Their records together with
+$V$, the fixed lift and any previously used switch characters
+have bounded degree, with a $p$-group kernel over $\Q(V)$.
+This also holds for the cochain records of
+Section~\ref{sec:random}. In the sampling estimate over $\Q(\zeta)$
+they have no quadratic quotient, as the quotient
+$\operatorname{SL}_2(\Fp)$ is generated by elements of order $p$.
+The bad-field support test of [S] is unchanged upon adding fixed
+primes to $\Sigma$. Changing $\eta$ only replaces the lower
+endpoint exponent and uses $\eta/3$ in the small-discriminant
+cutoff. For a fixed degree bound the sum of the probabilities
+of first encountering a bad support is $o(1)$. Off such
+histories the conditional errors for conjugacy-invariant tests
+are $o(T^{-2})$, including for a feasible prescribed type in the
+fixed quotient. The support test is made on known data before a
+draw. We never condition on survival at later steps.
+
+\paragraph{Removing dependence on unexposed factors.}
+For the residual argument designate one silent position in the
+intervals, chosen by width alone. Keep its other types unspecified.
+Record its marking's evaluations at all primes in $\Sigma$
+and all other positive-width conductor primes. In the notation
+of [S], the independent unramified parts argument applies
+as follows. Over $\Q(\zeta)$ the radical coordinates from these
+rational primes are independent by valuations, including at $p$.
+We avoid assuming disjointness of all these radicals from
+the torsion field. In particular, at $p=3$ the determinant-one
+group has a nontrivial abelian quotient of order three.
+
+At the positive-width primes outside $\Sigma$ the radicals
+are independent even after adjoining the torsion field and
+the radicals at $\Sigma$, by the inertia at each of those
+good primes. For the designated position the distribution
+at $\Sigma$ after the width cut may have dependencies. The
+sum of the unramified readings there from the other positions
+would then obscure a sequential exposure. This can be avoided
+by conditioning on the individual evaluation vector at
+$\Sigma$ of each of the other positions, with the sampling
+law of [S]. The designated position is sampled given its
+own vector at $\Sigma$ as well. The conditional denominator
+is bounded below by a fixed positive constant for each
+feasible vector. The other unramified readings, at the
+positive-width good primes, are now independent uniform
+up to $o(1)$ total variation. Indeed Fourier inversion for
+the designated position has error exponentially small in
+$(\log X)^{\eta/2}$ per vector even after fixing the finitely
+many coordinates at $\Sigma$. This absorbs $p^{T^2+|\Sigma|}$.
+The readings are translated by all other terms of the character.
+A uniform vector remains uniform after the translation.
+These statements use the conditional estimate at the
+designated position with all the other factors exposed.
+
+Thus for residual questions one can use a replacement law in
+which the total Frobenius labels at the good active primes
+are independently uniform and the local characters at $\Sigma$
+are fixed from the outset. The designated marked prime is
+discarded. It may be independently resampled with its original
+law given the interval and fixed evaluation data to restore
+the conductor marginal for support estimates. The other
+positions remain independent given their own evaluations at
+$\Sigma$. Conditioning at $\Sigma$ does not interfere with
+cocycle translations: if $J_0$ is the image on $V$ and the
+fixed $H$-field, the central element $(-I,1)$ kills $H^1(J_0,V)$.
+On its kernel a tuple of independent residual $V$-classes fills
+the corresponding product of copies of $V$ by simplicity and
+scalar endomorphisms. Commutating a kernel element with a lift
+of $(-I,1)$ multiplies the tuple by $-2$ and fixes every radical
+coordinate since those extensions are abelian over $\Q(\zeta)$.
+This proves the same uniformity after conditioning. For the
+higher precision argument we restart with the original family,
+including every factor and its actual readings.
+
+\subsection{A dimension estimate along the exposure}\label{sec:drift}
+Fix $g$. All coefficient spaces and subspaces in this argument
+form finite lists, independent of $X$. We will use every $J\subset U$,
+their dual systems in \eqref{eq:dual} and all restrictions to
+subspaces. Among interval positions of width one reserve
+$\lfloor\eps T\rfloor$ of them for the end, where $\eps$ is a
+sufficiently small fixed positive constant. Retain all outside
+conditions, including the labels at $\Sigma$. Order the remaining
+positive-width interval positions by an independent uniform
+permutation and write $m$ for their number. The order and all
+their types are given to the exposure procedure initially. At an
+unexposed prime use the unramified condition. On exposure use
+the actual local rule with the replacement label there.
+The interim Selmer spaces are determined without knowing
+the future primes. For any system $A$ from the finite list,
+write $d_i(A)$ for its dimension after $i$ steps, and $\mu_A$
+for the mean of its increments $\Delta_q(A)$ in the pool of
+$m$ positions. These increments use only types, even for
+restrictions of dual conditions, by \eqref{eq:dual}.
+
+For each $A$, all consecutive partial sums of its increments
+differ from length times $\mu_A$ by $o_{\Prob}(T)$ uniformly.
+For example, apply the variance bound for sampling without
+replacement at a fixed finite mesh of prefix lengths, then
+use bounded increments and refine the mesh. The pool means
+for primal subspaces are zero on \eqref{eq:copies} and
+strictly negative elsewhere, with a uniform positive gap in
+absolute value on that finite list, with probability tending
+to one. This follows from the decisive inequality, since
+reserving $\eps T$ positions changes the means by $O_g(\eps)$
+and the incoming frequencies converge as above. Discard
+at the start the types and permutations failing any required
+fixed tolerances.
+
+\paragraph{Upper and lower slopes.}
+For every fixed sufficiently small $\delta>0$, taking $\eta$
+small enough depending on the tolerances, the desired bounds
+simultaneously at $0\le i\le m$ are
+\begin{equation}
+ i\mu_A-\delta T\ \le d_i(A)\ \le
+        i\max_{R\subseteq A}\mu_R+\delta T                 \label{eq:slopes}
+\end{equation}
+outside probability $o(1)$. Here and below subspaces of a system
+carry the restricted conditions. The lower bound is
+Greenberg--Wiles with the nonnegative dual dimension dropped,
+since the outside places cost $O_g(\eta T+1)+o_{\Prob}(T)$
+and the fixed places contribute bounded terms. Initially
+$d_0(A)$ is bounded above by the same size of error, since
+restriction to inertia at the active outside positions has
+kernel inside the fixed $H^1(G_{\Q,\Sigma},V\otimes A)$.
+We include the real place implicitly in global supports.
+
+To see the upper bound, suppose every hyperplane $R\subset A$
+satisfies $d_i(A)-d_i(R)\ge b$ for a large fixed integer $b$.
+In a width-$w$ exposure the localization onto the unramified
+space $\Fp^w\otimes A$ is then surjective with conditional
+probability at least
+\[
+        1-O_g(p^{-b})-o(T^{-2}).
+\]
+Indeed for each nonzero functional $\ell$ on $A$ select $b$
+classes with linearly independent contractions by $\ell$.
+This is possible because the kernel of contraction in the
+Selmer space is exactly the restricted space on $\ker\ell$.
+Use the finite union of these lists. On a basis of the span of
+their $V$-coordinate classes the Frobenius evaluations into
+$\Fp^w$ are independent uniform in the group model by the
+translation argument. This statement is for any fixed linear
+Frobenius, using its coinvariants. A nonzero functional on
+$\Fp^w\otimes A$ has a nonzero coefficient $\ell$ in some row.
+Conditioning on the other rows, its vanishing on the selected
+list imposes at least $b$ independent equations. Take the
+finite union bound. Surjectivity on the selected list is a
+conjugacy-invariant test, and the degree bound depends only
+on $g,b$ and the fixed data. This argument applies equally
+to the restrictions of dual systems.
+
+On surjectivity the strict space has dimension
+$d_i(A)-w\dim A$, and new allowed localizations have dimension
+at most $\dim W_q(A)$. Thus
+$d_{i+1}(A)\le d_i(A)+\Delta_q(A)$. Every change has absolute
+value bounded by a fixed constant by strict comparison.
+Until stopping for exceptional support the number of failed
+surjectivity tests when all gaps exceed the bound is at most
+$\delta' T$ with probability tending to one for any fixed
+$\delta'>0$, upon choosing $b$ sufficiently large. Indeed count
+only tests actually required, put the indicators zero after
+stopping, and use the bounded-increment martingale estimate
+on their differences from conditional probabilities.
+
+Induct on $\dim A$. For any endpoint $i$, start summing increments
+immediately after the last preceding index where a hyperplane
+gap was less than $b$, or at zero if no such index exists.
+At a small gap the inductive bound for that hyperplane applies,
+up to $b$ and one bounded step. In the remaining suffix use
+the partial sum estimate and the bounded cost per failed test.
+Both slopes are at most $\max_{R\subseteq A}\mu_R$. There are
+at most $\dim A$ levels of induction. Choosing the mesh error,
+initial error and total test failure allowance sufficiently
+small proves \eqref{eq:slopes}.
+
+\subsection{Eliminating partial copies}
+Suppose $J$ contains no nonzero space of the form \eqref{eq:copies}.
+At time $m$, \eqref{eq:slopes} gives $d_m(J)\le\delta T$.
+For its dual, each hyperplane $R\subset J^\vee$ satisfies
+\[
+ \max_{R'\subseteq R}\mu^{\rm dual}_{R'}
+   =\max_{R'\subseteq R}\mu_{(R')^\perp}-\mu_J
+   \le -c_0-\mu_J
+\]
+with a fixed $c_0>0$ by strict negativity, since $(R')^\perp\ne0$.
+The full dual has slope $-\mu_J$. Thus every dual hyperplane
+gap is at least $c_0m-2\delta T$. These gaps stay larger than a
+fixed positive multiple of $T$ during the reserved positions
+by bounded changes. In making these choices take a lower
+bound for $c_0$ from the original limiting means, reduce
+$\eps$ first to preserve half that gap and the gaps through
+the reserved portion, then take $\delta\ll\eps$ and finally
+$\eta$ and the auxiliary errors small. The tests of dimension
+at time $m$ are tests of the past.
+
+During a reserved step the old dual therefore localizes onto its
+full unramified space except with conditional probability
+$O_g(p^{-b})+o(T^{-2})$ for any fixed $b$. Upon success,
+reciprocity against these dual classes forces every relaxed
+primal localization to be unramified. The new condition
+\eqref{eq:graph} is transverse, also on restriction to $J$,
+so the new space is exactly the old strict space. When
+$d_i(J)>0$, testing one nonzero contraction of one old class
+gives a nonzero localization with probability $1-1/p+o(T^{-2})$;
+no independence from dual success is needed. In particular,
+for $Z_i(J)=2^{d_i(J)}-1$,
+\begin{equation}
+  \E[Z_{i+1}(J)\mid\mathcal F_i]\le
+       \kappa Z_i(J)+O_g(p^{-b})+o(T^{-2}),\qquad \kappa<1.
+       \label{eq:drop}
+\end{equation}
+Here $\mathcal F_i$ is the exposed history, stopped paths are
+given zero mass and $b$ is sufficiently large. For positive
+dimension a drop multiplies $Z_i$ by at most $1/2$, and
+failure costs at most a fixed multiple of $Z_i+1$.
+Initially $Z_m\le2^{\delta T}$. Iteration and then letting $b$
+increase show $S(J)=0$ with probability tending to one.
+
+For $A=D_s$ each proper subspace satisfies the previous
+argument. Also $d_m(A)\le\delta T$ by \eqref{eq:slopes}.
+When all its own hyperplane gaps are at least $b$, primal
+surjectivity holds with probability $1-O_g(p^{-b})-o(T^{-2})$.
+Here use the self-annihilation under $\beta_s$ proved below.
+It holds at every interim step because each simulated local
+condition comes from a local character, the two signs are
+orthogonal, and the unramified condition is self-annihilating.
+Thus primal surjectivity also gives dual surjectivity. Reciprocity
+forces the relaxed image to equal the unramified space. By
+\eqref{eq:graph} the new space is the strict space, giving a drop
+of $\dim D_s\ge1$. Otherwise
+$2^{d_i(A)}$ is bounded by $2^b$ times the sum of $2^{d_i(R)}$
+over its hyperplanes. For fixed large $b$ this gives
+\[
+ \E[2^{d_{i+1}(A)}\mid\mathcal F_i]\le
+ \kappa' 2^{d_i(A)}+C_{g,b}\sum_{R\subsetneq A}2^{d_i(R)},
+                \quad \kappa'<1 .
+\]
+Combining with \eqref{eq:drop} leaves a bounded expectation
+on surviving paths at the end. Indeed the initial terms are
+$O_{g,b}((1+T)2^{\delta T}\max(\kappa,\kappa')^{\lfloor\eps T\rfloor-1})$,
+which tend to zero for sufficiently small $\delta$. All
+discarded paths have total mass $o(1)$. This proves tightness
+of both dimensions, with no unconditional moment assertion.
+
+\paragraph{Independence needed for switching.}
+The largest invariant part of any $J$ has the form \eqref{eq:copies}.
+Project onto it by copy projections separately within each sign.
+This preserves the local spaces everywhere, including at fixed
+places by $C$-stability. Hence the Selmer space on $J$ splits
+as the space on the invariant part and that on a complement in
+$J$ with no nonzero invariant subspace. The latter vanishes
+simultaneously for all $J$ at fixed $g$, with high probability.
+Transfer these statements back from the replacement law.
+
+First bound $\dim S(D_s)$ using tightness. Take $g$ at least the
+sum of the bounds, and form a tuple from bases of the two
+spaces in distinct copies, adding zeros if needed. Any linear
+relation among their individual $V$-coordinate classes places
+the tuple in a coefficient hyperplane of the used summands.
+The preceding result puts it in the invariant part of that
+hyperplane. A proper subspace of the form \eqref{eq:copies}
+in the used summands forces a scalar relation among the basis
+classes of one sign, impossible. Thus with probability tending
+to one all individual coordinates are jointly independent,
+by increasing the initial bounds. The bounds and choices of
+bases can be made from the residual local data, before drawing
+any second copies of silent positions.
+
+\section{A common presentation and its adjoint}\label{sec:pairing}
+
+This section describes the proposed modification of [S, Appendix A].
+It is essential here that a diagonal randomization at even
+$\lambda$-depth is sufficient. No general Haar law for the
+whole matrix is asserted.
+
+\subsection{Coefficients}
+Temporarily adjoin $\iw$ with $\iw^2=-1$ to the coefficient
+ring if necessary, by an unramified extension. Use the scalar
+automorphism
+\[
+  \zeta^*=\zeta^{-1},\qquad
+  \lambda^*=\iw\lambda,\qquad \iw^*=\iw .
+\]
+This is well defined since $\pi^*=-\pi$. On coefficients
+$*^2$ is the involution $C_0$ negating $\lambda$ and fixing
+$\OO$ and $\iw$. On the representation extend $C$ by $C_0$
+on coefficients. The signs on $e_j$ were fixed above. Let
+$\delta_0=(-1)^n$. In the original permutation basis define
+\[
+    [v,w]=\pi^n\sum_{j=0}^{p-1}\langle v_j,w_j^*\rangle_E ,
+\]
+where $\langle\ ,\ \rangle_E$ is the Weil pairing. This takes
+values in the extended coefficient ring with Tate twist one.
+The shifts and phases preserve the lattice-factor form, and
+\begin{equation}
+ [Cv,Cw]=C_0[v,w],\qquad [v,w]^*=-\delta_0[ Cw,v].
+ \label{eq:adjoint}
+\end{equation}
+The form is integral and perfect. In the basis \eqref{eq:lattice}
+the scalar Gram entry in position $j,k$ is the integral
+dot product of $(X_0-1)^jb_0,(X_0-1)^kb_0$ times
+$\pi^n\lambda^{-j-k}\iw^{-k}$. The dot product is
+$(-1)^{j+k}\binom{j+k}{j}$ by the binomial identity. When
+$j+k\ge p$ it is divisible by $p$, which compensates the
+denominator with positive valuation left over. For $j+k<p-1$
+the prefactor already has positive valuation. On $j+k=p-1$
+the entry is a unit. Thus the reduction is invertible and
+orthogonal between the two different signs. On sign $s$
+multiply the reduced form by $\iw^s$ to get an $\Fp$-valued
+form with Tate twist, denoted $\beta_s$. It has transpose
+\begin{equation}
+     \beta_s^t=\epsilon_s\beta_s,\qquad \epsilon_s=-\delta_0(-1)^s .
+     \label{eq:resform}
+\end{equation}
+For the scalar extension to rings with switch variables below,
+transpose in this identity includes conjugating the coefficients.
+
+\subsection{Local positive complexes}
+At a fixed place $v\in\Sigma$ or a nonsilent conductor prime
+let $P_v$ be the $p$-adic completion of $A_\chi(\Q_v)$ inside
+$H^1(\Q_v,\mathcal T)$. It is $C$-stable and saturated,
+including all torsion, since the quotient embeds in the
+torsion-free Tate module of $H^1(\Q_v,A_\chi)$.
+It has $\Lambda$-rank $p\mathbf1_{v=p}$ by the dimension of
+the local Lie group. Use a minimal free $\Lambda$-presentation
+of $P_v$ in degrees zero and one. Lift a basis of signs in
+its residual quotient by the projectors $(1\pm C)/2$.
+The resulting free cover has free $C$-stable kernel inside
+$\lambda$ times the cover. Choose lifts of signs also in
+this kernel modulo $\lambda$ times itself. Map the degree-one
+basis to cocycles representing the generators and degree zero
+to primitives for the relations, projecting to the correct signs.
+These are the positive local maps.
+
+As in [PC, \S2], $H^0(\Q_v,\mathcal T)=0$ and
+$P_v[\lambda^a]=H^1(\Q_v,\mathcal T)[\lambda^a]$ by
+saturation. Thus at each finite level the map induces the
+full $H^0$ and injects on $H^1$ with image the Kummer condition.
+Here one uses the exact sequence for multiplication by
+$\lambda^a$ and the cofinality of the two Kummer towers.
+Modulo $\lambda$ the positive differential is zero, so the
+cochain maps are injective there and split degreewise at
+finite levels. The image in $H^1$ at the residue field has
+dimension
+\[
+ \dim H^0(\Q_v,V\otimes D)+p\mathbf1_{v=p},
+\]
+half the ambient dimension by local duality and Euler characteristic.
+Integral positive cups vanish. Indeed restrict to a finite
+extension splitting the lattice action. The coordinates relative
+to a global integral basis become Kummer classes of $E$.
+The pairing is an integral linear combination of coordinate
+Weil pairings, since it is integral in the chosen lattice.
+Local duality kills the coordinate cups. Restriction on the
+target $H^2$ with free integral scalar coefficients and twist
+one is injective by corestriction and torsion-freeness.
+Thus the residual image is its own annihilator. These arguments
+use $C$ on the lattice, with no need to divide by $p$.
+
+\subsection{The finite complex}
+Take a baseline $\chi_*$ and $k$ pairs of silent marked primes
+outside $\Sigma$, each giving a rational switch $\psi_i$,
+the conductor character of the replacement minus that of
+the baseline. Require $\psi_i$ locally zero on $\Sigma$ and
+at every nonsilent conductor prime. Write
+\[
+  B_a=(\Lambda/\lambda^a)[C_p^k],\qquad
+  \mathcal T_* \otimes_\Lambda B_a\Big(\prod_i g_i^{\psi_i}\Big),
+\]
+where $a$ is a multiple of $2(p-1)$ and $g_i$ are the
+group generators. Extend $*$ by inversion of the generators,
+so $C_0$ fixes them. The specialization $g_i=\zeta^{b_i}$
+for bits $b_i$ gives the switched representation. The local
+positive complexes above are constant at nonsilent and fixed
+places. Use zero positives at the silent places, whose full
+residual cohomology vanishes.
+
+Use the localization fibre of [S, (A.1)] over $\Q$.
+For the scalar compact support trace truncate the local targets
+at the places with positive complexes in degrees $\ge2$,
+with degree two taken modulo boundaries. The preceding integral
+vanishing makes the positive products zero after this projection.
+The trace is the scalar extension of the normalized sum of local
+invariants over $\Z/p^{a/(2(p-1))}$, as in [S, (A.2)].
+For clarity, the local scalar complex has a finite free model
+ending in degree two with a rank-one last term. Its top cokernel
+is the coefficient ring by the invariant, forcing its last
+incoming differential to vanish. Truncating therefore retains
+a free model, commutes with finite coefficient changes and
+preserves the compact support trace in degree three.
+
+Use the fibre product of [S, (A.3)] with $[\, ,\,]$ above,
+and let $P$ denote its trace. One may choose trace representatives
+by scalar extension to commute with $C_0$ and $*$.
+For homogeneous elements of degrees $a_1,a_2$ take
+\begin{equation}
+  P^-(v,w)=\tfrac12\left(P(v,w)-
+    \delta_0(-1)^{a_1a_2}P(w,Cv)^*\right).
+  \label{eq:projection}
+\end{equation}
+In particular the scalar automorphism alone is not being
+treated as an involution. The operation on forms being averaged
+squares to one since $P(Cv,Cw)=C_0P(v,w)$. It preserves
+linearity in the first argument and star-linearity in the
+second, and commutes with the chain identity. Modulo the
+maximal ideal the usual homotopy interchanging the bar cup
+factors, followed by \eqref{eq:adjoint}, gives exactly the
+symmetry used in \eqref{eq:projection}. The homotopy on
+positive inputs has degree at most one, so vanishes in the
+truncated targets. This is the argument of [S, Appendix A,
+Skew symmetry], with the second factor of the swapped pairing
+changed by $C$. In particular the projection leaves residual
+duality unchanged.
+
+Here the duality input from [S] is perfectness on the residual
+cohomology of the fibre. Compact support pairs perfectly with
+global cohomology by Poitou--Tate. Locally the positive source
+pairs perfectly with the shifted quotient by the full $H^0$
+and self-annihilation checks above. The two exact rows of the
+fibre give the required perfectness. Global invariants vanish
+by the full image on $V$, so the only surviving degrees are
+one and two, both of dimension $d=d_0+d_1$ with
+$d_s=\dim S(D_s)$.
+
+Take a minimal model over $B_a$ before adjoining $\iw$.
+As in [S] and [PC], continuous cochains are free over the
+finite local ring by passage through finite partitions and
+flatness. Split the residual complex into cohomology,
+boundaries and complements of cycles, lift the complement
+bases and use their differentials for the boundaries.
+Choose all lifts equivariantly under $C$, using the two
+sign projectors. Nilpotence of the maximal ideal gives free
+splittings, also in infinite rank, and the contractible
+summands can be removed with homotopies surviving base
+change. Pull \eqref{eq:projection} back along this comparison.
+With a degree-one basis $f_j$ of signs $(-1)^{s_j}$ lifting
+the prescribed residual basis, take as degree-two coordinates
+\[
+      v\longmapsto\big(\iw^{s_h}P^-(v,f_h)\big)_h,\qquad
+      N_{hj}=\iw^{s_h}P^-(df_j,f_h).
+\]
+These coordinates are over $B_a$ itself. Work throughout in the
+integral $e_j$ basis of \eqref{eq:lattice}. A coefficient $a_j$
+of a sign-$s$ vector satisfies $C_0(a_j)=(-1)^{s+j}a_j$, hence
+$a_j^*\in\iw^{s+j} B_a$, by separating even and odd powers of
+$\lambda$. The Gram entry for indices $k,j$ is $\iw^{-j}G_{kj}$
+with $G_{kj}\in\Lambda$ by the preceding integrality computation.
+Thus each term paired against this vector belongs to $\iw^s B_a$.
+For the swapped term the adjoint identity gives the same result
+on individual coefficient pairings, with the inputs interchanged
+back. The cup and trace respect this conclusion by scalar extension.
+Multiplication by $\iw^{s_h}$ removes the possible extension, with
+no division by $\lambda$ at finite precision.
+The degree-two map is an isomorphism by residual perfectness.
+The chain identity gives
+\begin{equation}
+ C_0(N_{hj})=(-1)^{s_h+s_j}N_{hj},\qquad
+ N_{hj}=-\delta_0(-1)^{s_j}\iw^{s_h-s_j} N_{jh}^* .
+ \label{eq:matrixsym}
+\end{equation}
+In particular after specialization diagonal sign blocks have
+entries in $\OO$ and off-diagonal sign blocks in $\lambda\OO$.
+The second identity identifies the matrix with its adjoint up
+to diagonal units.
+
+At a specialization the kernel is the Selmer group killed
+by $\lambda^a$. Indeed $\mathcal D^{G_\Q}=0$ by residual
+vanishing, and the finite Kummer conditions are the preimages
+of the infinite ones. The kernel and cokernel of a square
+matrix over $\Lambda/\lambda^a$ have the same elementary
+divisors by Smith reduction. We use only these divisors.
+For a forgotten switch put its generator equal to one and
+reduce modulo $\lambda$. The baseline disappears from the
+global action. As in [S, (A.5)] the forgetful comparison at a
+silent prime uses acyclicity of both full and unramified local
+terms and change of support. On scalar complexes it preserves
+the top trace, represented by the class of invariant one at
+$p$. The comparisons commute with $C$ and the projected pairing
+up to homotopy. In particular they identify the two residual
+coordinates when residual bases agree. This is the precise
+compatibility that will be used.
+
+\section{Randomizing even digits}\label{sec:random}
+
+Restart in the original conductor sample. Work at fixed
+bounded $d$, fixed precision $a$ and on the event of coordinate
+independence proved above. Choose sufficiently many silent
+positions in the intervals, possible with probability
+$1-o(1)$. At every chosen position keep the evaluations at
+all nonsilent conductor primes and $\Sigma$, draw two copies
+independently given these readings and use fair bits to choose
+between them. The baseline consists of the first copies.
+The support, local positives at fixed and active places,
+and the residual basis are unchanged through switching,
+with silent positions omitted in computing the residual space.
+All exceptional histories and repetitions cost $o(1)$
+as in [S, conditional Frobenius sampling]. In particular
+the marginal of the switched character is the original one
+up to discarded mass. The two-copy bound there applies to
+the product of the copies by Cauchy--Schwarz on their
+marginal divisor estimates.
+
+\subsection{Mixed coefficients}
+Reduce $\lambda$ to zero and set $g_i=1+t_i$, with
+$t_i^2=0$, $t_i^*=-t_i$. Here $C_0$ fixes the $t_i$. Thus
+$N$ becomes block diagonal by signs. Fix $j\ge1$. For selected
+positions the intended prescription through degree $j$ is
+\begin{equation}
+ N_s=\sum_{|I|=j} B_{s,I}t_I,\qquad
+     B_{s,I}^t=\epsilon_s(-1)^j B_{s,I},\qquad t_I=\prod_{i\in I}t_i .
+ \label{eq:target}
+\end{equation}
+All lower coefficients are zero. The transpose rule uses
+the scalar $\epsilon_s$ of \eqref{eq:resform}.
+For a prefix $I_0$ already selected put
+\[
+ R=\Fp[t_i:i\in I_0]/(t_i^2,\ (t_i:i\in I_0)^j).
+\]
+The old differential is zero over $R$. For a new index
+$l$ put $\varepsilon=t_l$ and aim for the differential
+$\varepsilon B_s$ with
+$B_s=\sum_{I\subseteq I_0,\ |I|=j-1}B_{s,I\cup\{l\}}t_I$.
+This matrix is killed by the maximal ideal in the square-zero
+extension. Thus along any aligned comparison $N'P_1=P_2N$
+with $P_i$ congruent to identity residually, attainment of
+this target is equivalent on both sides. This removes the
+need to specify old bases at higher precision.
+
+For the two sign blocks separately the coefficients over $R$
+are $V\otimes D_s\otimes R$ twisted by
+$\prod_{i\in I_0}(1+t_i)^{\psi_i}$, a scalar action on the
+multiplicities. Use old fibre cycles lifting the basis, with
+global cocycles $x_i$ (indices now in one sign block). Their
+pairing is $\beta_s$ extended sesquilinearly, with the
+usual switch involution on $R$. The local positive cup
+calculation holds also over $R$, since the switches are
+locally zero at the fixed and nonsilent places. The remaining
+places in the old support are silent. Thus the cups admit
+global primitives $b_{ih}$ with
+\[
+ db_{ih}=x_i\cup x_h,\qquad
+ b_{hi}(g)^*=-\epsilon_s\big(b_{ih}(g)+\beta_s(x_i(g),x_h(g))\big).
+\]
+Here the cup uses $\beta_s$. Global exactness follows from
+injectivity of localization on $H^2(G_{\Q,S'},\Fp(1))$
+by Poitou--Tate, since an everywhere unramified additive
+character of $\Q$ vanishes, and then by extension to $R$.
+The second identity follows by averaging a primitive with
+its adjusted transpose: the differential of the bracket
+is minus the original cup minus $\epsilon_s$ times the transposed
+conjugate cup. At old silent places choose primitives $u_i$
+of $x_i$ and kill the Kummer valuations of
+$b_{ih}-\beta_s(u_i,x_h)$ by global Kummer cocycles of
+the corresponding primes. This correction respects the
+transpose since the displayed local difference is a
+cocycle with transpose conjugate equal to $-\epsilon_s$ times
+itself. The support $S'$ includes $\Sigma$, active primes
+and previously successful pairs only.
+
+At a new silent marked prime with arithmetic Frobenius $\sigma$
+let $L_\sigma$ denote the old action and put
+\[
+ u_i=(L_\sigma-1)^{-1}x_i(\sigma),\qquad
+ Z_{ih}(\sigma)=b_{ih}(\sigma)-\beta_s(u_i,x_h(\sigma)).
+\]
+This is well defined by silence. The resulting matrix satisfies
+$Z^\dagger=-\epsilon_s Z$.
+The connecting calculation gives the coefficient in the new
+direction as
+\begin{equation}
+       \pm\big(Z(\sigma_1)-Z(\sigma_0)\big)^t .
+       \label{eq:frob}
+\end{equation}
+The common sign depends only on using $\zeta^\chi$ versus
+$\zeta^{-\chi}$ and the marking convention. In more detail,
+the first variation of the global differential is cup with
+$\psi_l$ for the positive exponent convention. Its product
+against the second cycle is $\psi_l\cup db_{ih}$.
+Adding the compact differential of $(\psi_l\cup b_{ih},0)$
+leaves only the corrected local products against $\psi_l$.
+They vanish at fixed places by matching and at old silent
+places by the zero valuations. At the new pair the unramified
+primitive contributes the subtraction of the bracket in $Z$.
+Pairing the two conductor characters with the unramified
+character of value one gives opposite units in the difference,
+as in [S, the connecting pairing], by reciprocity with rational
+Kummer classes. Changing local embeddings transports the
+corrected value by the cyclotomic action, hence it is a class
+function over $\Q(\zeta)$ with the given marking.
+The projected pairing on a sign block averages the traced
+variation $T$ with $-\epsilon_s T^\dagger$ by the chain identity,
+so \eqref{eq:frob} survives. The transported old basis is
+sufficient by the annihilator argument above.
+
+\paragraph{Why the multiplicities do not force a norm sum.}
+The cocycles at $\lambda=0$ have independent individual $V$
+coordinates after reduction of the variables. On the kernel
+of the joint action on $V$, the old directions and the fixed
+$H$-field their tuple therefore fills all such $V$ copies at
+the residue field. Indeed a missing linear combination would
+inflate from the joint quotient containing the central
+$(-I,1,0)$, obtained by taking a $p$th power of a lift of $-I$.
+Sah's lemma and simplicity exclude it. The tuple image on the
+kernel is an additive group stable under multiplication by
+$1+t_i$ from inertia at each old silent mark. Thus it is an
+$R$-module and surjectivity holds over $R$ by Nakayama.
+
+For two kernel elements with tuples $U,V'$ the commutator
+has zero cocycle tuple and primitive matrix
+\[
+  -Q+\epsilon_s Q^\dagger,\qquad Q_{ih}=\beta_s(U_i,V'_h).
+\]
+Products add these translations. By taking one coordinate
+on each side and using perfectness of $\beta_s$, all
+matrices with adjoint multiplier $-\epsilon_s$ occur; division by
+two is allowed. The two blocks can be treated independently
+by zeroing the other coordinates. These commutators preserve
+all the radical readings, since the radical extension over
+$\Q(\zeta)$ is abelian. Thus multiplying the baseline
+Frobenius by such a product attains any desired
+\eqref{eq:frob}, including the zero lower terms, without
+changing the conditioning data.
+
+The quotient recording the action, old directions, tuple
+and primitives has bounded degree at fixed $d,j$ and fixed
+number of successful positions. Indeed the tuple obeys the
+cocycle multiplication law and the primitive obeys
+$b_{ih}(uv)=b_{ih}(u)+\det(u|_V)b_{ih}(v)
+-\beta_s(x_i(u),L_ux_h(v))$.
+The successive kernels for these two records are additive
+$p$-groups. Failed trials add nothing to the field.
+The new baseline prime is absent from its support. The
+sampling bound of [S] now gives a fixed positive lower
+bound for the required event in each trial off exceptional
+histories. Allocate a fixed large number of trials to each
+new index, keeping the first success and skipping unused
+trials. The probability of failing a block before any
+exceptional history is at most $(1-c)^r$ for $r$ trials
+and a fixed $c>0$ by successive conditioning. Increase $r$
+after fixing the arrays. This proves the proposed prescription
+with arbitrarily small discarded mass, before any fair bits.
+
+\subsection{Exactly what Fourier averaging gives}
+For a switched matrix as in \eqref{eq:matrixsym}, the allowed
+increment at $\lambda^{2j}$ modulo $\lambda^{2j+1}$ consists of
+the two independent blocks in \eqref{eq:target} multiplied
+by $\pi^j$. All other entries at this digit vanish by parity.
+To test uniformity take an additive character of the finite
+ambient matrix group modulo $\lambda^{2j+1}$, nontrivial
+on this increment space. Choose a pair of blocks where the
+character is nontrivial. In \eqref{eq:target} prescribe
+these blocks on every complete column of an array with $j$
+rows and $l$ columns and zero on other $j$-sets.
+
+Use the finitely many tests for all $2j<a$ and all bounded
+dimensions on the same sampled pairs. A union bound allows
+their arrays to overlap. Choose a common model before drawing
+the fair bits. The paired comparisons above ensure that every
+successful array works in that model. Condition on the bits
+outside one array. Duplicate the bits in each row independently
+and take the alternating difference over choices of row copies.
+As in [PC, (13)], the resulting difference is
+\[
+   (\zeta-1)^j B_*
+       \sum_{h=1}^l\prod_{i=1}^j (b_{ih}^0-b_{ih}^1)
+                    \pmod{\lambda^{2j+1}},
+\]
+where $B_*$ is the prescribed block matrix. Indeed in the
+group basis each row difference contributes $\zeta-1$,
+of $\lambda$-valuation two. After taking out these factors
+only its linear exponent and the other coefficients modulo
+$\lambda$ matter. The resulting products are precisely the
+squarefree mixed coefficients. The unit
+$(\zeta-1)/\pi\bmod\lambda=1/2$ preserves nontriviality.
+Iterating Cauchy--Schwarz once per row bounds the
+$2^j$th power of the absolute character mean by $\rho^l$
+for some $\rho<1$, since the product in one column takes
+both zero and one with positive probability.
+
+Taking the arrays large, then the trials large and then the
+conductor bound large gives the following assertion at every
+fixed precision, by finite Fourier inversion. The distribution
+of the matrix modulo $\lambda^{2j+1}$ differs by arbitrarily
+little in total variation from its convolution with the
+uniform last-digit increment. Indeed convolution kills exactly
+the tested characters. This remains valid retaining the sign
+dimensions, in averaged mass. Equivalently the last digit is
+uniform given the earlier entries up to an averaged error.
+It is unnecessary to divide by the probability of any particular
+earlier matrix. There is no assertion of uniformity for the
+intervening odd-depth digits. The model may depend on the
+chosen error tolerance, but all elementary divisor events of
+the switched matrix have the same arithmetic meaning.
+
+\section{Elimination and the proposed conclusion}
+For a square matrix $N$ over $\Lambda/\lambda^a$ and $1\le k\le a$
+write
+\[
+  R_k=\{\bar v:\ Nv=0\bmod\lambda^k
+                  \text{ for some lift }v\},\qquad
+  L_k=\{\bar w:\ w^t N=0\bmod\lambda^k
+                  \text{ for some lift }w\}.
+\]
+These are decreasing residue subspaces with common dimension
+$b_k$ equal to the number of Smith factors of length at least
+$k$ (zeros have length $a$). They are determined by the
+matrix modulo $\lambda^k$. Both split by signs by the first
+symmetry in \eqref{eq:matrixsym}. They agree as subspaces
+in the chosen coordinates. Indeed the second symmetry gives
+\[
+ N=-\delta_0\,\operatorname{diag}(\iw^{s_h})
+           (N^*)^t \operatorname{diag}(\iw^{s_j}),
+\]
+since $(-1)^{s_j}\iw^{-s_j}=\iw^{s_j}$. Thus the right and
+left spaces coincide after extension by $\iw$ and multiplication
+by scalar units on each sign, which preserves the split spaces.
+The equality descends to $\Fp$ since a residue field extension
+commutes with taking kernels and their reduced images.
+
+For $k<a$ the next test is the bilinear form on
+$L_k\times R_k$ given on such lifts by
+\[
+              \lambda^{-k}w^tNv\bmod\lambda .
+\]
+It is well defined since changing either lift by a multiple
+of $\lambda$ pairs against something divisible by $\lambda^k$.
+Its right radical equals $R_{k+1}$, as seen by putting $N$
+in Smith form. Holding the matrix modulo $\lambda^k$ fixed,
+adding $\lambda^k B$ adds the restriction of $B$ to this form.
+This calculation implements the Schur complement without a
+choice of successive pivots.
+
+For $k=2j$ a sign $s$ with $\epsilon_s(-1)^j=1$ has a uniform
+symmetric increment. If $R_k$ has a nonzero vector $v$ of
+that sign, test the value on $(v,v)$. The linear functional
+$B\mapsto v^tBv$ is onto on the corresponding symmetric
+block, so with probability at least $1-1/p$ the test is
+nonzero and $b_{k+1}<b_k$. This bound holds in the convolved
+law, giving the same bound with additive averaged error for
+the original law on every event determined by the preceding
+matrix. In the other sign the alternating increments need
+not do anything.
+
+Consider two successive even depths $k,k+2$ with $k+2<a$.
+On $b_k>0$ first partition by whether a nonzero vector exists
+in the symmetric sign at $k$. In the first part the preceding
+test applies. In the second part either there has already
+been a dimension drop before $k+2$, or the nested survivor
+spaces are unchanged. In the latter event the other sign is
+now symmetric, so the test at $k+2$ applies. All conditions
+for the second test are measurable modulo $\lambda^{k+2}$.
+Thus in a disjoint sequence of such pairs, starting at
+$k=2,6,10,\ldots$, the expected dimension drop per pair is
+at least $(1-1/p)\Prob(b_k>0)$ minus the two averaged errors.
+On truncating the initial dimension at $d\le D_*$, summing
+over $m$ pairs bounds the mass of $b_a>0$ on this event by
+\[
+        \frac{D_*}{m(1-1/p)}+o(1)
+\]
+in the limiting error sense of the preceding section, with
+$a$ a fixed multiple of $2(p-1)$ larger than the final tested
+depth. First choose $D_*$ by tightness, then $m$ large,
+then fix this precision and send the approximation errors
+to zero. A positive corank forces at least one length-$a$
+factor for every $a$. This would prove that the corank of
+$A_\chi$ vanishes with probability tending to one.
+
+Equation \eqref{eq:rank} would then give equality of Selmer
+coranks over $F_\chi$ and $L$. The rational Kummer sequence
+and taking subgroup invariants also give equality of ranks.
+There are finitely many torsion points of bounded degree by
+Northcott. A new torsion point determines its field over
+$L$ since $[F_\chi:L]=p$, and there are only $p^2$ characters
+per field before the conductor cutoff. On the remaining
+rank-stable fields each $P\in E(F_\chi)$ gives a homomorphism
+$g\mapsto gP-P$ on $\Gal(F_\chi/L)$ into $E(L)_{\rm tors}$.
+It vanishes since $E(L)[p]=0$ by full image and normality.
+This gives the proposed equality of points.
+
+\section{Checks needed before treating the conclusion as a theorem}
+\begin{enumerate}
+\item Audit the integral lattice at $\lambda$, especially the
+two width calculations and the action of $C$ on the positive
+complex. The first-order unipotent correction in
+\eqref{eq:graph} is responsible for the strict inequalities.
+\item Check simultaneous subspace control after replacement
+of the local readings. The width-one slope argument needs
+a uniform bounded-degree test on a selected list of contractions,
+including the dual systems. The outside-prime error must be
+chosen small relative to the terminal segment.
+\item Verify the order-four adjoint and the trace on both
+sides of every change of support. The transpose convention
+in \eqref{eq:matrixsym} and the assertion that mixed targets
+can be read in one presentation must hold together. The
+ordinary involutive pairing statement in [S] does not on its
+own imply this variant.
+\item Check the use of Fourier inversion only at even digits.
+A uniformly random scalar shift alone need not detect an
+isotropic survivor. The argument needs all symmetric forms
+on the indicated sign block at the appropriate digit.
+\end{enumerate}
+
+\paragraph{References and dependencies.}
+[S] is the supplied research draft \emph{Rank stability and
+Selmer groups in abelian extensions of the rationals}
+(\texttt{Selmer\_Dichotomy}, source \texttt{Cyclic\_Stability}),
+especially the full cyclic family, the finite-coefficient
+appendix, the sampling argument for several inertia orders
+and the independent unramified parts argument.
+[PC] is the supplied draft \emph{Minimal Selmer growth in
+pure cubic fields}, especially its signed minimal model,
+paired switch calculation and finite-precision averaging.
+They are working documents, not independent certifications.
+The external inputs used through them include
+\href{https://www.numdam.org/item/AST_2006__310__R1_0/}{Nekov\'a\v r,
+\emph{Selmer complexes}}, especially change of support and
+compact duality, and
+\href{https://arxiv.org/pdf/2405.08383}{Lemke Oliver--Smith,
+\emph{Faithful Artin induction and the Chebotarev density theorem}},
+Theorems 1.9 and 6.7. Compare also
+\href{https://arxiv.org/pdf/2207.05143}{Smith,
+\emph{The distribution of $\ell^\infty$-Selmer groups in degree
+$\ell$ twist families II}}, Definitions 2.4 and 2.7, for
+the effect of changing integral models.
+\end{document}

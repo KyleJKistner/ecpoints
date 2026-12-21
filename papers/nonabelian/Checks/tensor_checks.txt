@@ -1,0 +1,6 @@
+p 3 n 1 dim D 3 lines 4 ordered nonorthogonal pairs 12 verified
+p 5 n 1 dim D 5 lines 6 ordered nonorthogonal pairs 30 verified
+p 7 n 1 dim D 7 lines 8 ordered nonorthogonal pairs 56 verified
+p 11 n 1 dim D 11 lines 12 ordered nonorthogonal pairs 132 verified
+p 3 n 2 dim D 9 lines 40 ordered nonorthogonal pairs 1080 verified
+p 5 n 2 dim D 25 lines 156 ordered nonorthogonal pairs 19500 verified

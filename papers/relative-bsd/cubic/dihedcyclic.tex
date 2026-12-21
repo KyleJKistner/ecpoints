@@ -1,0 +1,361 @@
+\section{Prescribing primary groups in cyclic extensions}
+\label{sec:cyclic-growth}
+
+Every finite abelian $\ell$-group killed by $\ell^n$ occurs in
+doubled form as the entire primary group in a cyclic extension
+of degree $\ell^n$, provided the initial primary group vanishes
+and the image hypothesis below holds. There is no root number
+condition. The dihedral construction in Theorem~\ref{thm:single}
+also controls the new analytic factors in positive base rank.
+
+\begin{theorem}\label{thm:cyclic-growth}
+Let $A/k$ be an elliptic curve over a number field. Assume
+$\ell\ge5$ is unramified in $k$ and the image on $T_\ell A$ is
+$\operatorname{GL}_2(\mathbb Z_\ell)$. Fix a finite set $S$ of
+places of $k$. Write
+\[
+ \Sha_\ell(A/k)\simeq(\mathbb Q_\ell/\mathbb Z_\ell)^u
+           \oplus\bigoplus_{i=1}^b\mathbb Z/\ell^{b_i}\mathbb Z
+ \qquad (b_i\ge1).
+\]
+Fix $h=\ell^n$ with $n\ge1$, and any finite abelian $\ell$-group
+$P$ killed by $h$. There are infinitely many cyclic extensions
+$L/k$ of degree $h$, split at $S$ and above $\ell$, which can
+be chosen successively linearly disjoint over $k$. At every
+intermediate degree $\ell^j$, $1\le j\le n$, the field $L_j$
+satisfies $A(L_j)=A(k)$ and
+\begin{equation}\label{eq:cyclic-growth}
+ \Sha_\ell(A/L_j)\simeq
+ (\mathbb Q_\ell/\mathbb Z_\ell)^u
+ \oplus\bigoplus_{i=1}^b\mathbb Z/\ell^{b_i+j}\mathbb Z
+ \oplus(\ell^{n-j}P)^{\oplus 2}.
+\end{equation}
+The Galois action on this group is trivial. For $0\le i\le j$,
+restriction from $L_i$ is injective with image
+$\ell^{j-i}\Sha_\ell(A/L_j)$, taking $L_0=k$.
+In particular, if $\Sha_\ell(A/k)=0$ then
+\[
+                   \Sha_\ell(A/L)\simeq P\oplus P .
+\]
+For $k=\mathbb Q$ the number of such fields $L$ of absolute
+discriminant at most $X$, without a mutual disjointness condition,
+is
+\[
+           \gg X^{1/\varphi(h)}(\log X)^{-\ell/(\ell^2-1)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Enlarge $S$ to contain the infinite places, those above $2\ell$,
+and those of bad reduction. Add finitely many primes generating
+the class group. Write
+\[
+    P\simeq(\mathbb Z/h\mathbb Z)^m\oplus P_*,
+    \qquad \ell^{n-1}P_*=0,\qquad a=a_\ell(A/k).
+\]
+We construct a set $T$ of $s=a+2m$ critical primes outside $S$ with Frobenius
+conjugate on $A[h]$ to
+$u_0=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$
+and with $\mathcal S_T(k;A)=0$.
+
+Indeed, any nonzero class in $H^1(k,A[\ell])$ can be detected
+at infinitely many such primes. Over $C=k(A[h])$ the class
+restricts to a surjective homomorphism. Inflation--restriction
+and the central element $-I$ give nonvanishing of the restriction,
+and its image is a nonzero submodule of the simple module
+$A[\ell]$. Adjust a lift of $u_0$ by an element of $G_C$ to make
+the class nonzero modulo $(u_0-1)A[\ell]$, and use Chebotarev
+as in Lemma~\ref{lem:anti-critical}. At the chosen prime the
+localization of the relaxed group is a self-annihilating line
+by Poitou--Tate duality. Thus changing the ordinary line to
+the other isotropic line decreases dimension by one whenever
+a current class is detected. Starting at dimension zero, any
+fresh such prime raises it to one. Use $a$ decreases followed by
+$m$ pairs of one increase and one decrease. This proves the claim.
+
+For each cyclic summand of $P_*$ choose a distinct prime $v$
+outside $S\cup T$ split completely in $C/k$ by Chebotarev.
+Write $\ell^{b_v}$ for its summand order, so $1\le b_v<n$,
+and let $U_*$ be this set of primes. The residue cardinality at
+each such $v$ is $1\bmod h$. Prescribe a local character
+$k_v^\times\to\mathbb Z/h\mathbb Z$ sending a chosen uniformizer
+to $1$ and having image of order $\ell^{b_v}$ on the units,
+via the residue field. This gives a full decomposition group
+with the required smaller inertia group. Set
+$\Sigma=S\cup U_*$ and $U=\mathcal O_{k,\Sigma}^{\times}$.
+The enlarged unit group lets us preserve the values prescribed
+on uniformizers when we correct the global unit relations.
+
+For any homomorphism
+$\beta:U\to\mathbb Z/h\mathbb Z$ one can find infinitely many
+primes $v$ outside $\Sigma\cup T$, acting by $-I$ on $A[h]$, with
+a surjective residue character $\lambda_v$ into $\mathbb Z/h\mathbb Z$
+restricting to $\beta$ on $U$. To see this put $K'=k(\mu_h)$ and
+$H=K'(U^{1/h})$. The map
+$U/U^h\to K'^\times/K'^{\times h}$ is injective. Indeed
+$U\cap k^{\times h}=U^h$ by valuations, and
+$H^1(\Gal(K'/k),\mu_h)=0$ since inversion on $\mu_h$ is central
+and $2$ is a unit. Here the determinant gives the full cyclotomic
+image. Kummer theory supplies the desired element of $\Gal(H/K')$,
+and $H\cap C=K'$ by perfectness of $\operatorname{SL}_2(\mathbb Z/h)$.
+Combining this element with $-I$ on $C$, then applying Chebotarev
+and the residue power map as in Lemma~\ref{lem:anti-global},
+gives $\lambda_v$. We can avoid any finite set of rational
+residue characteristics.
+
+Use any surjective residue character at each prime of $T$,
+which exists since the residue cardinality is $1\bmod h$.
+Take two further primes $v_0,v_1$ of different residue
+characteristics by the preceding construction. Prescribe at $v_0$
+the negative of the total restriction to $U$ from $T$ and $U_*$,
+including the uniformizer contributions. At $v_1$ prescribe zero
+restriction to $U$. Use zero on the remaining local unit groups
+and on $k_v^\times$ for $v\in S$. Since $\Sigma$ generates the
+class group, the id\`ele presentation of Lemma~\ref{lem:anti-global}
+uses the full groups $k_v^\times$ for $v\in\Sigma$, and units
+elsewhere. The total character vanishes on $U$ and thus descends.
+Its field is cyclic of degree $h$, totally ramified at
+$T\cup\{v_0,v_1\}$, with the prescribed local extensions at $U_*$
+and unramified elsewhere. Varying $v_1$ to avoid all previous
+ramification gives successive disjointness.
+
+Since $A(k)[\ell]=0$ and $\Gal(L/k)$ is an $\ell$-group, also
+$A(L)[\ell]=0$. Lemmas~\ref{lem:anti-local}, \ref{lem:aug}
+and~\ref{lem:growth-step} apply with $B=k$ at every layer,
+giving the asserted ranks and action. In \eqref{eq:growth-full}
+the multiplicity $s-a=2m$ supplies the two copies of the
+order-$h$ factors. At degree $\ell^j$, inertia at $v\in U_*$
+has order $\ell^{\max(0,b_v-(n-j))}$, giving the two copies
+of $\ell^{n-j}P_*$ together with the two copies of
+$(\mathbb Z/\ell^j\mathbb Z)^m$. This proves \eqref{eq:cyclic-growth}
+and the restriction assertion by Lemma~\ref{lem:growth-step}.
+For each
+rational prime $p$, at least one of $v_0,v_1$ has residue
+characteristic different from $p$. Its inertia surjects onto
+$\Gal(L/k)$ and acts trivially on $A[p^\infty]$ by good reduction.
+Thus all torsion is old. For $Q\in A(L)$, rank equality makes
+$g\mapsto gQ-Q$ a homomorphism into the old torsion. It vanishes
+since the target has no $\ell$-torsion.
+
+For the count over $\mathbb Q$ fix all the preceding data, including
+the full local characters at $U_*$. Add new primes $q\equiv1\bmod\ell$
+where $\operatorname{Fr}_q$ fixes no nonzero vector in $A[\ell]$,
+using any of the $\ell-1$ nonzero residue characters of order
+$\ell$. As in Lemma~\ref{lem:anti-global}, reserve in advance one
+distinct auxiliary prime for each possible nonzero total added
+restriction to $U$, and use its order-$h$ character to cancel
+that restriction. Since $U$ uses $\Sigma$, this preserves the
+prescribed local characters on all of $k_v^\times$ for $v\in U_*$.
+All added primes are silent. Characters
+are distinguished up to a unit by their common surjective
+restriction at $v_0$, and hence different choices away from
+the reserved set give different fields. The discriminant is
+bounded by a fixed constant times the $\varphi(h)$th power of
+the product of the added, nonreserved primes, by tame ramification.
+Their allowed set has density $(1-\ell/(\ell^2-1))/(\ell-1)$
+by the determinant-one count of Lemma~\ref{lem:anti-global}.
+Applying the same Frobenian summation there to the squarefree
+products weighted by $(\ell-1)^{\omega(\cdot)}$ proves the bound.
+\end{proof}
+
+\begin{remark}
+When $\Sha_\ell(A/k)=0$, this exhausts the possibilities for a
+finite primary group on which $\Gal(L/k)$ acts trivially. Indeed
+restriction after corestriction acts as the norm, hence as $h$
+on such a group, and factors through the zero group. The perfect
+alternating Cassels--Tate pairing on the finite primary group
+forces each elementary divisor to occur with even multiplicity.
+\end{remark}
+
+\subsection{A converse for trivial Galois action}
+
+\begin{corollary}\label{cor:classification}
+Under the hypotheses of Theorem~\ref{thm:cyclic-growth}
+the list \eqref{eq:cyclic-growth} at $j=n$ is exact among
+cyclic extensions $L/k$ of degree $h$ for which the rank stays
+constant and the action on $\Sha_\ell(A/L)$ is trivial.
+In fact the entire sequence and the images of all restriction
+maps in that theorem are necessary under these two conditions.
+\end{corollary}
+\begin{proof}
+Write $Y=\Sha_\ell(A/L)$ and $Z=\Sha_\ell(A/k)$.
+As $A(k)[\ell]=0$ we have $A(L)[\ell]=0$ by the fixed vector
+property. The action on the free quotient of $A(L)$ is trivial
+by rank stability and the torsion has order prime to $h$.
+Thus restriction is injective on $H^1(k,A)$ as in
+Lemma~\ref{lem:aug}. Identify $Z$ with its image.
+Trivial action gives
+\[
+             hY=\operatorname{res}\operatorname{cor}Y
+                        \ \subseteq\ Z\ \subseteq\ Y.
+\]
+It follows at once that the maximal divisible subgroups of
+$Z$ and $Y$ coincide. Hence restriction is injective on the
+finite quotients by these subgroups. There the Cassels--Tate
+pairings are perfect and the adjoint of restriction is
+corestriction. Indeed the diagonal into the Weil restriction
+is dual to summation, using the principal polarizations. For
+compatibility with Shapiro see
+\href{https://doi.org/10.1007/s40993-024-00545-2}{Morgan--Smith,
+\emph{Field change for the Cassels--Tate pairing and applications
+to class groups}}, Theorem~4.5 and Example~4.6.
+Thus corestriction is surjective on the finite quotients.
+Since the common divisible subgroup lies in $hY$, this proves
+$hY=Z$.
+
+Consequently all finite factors of order greater than $h$ are
+forced, by shifting those of $Z$ up $n$ exponents. The remaining
+finite factors occur with even multiplicities by the alternating
+pairing. They give exactly the two copies of an arbitrary $P$
+of exponent dividing $h$. For every intermediate $L_j$, restriction
+to $L$ is again injective and the same argument identifies its
+image with $\ell^{n-j}Y$. This yields the asserted sequence.
+Conversely Theorem~\ref{thm:cyclic-growth} realizes each choice.
+\end{proof}
+
+\subsection{The same primary groups with a different normal closure}
+
+\begin{corollary}\label{cor:cyclic-mixed}
+Keep the hypotheses of Theorem~\ref{thm:cyclic-growth}.
+For any finite abelian $\ell$-group $P$ killed by $\ell^n$, there
+is a tower $k=k_0\subset k_1\subset\cdots\subset k_n$ of cyclic
+degree-$\ell$ steps, split throughout at $S$ and above $\ell$,
+with $A(k_n)=A(k)$ and
+\[
+ \Sha_\ell(A/k_n)\simeq
+  (\mathbb Q_\ell/\mathbb Z_\ell)^u
+  \oplus\bigoplus_{i=1}^b\mathbb Z/\ell^{b_i+n}\mathbb Z
+  \oplus P\oplus P .
+\]
+In particular, when $\Sha_\ell(A/k)=0$ the whole group can be
+prescribed as $P\oplus P$. The normal closure over $k$ may be
+required to have the full iterated wreath product of $n$ copies
+of $C_\ell$ in its action on $\ell^n$ letters.
+\end{corollary}
+
+\begin{proof}
+At each step the full image on $T_\ell A$ persists. Indeed
+a cyclic extension of degree $\ell$ contained in the torsion
+field would factor through the determinant, by perfectness
+of the finite special linear groups. The cyclotomic extension
+is totally ramified above $\ell$ since $\ell$ was unramified
+in $k$ and all steps split there. Write
+$P=\bigoplus_{j=1}^n(\mathbb Z/\ell^j\mathbb Z)^{m_j}$.
+At step $i$ apply Theorem~\ref{thm:cyclic-growth} with degree
+$\ell$ and target $(\mathbb Z/\ell\mathbb Z)^{m_{n-i+1}}$. By \eqref{eq:cyclic-growth} each
+new factor of order $\ell$ has its order multiplied by $\ell$
+at each remaining step, giving the formula.
+
+For the assertion about the normal closure, let $N/k$ be the
+normal closure of $k_{i-1}/k$. Inductively its group $G$ is an
+$\ell$-group. Choose $v_1$ at the next step to have degree one
+over $k$ and lie over a prime split completely in $N/k$, with no
+other prime of $k_{i-1}$ over that prime ramified at this step.
+Indeed in the auxiliary construction over $k_{i-1}$, with
+$h=\ell$ and $\beta=0$, impose the identity on $HN$ and $-I$ on $C$.
+These are compatible over $K'$ since $HN/K'$ has $\ell$-power
+degree. Chebotarev over $k_{i-1}$ gives a positive-density set
+of primes. We may take one of absolute residue degree one since
+those of higher degree have density zero, and avoid the finitely many
+residue characteristics already used or ramified in $N$.
+The prime below $v_1$ then splits
+in $N/k$ by the residue degree formula and normality.
+
+There are $[k_{i-1}:k]$ embeddings of $k_{i-1}$ into $N$ over
+$k$. The corresponding conjugates of $k_i/k_{i-1}$ base changed
+to $N$ are cyclic of degree $\ell$ and ramified above the chosen
+prime on pairwise disjoint nonempty sets of places of $N$.
+Indeed the primes above a split prime form a free transitive
+$G$-set, and those lying over $v_1$ form one orbit of
+$\Gal(N/k_{i-1})$. Its distinct translates partition that set.
+Thus inertia supplies an independent generator in each coordinate
+of the product of the conjugate cyclic groups. The normal closure
+has the full product as kernel over $N$. Its action on the
+embeddings, grouped by restriction to $k_{i-1}$, lies in
+$C_\ell\wr G$. Indeed a chosen lift for each embedding of
+$k_{i-1}$ identifies its fiber with the cyclic group of the
+step. An automorphism acts between two such fibers by a
+translation in these coordinates. Equality follows by order,
+proving the induction.
+\end{proof}
+
+\begin{corollary}\label{cor:cyclic-limit}
+The degree-$\ell$ construction can continue indefinitely with any
+sequence of nonnegative integers $c_i$ in place of the successive
+multiplicities $m$ at each step. At the union $k_\infty$ one has $A(k_\infty)=A(k)$
+and, for the restriction maps,
+\[
+   \varinjlim_i\Sha_\ell(A/k_i)
+   \simeq (\mathbb Q_\ell/\mathbb Z_\ell)^{(\kappa)},\qquad
+   \kappa=u+b+2\sum_{i\ge1}c_i ,
+\]
+where parentheses denote a direct sum and a divergent sum gives
+countably infinite $\kappa$.
+\end{corollary}
+\begin{proof}
+Each group embeds as $\ell$ times the next, so the limit is a
+divisible $\ell$-primary group. Its subgroup killed by $\ell$ is the
+union of the corresponding subgroups at finite stages. Formula
+\eqref{eq:cyclic-growth} gives the asserted dimension of this union.
+The classification of divisible groups finishes the proof.
+\end{proof}
+
+\subsection{Analytic rank zero and comparison with earlier results}
+
+Suppose $k$ is totally real of odd degree with solvable normal
+closure over $\mathbb Q$, and $A$ is the base change of a
+non-CM elliptic curve over $\mathbb Q$ with $L(A/k,1)\ne0$.
+If $\ell>5$ is good ordinary, split completely in $k$ and
+satisfies the image condition, every intermediate field $L$ between
+$k$ and a cyclic field of Theorem~\ref{thm:cyclic-growth} or the
+top field of Corollary~\ref{cor:cyclic-mixed}, including the top
+field itself, satisfies
+\[
+     L(A/L,1)\ne0,\qquad \#\Sha(A/L)<\infty .
+\]
+Indeed \eqref{eq:forward} gives rank zero and finite $\Sha$ over
+$k$. All the new primary groups in \eqref{eq:cyclic-growth}
+are finite at $\ell$, and the rank stays zero. These properties
+pass to arbitrary intermediate fields by restriction and
+corestriction, since the kernel on $\Sha$ is killed by the
+relative degree and the torsion of bounded order is finite.
+The new fields
+are totally real of odd degree, with $\ell$ split completely.
+Their normal closures over $\mathbb Q$ are solvable since adjoining
+all conjugates of a cyclic step over the preceding normal closure
+gives an abelian extension. The full image persists by the
+determinant argument above, also within a cyclic step.
+Apply \eqref{eq:backward} and then \eqref{eq:forward}.
+The base primary group vanishes for all sufficiently large
+$\ell$, so the exact realization by $P\oplus P$ applies on a set
+of primes of positive density by the prime selection in
+Section~\ref{sec:dihedstep}.
+
+\href{https://doi.org/10.1112/S0010437X22007734}{Ouyang--Xie}
+proved unboundedness of the $p$-rank of Tate--Shafarevich groups
+in cyclic extensions of degree $p$ in characteristic different
+from $p$. For elliptic curves over $\mathbb Q$,
+\href{https://arxiv.org/abs/2306.13365}{Vavasour and Wuthrich}
+bound this rank from below in their Theorem~2 using local data under
+a nonvanishing hypothesis. Two recent unreviewed manuscripts
+offer further comparisons.
+\href{https://hexagonmath.org/2612.00109v2}{Graham} treats
+fixed subgroups in cyclic fields at
+analytic rank zero and computes the full primary groups for
+a family in sufficiently large degrees (Theorems~1 and~9).
+In that construction
+the multiplicity of a factor of order $\ell^j$ is divisible
+by $2\ell^{j-1}$. Here each even multiplicity is
+available independently for every $1\le j\le n$ in one cyclic
+extension of degree $\ell^n$ when the initial primary group
+vanishes. For example, if the initial Selmer group is zero, we
+realize two copies each of $\mathbb Z/\ell^3$ and $\mathbb Z/\ell$
+in degree $\ell^3$ using two critical primes and one prime
+with inertia of order $\ell$ in addition to the silent auxiliaries.
+Theorem~1 of \href{https://hexagonmath.org/2612.03059v1}{Shaibat}
+states a shift of the old finite elementary divisors over
+$\mathbb Q$ in a family with one silent ramified prime.
+Both arguments allow an infinite base group. Here the critical
+and partially ramified primes allow arbitrary added pairs and
+identify the image of restriction. Neither manuscript is used in our proof.
+

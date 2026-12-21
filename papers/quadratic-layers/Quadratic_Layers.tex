@@ -1,0 +1,67 @@
+\input{preamble}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Quadratic layers and nonabelian extensions\par}
+\vspace{4pt}
+{\sffamily\large\color{muted} Selmer groups, parity and points of order eleven\par}
+\vspace{6pt}\hrule\vspace{9pt}
+
+Fix an elliptic curve $E/\Q$. A literal extension of the odd abelian
+stability claim is impossible. Already in quadratic fields, the
+$2^\infty$-Selmer corank must rise in half the family by parity.
+For dihedral quartic fields, even equality of points over $\Q$
+fails on a positive proportion. We propose the following replacements.
+
+\paragraph{A quadratic layer.} For a typical quadratic extension $L/K$
+of a fixed number field and irreducible $E[2]$ over $K$, we recover the
+integral $2$-primary Selmer module over $L$ from the base, the twist
+and the local norm indices. In particular, for the reduced
+$2$-primary Tate--Shafarevich groups $B$ defined below,
+\[
+   2B(E/L)\simeq B(E/K)\oplus B(E^\chi/K)
+\]
+with opposite actions on the two summands. This part reuses the
+integral argument of the earlier draft. It is independent of the
+proposed odd-prime distribution theorem.
+
+\paragraph{Nonabelian families.} For fixed degree $2^j$, count fields
+whose normal closures have $2$-power degree by their own absolute
+discriminants. Under the curve hypotheses in Section~\ref{sec:towers},
+almost every such field has a unique last quadratic step.
+Rank rises by at most one at this step with probability tending to one.
+For dihedral quartics we obtain two possible leading growth rates,
+$5/6$ and $2/3$, for $\log_2\# B$ divided by $\log\log X$.
+The weights are determined by the quadratic subfield.
+
+\paragraph{An application.} Among \emph{all} quartic fields ordered by
+absolute discriminant, the proposed bounds in Section~\ref{sec:eleven}
+give lower asymptotic densities above $5.2\%$ for fields admitting no elliptic
+curve with a point of order $11$ and above $3.7\%$ for those admitting
+infinitely many distinct $j$-invariants. The first bound uses Smith's theorem and existing field counts.
+Neither bound uses the higher Selmer distribution argument of the
+earlier draft.
+
+\paragraph{Other groups.} We give a separate weighted argument for
+all fixed elementary abelian $2$-groups in conductor order, an
+obstruction over pure cubic fields and an existence construction for
+the odd Heisenberg group. A general density theorem for nonabelian
+Galois extensions remains open here.
+
+\vfill
+{\small\color{muted}Prepared with OpenAI Codex for specialist review.
+These are proposed deductions, without human refereeing or Lean
+verification. No assertion of priority is made. No finiteness
+conjecture for $\Sha$ is assumed unless explicitly indicated.\par}
+\clearpage
+\input{quadratic}
+\input{towers}
+\input{eleven}
+\clearpage
+\input{weighted}
+\input{multi}
+\input{obstructions}
+\input{heisenberg}
+\end{document}

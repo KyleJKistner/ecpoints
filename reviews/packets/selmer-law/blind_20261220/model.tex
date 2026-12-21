@@ -1,0 +1,147 @@
+\section{Compatible alternating presentations}\label{sec:coherent}
+For a finite set $T\subset\cP$ put $b_\ell=\min(n,v_p(\ell-1))$.
+Let $H_\ell$ be the quotient of $(\Z/\ell)^\times$ of order
+$p^{b_\ell}$ and set $H_T=\prod_{\ell\in T}H_\ell$,
+$\Lambda_T=\Zp[H_T]$. Write $\theta_T$ for the natural
+cyclotomic map from the absolute Galois group.
+
+\begin{lemma}\label{lem:models}
+There are matrices $M_T\in\Mat_d(\Lambda_T)$ with
+\[
+ M_T^\dagger=-M_T,\quad M_\varnothing=D,\qquad
+ M_T\longmapsto M_{T'}\quad(T'\subset T)
+\]
+where the projection forgets the other factors. For a quotient
+$H_T\twoheadrightarrow G'$ with field $L$, the specialization
+presents $\X_L$ over $\Zp[G']$. At each finite coefficient level
+these two-term complexes come with compatible identifications
+with the paired Selmer complexes, including upon further change
+of coefficients.
+\end{lemma}
+
+\begin{proof}
+We use the ordinary Selmer complex of [N, \S\S 3,6,8,9] and
+the method of [MR, \S\S 6--7]. Put
+$S=\{p,\infty\}\cup\{v:v\mid N\}\cup T$ and
+$\mathcal V=T_pE\otimes_{\Zp}\Lambda_T(\theta_T^{-1})$.
+Use the mapping fibre
+\[
+ C_T=\operatorname{Fib}\left(
+ R\Gamma(G_{\Q,S},\mathcal V)
+ \longrightarrow R\Gamma(\Q_p,\mathcal V^-)\right)              \tag{2.1}
+\]
+where the superscript denotes the unramified ordinary quotient.
+For $\ell\mid N\prod_{q\in T}q$ we have $E(\Q_\ell)[p]=0$ by (H3) or good reduction. This stays true over local $p$-extensions,
+since a nonzero vector space in characteristic $p$ with an action of
+a finite $p$-group has nonzero invariants. Local duality and the local
+Euler characteristic formula give $H^i(\Q_\ell,E[p])=0$ in every
+degree. The deformed local complexes vanish by derived reduction
+and Nakayama. At a good prime in $T$ this uses the full
+local complex, without assuming base change for inertia invariants.
+At a forgotten good prime with unramified coefficients, the
+unramified complex is also acyclic since Frobenius minus one is
+invertible modulo the maximal ideal. The localization sequence
+therefore identifies inflation from the smaller $S$ with a
+quasi-isomorphism. The extra local term is the cone
+of the map from the unramified to the full complex. The
+identifications commute for nested sets. They preserve the
+pairing by cup product functoriality and compatibility of the
+compact support trace with enlargement of $S$. More explicitly, take the intermediate fibre for the smaller
+global group with an extra map to the unramified complex at the
+forgotten prime. Omission and inflation to the full complex are
+quasi-isomorphisms for the old elliptic coefficients. For scalar
+compact support the traces agree on the intermediate fibre,
+since the unramified $H^2$ is zero and the trace is the sum of
+the local invariants. At infinity use the modified local term,
+acyclic at odd $p$.
+
+At $p$ the unramified quotient on $p$-power torsion has no invariants
+by non-anomaly at every finite layer. The local $H^2$ of the
+ordinary submodule vanishes by duality. In particular
+$H^1$ of the discrete ordinary submodule is divisible by the
+multiplication-by-$p$ sequence and the vanishing of
+$H^2$ on the residual line. The ordinary subcomplex thus
+realizes the Kummer condition, with no defect from unramified
+invariants [N, Lemma 9.6.7.3]. The unramified $H^1$ on
+the quotient is zero since Frobenius minus one is invertible.
+These facts also identify the discrete local conditions in duality.
+
+At finite level this follows as well by taking inverse images
+from $E[p^\infty]$. Both it and its ordinary quotient have zero
+local invariants, so $H^1$ of their $p^a$-torsion injects into
+the respective infinite-level $H^1$. The same comparison for
+global Selmer groups uses the absence of global $p$-torsion.
+
+We work throughout at finite precision $a$, replacing $\Lambda_T$
+by $R_a=(\Z/p^a)[H_T]$. Here is a direct justification of
+perfectness and coefficient change (compare [N, \S\S 3,4,8]).
+Each continuous cochain term is a filtered union of finite free
+modules of locally constant maps, hence flat and therefore free
+over the Artinian local ring $R_a$. The terms commute with finite
+coefficient change. Split the residue complex in each degree
+into boundaries, cohomology representatives and a complement of
+the cycles. Lift bases of the last two parts, and use the
+differentials of the lifted complements in the preceding degree
+as lifts of the boundary bases. Together these are bases, even
+in infinite rank. Indeed the lifted change of basis and its
+lifted inverse compose in either order to the identity modulo
+a nilpotent ideal of endomorphisms. The complements and their
+images now give a contractible subcomplex split in each degree.
+Its quotient is homotopy equivalent to the original complex,
+with free ranks equal to the residual cohomology dimensions.
+This equivalence survives every coefficient change.
+
+In the fibre
+the residual $H^0$ vanishes by irreducibility, and the residual
+$H^3$ vanishes since $H^2(\Q_p,E[p]^-)=0$ by local duality
+and the nontrivial inertia action on $E[p]^+$. In particular the
+minimal model has terms only in degrees $1,2$. Both ranks
+are $d$ by residual duality and the Kummer comparison. In a
+field specialization Shapiro with the inverse twist gives
+the natural action on compact cohomology. Poitou--Tate duality
+identifies $H^2$ with the dual of $\Sel_{p^a}(E/L)$, hence
+with $\X_L/p^a$. No $p$-torsion point appears over such a field by the
+same $p$-group argument.
+
+The Weil pairing, sesquilinear by applying $*$ in the second
+variable, cup product and the compact support trace give a
+degree-three pairing on this complex. The local conditions are
+isotropic with complementary annihilators in the derived sense.
+On the free representative take a chain map realizing the
+pairing and replace it by half its difference with its graded
+adjoint. This preserves its residual perfectness by ordinary
+Poitou--Tate duality and skew symmetry of the Weil pairing.
+In degrees two against one its matrix is therefore invertible.
+Choose dual bases so that the pairing there is $v^t w^*$.
+The chain identity $\langle dx,y\rangle=\langle x,dy\rangle$
+for degree-one inputs now gives $M_T^\dagger=-M_T$. At
+augmentation the matrix is alternating, so simultaneous dual
+basis change gives $D\bmod p^a$ by alternating Smith
+form, since the cokernel is $\X_\Q/p^a$.
+We use the skew projection of the cup pairing throughout.
+
+For clarity, choose the presentations simultaneously by compactness.
+Exhaust $\cP$ by increasing finite sets and increase $a$ to infinity. At each stage make a
+single choice for the largest set, and project it together with
+its paired identification to all subsets and smaller
+precisions. At a fixed pair $(T,a)$ there are only finitely many
+matrices and homotopy classes of comparisons to a fixed perfect
+representative over $(\Z/p^a)[H_T]$. The comparison maps for
+nested sets are the canonical derived maps just described.
+A diagonal subsequence stabilizes all these choices. Its limits
+give the desired simultaneous matrices and compatible finite
+identifications. In particular these may be tensored further
+to finite rings with involution. At a field quotient the degree
+two cokernels agree with $\X_L$ modulo every $p^a$.
+One may take a compatible sequence of isomorphisms by the same
+finite-choice argument. Completeness gives the integral assertion.
+\end{proof}
+
+For a square-zero deformation $R[\eps]/\eps^2$, $\eps^*=-\eps$,
+suppose that the old matrix over $R$ is zero. If the new matrix
+is $\eps B$, the connecting map in the coefficient sequence,
+identified using $z\mapsto\eps z$, is $B$ in the old bases.
+In particular $B^\dagger=B$. Pairing its image against the old
+degree-one basis recovers $B$ up to transposition by the order
+of indexing. This observation only uses the two free terms over
+$R$. It applies even if $R$ is not Gorenstein.

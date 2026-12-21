@@ -1,0 +1,171 @@
+\subsection{Direct comparison on rational points}
+\label{sec:direct}
+Here is a calculation that avoids using finiteness of $\Sha$ over
+any auxiliary field. We use the notation and conditions on local
+torsion in Section \ref{sec:horizontal}. Neither the orientation
+nor the analytic comparison is needed. Choose an odd $k=p^a$
+annihilating $G$, and a homomorphism $\chi:G\to R=\Z/k$.
+Use the Weil pairing additively, with values in $R(1)=\mu_k$.
+The first-order twist sends $g$ to $1-\epsilon\chi(g)$, with
+$\epsilon^2=0$. Let $B_\chi$ be its connecting pairing on
+the finite Selmer group for $E[k]$. This is the pairing of the
+connecting map with degree one, using Poitou--Tate duality.
+
+\begin{proposition}\label{prop:direct}
+On rational Kummer classes, $B_\chi$ equals the projection by
+$\chi$ of the Mazur--Tate pairing, up to a single overall sign.
+The same sign works for all characters. In particular the
+determinants agree in even rank. There is no finiteness hypothesis.
+\end{proposition}
+
+\begin{proof}
+A pairing with values in $G=I/I^2$ is determined by these
+characters. We give a calculation on the diagonal and use
+polarization. The connecting pairing is symmetric. This follows
+from the duality with inversion of the twist, or the cochain
+calculation (D1)--(D3) below, which applies for any such $\chi$
+after allowing all primes of $m$ in the local sum. The same
+calculation for the biextension uses symmetry on points reducing
+to the identity at $m$.
+
+Multiply a rational point $P$ by a common integer prime to $p$
+so that its new value $R_0$ is on the identity components at bad
+reduction and reduces to $O$ at every prime dividing $pm$.
+The index conditions allow the same multiplier on both entries.
+On the N\'eron identity model put $\mathcal D=\mathcal O([O])$
+with rigidification at $O$ given by the minimal differential.
+Choose a generator $e$ of the integral fibre $\mathcal D_{R_0}$
+over $\Z$. On the generic fibre the rigidified cubical isomorphism
+gives
+\[
+ [k]^*\mathcal D=\mathcal D^{\otimes k^2}.
+\]
+It extends over the identity model. A discrepancy could only be
+a vertical divisor, which is pulled back from the base by
+irreducibility of the smooth connected fibres and is fixed to
+zero by rigidification. The same observation applies to the
+diagonal of the Poincar\'e bundle, which is
+$\mathcal D^{\otimes 2}$ or its inverse according to the chosen
+principal polarization convention.
+
+In the biextension definition of the tame height, the integral
+generator gives trivial contributions at all unramified finite
+places. The contribution at $v\mid m$ is the image under local
+reciprocity of the rigidified reduction of $e$ at $O$, raised
+to the common power $2$ or $-2$. Indeed the unramified splitting
+uses the integral lattice, and the tame splitting over points
+reducing to $O$ uses the reduction of the fibre with its
+trivialization along the zero section. Principal units map to
+zero. There is no contribution at infinity in odd order.
+These are the local splittings of the Mazur--Tate biextension
+pairing [Tan, \S2.1, (L3)--(L4) and Remarks 1--3,
+\S2.2, Definitions 2.6 and 2.8]. The tame set consists of
+primes dividing $m$ alone. A local integral frame reducing to
+the rigidified vector one gives the tame splitting, since
+changes of such frames are principal units and rigidification
+is compatible with both addition laws. Changing $e$ by $-1$ has no effect.
+
+\paragraph{A symmetric section.}
+On the elliptic curve use the theta group of
+$\mathcal D^{\otimes k}$. Recall its description as the lifts
+of translations by $t\in E[k]$ to that line, with scalar kernel
+$\mathbb G_m$. Its commutator is the Weil pairing or its inverse.
+These are the usual theta group properties for the $k$-fold
+principal polarization [Mu]. They hold also as group schemes
+over $\Z_p$ by the same description for abelian schemes. More
+explicitly the homomorphism to the dual defined by this line
+is $k$ times a principal polarization, so over its kernel lifts
+exist fppf locally and form a scalar torsor. The commutator
+identity extends from the generic fibre by flatness.
+
+Write $\iota$ for conjugation by the normalized symmetry over
+$[-1]$. For any lift $h$ over $t/2$ set
+\[
+        s(t)=h\,\iota(h)^{-1}.
+\]
+This definition is independent of the lift, hence descends and
+is Galois equivariant. It has $\iota(s(t))=s(-t)=s(t)^{-1}$.
+On the $k$-th tensor power $[k]^*\mathcal D$, $s(t)$ gives just
+the canonical translation over $[k]$. In fact $h$ on that tensor
+power differs from canonical translation by a scalar, and
+$\iota(h)$ has the same scalar. Thus
+\[
+ s(t)s(u)=c(t,u)s(t+u),\qquad c(t,u)\in\mu_k .
+\]
+Conjugating by $\iota$ gives $c(t,u)=c(u,t)^{-1}$, so
+$c(t,u)^2$ is the commutator. In additive notation,
+$c(t,u)=\delta_0 [t,u]/2$ with a fixed $\delta_0\in\{1,-1\}$.
+
+\paragraph{A global primitive.}
+Choose $Y$ with $kY=R_0$ in the formal group at the chosen
+place over $p$. Choose a vector $W\in\mathcal D_Y^{\otimes k}$
+with $W^{\otimes k}=e$ under the cubical isomorphism.
+For $x(g)=gY-Y$ define the multiplicative cochain $\delta$ by
+\[
+       gW=\delta(g)s(x(g))W.
+\]
+The action on the $k$-th tensor power shows that $\delta(g)$
+lies in $\mu_k$. Computing $ghW$ in two ways gives
+$d\delta(g,h)=c(x(g),g x(h))$ in additive notation. Hence
+$b=2\delta_0\delta$ satisfies $db=x\cup x$. At good primes
+away from $p$ both choices are unramified, since multiplication
+by $k$ and taking the $k$-th root of the integral generator
+are \'etale there. Thus these are cochains on the Galois group
+unramified outside $pN$ and infinity.
+
+For $v\mid Nm$, take $Y_v\in E(\Q_v)$ with $kY_v=R_0$.
+Such a point exists uniquely because there is no local $p$-torsion
+and the formal group is uniquely $k$-divisible. It is on the
+identity component, and at $v\mid m$ it reduces to $O$. Set
+$u=Y-Y_v$, so $x(g)=gu-u$ locally. Writing $W=s(u)W_v$ shows
+that the local cochain $\delta$ equals the Kummer cocycle of
+$W_v^{\otimes k}=e$ plus $c(u,x)$ in additive notation. Indeed
+$s(x)s(u)=c(x,u)s(gu)$. Therefore
+\[
+ b-u\cup x
+\]
+is $2\delta_0$ times the Kummer class of the scalar of $e$
+relative to the $k$-th power of any local basis of
+$\mathcal D_{Y_v}^{\otimes k}$. Taking an integral basis gives
+a unit by the extended cubical isomorphism. At $v\mid m$ its
+reduction modulo $k$-th powers is the rigidified reduction of
+$e$, since $Y_v$ reduces to $O$.
+
+\paragraph{The ordinary place.}
+The restriction of $x$ takes values in the connected part
+$H=E[k]^0$ at $p$. This finite flat subgroup is isotropic for
+the Weil pairing, as one sees on the cyclic generic fibre.
+Consequently $s|_H$ is a group action. The formal preimages of
+$R_0$ under $[k]$ constitute a finite flat $H$-torsor over
+$\Z_p$. Indeed the fibre of $[k]$ is finite flat, and the
+open and closed part reducing to the identity of the special
+fibre is nonempty and finite flat by henselianity. Subtraction
+of two such lifts factors through $H$, proving the torsor
+assertion. Over this torsor the choices of $W$ form a
+$\mu_k$-torsor. The action of $s|_H$ on the choices is integral,
+commutes with scalars, and preserves the power condition.
+Faithfully flat descent gives a $\mu_k$-torsor over $\Z_p$.
+Its generic cocycle is precisely $\delta|_p$, by the defining
+equation for $gW$. Hence the Kummer class of $b|_p$ has zero
+valuation, by the flat Kummer sequence over $\Z_p$.
+
+Finally use the mapping-fibre calculation in the proof of
+Lemma \ref{lem:cup}. It requires only the local conditions just
+verified and $db=x\cup x$. At all $v\mid pN$ the character is
+unramified and the corrected Kummer classes are units. At
+$v\mid m$ the remaining contributions are $2\delta_0$ times
+the reciprocity evaluations of the rigidified reductions of
+$e$, up to a common sign. This is the desired diagonal identity.
+Polarization and division by the square of the initial multiplier
+prove the result. The argument for the integral connecting map
+uses $\Z_p[G]/I^2\to R[\epsilon]/(\epsilon^2)$ given by
+$g\mapsto1+\epsilon\chi(g)$. This gives the inverse twist on
+coefficients. On a free two-term complex in degrees $1,2$ the
+second cohomology commutes with reduction by right exactness.
+Cup products and local traces with $1/k$ sent to $1\in R$
+are compatible with the reduction, so evaluating the connecting
+map against integral classes gives precisely the required
+projection. The characters separate the entries before taking
+any determinant. This proof also works for a single
+nonfaithful character when the quotient has smaller exponent.
+\end{proof}

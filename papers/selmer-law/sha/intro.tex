@@ -1,0 +1,156 @@
+\section{The distribution and its scope}
+\label{sec:intro}
+Fix an elliptic curve $E/\Q$ of conductor $N$ and an odd prime $p$.
+Throughout suppose
+\begin{enumerate}[label={\rm(H\arabic*)},leftmargin=3em]
+\item the image on $E[p]$ is $\GL_2(\Fp)$,
+\item $E$ has good ordinary reduction at $p$ and $p\nmid\#E(\Fp)$,
+\item $E(\Q_v)[p]=0$ at each $v\mid N$.
+\end{enumerate}
+Write
+\[
+ \cP=\{\ell\nmid pN:\ \ell\equiv1\bmod p,\quad p\nmid\#E(\F_\ell)\},
+ \qquad \cP_n=\{\ell\in\cP:\ \ell\equiv1\bmod p^n\}.
+\]
+For a nontrivial finite abelian $p$-group $G$ of exponent $p^n$,
+our family consists of fields $F/\Q$ with Galois group $G$ and
+all ramified primes in $\cP$. We use conductor ordering and mark
+each field by a uniformly chosen isomorphism $\Gal(F/\Q)\simeq G$.
+Every field gets the same number of markings. For elementary abelian
+$G$ this agrees with discriminant ordering since every nontrivial
+inertia group then has order $p$.
+
+This restriction on \emph{every} ramified prime gives zero density
+inside the family allowing all tame conductor primes. Every density
+here is relative to the restricted family. We do not resolve the
+rank distribution for unrestricted cyclic fields.
+
+Put
+\[
+ \X_L=\Sel_{p^\infty}(E/L)^\vee,\qquad
+ d=\dim_{\Fp}\Sel_p(E/\Q),\qquad
+ \rho=\rk_{\Zp}\X_\Q .
+\]
+The superscript $\vee$ denotes Pontryagin duality. Since $E(\Q)[p]=0$,
+$d$ is the minimal number of generators of $\X_\Q$. Its finite
+elementary divisors occur in pairs by Cassels--Tate duality modulo
+divisible subgroups. Fix an alternating matrix
+\[
+ D=0_\rho\ \oplus\ \bigoplus_\nu
+    p^{a_\nu}\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad a_\nu\ge1,\qquad \coker D\simeq\X_\Q.
+\]
+For a first version of the arithmetic argument we will use
+\[
+                        D\equiv0\pmod {p^n}.                  \tag{1.1}
+\]
+This holds automatically for elementary abelian groups, regardless
+of the base $\Sha$. It holds for every $n$ if $\Sha(E/\Q)[p]=0$.
+Section \ref{sec:remove} removes (1.1) entirely. The case $d=0$
+uses empty matrices.
+
+Let $\Lambda_G=\Zp[G]$, let $I_G$ be its augmentation ideal,
+and let $*$ send $g$ to $g^{-1}$. Put $M^\dagger=(M^*)^t$ and
+\[
+     \mathcal K_G=\{U\in\Mat_d(I_G):U^\dagger=-U\}.
+\]
+Choose $U$ with Haar probability measure on this compact additive
+group and set $M=D+U$.
+
+\begin{theorem}[Joint Selmer law]\label{thm:main}
+Under \textup{(H1)--(H3)}, as the conductor
+bound tends to infinity,
+\[
+  \left(\X_{F^H}\right)_{H\le G}
+     \quad\Longrightarrow\quad
+  \left(\coker_{\Zp[G/H]}\big(M\bmod H\big)\right)_{H\le G}.
+                                                               \tag{1.2}
+\]
+Here $M\bmod H$ means projection to the group ring of $G/H$.
+The convergence is in total variation on tuples of isomorphism
+classes of modules with the indicated actions. In particular, with
+limiting probability one the Selmer corank and Mordell--Weil rank
+remain unchanged in every subfield.
+
+If $\Sha(E/\Q)[p^\infty]$ is finite, then all
+$\Sha(E/F^H)[p^\infty]$ are finite with probability tending to one.
+Their joint limiting law is that of the Pontryagin duals of the
+torsion submodules on the right of (1.2).
+\end{theorem}
+
+We construct coherent choices of matrices before taking quotients.
+Uniformity after averaging over basis changes trivial at
+augmentation gives the intrinsic law (1.2). There
+is no claim that every choice of bases gives the same matrix law.
+
+\begin{corollary}[Fixed degree, arbitrary exponent]\label{cor:fixed}
+Suppose $\Sha(E/\Q)[p]=0$ and $r=\rk E(\Q)>0$.
+For every $k\ge0$, a positive relative density of cyclic degree-$p$
+fields in this family have
+\[
+ \rk E(F)=r,\qquad
+ \Sha(E/F)[p^\infty]\simeq
+        (\Z/p^k)^{r(p-1)}.                                    \tag{1.3}
+\]
+For each fixed $k$ there are infinitely many such fields with
+pairwise disjoint ramification. The base curve, $p$ and the
+extension degree all stay fixed as the exponent grows.
+\end{corollary}
+
+We give the full cyclic distribution in Section \ref{sec:cyclic}.
+For $G=C_3^3$ we exhibit two distinct group structures with the
+same first-order data and the same groups in every proper
+subfield, each on a set of positive relative density.
+
+\subsection{Mechanism and precedent}
+Our starting points are the organizing complexes of Mazur--Rubin
+[MR] and the single-prime calculation of Shaibat [Sh]. Under
+its hypotheses that preprint gives a presentation for allowed
+abelian extensions, a uniform symmetric first derivative on the
+full residual Selmer group after averaging over markings, a
+higher-precision version on independent lifts, and exact cyclic
+growth on the nonsingular locus [Sh, Theorems 1, 3 and Propositions
+2, 7]. Here the coefficient module is deformed
+by previously chosen characters. Under (1.1) the old differential
+is zero in a deliberately truncated ring. In general it equals
+$D$ there after changing bases, and each pair of basis vectors
+is used at a precision where both are cycles. This permits a further
+Frobenius calculation with those coefficients. It controls monomials
+involving \emph{distinct} primes to any prescribed order. Finite
+differences at disjoint groups of primes then extract these monomials
+from a single group-ring specialization. No division by a factorial
+is involved, including at orders larger than $p$.
+
+A prime-counting step is essential. A collection of auxiliary
+primes can be arbitrarily large and still have all its first
+derivatives zero. We find a finite selection with the required
+mixed coefficients inside a typical conductor. This uses ordinary
+Chebotarev in fixed finite extensions.
+
+The sets $\cP_n$ coincide with the orderly primes of order $n$
+of Kriz--Nordentoft [KN, Definition 4.1] for the form of $E$,
+since $\#E(\F_\ell)\equiv 2-a_\ell(E)\pmod p$ for $\ell\equiv1\bmod p$
+of good reduction. Their Corollary 5.2 constructs compatible
+group-ring elements for horizontal $p$-adic $L$-functions.
+For base change and Bockstein maps on Selmer complexes over
+finite abelian extensions see also [BKS, \S 5.3].
+
+Smith [Sm1, Sm2] develops higher pairing distributions and
+mixed differences for twist families. In the odd self-dual
+cyclic base change example [Sm2, Example 3.9], controlling the
+diagonal of a symmetric pairing is a specific obstacle. Our
+local restrictions allow the commutators in Section
+\ref{sec:mixed} to translate diagonal entries as well.
+Keliher--Park [KP] study residual Selmer ranks in cyclic
+extensions. Bartel [Ba] explains order relations for products
+of cyclic groups.
+
+Ouyang--Xie [OX] prove unbounded $p$-rank in cyclic degree $p$
+extensions. Clark--Sharif [CS] construct elements of order $P$
+over extensions of degree $P$. Graham [Gr] determines invariant
+parts and also entire groups on constructed large-degree fields
+in analytic rank zero. The distinction in Corollary
+\ref{cor:fixed} is the unbounded exponent at fixed degree,
+with a bounded number of generators and fixed positive rank.
+We use no rank conjecture, finiteness conjecture, or Iwasawa
+main conjecture in proving Theorem \ref{thm:main}.

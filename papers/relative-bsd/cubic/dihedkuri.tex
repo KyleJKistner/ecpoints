@@ -1,0 +1,200 @@
+\section{Integral presentations and central values over abelian fields}
+\label{sec:cyclic-values}
+
+Fix a non-CM elliptic curve $E/\mathbb Q$. Write
+$\Omega_E=\int_{E(\mathbb R)}|\omega_E|$ for its real period with
+respect to a N\'eron differential. For the rest of this section let $\ell>5$
+be a sufficiently large good ordinary prime with
+$\ell\nmid\#E(\mathbb F_\ell)$. All exclusions concern $E$ alone.
+Fix embeddings of the algebraic numbers into $\mathbb C$ and
+$\overline{\mathbb Q}_\ell$. For a Dirichlet character $\psi$ of
+conductor $f$ put
+$\tau(\psi)=\sum_{a\bmod f}\psi(a)e^{2\pi i a/f}$ with
+$\tau(1)=1$. Characters of abelian extensions correspond to
+Dirichlet characters by arithmetic Frobenius.
+
+\subsection{A square presentation at finite level}
+
+Let $L/\mathbb Q$ be any finite abelian $\ell$-extension.
+We allow ramification at $\ell$. Bad primes are automatically
+unramified when $\ell$ exceeds every bad prime, since the inertia
+order at $q\ne\ell$ divides $q-1$ by local class field theory.
+Put $G=\Gal(L/\mathbb Q)$, $R=\mathbb Z_\ell[G]$ and
+$S=\{q\ne\ell:q\text{ ramifies in }L\}$.
+For intermediate fields $F$ or their cyclotomic $\mathbb Z_\ell$-extensions,
+let $\Sel^S_{\ell^\infty}(E/F)$ be the classical Selmer group
+with all conditions above $S$ removed. Write
+$X_F^S=\Sel^S_{\ell^\infty}(E/F)^\vee$ with the contragredient action.
+
+\begin{proposition}\label{prop:kurihara-square}
+The module $X=X_L^S$ has a presentation
+\[
+ R^d\xrightarrow{D} R^d\longrightarrow X\longrightarrow0,
+ \qquad X_G\simeq X_{\mathbb Q}^S ,
+\]
+and more generally $X_{\Gal(L/M)}\simeq X_M^S$ for every
+intermediate field $M$ with $S$ unchanged. The determinant
+$\det D$ is a unit multiple in $R$ of Kurihara's element
+$\xi_{L,S}$. For any $\chi\in\widehat G$ of conductor $f_\chi$,
+write $P_q(x)=1-a_q(E)x+qx^2$ at $q\in S$. With $\alpha$ the unit
+root of $x^2-a_\ell(E)x+\ell$, put
+\[
+ e_\ell(\chi)=
+ \begin{cases}
+ (1-\alpha^{-1}\chi(\ell))(1-\alpha^{-1}\chi(\ell)^{-1})
+       &\ell\nmid f_\chi,\\
+ \alpha^{-\ord_\ell(f_\chi)}&\ell\mid f_\chi .
+ \end{cases}
+\]
+Then $e_\ell(\chi)$ is a unit and
+\begin{equation}\label{eq:kurihara-general}
+ \chi^{-1}(\xi_{L,S})=
+ e_\ell(\chi)\tau(\chi^{-1})\frac{L(E,\chi,1)}{\Omega_E}
+ \prod_{\substack{q\in S\\q\nmid f_\chi}}
+       \bigl(-q\chi(q)P_q(\chi(q)^{-1}/q)\bigr).
+\end{equation}
+The Gauss sums satisfy
+$\prod_{\chi\ne1}\tau(\chi^{-1})=\sqrt{|\operatorname{disc}L|}$.
+\end{proposition}
+
+\begin{proof}
+We first check the hypotheses of
+\href{https://arxiv.org/abs/1407.2465}{Kurihara,
+\emph{The structure of Selmer groups of elliptic curves and modular
+symbols}}. We use the numbering of the preprint. For large $\ell$
+the action on $T_\ell E$ is surjective by Serre's open image theorem
+and $\ell$ avoids all Tamagawa factors over $\mathbb Q$.
+For the algebraic $\mu$-invariant over the cyclotomic
+$\mathbb Z_\ell$-extension of $\mathbb Q$ we use the vanishing in
+\href{https://arxiv.org/abs/2612.29268}{Geng--Zhai,
+\emph{On Greenberg's conjecture for elliptic curves}},
+Theorem~1.1, a preprint of 17 December 2026. This is the only
+input here from that preprint. Together with ordinarity and
+non-anomalous reduction this gives Kurihara's (i)--(iv).
+The ordinary and non-anomalous conditions hold on a set of
+density one. Indeed for $\ell>5$ the excluded traces are
+$0$ and $1$ by the Hasse bound. For any sufficiently large
+auxiliary prime $t$, each fixed trace modulo $t$ has density
+$O(1/t)$ by surjectivity on $E[t]$ and Chebotarev. Let $t$ tend
+to infinity.
+
+The integral main conjecture over $\mathbb Q$ in Kurihara's
+(2.5) follows from
+\href{https://doi.org/10.1093/imrn/rnaf082}{Burungale--Castella--Skinner,
+\emph{Base change and Iwasawa main conjectures for $\mathrm{GL}_2$}},
+Theorem~1.1.2(b). Surjectivity implies residual irreducibility and
+gives a lift of $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$
+in the kernel of the cyclotomic character, verifying their (im).
+The analytic term is the Mazur--Swinnerton-Dyer function on
+the trivial branch. Kurihara constructs it from the real N\'eron
+period in (1.1) and the unit-root stabilization in Section~2.1.
+Using the positive real lattice period instead would change this
+period by at most a factor of two.
+
+Write $L_\infty=L\mathbb Q_\infty$ for the cyclotomic tower.
+To allow mixed tame and wild characters, let $K$ be the abelian
+field cut out by the prime-to-$\ell$ conductor parts of the
+characters of $G$. More explicitly each Dirichlet character factors
+as $\chi=\chi_0\chi_\ell$, with $\chi_0$ of conductor prime to
+$\ell$ and $\chi_\ell$ of $\ell$-power conductor. Since $\chi_\ell$
+has $\ell$-power order, it factors through $\mathbb Q_\infty$.
+Consequently $L_\infty=K\mathbb Q_\infty$, $K$ has ramification
+set $S$, and $K\cap\mathbb Q_\infty=\mathbb Q$. Set
+\[
+ H=\Gal(K/\mathbb Q),\qquad
+ \Gamma=\Gal(\mathbb Q_\infty/\mathbb Q),\qquad
+ \Delta=\Gal(L_\infty/L)\subset H\times\Gamma .
+\]
+In particular $G=(H\times\Gamma)/\Delta$. We need no decomposition
+of $L$ as a compositum of subfields of $K$ and $\mathbb Q_\infty$.
+
+Kurihara, Theorem~2.2.1 and its proof applied to $K$, give
+projective dimension at most one over
+$\mathcal R=\mathbb Z_\ell[H][[\Gamma]]$ for $X_{L_\infty}^S$
+and torsion over $\Lambda=\mathbb Z_\ell[[\Gamma]]$.
+Indeed the module is finitely generated over $\mathbb Z_\ell$.
+The ring $\mathcal R$ is local since $H$ is an $\ell$-group.
+A finite free surjection onto $X_{L_\infty}^S$ therefore has
+finite free kernel. The two free ranks are equal by restriction
+to $\Lambda$, since $\mathcal R$ is free of rank $\#H$ over
+$\Lambda$ and the cokernel is torsion. Taking $\Delta$-coinvariants
+is right exact and sends $\mathcal R$ to $R$. Exact control in
+Kurihara, Remark~2.3.2, applied to $L$ identifies the resulting
+cokernel with $X_L^S$, giving the asserted square presentation.
+The control assertion there allows ramification at $\ell$ and
+keeps the ordinary condition at $\ell$. The first arrow after
+specialization can have a kernel.
+
+The proof of Theorem~2.2.1 also identifies
+$(X_{L_\infty}^S)_H$ with $X_{\mathbb Q_\infty}^S$ by restriction
+on discrete groups. Hence
+\[
+ X_G=(X_{L_\infty}^S)_{H\times\Gamma}
+    \simeq (X_{\mathbb Q_\infty}^S)_\Gamma
+    \simeq X_{\mathbb Q}^S
+\]
+by control over $\mathbb Q$. For the intermediate assertion
+let $M_\infty=M\mathbb Q_\infty$. The extension
+$L_\infty/M_\infty$ descends at sufficiently high cyclotomic
+levels to extensions unramified outside $S$. Indeed once the
+wild character parts are absorbed, these finite extensions come
+from the fields cut out by the tame components, by the same
+decomposition as for $K$ above. At these levels restriction
+identifies the relaxed group downstairs with the invariants
+upstairs. There is no global $\ell$-torsion by the image hypothesis.
+Local restriction is injective on the obstruction groups away
+from $S$. For clarity, over an unramified local extension the
+norm on the connected residue group is onto by Lang's theorem.
+It is also onto on the formal subgroup since the maps on the
+successive quotients are finite-field traces and the filtration
+is complete. Component groups have order prime to $\ell$ for
+large $\ell$ at the finitely many bad rational primes, uniformly
+over unramified extensions. Thus the norm is surjective on
+$\ell$-primary completions, giving injectivity by local duality.
+Passing to the direct limit commutes with taking invariants for
+the fixed finite group $\Gal(L_\infty/M_\infty)$. Applying exact
+cyclotomic control over $M$ now gives the assertion.
+
+Kurihara, Theorem~2.2.2(2) and Remark~2.3.2, equation~(2.14), give
+\[
+ (\det D)=\operatorname{Fitt}_{0,R} X=(\xi_{L,S}).
+\]
+Here $S$ consists of good primes different from $\ell$ and contains
+every ramified prime away from $\ell$. Equality of principal ideals implies association
+in the local ring $R$, even for zero divisors.
+
+To evaluate the generator put $F=L^{\ker\chi}$.
+All characters are even and their prime-to-$\ell$ conductors
+are squarefree by tame ramification. Kurihara's (2.7) gives the projection on the fields
+cut out by the tame components in the cyclotomic tower. Specializing
+to $F$ then projects $\xi_{L,S}$ to $\xi_{F,S}$, including when
+$\chi$ has wild conductor. By the definition preceding (2.7), at each
+$q\in S$ unramified in $F$ the extra multiplier evaluates to
+\[
+ -\chi(q)\bigl(\chi(q)^{-2}-a_q(E)\chi(q)^{-1}+q\bigr)
+   =-q\chi(q)P_q(\chi(q)^{-1}/q).
+\]
+The remaining element is $\xi_{F}$ at its own conductor $f_\chi$.
+Its correction terms in Kurihara, Section~2.1, are transfers from
+proper divisors of the prime-to-$\ell$ part of $f_\chi$. They
+vanish under $\chi^{-1}$ since $\chi$ is nontrivial on each inertia
+group in its conductor. If $\ell\nmid f_\chi$, Kurihara's (2.4)
+gives the two stabilization factors. Otherwise
+$a=\ord_\ell f_\chi\ge2$. The formula at the beginning of his
+Section~2.3 gives the factor $\alpha^{-a}$, since the transfer
+from conductor $f_\chi/\ell$ vanishes at a primitive character
+of conductor $f_\chi$.
+Summing the modular symbols in (1.1) there against $\chi^{-1}(a)$
+gives $\tau(\chi^{-1})L(E,\chi,1)/\Omega_E$ by the primitive
+Fourier identity. Evenness permits taking their real parts.
+This proves \eqref{eq:kurihara-general}, including the trivial
+character. The factor $e_\ell(\chi)$ is a unit since $\alpha$ is a
+unit with $\alpha\equiv a_\ell(E)\not\equiv1\pmod\ell$, and
+when $\chi$ is unramified at $\ell$ the value $\chi(\ell)$ has
+$\ell$-power order. Finally $\tau(\chi)\tau(\chi^{-1})=f_\chi$.
+Every nontrivial character is distinct from its inverse, so pairing
+them and applying the conductor--discriminant formula gives the
+claimed positive square root. This retains the valuation of the
+Gauss sums at wild conductors.
+\end{proof}
+

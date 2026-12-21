@@ -1,0 +1,91 @@
+\input{d_preamble}
+\newcommand{\sg}{\eta}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\newtheorem*{mainstatement}{Main theorem}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad DIHEDRAL EXTENSIONS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\bfseries\LARGE\color{ink} Minimal Selmer growth in dihedral fields\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} An argument for every fixed quadratic resolvent\par}
+\vspace{7pt}
+{\color{accent}\hrule height 1pt}
+\vspace{9pt}
+Fix an odd prime $p$, a quadratic field $K$ and an elliptic curve $E/\Q$
+whose Galois action on $E[p]$ is onto $\GL_2(\Fp)$. Count isomorphism
+classes of degree-$p$ fields $L$ by absolute discriminant at most $X$,
+requiring that their Galois closures $F$ have dihedral group of order
+$2p$ and contain $K$. For $p=3$ these are the non-Galois cubic fields
+with quadratic resolvent $K$. Write
+\[
+ s(J')=\corank_{\Zp}\Sel_{p^\infty}(E/J'),\qquad
+ m=\frac{s(F)-s(K)}{p-1},\qquad e=\frac{p-1}{2}.
+\]
+For any faithful irreducible complex two-dimensional representation
+$\rho$ of $\Gal(F/\Q)$ let $w_\rho=w(E,\rho)$ denote the twisted root number.
+
+\begin{mainstatement}[Proposed]
+With probability tending to one,
+\[
+  m=\frac{1-w_\rho}{2},\qquad
+  0\le \rk E(L)-\rk E(\Q)\le s(L)-s(\Q)= e\,m .
+\]
+Outside a set of density zero, $w_\rho=+1$ implies $E(L)=E(\Q)$.
+Moreover the logarithm to base $p$ of the order of the reduced
+$p$-primary Tate--Shafarevich group over $L$ has a Gaussian limit
+after centering and scaling, given below.
+\end{mainstatement}
+
+\paragraph{Concrete consequence.}
+For almost every cubic field with quadratic resolvent $\Q(\sqrt5)$,
+the result would rule out an $L$-rational point of order eleven on
+\emph{every} elliptic curve defined over $L$. The obstruction is the
+lack of new points on a single modular curve, $X_1(11)$.
+For that curve the predicted logarithmic order has centre
+$\frac{11}{24}\log\log X$ and scale $\sqrt{\frac12\log\log X}$.
+
+\paragraph{Proof status.}
+This draft combines [PC] and [S] with a marked prime argument and
+a weaker matrix requirement. It gives a proposed proof for scrutiny.
+The main technical check is the comparison of the mixed cohomological
+obstruction with one finite presentation over a group ring. The first
+obstruction and residual laws have separate proofs. No result here
+has been checked end to end in Lean or certified by a specialist.
+The counting limit fixes $K$ before $X$ grows. It gives no uniform
+estimate for varying $K$ and no density among all cubic fields.
+\vfill
+{\color{muted}\small\sffamily Prepared with OpenAI Codex. No priority claim is made.}
+\clearpage
+\tableofcontents
+\subsection*{What each step buys}
+The support count and one-prime changes give a joint residual law.
+The first lifting obstruction gives numerical lower bounds without
+a common group-ring presentation. The higher argument only asks
+that the next matrix digit admit certain random translations.
+A two-step rank estimate then gives minimal growth and tightness
+of the finite twist contribution. A separate integral calculation
+transfers this to the reduced order over the degree-$p$ field.
+
+In the existing literature, [KP, Theorems 1.1--1.2] give bounds
+and an auxiliary Selmer distribution for certain $S_3$ families
+in a fan ordering, with a disjointness hypothesis. [MR] supplies
+the arithmetic of local constants and parity for the dihedral twist.
+Our statistical target concerns the entire $p^\infty$-corank in
+absolute discriminant order. An upper bound for actual rank can be
+strict when divisible Tate--Shafarevich groups intervene.
+\clearpage
+\input{d_setup}
+\input{d_sampling}
+\input{d_model}
+\input{d_residual}
+\input{d_first}
+\input{d_bounds}
+\input{d_random}
+\input{d_assembly}
+\input{d_end}
+\end{document}

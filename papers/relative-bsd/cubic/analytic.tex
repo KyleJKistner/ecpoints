@@ -1,0 +1,232 @@
+\section{The prime estimate and the central multiplicity}
+\label{sec:analytic}
+
+Here and below we isolate the dependence on the proposed extension of
+I. The following implications use the product phase space and the
+kernel estimates in the preceding section. They can also be read as
+tests of exactly what a construction of that space must supply.
+
+Write $C=\operatorname{Gal}(K/\mathbb Q)$, $e=1_C$, $A=G\times C$,
+$Z=\mathbb R\times A$, and use probability Haar measures on both compact
+groups. Set $\rho=e^{t/2}$ and $R=\rho^2$. At good unramified primes write
+$\sigma_p$ for arithmetic Frobenius on $K$, $L_p=\log p$,
+$w_{p,j}=L_p p^{-j/2}$ and
+\[
+ B_{p,j}=3\mathbf 1_{\{\sigma_p^j=e\}},\qquad
+ b_{p,j}=2\cos(j\theta_p),\qquad
+ 2\sqrt p\cos\theta_p=a_p(E).
+\]
+The sign in the action $c\mapsto c\sigma_p^{-j}$ does not affect $B_{p,j}$.
+Define $F(s)=L(E/K,s)$ by Artin formalism, using the standard local
+factors, and let $r=\operatorname{ord}_{s=1}F(s)$. Away from finitely many primes,
+$-F'/F(1+z)$ has coefficients $B_{p,j}b_{p,j}w_{p,j}e^{-jL_p z}$.
+At a split prime one sees three copies of the factor over $\mathbb Q$.
+At an inert prime the first contribution occurs at $j=3$ and carries
+$\log(p^3)$. This explains both the multiplicity three and the use of the
+power of Frobenius in the indicator. We retain all these powers.
+
+\subsection{A test requiring only two short intervals}
+Suppose the colored construction supplies the regular small profiles, translation
+law, submodularity, nonnegative energy, and incremental degree estimate
+of I, (11.4), on $Z$. In the latter formula the crossing element is
+$(\log p,h_p,\sigma_p^{-1})$. Denote the energy at width $w>\mu(P)$ by
+$\mathcal E_w(P)=-d(K_w(P))-(w-\mu(P))\nu(P)$.
+The allowed weights $1-1/p\le\omega_p\le1$ only decrease the savings for
+nonnegative profiles. All implicit constants can depend on $E,K$ and
+a fixed finite exceptional set.
+
+\begin{lemma}\label{lem:short}
+Fix a sufficiently small $h>0$ as in I, Section 11.2.
+For disjoint ordered open intervals $I,J$ of lengths at most $h$ and
+$u,v$ each the restriction to $G$ of a linear functional of norm at most
+one, possibly clipped symmetrically at any radius, one has
+\[
+\left|\sum_{p,j}\omega_p w_{p,j}B_{p,j}|I\cap(J-jL_p)|
+ \int_G u(\gamma)\,\mathbb E_p v(\gamma h_p^j)\,d\gamma\right|\ll1.
+\]
+The estimate is uniform in the separation and permits omission of one
+additional prime.
+\end{lemma}
+\begin{proof}
+Use the two profiles
+\[
+ \rho P_\pm=1_I(t)(2+1_{c=e}u(\gamma))
+              +1_J(t)(2\pm1_{c=e}v(\gamma)).
+\]
+Here is the short-interval cost check. In I, (11.5), replace the
+polynomial space by the direct sum over the three components of the
+restrictions of polynomials in the four quaternion coordinates of degree
+at most two. This space is finite dimensional and translation invariant.
+The normalized convolution in the proof there, against $RU$ for a
+squared regular profile $U$ supported near $(0,1,e)$, differs in
+supremum operator norm from the identity by at most the largest
+translation error on that support. The latter tends to zero, since the
+color is locally constant. Thus the inverse sends a function between
+$1$ and $9$ to a positive uniformly bounded function for a single fixed
+choice of $U$. The positive-integral argument of I, Section 11.2 now
+bounds the short-band cost. For clips use the minimum and maximum of
+the squared uncut positive numerator with the squared constant
+thresholds $(2\pm\min(1,\text{radius}))^2$. The cost functional
+$A_0(V)=\xi(\sqrt V)+\int RV$ of that section is nonnegative and
+submodular, giving the same bound. Its subadditivity follows by the
+sorting argument there, which uses no group structure. Consequently
+the separate costs in (11.4) are bounded uniformly.
+
+Each angular term has integral zero by $\gamma\mapsto-\gamma$.
+The scalar term is the ordinary scalar term over $\mathbb Q$ for
+$2(1_I+1_J)$, bounded by I, (11.8). Only the cross term changes sign,
+since $h<\log 2$. Its factor from the colors is
+\[
+ \int_C 1_{c=e}1_{c\sigma_p^{-j}=e}\,dc
+ =\tfrac13 1_{\sigma_p^j=e}=B_{p,j}/9 .
+\]
+Nonnegativity of $\mathcal E_w(P_\pm)$ and the two upper estimates
+give the absolute bound after multiplication by nine. The cost of
+discarding one prime is bounded by a constant times
+$\sup_p (\log p)/(\sqrt p-1)$.
+\end{proof}
+
+\begin{proposition}\label{prop:analytic}
+Under the preceding geometric inputs all zeros of the completed
+$F$ have real part one. For arbitrary bounded intervals $I,J$ put
+\[
+ T_{\psi,\phi}(I,J)=
+ \sum_{p,j}\omega_p B_{p,j}w_{p,j}|I\cap(J-jL_p)|
+ C_{\psi,\phi}(j\theta_p),
+\]
+where $C_{\psi,\phi}(t)=\mathbb E[\psi(X)\phi(X\cos t+Y\sin t)]$
+for independent $N(0,2)$ variables $X,Y$. Allow each function to be a
+probability mixture of symmetric clips with radii at least $M$, including
+infinity, with $M\ge0$. Then
+\begin{align*}
+ |T_{\psi,\phi}(I,J)-T_{\mathrm{id},\mathrm{id}}(I,J)|
+ &\ll e^{-M^2/8}(1+|I|)(1+|J|),\\
+ T_{\mathrm{id},\mathrm{id}}(I,J)+T_{\mathrm{id},\mathrm{id}}(J,I)
+ &=-r|I||J|+O(1+\min(|I|,|J|)).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Take $u=v=\operatorname{Re}\gamma$ in Lemma~\ref{lem:short}. The
+Haar second moment is $I_4/4$ in both phase groups. The angular integral
+is $b_{p,j}/8$. Thus the sum of $B_{p,j}b_{p,j}w_{p,j}$
+against $(h-|x-jL_p|)_+$ is bounded for $x\ge0$. Choose weights one
+and $2h<\log 2$. The finitely many exceptional local logarithmic
+derivatives can be restored using absolute summability at the center.
+The one-sided Laplace transform is holomorphic for $\Re z>0$, and in
+$\Re z>1/2$ equals
+\[
+ -\left(\frac{2\sinh(hz/2)}z\right)^2\frac{F'}{F}(1+z).
+\]
+The prefactor has no zero in the open right half-plane. Modularity and
+finite order Dirichlet twisting give an entire completion of order one
+and a functional equation under $s\mapsto 2-s$ for the product. Thus the
+logarithmic derivative has no pole to the right, and reflection gives
+the assertion on the left. In particular this argument does not
+presume a Riemann hypothesis for cubic twists.
+
+For the rectangle estimate, start with all Euler terms restored.
+After centering at one the completed logarithmic derivative has the
+paired expansion $r/z+\sum_{\lambda>0}2z/(z^2+\lambda^2)$ with
+multiplicities and $\sum_{\lambda>0}\lambda^{-2}<\infty$. This follows
+by applying Hadamard factorization and the functional equation to
+$z^{-r}\Lambda_F(1+z)$. The completion factor is a constant times
+$D^{s/2}(2\pi)^{-3s}\Gamma(s)^3$ for a positive conductor parameter $D$.
+The inverse Laplace transform of $(F'/F)(1+z)/z^2$ on $x\ge0$
+is therefore $rx^2/2+c x+O(1)$. Indeed each paired ordinate contributes
+$2(1-\cos(\lambda x))/\lambda^2$ and the nonconstant part of
+$\Gamma'/\Gamma(1+z)$ uses $\sum_{n\ge1}z/(n(n+z))$,
+giving a bounded sum of $(1-e^{-nx})/n^2$ after two integrations.
+The constant $c$ absorbs the completion derivative. Taking the four
+endpoint differences of the even extension gives $r|I||J|$ with
+error $O(1+\min(|I|,|J|))$ for the negative of the symmetric sum.
+The original primitive and derivative vanish at zero by the prime
+series, so reflection adds no atom. Weight changes and omissions cost
+$O(\min(|I|,|J|))$ by bounded total variation, since
+$\sum_{p,j}p^{-1}w_{p,j}<\infty$.
+
+For clipping take a single random four-vector $g\sim N(0,2I_4)$.
+The projections on $\gamma$ and $\gamma h_p^j$ have the desired joint
+Gaussian law. At fixed $g$ divide by $|g|$ and apply the lemma to both
+the clipped and uncut comparisons on pairs of ordered mesh cells of
+size $h$. Their difference is zero unless $|g|>M$ and is bounded
+by $O(|g|^2)$ on that event. Integrating gives
+$O((1+M^4)e^{-M^2/4})$. Summing over cells and integrating the mixtures
+proves the assertion.
+\end{proof}
+
+\subsection{A wave with a common scalar term}
+For a color $a\in C$, an open interval of length $L=|I|\ge1$ and $q\in\mathbb H$ take
+\begin{equation}\label{eq:wave}
+ \rho P(t,\gamma,c)=\frac{1_I(t)}{L}
+       \big(b+12\mathbf 1_{c=a}\langle\gamma,q\rangle\big),
+ \qquad b\ge24|q|.
+\end{equation}
+Put $q_c(P)=\int_{Z}1_{d=c}\rho\gamma P(t,\gamma,d)\,d\kappa$,
+where $d\kappa=dt\,d\gamma\,dd$ and $dd$ is probability measure
+on the color variable. Thus $q_a(P)=q$ and the other moments are zero.
+For sums write $\delta=\sum b/\sqrt L$.
+\begin{proposition}\label{prop:energy}
+For a sum of waves with the same active color $a$, at every $w>\mu(P)$,
+\[
+ 0\le\mathcal E_w(P)-r|q_a(P)|^2\le C_{E,K}\delta^2 .
+\]
+\end{proposition}
+\begin{proof}
+The cost bound on a uniform mesh is $O(\delta^2)$ by the componentwise
+polynomial argument in the lemma. More explicitly, on a mesh cell split
+at the wave endpoints or expand the square into pair terms on overlapping
+intervals. Each normalized product takes values between $1/4$ and $9/4$,
+has degree at most two on each component, and costs
+$O(b_i b_j/(L_i L_j))$ on each intersection with a mesh cell.
+There are $O(1+\min(L_i,L_j))$ such cells per pair. Subadditivity
+bounds the total, independently of the placement of the intervals. This regularity
+and cost argument also applies to sums with different active colors.
+The energy calculation below uses a common active color.
+
+As in I, (12.1), average simultaneous right translations by the four
+quaternion units $1,i,j,ij$ with color $e$. At a lag $jL_p$ the
+scalar terms use $\zeta_{\mathbb Q}$. The angular factor for vectors
+$v,v'$ is
+\[
+ 12^2\frac{1_{\sigma_p^j=e}}{3}\frac{\Re(h_p^j)}4
+       \langle v,v'\rangle
+   =2B_{p,j} b_{p,j}\langle v,v'\rangle.
+\]
+Consequently $S(P)=\mu(P)\nu(P)-\mathcal R_{\rm av}(P)$, where
+$\mathcal R$ is the coincidence sum in I, (11.3), equals
+$r|q_a(P)|^2+O(\delta^2)$ by Proposition~\ref{prop:analytic} and the
+scalar rectangle bound over $\mathbb Q$. The error in the cross term
+of two sums of waves is $O(\delta(P)\delta(Q))$ by the same pairwise
+bound. Applying I, (11.4) from zero proves the upper estimate.
+
+For the reverse bound fix the width and add a wave $Q$ of the same
+color with opposite moment and fixed amplitude, starting at a fixed
+point to the right of the support of $P$. Its length tends to infinity,
+so its mass tends to zero. In the incremental estimate the omitted
+mixed terms involve only the fixed primes with log at most the diameter
+of the old support, hence cost $O_P(1/|I_Q|)$ by the geometric series.
+Add the exact increment of $\mu\nu$ before estimating any term. The
+new energy is nonnegative and is bounded by the old energy plus
+$S(P+Q)-S(P)+O(\delta(Q)^2)+o(1)$. The difference equals
+$-r|q_a(P)|^2+o(1)$ since the error of the fixed summand cancels.
+This proves the lower estimate. In particular the scalar term on the
+two inactive colors is essential to this argument. No assertion about
+$\zeta_K(1/2)$ was used.
+\end{proof}
+
+\begin{corollary}\label{cor:long}
+Let $S$ be the fixed exceptional set and $P$ an auxiliary prime outside it.
+For $J=(1_{I_0}+P^{-3}1_{I_1})/L$ with both lengths $L\ge1$, extending
+the rectangle sum bilinearly and omitting also $P$, one has
+\[
+ T_{\psi,\psi}(J,J)=-\tfrac r2(1+P^{-3})^2+
+ O_{E,K,S}(L^{-1}+e^{-M^2/8}).
+\]
+The ordinary scalar error of III, lines 1931--1948, with these same
+interval coefficients, is $O_S(L^{-1})$.
+\end{corollary}
+\begin{proof}
+Sum Proposition~\ref{prop:analytic} over the four ordered pairs. The
+two orientations give equal sums. For the scalar assertion use I,
+(11.8), over $\mathbb Q$ and divide by $L^2$.
+\end{proof}

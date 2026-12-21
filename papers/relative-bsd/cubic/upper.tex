@@ -1,0 +1,1181 @@
+\section{The inequality from independent points}
+\label{sec:cubic-upper}
+
+We give a reduction to the restriction and translation machinery of III
+and the angular prime estimate of Proposition~\ref{prop:analytic}.
+The distinction between three uses of the coefficient field matters.
+We use one color to insert points, three colors to test simultaneous
+vanishing, and the whole section space for the radix decompositions.
+In particular the local scalar sum below is the one for
+$\mathbb Q$. A construction using just the first color everywhere
+would require a different scalar estimate.
+
+Write $C=\operatorname{Gal}(K/\mathbb Q)$, $e=1_C$, and let $F$ be
+the varying Galois field containing the division points. Here $F$
+is the field denoted by $K$ in III. Write $m_0$ for the number of
+independent points in $E(K)$ used in place of the rank parameter of III.
+The case $m_0=0$ is immediate. We keep the scales and order of limits
+in III, using its local notation within each calculation. References
+to lines in III give ranges in the source text. In particular, the
+infinitesimal $\lambda$ of the return construction and the standard
+penalty coefficient $\lambda$ of the final comparison are distinct.
+
+\subsection{The two prime estimates used in constructing the flags}
+
+For a fixed finite exceptional set enlarged as in the division-field
+construction and $a\in C$, we use
+\begin{equation}\label{eq:upper-primes}
+ \sum_{\substack{q\le x\\\sigma_q=a}}\log q=x/3+O_K(x^{3/5}).
+\end{equation}
+Here $q$ is a rational test prime and $\sigma_q$ is arithmetic
+Frobenius. The constant can depend also on the exceptional set.
+Indeed the critical-line result for Dedekind zeta functions used in I
+applied to $\zeta_K=\zeta L(\chi)L(\bar\chi)$ gives the critical-line
+result for both primitive characters of order three. There can be no
+cancellation by a pole in the open critical strip. Character
+orthogonality and the usual GRH estimate
+$O_K(\sqrt{x}\log^2(2x))$ for the error in the twisted von Mangoldt
+sum give \eqref{eq:upper-primes}, since powers of exponent at least two
+contribute $O(\sqrt x\log^2(2x))$. This uses the fixed field $K$ only.
+
+We also need, for every fixed $0<\epsilon<\pi/2$,
+\[
+ \sum_{\substack{X\le q<2X,\ \sigma_q=e\\0<\theta_q<\epsilon}}
+                  \frac{\log q}{q}\gg_{K,E,\epsilon}1
+\]
+for sufficiently large $X$. In the non-CM case apply
+Barnet-Lamb, Geraghty, Harris and Taylor,
+\emph{A family of Calabi--Yau varieties and potential automorphy II},
+Corollary 8.9, to $E/K$.
+The field is totally real since complex conjugation has trivial image
+in $C$. Among prime ideals of norm at most $2X$ the degree-three
+ones number $O(X^{1/3})$, and the remaining unramified prime ideals
+occur in triples above split rational primes. Subtract counts at the
+two endpoints using the prime ideal theorem. In the CM case pass to
+the compositum of $K$ and the imaginary quadratic CM field.
+The unitary CM character pulled back by the norm to the CM field
+has equidistributed values on the circle, by the prime ideal
+theorem for Hecke characters applied to all its nonzero powers
+(the infinity type is nonzero). Degree-one primes there lie above
+primes split in both fields, and have multiplicity six apart
+from the fixed exceptions. The same subtraction suffices.
+Consequently the construction of both auxiliary packets in III,
+lines 31771--31790, can be carried out with split primes only.
+The angle cutoff is chosen \emph{after} transferring each fixed-angle
+estimate. No estimate for a prescribed shrinking angular interval
+is needed.
+
+\subsection{Restriction to one color and recovery of the full digit space}
+
+We use the projected slot and probe estimates of the preceding
+arithmetic construction. For clarity, a slot has band $I=(u,b)$,
+color $a$, and \emph{physical} thickness $t$, so its exponent is $nt$.
+With $l=\log(b/u)$ its two lengths are
+\[
+      \mu=tl/3,\qquad \nu=\frac t3\int_I\frac{d\log s}{s}.
+\]
+At unramified $p$ a crossing of ratio $p^j$ from $a$ to $a'$ occurs
+if $a'=\sigma_p^j a$ in the orientation of III, lines 10245--10259.
+Reversing the labeling of all colors reverses this convention.
+For a matching pair of physical thicknesses $t,t'$ the node has length
+\begin{equation}\label{eq:upper-node}
+       \frac{tt'}{3}\int_{\mathrm{overlap}}
+                \frac{\log p}{s_{\rm high}}\,d\log s.
+\end{equation}
+In fact the selected components at the two stations coincide, and
+the elementary-divisor calculation is unchanged on every component.
+Averaging over horizontal places has total weight one. Two bands
+may overlap if their colors differ. Disjointness in the simultaneous
+restriction theorem always concerns the pairs (frequency, color).
+
+\begin{lemma}\label{lem:upper-bridges}
+For a low slot $(u,b)$ of log length $l$ and thickness $w$ and a
+high slot starting at $Nu$ of log length $l'$ and thickness $t>w$,
+retain the matching first-power crossings of III, lines 26066--26157.
+Put
+\[
+ h_q=\frac{(t-w)\log q}{qb},\qquad
+ \epsilon_0=l/l'+w/t+t/(Nw)+N^{-2/5}/l .
+\]
+With the parameter ranges and omissions there, a stable cut $Q$
+in $k$ high copies satisfies
+\[
+ \sum_q\sum_{v\mid q} n_v
+        \operatorname{len}(\text{high projection of }Q)
+   =\frac{\mu_{\rm low}}{u}
+      \big(\operatorname{len}Q+O_K(k\mu_{\rm high}\epsilon_0)\big).
+\]
+In particular $\sum_qh_q=(\mu_{\rm high}/u)(1+O_K(\epsilon_0))$.
+\end{lemma}
+\begin{proof}
+At a matching prime the low bar of depth $h_q$ is the entire
+colored bar. The lens on $qI$ and this bar both have one third of
+the unprojected lengths. The ratio of their lengths is
+$(1+t/(qw))(1-w/t)^{-1}(e^l-1)/l$, giving relative error
+$O(\epsilon_0)$. The same ratio holds with $q$ replaced by $q^j$
+at an allowed higher power. The lens length of the restricted cut
+is $(w+t/q)\log q$ times its horizontal length, by the power
+lattice calculation of III, lines 26260--26371, on the selected
+component. The discarded kernel costs at most $k$ times its ambient
+length. For a frequency $s$ away from the two end strips of log
+width $l$, the contributing primes lie in $(s/b,s/u)$ in the
+class $a'a^{-1}$. Hence their logarithms sum to
+\[
+      \frac{s}{3u}(1-e^{-l})+O_K(N^{3/5})
+        =\frac{sl}{3u}(1+O_K(\epsilon_0)).
+\]
+The permitted $N^{1/2}$ omissions fit in the error. An upper bound
+of the same form holds at the ends. Summing first on the radial
+partition by all the endpoints cancels $1/s$ in the horizontal
+length. The coefficient is $wl/(3u)=\mu_{\rm low}/u$.
+The end strips and the ambient kernel errors satisfy the stated
+bound. Apply the formula to the whole high slot and divide by
+$\mu_{\rm low}$ for the depth sum.
+\end{proof}
+
+Here are the changes to simultaneous vertical restriction
+in III, lines 26005--27450. We give them explicitly because applying
+the uncolored theorem to just the projected inputs without changing
+the other slots would give an incorrect depth sum.
+
+\begin{enumerate}
+\item Use only color $e$ in the high anchor and in the remote
+tiles for the geometric construction. The high anchor thickness is
+$3\cdot2Ak_A\lambda^{.98}$ before rounding, so its total length is
+$2Ak_A\lambda$. Keep the remote physical thickness $\lambda^2$
+before rounding. In the pool the contributing primes split in $K$.
+Lemma~\ref{lem:upper-bridges} gives the total depth
+$2Ak_A\lambda/u$ to the original relative accuracy. The whole lens
+of digit thickness $d$ has length $d\log p\,\nu$. The projection,
+intersection and separation rebates on a given colored slot count
+each prime once. For fixed source color and frequency the target
+color at a given ratio is unique. Thus first-power crossings with
+high slots disjoint per color are disjoint on the source. The proof
+of transfer of positive primitive systems in III, lines 26400--26472,
+divides the sum of the two deficits by the total bridge length
+$\sim2Ak_A\lambda\mu_{\rm low}/u$. Each of the two error ratios
+remains negligible, since all changes to the degree bounds and
+physical thicknesses are by bounded factors.
+
+\item Allow all three colors on main test slots. To prove the
+stabilization of the image when imposing extra zero masks, keep the
+full radix on sections. In the units-digit argument of III,
+lines 26678--26896, take the auxiliary band
+$(\delta^{100},q\delta^{100})$ at \emph{all three} colors,
+with physical thickness $\delta/\log q$ on each subdivision.
+Its total length is exactly $\delta$ to mesh accuracy. At the
+digit prime, which can be chosen outside the fixed exceptions,
+these three parts form the entire rectangle. Thus the reduction
+onto the shortened digit quotient factors through this evaluation,
+losing $O(h\delta^{50})$ with $h\sim\delta^{-20}$ as there.
+For each auxiliary color separately, modify its lattice at just
+the primes matching each high mask. If the original and additional
+bands overlap with distinct colors, the two matching sets of
+primes for the same low color are disjoint. The lemma therefore
+gives depths $(B+O_f(\delta))/u$ and total colength
+$(C_0+O_f(\delta))\mu_{\rm low}/u$ for total mask length $B$
+and sum of colengths $C_0$. The additional zero masks of total
+length $v$ subtract $(v+O_f(\delta))/u$ per unit length from
+every subquotient, since each requires vanishing on the full
+colored prefix. Rounding $v$ to the mesh is harmless.
+Consequently the two inequalities for the join profile $y$ in
+III, lines 26804--26831, have the same right sides, after
+summing over the three auxiliary colors and dividing by $\delta$.
+The scalar twists used there act on all colors simultaneously.
+The two rank profiles telescope to the same $a_*-C_0+O(\delta)$
+by projected critical evaluation. Thus the proof by monotonicity
+at a regular time and successive removal of digits gives the
+same stabilization, including for a joint list of test slots.
+
+\item Sampling uses $k_A$ equal-length groups as in III,
+lines 26919--27344, with selected total length $2A\lambda$.
+In the sampled degree $(u/\lambda)\deg_{\rm modified}+A\ell$,
+the total depth and projected colength in the preceding steps
+give exactly $A-C_0/\lambda$ per unit length on the whole
+remote slot to the stated accuracy. The coefficient of the
+distance penalty is therefore unchanged. In particular the
+return minimizes $(u/\lambda)\mathcal H+\tfrac12d_2^2$ in
+the normalization of III. The common sample gives returns
+on all main colors. At critical width the stabilized fractions
+on any disjoint list sum to the section cut length, which
+identifies the cuts by evaluation. For a test slot of prescribed
+critical width $b_1$ one may use thickness $15b_1$ and log
+length $1/5$ up to rounding. The comparison of vertical systems
+in III, lines 27363--27444, uses the aggregate between one
+remote slot and one main slot. Its mass is still asymptotic
+to $\mu_{\rm low}\mu_{\rm high}/u$ by the lemma, even when
+the main color is different. This gives the common normalized
+laws and compatibility with vertical scalars, spectator matrices
+and radices. All the assertions here are simultaneous on the
+same legal families. The fixed extra index set of size three
+does not change the bounds on their sizes.
+\end{enumerate}
+
+\begin{lemma}\label{lem:upper-rectangle}
+At a test prime $p$ the initial section cuts on a digit rectangle
+split proportionally both radially and by the three restrictions of
+the component embedding to $K$. Their images on any sufficiently
+short slot bar in the corresponding color are the reduced slot cuts,
+and the images agree on common quotients.
+\end{lemma}
+\begin{proof}
+In the proof at lines 35282--35382 of III, extend the test band
+to a full shell of log length $\log p$ and take every piece
+in all three colors with the same physical thickness $t$.
+The critical width is $t\log p$. On a sufficiently thin horizontal
+slice these bars project jointly to the full rectangle of
+thickness $b<t$ as close to $t$ as desired. Indeed the binomial
+projection criterion is unchanged on a component and the three
+colors partition the components. The composite from the section
+bar is the digit map. The slice rank bound summed over a bar of
+depth $h$ is $bh\log p$, so letting $b$ approach $t$ gives
+full rank. The common cut proportions give surjectivity on each
+cut simultaneously. For a rectangle of given thickness, bound
+its image on each component group over each arc by projection
+from a slightly thicker low slot with the uniquely matching color.
+Let the excess thickness decrease. These upper bounds add to
+the matching-width cut length. Equality gives the product of
+the images and proportionality, also on every prefix. Taking
+differences gives it on suffixes. The same proof works for
+any moderate positive bar depth, by subdivision. Scalars and
+spectator actions descend by the same maps.
+\end{proof}
+
+\subsection{Point insertion and motion on the selected components}
+
+Call the identity color active and the other two passive. This use
+of active is separate from the random activation of a slot in a sweep.
+All colors have the same vertical insertion and unsheared flags.
+We require the shear and the moving observations only on active slots.
+
+For the sparse evaluation argument (III, lines 11567, 18532 and 22967)
+choose one of the independent points for the fixed nontorsion point.
+The data are now over a fixed number field inside $F$. The estimates
+on heights and on solving systems in the field of the data in III,
+lines 11916--11952, are unchanged since this point and its finitely
+many conjugates have bounded height. The grid and the point of odd
+order are taken over $F$ as before. No nonzero rank over $\mathbb Q$
+is required.
+
+Let $H=\operatorname{Gal}(F/K)$ and use the labels $y_i$ with
+$My_i\in E(K)$ supplied by the division-point construction. For
+$\gamma\in H$ use the actual shear with linear entry $\gamma^{-1}$
+on $E[M]$ and correction $\gamma^{-1}y_i-y_i$. The latter belongs
+to the grid. The insertion denoted by $M(j)$ in III is vertical.
+On sections one first clears a scalar denominator and uses the
+vertical width rule for the numerator, increasing the width to
+cover both costs. On slots one can compose with the inverse
+scalar and return to the original width, charging the pole
+bounded in III, lines 41720--41743. Only at the good test
+places are both maps used as units on the reductions.
+Only the product $G(j)=U^jM(j)$ on $H$ is needed. In lifting the
+operators, the translation of the marker is a permutation of the
+grid and is diagonal after Fourier transformation. Its commutation
+with the raw shears is the same finite group identity over $F$.
+Spectator matrices and vertical units preserve the uninserted
+cuts on every color by the return construction.
+
+On the high identity anchor temporarily separate \emph{all}
+the $F$-branches, using the ratio lattices at $2$ and $3$,
+before applying a branch-dependent permutation. This makes
+both directions integral, as in III, lines 29351--29368 and
+29529--29531. Restore the fixed-field lattice afterwards.
+For any cut the absolute change of subdegree divided by $\mu$
+is bounded by
+\[
+             \frac{t}{s}\big(2\log\operatorname{rd}(F)+\log 6\big)
+\]
+at lower frequency $s$, by the nested lattices and II,
+lines 37232--37259. The same elementary divisors sandwich the
+projected lattices. The bound times $3A$ is negligible at
+the accuracy of that comparison even with the tripled $t$.
+The lift calculation on the remote pool uses its own temporary
+separation as explained in Section~\ref{sec:projected-minimum}.
+For the subsequent low-slot motion the permutation estimate is that of
+Lemma~\ref{lem:cubicprobes}.
+
+Here are the component checks in the comparison of gates.
+For a first-power passage between the remote tile and the high
+anchor, the prime $q$ splits in $K$. Both $\sigma$ and
+$\gamma=\sigma\phi$ belong to $H$, with $\phi$ the arithmetic
+Frobenius at the corresponding vertical place. Thus in reduction
+\[
+    j\pi(M\gamma^{-1}y_i)=M(j\sigma^{-1}y_i),
+      \qquad j\pi(\gamma^{-1}y_i)=j\sigma^{-1}y_i .
+\]
+The first identity cancels the twist of the ratio after pulling
+back by the high and low maps. The second identifies the two
+label trivializations by adjunction. For a grid input $t$ and
+label $z$, moving $M$ onto the first argument in
+$\mathcal P_E(t,Mz)^{\otimes M}$ gives the same identification
+with $\mathcal P_E(Mt,Mz)$ as first expanding $Mz$ in the second
+argument and using the label. Both use the rigidification at
+$Mt=0$. Thus the unique lift of this ratio prescribed in III,
+lines 29846--29907, depends just on the vertical place to the
+required depth. The normalized degree of the ratio is bounded by
+the sum from $c_h^2j^2q+c^2$, as in III. The remote test
+uses $q/Q_0$ in a bounded interval, and the height bound is
+unchanged under Galois conjugacy. The unit condition is secured
+by taking each of the auxiliary prime powers at $5$ and $7$
+larger than $\#E(\mathbb F_{q^3})$. A dyadic multiple of this
+point count cannot kill either full auxiliary primary component.
+Here we use the size of each prime power, allowing the point
+count to have factors $5$ or $7$. In the specialized comparisons of III,
+lines 23684--26005 and 29220--29932, use the projected pool.
+The contraction and leakage bounds there divide by the length
+of that pool. Both the estimates on the sum of bad lengths and
+the lower bound for the denominator use the same projected
+lengths. In particular there is no factor three in the resulting
+speed. The height cost on the slot uses $\nu/\mu$, which is
+also unchanged.
+
+For the passage to progressively lower frequencies in III,
+lines 31746--32334, take the two packets of split primes above.
+At $q$ the four stations have indices $0,1,2,J$, branches
+$\gamma_j=\Phi^{-j}\gamma$ and the same vertical place.
+All belong to $H$ when $\gamma$ does. Write $\pi$ also for the
+complex root $\sqrt q\exp(i\theta_q)$. With $q\mid k_0$ and
+\[
+       x_j=\frac{k_jq^{j/2}}{B\sqrt{s_0}},
+\]
+take initially $x_2=0$, $x_J=x_0\sin\theta_q/\sin((J-1)\theta_q)$,
+$x_1=-x_0\cos\theta_q-x_J\cos((J-1)\theta_q)$.
+Since $J$ is infinite and $J\theta_q$ is infinitesimal, $x_J=o(1)$.
+Round $k_J$ to the nearest integer and solve for $x_1,x_2$ again.
+The changes are $O(Jq^{J/2}/(B\sqrt{s_0}))$, negligible at the
+prescribed scale. The resulting $k_1,k_2$ are integral because
+$k_0/\pi$ and $\pi^{J-1}$ belong to $\mathbb Z+\mathbb Z\pi$.
+Thus $\sum k_j\pi^j=0$, $x_1=-x_0+o(1)$, and $x_2,x_J=o(1)$.
+
+The relation cancels the raw shear on the grid by injectivity of
+reduction. For a fixed marker put $z_i=(M/c)y_i$,
+$y=\sum k_j\gamma_j^{-1}y_i$, $z=\sum k_jz_i$. Then
+\[
+        My=cz=\Big(\sum k_j\Big)My_i,\qquad y\bmod q=0 .
+\]
+At every vertical place the reduction of $My_i$ is rational over
+$\mathbb F_q$ since $q$ splits. Applying the Frobenius relation
+there shows that $cz$ reduces to zero at every such place.
+Multiplication by $M$ and by $c$ are automorphisms of the formal
+group. Hence $y$ depends only on the vertical place. Solving
+$c\alpha=y$ in that group gives $z=M\alpha+t$ with $ct=0$.
+This is precisely the point needed for the two replacements of
+theta ratios in III, lines 31880--32011. For the torsion factor
+move the dyadic multiplier successively onto $t$. For the
+formal factor translate the catalyst parameter by $\alpha$.
+The translation matrix now depends only on the vertical place,
+so it and its inverse are spectator actions by simultaneous
+lifting. Modulo $q^d$ a term truncated above degree $k'-1$
+cannot affect the first $k'-d$ rows, because the constant term
+of the new parameter is divisible by $q$. With $d=nw$ the rank
+error is at most $d/k'$, negligible as there. These arguments
+apply on the entire selected component group, including packed
+times.
+
+In the exclusion and meet estimates of III, lines 32123--32221,
+the denominator for transfer is the total selected bridge mass.
+A packet has the stipulated logarithmic weight by its choice,
+and each summand has the projected low length. This divides both
+the sum of discarded lengths and the available total by the same
+factor. The powers of slack in the lower mass bound are unaffected.
+At the dyadic step (III, lines 33215--33237), the permutation is
+the one in Lemma~\ref{lem:cubicprobes} on $H$. The price divided
+by $\mu$ is still
+$O((R\log(2W)+t\log(2/l))/s_0)$, with physical $t$.
+The midpoint cost of low-slot specialization is likewise
+normalized by its own length. Thus the interpolation, speed
+and low-slot specialization arguments of III, lines 32335--35222,
+apply with the same normalized time, marginal velocity law
+$\mathcal N(0,2)$ and clipping error. The hypotheses here
+include the restriction, probe, register and return assertions
+used in those arguments. The category statements underlying
+those arguments are inputs to this reduction.
+
+\input{cubic/minimum}
+
+\input{cubic/variational}
+
+\subsection{The Frobenius recurrence on a subset of the stations}
+
+Fix a standard good test prime $p$ and let $f_p$ be the order of
+$\sigma_p$ in $C$. Write $L_p=\log p$ and $\pi=\sqrt p e^{i\theta_p}$.
+On a short arc of the shell $1<\rho<p$ the indices have frequencies
+$s_j=\rho p^{-j}$. Group the components by the restriction of the
+branch at index zero. The branch at $j$ is $\Phi^{-j}\gamma$.
+On one group the indices at which the slot is active are either
+empty or exactly
+\[
+                  j=j_0+nf_p,\qquad n\in\mathbb Z.
+\]
+When $f_p=1$ just one group is needed. When $f_p=3$ each group
+gives one residue class. The radial and bar identities for this
+group follow from Lemma~\ref{lem:upper-rectangle}. In particular
+the denominator in either normalized law is one third of the
+full rectangle denominator.
+
+\begin{lemma}\label{lem:upper-rails}
+At active stations on each such group, the velocity variables
+on a common rectangle can be chosen with the law of
+\[
+ U_p(\log s_j)=\sqrt{s_j}\,W(\pi^j)
+\]
+for a random real-linear functional $W$ on $\mathbb C$, with
+marginal law $\mathcal N(0,2)$ for $U_p$ at almost every frequency.
+For every positive $k$ divisible by $f_p$ they satisfy
+\[
+ U_p(x+kL_p)+U_p(x-kL_p)=2\cos(k\theta_p)U_p(x).
+\]
+At a crossing between active stations the layer variables are
+independent uniforms, with a common independent uniform jitter
+coordinate. At a crossing with just one active station the same
+one-station marginals hold.
+\end{lemma}
+\begin{proof}
+We record the modifications to III, lines 35382--36100. The
+one-axis bound obtained by grading the rectangle and projecting
+from a slot compares $mb$ copies against thickness $mb+c$.
+All three lengths have the same factor $1/3$, which cancels.
+Integration of the two hinge bounds over the tail thresholds
+before standard parts gives uniform integrability of squares.
+Consequently the limiting distance on finitely many time axes
+is translation invariant and Lipschitz in each time with constant
+$O(1/\sqrt{\inf s_j})$.
+
+This distance factors through $(\sum z_j\pi^j,\sum z_j)$.
+Indeed $\pi^j$ has rational coordinates in $1,\pi$ for all
+integer $j$, so integral relations span the real kernel.
+For an integral relation $(d_j)$ use common shifts $d_j H'$.
+The shear parts cancel on reduction, by clearing negative
+powers and dividing the polynomial by $T^2-a_pT+p$.
+One can undo the cleared power on the prime-to-$p$ grid.
+In the marker corrections the terms $\gamma_j^{-1}y_i$
+cancel on reduction by the same relation, and the subtracted
+terms $y_i$ cancel by $\sum d_j=0$. For the first assertion
+with negative indices one may start at the least index of
+the relation and use only nonnegative differences. Each
+correction is grid torsion, so their sum vanishes exactly.
+The remaining vertical marker product has total shift zero,
+and the packing estimate of III applies after projection
+from any one of the available stations.
+
+For completeness the interpolation factors left after removing
+the gates have product $A(H')$ additive in its argument under
+multiplication and of degree $O(nD)$ in $H'$. On an additional
+axis of length $B'nD$ the values $A(i)$ are at uniformly
+infinitesimal times. Conjugate by the spectator interpolating
+translation $C_1$ through $H'$. On input columns of degree
+less than $B'nD-\deg A$ binomial interpolation gives
+$C_1A(i)=A(H')A(i)C_1$. The relative rank error is $O(1/B')$
+also for the inverses. Truncated leakage and then uniform
+integrability, as $B'\to\infty$, give zero limiting displacement
+for this product. This argument uses no missing indices.
+
+The three vectors $(\pi^j,1)$ at $j_0,j_0+f_p,j_0+2f_p$
+form a real basis. Indeed $\pi^{f_p}$ is nonreal, since
+for $f_p=3$ a real cube would imply $a_p^2=p$, and
+$1,\pi^{f_p},\bar\pi^{f_p}$ are distinct. Represent $(0,T)$
+by time $T$ at $j_0-f_pN$ and corrections of order
+$O_p(|T|p^{-f_pN/2})$ in the fixed basis. The one-axis
+bounds send the displacement to zero. The limiting distance
+therefore factors through the first coordinate alone.
+
+We explain why the hinge comparison is still an equality.
+On a fixed arc of log length $l$ at depth $h$, write $F_h(b)$
+for the normalized rectangle hinge at thickness $b$. Vertical
+grading gives superadditivity of $bF_h(b)$, whence
+$\lim_{b\downarrow0}F_h(b)=\inf_b F_h(b)$ by packing whole copies.
+Return from $j$ to indices $k\to+\infty$ in the same progression
+with $(\pi/\sqrt p)^{k-j}\to1$, possible by recurrence of
+a rotation. Scaling the times by $p^{(j-k)/2}$ preserves the
+predicted displacement and changes the phases by $o(1)$
+uniformly in the dimensions. At the returning left frequency
+$s$ take physical thickness $t=ls$, $b=(1+l)t$ and $b'=cb$
+with $c$ sufficiently large for projection on the whole depth.
+Subdivide $h$ into rational slices of depth less than
+$L_p l^2e^{-l}$. On a slice $b$ projects to $t$, and on
+each whole suffix $b'$ projects to both. For the unnormalized
+hinge increment $e=|F|-|F\cap G|$ of two cuts, the slice
+increments satisfy
+\[
+       \Delta e_t\le\Delta e_b+e_{b'}-e_b-e_{b'-b}.
+\]
+Indeed project the intersection from $b'$ on the whole suffix
+before taking the slice. Its image lies in the intersection on
+$t$, and the loss in the intersection on $b$ is the last
+three terms by the vertical kernel identity. On integrating
+over thresholds and dividing by the bar length, these three
+terms tend in sum to zero on each suffix. Their ratios of
+lengths are $h_1(b',b,b'-b)/(ht)$ at suffix depth $h_1$
+and their normalized hinges have the same limit. The final
+upper bound for the bar hinge is thus $1+l$ times the
+infimum on the arc. A positive deficit would persist on
+arbitrarily short arcs by radial splitting, contradicting
+low-slot specialization as $l\to0$.
+
+The flat and disintegration argument of III, lines 35710--35798,
+now applies to the real plane of phases. Two independent axes
+are available and all velocity laws restrict to subarcs, so
+one obtains the asserted linear functional on almost every
+fiber. Applying it to the sum of the two phase vectors gives
+the recurrence. The horizontal-slice comparison between bars
+and rectangles uses their length ratio, again unchanged.
+For the node, projection from the long bar and comparison
+with short bars reweight the arc by $1/s_{\rm high}$ via
+\eqref{eq:upper-node}. Lowering either exponent by a factor
+multiplies the mass by that factor, preserving the normalized
+law. The kernel-sum argument of III, lines 36007--36058,
+therefore gives the two independent layers. When just one
+station moves, apply the one-layer argument to it, using
+only the base cuts and their lower exponents on the other
+station. The jitter is read on the same spectator, whose
+permutations preserve the base cuts throughout.
+\end{proof}
+
+Take now a good supersingular prime $P$ outside the fixed
+exceptions. Put $Q=P^3$ and match bands by $s\mapsto s/Q^2$.
+The sixth power of Frobenius is trivial on the colors and
+$\pi^6=-P^3$. Thus the matched active velocities are negatives.
+If $w$ is divided by $Q^2$ on the copy, the ratio $w/s$
+is preserved. The density ratio of the common matched digit
+rectangle to the station--digit node in III, lines 36100--36208,
+is $hs/(tL_P)$ on both sides. The projected suffix steps are
+squeezed by the same two horizontal prefixes since this
+ratio tends to one on both sides. The matched layers therefore
+agree, as does the spectator jitter. This shared layer concerns
+a separate projection from the ordinary crossing in the lemma.
+
+\subsection{Interpolation with three colors}
+
+We specify how to use the arguments of III, lines 36261--43340.
+For now $w_i^{\rm ph}$ denotes physical thickness divided by
+$\varepsilon$. Ordinary slots are disjoint within each color.
+The total activated lengths in the two directions and the error
+term are
+\[
+ (H,V)=\frac1{2\varepsilon}\sum_i p_i(\nu_i,\mu_i),
+ \qquad
+ J_0=\sum_i p_i w_i^{\rm ph}\frac{\nu_i}{\varepsilon}
+                              \log(2/l_i).
+\]
+Here $p_i$ are the independent activation probabilities, $l_i$
+the log lengths, $r_i=\varepsilon D_i$ the offset radii and
+$\kappa_i=p_i/(2r_i)$. The sum includes each colored slot once.
+
+\paragraph{Global comparison and stabilization.}
+In the notation of III, lines 36580--36640, use only color $e$
+for the remote global band $B=R(1,e^\delta)$, with
+$\delta=1/J$ and physical thickness $D=3T/\delta$.
+Its width is $T$, and the absolute whole degree at critical
+width is negligible at $J$ by Proposition~\ref{prop:cubicslots}
+and the gap to $R$. To compare a slot of color $c$ and thickness
+$t$, require $\sigma_p=c^{-1}$ at each hit. At that prime the
+whole global component group over the hit is available. For
+different source colors the prime sets are disjoint. Within
+a color the same nonoverlap and radial subdivision as in III
+apply.
+
+Put $\gamma=(\log p)/R$, $h^\pm=(1\pm4\delta)D\gamma$.
+The two power bounds of III, lines 36707--36724, still hold
+because the physical parameters satisfy $t/D=o(\delta)$ and
+$\lceil nD/p\rceil/(nD)=o(\delta)$. For a global cut $X$
+invariant to the required precision the stabilized cokernel
+calculation gives
+\[
+  \frac{|n(X)_p|}{\gamma}
+       = t|X|+O\big((t\delta+\lceil nD/p\rceil/n)T\big)
+\]
+on the interior hits, with end errors bounded by the ambient
+ones. Indeed on the projected tower and its quotient the kernel
+of a fixed power is contained in the final segment of any
+sufficiently long bar. Cokernel lengths on those bars add
+under composition, so passing to large multiples removes the
+additive suffix error $D$. Their rates are between $e^{-\delta}$
+and $1$ times the respective normalized length rates, exactly
+as in III, lines 36745--36799. Only the rate of the selected
+tower enters. The $\gamma$-weighted count in $p/R$ has density
+$1/3$ by \eqref{eq:upper-primes}. Thus the sum is $\nu|X|$
+at the stated precision, including on subintervals.
+
+Conversely let $X_j$ be the successive pieces of a slot cut on
+cells $(s_j,s'_j)$ of log length comparable to $\delta^2$.
+For an interior cell, summing over the feeds containing it gives
+\[
+ \sum_{p}\frac{h^-}{T}
+    =\frac{3(1-4\delta)}{\delta}\cdot\frac13
+             \left(\frac{e^\delta}{s'_j}-\frac1{s_j}\right)
+    =\frac{1+O(\delta)}{s_j}
+\]
+to precision $T$. Project to the prefixes of depth $h^-$.
+In grading by successive projections the deficit from the
+triangular lower bound $h^-\sum |X_j|$ is paid by the
+separation rebates on those prefixes. The total rebate is
+$W$-moderate for cuts of degree bounded below at $W$, by
+the common section coimage and the whole degree estimate
+on the cells. Boundary capacities and the rebate divided
+by $T$ are negligible as in III, lines 37013--37080.
+This proves the same lower bound $|n(X)|/T\ge\sum |X_j|/s_j$.
+The width inequality there uses the critical width $\mu$
+of the projected slot and the increment $\nu$ per unit width.
+In the paired degree the deduction $|N|/(T/W)$ therefore
+removes $W$ times precisely the same horizontal length.
+The maximization over masks, comparison on tuples, and
+attainment by the power-of-two translate of a deep cut in
+III, lines 36804--37334, use the node lengths, the two
+bounds just verified, and separation with rebate. All three
+are for the same projected systems. Thus the corrected and
+paired degree rules and the balanced lifts used below are
+obtained with these $\mu,\nu$. In particular the length of
+a specialized increment over a radial piece lies between
+its cold length times the two extreme reciprocal frequencies.
+No identification of three separately optimized flags is used.
+
+\paragraph{The two calibrations.}
+Use the active slot at frequency one of log length and
+thickness $a$, and the active anchor at frequency $a$
+of log length $a^{1/20}$ and thickness $\sqrt a$, with
+$a=1/Q_0(1.13)$ as in III, lines 41746--41774.
+On the first the critical width is now $a^2/3$.
+On either slot the cost normalized by the left frequency
+$s_0$ differs from $-\deg/\nu$ by the same factor
+\[
+                  s_0\nu/\mu=(1-e^{-l})/l .
+\]
+In particular no factor three is present in the quadratic
+form. The pencil and interpolation estimates of III,
+lines 39074--41578, use vertical tests with coefficients
+in the field of the grid, applied on the same slots.
+The curvature cost of a numerator and that of a denominator
+are each measured with the horizontal length $\nu$.
+The normalized frame estimates, including their bounded
+archimedean errors before division by $n$, apply to these
+coefficients. In more detail, for a vertical divisor $D'$ of degree $t$,
+the scalar approximation used in III, lines 40080--40143,
+is taken in $F$ for the divisor $\mathrm{Arch}(t)-D'$.
+Both identifications of the twist use the cleared width rule.
+The difference of normalized degrees on an invariant good
+cut $U$ on increasing the width by $h$ is $h\ell(U)$ to the
+precision there. Indeed compare by the vertical power of two
+of that cost. Its suffix depths on the projected radial pieces
+are bracketed by the same extrema of $h/s$ as on the full
+slot. The passage to clipped degree uses the same Lipschitz
+bounds, since the normalization and the capacities of the
+pieces both change by the same constant factor. The argument
+for the power of three is identical. This gives the reduction
+length $(\deg\delta)\ell(U)$ at a positive divisor $\delta$
+by subtraction, including when its support on $F$ is not
+Galois invariant. The disjoint-support argument uses the
+two power modifications and approximation in $F$ by clearing
+the finite denominator, applying the Chinese remainder
+theorem and rounding at infinity. All resulting scalar maps
+and lane matrices commute with the component projection.
+Thus one uses the original normalized mass on vertical
+divisors for the coincidence estimates of III, lines
+40387--41277. In particular the exact parallelogram identity
+in those estimates still holds before taking standard parts.
+The division points giving the coordinate
+directions are the $m_0$ labels, normalized by their
+canonical height matrix. The coordinate and sum and
+difference tests use the active displacements above.
+Consequently the relaxed insertion cost on the low
+anchor of the column form $cI_{m_0}$ at vertical parameter
+$v$ is $m_0cv\,\operatorname{st}\operatorname{avg}(k/B_s)^2$,
+where $B_s$ is the insertion scale of III.
+
+In transferring the minimum from the thin band, optimize
+on the whole section space. The radix rule is unchanged.
+For the second use of the global length calculation in III,
+lines 42225--42248, repeat the projected construction of $B$
+with the new $W,T,J,R_{\rm high}$ between the original $\Omega$
+and $G$, keeping the original $f$ in the quadratic gap.
+Its physical thickness is again $3T/\delta$, the optimizer
+is evaluated at width $T$, and the matching primes into it
+from the thin band are split. The pole after conjugation to
+sections is negligible at $J$ by critical evaluation, so
+adjoining a scalar translate preserves the optimal score
+at this precision. The quadratic gap gives the required
+negligible leakage. For a section optimizer of proportion $z$ the global bound
+on its specialization is $z\nu T$ on the thin slot and on
+each subband. The preceding lower bound on the graded
+lengths, together with the prefix lower bound $z$ at each
+critical width, forces proportion $z$ on each piece by
+partial summation, as in III, lines 42248--42320. Indeed
+the weights $1/s$ are decreasing, and the cumulative excess
+of the graded lengths over proportion $z$ is nonnegative.
+The last weight is positive so the total excess must vanish.
+The same argument on the two parts of a partition gives
+radial splitting. Increasing width with slack then gives
+vertical scalar invariance. The comparison of the optimizer
+with the thin-slot minimum and the argument for varying
+the table in III, lines 42321--42452, now have exactly the
+same costs. In particular there is only one global minimum.
+The constant-insertion estimate and the storage comparison
+use only active slots.
+
+For the ordinary representatives on all colors one needs
+the unsheared placement estimate of III, lines 41633--41745.
+At critical width the ordinary section flag and the slot
+return agree. The cost of the two integral maps to critical
+width is bounded in total by
+$O_K(\mu\, t\log(2/l)/s_0)$ from the degree bounds.
+On every common quotient the reduced images agree by the
+full-digit argument, also after specializing the same vertical
+gate. The vertical place is identical on the two branches
+there, and the numerator and denominator are units. This
+last assertion does not require the two branches to fix
+$K$. It uses the same vertical coefficients on the two sides.
+The uninserted representatives are deep and split by spectator
+sectors. Insertion commutes with the radial projectors and
+vertical scalars and has the forward and inverse pole bounds
+there. This supplies the deep inserted representatives,
+denoted by $X_i',Y_i'$.
+
+\paragraph{Interpolation and the anchor edge.}
+At a crossing between the anchor and an ordinary slot of
+color $c$ require $\sigma_p=c$. At a low frequency $s$
+and a high frequency $s'$ the respective multipliers for a
+slot $(s_0,s_1)$ are, to the relative precision of III,
+lines 38789--38855,
+\begin{align*}
+ \frac{t_i}{s}\sum_{\substack{s_0/s<p<s_1/s\\\sigma_p=c}}
+                \frac{\log p}{p}
+     &=\frac{t_i}{s}\big(\tfrac13\log(s_1/s_0)+O_K(a^{1/3})\big)
+         \sim\frac{\mu_i}{a},\\
+ \frac{\sqrt a}{s'}\sum_{\substack{s'e^{-a^{1/20}}/a<p<s'/a\\
+                             \sigma_p=c}}\log p
+     &=\frac{\sqrt a}{3a}(1-e^{-a^{1/20}})
+                     +O_K(a^{-1/6})\sim\nu_a .
+\end{align*}
+These follow by partial summation from \eqref{eq:upper-primes}.
+Thus the mass used for the two projections is $\mu_i\nu_a$.
+The same proof with tower cokernels and the separation rebate
+applies to each balanced cut, since translation by these
+powers is by units at the remote primes. The anchor activation
+is chosen by $p_a/(2r_a)=(b+\lambda)/\nu_a$ as in III,
+line 38007, which is permissible because $\nu_a$ still grows
+at the same rate.
+
+For clarity about the simultaneous sweep in III, lines
+37629--39073, adjoin the color to each ordinary index
+before choosing the independent activations and offsets.
+The section width used in each evaluation is the sum of
+the selected projected lengths and the global width, with
+the same slack. For a fixed source slot, prime and source
+frequency, the partner color is determined by the ratio
+and the orientation. For a fixed ratio the intervals in
+that color are disjoint. In particular, for each anchor
+prime the matching ordinary bands are disjoint. The same
+is true for each remote prime. For the remaining finitely
+many primes subdivide at all endpoints and retain at most
+one directed partner per source and prime. Thus in the
+modification and erasure steps a source prefix is charged
+at most once, just as for disjoint ordinary bands. All
+agreements imposed on a joint evaluation use the selected
+components of that evaluation, and its critical width is
+available by Proposition~\ref{prop:cubicslots}. The resampling
+step fixes all other activations before changing the source
+indicator. The independent-copy error in the simultaneous
+sum is consequently bounded by the same diagonal sum over
+indices, each using its own $\mu_i,\nu_i$. The width error
+of the $i$th slot uses $t_i=\varepsilon w_i^{\rm ph}$,
+giving $O_K(J_0)$. These checks allow the interpolation
+argument with the joint list, including its references
+$R_i$ chosen before sublists and tests. In the notation
+of III, lines 43182--43280, its conclusion under the two
+stability conditions is
+\begin{equation}\label{eq:upper-interp}
+ 0\le \lambda(x_a-y_a)/\varepsilon^2-\mathcal L
+                +HV-\mathcal X(I)+O_K(J_0)+o(1).
+\end{equation}
+Here $\mathcal L=\varepsilon^{-2}\sum_i\kappa_i\mu_i
+(P_i(R_i)-P_i(F_i))$ and $\mathcal X(I)$ is the directed
+crossing term with \eqref{eq:upper-node} as its masses.
+A single test has the upper bound on $\mathcal L$ without
+$HV-\mathcal X(I)$ and without stability. In replacing the
+tests by targets at a common quotient, a bar of depth
+$O(\varepsilon)$ suffices at fixed frequencies. Its depth
+times $\mu_i$ is $O(\varepsilon^2)$, so a slot RMS error
+$o(\varepsilon)$ costs $o(\varepsilon^3)$ in unnormalized
+directed distance, as required before multiplying by
+$\varepsilon^{-2}\kappa_i$.
+
+\paragraph{The unmasked global cut.}
+There is a separate proportionality issue for competitors
+of the inserted global center. They need not be compatible
+returns. To apply the stability proof of III, lines
+42626--43114, take a global cut $G_0$ of proportion
+$z=|G_0|/T$. The joint inequality of lines 42754--42795
+holds for masks on disjoint colored slots. Indeed at the
+rounded section width $T_\beta$ the whole projected slot
+contributes $\nu_i$ after division by $T$, exactly canceled
+by its node. A twisted deep mask contributes its horizontal
+length by the two prefix bounds. Imposing agreement costs
+at most the length of the sum of the two images. Thus the
+net loss is bounded by the image of $G_0$ modulo the mask.
+The full radix of blocks of width $\beta$ is retained.
+
+For a digit rectangle at $P$ on one component group over
+$(l,r)$, write $\Delta=\log(r/l)$. Raise its depth from $h$
+to $Nh$ and use a single auxiliary slot of the corresponding
+color with zero mask and physical thickness
+$(Nhr+\beta+1)/\log P$ up to rounding. The unmasked image
+length on the blocks is superadditive in depth by the suffix
+inclusion. The joint inequality and the block rebate therefore
+give, for the block-average image length $u$ at depth $h$,
+\[
+ -\deg(G_0)/T+
+       z\,\frac{(Nhr+\beta+1)\Delta}{3l\log P}
+                      \ \ge\ N u/\beta .
+\]
+Take $N$ arbitrarily large at the prescribed precision and
+subdivide the interval to remove $r/l$. This bounds $u$ by
+$z\beta h\Delta/(3\log P)$. Complete to the whole shell,
+including all three component groups. The sum of the bounds
+is the joint image length, by the full radix. Thus equality
+holds on every piece, and the joint image fills the product
+in block average. This persists on truncating individual
+depths and gives the same proportion on every bin by
+differences. For the matching rectangles use the two lifts
+of the same component group, separated by six steps.
+Their lengths at depth $h$ are $\beta h\Delta/(3\log P)$.
+As $h$ approaches $t\log P/s$ in relative error these sum
+to $\beta\nu_i$ on either side. This is precisely the mass
+comparison needed for the stability criterion.
+
+\paragraph{Passive tests.}
+On each passive slot in each main round take
+\[
+                   F_i=R_i,\qquad I_i=Y_i'
+\]
+with the canonical balanced lift for $I_i$. Then the two
+literal inclusions hold, the gain is exactly zero, and
+$\rho(F_i,I_i)=O(\varepsilon/b')=o(\varepsilon)$ in the
+full iterated limit, since the stabilizer $b'$ tends to
+infinity last. Horizontal means have the same estimate by
+the upper and lower reciprocal frequencies. For the other
+stability condition the penalty of this target is nonnegative
+at every competitor and zero at the center in the comparison
+space, before taking $b'\to\infty$. Hence it suffices to
+verify global stability with only the active penalties.
+In particular the passive slots require neither a moving
+chart nor a further matched pair. Their crossing areas must
+still be included in \eqref{eq:upper-interp}.
+
+\subsection{The array and its prime sum}
+
+We now use standard parameters. Put $r=\operatorname{ord}_{s=1}L(E/K,s)$.
+Fix an integer $\lambda>0$ and a large real $L$. By the
+supersingular prime theorem used in III choose $P$ of trace
+zero outside the fixed exceptions with $\log P>20L$. As above
+$Q=P^3$ and $d=2\log Q$. Take two intervals $I,I'=I-d$ of
+length $L$, with arbitrary common origin shift. Use cells of
+log length $\delta\in[1/20,1/10]$ dividing $L$ and split each
+at an arbitrary interior cut. Transport both cells and cuts to
+the copy. In a main cell let $z$ denote the distance from the
+cut modulo $\delta$, and put
+\[
+ R=L^{1/200},\,\,\, B=10^4R,\,\,\,
+ f=\frac{2\delta e^{-z}}{L(1-e^{-\delta})},\,\,\,
+ b=Be^{z/2},\,\,\, c=Re^{z/2},\,\,\, g=fb .
+\]
+On the copy retain $b,c$ and divide $f,g$ by $Q$. Extend
+$f,g$ by zero off the two intervals. Take $\eta$ dyadic in
+$[\tfrac12 e^{-L^{1/20}},e^{-L^{1/20}}]$, $N$ the power of
+two in $[L^{3/200},2L^{3/200})$, and
+\[
+      h_j=(j+2)/N,\quad \alpha=L^{-1/10},\quad
+      A_\lambda=\lambda(e^{2/\lambda}-1)/2 .
+\]
+With $s=e^x$ and $S_i$ the geometric midpoint frequency of
+a slot, set
+\[
+ w_i=\frac{2g\sqrt s}{\alpha},\qquad
+ D_i=\frac b{N\sqrt s},\qquad
+ \Delta_i=\frac{\varepsilon}{N\sqrt{S_i}} .
+\]
+These are constant on each slot. Use each slot in every color,
+with physical thickness $3\varepsilon w_i$ up to rounding.
+Then $\mu_i=\varepsilon w_i l_i$ and
+$\nu_i=\varepsilon w_i\int_i e^{-x}\,dx$ to mesh accuracy.
+The local choice $K_i\in[N^2,2N^2)$ makes $3w_i K_i$ a
+power of two. The two choices on a matched pair need not be
+equal. All uses of a finite layout precede the inner limits
+and the limit of the stabilizer. Frequencies and the prime
+$P$ may vary afterwards.
+
+On the active slots apply the local operations of III, lines
+43478--43568, on the references and on the inserted ideal
+flags, with this physical thickness and unchanged $\Delta_i$.
+For $j=1,\ldots,N$ take $p_i=h_j\alpha$ independently on
+all colors and $r_i=\varepsilon D_i$. In a column the
+insertion index divided by $B_s\varepsilon$ is $h_j+\eta u/N$
+up to rounding, for the common uniform $u$ on $[-1,1]$.
+The calibrated anchor term is
+\begin{equation}\label{eq:upper-anchor}
+ \frac{\lambda(x_a-y_a)}{\varepsilon^2}
+    =2m_0 A_\lambda\left(h_j^2+\frac{\eta^2}{3N^2}\right).
+\end{equation}
+Indeed the two scalar column factors are $e^{2/\lambda}$
+and $1$, and the squared insertion parameter has the indicated
+second moment. There is a single anchor.
+
+For each active slot write $G_{ij}$ for the limiting objective
+decrease divided by $\varepsilon^2$, and put
+$W_j=\sum_i l_i(fs)_i G_{ij}$, summing just over those slots.
+The storage comparison gives
+\begin{equation}\label{eq:upper-row}
+     \sum_{j=1}^N W_j\ge
+       2m_0 e^{-m_0/\lambda}-O_{E,K,\lambda}(L^{-1/200}).
+\end{equation}
+Here are the normalization details. Include storage with
+radius $\varepsilon B/\sqrt{S_i}$. The loss on all registers
+in III, lines 43571--43615, uses $3w_i$ wherever it bounds
+an error in physical thickness. On subtracting the upper
+bound on storage the main term is
+$m_0e^{-m_0/\lambda}\int_i dx/s$ divided by $l_i$.
+This is a normalized height with $\nu_i/\mu_i$ unchanged.
+Finiteness follows by the one-test interpolation bound for
+each main gain and the upper bound for storage, then the
+aggregate lower bound. Multiplying by $l_i(fs)_i$ and
+summing gives main term $2m_0e^{-m_0/\lambda}(1+Q^{-1})$.
+The total error in III, lines 43621--43660, is bounded by
+a constant times
+\[
+  \frac{B^2N^2L^{1/20}}{\alpha L}+\frac{B^2}{N}
+     +B(\max_i\tau_i+\sqrt\eta)+\alpha L\eta^2 ,
+\]
+where $\tau_i$ is the RMS overflow of
+$\sqrt{S_i/s}\,U_p(\log s)$ at $c(\log S_i)$. Indeed factors
+of $3$ or $1/3$ only enter the thickness errors, the bound
+$l_i\log(2N/(\eta l_i))\ll L^{1/20}$ is uniform, and the
+overflow decays faster than any power by the Gaussian law.
+This proves \eqref{eq:upper-row}.
+
+For $x=\log s$ define
+\[
+      Y_p(x)=f(x)\left([U_p(x)]_{c(x)}
+                   +\eta u[U_p(x)]_{c(x)/\eta}\right),
+ \qquad [v]_c=\max(-c,\min(c,v)).
+\]
+The active label difference from the ideal input in units
+of $\varepsilon$ is $a_i$ where
+\begin{equation}\label{eq:upper-label}
+ \frac{a_i}{D_i}
+       =-\frac{Y_p(x)}{g(x)}
+           +\frac{2c(\log S_i)j}{K_i b(\log S_i)}
+                        (\xi_i-\tfrac12).
+\end{equation}
+This follows from the velocity formula of III, lines
+43669--43692, with the new $K_i$. The passive label is zero.
+The active formulas are centered conditionally on frequency.
+Reweighting by $1/s$ therefore preserves the agreement of
+the means, and the RMS error from the reference is
+$O(\varepsilon/b')$ by contraction. The literal output
+displacements in the local operation are at most
+$8c(\log S_i)\Delta_i$ on a main register and $N$ times
+this on storage, hence within the prescribed bounds. The
+deep target lifts follow as in III, lines 43547--43568, by
+taking the sums and intersections on invariant cuts and
+using exactness.
+
+To check the second stability condition on the active pairs,
+the copy has $w_i$ divided by $Q^2$ and $D_i$ multiplied
+by $Q$. The two $\nu_i$ agree. The main interval is injective
+modulo $\log P$. Thus the matching rectangles above are
+available, and their first and second label moments agree
+with those in the comparison space in the further limit
+of small mesh and large bin count. Shift away the layer
+term on each bin by its midpoint value. These shifts are
+bounded at fixed layout and have mean tending to zero.
+The normalized remaining terms in \eqref{eq:upper-label}
+are opposite, because $U_P(x-d)=-U_P(x)$, jitter is common
+and clipping is odd. With weights proportional to $1/D_i$
+the squared mean of the two shifted labels therefore tends
+to zero. More precisely, if the normalized weights are
+$\omega_\pm$, targets $A_\pm$ and center $Y$, the bin
+average of
+\[
+ \omega_+d_b^2(A_+,Y)+\omega_-d_b^2(A_-,Y)
+                   -\omega_+\omega_- d_b^2(A_+,A_-)
+\]
+tends to zero by the three pair laws. It bounds from above
+the squared distance of their interpolant from $Y$ by the
+$\mathrm{CAT}(0)$ inequality. Hence both the required distance
+and the slack vanish. The stability argument of III, lines
+42940--43114, applies with zero tolerance. Adding the passive
+penalties preserves the conclusion. This verifies both
+conditions for \eqref{eq:upper-interp}.
+
+Write $\sum'$ for the sum over good test primes outside the
+fixed exceptions and distinct from $P$, with positive
+exponents $k$, and put $y=k\log p$, $w_{p,k}=p^{-k/2}\log p$.
+Define
+\begin{align*}
+ S(g)&=\sum' w_{p,k}\int g(x)g(x+y)\,dx
+       -\int g(x)e^{x/2}\,dx\int g(x)e^{-x/2}\,dx,\\
+ X&=9S(g)+\sum' w_{p,k} B_{p,k}
+                 \int\mathbb E[Y_p(x)Y_p(x+y)]\,dx,\qquad
+ \mathcal Q=-X/2 .
+\end{align*}
+When $B_{p,k}=0$ the angular summand is understood to be
+zero without choosing a joint law. Otherwise
+$B_{p,k}=3$ and the two active stations lie in the same
+progression of Lemma~\ref{lem:upper-rails}.
+
+\begin{lemma}\label{lem:upper-column}
+For every column of the same array one has
+\[
+        NW_j\le 2h_j\big(m_0 A_\lambda+\mathcal Q
+                           +O_{E,K,\lambda}(L^{-2/25})\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $h=h_j$. A positive lag connects each of the three
+source colors to exactly one target color. Each matching
+edge has three times the mass with uncolored thicknesses
+$\varepsilon w_i,\varepsilon w_{i'}$, since the thickness
+product increases ninefold and the component fraction
+is $1/3$. Let $m_i=D_i-a_i$. In all cases $0\le m_i\le2D_i$.
+Averaging the directed loss over the independent partner
+offset gives in label units
+\[
+       \frac{1}{2D_{i'}}M(m_i,m_{i'}),\qquad
+       M(u,v)=\int_0^v\min(u,z)\,dz .
+\]
+This follows by integrating the difference of
+$(m_{i'}-v)_+$ and $(m_{i'}-v-m_i)_+$ over $0\le v\le2D_{i'}$.
+The two directions add by $M(u,v)+M(v,u)=uv$.
+By centering and independence of the layers,
+\[
+  g_i g_{i'}\,\mathbb E\frac{m_i m_{i'}}{D_iD_{i'}}
+   =g_i g_{i'}+
+       \mathbf 1_{\{\text{both colors active}\}}\,
+          \mathbb E[Y_p(x)Y_p(x+y)] .
+\]
+Here and in this product one uses only the one-station law
+when one end is passive. The density coefficient for both
+directions is obtained by multiplying
+$3(h\alpha)^2 w_iw_{i'}\log p/(4D_iD_{i'}s_{\rm high})$
+by the expected area. Thus summing the three color edges
+gives scalar coefficient $9h^2w_{p,k}$ and angular coefficient
+$h^2w_{p,k}B_{p,k}$. There is just one active-to-active edge
+when $\sigma_p^k=e$, and none otherwise.
+
+The routing loss estimate of III, lines 43904--43965, holds
+with $Q$ in the geometric ranges. In units of $(hB)^2$ all
+powers $k\ge3$ cost $O_K(1/L)$ by absolute convergence.
+The first two powers internal to the copy cost
+$O_K((e^{L/2}+L)/(LQ^2))$. Squares joining the intervals
+have $Qe^{-L/2}\le p\le Qe^{L/2}$, hence cost $O_K(1/Q)$.
+For first powers joining the intervals the partner is
+unique since $\log p>L$, including its color. Within the
+main interval prioritize $s/p$ and order the other three
+possibilities in advance. Conditional on a pair, conflict
+probability is at most $3h\alpha$. The only lost first-power
+direction can be low to high, whose normalized area is
+$O(p^{-1/2})$ from $M(u,v)\le v^2/2$. Thus the remaining
+loss is $O_K(\alpha L^{-1}\sum_{p\le e^L}(\log p)/p)
+=O_K(\alpha)$. All choices meet the one-partner rule.
+
+Summing the projected lengths gives
+\[
+        H=3h\int g e^{-x/2}\,dx,\qquad
+        V=3h\int g e^{x/2}\,dx .
+\]
+It follows that $HV-\lim\mathcal X(I)=-h^2X+
+O_K((hB)^2(L^{-1}+\alpha))$. The coefficient of one gain
+is $h\alpha w_i l_i/(2D_i)=hN l_i(fs)_i$. Only the active
+gain contributes, so $\lim\mathcal L=hN W_j$. Finally
+$J_0\ll_K hB^2/(\alpha L)$ by the same cell estimate as
+for the row, and $J_0/h^2\ll_K L^{-7/8}$. Substitute in
+\eqref{eq:upper-interp} with \eqref{eq:upper-anchor} and use
+$B^2\alpha=O(L^{-9/100})$, $Nh\ge1$. Division by $h>0$
+proves the assertion.
+\end{proof}
+
+\subsection{Averaging and the conditional upper bound}
+
+\begin{proposition}\label{prop:cubic-upper}
+Assume the arithmetic and analytic inputs above and the
+restriction, translation and height arguments of III with
+the projected systems specified here. Then
+$\operatorname{rank}E(K)\le\operatorname{ord}_{s=1}L(E/K,s)$.
+The scalar comparison in this implication uses only the
+estimate over $\mathbb Q$.
+\end{proposition}
+\begin{proof}
+Since $2\sum_{j=1}^N h_j=N+5$, Lemma~\ref{lem:upper-column}
+and \eqref{eq:upper-row} imply the uniform lower bound
+\[
+ \mathcal Q\ge\frac{2N}{N+5}m_0e^{-m_0/\lambda}
+                -m_0 A_\lambda-O_{E,K,\lambda}(L^{-1/200}).
+\]
+It remains to compute its average. At a prime of nonzero
+trace the angle divided by $\pi$ is irrational. Otherwise
+$a_p^2/p$ is a rational algebraic integer, so $p\mid a_p$,
+which is impossible for $p>3$ by Hasse's bound. On the
+progression of step $f_p$ the rotation angle is still
+irrational relative to $\pi$. Writing the recurrence on
+that progression in the basis of cosine and sine, the
+characteristic function of the two coefficients on every
+line at angle $n f_p\theta_p$ is $e^{-t^2}$ at radius $t$.
+Continuity gives the isotropic Gaussian law. In particular
+the covariance at an allowed lag is $2\cos(k\theta_p)$.
+
+At trace zero the progression has the cycle $A,D,-A,-D$,
+since $f_p$ is odd. Take the origin
+\[
+ b_0=\sum_{\substack{a_p=0,\ p\notin S\cup\{P\}\\
+                      f_p\log p\le d+L}}
+                        \epsilon_p f_p\log p ,
+\]
+with independent fair bits $\epsilon_p$, where $S$ denotes
+the fixed exceptional set. Fix the law on each absolute
+progression before choosing the layout. Average over the
+origin bits \emph{last}, since the raw clipping thresholds at
+the two ends can differ.
+
+Relative to $b_0$ let $I_0=[0,L)$, $I_1=I_0-d$ and
+$J=(1_{I_0}+Q^{-1}1_{I_1})/L$. Average over independent
+uniform cuts of the main cells with the corresponding cuts
+on the copy. As in III, lines 1785--1820, the mean scalar
+profile is $\beta J$ and the mean clipped profile at radius
+$kc$ is $2J\psi_k$, where
+\[
+ \beta=\frac{2B}{1-e^{-\delta}}\int_0^\delta e^{-z/2}\,dz,
+ \qquad
+ \psi_k(v)=\frac{\int_0^\delta e^{-z}[v]_{kRe^{z/2}}\,dz}
+                 {1-e^{-\delta}}\quad(k=1,\eta^{-1}).
+\]
+The two endpoints use independent cuts except possibly at
+$|y-d|\le\delta$. There the overlap is at most $1/(QL)$
+in the integral of $J(x)J(x+y)$, and the sum of prime-power
+weights is $O(Q)$ by the Chebyshev bound up to $Q^2e^\delta$.
+The factors $B_{p,k}$ are bounded by three. In the product
+of exponential integrals the pairs sharing a cut have area
+$O(L)$ and the integrand is $O(B^2/L^2)$ including the
+exponential. Thus the total covariance error from shared
+cuts is $O_K((1+B^2)/L)$. Averaging the jitter uses
+$\mathbb E u=0$ and $\mathbb E u^2=1/3$. Each surviving product
+now uses the same odd function $\psi_k$ at the two ends.
+For trace zero at an odd number of progression steps this
+product changes sign under a one-step shift. Averaging the
+corresponding bit gives zero, the Gaussian value. At even
+steps the marginal suffices. With the angular
+sum of Corollary~\ref{cor:long} at weights one, this gives
+\[
+ -2\mathbb E\mathcal Q
+ =9\beta^2 S(J)+4T_{\psi_1,\psi_1}(J,J)
+   +\frac{4\eta^2}{3}T_{\psi_{1/\eta},\psi_{1/\eta}}(J,J)
+   +O_K((1+B^2)/L).
+\]
+In particular the scalar term has no Frobenius restriction.
+By that corollary the mean is
+\[
+ \mathbb E\mathcal Q
+   =r(1+Q^{-1})^2(1+\eta^2/3)
+      +O_{E,K,S}((1+B^2)/L+e^{-R^2/8})=r+o(1).
+\]
+First let $L$ grow for fixed $\lambda$ and then let $\lambda$
+grow. Since $A_\lambda\to1$, the lower bound gives $m_0\le r$.
+Taking a maximal independent family proves the implication.
+\end{proof}

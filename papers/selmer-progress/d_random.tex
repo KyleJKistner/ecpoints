@@ -1,0 +1,193 @@
+\section{From partial randomness to minimal growth}\label{sec:drank}
+
+We give the higher argument separately. Its only arithmetic input
+beyond the residual and sampling results is the common differential
+and the socle prescription \eqref{eq:dtarget} of
+\S\S\ref{sec:dmodel}--\ref{sec:dswitch}. In particular it requires
+neither an integral skew projection of the differential nor a
+statement that it has Haar distribution on $\cH_D$.
+
+\subsection{Random translations at one digit}
+
+Fix a dimension cutoff $d\le R_0$ and precision $a$ a multiple of
+$p-1$. Write $\mathcal M_j=\pi\Mat_d(\OO/\pi^{j+1})$ for
+$1\le j<a$. The projection of a matrix to this additive group records
+its digits through $j$. We claim that we can choose a sampling
+experiment and a model in it such that, for every $j$ simultaneously,
+the law of the projection of $\Phi_e$ to $\mathcal M_j$ is arbitrarily
+close to its convolution with the uniform law on $\pi^j{\cal V}_j$.
+Use the subprobabilities on each fixed split $(d_+,d_-)$, including
+their masses, and sum errors over the bounded splits. Precision and
+cutoff are fixed first, then the requested accuracy, then $X$ large.
+Only the elementary divisors of the random matrix must agree with
+the arithmetic law. Its basis may depend on the experiment.
+
+To prove this, consider an additive character $\lambda$ of
+$\mathcal M_j$ nontrivial on $\pi^j{\cal V}_j$. Choose $H_*\in
+{\cal V}_j$ on which $\lambda((\zeta-1)^jH_*)\ne1$.
+This is possible since $(\zeta-1)/\pi$ is a unit. Arrange $j$
+rows of $l$ marked pairs and prescribe \eqref{eq:dtarget} on them
+with coefficient $H_*$ on every complete column and zero on every
+other $j$-set. Allocate $r$ trials for each of the $jl$ positions.
+Select this many split silent positions using the two-copy
+experiment of \S\ref{sec:dsampling}. Draw the whole baseline,
+then alternatives successively. The residual space, its basis,
+and the fixed local data are already determined before the
+alternative draws.
+
+At each trial the field in \S\ref{sec:dswitch} depends on the
+previous successful positions, with degree bound $D_0$ depending on
+$p,K,E,j,l,R_0$ but independent of $r$. A failed trial is omitted
+in computing the next target. Old silent primes outside the selected
+array can be forgotten in the calculation after killing $\pi$.
+Their contribution to the fixed local maps is already frozen.
+By feasibility and Lemma~\ref{lem:dsample}, the probability of
+failing anywhere is bounded by
+\[
+       jl\left(1-\frac1{2(p-1)D_0}\right)^r+o(1).
+\]
+Here exceptional histories are discarded just before the affected
+draw. The estimate follows by conditional iteration. Use separate
+batches for the finitely many characters, digits and splits, taking
+a union bound on the failures. On an unsuccessful search still choose a presentation and toss
+the bits, charging that event to the error. Even in that case the
+elementary divisors have the arithmetic marginal after averaging
+over all experiments. Coincidences and discarded histories cost
+$o(1)$. Choose one differential for all pairs
+before drawing the bits. The socle comparisons imply the required
+prescriptions in this one differential, independently of which other
+batches succeeded.
+
+For the chosen character fix every outside bit. In each row take
+two independent copies of the fair bits and let $\Delta\Phi$ be
+the alternating sum over the $2^j$ ways to choose one copy per row.
+Expanding the differential in the group basis gives
+\[
+ \Delta\Phi\equiv(\zeta-1)^jH_*
+       \sum_{h=1}^l\prod_{i=1}^j(e^0_{ih}-e^1_{ih})
+                     \pmod{\pi^{j+1}} .
+\]
+Indeed each row supplies a factor $\zeta-1$ whose remaining leading
+coefficient is the dot product of that row's group exponents with
+the bit differences. All outside factors reduce to one. Products
+of exponents from distinct rows are the square-free coefficients
+in \eqref{eq:dtarget}. Applying Cauchy--Schwarz successively to
+the row averages gives
+\[
+ |\E_e\lambda(\Phi_e)|^{2^j}
+    \le |\E_{e^0,e^1}\lambda(\Delta\Phi)|
+    =\big(1-2^{-j}(1-\Re\lambda((\zeta-1)^jH_*))\big)^l .
+\]
+The column product is zero with probability $1-2^{-j}$ and takes
+each sign otherwise with equal probabilities. The base on the right
+is strictly below one. First take $l$ large, then $r$, then $X$.
+Characters trivial on the translation subgroup are unchanged by
+convolution, and all the others have arbitrarily small averages.
+Finite Fourier inversion proves the claim, including when a split
+has small mass. The residual dimensions do not depend on the bits.
+No test of future bits has entered the choice of model.
+
+\subsection{A two-digit rank lemma}
+
+For a matrix $A$ known modulo $\pi^j$ let $r_j$ be its number of
+elementary divisors of valuation $<j$, counting a zero divisor
+as valuation infinity. Thus $r_1=0$ in our application.
+Write $D A$ in place of $A$ throughout the lemma, absorbing $D$
+into the translation spaces $\mathcal W_j=D{\cal V}_j$.
+
+\begin{lemma}\label{lem:twodigit}
+Suppose for each digit through $a-1$ a matrix law is invariant on
+prefixes modulo $\pi^{j+1}$ under translation by $\pi^j\mathcal W_j$.
+Assume $\mathcal W_j+\mathcal W_{j+1}$ contains all alternating
+matrices. Conditional on a prefix modulo $\pi^j$ with $r_j\le d-2$
+and $j+2\le a$, the chance of $r_{j+2}=r_j$ is at most $1/p$.
+\end{lemma}
+\begin{proof}
+Use invertible row and column operations determined by the prefix
+to put it in Smith form, with a zero square block of size
+$u=d-r_j\ge2$ in the lower right. For any lift, the next digit
+in that block determines the new pivots at level $j$. In fact the
+off-diagonal blocks are divisible by $\pi^j$, and eliminating
+the old pivots changes the bottom block by terms divisible by
+$\pi^{2j-(j-1)}$. The top left block still has the original pivot
+valuations, by factoring out the diagonal on the left.
+
+On the residue field the allowed increments of this block are
+restrictions of the translation matrices to the left and right
+null directions selected by the last $u$ rows and columns of
+the changes of basis. Both subspaces have dimension $u$. Choose
+a nonzero vector on the left and an independent vector on the
+right. Some alternating bilinear form is nonzero on the pair.
+Hence at least one of the two successive translation spaces has
+a nonzero restriction. When this happens at digit $j$, invariance
+conditional on the prefix bounds the probability of a zero block
+by $1/p$. Otherwise, if there was no new pivot, the same left
+and right subspaces apply at digit $j+1$. Indeed clearing the
+off-diagonal blocks uses multipliers divisible by $\pi$, so the
+last rows and columns are unchanged residually. The next digit
+now gives the bound, even after conditioning on the more precise
+prefix. This proves the lemma.
+\end{proof}
+
+The argument includes nonsymmetric matrices. Only invariance of
+each prefix is used. In particular there is no assumption of
+independence of the unknown matrix coordinates. Iterating the
+lemma across $N=\lfloor(a-1)/2\rfloor$ disjoint pairs of digits,
+for $d\ge2$ one has
+\[
+ \Prob(r_a\le d-2)
+   \le\sum_{i=0}^{\min(d-2,N)}
+                  \binom Ni p^{-(N-i)} .
+\]
+Indeed at most $d-2$ pairs on such a history have any new pivot.
+For any specified subset of those pairs, each remaining pair
+costs at most $1/p$ while the height stays below the target.
+
+For the passage from approximate to exact invariance fix $a,R_0$
+and take a subsequence realizing the upper limit of the arithmetic
+failure probability on $d\le R_0$. Along a further subsequence take
+experiments of accuracy tending to zero, possible by the preceding
+construction. The bounded-split matrix subprobabilities have a limit
+after extraction since their spaces are finite. Each limit is invariant
+on every prefix as in the lemma. The failure event uses only elementary
+divisors, so this gives the same upper bound for the arithmetic
+upper limit, taking the maximum over bounded splits. For $d<2$
+failure is impossible. Let $a$ grow and use tightness of $d$.
+
+\subsection{Corank and the finite contribution}
+
+In the actual module $X_\kappa$, every free summand and every finite
+summand of length at least $a$ yields one length-$a$ summand in
+\eqref{eq:dmodel}. The preceding argument shows that the probability
+of at least two such summands tends to zero in the iterated limit
+$X\to\infty$ then $a\to\infty$. In particular $m\le1$ with probability
+tending to one. This and parity prove the corank statement.
+
+There is a further point about finite tails. At odd $d$ there
+is at least one free factor by parity, so any long finite factor
+would give two survivors. At even $d$ with $m=0$, a single long
+factor must occur with a partner. To see this, apply the alternating
+pairing for the dihedral twist in [MR, Appendix A], or the following
+direct argument. The anti-equivariant isomorphism $u:J^t\to J$ in
+\S\ref{sec:dassembly} is skew under duality since
+$j u j^t=\sigma^{-1}-\sigma$ under the principal polarization of
+the restriction of scalars. It intertwines the dual of $\sigma$
+with $\sigma^{-1}$. Thus the perfect pairing
+$B'(x,y)=\mathrm{CT}(x,u^{-1}y)$ on $W_{\red}$ is symmetric,
+has $\pi$ skew adjoint and changes sign under simultaneous reflection.
+Consequently $B'(x,\tau y)$ is alternating and perfect, with $\pi$
+self-adjoint. If $x$ generates a summand of maximal length $l$,
+its cyclic span is isotropic since $\OO=\Zp[\pi]$ acts self-adjointly
+and two is invertible. A single longest summand would make
+$\pi^{l-1}x$ orthogonal also to every shorter summand, impossible.
+This proves the claim. Thus $\log_p\#W_{\red}$ is tight, since
+$d$ is tight and the maximal finite length is tight.
+
+Finally rank stability over degree $p$ implies point stability with
+only finitely many exceptions across all such fields. If $P\in E(L)$
+then some multiple lies in $E(\Q)$, so
+$pP-\Tr_{L/\Q}P$ is torsion. Torsion of degree at most $p$ lies
+in a fixed finite set by Northcott. Modulo rational points one can
+reduce the trace modulo $pE(\Q)$, leaving only finitely many
+possibilities for $pP$ and hence for $P$. A nonrational one
+determines its field since the degree is prime.

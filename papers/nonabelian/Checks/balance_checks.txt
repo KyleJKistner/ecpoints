@@ -1,0 +1,14 @@
+1-leaf p 3 tested 4 failed 0
+2-leaf p 3 tested 4 failed 0
+3-leaf p 3 tested 4 failed 1
+Heisenberg of order p^5 p 3 tested 80 failed 0
+free on four, rank-four quotient p 3 tested 80 failed 0
+two Heisenbergs, joint central character p 3 tested 80 failed 0
+two Heisenbergs, one central character p 3 tested 4 failed 0
+1-leaf p 5 tested 6 failed 0
+2-leaf p 5 tested 6 failed 0
+3-leaf p 5 tested 6 failed 1
+Heisenberg of order p^5 p 5 tested 312 failed 0
+free on four, rank-four quotient p 5 tested 312 failed 0
+two Heisenbergs, joint central character p 5 tested 312 failed 0
+two Heisenbergs, one central character p 5 tested 6 failed 0

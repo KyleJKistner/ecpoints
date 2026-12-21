@@ -1,0 +1,122 @@
+\input{style}
+\hypersetup{pdftitle={Uniform rank moments in towers with a cubic last step}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\bP}{\mathbb P}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH SUPPLEMENT\hfill 20 DECEMBER 2026}
+\vspace{12pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Uniform rank moments in towers\\[2pt] with a cubic last step\par}
+\vspace{8pt}\hrule\vspace{8pt}
+
+\section{The assertion and the summation over bases}
+Let $k$ be a number field and $E/k$ an elliptic curve admitting a degree-two isogeny over $k$. Write $D_J=|\Disc(J/\Q)|$ and
+$s(J)=\corank_{\Z_2}\Sel_{2^\infty}(E/J)$. Fix a nonempty collection $\KK$ of degree-$d$ extensions $K/k$, up to $k$-isomorphism, with $\#\{K\in\KK:D_K\le B\}\ll B$. Let $\FF(X)$ consist of the fields $F/k$ with $D_F\le X$ admitting a $k$-embedding of some $K\in\KK$ with $[F:K]=3$. Count $F$ once up to $k$-isomorphism, forgetting the embedding.
+
+\begin{theorem}
+For some $\eta>0$ one has $\#\FF(X)\asymp X$ and
+\[
+ \sum_{F\in\FF(X)}2^{\eta\,\rk E(F)}
+ \ \le\ \sum_{F\in\FF(X)}2^{\eta s(F)}\ \ll X .
+\]
+Consequently the proportion with $s(F)\ge t$ is $O(2^{-\eta t})$, uniformly for $t\ge0$ and all sufficiently large $X$. All positive power moments of the full rank and corank are bounded.
+\end{theorem}
+
+\subsection{Two estimates with different dependence on the base}
+Put $n=[K:\Q]$, $D=D_K$ and $\DD_J=\Nm_{K/\Q}\mathfrak d_{J/K}$ for an extension of $K$. Constants may depend on $E,k,d$ and on the fixed collection in the theorem. For $Y\ge1$, let $N_K(Y)$ count cubic extensions of $K$ up to $K$-isomorphism with $\DD_F\le Y$. By Lemke Oliver--Wang--Wood [1, Corollary 3.2], and the cyclic estimate below,
+\begin{equation}
+ N_K(Y)\ll_\eps D^{4/3+\eps}Y . \label{num}
+\end{equation}
+We will show for a constant $A$ independent of $K,Y$ that
+\begin{equation}
+ \sum_{\DD_F\le Y,\ [F:K]=3}2^{s(F)/2}\ll D^A Y . \label{weighted}
+\end{equation}
+
+The point of \eqref{weighted} is linear growth in $Y$. Even a large fixed exponent $A$ suffices, since we can give that estimate arbitrarily small weight.
+
+By the discriminant formula $D_F=D^3\DD_F$, take $Y=X/D^3$, skipping $D^3>X$. H\"older's inequality with $0<2\eta<1$ bounds the sum of $2^{\eta s(F)}$ for this $K$ by
+\[
+ \ll_\eps X D^{-3+(4/3+\eps)(1-2\eta)+2A\eta}.
+\]
+For sufficiently small $\eps,\eta>0$ the exponent is below $-1$. Dyadic summation over $\KK$ proves the upper bounds, since repetitions only increase the sum. One fixed $K$ already supplies $\gg X$ extensions by [2, Theorem 2], and each $F$ affords at most $3d$ embeddings of that $K$ over $k$. Kummer theory gives $\rk E(F)\le s(F)$.
+\newpage
+
+\section{From squareclasses to quartic fields}
+Fix a finite set $S$ of places of $k$ containing infinity, the dyadic places and the places of bad reduction of $E$. Let $H(J)\subset J^\times/J^{\times2}$ be the classes unramified away from the places above $S$. The two kernels of the isogeny and its dual are isomorphic to $\mu_2$. At good places of odd residue characteristic the Kummer images are unramified. The exact sequence of Selmer groups for the composition $[2]$ therefore gives
+\[
+ 2^{s(J)}\le\#\Sel_2(E/J)
+ \le\#\Sel_\phi(E/J)\,\#\Sel_{\widehat\phi}(E'/J)
+ \le\#H(J)^2 ,
+\]
+where $\phi:E\to E'$ is the isogeny. The first inequality uses the surjection from $\Sel_2$ onto $\Sel_{2^\infty}[2]$. The $S$-unit sequence gives $\#H(J)\ll\#\Cl(J)[2]$ in bounded degree, since the class group of the ring of $S$-integers is a quotient of $\Cl(J)$.
+
+\subsection{Cyclic cubic extensions}
+The conductor has norm at most $\sqrt Y$. Per conductor $\mathfrak f$ there are $\ll_\eps h_3(K)(\Nm\mathfrak f)^\eps$ cubic characters, where $h_3(K)=\#\Cl(K)[3]$. Indeed there are at most three choices on units at each tame conductor prime and boundedly many above three, with the remaining choices unramified. Use $\zeta_K(1+\eps)\le\zeta(1+\eps)^n$ to count ideals and the usual class number bound $h(K)\ll_\eps D^{1/2+\eps}$. Thus there are $\ll_\eps D^{1/2+\eps}Y^{1/2+\eps}$ cyclic fields. By [3, Theorem 1.1], $\#H(F)\ll (D^3Y)^{1/2-\delta}$ for some $\delta>0$ depending only on $n$. This proves their part of \eqref{weighted} on taking $\eps<\delta$.
+
+\subsection{The noncyclic case}
+The norm on $H(F)$ splits by restriction from $H(K)$ since $[F:K]=3$, and $\#H(K)\ll D$. Each nonzero class in the norm kernel gives a distinct $S_4$-quartic field $L/K$ with cubic resolvent $F$. Indeed Shapiro's lemma identifies the full norm kernel on squareclasses with $H^1(K,M)$ for the sum-zero plane $M\subset\F_2^3$ on the three embeddings. If $\rho:G_K\to S_3$ is the cubic action, a cocycle $z$ yields the action $x\mapsto\rho(g)x+z(g)$ in $M\rtimes S_3=S_4$. The image of $\ker\rho$ is an $S_3$-submodule of $M$. A zero image would give a class inflated from $H^1(S_3,M)=0$, by inflation--restriction at the normal $C_3$ with no invariants. Otherwise simplicity gives every translation, hence full image.
+
+The action on partitions into pairs is precisely $\rho$. Conjugacy by translations gives coboundary equivalence. Any further conjugacy preserving the cubic action would give an element of $\operatorname{Aut}_K(F)=1$. Thus the correspondence is injective, including as $F$ varies.
+
+Outside $S$, restrict the permutation module to inertia. Shapiro on each orbit gives zero restriction for the class because the stabilizers are inertia groups of the local cubic factors. The plane $M$ is a direct summand, so vanishing holds there too. Hence inertia fixes an affine point and acts on the other three letters as on the cubic embeddings. The permutation conductors agree, even at wild primes. Above $S$ all local degrees are bounded, so local finiteness gives $\DD_L\asymp\DD_F$. Thus \eqref{num} handles the zero class, and it suffices to count the lifts with $T\le\DD_F<2T$ and $\DD_L\asymp T$ by $O(D^C T)$ for $T\ge1$. Summing the dyadic intervals then proves \eqref{weighted}.
+\newpage
+
+\section{Integral coordinates for the lifts}
+Write $U\preceq V$ for $U\ll D^C V$ with an exponent independent of $K,T$ that can increase from line to line. Write $U\asymp_D V$ when both inequalities hold.
+
+\subsection{The quadratic map}
+For $x\in L$ write $x_i$ for its four conjugates over $K$. The three partitions into pairs are the embeddings of $F$. The formula
+\[
+ q:L/K\longrightarrow F/K,\quad
+ x\longmapsto (x_1x_2+x_3x_4,\ x_1x_3+x_2x_4,\ x_1x_4+x_2x_3)
+ \pmod{\text{constants}}
+\]
+defines a quadratic map on quotient vector spaces by Galois descent. Translation by a constant adds a common term, and integral inputs have integral outputs. In $K$-bases the two ternary quadrics cut out four geometric points in $\bP^2$. Indeed their differences in the displayed triple factor, for example as $(x_1-x_4)(x_2-x_3)$, so equality of all three entries means that three $x_i$ coincide. The points are the images of the four coordinate axes and form a projective frame. They recover $L$ as a Galois set of embeddings. There is no common $K$-point. Every nonzero $K$-linear combination is nonsingular, since a singular conic through this frame must be two lines joining paired points, and no partition is Galois fixed.
+
+\subsection{Choosing integral vectors}
+For $J=L,F$ put $m=[J:K]-1$. Realize $\Lambda_J=\OO_J/\OO_K$ as a lattice by orthogonally projecting conjugate coordinates off the constants above each embedding $\sigma$ of $K$. Use the usual Euclidean norm with conjugate embeddings both counted. Taking the quotient by the diagonal lattice $\OO_K$ shows that the covolume is
+$\asymp D^{m/2}\DD_J^{1/2}$, by the discriminant formula.
+
+Greedily take shortest vectors independent over $K$ of their predecessors, with lengths $b_1\le\cdots\le b_m$. The $i$th length is at most the ordinary successive minimum of index $(i-1)n+1$, as the preceding $K$-span has real dimension $(i-1)n$ after scalar extension. Minkowski's second theorem gives
+$\prod_i b_i^n\ll D^{m/2}\sqrt{T}$. Let $B_\sigma$ be the column matrix of this basis in orthonormal coordinates over $\sigma$ and $I$ the index of its $\OO_K$-span in $\Lambda_J$. Computing the same sublattice covolume in two ways yields
+\[
+ I\sqrt{T}\asymp\prod_\sigma|\det B_\sigma|\le \prod_i b_i^n.
+\]
+Hence $I\preceq1$ and $(\prod_i b_i)^n\asymp_D\sqrt T$. Each determinant is $\gg D^{-C}\prod_i b_i$, by bounding the other factors separately. Cofactors now bound row $i$ of $B_\sigma^{-1}$ by $\preceq 1/b_i$.
+
+\subsection{The coefficient bounds}
+Denote the input lengths by $\lambda_1\le\lambda_2\le\lambda_3$ and output lengths by $\mu_1\le\mu_2$. Each coefficient of $x_ix_j$ in output $h$ belongs to $I_F^{-1}\OO_K$, where $I_F$ is the output index, and has supremum norm $\preceq\lambda_i\lambda_j/\mu_h$ by the inverse matrix bound. Mixed coefficients use polarization by subtraction. Indeed multiplying by $I_F$ puts every integral output in the span of the output vectors. At each embedding the centered input representatives have lengths at most $\lambda_i$. Products of their entries bound the centered output before converting to coordinates. Applying row $h$ of the inverse output matrix gives the claimed bound. It continues to hold if the vectors are changed within their respective $\OO_K$-spans by unimodular transformations preserving the length upper bounds up to fixed factors.
+\newpage
+
+\section{Counting the coordinate arrays}
+\subsection{Multiplicity from triangular changes of basis}
+In each frame independently, add to vector $j$ arbitrary multiples $a_{ij}\in\OO_K$ of the original earlier vectors $i<j$, with $\max_\sigma|\sigma a_{ij}|\le b_j/b_i$. This preserves all the upper bounds and determinant estimates of Section 3 up to constants. For $R\ge1$ the number of elements of $\OO_K$ of supremum norm at most $R$ lies between $\gg R^n/\sqrt D$ and $\ll R^n$. For the lower bound translate a half-sized box to contain at least its volume divided by the covolume in lattice points, then take differences from one point. For the upper bound distinct elements are separated by at least one in supremum norm, by the algebraic norm.
+
+Each field therefore supplies at least a constant times
+\[
+ D^{-2}\big[(\lambda_3/\lambda_1)^2(\mu_2/\mu_1)\big]^n
+\]
+distinct arrays. Indeed an input shear preserving the projective zero set centralizes the full $S_4$ on its four points, hence fixes the frame pointwise and is scalar. A unipotent scalar is the identity. The output change is then trivial since the two forms are independent. Distinct fields have disjoint arrays by the same zero set construction.
+
+\subsection{Estimating one box}
+Group the original lengths into dyadic boxes, using the same symbols for their lower endpoints. Summing over $I_F\preceq1$, the number of possible arrays in a box is
+\[
+ \preceq\prod_{h=1}^2\prod_{i\le j}\max(1,\lambda_i\lambda_j/\mu_h)^n.
+\]
+Without the maxima the product is
+\[
+ \frac{(\lambda_1\lambda_2\lambda_3)^{8n}}{(\mu_1\mu_2)^{6n}}\asymp_D T .
+\] A nonzero coefficient has norm at least $1/I_F$ in supremum norm. Absence of a common zero at $(1,0,0)$ gives $\mu_1\preceq\lambda_1^2$. Nonsingularity of the second form gives $\mu_2\preceq\min(\lambda_1\lambda_3,\lambda_2^2)$, since a zero first row or a zero upper left two-by-two block would force determinant zero. Thus only entries $11,12$ of the second form can cost more than a power of $D$. Writing $r=\lambda_2/\lambda_1$, $u=\lambda_3/\lambda_2$, their combined loss is $\preceq[ru\min(r,u)]^n\le(ru)^{3n/2}$.
+
+Dividing by the multiplicity gives $\preceq T(ru)^{-n/2}(\mu_2/\mu_1)^{-n}$ fields per box. At fixed dyadic ratios the two product bounds leave $O((1+\log D)^2)$ choices of scales. All three geometric sums converge, proving the required estimate. \hfill$\square$
+
+\vfill
+{\footnotesize\noindent
+[1] R. Lemke Oliver, J. Wang and M. M. Wood, \link{https://doi.org/10.1017/S2050508625000009}{The average size of 3-torsion in class groups of 2-extensions}.\\
+{}[2] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}.\\
+{}[3] M. Bhargava et al., \link{https://arxiv.org/abs/1701.02458}{Bounds on 2-torsion in class groups of number fields and integral points on elliptic curves}.\par}
+\end{document}
