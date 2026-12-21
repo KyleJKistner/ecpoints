@@ -2,6 +2,8 @@
 
 The [synthesis](SYNTHESIS.md) predicts several exact Mordell–Weil groups in a single family. This audit isolates the inputs needed for that conclusion. It checks the inference from the manuscripts. It does not certify those manuscripts. This argument was initially audited from the text copies. The [source checks](VERIFICATION.md#checking-the-restored-packages) now cover the restored packages, including the numerical examples from All Degrees. The exact-rank construction still needs proof review.
 
+The audit below concerns the original four degree-30 ranks. The [later comparison](reviews/prescribed/README.md#two-separate-upgrades-in-degree-30) gives two further tests. First, can the final quadratic step be made to add one rank with positive frequency? Second, can the upper count include solvable fields with no degree-15 subfield? The second question needs control of a terminal quintic step. The [new count](reviews/prescribed/Count.md) is a proposed proof of that control.
+
 ## What the deduction actually requires
 
 | Step | Sufficient input | Stronger assertion that can be set aside |

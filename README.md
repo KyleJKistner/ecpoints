@@ -1,18 +1,57 @@
 # Elliptic curve points over number fields
 
-Keep an elliptic curve fixed and allow its coordinates to use a larger number system. How many independent solutions appear? That number is the increase in **rank**. A single independent point already gives infinitely many solutions by taking multiples.
+Fix one elliptic curve over the rationals. What new solutions appear when we allow coordinates in a larger field? The increase in **rank** counts independent new directions. The answer can depend on which subfields the field contains and how we order the fields we count.
 
-## Start here
+**A concrete result checked in Lean.** For $E:y^2=x^3-x$, take a root $x$ of $9x^4-22x^3+15x^2-2x+1=0$ and put $h=(3x^2-3x+1)/2$. The points
 
-- [Research handoff](AGENTS.md) gives other agents a starting point and the unresolved step for each line of work.
-- [Results and hypotheses](RESULTS.md) separates the individual claims from the [deductions across papers](SYNTHESIS.md).
-- [Proof audit](AUDIT.md) and [verification guide](VERIFICATION.md) identify assumptions, independent calculations and checks reported by earlier authors.
-- [Inventory](INVENTORY.md) and [machine-readable catalog](catalog.csv) link all 78 originals to the working sources and reading copies.
+$$
+P=(x,h),\qquad Q=(x-1,h-1)
+$$
+
+are independent even after accounting for every rational point and all torsion. The field $\mathbf Q(x)$ has degree four and no proper intermediate field. Both points genuinely require the quartic field. The [Lean proof](formalization/distribution/ECPoints/QuarticPrimitive.lean) covers an entire family of lines and gives a gain of **at least two**. Lean also verifies the [full symmetric Galois group](formalization/distribution/ECPoints/QuarticGalois.lean) and proves that the family contains [infinitely many nonisomorphic fields](formalization/distribution/ECPoints/QuarticInfinite.lean). A [separate written argument](QUARTIC.md#why-infinitely-many-fields-occur) selects the fields so that each normal closure is linearly disjoint from all the previous ones combined. Exact rank and frequency remain separate questions.
+
+[Work through the example](QUARTIC.md) · [Build the proof](formalization/distribution/README.md) · [Browse the manuscripts](INVENTORY.md) · [Check the evidence](VERIFICATION.md)
+
+## What the evidence supports
+
+The collection combines external theorems, AI-assisted research drafts, model-generated reviews, finite computations and Lean proofs. A checked statement can take substantial mathematical hypotheses as inputs. The links below distinguish conclusions from those inputs. No priority claim is made.
+
+| Question | Best place to start | Status and scope |
+| --- | --- | --- |
+| Can two independent points appear without a smaller field explaining them? | [Explicit quartic construction](QUARTIC.md) | **Lean theorem** on the curve group. The disjointness argument is on paper. The [broader field counts](reviews/prescribed/Primitive.md) need review. |
+| Do half the cubic fields add exactly one independent point and half add none? | [Parity calculation](RANK_DISTRIBUTION.md#why-a-fifty-fifty-prediction-fails) | **Deduction from external results.** For $y^2+y=x^3-x^2$ the limiting fraction with odd gain is $64/133$, so the upper density for exactly one is at most $64/133$ (about 48.12%). |
+| Is there a bias for every rational elliptic curve? | [Cubic signs](reviews/cubic/Signs.md) and [symmetric extensions](reviews/Parity.md) | **Proposed extension.** The universal cubic argument needs the local sign classification, particularly at 2. Lean checks [implications from the local data](formalization/distribution/ECPoints/MassTransfer.lean). Higher degrees have separate counting and reduction hypotheses. |
+| Can we prescribe arbitrary ranks on one fixed curve? | [Exact ranks and composita](SYNTHESIS.md#one-equation-and-two-very-different-outcomes) and [follow-up review](reviews/prescribed/README.md) | **Draft.** For $y^2+y=x^3-9x-7$, rank $r$ in degree $2r+1$ for each positive $r$. The crucial step is proving all specified character multiplicities at once. Degree varies with $r$. |
+| Can the point group stay fixed while Sha changes? | [Selected extensions](SYNTHESIS.md#what-can-change-when-every-point-stays-fixed) and [statistical laws](formalization/selmer-audits/README.md) | **Drafts with different hypotheses.** The cyclic construction proposes prescribing a doubled primary group. [Two explicit examples](reviews/prescribed/ThreeDirections.md) would distinguish equal orders with different group structures. The arithmetic realization of the Selmer model needs proof. |
+
+## How often do points appear?
+
+**Cubic fields.** Count isomorphism classes by absolute field discriminant. For any fixed rational elliptic curve, [parity and field counts](SYNTHESIS.md#rank-growth-over-all-cubic-fields) give lower density at least $11/28$ for a positive gain. For semistable curves the same method rules out the simultaneous half shares suggested by [Lemke Oliver and Thorne, p. 3](https://arxiv.org/pdf/1810.04018#page=3). This concerns their heuristic. Their proved lower bounds stand.
+
+The [follow-up audit](reviews/Distribution.md) separates three questions. The proposed sharper bound $6/13$ concerns **odd** gain. The proposed $33/416$ lower bound concerns **exactly one** and uses an additional [twist GRH and analytic argument](reviews/cubic/Moments.md). Neither settles whether the fraction gaining at least two tends to zero.
+
+**Quartic fields.** A single quadratic subfield can account for [at least 32 independent points in over 4.2% of all quartics](RANK_DISTRIBUTION.md#thirty-two-inherited-points) in lower density on a different curve. The rational witnesses are due to Elkies, Klagsbrun and Li. That calculation counts inherited points. The quartic theorem above excludes inheritance.
+
+**A common degree.** The [original synthesis](SYNTHESIS.md#main-deduction-conditional-on-three-drafts) proposes exact ranks **0, 1, 2 and 7** for the same curve on separate positive lower proportions of degree-30 fields with solvable normal closure and a degree-15 subfield. A [later argument, §4](reviews/prescribed/Prescribed.md) would also give **3 and 8** by changing the final quadratic step. A [separate counting estimate](reviews/prescribed/Count.md) would enlarge the denominator to all solvable degree-30 fields. Neither argument treats all degree-30 fields. The [proof audit](AUDIT.md) identifies the common dependencies.
+
+## What comes from weak BSD?
+
+[OpenAI's family 386](VERIFICATION.md#external-theorems-in-family-386) identifies analytic and algebraic rank for elliptic curves over $\mathbf Q$. A separate theorem gives finiteness of the Tate–Shafarevich group (Sha) over every number field. Consequently infinite Selmer corank gives rank. A finite Selmer group can also record torsion and finite Sha. [Small dimensions](VERIFICATION.md#what-a-single-selmer-dimension-tells-us) deserve special care.
+
+Those results do not determine how the points or Sha vary as we change fields. Rank can stay constant while a new torsion point appears or an old point becomes divisible. A proof that **every point stays fixed** must exclude both possibilities. Attribution matters here too. The [rank-three review](text/bsd/Rank_three_referee_report.txt) traces the twist family back to Rubin and Silverberg. The proposed extra work is the upper bound on rank for the specified twists. The [prescribed-rank review](reviews/prescribed/README.md) separates earlier rank-growth results from the proposed simultaneous control.
+
+## Reading and reproducing the work
+
+- [Results and hypotheses](RESULTS.md) covers individual manuscripts. [Synthesis](SYNTHESIS.md) and [transfer](TRANSFER.md) combine them. [Research handoff](AGENTS.md) lists open steps.
+- The three subsequent reviews cover [distribution and parity](reviews/Distribution.md), [prescribed ranks and counts](reviews/prescribed/README.md), and [Selmer groups and extensions](formalization/selmer-audits/README.md). Each links its supporting notes and checks.
+- [Verification](VERIFICATION.md) distinguishes external inputs, numerical evidence, the original Selmer kernel replay and subsequent Lean builds and the [quartic replay](formalization/distribution/REPLAY.txt). The [catalog](catalog.csv) and [source guide](originals/README.md) preserve the 78 original items. Later research is linked separately.
 
 ### Source code and papers
 
 | Where to start | What is in the checkout |
 | --- | --- |
+| [Quartic and distribution proofs](formalization/distribution/README.md) | The curve theorem, local sign calculations, and finite algebra for the later arguments. |
+| [Selmer follow-up](formalization/selmer-audits/README.md) | Additional duality tests, prime-power switches and reviews of the abelian and nonabelian arguments. |
 | [Selmer formalization](formalization/selmer/README.md) | 433 library modules plus the import root. Read the [main theorem](formalization/selmer/lean/Selmer/FrameNormSigned.lean) and the [hypotheses still needed](formalization/selmer/Selmer_Point_Model.md). |
 | [Cubic fields](papers/cubic-rank/README.md) | 12 papers on parity, exact rank, height and Selmer bounds. Start with [Cubic Rank](papers/cubic-rank/Cubic_Rank.pdf). |
 | [Rank distribution](papers/rank-distribution/README.md) | Nine papers on new and inherited points. Start with [Rank Distribution](papers/rank-distribution/Rank_Distribution.pdf). |
@@ -21,28 +60,7 @@ Keep an elliptic curve fixed and allow its coordinates to use a larger number sy
 | [Towers](papers/tower-fields/README.md) and [nonabelian fields](papers/nonabelian/Nonabelian_Readme.md) | Distinguish new points in the final step from ones inherited from a smaller field. |
 | [Original downloads](originals/README.md) | 42 PDFs, ten reviews, 24 ZIPs, the Lean Git bundle and a [subtitled video](originals/README.md#video). The source guide maps 17 unpacked packages and seven earlier Lean snapshots. |
 
-## What we have learned
-
-**A consequence of existing theorems.** A [published prediction](https://arxiv.org/pdf/1810.04018#page=3) suggests half of non-Galois cubic fields should give exactly one new independent point and half should give none. For the curve $y^2+y=x^3-x^2$, the upper limit for exactly one is at most **$64/133$** (about 48.12%) when we order fields by absolute discriminant. We can count odd increases exactly, and a gain of one is only one such possibility. The [calculation](SYNTHESIS.md#why-a-fifty-fifty-split-fails) also rules out this split for every semistable elliptic curve over the rationals. It uses known parity and counting results together with [Sha finiteness](VERIFICATION.md#external-theorems-in-family-386).
-
-**The strongest proposals still need proof review.** They address how much control one can have over the answers.
-
-- [Choosing the exact rank](SYNTHESIS.md#one-equation-and-two-very-different-outcomes). For one equation, the draft gives a way to choose any positive rank $r$ and achieve it in infinitely many fields of degree $2r+1$. For example, all 50 independent points would appear in a single step of degree 101. A different construction gives just two at that same degree.
-- [Keeping every point fixed while changing Sha](SYNTHESIS.md#what-can-change-when-every-point-stays-fixed). Sha measures obstructions to solving related equations that pass every local test. One draft prescribes the exact structure of one prime's part of Sha while keeping the original curve's entire set of points unchanged. OpenAI's finiteness theorem allows the size and structure of that group to vary from field to field.
-
-## From individual examples to frequencies
-
-The [rank distribution note](RANK_DISTRIBUTION.md) separates inherited points from points appearing at the last step. One fixed curve gains at least 32 independent points in more than 4.2% of quartic fields in lower density, all inherited from $\mathbf Q(\sqrt{-3})$. We checked the rational witnesses of Elkies, Klagsbrun and Li and bounded the subfield's weight independently. The new [primitive construction](text/distribution/Primitive_Growth.txt) looks for two genuinely new points in fields with no intermediate field. Its lower counts are compatible with density zero.
-
-For any fixed elliptic curve over the rationals, the [all-cubic calculation](SYNTHESIS.md#rank-growth-over-all-cubic-fields) gives a lower density of at least **$11/28$** (about 39.29%) for gaining at least one independent point. The [new local sign draft](RANK_DISTRIBUTION.md#what-the-latest-cubic-drafts-would-improve) raises the proposed lower bound for an odd increase to **$6/13$** (46.15%). A separate proposed bound for a gain of **exactly one** is $33/416$ (7.93%) under a specified generalized Riemann hypothesis for twists. Whether gains of two or more have density zero remains open.
-
-**Can the same curve have many exact ranks in one degree?** The [research synthesis](SYNTHESIS.md) combines three drafts to give a proposed answer. For the $-3$ twist of $y^2+y=x^3-x$ it predicts exact ranks **0, 1, 2 and 7** on separate positive lower proportions in one family of degree-30 fields. The family consists of fields with solvable normal closure and a subfield of degree 15.
-
-The idea is to construct the desired group over a smaller field and then count the extensions that preserve every point. The [tower calculation](TRANSFER.md) explains why a single lower field can matter and where this argument fails. The claim depends on the manuscript proofs and has not been formally verified. The [audit](AUDIT.md) traces the inputs and gives a shorter count for the numerical examples.
-
-**Research status · December 2026.** These are AI-assisted drafts, computational studies and model-generated reviews. This collection makes no priority claim. [OpenAI's family 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) supplies weak BSD over $\mathbf Q$ and finiteness of Sha over all number fields. [Independent checks](https://math.mit.edu/~drew/openai-bsd/) cover those external Lean theorems. A [fresh Lean kernel replay](VERIFICATION.md#reading-the-replay-record) passed for the Selmer model. It verifies algebraic implications under stated assumptions. The arithmetic arguments and statistical claims still need independent review.
-
-## Which arguments bear on each question?
+### Other research questions
 
 | Question | Draft to read first | What the argument would give |
 | --- | --- | --- |
@@ -54,24 +72,17 @@ The idea is to construct the desired group over a smaller field and then count t
 | Where does weak BSD enter? | [Relative BSD, §§17–18](text/bsd/Relative_BSD.txt) | The construction uses a rank-zero implication for auxiliary twists and absolute rank equality for the multiquadratic subfield. New nonlinear factors are arranged to have order zero. |
 | Can an infinite point group stay unchanged? | [Cubic stability](text/distribution/Cubic_Stability.txt) | On a specific rank-one curve, the draft proposes positive lower proportions preserving the whole group and raising the rank to two. |
 | What is missing for a complete distribution? | [Rank distribution](text/distribution/Rank_Distribution.txt) and [quartic mixture](text/distribution/Quartic_Mixture.txt) | Under the specified counting assumptions, the remaining question is how often the final step adds two or more independent points. |
-| How much was checked in Lean? | [Point model](reviews/Selmer_Point_Model.md) | The new construction derives the division sequences and their coordinate identities at every level. The required arithmetic data and global duality remain inputs. |
+| How much was checked in Lean? | [Point model](reviews/Selmer_Point_Model.md) | The point model derives the division sequences and their coordinate identities at every level. The required arithmetic data and global duality remain inputs. |
 
-## How to read the conclusions
+### Working with the sources
 
-For every prime $p$ and number field $K$, the $p^\infty$-Selmer corank equals the rank of $E(K)$. The dimension of the finite $p$-Selmer group can also include contributions from $E(K)[p]$ and $\mathrm{Sha}(E/K)[p]$. A rank gain of zero can still leave new torsion or a newly divisible old point. A claim that the **entire point group** stays the same therefore carries more information than a rank bound.
-
-The choice of fields matters just as much. A statement for each fixed quadratic resolvent does not automatically average over all cubic fields. A statement about the final step of a tower can coexist with rank growth at every earlier step.
-
-## Working with the sources
-
-For proofs, use the TeX and typeset PDFs wherever available. The searchable extractions cover 42 papers and can lose symbols or displace exponents. Each page marker refers to the original individual paper. The ten reports and reviews describe specific revisions. See the [verification guide](VERIFICATION.md#checking-the-restored-packages) for package checks and Lean instructions.
+For proofs, use the TeX and typeset PDFs wherever available. The searchable extractions cover 42 papers and can lose symbols or displace exponents. Each page marker refers to the original individual paper. The ten archived reports and reviews describe specific revisions. See the [verification guide](VERIFICATION.md#checking-the-restored-packages) for package checks and Lean instructions.
 
 From the repository root, use Python 3.10 or later. The source verification command also uses Git.
 
 ```sh
-python3 tools/verify_sources.py
+python3 -B tools/check_research.py
 python3 tools/paper.py --list
 python3 tools/paper.py Primitive_BSD 4-6
 python3 tools/paper.py --find "Theorem 7.1"
-python3 -B -m unittest discover -s checks -v
 ```

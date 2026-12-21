@@ -15,10 +15,11 @@ Take $B:y^2+y=x^3-9x-7$, of rank zero over the rationals. The claims below come 
 | Allowed coordinates | Predicted rank | Reason in the draft |
 | --- | ---: | --- |
 | A field of degree 101 from Theorem 10.1 | 50 | The 100 nontrivial characters pair by inversion. |
+| A field of degree 101 from Corollary 10.2 with orbit size 10 | 10 | The 100 characters fall into ten orbits. |
 | Either of two selected degree-101 fields from Corollary 10.2 | 2 each | The same number of characters falls into two orbits of size 50. |
-| The smallest field containing both selected fields | 204 | Its degree is $101^2$ and there are $(101^2-1)/50=204$ orbits. |
+| The smallest field containing both selected rank-two fields | 204 | Its degree is $101^2$ and there are $(101^2-1)/50=204$ orbits. |
 
-The two original groups together span only four independent directions. Their intersection has rank zero since the two fields intersect in $\mathbf Q$. Thus 200 independent directions lie beyond their combined span. They have a concrete source in the proposed construction. The two-dimensional vector space over $\mathbf F_{101}$ has 102 lines, each indexing a degree-101 subfield of the joint field. Each line contributes two independent directions. The original pair accounts for just two lines.
+For the selected rank-two pair, the two original groups together span only four independent directions. Their intersection has rank zero since the two fields intersect in $\mathbf Q$. Thus 200 independent directions lie beyond their combined span. They have a concrete source in the proposed construction. The two-dimensional vector space over $\mathbf F_{101}$ has 102 lines, each indexing a degree-101 subfield of the joint field. Each line contributes two independent directions. The original pair accounts for just two lines.
 
 The orbit counts are elementary. The hard claim is that the construction makes **every** required character contribute exactly once, simultaneously. The [review](reviews/Referee_notes.md) identifies the comparison of the constructed points with the hypotheses of Gross–Zagier and the rank upper bound as issues for specialist checking. The first row generalizes to rank $r$ in degree $2r+1$ for every $r\ge1$. Whenever that degree is prime, there is no intermediate field from which to inherit a point.
 
@@ -60,6 +61,8 @@ A positive lower proportion means the fraction stays above some positive constan
 Consequently **any finite list of nonnegative ranks can occur with positive lower proportions in one degree**. For ranks $r_1,\ldots,r_t$ take $m$ to be the least common multiple of the odd numbers $2r_i+1$. The degree depends on the list and the individual lower bounds could be tiny.
 
 This deduction combines [Primitive BSD, Theorem 10.1](text/bsd/Primitive_BSD.txt), [All Degrees, §1 and Theorem A](text/degrees/All_Degrees.txt) and [Solvable Count, Theorem B](text/degrees/Solvable_Count.txt). The [proof audit](AUDIT.md) traces the exact inputs, including where the construction uses stability at three. This proposed consequence still needs independent source review. No claim of novelty or formal verification is made.
+
+**Later extension for degree 30.** Keep the four seed ranks and change the final quadratic step. The [follow-up, §4](reviews/prescribed/Prescribed.md#4-degree-30-and-two-extensions-of-the-synthesis) proposes a positive lower share with increment one over each fixed degree-15 prefix, via quadratic twists and Sha finiteness. Adding one gives $1,2,3,8$, so the union would have **six** ranks $0,1,2,3,7,8$. The equality of point groups used below applies only to the stable step. A [separate estimate](reviews/prescribed/Count.md) would extend the denominator to all solvable degree-30 fields. Neither improvement is assumed in the proof below.
 
 ### Proof
 
@@ -106,6 +109,8 @@ $$
 $$
 
 within any fixed tolerance of $5/6$ outside a negligible subset of the zero-increment event at cutoff $D_F\le X$. Replacing the relative cutoff by $X/D_L^2$ does not affect this ratio. Thus one can require the 2-primary group to exceed any fixed size and retain the same lower bound for the frequency of unchanged points over $L$. The estimate concerns only the 2-primary part.
+
+**Even the order of Sha can miss a difference.** For the curve of conductor 18097, [Selmer Law §7](text/selmer/Selmer_Law.txt#L1105-L1120) proposes three possible top groups of order $3^{30}$ with matching data in all proper subfields. The [later calculation](reviews/prescribed/ThreeDirections.md) identifies two candidate degree-27 fields by their triples of prime conductors. One would require 18 generators for the 3-primary group, the other 22 or 24. The predicted point group is unchanged in both. The calculation needs the arithmetic comparison with tame heights. It illustrates how to tell two cases apart without determining every elementary divisor.
 
 ## A different test in degree six
 
@@ -309,6 +314,8 @@ There is a complementary prediction from [Quadratic Layers, Theorem 2.1](text/ex
 
 These sextics and the $S_3$ Galois sextics counted above have the same degree. The latter have count of order $X^{1/3}$ among a tower family of order $X$. Their weights cannot be exchanged.
 
+The [joint fluctuation manuscript](reviews/cubic/Joint.md) studies how several curves behave in the same fields at a fixed quadratic resolvent. Even if the proposed joint limit and all its moment estimates hold there, the lack of uniformity across resolvents is precisely the obstacle above.
+
 ## How the new distribution papers change the picture
 
 The earlier tower argument explains how a rare quadratic base can become common in degree four. [Quartic Mixture §7](text/distribution/Quartic_Mixture.txt) makes this concrete. For the $-3$ twist of ICARM curve 4239, the one base $\mathbf Q(\sqrt{-3})$ supplies at least 32 independent points to more than 4.2% of all quartics in lower density. The [calculation](RANK_DISTRIBUTION.md#thirty-two-inherited-points) uses a new check of the 32 witnesses and a separate estimate of the field weight.
@@ -316,6 +323,8 @@ The earlier tower argument explains how a rare quadratic base can become common 
 In a cubic field the entire increase must come from the last step. [Cubic Stability](text/distribution/Cubic_Stability.txt) treats a positive-rank curve and proposes positive shares for both point equality and a gain of exactly one. [Primitive Growth](text/distribution/Primitive_Growth.txt) instead aims to produce many exceptions with gain at least two. These statements can hold together even if the exceptions have density zero.
 
 The distinction is the basis for [Rank Distribution §§3–5](text/distribution/Rank_Distribution.txt). Subject to the stated field counts, the remaining question is whether the last step adds two or more independent points on a set of positive upper density. The [comparison](RANK_DISTRIBUTION.md#the-remaining-question) gives both directions of this reduction. The parity argument already yields odd-gain shares of $64/133$ in degree three and $105572/211081$ in degree five for $X_1(11)$. These are different populations, unlike the two orderings of the same cubic fields above.
+
+The [Lean quartic theorem](QUARTIC.md) gives a direct test of that distinction. In infinitely many quartics the curve $y^2=x^3-x$ acquires at least two independent points with no quadratic subfield available. This proves such exceptions occur infinitely often. It leaves their frequency open. The mixture argument gives a frequency for a different curve and a different source of points.
 
 ## What the project can and cannot generalize
 

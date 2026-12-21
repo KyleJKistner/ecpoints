@@ -1,6 +1,15 @@
 # Results and hypotheses by research question
 
-The [synthesis](SYNTHESIS.md) develops the consequences across papers. This guide records the individual claims behind it, including results that answer different questions. All original results are draft claims. The reports are model reviews. A reported Lean check has the scope given in [Verification](VERIFICATION.md).
+The [synthesis](SYNTHESIS.md) develops the consequences across papers. This guide records the individual claims behind it, including results that answer different questions. The original manuscripts make draft claims. The reports are model reviews. See the [quartic proof](QUARTIC.md) for a subsequent theorem about a concrete curve. A reported Lean check has the scope given in [Verification](VERIFICATION.md).
+
+## Where later work changes the assessment
+
+| Topic | What to add to the manuscript summaries below |
+| --- | --- |
+| Primitive rank growth | Lean verifies [two independent new points](QUARTIC.md) on one fixed curve in infinitely many nonisomorphic primitive degree-four fields with full symmetric normal closures. [Quantitative bounds](reviews/prescribed/Primitive.md) remain at the manuscript stage. |
+| Prescribed ranks, Sha and relative leading terms | [The follow-up review](reviews/prescribed/README.md) includes a separate argument for extra degree-30 ranks, a possible larger denominator, an extension toward three, [two examples with distinct predicted Sha structures of equal order](reviews/prescribed/ThreeDirections.md), valuation arguments and new certificates for the starting twists. |
+| Cubic fields | [The audit](reviews/Distribution.md) tracks fifteen proposed extensions, including nonzero parity bias for every curve, dependence on ordering and sharper finite bounds. [Other degrees](reviews/Parity.md) require their own field counts. |
+| Abelian and nonabelian stability | [The Selmer review](formalization/selmer-audits/README.md) separates the projected, joint and residual laws, higher-order switches, split and nonsplit cases, and the group test for point stability. Its proofs of finite implications still need arithmetic inputs. |
 
 ## When does weak BSD enter?
 
@@ -22,6 +31,8 @@ The [synthesis](SYNTHESIS.md) develops the consequences across papers. This guid
 - In the conductor-18097 example the event of rank three and 3-primary Sha equal to $(\mathbf Z/3^k)^6$ in cyclic cubic fields has relative probability $(52/81)3^{-9k}$ for every fixed $k\ge0$.
 - With positive base rank and zero base $\mathrm{Sha}[p]$, the minimal behavior in every degree-$p$ subfield in §6 forces top exponent $\#G/p$ for noncyclic $G$. This event has positive relative probability exactly when $\dim_{\mathbf F_p}G/pG$ is at most the base rank. The cyclic order law in Theorem 5.2 permits base torsion.
 - Under Theorem 7.1's rank-three hypotheses for $G=(C_3)^3$, condition on all thirteen cubic subfields having rank three and trivial 3-primary Sha. All degree-nine groups are then $(\mathbf Z/3)^6$. Three different top groups of order $3^{30}$ and exponent nine remain possible with conditional probabilities $1/54,13/27,1/2$. Even the same first derivatives can leave two possibilities.
+
+The [explicit triples](reviews/prescribed/ThreeDirections.md) revisit this same conductor-18097 example. They propose how to distinguish the 18-generator case from the other two via finite heights. The earlier conditional probabilities concern the marked conductor family. They do not select the 22- or 24-generator outcome for an individual triple.
 
 The [first review](reviews/Referee_Report.md) and [revision-one report](reviews/Independent_Referee_Report.md) address this restricted problem. Both request further specialist scrutiny of the arithmetic comparison, including the paired complexes and changes of coefficients or support. The [typeset revision-one report, p. 11](text/selmer/Independent_Referee_Report.txt) reproduces the Markdown review and adds a correction. The missing source subdirectory arose when the review copy was flattened. The report records a successful rebuild of the original archive. This represents one review, and the rebuild has not been repeated here.
 

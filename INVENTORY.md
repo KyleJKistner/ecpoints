@@ -4,6 +4,19 @@ All 78 items in the [catalog](catalog.csv) are present. The [source guide](origi
 
 For the video, the path points to the three parts and the digest covers the complete MP4. The catalog is ordered by saved modification time in UTC. Each row gives the original byte count, path and SHA-256 digest. The reading copy is under `repository_path`. The columns `expanded_path` and `archive_prefix` map ZIP members to the working tree. The 760 page markers for 42 PDFs include repeated material across editions and dossiers. Text extraction can displace symbols or lose an exponent. An unrecovered character appears as ⟨glyph⟩ with a number.
 
+## Research added after the archive
+
+The catalog fixes the original submissions at [06f2e9f](https://github.com/KyleJKistner/ecpoints/commit/06f2e9f0c04f252b39129e19bfcbb8ccced52ab2). The later notes below are organized by question. They include the arguments, source comparisons, reviews, failed shortcuts and reproducible tests from the follow-up work. Superseded versions remain identified in the guides. These additions sit outside the byte-for-byte archive.
+
+| Area | Reading order | Evidence |
+| --- | --- | --- |
+| A fixed curve over primitive quartics | [Explicit example](QUARTIC.md), [descent](reviews/prescribed/QuarticDescent.md), [field counts](reviews/prescribed/Primitive.md) and [review](reviews/prescribed/PrimitiveReview.md) | [Lean project and build instructions](formalization/distribution/README.md), [discriminant checks](checks/test_quartic_family.py) |
+| Frequencies and parity | [Distribution guide and all fifteen cubic extensions](reviews/Distribution.md), [symmetric extensions](reviews/Parity.md) and [joint fluctuations](reviews/cubic/Joint.md) | [Local-to-global implications](formalization/distribution/ECPoints/MassTransfer.lean), [finite tests](checks/) |
+| Prescribed ranks, stability, Sha and leading terms | [Review guide](reviews/prescribed/README.md), [detailed audit](reviews/prescribed/Prescribed.md), [solvable counts](reviews/prescribed/Count.md), [odd steps](reviews/prescribed/OddStep.md) and [review](reviews/prescribed/OddReview.md), [finite-level argument](reviews/prescribed/FiniteValuation.md) and [earlier valuation route](reviews/prescribed/Valuation.md), [equal orders and different groups](reviews/prescribed/ThreeDirections.md) | [Twist checks](checks/test_seed.py), [leading terms](checks/test_orientation.py), [correction lemma](formalization/distribution/ECPoints/Correction.lean) |
+| Selmer models and extension laws | [Audit guide](formalization/selmer-audits/README.md), [full review](formalization/selmer-audits/selmer.md), [nonsplit layers](formalization/selmer-audits/selmer-layers.md), [split case](formalization/selmer-audits/selmer-split.md), [review](formalization/selmer-audits/review-split.md), [fourth layer](formalization/selmer-audits/split-fourth.md), [nonabelian criterion](formalization/selmer-audits/selmer-extension.md) | [Supplemental Lean proofs](formalization/selmer-audits/), [Python calculations](checks/selmer/) |
+
+The [verification guide](VERIFICATION.md#follow-up-proofs-and-calculations) distinguishes finite checks, conditional implications and theorems about specific curves. The supplements capture the research available for review on December 20, 2026, through the primitive quotient and local site constructions. A draft included for review can still have open proof obligations. Build caches, duplicate excerpts and incomplete scratch calculations are excluded.
+
 ## Twists, prescribed ranks and leading terms
 
 | Original | Search copy | Pages |

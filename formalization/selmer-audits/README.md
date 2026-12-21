@@ -1,0 +1,58 @@
+# Selmer stability, duality and prime-power switches
+
+What can change when a larger field adds no new points? The finite part of a Selmer group can still change. The [external finiteness theorem](../../VERIFICATION.md#external-theorems-in-family-386) identifies infinite Selmer **corank** with Mordell–Weil rank. Finite generator counts can still grow because of finite Sha. Even constant rank allows new torsion or division points. Each proposed point-stability result needs a separate argument excluding those possibilities.
+
+These follow-up notes and checks supplement the [archived point model](../selmer/Selmer_Point_Model.md). They leave the original package unchanged. The [detailed review](selmer.md) discusses proof dependencies, previous work and alternative arguments. All field-frequency conclusions below remain proposals for review.
+
+## Which law is being proposed?
+
+Fix an elliptic curve over the rationals, an odd prime $p$ and a finite group $G$. The ordering and the information retained in the output both matter.
+
+| Draft | Family and hypothesis | Proposed conclusion and main test |
+| --- | --- | --- |
+| [Selmer Law, Theorem 1.1](../../text/selmer/Selmer_Law.txt#L55-L131) | Marked abelian $p$-extensions by conductor. Full mod-$p$ image, good ordinary non-anomalous reduction at $p$, no local $p$-torsion at bad primes, restricted ramification as specified in the draft. | One integral law for the tuple of modules with actions over all subfields. The family has density zero among tame fields of the same type. Check the mixed coefficients at unequal precisions. |
+| [Selmer Dichotomy, Theorems 6.1 and 7.1](../../text/selmer/Selmer_Dichotomy.txt#L2253-L2284) | All marked abelian $p$-extensions by conductor of the whole field. Theorem 6.1 assumes full image. Theorem 7.1 relaxes this to irreducible $E[p]$. | For each cyclic projection separately, approximate the twist by a random cokernel given its residual dimension. A finite union and torsion descent would yield simultaneous point stability. No joint independence follows. |
+| [Dichotomy, Theorem A](../../text/selmer/Selmer_Dichotomy.txt#L105-L145) | Same full family, one projection, every residual image. | The proposed generator count is bounded in probability exactly when $E[p]$ is semisimple. This uses residual sampling and local duality independently of the higher matrix argument. |
+| [Nonabelian Dossier, Parts I–IV](../../text/extensions/Nonabelian_Dossier.txt#L150-L225) | All $G$-Galois fields by absolute discriminant of the full field. Class two, exponent $p$, full mod-$p$ image. | The count is separate from the density-one point claim. Stability also requires the weighted group test, residual estimates and higher lifts. Varying the central character above [one fixed quotient](../../text/extensions/Heisenberg_Fiber.txt) samples a different population. |
+
+## What the additional Lean proofs do
+
+**One matrix for many switches.** Read [norm_family](../selmer/lean/Selmer/FrameNormSigned.lean), [Presentations](../selmer/lean/Selmer/FramePresentations.lean) and [Simultaneous](../selmer/lean/Selmer/FrameFamily.lean) together. At prime order the model constructs signed division columns from abstract point data. It requires local witnesses in that frame and arithmetic inputs. At fixed precision one skew-Hermitian matrix precedes the choice of switch values. The kernel and cokernel identifications concern the supplied diagrams. The existence statements do not assert a canonical matrix compatible across all precisions.
+
+**Cup tests.** [SelmerAudit](SelmerAudit.lean) completes exactness at local degree one, compact degree two and global degree two for the supplied complexes. Assuming an injective local adjoint and a localization image of at least half the local dimension, the compact cup kernel injects into the kernel of degree-two restriction. Thus injective restriction suffices. In general [GramAudit](GramAudit.lean) and [FiniteCupAudit](FiniteCupAudit.lean) reduce the remaining test to a dimension bound and a scalar identity matrix of pairings. The right-hand witnesses in `compact_of_tests` are global cocycles with zero localization. The proofs require the witnesses, dimension estimates and compatible traces as inputs.
+
+**Higher orders.** [PrimePowerSwitch](PrimePowerSwitch.lean) separates the residue prime $p$, switch order $N=p^{a+1}$ and scalar modulus $p^r$. For a primitive root $u$ in the specified coefficient ring with uniformizer $\pi=u-1$, full switch labels give distinct specialization maps precisely when $m>p^a$ modulo $\pi^m$, assuming a nonempty index set. For example, order nine needs $m\ge4$ and full precision $m=6r$ suffices for $r\ge1$. The first-order derivative sees the reduced labels. The integral family uses the full labels.
+
+The theorem `frame_family` gives a simultaneous presentation **from** a compatible tower, charts, geometric places, trace, residual duality and other stated data. [NormalizedSwitch](NormalizedSwitch.lean) derives a unique normalized **trace** and a simultaneous presentation from a supplied tower and local sites, scalar and cohomological data, Euler identities and both cup tests. Uniqueness does not extend to the matrix. The [division-column argument](selmer.md#the-prime-power-gap) explains the higher-order construction below. Matching the arithmetic twist, supplying local comparisons and proving the sampling estimates in [§6.6](../../text/selmer/Selmer_Dichotomy.txt#L2100-L2230) remain open formalization tasks.
+
+**The primitive component.** [PrimitiveTower](PrimitiveTower.lean) takes the kernel of the relative trace to the preceding level. This removes lower-order factors and gives division columns at prime-power order. [PrimitiveFrame](PrimitiveFrame.lean) transports the point action and [PrimitiveCoefficient](PrimitiveCoefficient.lean) compares the scalar and Weil multipliers. [PrimitiveInput](PrimitiveInput.lean) builds a signed frame from the supplied ordinary point action and Weil pairings. [PowerNorm](PowerNorm.lean) combines these steps in `norm_family_at_power`. It gives one frame before the choice of local witnesses and a simultaneous presentation for admissible data in that frame. It still requires the local diagrams, duality and compatibility conditions. The arithmetic realization and prime sampling have separate obligations.
+
+[PrimitiveQuotient](PrimitiveQuotient.lean) identifies the quotient by the image of the relative trace with its kernel, preserving rotation. This is an integral tuple calculation that also works with torsion. [LocalPower](LocalPower.lean) constructs silent and geometric site witnesses from the stated fixed-space, point and pairing data. Checking those inputs at actual places remains an arithmetic task.
+
+**From derivatives to differences.** [Reading the Frobenius derivative](../selmer/lean/Selmer/SwitchAny.lean) also requires support comparisons for a fixed realization before the random choices. [SwitchDifference](SwitchDifference.lean) constructs finite test rings and proves the entrywise alternating-difference formula in `bitdiff_of_readings` modulo $\pi^{j+1}$ for $j$ rows. It assumes the prescribed top coefficient for each choice of one position per row in the **same** matrix. [MarkedSwitch](MarkedSwitch.lean) connects the Frobenius comparison to one such reading in `marked_reading` and specializes the resulting formula to a cyclotomic root in `cyclotomic_bitdiff`. It still requires the normalized diagrams and a hypothesis called `achieve` for the target. Constructing compatible marks and proving that enough suitable primes occur are separate obligations.
+
+## Follow-up calculations and limits
+
+| Question | New evidence | What still needs review |
+| --- | --- | --- |
+| [Nonsplit isogenies](selmer-layers.md) | 6,204 local cases checked. The draft predicts layer counts from effective width-one primes up to bounded error in probability. | Local integral comparisons, drift and conditional sampling. At $p=3$ the last tested layer cannot separate longer finite factors from free ones. |
+| [Split residual case](selmer-split.md) | [SplitBoundary](../distribution/ECPoints/SplitBoundary.lean) proves the finite intersection formula and a special count. The example for 275.b2 predicts a lower density above 11.15% for point stability in cyclic quintic fields. | Restoring two primes without bias, the local identifications and the conductor comparison. The predicted limit is for vanishing of the residual dimension. It only bounds the point event from below. |
+| [Rank-two commutator projections](selmer-extension.md) | [Defect](../distribution/ECPoints/Defect.lean) proves a relaxed inequality with explicit operator and weight hypotheses. Enumeration found 40 failures of the original balance test in 33,880 three-planes over $\mathbf F_3$. | Justify the arithmetic weights and the other projections. Failure of the test does not imply rank growth. |
+| [Points of order eleven](selmer.md#stronger-explicit-quartic-bounds) | [60 quadratic bases with positive central values and 44 with witnesses](../../checks/selmer/quartic_bounds.txt) raise proposed lower densities among all quartics by absolute discriminant to 5.446% empty and 5.006% infinite for $J_{11}$. | These count $j$-invariants admitting an order-eleven point. The passage from finite lists uses the field weights and, for emptiness, a fixed-base twist theorem. |
+
+For **275.b2**, the [follow-up review](review-split.md) derives the residual probabilities. The separate [fourth-layer proposal](split-fourth.md) would raise the lower bound on point stability to **76.03%** by excluding lifts in a subset of the one-generator cases. It additionally needs the local obstruction, the comparison for several prime pairs and an unbiased final Frobenius reading. The finite intersection checks do not establish this stronger claim.
+
+The review also gives a [two-digit dihedral estimate](selmer.md#a-stronger-finite-rank-estimate) at fixed quadratic resolvent and a [conditional Poisson approximation](selmer.md#a-stronger-consequence-obtainable-from-the-same-proof) for tame types in the class-two count.
+
+## Reproduce
+
+Run from the repository root with Lean and Mathlib 4.19.0 and Python 3.10 or later. The [original setup](../../VERIFICATION.md#reading-the-replay-record) covers the Selmer package. For the separate finite results see the [distribution build](../distribution/README.md).
+
+```sh
+bash formalization/selmer-audits/check.sh
+for file in checks/selmer/*.py; do python3 -B "$file" || exit 1; done
+```
+
+The [script](check.sh) builds the sibling Selmer project, compiles the fourteen supplemental modules with warnings as errors in a temporary directory and checks the [transitive axiom dependencies](AxiomCheck.lean). With an existing matching build and `LEAN_PATH`, use `--built`. The modules were compiled against a cached build with matching Selmer sources. The [collector output](AXIOMS.txt) records 420 theorem declarations, including generated ones, across the fourteen supplemental modules. Their transitive proofs used only `propext`, `Classical.choice` and `Quot.sound` or a subset. This is an elaboration and axiom check, separate from the original project's kernel replay.
+
+All seven [Python scripts](../../checks/selmer) passed with assertions enabled. The quartic output matched the saved witness list. The remaining checks cover cubic directions, dihedral probabilities, nonsplit local data, commutator weights, split boundary intersections and the [fourth-layer calculation](../../checks/selmer/split_fourth_checks.py). They test finite formulas and examples. None samples a population of number fields or verifies its limiting distribution.

@@ -8,6 +8,8 @@ $$
 
 The first term can be large even when the second vanishes. In a cubic field the only proper subfield is $\mathbf Q$. In degree four, a single quadratic field can carry a positive share of the whole population.
 
+For the opposite quartic phenomenon, [the checked family](QUARTIC.md) has no intermediate field and gains at least two ranks. Its existence alone gives no proportion among quartics. The [subsequent distribution review](reviews/Distribution.md) extends the calculations below and distinguishes the remaining local, analytic and counting hypotheses.
+
 ## Cubic and quintic fields
 
 The following calculation uses [Dokchitser and Dokchitser, Theorem 1.2](https://arxiv.org/pdf/0906.1815#page=2) with [finiteness of Sha over number fields](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md). Its finiteness hypothesis applies over each field enlarged by the 2-torsion of the curve. See the [independent Lean export checks](https://math.mit.edu/~drew/openai-bsd/). Rational weak BSD alone would give insufficient information over these extensions.

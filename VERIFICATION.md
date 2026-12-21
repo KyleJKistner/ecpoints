@@ -12,6 +12,50 @@ The [December 19 release](https://github.com/openai/math/blob/25d68c071b4859f800
 
 Andrew Sutherland's [independent export checks](https://math.mit.edu/~drew/openai-bsd/) report eight successful checks each for the weak BSD, elliptic Sha and general abelian-variety Sha challenges, as part of 48 successful checks on six challenges. The separate Selmer comparison is in the repository. The equality of coranks also follows directly from the Kummer sequence and the checked finiteness theorem. This review inspected the sources and the external check report. It did not rerun those kernels or audit every definition. The checks cover none of our field counts or distribution arguments.
 
+**Which Riemann hypothesis?** [Family 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) also treats rational elliptic curves and thus their rational quadratic twists. [Family 384](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/384.md) includes Dedekind zeta functions. It can enter a least-prime estimate. Neither of these statements by itself covers twists of the elliptic curve by order-three Dirichlet characters or standard two-dimensional representations of $S_3$. The [cubic analytic argument](papers/cubic-rank/Cubic_Analytic.tex) keeps its full hypothesis G explicit. Its final discussion identifies a further preprint that would supply G if accepted. The [review](reviews/cubic/Moments.md) also identifies the remaining analytic estimates and the passage from simple zeros to points.
+
+## What a single Selmer dimension tells us
+
+For an elliptic curve over a number field $K$, subtract the rational $p$-torsion term when using the finite Selmer group. The Kummer sequence gives
+
+$$
+d_K=\dim_{\mathbf F_p}\operatorname{Sel}_p(E/K)-\dim_{\mathbf F_p}E(K)[p]
+=\operatorname{rank}E(K)+\dim_{\mathbf F_p}\mathrm{Sha}(E/K)[p].
+$$
+
+The [Cassels–Tate pairing for an elliptic curve](https://math.mit.edu/~poonen/papers/sha.pdf#page=1) is alternating and nondegenerate after quotienting by the divisible subgroup. Finiteness makes the pairing perfect on the full primary part. Its elementary divisors come in pairs, so the last dimension is even.
+
+| Information | Conclusion |
+| --- | --- |
+| $d_K=0$ or $1$ | The rank equals $d_K$ and the $p$-primary part of Sha vanishes. A raw Selmer dimension of one could still be accounted for by a torsion point. |
+| $d_K=2$ | Rank two or rank zero with two dimensions of $\mathrm{Sha}[p]$ remain possible from these data. |
+| $d_L-d_K=1$ for an extension $L/K$ | The rank gain is odd and hence positive. These dimensions alone give no general upper bound of one on the gain. |
+| One class in a projected or auxiliary space | Check the comparison with the actual Selmer group, its torsion term and its pairing before using this calculation. |
+
+This explains why a doubled primary group is the natural target in [Relative BSD §8](text/bsd/Relative_BSD.txt). Proving that a particular doubled group occurs while the point group stays fixed is an additional construction.
+
+## Follow-up proofs and calculations
+
+Use the following checks separately from the historical replay. The expanded source archives are left intact.
+
+| Evidence | What a successful run verifies |
+| --- | --- |
+| [Distribution Lean package](formalization/distribution/README.md) | The rank inequality, primitivity and full symmetric action for the quartic family, plus infinitude up to field isomorphism. [Local kernel replay](formalization/distribution/REPLAY.txt) rechecked 767 safe declarations, including 564 theorem declarations with generated helpers. The other files prove implications under named hypotheses, including the cubic local-to-global calculation. The build and transitive axiom audit ran with cached mathlib 4.19.0. |
+| [Selmer additions](formalization/selmer-audits/README.md) | Cup-product tests, primitive tuples, prime-power presentations and differences under explicit hypotheses. The [axiom check](formalization/selmer-audits/AXIOMS.txt) covers 420 theorem declarations across 14 additional modules. These were compiled and audited against matching compiled Selmer sources. Neither supplemental audit is an independent replay of mathlib. |
+| [Quartic certificate](checks/test_quartic_family.py) | Discriminant identity, separability and factorization checks for the [written disjointness argument](QUARTIC.md#why-infinitely-many-fields-occur). The group and ramification deductions there require mathematical reasoning. |
+| [Prescribed ranks](reviews/prescribed/README.md), [distributions](reviews/Distribution.md), [Selmer calculations](checks/selmer/) | Finite examples and bounds, including twist certificates, local sign cases and explicit field lists. Tests of finite identities do not establish an asymptotic. |
+
+The research run passed 79 unit tests and seven standalone Selmer scripts. The separate paper run reproduced 12 transcripts. From the repository root, run the Python checks with assertions enabled. The paper transcripts require SymPy. The two Lean projects have their own pinned dependencies.
+
+~~~sh
+python3 -B tools/check_research.py
+python3 -B tools/check_papers.py
+(cd formalization/distribution && lake exe cache get && lake build && lake env lean -DwarningAsError=true Audit.lean && lake env lean --run Replay.lean)
+bash formalization/selmer-audits/check.sh
+~~~
+
+The [original model replay](#reading-the-replay-record) is a separate, longer check.
+
 ## What would invalidate the main deduction?
 
 The [same-degree rank argument](SYNTHESIS.md) and the abelian distribution law depend on different proofs. The [audit](AUDIT.md) details the arithmetic inputs and a shorter denominator argument for all five examples. The successful Selmer replay leaves the following three issues open.
@@ -33,7 +77,7 @@ Run `python3 -B -m unittest discover -s checks -v` from the repository root. The
 - [Rank witnesses](checks/test_rank_witness.py) reconstruct the 32 points in [ICARM entry 4239](https://elliptic-rank.icarm.cloud/curve/4239). The two-descent character rows through prime 479 have rank 32 over the field of two elements. These are the data of Elkies, Klagsbrun and Li. ICARM and NSF grant DMS 2425401 are acknowledged.
 - [Quartic weights](checks/test_quartic_weight.py) use integer bounds for the Dirichlet series and the Euler product. They certify a lower bound of $13056825231/309200157211>0.042$ using the stated field-counting formulas. These two checks are independent implementations of the finite parts of [Quartic Mixture §7](text/distribution/Quartic_Mixture.txt).
 
-These calculations cannot certify the character projections for every extension, the field counts, the limit laws or the rank theorem.
+These calculations cannot certify the character projections for every extension, the field counts, the limit laws or the prescribed-rank theorem.
 
 ## Which matrix can the abelian argument use?
 
@@ -68,7 +112,9 @@ The supplement reports that `binary_family` constructs the specialized kernel as
 
 For reuse, write $I$ for the residual ideal in the marked coefficient algebra. The sufficient conditions $I^{n+1}=0$ and entries of the computed difference in $I^n$ make multiplication by $I$ kill those entries. This removes the basis ambiguity in the marked equality. The one-pair theorem assumes the requisite annihilation directly. Neither statement produces marks that realize a prescribed difference.
 
-The recorded switch group is a product of copies of $C_p$. The higher-precision step in [Selmer Dichotomy §6.6](text/selmer/Selmer_Dichotomy.txt) uses copies of $C_{p^a}$. Applying the result at that generality requires a separate check of the coefficient rings, characters and specialization argument.
+The archived switch group is a product of copies of $C_p$. The higher-precision step in [Selmer Dichotomy §6.6](text/selmer/Selmer_Dichotomy.txt) uses copies of $C_{p^a}$. Applying the result at that generality requires a separate check of the coefficient rings, characters and specialization argument.
+
+[The later prime-power development](formalization/selmer-audits/README.md#what-the-additional-lean-proofs-do) separates the residue prime, the switch order and the precision. It proves a simultaneous presentation from supplied arithmetic data and gives a sharp threshold for distinct label specializations under the stated hypotheses. For the alternating differences, the readings must still come from one realization. The new results explain part of the comparison needed in §6.6. Verifying the concrete local sites and obtaining the marked arrays with the required probability are separate steps.
 
 The obstruction in `NonflatExample.obstruction` is a useful sanity check. Over the integers modulo nine, the alternating two-by-two matrix with off-diagonal entries 3 and −3 has a kernel consisting entirely of vectors divisible by three. Its reduction modulo three is zero, so every vector is in the reduced kernel. A nonzero reduced kernel vector cannot be lifted to the original kernel. The proof instead compares maps and homotopies before identifying cohomology.
 
@@ -95,7 +141,7 @@ For a fresh proof check, follow the [Lean instructions](formalization/selmer/lea
 
 ## Reading the replay record
 
-A fresh Lean 4.19.0 run on Apple Silicon checked **433 modules plus the import root**. All 448 tracked files under [lean](formalization/selmer/lean/) matched the replay workspace byte for byte. Lean commit `6caaee842e94` and Mathlib revision `c44e0c8ee63ca166450922a373c7409c5d26b00b` reproduced the [point-model report](reviews/Selmer_Point_Model.md). The kernel accepted 12,354 safe declarations including 7,977 theorem entries with generated helpers. It skipped 14,633 unsafe and eight partial declarations, with no skipped theorem. All 29 selected dependency checks passed. The only reported axioms were `propext`, `Quot.sound` and `Classical.choice`.
+The original archive verification recorded a Lean 4.19.0 run that on Apple Silicon checked **433 modules plus the import root**. All 448 tracked files under [lean](formalization/selmer/lean/) matched the replay workspace byte for byte. Lean commit `6caaee842e94` and Mathlib revision `c44e0c8ee63ca166450922a373c7409c5d26b00b` reproduced the [point-model report](reviews/Selmer_Point_Model.md). The kernel accepted 12,354 safe declarations including 7,977 theorem entries with generated helpers. It skipped 14,633 unsafe and eight partial declarations, with no skipped theorem. All 29 selected dependency checks passed. The only reported axioms were `propext`, `Quot.sound` and `Classical.choice`.
 
 Concatenating `CHECKS.txt` and `DEPENDENCIES.txt` reproduces the fresh log except for the platform in the first line. The remainder has SHA-256 `344ec0f9fbdb98aba14e8f04f1696bfeeb24fe87fb8afba4f180da3c4a48502e`. The [skipped list](formalization/selmer/lean/SKIPPED.txt) matched exactly. The Python audit separately checks transcripts and finite calculations. Run the Lean scripts to repeat the kernel check.
 
