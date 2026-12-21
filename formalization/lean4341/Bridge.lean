@@ -30,3 +30,6 @@ import Bridge.SilentSupport
 import Bridge.EulerAll
 import Bridge.UnramifiedRecord
 import Bridge.KummerCondition
+import Bridge.KummerIsotropic
+import Bridge.KummerPoints
+import Bridge.KummerQuotient

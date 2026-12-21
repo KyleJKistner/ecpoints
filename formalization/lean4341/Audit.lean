@@ -478,3 +478,55 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.positivePoints
 #print axioms ECPoints.Curve.kummer_dim
 #print axioms ECPoints.Curve.condition_good_iff
+
+#check ECPoints.PadicChart.point_index_of_norm
+#check ECPoints.PadicChart.point_index
+#check ECPoints.Theta.scalar_cup
+#check ECPoints.Theta.scalar_map
+#check ECPoints.Local.FieldBase.descend_unit
+#check ECPoints.Curve.point_index
+#check ECPoints.Curve.kummer_rank
+#check ECPoints.Curve.kummer_half
+#check ECPoints.Curve.kummer_positive_rank
+#check ECPoints.Curve.local_weil_coord
+#check ECPoints.Curve.theta_cup
+#check ECPoints.Curve.kummer_primitive
+#check ECPoints.Curve.kummer_isotropic
+#check ECPoints.Curve.kummer_good
+#check ECPoints.Curve.kummer_perp
+#check ECPoints.Curve.principal_iff_inertia
+#check ECPoints.Curve.kummer_eq_unramified
+#check ECPoints.Curve.kummer_cofinite
+#check ECPoints.Curve.localPrimaryKummer
+
+#print axioms ECPoints.PadicChart.point_index_of_norm
+#print axioms ECPoints.PadicChart.point_index
+#print axioms ECPoints.Theta.scalar_cup
+#print axioms ECPoints.Theta.scalar_map
+#print axioms ECPoints.Local.FieldBase.descend_unit
+#print axioms ECPoints.Curve.point_index
+#print axioms ECPoints.Curve.kummer_rank
+#print axioms ECPoints.Curve.kummer_half
+#print axioms ECPoints.Curve.kummer_positive_rank
+#print axioms ECPoints.Curve.local_weil_coord
+#print axioms ECPoints.Curve.theta_cup
+#print axioms ECPoints.Curve.kummer_primitive
+#print axioms ECPoints.Curve.kummer_isotropic
+#print axioms ECPoints.Curve.kummer_good
+#print axioms ECPoints.Curve.kummer_perp
+#print axioms ECPoints.Curve.principal_iff_inertia
+#print axioms ECPoints.Curve.kummer_eq_unramified
+#print axioms ECPoints.Curve.kummer_cofinite
+#print axioms ECPoints.Curve.localPrimaryKummer
+
+#check ECPoints.Curve.ReductionData.modEquiv
+#check ECPoints.Curve.kummerReductionEquiv
+#check ECPoints.Curve.kummer_special_order
+#check ECPoints.Curve.kummer_special_positive
+#check ECPoints.Curve.kummer_special_zero
+
+#print axioms ECPoints.Curve.ReductionData.modEquiv
+#print axioms ECPoints.Curve.kummerReductionEquiv
+#print axioms ECPoints.Curve.kummer_special_order
+#print axioms ECPoints.Curve.kummer_special_positive
+#print axioms ECPoints.Curve.kummer_special_zero
