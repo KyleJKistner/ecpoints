@@ -1,0 +1,1476 @@
+Twists_and_BSD.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                       19 DECEMBER 2026
+
+
+
+
+Three questions after rank BSD
+Quadratic twists, conductor averages and the original prime product
+
+Rank BSD gives the order of vanishing of L(E, s) at s = 1 and leaves the leading coefficient open.
+The most useful feature here is that a sign in the functional equation can supply one more rationally
+independent point, once a descent has confined the possible ranks to two consecutive integers.
+
+1   Which higher ranks recur among twists of one curve?
+One construction gives, for the single curve
+
+                               B:       y 2 = (x + 36)(x + 225)(x + 8100),
+
+at least a constant times X 1/3 /(log X)6 positive squarefree twists d ≤ X of exact rational and
+analytic rank three. The proof uses six linear prime values, two explicit points, and two small binary
+matrices. It also proves that Sha(B (d) )[2] = 0 for every twist constructed. A second construction
+extends the rank-three result to infinitely many distinct j-invariants, using an additional theorem
+on prime values of quadratic forms.
+   For rank two we give a separate argument applying to every curve over Q with full rational
+two-torsion. It gives ≫E X 1/2 /(log X)4 signed squarefree twists with |d| ≤ X and both ranks two.
+A step in the proof also answers the Selmer question posed by Pan and Tian in their Conjecture
+1.5. We also treat some nonsplit cubics and reduce the universal rank-two statement to two open
+cases of Bunyakovsky’s conjecture on prime values.
+
+2   Is the mean rank in conductor order one half?
+We obtain lim sup Er < 0.975 when elliptic curves over Q are ordered by conductor. The proof
+controls all exponential moments of the rank and pairs curves of opposite parity using the twist by
+−3. This falls short of the predicted mean. The argument uses additional recent inputs on heights,
+curve counts and Selmer averages.
+
+3   Does the original BSD product work at every cutoff?
+For x = bn we obtain the asymptotic and a limiting law for fluctuations, simultaneously for every
+rational elliptic curve outside one set of bases b > 1 of Hausdorff dimension zero. This still allows
+specific bases to be exceptional. We identify the bound needed to pass to arbitrary cutoffs.
+
+Status and inputs
+These are proposed proofs for review. We take the rank theorem in OpenAI’s December 19 release,
+family 386, as an input. Sections 2 and 3 also use elliptic RH. Section 2 assumes the truncated
+Vojta inequality. The finite computations check the linear algebra and polynomial identities only.
+No independent verification of the release, formalization of the deductions, or claim of priority is
+intended.
+
+
+
+
+Conditional arguments · Working draft                                                               1
+
+―― Page 2 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                       19 DECEMBER 2026
+
+
+
+1 Exact higher ranks in quadratic twist families
+The problem is to force a specific rank in infinitely many members of a single quadratic twist family.
+This also prescribes the exact order of vanishing at the center. The usual density statements about
+ranks zero and one say little about the exceptional twists. For comparison, Naccarato, Theorem 1
+obtains analytic rank two or four infinitely often for every curve under elliptic RH. Achenjang–Woo,
+Theorem 10.1 obtain exact rank two for certain split cubics and raise the rank-three problem in
+Remark 10.3. We use the strategy of combining prime values with descent, as in Koymans–Pagano,
+Zywina and Achenjang–Woo.
+
+Tools used in both constructions
+Use E (d) for the twist dy 2 = i (x − ei ) of a split cubic with distinct integer roots. After
+                                   ∏
+
+scaling X = dx, Y = d2 y, this is Y 2 = i (X − dei ). Write m(E) = dimF2 Sel2 (E/Q) and
+                                           ∏
+
+r(E) = rank E(Q). Then
+
+                       r(E) ≤ m(E) − 2,       (−1)m(E)−2 = w(E) = (−1)r(E) .                      (1)
+
+The inequality is Kummer theory. The first equality of signs is the 2-parity theorem over Q of
+T. and V. Dokchitser, together with the alternating Cassels–Tate pairing modulo the divisible
+subgroup. Indeed the 2-torsion of the finite quotient of the 2-primary Tate–Shafarevich group
+by its divisible part has even dimension. This identifies m − 2 modulo two with the 2∞ -Selmer
+corank. The last equality uses the functional equation and rank BSD. Equivalently, finiteness of
+Sha supplies the parity of m − 2 versus r. Rank BSD alone supplies the analytic rank once r is
+known.
+   The two Kummer coordinates are X − de1 , X − de2 modulo squares. The third is their product.
+At a root replace the vanishing difference by the product of the other two, and use the neutral pair
+at infinity. For a set S of places containing ∞, 2 and the prime divisors of d i<j (ei − ej ), the
+                                                                                  ∏
+
+global coordinates lie in the squareclasses generated by −1 and the finite primes in S. They must
+belong to the local Kummer image Wv at every v ∈ S. Away from S the condition is just even
+valuation. These are the standard full 2-descent conditions (see also Pan–Tian, §2).
+   In increasing order of local complexity, dim W∞ = 1, dim Wp = 2 for odd p, and dim W2 = 3, by
+the local group structure. At an odd good prime newly dividing d once, the two torsion images have
+valuation pairs (0, 1), (1, 0). Thus valuations identify the new local image with F22 . In particular
+the rational two-torsion injects modulo doubling. In the relevant families there is no rational point
+of order four, so the two torsion images account for all torsion modulo doubling.
+
+
+
+
+Conditional arguments · Working draft                                                               2
+
+―― Page 3 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                                 19 DECEMBER 2026
+
+
+
+1.1 Infinitely many twists of exact rank three
+Theorem 1.1. Assume rank BSD over Q. For B : y 2 = (x + 36)(x + 225)(x + 8100) there are
+≫ X 1/3 /(log X)6 positive squarefree d ≤ X with
+
+                        r(B (d) ) = ords=1 L(B (d) , s) = 3,    Sha(B (d) )[2] = 0.
+
+Proof. Let t = u/v, 1 < t < 6, v > 0, and put
+
+                         F (t) = (t2 − 225)(t2 − 36)(t2 − 1),       d = v 6 F (t).
+
+On F (t)y 2 = (x + 36)(x + 225)(x + 8100) take
+
+                         8100 8100                           900(t − 3)2 64800
+                          (                )             (                           )
+                     Q= − 2 , 3    ,               R=      −            ,                .
+                          t    t                               (t + 9)2 (t + 9)3
+
+For Q the three differences have numerators 36(t2 − 225), 225(t2 − 36) and 8100(t2 − 1) over t2 .
+For R they have numerators
+
+                −864(t − 1)(t − 6),        −675(t + 1)(t − 15),      7200(t + 6)(t + 15)
+
+over (t + 9)2 . Multiplication verifies both points. The two different pairings of the six roots are
+what makes the construction work.
+   Require (u, v) ≡ (17, 6) (mod 840) and the following six forms to be distinct positive primes,
+listed over their values at (17, 6).
+
+                         i       1       2      3      4     5     6
+                        pi 15v − u 15v + u 6v − u 6v + u u − v u + v
+                        p0i     73     107     19     53    11    23
+
+Their product is d. The fixed modulus is 8 · 3 · 5 · 7. At each prime dividing it all forms are units.
+At any larger prime the choice (1, 0) avoids all six zero lines. After parametrizing the lattice
+coset, the linear parts are pairwise independent. The finite-complexity linear equations theorem
+of Green–Tao–Ziegler (see Green–Tao and Green–Tao–Ziegler) gives ≫ H 2 /(log H)6 such pairs
+in a fixed small box dilated by H around the ray through (17, 6). The box can keep every prime
+comparable to H and the six values distinct. Each product has at most 6! preimages, since two
+labeled primes recover the parameters.
+  The torsion valuation patterns are constant across the six primes and span the two constant
+columns. For Q the first coordinate d(x + 36) has bit zero at just p1 , p2 and the second at just p3 , p4 .
+For R these zero sets are {p5 , p3 } and {p6 , p1 }. A denominator can only cost an even valuation,
+and distinct forms cannot vanish together at any of the six primes. Thus Q is nonconstant in its
+pattern and R breaks a symmetry within a pair that Q and the constant columns preserve. The
+four images are independent, proving r ≥ 2.
+
+
+
+
+Conditional arguments · Working draft                                                                      3
+
+―― Page 4 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                        19 DECEMBER 2026
+
+
+
+Why just two matrices suffice. At ∞, 2, 3, 5, 7 the product d is a square locally, as for
+d0 = 1 990 016 281. The squareclasses of the individual primes there are fixed as well. For
+pi = ϵi (u − ri v) take (ri ) = (15, −15, 6, −6, 1, −1) and ϵi the sign making the form positive. For
+j ̸= i,
+                                       pj         ϵj (ri − rj )   v
+                                      ( ) (                     )( )
+                                             =                       .
+                                       pi               pi        pi
+The first factor is fixed since all differences are supported on 2, 3, 5, 7. Thus in each row of the
+mutual symbol array every off-diagonal entry changes by the same sign compared with the seed.
+Reciprocity fixes the product of entries (i, j) and (j, i), so the row signs all agree. We only have to
+test the seed and the simultaneous reversal of every off-diagonal sign.
+The finite calculation. In each coordinate take the ordered basis (−1, 2, 3, 5, 7, p1 , . . . , p6 ).
+At fixed places use the untwisted model through the local square isomorphism. The following
+X-coordinates give local bases. At a moving prime use torsion on the scaled model.
+
+                                        v    X-coordinates dim Wv
+                                        ∞    −225               1
+                                        2    −36, −225, 3       3
+                                        3    −36, 9             2
+                                        5    −225, −2           2
+                                        7    −36, −225          2
+                                        pi   −36d, −225d        2
+
+To reproduce the check, express each local scalar by its valuation parity and unit Legendre bit at
+odd primes, its sign at infinity, or its exponents in (2, −1, 5) at 2. Compute the Kummer pairs
+in the table, using the root convention above. Check that their binary ranks are the displayed
+dimensions. Pull a basis of the ordinary binary annihilator of each local span back along the 22
+global columns. In the reversed case change the unit bit of pj at pi for j ̸= i and hence also that of
+d at pi . No other inputs change.
+  The successive ranks after adjoining each place’s rows in the order shown are given in both cases
+by
+                              1, 4, 6, 8, 10, 12, 14, 16, 17, 17, 17.
+The accompanying check_twists.py implements these instructions in integer arithmetic, prints
+the rows, and also verifies the two section identities. This gives m = 22 − 17 = 5. By (1) the rank
+lies in [2, 3] and is odd. Thus it is three. Kummer exactness gives the assertion on Sha[2]. Taking
+H a sufficiently small constant times X 1/6 proves the count.
+
+
+
+
+Conditional arguments · Working draft                                                                4
+
+―― Page 5 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                           19 DECEMBER 2026
+
+
+
+Locating the third point
+The parity argument gives more information than the rank once we identify the missing class in
+the descent. For every pair in the construction, put
+
+                                        A∗ = 6p1 p6 ,   B∗ = 15p1 p3 .
+
+Then the following simultaneous equations have a rational solution in X, U, V, W with U V W ̸= 0.
+
+               X + 36d = A∗ U 2 ,         X + 225d = B∗ V 2 ,     X + 8100d = A∗ B∗ W 2 .
+
+Every such solution gives a third point independent of Q, R, with Y = A∗ B∗ U V W on the scaled
+model.
+
+Proof. Number the bits of each global coordinate from zero. The masks of A∗ , B∗ are 1062, 172.
+In both matrices all rows have dot product zero with this pair. For a short certificate of the upper
+bound, in the row order of the supplied checker use rows 0, . . . , 15, 17 and columns 3, 4, 7, . . . , 21,
+also indexed from zero. The resulting minor has determinant one over F2 in each case. In the six
+new valuation bits, with p1 the low bit, the two torsion generators, the two sections, and this class
+give
+                         (0, 63), (63, 0), (60, 51), (43, 30), (33, 5).
+Their rank is five. As Sha[2] = 0, the fifth class is realized by a rational point. It cannot come
+from a torsion point. The ordinary Kummer formulas therefore apply with all three differences
+nonzero, giving the equations. Independence modulo two in the free quotient implies independence
+over Z. The three points generate a subgroup of odd index in that quotient.
+
+Why the third point is special to the rational fibers. The generic rank over Q(t) is exactly
+two. Indeed let C be the smooth completion of s2 = F (t). It has genus two by Riemann–Hurwitz.
+A rational point of the generic twist gives a morphism C → B via (x, y) 7→ (x, sy), since the
+rational map extends on a smooth complete curve. Under s 7→ −s this morphism changes sign.
+Pulling back a fixed nonzero invariant differential of B is additive in the morphism and lands in
+H 0 (C, Ω1 ), a two-dimensional Q-space. In characteristic zero a zero pullback forces a constant
+map, hence a two-torsion point by the sign condition. Tensoring with Q gives the upper bound
+two. Independence at the seed specialization gives the lower bound. Any further rational section
+would therefore specialize into the rational span of Q, R on every smooth fiber under consideration.
+In particular no rational formula in t for a third section can account for the fifth class above.
+
+
+
+
+Conditional arguments · Working draft                                                                    5
+
+―― Page 6 of 27 ――
+
+ARITHMETIC GEOMETRY          /   RESEARCH NOTE                                                     19 DECEMBER 2026
+
+
+
+1.2 Varying the base curve
+The six branches in the example can vary. This requires a second prime theorem at the stage
+where we choose the curve. The extra freedom leaves only two undetermined quadratic residue
+bits in the entire descent.
+Theorem 1.2. Assume the rank equality over Q and the prime theorem of Achenjang and Woo
+(arXiv:2611.16062, Theorem A). There are infinitely many distinct rational j-invariants represented
+by curves B/Q with ≫B X 1/3 /(log X)6 positive squarefree twists d ≤ X satisfying
+
+                 rank B (d) (Q) = ords=1 L(B (d) , s) = 3,             dimF2 Sel2 (B (d) /Q) = 5.
+
+Here d can always be taken to have six prime factors.
+
+Proof. Sections. For integers m, n define
+                             q = m2 + mn + n2 ,            a = n(m + n)(m + 2n),
+                             b = m(m + n)(2m + n),         c = mn(n − m).
+Use the ordered lists
+
+                        r = (−a, a, −b, b, −c, c),         e = (−b2 c2 , −a2 c2 , −a2 b2 ).
+
+We will avoid zeros of abc. The identities
+                          a − b = 2(n − m)(m + n)2 , a + b = 2(m + n)q,
+                          a − c = 2nq,               a + c = 2n2 (2m + n),
+                          b − c = 2m (m + 2n),
+                                     2               b + c = 2mq
+
+show that the entries of each list are distinct. Put F (z) =              i=1 (z − ri ) and B : y
+                                                                                                    2 = ∏3 (x − e ).
+                                                                       ∏6
+                                                                                                         j=1     j
+For the twist F (z)y 2 = j (x − ej ) let
+                         ∏
+
+
+h = mn(m+n),        k = h(n−m)(m+2n)(2m+n),                    w = 8m4 n4 (m−n)2 (m+n)4 (m+2n)2 (2m+n)2 .
+
+Two points are
+                           (abc)2 (abc)2                    k 2 (z − h)2
+                         (                   )         (                                   )
+                                                                           w
+                          − 2 ,                  ,        −              ,                     .
+                             z      z3                      (z + 3h) (z + 3h)3
+                                                                      2
+
+For the first, clearing the denominator pairs the factors of F as {±a}, {±b}, {±c} in order. For
+the second,
+                      −k 2 (z − h)2 − ej (z + 3h)2 = (−k 2 − ej )(z − uj )(z − vj )
+with (uj , vj ) = (b, c), (−c, a), (−a, −b), respectively, and            j (−k
+                                                                                  2 − e ) = w 2 . All these identities
+                                                                      ∏
+                                                                                       j
+follow by expansion.
+Choosing the curve. Use M = 21032 , and take
+                                                                   m n         n + m m + 2n 2m + n
+                                                               (                                                 )
+  (m, n) ≡ (34, 65)     (mod M ),       (P1 , . . . , P7 ) =        , , n − m,      ,      ,       ,q .
+                                                                   2 5           9     4      7
+Require all seven entries to be primes, allowing negative signs as in Achenjang and Woo. For
+m = 34 + M x, n = 65 + M y the √ six affine forms are integral with pairwise independent directions,
+and q = NQ( −3)/Q (m + n(1 + −3)/2). At 2, 3, 5, 7 the entries are units with reference values
+            √
+
+
+                                    P 0 = (17, 13, 31, 11, 41, 19, 7591).
+
+Conditional arguments · Working draft                                                                                6
+
+―― Page 7 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                          19 DECEMBER 2026
+
+
+
+At each larger prime at most eight lines through the origin in the (m, n)-plane are excluded. There
+are more than eight projective directions. To check positivity of the singular series, observe that
+outside a finite set the local factor is 1 − χ−3 (p)/p + O(p−2 ), by counting the six lines and the two
+additional lines when q splits. Here χ−3 is the nontrivial character modulo three. Convergence to
+a positive product follows from the prime number theorem in progressions.
+  The asymptotic in Theorem A permits all the |Pi | to be arbitrarily large and distinct.√In a region
+q ≤ Y , fixing a bounded linear value or equating two linear factors up to sign costs O( Y ) lattice
+points per line, and the quadratic dominates all linear factors outside a bounded region. Linear
+prime powers of exponent at least two cost O(Y 3/4 log Y ) points by counting possible values. These
+bounds remain negligible with the six logarithmic weights in Theorem A. No sector restriction is
+needed. Since q is prime, gcd(m, n) = 1. The ratio
+                                        e1 − e2   (n − m)3 (m + n)
+                                                =
+                                        e1 − e3      n(2m + n)3
+is a nonconstant rational function of m/n, hence so is the Legendre j-invariant. Infinitely many
+such pairs therefore give infinitely many distinct j’s.
+Choosing the twist. Fix one such pair. We require
+
+           pi = u − ri v > 0    (1 ≤ i ≤ 6),      (u, v) ≡ (1, 0)    (mod 840),      d=
+                                                                                          ∏
+                                                                                              pi
+                                                                                          i
+
+with all six pi distinct primes. For 1 ≤ j ≤ 7, impose a mask Tj of six bits. Its bit of weight 2i−1
+is one when pi is a nonsquare modulo |Pj |, and zero when it is a nonzero square. Choose the row
+of the following table having the same signs of the six linear forms in m, n as the actual pair. The
+twelve rows represent the twelve sectors of the six lines.
+                         (m, n) representative T1     T2   T3   T4    T5   T6   T7
+                                       (−5, 2) 0       4   48   47     0   45   38
+                                       (−3, 2) 0       8   58   31    43   51   25
+                                       (−3, 4) 1      12   15   63    43   30   63
+                                       (−1, 4) 2      59   63   32     0   33   25
+                                         (1, 2) 2     51   10   32    63   63   63
+                                         (3, 2) 3     59   15   16     3   18   38
+                                       (5, −2) 0       4   15   48    23   12   38
+                                       (3, −2) 1       8   63   16    40   45   38
+                                       (3, −4) 60      0    5    0    43   30   38
+                                       (1, −4) 1      55   53    0     3   63   63
+                                     (−1, −2) 61      55    0   31    40   33    0
+                                     (−3, −2) 0        8    0   15     3   51   38
+
+For fixed j, equal residues of the ri at |Pj | have equal prescribed bits. This can be checked using
+P 0 , since the factorizations above and those of a, b, c preserve exactly which differences
+                                                                                        √        vanish.
+With v = 1 locally, the number of admissible u for s distinct residues is |Pj |/2 + Os ( |Pj |). Indeed
+                                                                                 s
+
+expand the product of s quadratic-character indicators, omit the roots, and use the Weil bound
+on each nonempty product of distinct linear factors. Thus all seven conditions can be fixed by
+congruences for sufficiently large outer primes.
+   By the Chinese remainder theorem these congruences and the one modulo 840 specify one
+lattice coset. At primes outside its modulus a vector with v = 0, u = 1 avoids all six lines. The
+
+Conditional arguments · Working draft                                                                 7
+
+―― Page 8 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                                  19 DECEMBER 2026
+
+
+
+Green–Tao–Ziegler theorem on linear equations in primes now gives ≫B H 2 /(log H)6 pairs in
+a suitable box dilated by H, where v > 0, all forms are positive of order H, and the section
+denominators are nonzero. We can choose the box with u/v large. Take H a suitably small
+constant times X 1/6 . Each d ≤ X occurs at most 6! times, since two assigned distinct linear forms
+determine u, v.
+Lower bound by descent. Specialize z = u/v, so that F (z) = d/v 6 . Use the monic model
+with roots dej and the Kummer coordinates x − de1 , x − de2 there. For each section these are d
+times the corresponding differences on the displayed twist. The factors of the constant coefficients
+above are supported on 2, 3, 5, 7 and the |Pj | (use w2 for the second point). Each pi is coprime
+to v. Record the six valuation parities in each coordinate by the same bit convention. The two
+torsion classes at the first two roots span the constant patterns (63, 0), (0, 63). The sections give
+(60, 51), (23, 45), respectively, by their displayed pairs of roots. These four vectors are independent.
+The rank is therefore at least two.
+The local data for the upper bound. Good reduction outside the indicated places allows us to
+use the following ordered list of generators for each Kummer coordinate.
+
+                               G = (−1, 2, 3, 5, 7, P1 , . . . , P7 , p1 , . . . , p6 ).
+
+The Pi are signed generators. The 18 places are ordered correspondingly, with −1 indexing the real
+place. We describe the local images including the units so the finite calculation can be reproduced.
+• At infinity the nonzero pair of sign bits is (1e1 ̸=min e , 1e2 ̸=min e ). The order of the roots is
+   constant within each sector by the difference formulas.
+• At 2, 3, 5, 7, d is a local square. Work on the untwisted curve. The following x-coordinates give
+   a basis of each local Kummer image.
+
+                                                 2    e1 , e2 , e1 + 4
+                                                 3    e1 , 81
+                                                 5    e1 , 25
+                                                 7    e1 , e2
+
+  At a root replace its zero difference by the product of the two other differences. The reference
+  computation uses m = 34, n = 65. Every resulting nonzero integer b has ordp (b) + 3 < 32 at
+  the indicated place, so congruence modulo p32 preserves its squareclass, including the odd unit
+  modulo eight at two. The signed generators Pi retain the fixed local unit classes of Pi0 , since
+  division removes at most two powers of a fixed prime.
+• At |Pi |, 1 ≤ i ≤ 6, two roots dej , dek have a difference of odd valuation g, and both other
+  differences have the same even valuation f < g. The triples in the order 12, 13, 23 are
+
+                          (2, 2, 3), (2, 3, 2), (3, 0, 0), (3, 2, 2), (0, 0, 3), (0, 3, 0).
+
+  Use the torsion class at root j and a unit class with the two entries indexed by j, k nonsquare in
+  the three-coordinate description. To see the latter, write p = |Pi | and take x = dej + pf z with
+  z a nonsquare unit and z + d(ej − eℓ )/pf a square unit for the third index ℓ. Such a residue
+  exists for large p by the same character estimate. The first generator has nonzero valuation
+  pattern and the second has zero valuation pattern.
+• At P7 all differences of scaled roots dej have valuation one, as they do at each pi . The first two
+  torsion classes form a basis by valuations.
+
+
+Conditional arguments · Working draft                                                                       8
+
+―― Page 9 of 27 ――
+
+ARITHMETIC GEOMETRY         /    RESEARCH NOTE                                                   19 DECEMBER 2026
+
+
+
+The dimensions just used are 1 at infinity, 3 at two, and 2 at the other primes, by the local group
+index for multiplication by two with full rational two-torsion.
+Why only four symbol tables per sector are needed. Write [a]p for the Legendre bit of
+a unit at an odd prime. At p = |Pi | the bits for −1, 2, 3, 5, 7 are known by reciprocity from
+p ≡ (−1)si Pi0 mod 840, where si = 1Pi <0 . The unit part of the signed generator Pi at its own
+prime is (−1)si . Let ηi = [−1]|Pi | . Reciprocity gives
+
+                            [Pj ]|Pi | + [Pi ]|Pj | = ηi ηj + si ηj + sj ηi     (i ̸= j)
+
+in F2 .
+  Write Pi = (Ai m + Bi n)/Di for 1 ≤ i ≤ 6. Modulo |Pi | the pair (m, n) equals wi (−Bi , Ai ) for a
+nonzero scalar wi . Consequently
+
+                      [Pj ]|Pi | = [wi ]|Pi | + [(Ai Bj − Bi Aj )Dj ]|Pi |    (j ≤ 6, j ̸= i),
+                      [P7 ]|Pi | = [A2i − Ai Bi + Bi2 ]|Pi | .
+
+All the constants on the right are supported on the fixed primes. Choosing the single bit for w1
+determines the other five by reciprocity with index one, and also determines all symbols involving
+P7 by the second equation and reciprocity.
+  Since each pi ≡ 1 mod 840, all fixed generators are squares there, and the symbols [Pj ]pi are
+exactly the prescribed mask bits by reciprocity. Finally
+
+                                     [pj ]pi = [v]pi + [ri − rj ]pi    (i ̸= j).
+
+The latter difference is a product of the fixed and signed outer generators up to squares, by the
+factorizations above. Its exponents are obtained by factoring the same expression at the reference
+pair, using P 0 . This works even when some Pj are negative because the generators themselves
+carry those signs. Reciprocity with p1 now determines all remaining symbols from the single bit
+[v]p1 .
+Finite verification and parity. The accompanying check_family.py evaluates the twelve rows
+for both choices of each bit. For every place it maps the 36 global columns (two copies of G) into
+the two local squareclass coordinates. It pulls back a basis of the linear functionals vanishing on
+the listed local images. This gives 1 + 3 + 16 · 2 = 36 equations. The script checks the claimed
+local dimensions, section identities, residue collisions, and reciprocity in all cases. For each of the
+48 matrices binary elimination gives rank 31, hence dim Sel2 = 5.
+  For clarity, no general finiteness assertion for the Tate–Shafarevich group is needed here. The
+Cassels–Tate pairing modulo the divisible subgroup gives
+
+                     corankZ2 Sel2∞ ≡ dim Sel2 − dim B (d) [2](Q) ≡ 3               (mod 2).
+
+Apply the two-parity theorem for curves with a rational two-isogeny (Dokchitser and Dokchitser,
+arXiv:0906.1815, Corollary 5.8). Thus the root number is negative. By the functional equation and
+rank equality, the rational rank is odd. It lies between two and three by descent, so equals three.
+The Kummer exact sequence also gives trivial two-torsion in the Tate–Shafarevich group.
+
+
+
+
+Conditional arguments · Working draft                                                                          9
+
+―― Page 10 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                         19 DECEMBER 2026
+
+
+
+1.3 Exact rank two for all split cubics
+Theorem 1.3. Let E/Q have full rational two-torsion. Assuming rank BSD, ≫E X 1/2 /(log X)4
+signed squarefree d, 0 < |d| ≤ X, have
+
+                        r(E (d) ) = ords=1 L(E (d) , s) = 2,   Sha(E (d) )[2] = 0.
+
+   We first show how to produce a twist with the smallest possible Selmer dimension. The argument
+is included since an assumption excluding cyclic four-isogenies here would substantially restrict
+the theorem.
+
+Changing the twist at new primes. Translate the middle root to zero and clear denominators,
+so the roots are 0, µ, λ with µ < 0 < λ. Let S0 consist of ∞, 2, 3 and the primes dividing µλ(µ − λ),
+enlarged by any fixed finite set if desired. For a current squarefree twist h put S = S0 ∪ {p : p | h},
+s = |S|, and let V be the s-dimensional group of rational S-unit squareclasses. Put U = F22 for the
+two coordinate directions. Write M = Sel2 (E (h) ) ⊂ V ⊗ U and m = dim M .
+  If l is a product of k distinct primes outside S, locally square at S, let a be the rank of the map
+evaluating M at these primes by the two Legendre bits. Then
+
+                                    dim Sel2 (E (hl) ) ≤ m + 2k − 2a.                              (2)
+
+Indeed the kernel of the new valuation map is exactly the old subspace with zero evaluation, of
+dimension m − a. To bound the image of the new valuation map, use reciprocity. At every old
+place the local conditions agree, and the Kummer image is isotropic for the local Tate pairing.
+In these coordinates the pairing is the sum of the two crossed Hilbert symbols. At another good
+odd prime both inputs are unramified, so the pairing is zero there. At each new prime an old
+class is a pair of units and its pairing with a new class is the crossed dot product of its Legendre
+bits with the new valuations. Hilbert reciprocity therefore puts all new valuation vectors in the
+annihilator of a space of dimension a, proving (2). This is the standard twist comparison, also
+seen in Klagsbrun, Proposition 2.8.
+   For any two linear forms f, g ∈ V ∗ we can choose three different new primes realizing f, g, f + g
+as Legendre characters on V . Indeed the bits on −1, 2 prescribe the residue modulo 8, and
+reciprocity and the Chinese remainder theorem prescribe the required residues at the odd primes
+in S. Apply Dirichlet’s theorem. Their positive product is 1 mod 8 and is a square at every odd
+prime in S by reciprocity. The evaluation rank at these three primes is just the rank of (f, g)
+acting coordinatewise on M .
+
+
+
+
+Conditional arguments · Working draft                                                              10
+
+―― Page 11 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                       19 DECEMBER 2026
+
+
+
+Lemma 1.4 (Two minimal twists). There are twists with m = 2 and with m = 3, each divisible by
+a prescribed prime q outside S0 such that (µλ/q) = −1.
+
+Proof. Such a q exists by Dirichlet since µλ < 0. At each finite place of S0 choose the squareclass
+of h so that both ±h(λ − µ) are nonsquares. This is possible since at most two of at least four
+local classes are forbidden. Impose odd valuation at q. Weak approximation and extraction of
+squares give a squarefree parameter.
+   Both root numbers occur subject to these conditions. Given one such parameter one may
+multiply it by −p for a fresh prime p ≡ −1 mod 8 v∈S, v odd prime v. This preserves the finite
+                                                       ∏
+
+prescriptions. The coprime twist formula w(E (hD) )/w(E (h) ) = χD (−NE (h) ) gives a sign change for
+D = −p. Now fix either root number and minimize m subject to the prescriptions and that sign.
+The three-prime change above preserves them all by the same formula.
+   Suppose m ≥ 4. Evaluation by the q-valuation f0 on the two coordinates is onto U by torsion.
+Set M0 = ker(f0 |M ), of dimension m − 2. If some g maps M0 onto U , the pair (f0 , g) has rank
+four and (2) decreases m by at least two. Therefore every g maps M0 into at most a line.
+   It follows that M0 ⊂ V ⊗ P for a single line P ⊂ U . To see this, write a member as (x, y). If x, y
+are independent then the images of this one member, as g varies, cover U . If another member is
+(z, w), the determinant condition g(x)g(w) = g(y)g(z) for all g forces z, w to be supported on ⟨x, y⟩
+and then z = cx, w = cy, by testing the three nonzero bit pairs. This contradicts dim M0 ≥ 2.
+Thus each member is a pure tensor. Two nonzero tensors in different directions in U admit a
+functional nonzero on both scalar factors, again a contradiction.
+   Project M to V ⊗ (U/P ) ≃ V . Its image has dimension one or two, by evaluating the two-torsion
+at q and M0 ⊂ V ⊗ P . If it is two, choose f, g independent on that image and on a fixed two-plane
+in the scalar part of M0 . This is possible by choosing f nonzero on both planes and then g outside
+the two inverse images of the respective spans of f . Two proper subspaces cannot cover a vector
+space. The evaluation rank would again be four. Consequently
+
+                        dim(M ∩ (V ⊗ P )) = m − 1,       dim(M mod P ) = 1.                       (3)
+
+The proof of (3) applies to every minimizer with the stated prescriptions.
+
+
+
+
+Conditional arguments · Working draft                                                             11
+
+―― Page 12 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                         19 DECEMBER 2026
+
+
+
+Ruling out the line in (3). The three possible projections modulo P are the three coordinates
+X − hei . On torsion the projected class at its own root is (ei − ej )(ei − ek ), with even q-valuation,
+while at the other roots its valuation is odd. By (3) that first class must be trivial, so ei is an
+extreme root.
+  Let HS = v∈S Q×    v /Qv with the sum of the scalar Hilbert pairings. It is nondegenerate of
+                          ×2
+             ⨁
+
+dimension 2s. The localized V injects by valuations and sign, and V = V ⊥ by reciprocity and
+dimension. Identify P with F2 . Write A = v∈S Av where Av consists of scalar classes whose
+                                               ⨁
+
+tensor with the generator of P lies in Wv . At each finite place in S the projection of Wv modulo
+P is nonzero. Indeed the opposite extreme torsion point has projected class ±h(λ − µ), nonsquare
+by construction at S0 and of odd valuation at extra finite places. Thus
+
+                                    dim A ≤ (s − 2) + 2 + 1 = s + 1.
+
+Let L = V ∩ A and J = V ∩ A⊥ . By (3), dim L = m − 1. Since J = (V + A)⊥ ,
+
+                                dim J = s − dim A + dim L ≥ m − 2.
+
+   Choose f nonzero on L, J, and the one-dimensional projection in (3). The forbidden fractions
+of V ∗ add to at most 1/8 + 1/4 + 1/2 < 1. Choose g independent of f on L and J, with forbidden
+fractions at most 1/4 + 1/2 < 1. Use the three new primes realizing f, g, f + g. The old evaluation
+rank is three, with two directions from L and one from the projection. Equation (2) and minimality
+show that the new dimension is again m.
+   In the old direction P alone, the new Selmer subspace has dimension at most (m−1)−2+(3−2) =
+m − 2. In fact its valuation kernel equals the old pure classes with zero evaluation, of dimension
+m − 3. Its three scalar valuations annihilate the evaluations of J by scalar Hilbert reciprocity,
+because the new scalar classes localize into A on S, and J into A⊥ . The latter evaluations have
+rank two. This proves the bound.
+   Hence the new direction P ′ in (3) differs from P . A nonzero old pure class survives since
+m − 3 ≥ 1. It projects nontrivially modulo P ′ while having zero valuations at all new primes. Yet
+projected new torsion has nonzero valuation there, contradicting the one-dimensional projection in
+(3). Thus m ≤ 3. The two signs give m = 2, 3 by (1), using only the Selmer parity part.
+
+Consequence for Pan–Tian. The essential Selmer dimensions are 0, 1 since the torsion images
+inject at q. Choose their Σ = Σ0 before selecting q and include it in S0 . Then q is a bad prime
+outside Σ. For each parity take the class of the corresponding twist. Proposition 2.5 of Pan–Tian
+gives maxi ti ≤ m − 2, as required by their Conjecture 1.5 for types B and C. Their Proposition 1.4
+then gives positive density in each essential dimension of that parity. This step does not require
+rank BSD.
+
+
+
+
+Conditional arguments · Working draft                                                               12
+
+―― Page 13 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                             19 DECEMBER 2026
+
+
+
+Proof of Theorem 1.3. Take h with m = 2 from Lemma 1.4. Take a new prime ℓ ≡ 1 modulo 8
+and all odd primes of S0 and h. Put D = hℓ and S = S0 ∪ {p : p | D}. In coordinates for roots
+0, µ put
+                           A = µλ, B0 = µ(µ − λ), C = −µD.
+An ordered basis for Sel2 (E (D) ) is
+
+                     T1 = (A, C),       T2 = (−C, B0 ),    U1 = (ℓ, 1),   U2 = (1, ℓ).
+
+The first two are torsion images. The last two are trivial at the old places and agree at ℓ with T2 , T1
+respectively, since ℓ splits all fixed squareclasses by reciprocity. They are unramified elsewhere.
+Independence follows by valuations at q and ℓ, and (2) gives the upper bound four.
+   Set L0 = b, L1 = a, L2 = a − µb, L3 = a − λb and t = a/b. We will arrange that each Li is a
+fixed signed S-unit integer Mi times a new positive prime pi . Write f (t) = t(t − µ)(t − λ). At each
+place of S choose a local t with f (t) in the class of D and with
+
+                                                    at q,
+                                         {
+                                             T1
+                    (Dt, D(t − µ)) =                                 in squareclasses.
+                                             (1, 1) elsewhere in S
+
+Near infinity take t = Dz 2 of large local absolute value. At q instead take t close to zero of class
+D/A. Choose primitive integral local pairs at finite places and b > 0 at the real place.
+   Define Mi by the real sign and the finite S-valuations of Li . Their product has squareclass D
+since Li = b4 f (t) and D is supported on S. At ℓ rescale both local coordinates by a unit so
+       ∏
+
+L0 /M0 is a nonsquare there. This changes none of the prescribed data. The Chinese remainder
+theorem fixes one lattice coset modulo sufficiently high powers of the finite primes of S, making
+Li /Mi integral affine forms in two variables and everywhere units at those primes. At any p outside
+S, four lines cannot cover F2p since p ≥ 5. The four forms have pairwise independent linear parts.
+   In a dilated box within the prescribed real cone the linear primes theorem now gives ≫
+H /(log H)4 pairs with pi = Li /Mi ≍ H distinct primes. Equalities of two forms exclude only
+   2
+
+finitely many lines. Put d = D i pi . Then d and f (t) have the same global squareclass, and d/D
+                                 ∏
+
+is square locally at every place in S. Thus the twist has a point with X = dt, and the product of
+the new primes preserves the root number +1 by the coprime twist formula.
+
+
+
+
+Conditional arguments · Working draft                                                                 13
+
+―― Page 14 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                              19 DECEMBER 2026
+
+
+
+The decisive localization. Let χi (c) denote the additive Legendre bit at pi of an S-unit c and
+[ , ]v the additive Hilbert symbol. For i = 1, 2, reciprocity gives
+
+                               χi (c) + χ0 (c) =         [c, Li L0 ]v = [c, (T1 )i ]q .
+                                                   ∑
+
+                                                   v∈S
+
+Indeed DLi /L0 is the prescribed Kummer coordinate at S, and the contribution of [c, D] sums to
+zero. Apply these two differences to each coordinate of the four old basis vectors. With rows for
+coordinates and columns for the differences, the first two matrices are
+                                  (            )             (                )
+                                    0    1                     1    0
+                                              ,                            .
+                                    1 [C, C]q                  0 [B0 , C]q
+
+Here [A, C]q = 1 because A is a nonsquare unit at q and C has odd valuation. Also [−C, C]q = 0.
+These matrices are independent. Both Ui have zero differences since ℓ is a square at q, but their
+evaluations at p0 are independent since (ℓ/p0 ) = (p0 /ℓ) = −1. Consequently the old evaluation
+has rank four. Formula (2) gives a new dimension at most 4 + 8 − 8 = 4.
+   At the four new primes, the two valuation bits of the constructed point are successively
+(0, 0), (0, 1), (1, 0), (1, 1). Torsion gives only constant patterns. The point therefore has infi-
+nite order, whereas the rank is at most two. The root number and rank BSD force even rank,
+hence rank two. The Selmer bound then implies Sha[2] = 0. A product has at most 4! preimages
+as before, so taking H a small constant times X 1/4 gives the stated lower bound.
+
+What would be needed for every elliptic curve? If the cubic is irreducible, one cannot
+impose the four prime conditions on rational linear forms used here. The rational two-dimensional
+coordinate system underlying (3) also disappears. A supply of prime values for a cubic form alone
+would still leave the problem of controlling its local Selmer conditions. The next subsection treats
+a partial splitting of the cubic.
+
+
+
+
+Conditional arguments · Working draft                                                                  14
+
+―― Page 15 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                      19 DECEMBER 2026
+
+
+
+1.4 One rational point of order two
+An imaginary quadratic norm can take the place of two linear factors. The next result only uses
+the full ellipse in Theorem A of Achenjang–Woo. We use several rotations at once to ensure the
+signs of the primes, at the cost of a larger logarithmic exponent.
+
+Theorem 1.5. Let E : y 2 = x(x2 + Ax + B), A, B ∈ Z, with δ = A2 − 4B < 0 and B
+nonsquare. Assume rank BSD and the prime theorem just cited. For some constant CE there are
+≫E X 1/2 /(log X)CE signed squarefree d with 0 < |d| ≤ X, both ranks of E (d) equal to two, and
+Sha(E (d) )[2] = 0.
+
+Proof. Choosing an initial twist. Here E[2](Q) is generated by T = (0, 0). The duplication
+formula gives x(P )2 = B for any half of T . A Galois-stable cyclic subgroup of order four would
+make x(P ) rational, since its generators are P, −P . Hence there is no rational cyclic four-isogeny.
+By Klagsbrun, Theorem 1.3, choose a signed squarefree h with m(E (h) ) = 1, where m is the full
+two-Selmer dimension. Indeed the field is Q and two-Selmer parity varies, by two-parity and
+twisting by −p with p prime congruent to −1 modulo 8NE . In particular w(E (h) ) = +1. The
+Kummer class of T generates this Selmer group. On the scaled model its first descent coordinate
+is Bh2 modulo squares, which is nontrivial. This is the usual two-isogeny descent map P 7→ X(P )
+with value Bh2 at T and 1 at the origin of the group. It factors through the full Kummer map.
+                                                                                           √
+Prime conditions. Take θ with θ2 − Aθ + B = 0 in the imaginary quadratic field K = Q( δ) ⊂ C.
+Let ω ∈ (0, π) be the smaller angle between 1 and hθ, and choose an integer k > 2π/ω. Let S
+include the primes dividing 2hBδ and all primes up to 2k + 3. Set
+
+                               L=8                  c = hL2 ,   R = Z[cθ].
+                                        ∏
+                                               p,
+                                        p∈S
+                                        p̸=2
+                                                                                  √
+Choose a unit residue ρ modulo L at which both quadratic characters of K and Q( B) take the
+value −1. Their conductors divide L and they are independent since B > 0 is nonsquare and δ < 0.
+
+
+
+
+Conditional arguments · Working draft                                                            15
+
+―― Page 16 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                         19 DECEMBER 2026
+
+
+
+  Take a = ρ + Lx, b = ρ + Ly and z = a + cbθ. There exist γ1 , . . . , γk ∈ R such that, writing
+
+                                             γi4 z = ai + cbi θ,
+
+the 2k linear polynomials ai , bi have pairwise independent directions, all are ρ modulo L, and
+for every z ̸= 0 there is an index with both ai , bi > 0. In fact choose γi = ui + Lni cθ, with
+ui ≡ 1 mod L and ni ≥ 1. The ratios ui /Lni are dense in R, so the angles of the fourth powers
+are dense modulo 2π. Rotations near equally spaced ones cover the circle by the inverse images
+of the open positive cone of angle ω. The angles can at the same time avoid the finitely many
+pairwise differences 0, ±ω modulo π that would identify two boundary lines. Congruence in the
+ring modulo LR gives the stated residues.
+   Apply Theorem A to all these forms and the single quadratic
+
+                                        N (z) = a2 + Aacb + Bc2 b2 .
+
+At S this norm is ρ2 modulo L. At every p outside S, R/pR is an étale quadratic algebra and
+each γi is nonzero there. Multiplication by its fourth power is either invertible or has image a
+one-dimensional ideal in the split algebra. Neither coordinate axis is such an ideal since 1 and cθ
+are units. Thus no linear coordinate vanishes identically modulo p. The 2k lines and at most two
+further norm-zero directions cannot exhaust the projective line. As in Section 1.2, the large prime
+factors of the singular series are 1 − χK (p)/p + OE (p−2 ), giving convergence to a positive constant.
+   Subtract the counts for norm bounds H 2 and H 2 /2. All the linear values are OE (H). Repeated
+absolute values cost OE (H) lattice points and proper prime powers OE (H 3/2 log H), negligible
+even with the logarithmic weights. We obtain ≫E H 2 /(log H)2k+1 pairs with all linear values
+signed primes and H 2 /2 < N (z) ≤ H 2 prime. For each pair select a positive index as above and
+put
+                          p0 = bi , p1 = ai , p2 = N (z),        d = hp0 p1 p2 .
+The three primes are distinct and outside S. The first two are inert in K and have B nonsquare
+modulo them. The third splits in K, since an inert prime cannot be the norm of an integral element.
+Their product is a square locally at S since it is ρ4 modulo L. In particular w(E (d) ) = w(E (h) ) = +1.
+
+
+
+
+Conditional arguments · Working draft                                                                16
+
+―― Page 17 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                          19 DECEMBER 2026
+
+
+
+Descent at the three new primes. The local Kummer dimensions at p0 , p1 , p2 are 1, 1, 2
+respectively, by the dimensions of local two-torsion. The old dimension-one Selmer group has
+nonzero localization at p0 , by the nonsquare first coordinate of T . The twist comparison of
+Klagsbrun, Proposition 2.8 now gives
+
+                                  m(E (d) ) ≤ 1 + (1 + 1 + 2) − 2 = 3.
+
+For clarity, at these good odd primes the old Kummer image is the unramified subspace. In the
+identification of two-torsion under quadratic twists, the old and new Kummer cocycles of a local
+two-torsion point T ′ differ by the additive character of d/h times T ′ , as is seen by halving T ′ over
+the algebraic closure. On inertia this detects every nonzero T ′ . Thus the new images are transverse
+to the old ones. Their sum over the three places has dimension four. The kernel of localization for
+the new global group is zero, since a class in it belongs to the old group with zero localization.
+The image satisfies one nonzero linear equation by reciprocity against the old generator, using the
+perfect local pairing between the two transverse Kummer images. This proves the bound.
+  Put t = p1 /(cp0 ). We have
+
+                                          p1 N (γi )4 p2
+                       t(t2 + At + B) =                  ,   X = dt = p2 (p1 /L)2 .
+                                             (cp0 )3
+
+The first expression has squareclass d, so the second is the coordinate of a rational point on the
+scaled twist. Its descent coordinate has odd p2 -valuation. The torsion image is generated by T
+with coordinate B modulo squares, since B remains nonsquare after scaling by d2 . The point
+therefore has infinite order. The rank is at most 3 − 1 = 2 and even by rank BSD, proving the
+rank assertion and then the vanishing of Sha[2]. A product occurs at most 6k times by assigning
+the primes and the rotation, since the linear pair recovers x, y. We have |d| ≪E H 4 , giving the
+bound with CE = 2k + 1.
+
+Scope under isogeny. The two-isogenous neighbor has coefficients −2A, δ and quadratic
+discriminant 16B. Ranks and L-functions agree after every twist. Consequently the exact rank
+conclusion also covers B < 0 with δ nonsquare by this neighbor, and B square or δ square by
+the split theorem. We assert the Sha[2] conclusion only on the representative where descent was
+performed. Among curves with rational two-torsion the case B, δ both positive nonsquares is left
+over by this argument. In that case neither norm is imaginary quadratic.
+
+
+
+
+Conditional arguments · Working draft                                                               17
+
+―― Page 18 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                        19 DECEMBER 2026
+
+
+
+1.5 A reduction for every elliptic curve
+Proposition 1.6. Assume rank BSD and the following two cases of Bunyakovsky’s conjecture. An
+irreducible integral polynomial of degree three or four, with positive leading coefficient and no fixed
+prime divisor, takes infinitely many positive prime values. Then every elliptic curve over Q has
+infinitely many signed squarefree twists of exact rational and analytic rank two. When E[2](Q) = 0,
+only the cubic case is needed.
+
+Proof. By Theorem 1.3 and isogeny, we need only treat two cases. If E[2](Q) = 0, write E : y 2 =
+f (x) = x3 + Ax + B with integral coefficients. Pick h squarefree with m(E (h) ) = 0 by Mazur–Rubin,
+Theorem 1.5. If E has exactly one rational point of order two, use f (x) = x(x2 + Ax + B) with
+B and A2 − 4B nonsquare. Pick h with m(E (h) ) = 1 by the same Klagsbrun argument as above,
+which does not need a sign condition on the discriminant. In either case E (h) has rank zero by
+Kummer theory, hence sign +1 by rank BSD.
+   Let M be a multiple of 24, of h and of all primes of bad reduction of the displayed model. Set
+c = hM 2 and u = 1 + M n. Use the following polynomial in n and the associated rational input.
+
+                                 dim E[2](Q)      P (n)        t
+                                      0      u + Ac u + Bc
+                                              3     2      3 u/c
+                                      1      u4 + Acu2 + Bc2 u2 /c
+
+The cubic is irreducible by hypothesis. For the quartic, u2 at a root generates a quadratic field in
+which its norm to Q is Bc2 , a nonsquare. It cannot be a square in that field, giving degree four for
+u. Both polynomials are 1 modulo primes dividing M . At any other prime the degree is less than
+the prime and the leading term is a unit. There is no fixed divisor.
+  For a sufficiently large prime p = P (n) put d = hp. Then f (t) has class d, giving a point on the
+twist. The sign stays positive since p ≡ 1 mod M . All old local conditions are unchanged and the
+one new local image has dimension at most two, so m(E (d) ) ≤ m(E (h) ) + 2. In the quartic case
+the point has X = dt = p(u/M )2 and is independent of torsion by its first coordinate. In the cubic
+case, pass locally at p to the unramified splitting field of f . The value t reduces to exactly one
+root. For the other two roots e, the differences d(t − e) have odd valuation. The point is therefore
+nonzero modulo doubling, whereas all rational torsion has odd order. In both cases the rank is
+positive, at most two and even, as desired.
+
+  The prime-value hypotheses here remain open. This reduction does not use the imaginary
+quadratic prime theorem.
+
+
+
+
+Conditional arguments · Working draft                                                               18
+
+―― Page 19 of 27 ――
+
+ARITHMETIC GEOMETRY        /    RESEARCH NOTE                                        19 DECEMBER 2026
+
+
+
+2 Average rank when all curves are ordered by conductor
+Count each Q-isomorphism class once, using the unique integral short model y 2 = x3 + Ax + B
+with no prime satisfying both p4 | A and p6 | B. Write D = 4A3 + 27B 2 ̸= 0, ∆ = −16D,
+H = max(4|A|3 , 27B 2 ), N for the conductor, q = |∆|/N ∈ N, and r for the rank. Let PX and EX
+refer to the uniform law on N < X.
+
+Theorem 2.1 (Conditional conductor bounds). Assume rank BSD over Q, RH for the elliptic
+L-functions over Q, and the truncated Vojta inequality used by Jeong, Oh and Park. Using the
+counting and Selmer results specified below, one obtains
+
+        lim sup EX r < 0.975,       lim inf PX (r = 0) > 0.0939,    lim inf PX (r ≤ 1) > 0.8125.
+         X→∞                            X→∞                          X→∞
+
+Also lim inf X→∞ PX (r = 1) > 0.1190. For every fixed a > 1, EX ar stays bounded. Moreover
+lim supX→∞ EX 5r ≤ 6.
+
+   The height average below 0.885 of Bhargava and Shankar (arXiv:1312.7859) concerns a different
+ordering. Shankar, Shankar and Wang (arXiv:1904.13063) treated restricted conductor families.
+Here the key issues are the contribution of curves of very large height and the loss of sign-pairing
+symmetries at the conductor cutoff. The argument uses recent preprints as inputs and makes no
+claim to verify them.
+
+Controlling the contribution of large heights
+Write JOP for Jeong, Oh and Park, arXiv:2612.24983, Theorem 1.1, Proposition 3.2 and Lemma 4.2.
+They give #{N < X} ≍ X 5/6 , #{N < X, AB = 0} ≪ϵ X 1/2+ϵ , and
+
+            PX (H > XY, AB ̸= 0) ≤ PX (H/N > Y, AB ̸= 0) ≪ϵ X ϵ Y −1/6            (Y ≥ 1).
+
+We need a version uniform in X even when Y grows very slowly.
+
+Lemma 2.2. For 0 < η < 1/6 and Y ≥ 1, PX (H > XY, AB ̸= 0) ≪η Y −1/6+η .
+
+Proof. Put δ = 1/24. For Y ≥ X δ use the JOP bound with ϵ = δη. For Y < X δ the same estimate
+discards H > X 1+δ or q > X δ , since q ≤ 32H/N . For each remaining value d = q, relax equality
+to the local conditions of JOP Lemma 4.2 with both indices d. These require d | q on primitive
+pairs and impose primitivity at p4 | d. By the proof of that lemma they are congruences modulo
+M = 610 d2 off the excluded zero loci, with density ρ(d, d) satisfying d≥1 d1−η ρ(d, d) < ∞. The
+                                                                      ∑
+
+region XY < H ≤ X 1+δ , 16|D| < dX has area
+
+                           ≪ X 5/6 min(d5/6 , dY −1/6 ) ≤ X 5/6 d1−η Y −1/6+η .
+
+The first bound follows by scaling the finite-area region |D| < 1. For Y > d, one has |A| ≫ (XY )1/3 ,
+and the total length in B for fixed A is O(dX|A|−3/2 ), giving the second bound. For each residue
+class the point count differs from area divided by M 2 by O(1 + X (1+δ)/2 /M ), by the planar lattice
+estimate for bounded-degree semialgebraic regions (equivalently, count boundary squares along the
+finitely many monotone arcs). Summed over the classes and d ≤ X δ the error is O(X 1/2+7δ/2 +X 5δ ),
+smaller than X 5/6−δ/6 . Summing the areas proves the lemma.
+
+
+
+Conditional arguments · Working draft                                                              19
+
+―― Page 20 of 27 ――
+
+ARITHMETIC GEOMETRY        /     RESEARCH NOTE                                       19 DECEMBER 2026
+
+
+
+  Heath-Brown (arXiv:math/0305114, Theorem 2) gives a uniform height-box tail ≪ (3R/2)−R/12
+for analytic rank at least R, assuming elliptic RH. The change of box constants costs a bounded
+factor. Rank BSD identifies the ranks, so for AB ̸= 0, splitting at H = XY gives
+
+                         PX (r ≥ R, AB ̸= 0) ≪ Y 5/6 (3R/2)−R/12 + Y −1/12 .
+
+Take Y = RR/12 for R ≥ 2. On the axes, the RH explicit formula (Heath-Brown, (2.1), with
+prime cutoff
+          √ log X) gives r = O(log X/ log log X) uniformly for N < X. Indeed the first-prime
+sum is O( log X) before division by log log X, by Hasse and Chebyshev, and the prime-square
+contribution after division is bounded. Thus the axes contribute o(1) to every fixed exponential
+moment. This proves boundedness of those moments and uniform integrability of 5r , by the bound
+for 25r .
+
+Passing local averages to the conductor ordering
+Set kp = vp (q) and let µp be Haar measure on integral coefficient pairs restricted to primitive pairs
+at p. In the conductor limit, the local pairs are independent, with laws
+                                                                 ∫
+                               dνp = Zp−1 p5kp /6 dµp ,   Zp =       p5kp /6 dµp .
+
+The sign of ∆ is independent of these pairs, with probabilities proportional to the two areas of
+16|D| < 1 for its two signs. The variable N/X is independent of these data with distribution
+function u5/6 on [0, 1]. For any event C used below, with indicator 1C , we also have
+
+                                    lim sup EX [5r 1C ] ≤ 6 lim PX (C).                            (4)
+                                     X→∞                  X→∞
+
+
+   Here are details justifying the limiting and averaging assertions. First restrict H ≤ Y X and
+q ≤ Q. The discarded probability tends uniformly √  to zero as Y, Q√→ ∞, apart from the negligible
+axes, by the lemma. In fact q > Q implies N < X/ Q or H > X Q/32, by q ≤ 32H/N . The first
+event has limiting mass Q−5/12 . For each fixed q = d ≤ Q, prescribe vp (q) = vp (d) at all p ≤ P for
+P ≥ Q. An erroneous inclusion then has q > P and, in the region 16|D| < dX, has N < X. The
+error tends to zero by the same bound. Local conditions away from the discriminant-zero locus
+are locally constant, hence can be approximated by finite residue classes, with arbitrarily small
+Haar error inside each fixed height box. For local root numbers see also Dokchitser and Dokchitser,
+arXiv:0906.1815, Proposition 3.3. Ordinary lattice counting with primitivity gives the product of
+the local measures and the real area. On removing the height cutoff, the area for 16|D| < duX
+scales by (duX)5/6 . Summation over d therefore gives the stated product law, since the Euler
+product converges by JOP, equation (6). These approximations also permit conditions on q away
+from a fixed prime, including its residue modulo that prime.
+   For the moment bound use Bhargava, Shankar and Wang, arXiv:2604.16978, Theorem 5.1
+and the definition of congruence conditions in Section 3, which includes the real place. In a
+fixed angular sector and finitely many residue classes, their height cutoff over Q is equivalent to
+h = max(|A|3 , B 2 ) ≤ cX for a constant c. The average of | Sel5 | tends to 6 there. For precision,
+partition the bounded real ratios 16|D|/h and H/h into small intervals, also fixing the sign of
+∆. These are homogeneous semialgebraic sectors. At fixed d, the conditions N/X in an interval
+and H ≤ Y X give radial intervals in h/X, using N = 16|D|/d. Approximate them by constant
+endpoints on the sectors, with vanishing area error since the boundary has area zero. Differences
+of nested height boxes give the same Selmer average on each fixed interval. Use 5r ≤ | Sel5 | by
+
+Conditional arguments · Working draft                                                              20
+
+―― Page 21 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                            19 DECEMBER 2026
+
+
+
+Kummer theory on the approximating sets. Errors in the 5r sums within N < X tend to zero
+by uniform integrability. Inside a fixed H ≤ Y X box the same assertion follows from the height
+tail, including for points just outside N < X. Taking the approximation limits proves (4). This
+argument only transfers an upper bound for 5r .
+
+Pairing signs by the quadratic twist of discriminant −3
+Write E ′ = E (−3) , f = v3 (N ) and f ′ = v3 (N ′ ). Away from 3 the twist is unramified, so
+            ′
+N ′ /N = 3f −f . Write w, w3 for the global and local root numbers. Tate’s unramified twist formula
+(Number theoretic background, (3.4.6)), including the monodromy determinant in the Weil–Deligne
+case, gives
+                                     w(E ′ )   w3 (E ′ ) N/3f
+                                                        (     )
+                                             =                  .
+                                     w(E)      w3 (E)      3
+The archimedean root number is unchanged. The unit N/3f modulo 3 is the signed unit
+sgn(∆)∆/3v3 (∆) divided by q/3k3 modulo 3. Thus the ratio is determined by the data just
+treated.
+    If f = 0 or 1, twisting gives f ′ = 2. Indeed the underlying Weil representation is unramified
+before the twist and after twisting has tame inertia acting by a nontrivial scalar, with no invariants.
+For good reduction the twisted local sign is −1 because the two unramified characters have positive
+real determinant, and the two normalized quadratic Gauss factors multiply to (−1/3) = −1 in
+Legendre notation. For multiplicative reduction, replacing B by −B locally at 3 preserves ∆ and
+the local measure and reverses the local sign ratio by the unramified quadratic twist formula, since
+f ′ − f = 1. Thus half the multiplicative sources flip global sign. Half the good sources do as
+well. To see this, Cowan (arXiv:2408.09745, Table 4.3) has two good rows. When v3 (∆) = 0, the
+discriminant unit modulo 3 is uniform by varying A modulo 3. In the other row, A = 27a, B = 27b
+for units a, b with v3 (4a3 + b2 ) = 3. Varying b by 27j for j modulo 3 gives the two possible nonzero
+units equally often after conditioning on this valuation.
+    Put t = 3−1/6 . Grouping the primitive rows of Cowan’s table with weight 35(v3 (∆)−f )/6 gives
+
+                                                   4t12                                     4
+G = 2/3 + 4/3 = 2,        M=            4tn+11 =            Z3 = G(1 + t10 ) + M (1 + t5 ) + (1 + t + t2 ).
+                                 ∑
+                                                        ,
+                                 n≥1
+                                                   1−t                                      9
+
+Here G, M are the unnormalized good and multiplicative masses. The I0∗ , In∗ rows give Gt10 , M t5
+and the remaining types give the last term. Pair each sign-flipping source with f ≤ 1, N < X/32−f ,
+with its twist. The two sides are disjoint and the twist is involutive, so their total limiting fraction
+is κ = (Gt10 + M t5 )/Z3 . This alone gives a mean below one.
+
+
+
+
+Conditional arguments · Working draft                                                                   21
+
+―― Page 22 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                         19 DECEMBER 2026
+
+
+
+Additional pairs and the rank inequalities
+There is a further gain on the disjoint set f, f ′ ≥ 2. Here f = f ′ because both curves have additive
+reduction and the tame twist leaves the Swan conductor unchanged. The fraction of this set is
+ρ = 1 − (G + M )/Z3 − κ because twists of all semistable sources below the corresponding reduced
+cutoffs account for the subtracted κ. At fixed finite-place data changing√        the archimedean sign
+reverses
+      √  the global sign  ratio. The smaller sign  probability is 1/(1 +   3). Indeed the two areas have
+ratio 3, by integrating in B at fixed D and scaling. The integrals at D = 1, −1 are proportional
+to
+                              B(1/3, 1/6) + B(1/3, 1/2)                           B(1/6, 1/2)
+           ∫ 1                                                  ∫ ∞
+                    du                                                  du
+                √          =                             ,           √         =              ,
+             −∞   1−u    3                3                       1    u −1
+                                                                         3             3
+whose ratio follows by the gamma reflection formula. Pair all sign-flipping members of this set
+with their twists. The total paired fraction b satisfies
+                                √
+                b ≥ κ + ρ/(1 + 3) > 0.25056         (0.83268317 < t < 0.83268318).
+
+Equivalently, the paired set is the event N ′ < X and w(E ′ )/w(E) = −1. It and its complement
+therefore meet the approximation requirements of (4).
+  By the functional equation and rank BSD, half the paired ranks are odd. For j ≥ 0 integral, let
+e = j mod 2. The inequalities 5j ≥ 1 + 4e + 12(j − e) and 5j ≥ 20j − 15 give mean bounds 3/4 on
+the paired set and 21/20 on its complement by (4). Also 5j ≥ 1 + 4e + 241j≥2 , so the respective
+upper bounds on the proportion of ranks at least two are 1/8 and 5/24. Consequently the upper
+mean is at most 21/20 − 3b/10, and lower densities of ranks zero and at most one are at least 3b/8
+and 19/24 + b/12. Finally, 5j ≥ 1 + 4e + 1201j≥3 gives an upper bound of 1/40 on the fraction of
+paired ranks at least three. Thus rank one has lower density at least 19b/40 > 0.1190. This proves
+the stated bounds.
+
+A consequence for the minimalist conjecture. A set of rational elliptic curves has density
+zero in height order if and only if it has density zero in conductor order. Indeed N ≤ 32H and both
+counting functions have order X 5/6 , giving one direction. For the other, first restrict to H ≤ Y X
+for fixed Y , then send Y to infinity by the lemma and the estimate on the axes. Consequently a
+proof that rank at least two has height density zero would settle the same question in conductor
+order. The exponential moment bound would then remove its entire contribution to the mean.
+  In particular the missing tasks are to show that rank at least two has density zero and to prove
+parity balance in conductor order. The pairing above controls only part of that second question.
+Global parity balance in a different ordering would not by itself establish the required balance on
+the local and real subsets used in this proof.
+
+
+
+
+Conditional arguments · Working draft                                                                22
+
+―― Page 23 of 27 ――
+
+ARITHMETIC GEOMETRY             /     RESEARCH NOTE                                                      19 DECEMBER 2026
+
+
+
+3 The sharp Euler product on geometric progressions
+Write N for the conductor of E/Q, r for its rational rank, and cr = L(r) (E, 1)/r!. Define ap by
+the Euler polynomial 1 − ap X + 1p∤N pX 2 . Include the nonsingular points of a minimal model at
+bad primes, so
+                                                 √ rγ
+                      ∏ #Ens (Fp )                2 e Eu                     PE (et )
+             PE (x) =              ,      CE =           ,    DE (t) = t log          ,
+                      p≤x
+                              p                     cr                        CE t r
+
+where γEu is Euler’s constant. For good primes alone divide CE by p|N (1 − ap /p). Assume
+                                                                                            ∏
+
+the rank identity and the Riemann hypothesis for L(E, s) from the December release. Sheth
+(arXiv:2312.05236, Theorems A and B) obtains the product asymptotic off a set of finite logarithmic
+measure. That conclusion alone allows every point of a prescribed geometric sequence to be
+exceptional.
+
+Theorem 3.1. Outside a single set of bases b > 1 of Hausdorff dimension zero, the following hold
+for every E/Q.
+                                                          (log
+                                              (         (          ))
+                                                               n)2
+                      PE (bn ) = CE (n log b)r 1 + OE,b               .
+                                                             n
+The empirical laws of DE (n log b) for 1 ≤ n ≤ H converge weakly and in every positive absolute
+moment as H → ∞. They have the same limit as DE (t) with t uniform on [1, H]. The limit is
+symmetric and unbounded in both directions, with variance 2 γ>0 m2γ /γ 2 , where 1 + iγ ranges
+                                                              ∑
+
+over the distinct upper-half-plane zeros and mγ denotes multiplicity.
+
+The spectral expansion. Until the Haar argument below, all sums over zeros count multiplicity.
+Use R = 2k , k ≥ 1, and a fixed real even smooth function χ supported on [−2, 2] and equal to one
+on [−1, 1]. Put
+
+                                                                ) eiγt
+                    Sk (t) =                                                     F = S0 +
+                                    ∑(                                                       ∑
+                                           χ(γ/(2R)) − χ(γ/R)            ,                        Sk ,
+                                    γ̸=0
+                                                                   iγ                       k≥1
+
+where S0 uses the multiplier χ(γ/2). On R ≤ |γ| ≤ 4R there are OE (k) ordinates per unit interval
+(Sheth, Theorem 3.1). Consequently ∥Sk ∥∞ ≪E k and on every unit interval I,
+                    ∫
+                              |Sk |2 + R−2 |Sk′ |2 dt ≪E k 2 /R,                 sup |Sk |2 ≪E k 2 .                 (P1)
+                          (                      )                           ∑
+                      I                                                      J⊂I J
+
+The sum partitions I into R equal cells. For the integral majorize 1I by a fixed translated
+smooth compactly supported function. Each frequency pair contributes O(R−2 (1 + |γ − λ|)−2 ),
+giving the bound ∫by the unit count. The second estimate follows on each cell from supJ |f |2 ≤
+2R J |f |2 + 2R−1 J |f ′ |2 . Thus F exists in local L2 with a uniform bound on unit intervals.
+   ∫
+
+  We claim at every t ≥ 2 that
+                                      DE (t) = F (t) + OE (1/t).                                (P2)
+Here is a derivation fixing the convention at jumps. If ξ ranges over reciprocal roots of the
+                                          √
+Euler polynomial at p, let bp,j = ξ (ξ/ p)j , so |bp,j | ≤ 2. Set B(t) = − j log p≤t bp,j /(jpj/2 ).
+                                   ∑                                      ∑
+
+The Laplace transform of tB ′ (t) is L′ /L(E, 1 + s) for ℜs > 1/2. Hadamard factorization and
+the functional equation give the logarithmic derivative of the completed function at 1 + s as
+
+Conditional arguments · Working draft                                                                                 23
+
+―― Page 24 of 27 ――
+
+ARITHMETIC GEOMETRY        /     RESEARCH NOTE                                          19 DECEMBER 2026
+
+
+
+r/s+ γ>0 2s/(s2 +γ 2 ). Subtract the completion terms using Γ′ /Γ(1+s) = −γEu +            j≥1 s/[j(j +s)].
+     ∑                                                                                  ∑
+
+Inverting on t > 0 gives
+                                tB ′ (t) = r + F ′ (t) + (et − 1)−1 .
+This identity is distributional. On the inversion line the paired series can be integrated against
+rapidly decreasing transforms of smooth tests supported in (0, ∞), by the unit zero count and the
+quadratic decay of the terms for indices exceeding 2|s|. Constant transforms contribute only at
+zero.
+  It follows that F has a piecewise smooth representative on t > 0. The partial sums defining F
+convolve it with an even Schwartz approximate identity, hence converge everywhere there to the
+midpoint value at jumps. The uniform local L2 bound controls the tails of the convolution. Since
+F has bounded primitive −2 γ>0 cos(γt)/γ 2 , integrating the identity gives
+                              ∑
+
+
+                                 B(t) = r log t + C0 + F (t)/t + OE (t−2 ).
+
+Indeed the remaining integral
+                            ∫∞
+                                 of F (v)/v 2 from t to infinity is OE (t−2 ), and a prime-power jump is
+O(e −t/2 ). The equality s 0 B(t)e−st dt = − log L(E, 1 + s)∫ extends from s > 1/2 to s > 0 by the
+expansion and zero-freeness. In particular cr > 0. Since s 0∞ e−st log t dt = −γEu − log s and the
+bounded primitive controls the oscillatory term, taking s ↓ 0 gives C0 = rγEu − log cr .
+  The extra square terms in log PE (et ) − B(t) are 12 et/2 <p≤et (1 − (a2p /p − 1))/p for large t. They
+                                                         ∑
+
+give 12 log 2 + OE (t−2 ) by partial summation, the prime number theorem and the estimate
+
+                              (a2p /p) log p = y + OE y exp(−cE log y) ,      cE > 0.
+                      ∑                             (          √       )
+
+                   p≤y, p∤N
+
+Indeed apply Kaneko–Thorner (arXiv:2203.09515, Theorem 2.5) to the unitary modular repre-
+sentation πE and its contragredient. Their Rankin–Selberg function has a simple pole at one
+and coefficient a2p /p at good primes. Any exceptional real zero is fixed below one, and the prime
+                                         √
+powers of exponent at least two cost OE ( y log2 y) by temperedness. Higher powers in the product
+contribute O(e−t/6 ) by splitting at p = et/3 and summing geometrically. This proves (P2).
+
+Sampling the high frequencies. Fix 0 < a < d < ∞ and α = log b ∈ [a, d]. In the next
+lemma polynomially many means O(k C ), with constants allowed to depend on E, a, d and the fixed
+positive integer M .
+
+Lemma 3.2. For each sufficiently large k, except on polynomially many intervals of length at
+most k C /R in α, one has
+                                          H
+                                       1 ∑
+                               sup           |Sk (nα)|2 ≤ k −M .                        (P3)
+                            H∈N, H≥1 H n=1
+
+
+Proof. Let B∗ = 3M + 15 and δ = k −2M −10 . For n ≤ k B∗ , (P1) covers |Sk (nα)| > k −M/2 by
+O((n + 1)k M +2 ) intervals of length 1/(nR). Take their union.
+   For H > k B∗ , let ν put mass |cγ cλ | at u = (γ − λ)/(2π) for each pair of coefficients of Sk . It has
+support in |u| ≪ R, mass ≪ k 2 , and mass ≪ k 2 /R per unit interval by the zero count. Writing ∥ · ∥
+for distance to the nearest integer, the geometric sum bounds the average by ν(Aα ) + O(k 2 /(Hδ)),
+where Aα = {u : ∥αu∥ ≤ δ}. Thus failure requires ν(Aα ) ≥ k −M /2.
+
+
+
+Conditional arguments · Working draft                                                                  24
+
+―― Page 25 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                       19 DECEMBER 2026
+
+
+
+  Choose a maximal collection of these sets with pairwise intersection mass less than k −2M −4 . For
+a subcollection of size J, Cauchy–Schwarz applied to the sum of its indicators gives
+
+                                   (Jk −M /2)2 ≪ k 2 (Jk 2 + J 2 k −2M −4 ).
+
+This bounds J by a polynomial, so greedy selection terminates. Every remaining bad β overlaps a
+representative α in mass at least k −2M −4 . Each u in this overlap yields an integer m nearest to αu,
+with |m| ≪ R and ∥mβ/α∥ ≪ δ. Each m accounts for mass ≪ k 2 /R. Hence at least ≫ R/k 2M +6
+such integers exist.
+  Write z = β/α. Two of these integers differ by some 1 ≤ q ≪ k 2M +6 , so ∆ = ∥qz∥ ≪ δ. If ∆ > 0,
+group the integers by residue modulo q. In each class the phases advance by ±∆ modulo one, giving
+at most O((1 + R∆/q)(1 + δ/∆)) hits. Summing over classes bounds the total by O(q + Rδ + qδ/∆).
+The lower bound therefore forces ∆ ≪ k C /R, also true if ∆ = 0. Thus β lies within O(k C /R) of a
+rational multiple of α with polynomially bounded numerator and denominator. This proves the
+covering claim.
+
+Proof of the theorem. The covers in (P3) have summable s-cost (sum of lengths to power s) over
+k for every s > 0. Outside a dimension-zero set, (P3) therefore holds eventually for each M .
+Interpolating with ∥Sk ∥∞ ≪E k gives tails summable in every empirical Lp norm, 1 ≤ p < ∞,
+uniformly in H. Indeed for p ≥ 2 the norm to power p is OE,p (k p−2−M ) and we can take M > 2p.
+For p < 2 use the L2 bound. The continuous averages satisfy the same assertion by (P1).
+   For a pointwise rate, take A > 0 and k ≥ A log2 n. By (P1), the set |Sk (nα)| > k −2 is covered
+by O((n + 1)k 6 ) intervals of length 1/(n2k ). For fixed s > 0 the s-cost summed over these k and
+n ≥ 2 is finite if As + s > 2. Off the corresponding limsup, these high blocks have bounded total
+and the low blocks total OE ((1 + A log n)2 ). The set where the asserted rate fails thus has zero
+s-measure for every s > 0. Apply (P2) and exponentiate.
+   Let K be the closure in the product of circles of z(t) = (eiγt )γ>0 , indexing distinct ordinates.
+Continuous time equidistributes for Haar probability on K. So does z(nα), apart from the countably
+many α with αω ∈ 2πZ for some nonzero finite integral combination ω of ordinates. Both claims
+follow by averaging characters. Hence finite block sums have matching limiting laws. In particular
+the continuous Lp estimates pass block by block to Haar probability, giving convergence of the
+series in Haar Lp . The summable tails just proved and (P2) give the claimed convergence by
+testing bounded Lipschitz functions and then using higher moments for uniform integrability. This
+is the almost periodic method of Akbary–Ng–Shahabi (arXiv:1306.1657) with (P3) for discrete
+samples.
+   The limiting variable is 2 γ>0 mγ ℑzγ /γ in Haar Lp , using the smooth blocks. Inversion gives
+                              ∑
+
+symmetry and orthogonality gives the variance. If this variable were essentially bounded, averaging
+its translates by z(t) against the nonnegative probability kernel on R with Fourier transform
+(1 − |u|/Y )+ (angular frequency) would truncate the series to a uniformly bounded continuous
+trigonometric polynomial on K. This follows first almost everywhere by Haar invariance, then
+everywhere by full support. At z(1/Y ) the polynomial equals
+
+                                                           sin(γ/Y )
+                               2           mγ (1 − γ/Y )             ≫E log Y
+                                    ∑
+
+                                   0<γ<Y
+                                                               γ
+
+by counting zeros up to Y /2, a contradiction. Finally take countable unions over curves and
+compact intervals exhausting α > 0. Exponentiation preserves dimension zero on each such
+interval.
+
+Conditional arguments · Working draft                                                             25
+
+―― Page 26 of 27 ――
+
+ARITHMETIC GEOMETRY          /   RESEARCH NOTE                                       19 DECEMBER 2026
+
+
+
+   The theorem leaves open the original asymptotic through all real cutoffs. Even a specific base
+such as 2 could lie in the exceptional set. In (P2) the missing estimate is F (t) = o(t) at every large
+t.
+
+A median of three sharp cutoffs. The same estimates give an asymptotic valid at every real
+x if we allow three nearby evaluations. No rank estimate is needed to select the median.
+
+Theorem 3.3 (Three cutoffs). For all α ∈ [1, 2] outside a set of Hausdorff dimension zero,
+simultaneously for every E/Q and integer D ≥ 0, put t = log x and yj = t + jαt−D for j = 0, 1, 2.
+Then
+                                                      (log t)2
+                                        (          (           ))
+                 median PE (e ) = CE t 1 + OE,α,D
+                             yj       r
+                                                                     (x → ∞).
+                 j=0,1,2                                 t
+In fact at least two evaluations satisfy this estimate individually.
+
+Proof. Fix A > 0 and a large integer m. For v ∈ [m, m + 5] average log(PE (ew )/(CE wr )) over
+v ≤ w ≤ v + h, h = e−2m . Its difference from the value at v is OE (e−m/2 ), since the interval in
+ew has length less than one and each prime contributes O(e−m/2 ) by Hasse’s bound. Apply (P2)
+inside the average. For the highest blocks, Cauchy–Schwarz and (P1) give
+
+                     1                |Sk (w)|       h−1/2 ∑
+                         ∫ v+h ∑
+                                               dw ≪E           k2−k/2 = o(1/m).
+                     h   v       k>8m
+                                         w            m   k>8m
+
+The blocks k < A log2 m give OE,A ((log m)2 /m). For each remaining k, (P1) covers |Sk (w)| > k −2
+in [m, m + 6] by OE (k 6 ) intervals of length 2−k . Enlarge each to the left by h. Thus except on
+OE (m7 ) intervals of length O(m−A ) in v, the remaining blocks give O(1/m), proving the required
+estimate with main term CE v r there.
+  For t ∈ [m, m + 1] all three yj lie in the range just treated. If two of them, yj , yℓ with j < ℓ, lie
+in exceptional intervals, use
+
+                                         ℓyj − jyℓ          (yℓ − yj )tD
+                                    t=             ,   α=                .
+                                           ℓ−j                  ℓ−j
+
+Each pair of intervals restricts α to an interval of length OD (mD−A ). There are OE (m14 ) such
+pairs. For any s > 0, choosing A > D + 15/s gives a summable s-cost over m. Outside this limsup
+at most one evaluation can fail for any sufficiently large real t, and yjr /tr = 1 + OE (1/t). As before,
+failure of the claimed big-O estimate has zero s-measure for every s > 0. Countable unions over E
+and D finish the proof.
+
+  At a given x, the exceptional member of the triple could be the original cutoff itself. That is the
+remaining obstacle.
+
+
+
+
+Conditional arguments · Working draft                                                                26
+
+―― Page 27 of 27 ――
+
+ARITHMETIC GEOMETRY        /   RESEARCH NOTE                                         19 DECEMBER 2026
+
+
+
+Removing the choice of a generic parameter
+Two consequences make the scope of the exceptional sets more precise.
+
+Corollary 3.4. Fix any integer D ≥ 0. At any sufficiently large t = log x put m = ⌊t⌋ and take
+m8 equally spaced y’s in [t, t + t−D ]. All but OE,D (m7 ) of the individual sharp products PE (ey )
+equal CE tr (1 + OE,D ((log t)2 /t)). Their median satisfies the same estimate for every large x.
+
+Proof. The bad intervals in the preceding proof have length O(m−A ) for any fixed A, with the
+implied error constant allowed to depend on A. Take A > D + 8. Each interval hits at most one
+sample point.
+
+Corollary 3.5. One can construct a computable real α ∈ [1, 2] for which the pointwise geometric
+estimate with b = eα and the three-cutoff estimate both hold for every E/Q and every integer
+D ≥ 0.
+
+Proof. The only complication is that a set of Hausdorff dimension zero can contain all computable
+reals. We give a direct construction. Enumerate triples (E, D, J) with J a positive integer, starting
+at index i = 1. For this triple and each m ≥ 2i+3 use a mesh of rational intervals of width m−L on
+[m, m + 5], where L = D + 26. Mark a cell if some v in it has
+
+                            |log PE (ev ) − log CE − r log v| > J(log m)2 /m.
+
+Use a conservative computable test which marks every such cell and only cells attaining more than
+half the threshold. Indeed the primes can be listed through em+5 and the log product is constant
+between successive log primes. On each piece test the endpoint limits, including both sides of a
+jump when they occur in the cell. All log primes differ from the rational mesh endpoints, so these
+comparisons of positions terminate. Approximate the maxima divided by the threshold to within
+1/8 and mark if the result exceeds 3/4. Rank BSD makes r computable by searching in parallel for
+independent points and certified nonzero Taylor coefficients until the bounds meet. The modular
+Mellin integral with its exponentially convergent tails computes cr and hence log CE .
+   If more than m8 cells are marked, make no deletion for this triple and m. Otherwise, delete
+open rational intervals covering the parameters for which nα belongs to a marked cell for some
+1 ≤ n ≤ m + 5, or two of the three yj for some t ∈ [m, m + 1] both belong to marked cells. The first
+covers have total length O(m9−L ). The inverse formulas for t, α in the preceding proof, evaluated
+by rational interval arithmetic, give the second covers with total length OD (m16+D−L ). One can
+enlarge all intervals slightly to include their endpoints. Skip the deletion if the total length exceeds
+m−3 .
+   For each E, D choose J sufficiently large for the preceding bad-interval estimate with A = L + 1
+to apply at half the threshold. Then at most OE,D (m7 ) cells are marked, and neither cap applies
+eventually. Consequently a point left over satisfies both estimates. The sum of all deletion budgets
+is less than 1/2, with a computable tail. Residual length inside any rational interval is computable
+by finite unions and the tail budget. Repeatedly bisect [1, 2], choosing a closed half certified to
+have positive residual length by successive approximations. The nested intervals determine a
+computable point outside all open deletions.
+
+
+
+
+Conditional arguments · Working draft                                                                27

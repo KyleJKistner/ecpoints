@@ -1,0 +1,202 @@
+Cubic_Rank.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 4 ――
+
+RESEARCH SUMMARY                     /   CUBIC FIELDS                                  20 DECEMBER 2026
+
+
+How often does a ﬁxed elliptic curve gain two ranks in a
+cubic ﬁeld?
+A sharp parity calculation, an exact rank bound under GRH and a height obstruction
+
+   Fix an arbitrary elliptic curve E/Q. Give equal weight to every isomorphism class of cubic
+ﬁelds F of absolute discriminant at most X. Write
+
+                     g(F ) = rank E(F ) − rank E(Q),             TE (X) = PX (g(F ) ≥ 2).
+
+The question whether TE (X) → 0 remains open. We want to know how often the enlarged
+ﬁeld supplies two genuinely independent directions, after removing all points already present over
+Q. The following three results from this investigation address diﬀerent parts of that question.
+
+A sharp unconditional range. The chance of an odd increase in the corank of the three-
+primary Selmer group tends to a number hE determined by ﬁnitely many local computations. We
+obtain
+                                     6/13 ≤ hE ≤ 3/4.
+Explicit curves attain both ends. The same law holds for the parity of the relative analytic order.
+For the parity of the actual rank increase, we need rank parity. Even knowing the parity leaves
+open how often one sees three in place of one or two in place of zero.
+
+Exactly one new independent point under a twist GRH. Our proposed bound for every
+ﬁxed curve is
+                    lim inf PX (g(F ) = 1) ≥ 33/416 = 7.9326 . . . %.
+                                 X
+
+This uses the generalized Riemann hypothesis speciﬁed on page 2. It needs no assumption identify-
+ing ranks with orders of vanishing in general. In particular it bounds lim supX TE (X) by 383/416,
+still far above zero.
+
+Which pairs remain possible. Without conjectures, the fraction of ﬁelds admitting two new
+independent points whose projected height determinant is at most (log X)2 /108 tends to zero.
+Removing this size restriction is essential.
+
+
+
+
+Research drafts for veriﬁcation. No claim of priority, external peer review or Lean certiﬁcation. The source archive
+contains the detailed arguments, ﬁve ﬁnite calculations and their outputs.
+
+―― Page 2 of 4 ――
+
+ARITHMETIC GEOMETRY          /       SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+1 Two diﬀerent ways of counting
+For a number ﬁeld J write s(J) = corankZ3 Sel3∞ (E/J) and d(F ) = s(F ) − s(Q). Let ρF be
+the representation on the sum-zero subspace of the three embeddings, and ran (F ) the central
+vanishing order of L(E ⊗ ρF , s). Let ME be the product of the mean local root number ratios at
+the bad primes. Then
+
+                                        hE = lim PX (d(F ) odd) = lim PX (ran (F ) odd) = 21 + 14 ME ,
+                                                X                     X
+    lim PX (Disc F < 0, ran (F ) odd) = 83 (1 + ME ).
+     X
+
+The ﬁrst identity uses Dokchitser–Dokchitser, Theorem 1.11, on the normal closure. Both use
+the limiting local masses of cubic ﬁelds. The sharp lower bound ME ≥ −2/13 uses cancellation
+between ramiﬁed quadratic extensions in the local cubic algebra calculation. The delicate case is
+at two. The appendix lists the possible rows of the local sign table, and a script checks the 8,688
+relevant residue cases.
+
+          Curve                                ME        hE      Lower bound on P(g = 1) under G
+          y + 182xy + 27 · 91 y = x
+           2                     2        3
+                                               −2/13     6/13                33/416
+          y 2 − y = x3 − x2                   −10/133   64/133              369/4256
+          y 2 + xy = x3 − 86x + 227              1        3/4                 3/16
+
+The last column is a lower limit. Sharpness is asserted for the parity range alone.
+
+Hypothesis G. Assume GRH for the twists of E by the trivial character, quadratic and order-
+three Dirichlet characters, and standard representations of all S3 extensions of Q. We retain this
+hypothesis explicitly. A recent proposed input by W. Chen, Theorem 12.1, has not been veriﬁed
+here.
+
+Why the last column follows. Adapting the Shintani duality argument of V. Ahlquist to
+elliptic coeﬃcients, the analytic draft gives mean relative order at most 5/2 in upper limit under
+G, even with ﬁnitely many prescribed local conditions. Within negative-discriminant ﬁelds of
+odd relative order, this forces at least one quarter in lower proportion to have order exactly one.
+In this signature the quadratic resolvent is imaginary. The general Gross–Zagier formula and
+descent give an actual rank gain of exactly one for a simple zero. This yields 3(1 + ME )/32. See
+Cubic_Signs.pdf, Local_Signs.pdf and Cubic_Analytic.pdf for the proofs and references.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                  2
+
+―― Page 3 of 4 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                         20 DECEMBER 2026
+
+
+
+2 An unconditional restriction on the missing ﬁelds
+Put P ⊥ = P − 13 TrF/Q P in E(F ) ⊗ Q. This is orthogonal projection away from the rational
+                                                      b ) = 1 h(x(P )) + OE (1). Write
+points for the Néron–Tate pairing, normalized so that h(P   2
+                                                                        (                      )
+                                                                             b ⊥)
+                                                                             h(P     ⟨P ⊥ , Q⊥ ⟩
+                     b
+         µ(F ) = min h(P ),   ⊥
+                                          D2 (F ) =        min          det                      .
+                   P ⊥ ̸=0                          P ⊥ ,Q⊥ independent
+                                                                              ⊥   ⊥
+                                                                            ⟨P , Q ⟩  b ⊥)
+                                                                                      h(Q
+
+The points range over E(F ), and empty minima are inﬁnite. Multiplication by three puts all
+projections in the Mordell–Weil lattice. The determinants are squared lengths in its scaled exterior
+square, so a ﬁnite minimum exists whenever g(F ) ≥ 2.
+
+The count. In Cubic_Heights.pdf we obtain
+
+                                  PX (9µ(F ) ≤ log X) ≪E (log X)−1/8+o(1) .
+
+After rational translation, a cubic point and its conjugates are the intersection of a rational line
+                                                                 b ⊥ ) + OE (1). At the threshold
+with one of ﬁnitely many plane models of E. The line height is 3h(P
+above there are of order X candidate lines. Counting them alone loses the saving. Instead one
+compares how often the intersections have a root modulo each small prime with how often an
+ordinary cubic ﬁeld has a degree-one prime there. The small discrepancies accumulate over primes,
+so a typical ﬁeld and a typical line give diﬀerent statistics.
+
+What remains, exactly. Reduction of a two-dimensional lattice gives D2 (F ) ≥ 3µ(F )2 /4. Put
+BX = (log X)2 /108. We therefore have
+
+                    0 ≤ TE (X) − PX (BX < D2 (F ) < ∞) ≪E (log X)−1/8+o(1) .
+
+This includes nearly dependent pairs even when the individual heights are large. There is no
+general upper bound of size BX on the minimum determinant.
+
+A separate restriction without any height cutoﬀ. For each ﬁxed degree-three map C → P1
+over Q from a curve of genus at least two, the abc conjecture over Q gives OC,π,ϵ (X 1/2+ϵ ) ﬁelds
+arising as rational specializations. This includes maps with two independent morphisms C → E
+over Q. Section 2 of Cubic_Pencils.pdf also gives an unconditional test using simple branch
+values. Dependence on the map prevents a count over all possible constructions.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                               3
+
+―― Page 4 of 4 ――
+
+ARITHMETIC GEOMETRY          /       SELMER GROUPS                               20 DECEMBER 2026
+
+
+
+3 How far these results take the distribution problem
+Write qX = PX (g(F ) odd). Reducing g(F ) modulo two moves exactly the mass at gains 2, 3, . . .
+into {0, 1}. Thus the total variation distance between the rank-gain distribution and the Bernoulli
+law with parameter qX equals TE (X). More explicitly,
+                                 (                   )
+                           TV LX (g), Bernoulli(hE ) − TE (X) ≤ |qX − hE |.
+
+Under rank parity the right side tends to zero. The unconditional parity calculation supplies the
+predicted Bernoulli parameter. It does not imply that rank gain obeys that law. For example,
+an odd analytic order with mean 5/2 could put one quarter of its mass at one and all the rest at
+three.
+
+A suﬃcient Selmer estimate. Fix a suﬃciently large prime p as in Cubic_Lifts.pdf. In the
+relative p-Selmer group consider the subspace of classes lifting from the relative pa -Selmer group.
+Write da (F ) for its dimension. All independent new points contribute in this space, after using
+the free lattice modulo p and allowing the density-zero exclusions of that draft. Consequently it
+would suﬃce to prove
+                                  lim lim sup PX (da (F ) ≥ 2) = 0.
+                                        a→∞ X→∞
+
+The accompanying note detects this event by splitting in ﬁnite extensions. The ability to decide
+a single ﬁeld in the limit under ﬁniteness of the relevant Tate–Shafarevich group gives no uniform
+estimate as X grows.
+
+Additional algebraic bounds. If E[3] is irreducible, Varying_Resolvents.pdf uses si-
+multaneous changes of two Selmer groups, with varying quadratic resolvents, to give ≫E,ϵ
+√
+  X(log X)γE −ϵ totally real S3 cubic ﬁelds preserving every point, and separately as many
+complex ﬁelds with g ≤ 1. Here γE > 0 and for full image γE = 0.110864 . . .. This lower count
+is sublinear. The companion Balanced_Cubics.pdf obtains positive lower proportions for a
+restricted three-isogeny class, without a starting rank bound.
+
+Veriﬁcation status. These arguments have had internal checks of individual steps. They still
+require specialist review, particularly the prime sum in Sections 3–6 of Cubic_Analytic.pdf and
+the uniform exceptional-ﬁeld argument in Varying_Resolvents.pdf. Finite checks verify only
+the indicated calculations. The source archive records the scope of each ﬁle. The all-degree rank
+distribution also remains open.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           4

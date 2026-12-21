@@ -1,0 +1,465 @@
+All_Degrees.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 9 ――
+
+
+RESEARCH DRAFT               /    POINTS OVER NUMBER FIELDS                          20 DECEMBER 2026
+
+
+Elliptic curves with stable ﬁelds in every degree
+Arbitrary base rank and a density-one set of curves
+
+    Fix a number ﬁeld k. A ﬁeld F/k is stable for E/k if E(F ) = E(k), including torsion and
+divisibility. For n ≥ 2 let Tn (X) be the set of k-isomorphism classes of ﬁelds F/k of degree n with
+absolute discriminant DF ≤ X admitting a tower
+
+               k = K0 ⊂ K1 ⊂ · · · ⊂ Kr = F,            Ki /Ki−1 cyclic of prime degree pi .
+
+All orders of the prime factors are included. Count the ﬁnal ﬁeld once, regardless of how many
+towers it admits. Write Tnst (X) for the stable members.
+
+Theorem A (Proposed). For the ﬁxed k, a density-one set of elliptic curves E/Q, ordered by
+naive height, has the following property simultaneously for every n ≥ 2. Write p for the least
+prime factor of n and a = (p − 1)/[k(µp ) : k]. Then
+                  {
+                    X,                                    p = 2,
+    #Tnst (X) ≫       1/(p−1)         a(1−p/(p 2 −1))−1                #Tn (X) ≪ X 1/(p−1) (log X)a−1 .
+                    X         (log X)                   , p > 2,
+
+For k ̸= Q this also holds for a density-one set of models over k in the coeﬃcient ordering of
+Section 2. Constants may depend on E, k, n. The lower bounds hold even when every real place
+splits and the normal closure has the full iterated wreath product of cyclic groups, disjoint over k
+from any prescribed ﬁnite extension. In that case the constants may also depend on the prescribed
+extension.
+
+    For k = Q, a = 1. The stable fraction in even degree is bounded below by a positive constant.
+In odd degree we get ≫ (log X)−p/(p −1) . These are statements for ﬁxed n as X tends to inﬁnity.
+                                     2
+
+
+In particular they produce inﬁnitely many stable ﬁelds of every degree. The tower condition
+restricts the denominator, especially in prime degree, where it selects cyclic ﬁelds.
+
+Two examples over Q. In degree ten we get ≫ X stable ﬁelds with nonabelian normal closure
+of order 160. In degree six we get ≫ X with closure of order 24. A separate recent counting
+preprint would make the latter a positive fraction of all sextics.
+
+
+
+
+AI-assisted argument for specialist review. The odd-prime input is the companion research draft OddStep.pdf. No
+priority or formal certiﬁcation claim is made. The argument requires neither BSD nor ﬁniteness of Sha.
+
+
+―― Page 2 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+1 Hypotheses, quantiﬁers and consequences
+Corollary B. For k = Q and curves as in Theorem A, a positive lower proportion of all quartic
+ﬁelds are stable. Assuming the sextic counting result of Bhargava–Lemke Oliver [BL, Corollary
+51], a positive lower proportion of all sextic ﬁelds are stable.
+
+Proof. The stable numerator is ≫ X in both cases. The total number of quartic ﬁelds is O(X)
+by [B]. For sextic ﬁelds we use just the upper bound O(X) from [BL]. The lower counts are
+independent of [BL]. In degree six the constructed ﬁelds contain a cyclic cubic subﬁeld, and their
+normal closures have order 23 · 3 = 24.
+
+Precise curve conditions. For the actual construction, E may be any elliptic curve over k.
+For the list w = (p1 , . . . , pr ) of steps we require
+ (i) ρE,ℓ (Gk ) ⊇ SL2 (Fℓ ) for every prime ℓ occurring in w, where Gk is the absolute Galois group
+     and ρE,ℓ acts on E[ℓ],
+(ii) if two occurs, j(E) is nonintegral at some ﬁnite place.
+In particular the image at two, when required, is S3 . The construction uses no hypothesis on E(k)
+or the initial Selmer groups. Section 2 checks the density-one assertion for rational curves after
+base change to the ﬁxed k.
+
+Order of the steps. The existence result holds for every ordering w, including repetitions. To
+obtain the quantitative lower bound in Theorem A choose pr = p. For a diﬀerent last prime q the
+construction gives the corresponding lower bound with q in the place of p and with [Kr−1 (µq ) :
+Kr−1 ] in the cyclotomic factor. A ﬁxed successful preﬁx suﬃces for the lower bound. The
+denominator allows every preﬁx to vary.
+
+                                 ∏
+Galois groups.        Put di =       j≤i pj and d0 = 1. Start with G0 = 1 and set
+
+                                             Gi = Cpdii−1 ⋊ Gi−1
+
+in its action on di−1 blocks of size pi , with Gi−1 permuting the blocks. For r ≥ 2 this group
+at the ﬁnal step is nonabelian. We obtain E(J) = E(k) for every J inside the ﬁnal F . We do
+not deduce stability over the full normal closure. Nor does the theorem concern every prescribed
+ﬁnite extension or arbitrary primitive ﬁelds of ﬁxed degree.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           2
+
+
+―― Page 3 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+2 Why the curve conditions hold in density one
+Use the unique short integral model y 2 = x3 + Ax + B with no prime simultaneously satisfying
+q 4 | A and q 6 | B. Order by
+                                  H(E) = max(|A|3 , |B|2 ).
+Duke [D] proves that a density-one set of these curves has surjective mod-ℓ image over Q for all
+primes ℓ simultaneously. See also [J, (2)]. This suﬃces for curves originally over Q.
+
+Two primes of simple multiplicative reduction. Let k nor be the normal closure of k/Q.
+We may additionally insist on at least two primes q > 3 unramiﬁed in k nor with
+
+                                     q ∤ A,   ordq (4A3 + 27B 2 ) = 1.
+
+Indeed modulo q the singular locus in the coeﬃcient plane with A ̸= 0 is parametrized by A = −3t2 ,
+B = 2t3 , t ∈ F× q . The ratio B/A recovers t, and the gradient is nonzero at each of these points.
+Exactly q out of q 2 lifts per point are still zero modulo q 2 . Thus among all integral pairs in the
+height box the limiting probability of this event at q is (q − 1)2 /q 3 . Events at any ﬁnite list of
+primes are independent by the Chinese remainder theorem. Divide the admissible primes into
+two disjoint sets each having divergent reciprocal sum. The probability of missing every prime in
+a ﬁnite subset of either set tends to zero as that subset exhausts the set.
+    The resulting exceptional set has density zero already among all pairs. The normalized pairs
+with nonzero discriminant have positive density there, by the ordinary sieve with local factors
+1 − q −10 , or the height count [J, (3)]. This proves the assertion for the normalized curves. The
+condition at q makes the model minimal with c4 a unit and discriminant valuation one, hence of
+type I1 .
+
+Base change. Fix any prime ℓ, choosing one of these two q diﬀerent from ℓ. Inertia at q contains
+a transvection on E[ℓ]. Indeed over an unramiﬁed extension giving split multiplicative reduction,
+the Tate parameter has valuation one. The ℓth roots of unity are unramiﬁed, whereas an ℓth root
+of this parameter generates a totally ramiﬁed extension after adjoining them. The inertia action
+is therefore nontrivial unipotent, including when ℓ = 2.
+    Inertia belongs to Gknor , whose mod-ℓ image is normal in the full GL2 (Fℓ ) by surjectivity over
+Q. Conjugates of the transvection generate SL2 (Fℓ ), as they include upper and lower elementary
+matrices. The image over k contains this subgroup. Multiplicative reduction persists over k. Both
+primes were chosen before varying ℓ, so the conclusion holds simultaneously at every prime.
+
+Curves deﬁned directly over k ̸= Q. Take all pairs (A, B) ∈ Ok2 of nonzero discriminant in
+expanding balls for any ﬁxed norm on Ok2 ⊗Z R. This ordering counts models. By D. Zywina,
+Elliptic curves with maximal Galois action on their torsion points, Theorem 1.2, the adelic image
+              b for a density-one set of pairs, giving every required residual image. The preceding
+contains SL2 (Z)
+congruence argument applies to prime ideals of k away from six with q replaced by residue
+cardinality, using lattice equidistribution in ﬁxed residue classes and divergence of the sum of
+reciprocal prime ideal norms. Thus almost every pair also gives nonintegral j at some place. This
+proves the additional model assertion.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            3
+
+
+―― Page 4 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+3 Quadratic extensions with no new points
+Let K be a ﬁxed number ﬁeld and E/K have mod-two image S3 and a ﬁnite place v∗ with
+ordv∗ j(E) < 0. Write δ(L/K) = NK/Q dL/K .
+
+Lemma 3.1. There are ≫E,K Y quadratic extensions L/K of δ(L/K) ≤ Y with E(L) = E(K)
+and every real place split. One may impose splitting at any ﬁxed ﬁnite list of ﬁnite places other
+than v∗ , with the constant allowed to depend on the list.
+
+Proof. Write χ for a quadratic character, E χ for the twist and r(χ) = dimF2 Sel2 (E χ /K). There
+is no rational two-torsion. Take a ﬁnite set S containing all places of bad reduction, those above
+two, the archimedean places and any extra speciﬁed primes, enlarged as in [KMR, §6]. By [KMR,
+Proposition 7.2] one has                            ∏
+                                    (−1)r(χ)−r(1) =    ωv (χv ).
+                                                           v∈S
+
+Each ωv is +1 on the trivial character. At v∗ there is a quadratic character giving −1. In the split
+multiplicative case any nontrivial character works by Case 2 in the proof of [KMR, Proposition 7.9].
+Otherwise E is potentially multiplicative, and the character making the twist split multiplicative
+gives −1 by [KMR, Lemma 7.8 and Case 3]. Choose trivial local characters everywhere in S
+except possibly v∗ . Use either the trivial or the indicated character at v∗ to ensure even r(χ).
+The proﬁle is attainable by weak approximation.
+    Apply [S, Theorem 2.14, Example 3.3] over K, with this ﬁxed local proﬁle. The module E[2]
+is irreducible, so every twist is favored. The ﬁxed-point rank is r(χ) since E[2](K) = 0. The
+parity map in [S, (2.4)] is the sign on S3 , written additively, and our parity is even. Thus the
+limiting fraction with r(χ) = 0 is
+                                                         ∏
+                                   lim PAlt (0 | 2j) =       (1 − 21−2i ) > 0.
+                                  j→∞
+                                                         i≥1
+
+Indeed zero at the ﬁrst level forces all later ranks zero. The height in [S, Deﬁnition 2.2] is the
+norm of the product of ramiﬁed primes outside S, which diﬀers from δ(L/K) by a ﬁxed factor
+since the local data in S are ﬁxed. The proﬁle contains ≫ Y ﬁelds by [BSW, Theorem 2]. The
+order used in the parity paper plays no role here.
+    For these characters the twist has rank zero. Thus E(L) has the same rank as E(K) by the two
+eigenspaces. The passage to equality of point sets follows from the next observation, discarding
+ﬁnitely many ﬁelds.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           4
+
+
+―― Page 5 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+4 A single cycle in one block
+Equal ranks and points. For a ﬁxed prime degree q, only ﬁnitely many extensions L/K of
+degree q have equal ranks and new points. For P ∈ E(L) write T = TrL/K P ∈ E(K). Then qP −T
+is torsion, since a positive multiple of P belongs to E(K) and its trace is q times that multiple.
+There are only ﬁnitely many torsion possibilities by bounded degree and Northcott’s theorem.
+Replacing P by P − R for R ∈ E(K) we can arrange T in a ﬁxed ﬁnite list of representatives
+modulo qE(K). The ﬁbres of [q] are ﬁnite, and any such point outside E(K) generates L.
+
+An induction step. Fix a ﬁnite Galois extension B/k we wish to avoid. Suppose the current
+K/k has normal closure N disjoint from B over k. The Galois group of N/k acts on the d = [K : k]
+embeddings of K. For a cyclic extension L/K of prime degree q, its normal closure N ′ /k has
+group contained in
+                                       Cqd ⋊ Gal(N/k)
+and projecting onto Gal(N/k). Indeed, choose one lift of each embedding to L and label the other
+lifts by precomposition by Gal(L/K). The Galois action commutes with this right action, hence
+acts by translations within the chosen block labels.
+     Suppose a rational prime s ̸= q is unramiﬁed in the normal closure of N B/Q, and among
+all primes of K over s exactly one ramiﬁes in L/K, of absolute residue degree one. An inertia
+generator acts on embeddings above the associated prime of k by a single q-cycle. Indeed the
+selected place of K has local degree one over k before the step, so contributes just one block. Other
+blocks have trivial inertia. This element belongs to the kernel of the projection to Gal(N/k) and
+ﬁxes B. Conjugation moves its support through all blocks. Consequently
+
+                                 Gal(N ′ /N ) = Cqd ,   N ′ ∩ B ⊆ N ∩ B = k.
+
+For the intersection, the single-block inertia and its conjugates ﬁx N ′ ∩ B by normality of B/k.
+They generate the displayed kernel. This proves both the group and disjointness assertions.
+
+Supplying the prime in degree two. For ﬁxed K/k, B, almost every quadratic extension
+has such a prime. Take the rational primes s > 2 splitting completely in the normal closure of
+N B/Q. Their reciprocal sum diverges by Chebotarev. At one designated place of K over s require
+ramiﬁcation and at all others require no ramiﬁcation. By [BSW, Theorem 2] this has limiting
+probability (s + 1)−1 (s/(s + 1))[K:Q]−1 , and the conditions are independent for each ﬁnite list of s.
+The product of the complementary probabilities tends to zero. This exceptional set is o(Y ) over
+ﬁxed K, so Lemma 3.1 still gives ≫ Y choices.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              5
+
+
+―― Page 6 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+5 Stable ﬁelds in any order of prime steps
+Input at odd primes. Use the theorem of the companion draft [O] over the current ﬁeld K.
+For an odd prime q with ρE,q (GK ) ⊇ SL2 (Fq ) and any ﬁnite extension H/K, put
+                                                                 (       )
+                                                         q−1      q
+                             h = [K(µq ) : K],        κ=     1− 2   .
+                                                          h    q −1
+The result supplies
+                                            ≫ Y 1/(q−1) (log Y )κ−1
+cyclic extensions L/K of degree q with δ(L/K) ≤ Y , E(L) = E(K), and a ramiﬁed prime of
+absolute residue degree one. Its rational prime is unramiﬁed in the normal closure of H/Q and
+has no other prime of K ramiﬁed in L/K. We can exclude q itself. Take H = N B in Section 4.
+Real places split because the degree is odd. The proof of [O] uses the local method of Mazur–Rubin.
+Its extension to q = 3 requires separate treatment of the unit conditions.
+
+Keeping the residual images. Fix the sequence w. Enlarge the original B to contain k(E[m]),
+where m is the product of the distinct primes appearing in w, and take the Galois closure over
+k. At every stage disjointness of N from B ensures ρE,ℓ (GK ) = ρE,ℓ (Gk ) for each required ℓ.
+Nonintegrality of j persists under extension. Thus Section 3 or the odd-prime theorem continues
+to apply in the next ﬁeld. The argument starts at K = k. This also permits arbitrarily many
+jointly linearly disjoint normal closures by avoiding the compositum of all the previous ones at
+each repetition.
+
+Passing to the ﬁnal count. Choose any one successful ﬁeld at every step before the last. For
+ﬁnal prime q put Y = X/DqK , as DL = DqK δ(L/K). The lower count over this ﬁxed penultimate
+K transfers to k-isomorphism classes with multiplicity at most n, since each ﬁnal ﬁeld admits
+at most n embeddings of K over k. All points are unchanged by induction. No uniform lower
+estimate in the earlier ﬁelds is needed.
+    When q = p is the least prime factor of n, we have
+
+                                          [K(µp ) : K] = [k(µp ) : k].
+
+In fact [K : k] has no prime factor less than p, whereas [k(µp ) : k] divides p − 1. Thus K and
+k(µp ) are linearly disjoint over k. This proves the lower bounds of Theorem A, taking real places
+split throughout. In particular the construction gives stable ﬁelds with arbitrarily large degree
+for the same ﬁxed curve, with no uniformity claimed as the degree varies.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          6
+
+
+―― Page 7 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                               20 DECEMBER 2026
+
+
+
+6 Counting the entire tower family
+Lemma 6.1. Fix d and a prime q. Uniformly in [K : Q] ≤ d, Y ≥ 1, the number of cyclic
+degree-q extensions of K with δ(L/K) ≤ Y is
+
+                                 1/2+ε                                         q−1
+                      ≪d,q,ε DK          Y 1/(q−1) (1 + log Y )b−1 ,   b=                .
+                                                                            [K(µq ) : K]
+
+Proof. Put M = K(µq ) and h = [M : K]. The conductor–discriminant formula bounds the
+norm of the conductor by Z = Y 1/(q−1) . At the archimedean places and the places over q
+there are boundedly many choices of order-dividing-q characters on the local units, by the local
+unit structure in bounded degree. Elsewhere the ramiﬁed part of the conductor is squarefree. A
+ramiﬁed prime v ∤ q must have Nv ≡ 1 mod q, and then there are q − 1 choices of nontrivial inertia
+character. For each speciﬁed set of inertia characters there are at most # Cl(K)[q] possible global
+characters by taking quotients of two solutions with the same restrictions. The class number is
+       1/2+ε
+≪d,ε DK      by Minkowski’s bound and the divisor bound for ideal coeﬃcients.
+    Every such tame prime splits completely in M/K. Its q − 1 = bh choices can be encoded by
+one of the h primes of M above it and a label from 1 to b. Multiplying those primes separately
+for each label gives an injection of the tame data into ordered b-tuples of integral ideals of M
+with product norm at most Z. The selected prime of M has norm exactly Nv. For q = 2 this is
+the one-label construction over M = K.
+    For any number ﬁeld M of bounded degree,
+
+                           #{a ⊆ OM : 0 < Na ≤ U } ≪ε DεM U                 (U ≥ 1).
+
+For completeness, if U ≤ D2M use the ideal coeﬃcient bound by the degree-fold divisor function
+and absorb powers of log(2U ) in DεM . For larger U majorize the indicator by e exp(−Na/U ) and
+move the Mellin integral of Γ(s)ζM (s)U s from 2 to 1/2. The pole contributes Oε (DεM U ) and
+              1/4+ε
+the line Oε (DM U 1/2 ) by the usual convexity bound and exponential decay of Γ. The residue
+bound follows by applying the same convexity estimate to (s − 1)ζM (s) near one. All estimates
+are uniform in bounded degree by the functional equation and ζM (1 + η) ≤ ζ(1 + η)[M :Q] .
+     Dyadic decomposition of the ﬁrst b−1 ideal norms and the linear estimate on the last give ≪d,q,ε
+DM Z(1 + log Z)b−1 tuples. The relative ﬁeld discriminant of M/K divides the discriminant of the
+  bε
+
+order generated by a primitive qth root of unity. The latter divides the cyclotomic polynomial
+discriminant over OK , by factoring the polynomial into its minimal factor and the remaining
+monic factor. Consequently DM ≪d,q Dq−1  K . Shrink the auxiliary ε to obtain the lemma.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                    7
+
+
+―― Page 8 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                          20 DECEMBER 2026
+
+
+
+7 The union over all orders
+We prove the upper bound of Theorem A by induction on the number of prime factors counted
+with multiplicity. The single-step result follows from Lemma 6.1. For a ﬁxed ordering of the
+factors let q be the last prime and put α = 1/(p − 1) with p the least prime factor of n. The
+penultimate ﬁelds K have counting function
+                                               (                   )
+                                          Ok,n U α (1 + log U )n
+
+for DK ≤ U , by induction since every remaining prime is at least p. Use Lemma 6.1 with
+Y = X/DqK , skipping Y < 1. If q = p then b = a as in Section 5. If q > p, the smaller power
+1/(q − 1) < α absorbs every ﬁxed logarithmic power. Thus each K contributes at most
+                                                              −qα+1/2+ε
+                                   ≪k,n,ε X α (1 + log X)a−1 DK             .
+
+Since (q − 1)α ≥ 1, the sum converges by dyadic subdivision for ε < 1/2. Summing over the
+ﬁnitely many orders and allowing repetitions in this upper bound proves the claim.
+
+The remaining gap in odd degree. For k = Q the lower count for odd n loses a factor
+(log X)p/(p −1) against the upper bound. The corresponding loss comes from restricting the freely
+           2
+
+
+variable ramiﬁed primes in the last cyclic step. It does not establish a positive fraction. For
+even n the ﬁnal step can be quadratic, where the ﬁxed-proﬁle Selmer distribution gives a positive
+fraction. For either parity, interpreting a lower count as a fraction of all ﬁelds still requires a
+suitable unrestricted upper count. For prime n > 2 this argument concerns only cyclic extensions.
+
+Examples over Q.
+
+                  Degree     Step order    Stable lower count          Closure group order
+                         5   5             ≫ X 1/4 (log X)−5/24                          5
+                         6   3, 2          ≫X                                           24
+                         9   3, 3          ≫ X 1/2 (log X)−3/8                          81
+                        10   5, 2          ≫X                                          160
+                        15   5, 3          ≫ X 1/2 (log X)−3/8                       1 215
+                        30   5, 3, 2       ≫X                                   39 813 120
+
+The table uses Gi from Section 1. For each row a single qualifying curve may be ﬁxed, and its
+initial rank can be positive. The ﬁnal ﬁelds need not be Galois over Q.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                               8
+
+
+―― Page 9 of 9 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+Sources and veriﬁcation
+         O Stable cyclic steps at odd primes including three, companion draft OddStep.pdf. This
+           is a proposed extension of the Mazur–Rubin method. Theorem A relies on it for
+           every odd prime in the sequence. See B. Mazur and K. Rubin, Diophantine stability,
+           especially §§9 and 11, for the underlying method and earlier quantitative estimates.
+
+         D W. Duke, Elliptic curves with no exceptional primes, C. R. Acad. Sci. Paris, Ser. I
+           325 (1997), 813–818.
+
+          J N. Jones, Almost all elliptic curves are Serre curves, Trans. Amer. Math. Soc. 362
+            (2010), 1547–1570. See (2)–(3) for the height normalization and Duke’s theorem. The
+            stronger adelic assertion of Theorem 4 is unnecessary here.
+
+    KMR Z. Klagsbrun, B. Mazur and K. Rubin, Disparity in Selmer ranks of quadratic twists
+        of elliptic curves, Ann. of Math. 178 (2013), 287–320. See Proposition 7.2, Lemma
+        7.8 and the proof of Proposition 7.9. We use the ﬁeldwise parity identity.
+
+          S A. Smith, The distribution of ℓ∞ -Selmer groups in degree ℓ twist families II. See
+            Deﬁnition 2.2, Theorem 2.14 and Example 3.3 for the number-ﬁeld result. The version
+            just over Q would be insuﬃcient.
+
+    BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global
+        ﬁelds I: Prehomogeneous vector spaces, Theorem 2, used in degree two with ﬁnite local
+        speciﬁcations.
+
+         B M. Bhargava, The density of discriminants of quartic rings and ﬁelds, Ann. of Math.
+           162 (2005), 1031–1063, Theorems 1 and 4.
+
+        BL M. Bhargava and R. Lemke Oliver, The density of discriminants of sextic rings and
+           ﬁelds, preprint dated 13 December 2026, Corollary 51. We treat this very recent result
+           as a separate assumption for the unrestricted sextic denominator.
+
+Review priorities. Check the odd-prime step at three, the applicability of the quadratic twist
+law at each new base, and the placement of the cyclotomic factor in the sum over unmarked
+ﬁelds. The argument establishes existence and lower counts. It supplies neither a formula for the
+limiting proportion in general nor a bound uniform in the degree.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        9

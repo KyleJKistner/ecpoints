@@ -1,0 +1,442 @@
+Tower_Fields.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 9 ――
+
+RESEARCH DRAFT                  /   ARITHMETIC STATISTICS                          20 DECEMBER 2026
+
+
+Points in towers of quadratic and cubic ﬁelds
+Two positive proportions in arbitrarily large degrees
+
+   Fix a number ﬁeld k. Choose any ﬁnite nonempty sequence w = (e1 , . . . , er ) with ei ∈ {2, 3}.
+Consider all ﬁelds admitting a tower
+
+                          k = K0 ⊂ K1 ⊂ · · · ⊂ Kr = F,          [Ki : Ki−1 ] = ei .
+
+Write Fw (X) for their k-isomorphism classes with absolute discriminant DF ≤ X. Count each
+ﬁnal ﬁeld once. There are no local restrictions on this denominator. The ﬁelds in the tower may
+vary, and a cubic step need not be Galois.
+
+Theorem A (Proposed). For every ﬁxed k, w, we have #Fw (X) ≍k,w X.
+ A. Suppose E/k has a k-deﬁned isogeny ϕ : E → E ′ of degree three and
+
+                                         Sel3 (E/k) = Sel3 (E ′ /k) = 0.                                  (H)
+
+     A positive lower proportion of F have, for every k ⊆ J ⊆ F ,
+
+                     E(J) = E(k),      E ′ (J) = E ′ (k),     Sel3 (E/J) = Sel3 (E ′ /J) = 0.
+
+ B. For every elliptic curve E/k, a positive lower proportion have
+
+                                       rank E(F ) ≥ rank E(k) + r − 1.
+
+Both counts can require the full iterated wreath product in its natural action as the Galois group
+of the normal closure over k. In particular, both statements hold within that group family.
+
+   Part B has content for r ≥ 2. For k = Q, condition (H) holds for a positive proportion of
+quadratic twists of each rational three-isogeny. One example is the −163 twist of y 2 +y = x3 +x2 +x
+and its quotient. The companion Cubic_Points.pdf gives a stronger explicit bound in degree
+three.
+
+In plain terms. For each ﬁxed sequence, a positive share of the ﬁelds add no points to the
+qualifying curves. A diﬀerent positive share can contain many new independent points. In the
+latter construction the points come from earlier steps of the tower. Both shares can be small.
+
+
+
+
+AI-assisted argument for specialist review, without formal certiﬁcation or a priority claim. No BSD, ﬁniteness
+conjecture for Sha, or Riemann hypothesis is used. Constants depend on the ﬁxed data. The lower bounds need
+not be uniform in the length.
+
+―― Page 2 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+1 Scope and examples
+
+ Degree                  What is counted over Q
+ 3                       All cubic ﬁelds. Part A also gives equality of points over the six-degree
+                         normal closure in the construction.
+ 4                       Both conclusions hold with all quartic ﬁelds in the denominator. The
+                         ﬁelds produced have dihedral closure of order eight.
+ 6                       All imprimitive sextic ﬁelds, equivalently all sextics with a proper inter-
+                         mediate ﬁeld. Both conclusions hold separately for each possible order of
+                         the steps.
+ 2a 3b                   Every ﬁxed ordering of a quadratic and b cubic steps, or the union of all
+                         orderings. Both conclusions give ≫ X distinct ﬁelds with the indicated
+                         property.
+
+The last row requires a + b ≥ 1. For r ≥ 2, Part B gives a genuine obstruction to a density-one
+stability theorem. For instance with three steps a positive share have at least two new independent
+points. The proof makes the ﬁrst two steps supply the points.
+
+Why these denominators matter. A tower restricts the possible intermediate ﬁelds. In
+degree six the argument gives no fraction among primitive sextics. In degree four the upper
+bound for all quartics is available from Bhargava [B], so a linear lower count works even in the
+unrestricted family. In degree three the normal closure generically has group S3 . Its quadratic
+subﬁeld varies in our construction. In higher degrees a ﬁxed penultimate ﬁeld already contributes
+linearly many ﬁelds. This is a consequence of ordering ﬁnal ﬁelds by discriminant. We do not
+show that the penultimate ﬁelds carrying most of the mass all support Part A.
+
+The group.       Put G0 = 1, d0 = 1, di = e1 · · · ei . Recursively deﬁne
+
+                                          Gi = Sedii−1 ⋊ Gi−1 ,
+
+where the previous group permutes the di−1 blocks. The action is on di letters in these blocks.
+For (2, 3) and (3, 2) the orders are 72 and 48. For (3, 3) the order is 1296. The group in the
+theorem is Gr . The construction concerns points over F and its subﬁelds. For an iterated tower
+the proof does not control every point over its entire normal closure.
+
+Strategy. First we bound the total count, uniformly over moving lower ﬁelds. Then we prove
+that a single quadratic or cubic step can preserve (H) and all points. A separate argument
+produces a step with a new independent point. With the ﬁrst r − 1 steps chosen, the last step
+supplies a linear number of ﬁelds. Keeping the full group requires a local ramiﬁcation check.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                2
+
+―― Page 3 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                        20 DECEMBER 2026
+
+
+
+2 Counting without marking the tower
+                                                                              [L:K]
+Write DK = | Disc(K/Q)| and δ(L/K) = NK/Q dL/K . Thus DL = DK δ(L/K). The relative
+discriminant ordering over ﬁxed k is equivalent to the one in the theorem.
+
+Lemma 2.1. For [K : Q] bounded, the counts of quadratic and cubic extensions of K with δ ≤ Y ,
+Y ≥ 1, are bounded respectively by
+                                              1/2+ε              4/3+ε
+                                     ≪d,ε DK          Y,   ≪d,ε DK       Y,
+
+where d bounds the degree.
+                                                                                              1/2+ε
+Proof. For quadratic extensions use [LOW, Lemma 5.8] and # Cl(K)[2] ≤ hK ≪d,ε DK               by
+Minkowski’s bound and ideal counting. For noncyclic cubic√extensions this is [LOW, Corollary
+3.2]. For a cyclic cubic the conductor f has norm at most Y . The ray class sequence bounds
+the number of characters per conductor by Od,ε (hK (Nf)ε ). Indeed the choice at a prime away
+from three has at most three possibilities, and the groups of local cube classes above three have
+bounded size in bounded degree. The number of ideals of norm n is bounded by the d-fold divisor
+                                                                1/2+ε 1/2+ε
+function, by comparing Euler factors. Summation gives Od,ε (DK       Y      ), which suﬃces with
+small ε.
+
+   Induct on the length, counting even towers with a speciﬁed penultimate ﬁeld for an upper
+bound. If the preﬁx family has O(B) ﬁelds of discriminant ≤ B, then the last step contributes at
+most a constant times           ∑ −3/2+ε             ∑ −5/3+ε
+                              X    DK         or X      DK      .
+                                          K                  K
+
+Both converge by dyadic summation with 0 < ε < 1/2. The empty preﬁx consists of k alone.
+Choosing representatives of the k-isomorphism classes of K suﬃces, as a given tower can be
+transported along such an isomorphism.
+    For a lower bound one may ﬁx any single penultimate ﬁeld K. The count over K is linear
+by [BSW, Theorems 1 and 2], with the factor of two for quadratic automorphisms understood.
+In the passage to k-isomorphism classes a ﬁnal ﬁeld has at most [F : k] possible embeddings of
+K, hence at most this many preimages. The same argument applies to any positive-proportion
+construction over that ﬁxed K.
+    For a ﬁnite union of sequences of the same degree, sum the upper bounds and use a single
+sequence for the lower bound. In degree six every proper nontrivial subﬁeld has degree two or
+three. This proves the denominator assertions in Section 1.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                               3
+
+―― Page 4 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+3 A quadratic step that preserves both Selmer groups
+Write K for the current base and suppose (H) holds over K. Both E(K)[3] and E ′ (K)[3] vanish
+by ﬁnite generation and the Kummer injection. Both curves have rank zero. The exact sequences
+          b and [3] = ϕϕ
+for [3] = ϕϕ            b give
+
+                                       Selϕ (E/K) = Selϕb(E ′ /K) = 0.
+
+                                                                           b
+For example the correction to injectivity on the ﬁrst side is E ′ (K)[ϕ]/ϕE(K)[3],       which is zero.
+See [BKLOS, (9.1)]. Thus the global isogeny Selmer ratio c(ϕ) is one by Cassels’ formula [BKLOS,
+(9.2)]. Explicitly, c is the product over all places of the order of the local cokernel divided by the
+order of the local kernel.
+    Let S contain the archimedean places, those above two and three and all primes of bad
+reduction of either curve. We may include any additional ﬁnite list of places. Consider twists
+by s ∈ K × /K ×2 which are local squares at S. The ratio is still one. Outside S the curves have
+good reduction away from two and three. An unramiﬁed twist remains good and a ramiﬁed twist
+has type I0∗ with component orders prime to three. See [BKLOS, §10]. At S every factor is
+unchanged.
+    On this whole family [BKLOS, Theorem 2.1] gives average # Selϕs (E (s) /K) = 2. Its height is
+         ∏                              √
+H(s) = ordv (s) odd Nv. For K2 = K( s) of degree two this equals δ(K2 /K), since dyadic places
+split and the odd ramiﬁed places are tame. There are ≫K,S Y such ﬁelds of height ≤ Y by [BSW,
+Theorem 2]. A nontrivial group has size at least three. Hence at least half in lower proportion
+have trivial isogeny Selmer group. Excluding at most two twist classes removes rational kernel
+points for both twists. The ratio formula then gives triviality on the dual side as well. The two
+exact sequences give (H) on the twists.
+    Since two is prime to three, the plus and minus eigenspaces identify
+
+                                 Sel3 (E/K2 ) ≃ Sel3 (E/K) ⊕ Sel3 (E (s) /K),
+
+and likewise for E ′ . This follows by restriction and averaging, also on the local Kummer images.
+Thus (H) persists. Only ﬁnitely many torsion points of either curve have bounded degree, by
+Northcott’s theorem and comparison of heights. Each new point over a quadratic extension
+would generate it since the rank stays zero. Removing ﬁnitely many ﬁelds gives equality of both
+groups of points.
+
+Availability over Q. For a rational three-isogeny [BKLOS, proof of Theorem 2.6] supplies a
+positive-density local pattern of ratio one. The same mean, duality and two exact sequences give
+(H) for a positive proportion of twists. This uses no initial rank restriction on the pair before
+twisting.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              4
+
+―― Page 5 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+4 A cubic step over the current number ﬁeld
+Keep (H) and S. Let ω be the mod-three cyclotomic character of K and ψ the character on ker ϕ.
+The other character is ωψ. Both are nontrivial by (H). Consequently there are inﬁnitely many
+good primes q outside S at which ω = 1 and ψ = −1 on Frobenius. Indeed ψ is nontrivial on
+ker ω, so Chebotarev applies even if K contains µ3 . At such q both reductions have no nonzero
+three-torsion over the residue ﬁeld, as the two diagonal characters both equal −1.
+                                                                 ∏
+    Choose m = 2[K : Q] + #S + 1 such primes and put b = i qi , b = Nb. Use Section 3 with
+all qi also required to split in K2 /K. Write τ for the involution of K2 /K.
+
+A ray class quotient. Use the ordinary ray sequence for bOK2 ,
+                            ×
+                           OK 2
+                                → (OK2 /bOK2 )× → Clb (K2 ) → Cl(K2 ) → 1.
+
+Take the minus part of the three-primary groups, applying (1 − τ )/2 after replacing the units
+by their ﬁnite image. Each split pair gives one nontrivial cyclic three-group on this side since
+Nqi ≡ 1 mod 3. The unit image costs at most 2[K : Q] generators, including roots of unity. Thus
+the minus ray group has three-rank at least m − 2[K : Q]. Here three-rank is the dimension of
+the three-torsion subgroup. It is monotone under inclusion and drops by at most t on killing t
+generators, by right exactness modulo three.
+    Kill the images of primes above the ﬁnite members of the original S in this minus quotient.
+Conjugates have opposite images and a ﬁxed prime has zero image. The cost is at most #S,
+leaving a quotient C3 on which τ acts by inversion. Class ﬁeld theory gives M/K2 cyclic cubic
+with conductor dividing bOK2 and the indicated splitting. Equivariance gives M/K Galois with
+group S3 . Indeed a lift of τ squares into C3 and its square is ﬁxed by inversion, hence trivial.
+Write L for a cubic subﬁeld over K.
+
+Discriminants. The conductor–discriminant formula gives
+
+                      δ(M/K) ≤ δ(K2 /K)3 b4 ,     δ(M/K) = δ(K2 /K)δ(L/K)2 .
+
+For the equality use the identity of characters reg + 2 · 1 = perm2 + 2 perm3 of S3 and take Artin
+conductors. Thus δ(L/K) ≤ b2 δ(K2 /K). Distinct K2 give distinct cubic ﬁelds, since the closure
+has a unique quadratic subﬁeld. We obtain ≫K,E,S Y ﬁelds with δ(L/K) ≤ Y .
+
+
+
+
+Research draft · Subject to veriﬁcation                                                         5
+
+―― Page 6 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+5 Descent and iteration
+Descent through the cyclic cubic extension. Put G = Gal(M/K2 ). A nonzero ﬁnite F3 [G]-
+module has nonzero invariants by orbit counting. Since E(K2 )[3] = 0, it follows that E(M )[3] =
+0. Inﬂation–restriction identiﬁes H 1 (K2 , E[3]) with H 1 (M, E[3])G . For a class satisfying the
+Kummer conditions upstairs, the local obstruction to descent is in
+                                      (                               )
+                                  ker H 1 ((K2 )v , E) −→ H 1 (Mw , E) [3].
+
+It vanishes at split places. Elsewhere it suﬃces by local duality to have surjectivity of the local
+norm on points.
+• At unramiﬁed places of good reduction the norm on the reduction is onto by Lang’s theorem
+  and the cyclic Herbrand quotient of a ﬁnite group of points. On successive formal group
+  quotients it is the residue trace, so lifting and completeness give surjectivity.
+• At a prime over qi , the completion downstairs equals Kqi . Multiplication by three is bijective
+  on points by the reduction calculation and invertibility on the formal group. Norms contain
+  multiples by the local degree, which divides three.
+The places over S split and no archimedean place extends in odd degree. These cases exhaust the
+possibilities. Thus the invariant Selmer group vanishes by (H) over K2 , and orbit counting gives
+Sel3 (E/M ) = 0. The identical proof works for E ′ . Restriction from L is injective by the degree
+two of M/L. Hence (H) holds over L.
+    Over M both ranks are zero. Each new torsion point determines K2 because the normal
+closure of any nontrivial subﬁeld of M/K contains K2 . The bounded-degree ﬁniteness in Section
+3 permits deleting just ﬁnitely many K2 . This proves equality of points over M for both curves.
+
+Iteration and all subﬁelds. At the outset ﬁx a prime v0 of k as in the ﬁrst paragraph of
+Section 4. Include every prime above it in S at every step. Both constructions split these places
+completely. Iterate, choosing one successful ﬁeld at each step before the last. The last step supplies
+≫ X ﬁelds by Section 2. Equality of points descends to all intermediate ﬁelds by inclusion.
+     Let N be the normal closure of F/k. The prime v0 splits completely in N since it splits in F and
+all its conjugates. Reduction at v0 gives E(N )[3] = E ′ (N )[3] = 0. For any k ⊆ J ⊆ F restriction
+on H 1 (J, E[3]) to N is injective by inﬂation–restriction, hence restriction to F is injective as well.
+Since restriction respects the Kummer conditions, (H) descends to J for both curves. This proves
+Part A apart from the group assertion.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                               6
+
+―― Page 7 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+6 Ensuring the full group
+Let K/k now be any ﬁxed intermediate ﬁeld, d = [K : k], with normal closure group G in its
+action on d embeddings. Suppose L/K is a ﬁeld of degree e = 2 or 3. Its closure group over k
+embeds into Sed ⋊ G by the restriction of embeddings and maps onto G.
+
+Lemma 6.1. Suppose a ﬁnite prime v of k, of residue characteristic > 3, splits completely in
+the normal closure of K/k. Suppose further that exactly one place of K over v has discriminant
+exponent one in L/K, and all the others are unramiﬁed. Then the closure group of L/k equals
+Sed ⋊ G. For ﬁxed K/k, a density-one set of the degree-e extensions L/K satisﬁes this condition
+for some v.
+
+Proof. Tame inertia supplies a single transposition supported in just one block. Its conjugates
+by the stabilizer of that block supply the full Se supported there. Indeed the stabilizer acts
+transitively within the block by transitivity on all embeddings, and a transitive subgroup on two
+or three letters containing a transposition is the full symmetric group. Conjugating to the other
+blocks gives Sed in the kernel, proving equality.
+    For the count, consider the primes of k splitting completely in the normal closure, with residue
+cardinality Qv . Their reciprocal norms have divergent sum by Chebotarev. At each such prime
+single out one of the places of K above it. By [BSW, Theorem 2], in degree two or in the non-Galois
+cubic family the desired event at this designated place, with unramiﬁedness at all the others, has
+limiting probability ≫d 1/Qv . Indeed at the designated place take a ramiﬁed quadratic algebra
+that is a ﬁeld, with an extra degree-one factor for a cubic. Its local mass is at least 1/(2Qv )
+before normalization. At the other places the probability of being unramiﬁed tends to one. The
+normalizing masses are bounded. The events are independent in the limit for each ﬁnite list of v
+by the same theorem.
+    For each ﬁnite list the limiting probability of missing every event is bounded above by the
+product of 1 − cd /Qv over the list, for some cd > 0. These products tend to zero. Cyclic cubics
+have density zero by Section 2 for ﬁxed K. This proves the density assertion.
+
+    For Part A, at each step discard the exceptional set of size o(Y ) over the current ﬁxed K.
+Sections 3–5 leave ≫ Y choices. Choose the earlier ﬁelds successively and let only the last vary
+for the lower count. No uniformity in this exceptional-set estimate is needed. Induction gives
+exactly the group in Theorem A.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           7
+
+―― Page 8 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+7 An independent point at each earlier step
+Let E/k now be arbitrary. Use a short Weierstrass equation y 2 = f (x) = x3 + Ax + B. Over any
+current K we construct one extension L/K of the required degree which gains rank and satisﬁes
+Lemma 6.1. We prescribe local conditions at a prime v as in that lemma and at a good place u
+of K away from v. Avoid residue characteristics two and three, denominators and primes of bad
+reduction. Write w for the chosen place over v.
+
+Degree two. Choose v also splitting in the splitting ﬁeld of f over k. Take x ∈ K with f (x)
+of valuation one at w by perturbing a simple root. At the other places over v make f (x) a
+unit. These conditions are
+                        √ open and compatible by weak approximation, and give inﬁnitely many
+choices.
+   √     Then  L  =  K(    f (x)) is quadratic with the required discriminant pattern. The point
+(x, f (x)) has trace zero.
+
+Degree three. Intersect the curve with a line y = ax+b. At u impose integral a and ordu b = −1.
+The polynomial
+                        g(X) = X 3 − a2 X 2 + (A − 2ab)X + B − b2
+has a single Newton slope 2/3 at u, since the valuations of the coeﬃcients in ascending order are
+−2, ≥ −1, ≥ 0, 0. It is irreducible, since every root has valuation −2/3.
+    At w we can simultaneously impose discriminant valuation exactly one. Choose a ﬁnite non-
+vertical tangent at a geometric point (x0 , y0 ) with y0 ̸= 0 which is not a ﬂex. Choose v also
+splitting in a ﬁnite normal ﬁeld of deﬁnition of this data, outside primes of nonintegral tangent
+data and primes where the double and simple roots coalesce or 2y0 ceases to be a unit. The
+discriminant as a function of b has a simple zero at that tangent, with a ﬁxed. Indeed the double
+root is simple in g ′ and the derivative of its critical value with respect to b is −2y0 . Equivalently
+use the resultant with g ′ , omitting also the ﬁnitely many primes where the other critical value
+vanishes modulo w. Moving b by an element of valuation one gives the required condition. At the
+other places over v take a separable reduction, possible for suﬃciently large residue cardinality,
+for instance by avoiding the ﬁnitely many horizontal critical lines. Weak approximation gives
+inﬁnitely many such lines. The other places above v are unramiﬁed by the unit discriminant.
+Discriminant valuation one implies local maximality since the square of the index divides the
+discriminant.
+    For a root x, the point (x, ax + b) in L = K(x) has trace zero by the chord law. Diﬀerent
+lines cannot give the same degree-three point since two distinct K-lines intersect in a K-point. In
+either degree Northcott permits choosing a nontorsion point P . If a nonzero multiple belonged to
+E(K), taking trace would make P torsion. Thus the rank grows. Repeat for the ﬁrst r − 1 steps,
+then use Lemma 6.1 and Section 2 for the ﬁnal count. This proves Part B.                             □
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              8
+
+―― Page 9 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+Dependencies and veriﬁcation
+Logical dependencies. Part A uses [BKLOS] to choose quadratic ﬁelds, the minus part of a
+ray class group to obtain cubic steps, and local norms to preserve the vanishing Selmer groups.
+Part B uses only ﬁeld counts and elementary point constructions. Both parts use [LOW] for the
+upper bound and [BSW] to obtain the claimed full group. The arguments do not assume any of
+the proposed distribution theorems in the previous Selmer papers.
+
+ BKLOS M. Bhargava, Z. Klagsbrun, R. J. Lemke Oliver and A. Shnidman, Three-isogeny
+       Selmer groups and ranks of abelian varieties in quadratic twist families over a number
+       ﬁeld, arXiv:1709.09790. See Theorem 2.1, (9.1)–(9.2), §10 and the proof of Theorem
+       2.6.
+
+     BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global
+         ﬁelds I: Prehomogeneous vector spaces, arXiv:1512.03035, Theorems 1 and 2.
+
+     LOW R. J. Lemke Oliver, J. Wang and M. M. Wood, The average size of 3-torsion in class
+         groups of 2-extensions, Forum of Mathematics, Pi (2025), Corollary 3.2 and Lemma
+         5.8 in the published version.
+
+          B M. Bhargava, The density of discriminants of quartic rings and ﬁelds, Annals of
+            Mathematics 162 (2005), Theorems 1 and 4.
+
+         G P. Graham, Elliptic curves with rank zero and rank one over positive proportions of
+           cubic ﬁelds, Hexagon 2612.00556v1 (2026), unreviewed preprint. Its varying quadratic
+           resolvent construction for conductor-19 twists inspired the cubic step. The proof here
+           does not invoke the preprint as a theorem.
+
+What needs review. The most important checks are the use of twist height over each new
+base, the unit cost and splitting conditions in the ray quotient, and the passage from ﬁxed-base
+counts to unmarked ﬁelds. Selmer vanishing over all subﬁelds uses the auxiliary split prime. For
+growth, the earlier layers already carry the new points, and these points remain independent in
+every ﬁnal extension. The method gives no lower bound for points that ﬁrst appear at the ﬁnal
+layer.
+
+Companions. For the numerical example and the larger dihedral groups, see
+Cubic_Points.pdf. A separate pair of arguments in Cubic_Average.pdf and
+Uniform_Moments.pdf treats curves with a two-isogeny and allows positive base rank.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        9

@@ -1,0 +1,420 @@
+Varying_Resolvents.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 9 ――
+
+RESEARCH DRAFT             /       CUBIC FIELDS                                  20 DECEMBER 2026
+
+
+Stability over cubic ﬁelds beyond a ﬁxed quadratic resolvent
+Two simultaneous Selmer groups in discriminant order
+
+   Fix an elliptic curve E/Q with irreducible V = E[3]. Count cubic ﬁelds F up to isomorphism,
+with | Disc F | ≤ X. Put G = Gal(Q(V )/Q) viewed in GL2 (F3 ), g = |G|, and
+
+              k = #{u ∈ G : det u = −1, u2 = 1} + #{u ∈ G : u ̸= 1, (u − 1)2 = 0}.
+
+Theorem A. For each ϵ > 0 there are
+
+                               √                             (31/4 − 1)k − 1
+                        ≫E,ϵ       X (log X)γG −ϵ ,   γG =                   >0
+                                                                    g
+
+totally real S3 cubic ﬁelds with E(F ) = E(Q). The same lower bound holds separately for complex
+cubic ﬁelds in which the rank increases by at most one. Complete splitting at any ﬁxed ﬁnite set
+of ﬁnite primes can be imposed in both statements, allowing dependence of constants on that set.
+
+  √For full image, g = 48, k = 20 √
+                                  and γG = 0.11086 . . .. A ﬁxed quadratic resolvent other than
+Q( −3) accounts for at most OK ( X) ﬁelds. Theorem A uses slowly growing resolvents and no
+unproved hypothesis. It does not give a positive proportion.
+
+Theorem B. If #Cl(B)[3] ≪η | Disc    η
+                                 √ B| for Aall number ﬁelds B of degree at most eight and
+every η > 0, both counts are ≫E,A X(log X) for every ﬁxed A > 0.
+
+
+
+
+Proposed proof for review. Uses the algebraic construction in Inert_Primes.pdf, the local counting argument
+in Balanced_Cubics.pdf, and the exceptional-ﬁeld theorem of Lemke Oliver and Smith. No BSD or rank parity
+assumption.
+
+―― Page 2 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+1 The two starting dimensions
+Include two, three, all bad primes
+                            √      and all prescribed primes in a ﬁxed set S. For a fundamental
+discriminant D let K = Q( D), χD the character of K, and VD = V ⊗ χD . Require K to split
+at S and be disjoint from Q(V ). Fix the sign of D. The dimensions d1 , d2 of the ordinary three-
+Selmer groups of E, E (D) have sum even for positive D and odd for negative D by three-primary
+parity over Q and the Cassels–Tate pairing, as in Section 1 of Inert_Primes.pdf. We use its
+Sections 1–4 on local descent, with one additional kind of prime.
+    We have the individual bound
+
+                                          d2 ≤ (2/ log 3 + o(1)) log |D|.                        (1)
+
+Indeed take a line in V ∨ and let B be its stabilizer ﬁeld of degree at most four. The action on the
+                           √
+line is the character of B( c) for ﬁxed c. Evaluation √ on the line and its conjugates embeds VD
+in the induction from B of the character of L = B( cD)/B by irreducibility. The resulting map
+on cohomology loses bounded dimension by the exact sequence. Shapiro followed by restriction
+to L sends classes unramiﬁed oﬀ S to additive characters unramiﬁed outside primes above S,
+by compatibility with restriction to inertia. Quadratic restriction is injective on the character
+cohomology. Selmer classes are unramiﬁed oﬀ S, including at ramiﬁed twist primes where the full
+local cohomology vanishes by local duality since inertia acts by a nontrivial sign.
+    Class ﬁeld theory bounds the number of these additive characters by OE (#Cl(L)[3]), since local
+unit groups modulo cubes have bounded size in bounded degree. We have | Disc L| ≪E |D|4 by the
+quadratic discriminant bound over B. The elementary class number bound h(L) ≪η | Disc L|1/2+η
+gives (1). Under the hypothesis of Theorem B the same proof gives d2 = o(log |D|).
+
+Image facts. Complex conjugation has two rational eigenlines, so V has scalar endomorphisms
+by irreducibility. If 3 | g, two distinct unipotent ﬁxed lines give both elementary matrix subgroups,
+hence the full image by determinant surjectivity. There are twelve reﬂections and eight nonidentity
+unipotents. Otherwise G is a two-group containing −1 by Section 2 of the companion. The
+centralizer of a reﬂection has size four, and g ≥ 8 by irreducibility. For g = 16 this gives four
+reﬂections in one conjugacy class. For g = 8 the determinant-one subgroup is cyclic of order
+four, since −1 is the only nonidentity involution in SL2 . Its generator is conjugated to its inverse
+by a reﬂection, since its centralizer is a nonsplit torus with no reﬂections. All four elements of
+determinant −1 are therefore reﬂections.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            2
+
+―― Page 3 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+2 The local choices
+For p outside S unramiﬁed in K write u = Frobp (V ). Allow p if χD (p) = det u and u ̸= 1. Call
+it active if u is one of the k elements on the ﬁrst page and silent otherwise. Put
+
+                                     α = k/g,    σ = (g − 1 − k)/g.
+
+By disjointness the two prime densities are α/2 and σ/2. Every allowed prime aﬀords exactly two
+nonzero anti-invariant unit characters with values in F3 , either on the residue ﬁeld at an inert
+prime or as opposite characters at a split prime. Silent primes have no three-torsion locally over
+K, including the case u = −1 when the prime splits. In particular σ > 0.
+    At each active prime require ramiﬁcation in the cyclic cubic extension of K to be constructed.
+Over Q this replaces the ordinary condition in each of the two Selmer groups by the other isotropic
+line in a split two-dimensional local Tate space. We detail the assertion because it permits choosing
+the local unit characters at the end.
+
+Inert reﬂection. Over the unramiﬁed quadratic completion, V is trivial. The anti-invariant
+cubic characters are the line trivial on the rational uniformizer. Tensoring this line with V gives
+the new condition upstairs. The two eigenspaces downstairs are lines complementary to the
+ordinary ones, as in Section 1 of Inert_Primes.pdf.
+
+Split unipotent. Here p ≡ 1 mod 3 and VD is locally V . Let U = V u = (u − 1)V , a line.
+The image of H 1 (Qp , U ) in H 1 (Qp , V ) kills the unramiﬁed line since U → V /(u − 1)V vanishes.
+A ramiﬁed character times a generator of U has nonzero restriction to inertia, since inertia acts
+trivially. Hence this image is a line independent of the choice of ramiﬁed character. It is isotropic
+by alternation of the Weil pairing on U . Euler characteristic and local duality give dimension two
+for the local space. The other isotropic line is the ordinary unramiﬁed condition.
+    For clarity, at either type of ramiﬁed prime the trace-kernel Kummer condition lies in the
+image of H 1 (Gal(Mw /Kv ), V Frobv ) by the formal-group calculation of Section 4 of the companion.
+Here M/K is the cyclic cubic and w lies above v. This gives exactly the required containment
+for both types. At a silent prime this image vanishes. In particular the choice between the two
+nonzero unit characters will not aﬀect any upper bound derived from these conditions.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            3
+
+―― Page 4 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                            20 DECEMBER 2026
+
+
+
+3 Resolvents and the global character
+Write LX = log log X, and take Y = (log X)b for a ﬁxed b > 0 to be chosen. We ﬁrst retain
+≫E,S Y fundamental discriminants of our sign with Y /2 < |D| ≤ Y . In addition to Section 1
+require a ﬁxed set R of primes with u = −1 to split in K. We can ensure that for each retained
+D the map
+                                                                             ⊕
+                                                                                    ×       ×3
+              {z ∈ K × /K ×3 : ordv (z) ≡ 0 mod 3 for ﬁnite v ∤ S}− −→             OK,v l
+                                                                                          /OK,v l
+                                                                             l∈R
+
+is injective, where one place vl is chosen over each l and one removes cubes of uniformizers. The
+minus part is under the involution of K.
+    Indeed Section 3 of Balanced_Cubics.pdf with character ω modulo three identiﬁes the source
+with the corresponding quadratic twist cohomology group unrestricted at S and unramiﬁed else-
+where. Its mean number of nonzero classes has a ﬁnite limit unchanged on imposing more split
+primes. Requiring zero at the primes of R multiplies that limit by 3−#R since l ≡ 1 mod 3. This
+counting argument for cubic algebras is independent of the existence of an isogeny on E. It
+applies to the dyadic range by subtraction. Choose R large and ﬁxed and discard the failed injec-
+tions by Markov’s inequality. The ﬁnite splitting proﬁle has positive mass, and the disjointness
+requirement removes only ﬁnitely many ﬁelds.
+
+Realization. Take a nonempty squarefree product n of allowed primes outside S, R. Prescribe
+either nonzero anti-invariant character on units at each prime of n, require splitting at S and
+impose no other ramiﬁcation except possibly at R. The injection permits solving all global unit
+and class group constraints by characters on the units above R. Indeed a functional on the image
+extends to the target, and opposite readings contribute twice on the minus classes. This kills
+the obstruction on principal idèles modulo cubes. The resulting functional extends and can be
+projected to the minus part, giving the required S3 extension by class ﬁeld theory. This is precisely
+the extension argument of Section 3 of Inert_Primes.pdf.
+    We obtain at least 2ω(n)−1 pairwise nonisomorphic cubic ﬁelds, all with
+                                                                     2
+                                                                ∏
+                                          | Disc F | ≤ |D| n         q .
+                                                                q∈R
+
+The ﬁeld determines D and n by the quadratic resolvent and the ramiﬁcation oﬀ R in the cyclic
+step. The factor two identiﬁes opposite characters.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                 4
+
+―― Page 5 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+4 Sampling small prime factors
+Choose ﬁxed β > 0 and use all dyadic intervals [H, 2H) contained in
+                                                               3
+                                          [ exp(L6X ), X 1/LX ].
+
+Independently in each interval choose either no prime, of weight one, one active prime p, of weight
+2β/p, or one silent prime p, of weight 2/p. Normalize in each interval. Write m for the product, J
+for the number of active choices, and ZD for the product of the normalizing sums. Each particular
+m has probability
+                                            −1 J ω(m)
+                                          ZD  β 2     /m.
+All chosen primes are larger than Y for large X. We will attach one further large silent prime at
+the end.
+
+The uniform Chebotarev input. Below we read at most h cohomology classes from each of
+the two current Selmer groups, with h ﬁxed. We use Galois extensions of degree at most
+
+                                             d∗ = 2g · 92h .
+
+This includes the ﬁeld KQ(V ). Fix ξ > 0 with ξ < 1/(10d∗ ). Use the ξ-bad Galois extensions
+of Q in [LOS, Deﬁnition 1.8]. By [LOS, Theorem 1.9] there are at most Z ξ+o(1) of degree at
+most d∗ and discriminant at most Z, with ﬁxed parameters. For each such extension U let rU
+be the squarefree product of the primes ramiﬁed outside S ∪ R. Then | Disc U | ≪ rUd∗ by tame
+ramiﬁcation at primes larger than d∗ and bounded local possibilities at the remaining ﬁxed primes.
+    Choose Z0 = Z0 (X) → ∞ suﬃciently slowly that for every degree up to d∗ and every bad
+ﬁeld with discriminant below Z0 the extra size and exceptional-zero conditions of [LOS, Theorem
+6.7] hold at every H ≥ exp(L6X ). This is possible by ﬁniteness at ﬁxed cutoﬀ and the strict gap
+of each ﬁxed exceptional zero from one. We discard a history if for some bad U of discriminant
+at least Z0 , rU divides |D| times the product of the primes selected so far.
+
+Cost of discarding. Initially take D uniformly among the retained discriminants of Section 3.
+The probability that a given squarefree integer d divides D is O(1/d) by their lower count. Condi-
+tional on any D the chance of including speciﬁed primes of product e is at most (2 max(1, β))ω(e) /e,
+also when some choices are incompatible.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            5
+
+―― Page 6 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                20 DECEMBER 2026
+
+
+
+    Since the selected primes are larger than Y , the partition of rU into the two parts is determined
+if divisibility holds. The probability of a stop at any time is therefore
+                                               ∑
+                                          ≪             Z ξ−1/d∗ +o(1) = o(1).
+                                              Z=2j Z0
+                                               j≥0
+
+Here we test the full product even if the stopping criterion would have applied earlier. We may
+ﬁrst delete o(Y ) discriminants already failing before sampling, and then take the average over the
+remaining ones. All probability estimates below refer to the original independent interval choices
+for each remaining D, without conditioning on future survival.
+
+Uniformity before a stop. At the beginning of an interval, let U ′ be any Galois ﬁeld of
+degree at most d∗ ramiﬁed only at S, R, the divisors of D and previously chosen primes. Its
+log discriminant is Od∗ ,E,S,R ((log H)2 ), since there are at most O(log H) earlier intervals. Take
+∆ = exp(C(log H)2 ) with C large and ﬁxed. Then H > (log ∆)2+d∗ /(2ξ) for large X. Every bad
+subﬁeld has discriminant below Z0 before a stop. By [LOS, Theorem 6.7], the fraction of primes
+in any union of conjugacy classes agrees with its group proportion up to o(1) uniformly, also in
+the dyadic interval with weight 1/p. This follows by√partial summation of the theorem at every
+endpoint in [H, 2H], with absolute error O(exp(−cξ log H)/ log H) in the weighted sum. Fixed
+degree bounds the number of classes. The same estimate applies to KQ(V ) at all stages for the
+remaining D, regardless of later stops.
+
+Number of steps. The unrestricted sum of 1/p on this union of intervals is LX + O(log LX )
+by Mertens’ theorem. Each interval sum is O(1/ log H) and the sum of their squares is o(1). The
+group proportions of Section 2 give, uniformly in the remaining D,
+
+ log ZD = (βα + σ)LX + o(LX ),                EJ = βαLX + o(LX ),                Eω(m) = (βα + σ)LX + o(LX ).
+
+These counts have variance O(LX ) by independence. Also E(−1)J = o(1) by multiplying 1 −
+2P(active) over the intervals since the largest probability tends to zero and their sum diverges.
+Hence either prescribed parity has probability 1/2 + o(1) even when restricting each count to
+                                                       2/3
+within o(LX ) of its prediction, for example using an LX deviation from its exact mean. In that
+range m = X o(1) .
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                     6
+
+―― Page 7 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+5 Tracking two Selmer groups
+Expose the selected primes in increasing order. Conditional on D and the entire list of interval
+types (empty, active, silent), their choices in the nonempty intervals are independent with prob-
+abilities proportional to 1/p within type. No condition on avoiding future bad ﬁelds is imposed.
+Silent primes do not change the Selmer conditions used for our upper bound.
+    At each active prime change both local conditions as in Section 2. On each side the localization
+of the global group relaxed there is its own annihilator in the local plane by Poitou–Tate, since
+all other conditions are self-annihilating. It is one of the two isotropic lines. Consequently the
+dimension falls by one if a current class has nonzero localization, and rises by one otherwise. Indeed
+the strict group is common to both structures and the ordinary and new lines are complementary.
+Each active step changes the parity of both dimensions.
+
+Reading ﬁnitely many classes. Let the current dimensions be m1 , m2 , and choose min(mi , h)
+independent classes on each side. Use cocycles representing them, and the ﬁeld cut out by their
+joint aﬃne action over the linear action of
+
+                                          Gal(KQ(V )/Q) = C2 × G.
+
+It has degree at most d∗ and is unramiﬁed outside the allowed history of Section 4. Indeed away
+from that history the modules are unramiﬁed and the cocycles have unramiﬁed classes, hence are
+zero on inertia there.
+    The joint translations over the kernel of the linear action are the full product of the chosen
+copies of V, VD . To see this, restriction is injective on classes since the central scalar −1 with
+trivial C2 component acts by −1 on both modules. The image is a submodule of a semisimple
+module. Both factors are simple, have scalar endomorphisms and are nonisomorphic by the C2
+action. Any proper submodule is thus annihilated by a nonzero linear combination of projections
+on one side, contrary to independence of the restrictions.
+    Over a ﬁxed allowed active group element, the readings in the respective Frobenius coinvariants
+are consequently independent uniform elements of one-dimensional spaces under uniform group
+counting. This holds also in the inert case, where one Frobenius is the negative of the other.
+Vanishing of all readings on a side is invariant under conjugation, so the Chebotarev estimate
+applies within active intervals.
+
+Resulting bounds. At every active step before a stop, including when only one side is nonzero,
+the probability for side i to increase is bounded above by
+
+                                             3− min(mi ,h) + o(1).
+
+The conditional probability that every positive side decreases is at least 4/9 − o(1), using just
+one reading on each positive side. A zero side increases to one. The errors are uniform over the
+indicated histories.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             7
+
+―― Page 8 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                               20 DECEMBER 2026
+
+
+
+6 Finishing the count
+Choose constants β, b satisfying
+                                                2b/ log 3 < βα.
+Take interval types with the typical counts of Section 4 and J of the same parity as d1 . To treat
+stops rigorously, continue the dimension process artiﬁcially after a stop by always decreasing every
+positive side and increasing any zero side. This preserves the bounds of Section 5. Its agreement
+with the true process is needed only on histories without a stop.
+   Choose 0 < ρ < 1 with 2b/ log 3 < ρβα. There exist ﬁxed h large and z > 1 close to one such
+that
+                                   (1 − 3−h )z −1 + 3−h z < z −ρ .
+Indeed compare derivatives at one after choosing 1 − 2 · 3−h > ρ. Thus for each side, at each
+active step, the next conditional mean of z mi is at most z −ρ z mi + z h , allowing the bounded range
+mi < h and the uniform error. After J − B steps for any ﬁxed integer B the mean is at most
+
+                                                                 zh
+                                             z di −ρ(J−B) +            .
+                                                              1 − z −ρ
+The ﬁrst term tends to zero uniformly by (1). Fix B suﬃciently large that both dimensions are
+at most B at that stage with probability at least 1/2 by Markov’s inequality. At the last B active
+steps require all positive sides to decrease. The probability of this is at least 3−B for large X.
+Both dimensions then ﬁnish in {0, 1}, so their parities give the pair (0, 0) for real K and (0, 1)
+for imaginary K. This proves a ﬁxed positive lower probability of success, ﬁrst for the continued
+process on these types and then unconditionally in the mixture over D, since the types have
+probability 1/2 + o(1) and the total probability of stops is o(1).
+
+                                                      ∏
+Last prime.       For a successful m, let CR =            p∈R p and take a silent prime in
+                                                                √
+                                                                  X/|D|
+                                          [Z/2, Z],        Z=           .
+                                                                  CR m
+
+There are ≫ Z/ log X choices by the estimate of Section 4 for KQ(V ), since Z = X 1/2−o(1) . Apply
+Section 3 with n equal to m times this last prime. The last prime is uniquely recoverable as the
+largest factor. The rank and corank argument of Section 4 of Inert_Primes.pdf applies by the
+local containments of Section 2, giving the required conclusions after removing ﬁnitely many ﬁelds
+in the point-stability assertion.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                    8
+
+―― Page 9 of 9 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+Converting the probability to a ﬁeld count. For each success the contribution is at least
+a constant times                     √
+                                       X   2ω(m)
+                                  √              .
+                                    Y log X m
+To sum, multiply the sampling probability by ZD β −J , and use the typical counts on the successful
+set, which has positive probability averaged over ≫ Y discriminants. The resulting lower bound
+is                             √
+                                  X (log X)b/2−1+σ+αβ(1−log β)+o(1) .
+Take β = 31/4 and b arbitrarily close from below to βα(log 3)/2. Since σ + α = 1 − 1/g, the
+exponent approaches γG . It is positive since k ≥ 4. This proves Theorem A.
+    Under the hypothesis in Theorem B we use the better initial bound from Section 1. We may
+take β = 1 and b arbitrarily large but ﬁxed. The contraction proof then works with any 0 < ρ < 1,
+since d2 = o(LX ). The exponent becomes b/2 − 1/g, giving Theorem B.                           □
+
+Scope. The logarithmic improvement uses a range of genuinely diﬀerent quadratic    √       resolvents.
+There is no extrapolation from a ﬁxed ﬁeld. For comparison, for ﬁxed K ̸= Q( −3) the possible
+conductors are supported outside a ﬁxed set on primes split in the nontrivial quadratic ﬁeld of
+character χD ω3 , where ω3 is cyclotomic modulo three. Each such prime allows two nonzero choices
+and the ideal class group and ﬁxed bad places cost a bounded factor. The squarefree conductor
+weights 2ω(n) on those primes are majorized by the number of ideals of norm n in that quadratic
+ﬁeld, so their partial sums are OK (Z) up to Z. This gives the comparison on page one, subject to
+the indicated exclusion. Our splitting requirement at three excludes that exceptional resolvent.
+    The main obstacle to a positive proportion persists. For typical discriminant-ordered cubic
+ﬁelds the top conductor does not have the growing supply of usable primes employed here. In-
+creasing b arbitrarily while holding it ﬁxed in the limit still leaves the count far below X.
+
+References. R. J. Lemke Oliver and A. Smith, Faithful Artin induction and the Cheb-
+otarev density theorem, Deﬁnition 1.8 and Theorems 1.9 and 6.7. The companion manuscripts
+Inert_Primes.pdf and Balanced_Cubics.pdf in the archive contain the local, class ﬁeld and
+counting arguments cited above. See also D. Keliher and S. W. Park, Rank growth of elliptic
+curves over S3 extensions with ﬁxed quadratic resolvents, for the problem in another ordering.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             9

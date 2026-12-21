@@ -1,0 +1,506 @@
+Rank_Distribution.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 10 ――
+
+
+RESEARCH DRAFT               /     ELLIPTIC CURVES                                    20 DECEMBER 2026
+
+
+Rank growth over all ﬁelds of one degree
+Inherited rank, a predicted distribution and a counting problem
+
+   Fix an arbitrary elliptic curve E/Q and n ≥ 2. Choose F uniformly among all degree-n ﬁelds
+up to isomorphism with DF = | Disc F | ≤ X. We study
+
+                                      g(F ) = rank E(F ) − rank E(Q).
+
+Ordering by discriminant gives substantial weight to ﬁelds containing a speciﬁc smaller ﬁeld. A
+model allowing only gains zero and one fails in degree four for every E.
+
+A result without conjectures. For n = 2d ≥ 4, at least c(E, n)X ﬁelds as above have
+g(F ) ≥ 2Ω(d), where Ω counts prime factors with multiplicity. In degree four this is a positive
+lower proportion of all ﬁelds. See the companion Forced_Tail.pdf. In degree two, Smith gives
+zero density of gains above one for every E [S].
+
+A candidate for the full law. Pick an intermediate ﬁeld K according to explicit ﬁeld-counting
+weights. Keep its actual gain g(K). Add one Bernoulli variable whose probability is determined
+by the local root numbers of E/K. This gives a distribution on all nonnegative integers. In the
+primitive case K = Q. The formula involves no average over curves or twists.
+
+Theorem A (Conditional, precise form in Sections 1–4). Under the ﬁeld-counting inputs of
+Section 2 and rank parity, this candidate is a lower bound in stochastic order. It is the limiting
+law in total variation if and only if the last step adds at least two independent points with
+probability tending to zero. A one-sided count of ﬁnite Galois lifts suﬃces for this last conclusion.
+It need only hold separately for each ﬁxed intermediate ﬁeld.
+
+   The ﬁeld-counting inputs are available through degree ﬁve. We treat the new sextic count
+separately. The main unsolved arithmetic estimate already arises over the rationals in degree
+three. Section 6 gives a numerical prediction and a rigorous bound under parity for a ﬁxed curve.
+
+
+
+
+Proposed deductions for specialist review. The full law is conjectural. Sections 3–5 separate the ﬁeld count, the
+parity input and the missing estimate. No formal certiﬁcation or claim of priority.
+
+
+―― Page 2 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+1 The subﬁeld selected by transpositions
+For F let G be its normal closure group acting on the n embeddings. Put an edge between two
+embeddings if their transposition belongs to G.
+
+Lemma 1.1. If there is an edge, the connected components have a common size m > 1 and
+determine a unique largest proper subﬁeld K of F , possibly Q. Put d = n/m. The group is
+                                                  d
+                                                 Sm ⋊H
+
+where H is the group on the d embeddings of K. The extension F/K is primitive of group Sm in
+its degree-m action. Every Q-automorphism of F ﬁxes K pointwise. Its automorphism group has
+size am = 2 if m = 2 and am = 1 otherwise.
+
+Proof. Conjugating edges preserves the graph, so transitivity makes the components equisized.
+The edges in a connected graph generate its full symmetric group. These groups act independently
+on the components. Projection to the permutation group on components therefore has the entire
+Smd as kernel, proving the group formula and identifying the block ﬁeld K.
+
+    Any block system with blocks of size greater than one must put both endpoints of an edge in
+the same block. Otherwise their transposition moves one element of a block while ﬁxing another,
+contradicting the deﬁnition of a block. Thus every such system coarsens the component system.
+By the block–subﬁeld correspondence every proper subﬁeld lies in K. The action of the component
+stabilizer on its component is Sm .
+    Automorphisms correspond to the centralizer of G on the embeddings. Commuting with each
+transposition preserves its support, hence each component separately. This ﬁxes K pointwise.
+The centralizer for the relative extension is the center of Sm , giving the stated size.
+
+Counting without marking a subﬁeld. For a ﬁxed representative K, the distinct K-
+isomorphism classes sitting over a given absolute ﬁeld of the lemma correspond to embeddings
+K ,→ F up to AutQ F . All such embeddings have the same image by uniqueness, and all
+automorphisms ﬁx it pointwise. Thus their number is exactly | AutQ K|. This division is essential
+already for quartic ﬁelds with a quadratic subﬁeld.
+
+The new part of the rank. Over Q the permutation representation on the embeddings splits
+into the block-constant part and the direct sum of the standard representations within the blocks.
+The latter is irreducible: the separate symmetric factors have pairwise distinct irreducibles there
+and H acts transitively. By Frobenius reciprocity its multiplicity in the rationalized points over
+the normal closure is precisely rank E(F ) − rank E(K). This describes the particular multiplicity
+that must be controlled.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          2
+
+
+―― Page 3 of 10 ――
+
+
+ARITHMETIC GEOMETRY           /     SELMER GROUPS                                           20 DECEMBER 2026
+
+
+
+2 Field-counting inputs
+Use all pairs (K, m) with m | n, m ≥ 2 and [K : Q] = n/m, one representative per isomorphism
+class. At each place v of K give a degree-m étale algebra A over Kv weight
+
+                               | Disc A|v                 ∑
+                   uv (A) =               ,        Tv =       uv (A),     νv (A) = uv (A)/Tv .
+                              | AutKv A|                  A
+
+Use discriminant weight one at inﬁnity. Set
+                                           am            ∏      ∏
+                            cm (K) =          Res ζK (s)     Tv     (1 − (Nv)−1 )Tv ,
+                                            2 s=1        v|∞    v∤∞
+                                             cm (K)                     ∑
+                                  bK,m =                ,       Cn =          bK,m .
+                                           DK | AutQ K|
+                                            m
+                                                                        K,m
+
+Here cm (K) is for ordinary unweighted relative ﬁelds. The factor am removes the automorphism
+weighting in [BSW]. The local mass formula gives (1 − (Nv)−1 )Tv = 1 + Om ((Nv)−2 ).
+
+Field hypotheses.         The following two assertions suﬃce. Neither mentions the elliptic curve.
+ F1. For each ﬁxed pair, the number of relative Sm ﬁelds with NdF/K ≤ Y is asymptotic to
+     cm (K)Y . The limiting law of any ﬁnite list of local algebras is the product of νv .
+ F2. Cn < ∞ and the number of all degree-n ﬁelds of absolute discriminant at most X is
+     asymptotic to Cn X.
+
+Why F1 supplies the correct absolute groups. For ﬁxed K take large rational primes s
+splitting completely in its normal closure. At one designated place over s prescribe a product of
+a ramiﬁed quadratic ﬁeld and m − 2 copies of the ground ﬁeld. Require the remaining places over
+s unramiﬁed. This has limiting probability ≫K,m 1/s by F1. The ﬁnite-list law and divergence
+of the reciprocal prime sum on this Chebotarev set show that almost every relative ﬁeld meets at
+least one such condition. Its absolute inertia contains a single transposition, since it acts in just
+one block. The maximality of Sm−1 in Sm ensures K is the largest proper subﬁeld by Lemma 1.1.
+This argument also works for m = 2. Conversely the lemma includes every ﬁeld containing a
+transposition in exactly one pair.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                   3
+
+
+―― Page 4 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                 20 DECEMBER 2026
+
+
+
+3 An explicit distribution and a test for equality
+                                                            ∏
+Write w(E/J) for the global root number. For A =                j Aj at v set
+                                 ∏                                   ∏ ∑
+                                     j w(E/Aj )                 1−    v   A νv (A)⟨glyph 0f⟩v (A)
+                      ⟨glyph 0f⟩v (A) =                    ,   hK,m =                               .
+                                  w(E/Kv )                                 2
+
+Only inﬁnity and the bad primes of E/K matter. Other places remain good after extension. Let
+Y be the integer-valued random variable whose probability generating function is
+
+                                           1 ∑              (                 )
+                           ΦE,n (z) =            bK,m z g(K) 1 − hK,m + hK,m z .                            (1)
+                                          Cn K,m
+
+Thus computing the weights involves the ranks in lower degrees, including exceptional ﬁelds. Even
+their density-zero subsets in those degrees can matter here.
+
+Approximation for a given ﬁeld.               For ﬁelds of Lemma 1.1 put
+
+                                                      1 − w(E/F )/w(E/K)
+                                 B(F ) = g(K) +                          .
+                                                               2
+Set B(F ) = 0 otherwise. Under F1–F2, B(F ) tends in law to Y in total variation. Indeed
+DF = DK  m Nd
+             F/K , so by Section 2 and the automorphism calculation the limiting probability of
+each ﬁxed pair equals bK,m /Cn . The global root quotient is invariant under changing the marking
+of K, since E descends to Q. Therefore within that pair the second summand has limiting
+probability hK,m of being one. Restrict ﬁrst to a ﬁnite list of pairs of total probability above
+1 − δ. Their probabilities converge, leaving upper limiting mass at most δ for everything else.
+This proves total variation convergence by taking δ to zero. In particular the ﬁelds without a
+transposition have density zero.
+
+The parity input P. Assume (−1)rank E(J) = w(E/J) for the ﬁelds used here. It suﬃces to
+assume just the corresponding relative identities. One route is [DD, Theorem 1.2] with ﬁniteness
+of the two- and three-primary parts of Sha(E/J(E[2])). The recent preprint [O] claims suﬃcient
+ﬁniteness. We have not certiﬁed it. Under P, if K is selected by the lemma then
+
+                            g(F ) = B(F ) + 2 ⌊(rank E(F ) − rank E(K))/2⌋ .
+
+Thus lim inf X PX (g(F ) ≥ t) ≥ P(Y ≥ t) for every t, and the gain parity has exactly the predicted
+limiting law.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                      4
+
+
+―― Page 5 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+4 The exact obstruction
+Let A be the event of a transposition and let R(F ) = rank E(F ) − rank E(K) there. Denote the
+empirical law with discriminant cutoﬀ X by LX . Under P the coupling in Section 3 gives
+
+                            dTV (LX (g), LX (B)) ≤ PX (Ac ) + PX (A, R ≥ 2),
+            (1 − z 2 )z T PX (A, R ≥ 2, B ≤ T ) ≤ EX z B − EX z g      (0 < z < 1, T ≥ 0).
+
+On the indicated event the two exponents diﬀer by at least two, and the diﬀerence of the powers
+is nonnegative everywhere. Under F1–F2, B is tight. Consequently all four assertions below are
+equivalent.
+  (i) LX (g) converges in total variation to the law in (1).
+ (ii) For one ﬁxed z ∈ (0, 1), for instance z = 1/2, the mean of z g(F ) tends to ΦE,n (z).
+ (iii) PX (A, R ≥ 2) → 0.
+ (iv) For every ﬁxed pair (K, m), the share of relative Sm ﬁelds F/K with R ≥ 2 tends to zero,
+      ordered by relative discriminant norm.
+The inequalities prove the equivalence of the ﬁrst three by taking X → ∞ before T → ∞. For
+the last one, each ﬁxed pair has a strictly positive limiting weight. The contribution from the
+absolute groups excluded in Section 2 is negligible within each ﬁxed pair. Conversely, a ﬁnite list
+captures arbitrarily close to the full mass. No uniformity in K is required.
+
+A test with no rank in the quantity to estimate.               Fix a pair. For primes p > n let
+                             (            cor          )                     #Up (F/K) − 1
+          Up (F/K) = ker Selp (E/F ) −−→ Selp (E/K) ,           Zp (F/K) =                 .
+                                                                                  p−1
+Kummer theory injects the kernel of the trace on point groups modulo p into Up . This kernel has
+dimension at least R. Indeed the trace on the free parts modulo p has kernel of that dimension
+since the diagonal followed by trace is m. Any torsion discrepancy in the image can be removed
+by diagonal torsion using m−1 modulo p. Hence R ≥ 2 forces Zp ≥ p + 1.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           5
+
+
+―― Page 6 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+5 Counting ﬁnite lifts
+Theorem B. For a ﬁxed pair let AvgY be the uniform average over relative Sm ﬁelds of relative
+discriminant norm at most Y . A suﬃcient condition for (iv), independent of P and the ﬁeld-
+counting conjectures, is
+                                               min(Zp , p + 1)
+                          lim inf lim sup AvgY                 = 0.                       (2)
+                            p→∞     Y →∞           p+1
+In particular it suﬃces to bound lim supY AvgY Zp = o(p) along any unbounded sequence of
+primes. Under F1, F2 and P, these tests for each pair imply the full law (1).
+
+Proof. The displayed integrand majorizes the indicator of R ≥ 2 for every eligible prime. It is
+bounded by one, so arbitrarily large ﬁnite Selmer groups on a density-zero subset cause no issue.
+When P holds we can use threshold p2 + p + 1 on the odd relative sign, since failure there requires
+R ≥ 3.
+                                                                  ∑
+Finite Galois interpretation. Let V = E[p], U                  −→ Fp ) and W
+                                                             p −
+                                                      = ker(Fm                      = V ⊗ U . The
+group GK acts on the factors by the torsion and embedding actions. Since p ∤ m, the permutation
+module splits as the constants plus U . Shapiro identiﬁes Up (F/K) with classes in H 1 (K, W )
+satisfying the projected local Kummer conditions. Indeed diagonal and summation correspond to
+restriction and corestriction globally and locally, and the local Kummer maps commute with both.
+A cocycle is exactly a lift of the joint representation ρ to W ⋊ im ρ. Quotienting by conjugation
+by W gives cohomology. Discard the zero class and identify scalar multiples to get Zp .
+    At suﬃciently large p the local conditions away from p are unramiﬁedness of the class. At p
+one imposes the ﬁnite-ﬂat conditions after local Shapiro over the factors of F , including ramiﬁed
+ones. The appendix Affine_Lifts.pdf explains the local count, the ﬁeld interpretation and a
+ﬁxed-prime alternative. The normalized local factors multiply to one. This local identity does
+not determine the global average. For instance a positive density of odd relative gains already
+forces the mean of #Up to grow at least linearly in p.
+
+Gap. We do not know (2) for general cubic ﬁelds. Nor does ﬁniteness of each individual Tate–
+Shafarevich group allow one to exchange these limits. This is a suﬃcient estimate for the conjec-
+ture and may be stronger than necessary.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          6
+
+
+―― Page 7 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+6 Computing the law for a ﬁxed curve
+For a real place the mean relative sign is
+                                          ∑⌊m/2⌋
+                                           i=0     (−1)m−i−1 /((m − 2i)!2i i!)
+                                 Am =          ∑⌊m/2⌋                            .
+                                                  i=0    1/((m − 2i)!2i i!)
+
+Indeed every archimedean factor has root number −1, and i counts complex pairs. For m =
+2, 3, 4, 5 the values are 0, −1/2, 1/5, 3/13, respectively. At a complex place use (−1)m−1 .
+    At a multiplicative place write t = 1/Nv and η = 1 for split reduction, −1 for nonsplit. Then
+the local mean relative sign is
+                                                          ∏
+                                                           e=1 (1 − η t
+                                                     [xm ] m            e−1 xe )
+                                 Lm (t, η) = −η           ∏m                     .                (3)
+                                                    [x ] e=1 (1 − t xe )−1
+                                                       m            e−1
+
+
+To see this, group local ﬁelds by ramiﬁcation index e and residue degree f . Their mass is t(e−1)f /f
+by the totally ramiﬁed mass formula over the unramiﬁed subﬁeld and division by its f automor-
+phisms [M]. The sign of such a ﬁeld is −η f . Repeated factors have the factorial denominator,
+so the signed generating series is the exponential of the sum of −η f t(e−1)f xef /f . This gives
+the numerator before division by the base sign. The same argument without signs gives the
+denominator.
+
+Example. For y 2 − y = x3 − x2 the discriminant is −11, c4 = 16, c6 = −152. The only bad
+place 11 is split multiplicative since −c6 is a square unit there. For m = 3, 5, the respective ﬁnite
+factors are −10/133 and −21/16237. Thus
+
+                                                 64                 105572
+                                      hQ,3 =         ,     hQ,5 =          .
+                                                 133                211081
+
+Under P these are the exact limiting probabilities of odd gain among all cubic and quintic ﬁelds,
+hence lower bounds for positive gain. They would be the probabilities of gain exactly one if the
+higher-gain estimate held. The curve is held ﬁxed throughout. For an arbitrary curve, without
+computing any ﬁnite factors, |Am | alone shows these lower bounds are at least 1/4 and 5/13,
+respectively.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            7
+
+
+―― Page 8 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+7 How the distribution changes in composite degree
+For quartics the formula becomes
+                                            ∑
+              bQ,4 (1 − hQ,4 + hQ,4 z) +             bK,2 z aK (1 − hK,2 + hK,2 z)
+                                           [K:Q]=2
+ ΦE,4 (z) =                                                                          ,   aK = rank E χK (Q).
+                                              C4
+Here χK cuts out K and aK = g(K) by the rational eigenspaces. The ﬁeld weights in this identity
+are theorems, as is the distribution of the root sign. Only the promotion to the full rank law uses
+the additional hypotheses. In particular
+                                                               1       ∑
+                             lim inf PX (g(F ) ≥ r) ≥                           bK,2
+                                 X                             C4 [K:Q]=2, a ≥r
+                                                                           K
+
+
+without any arithmetic assumption. Apply this ﬁrst to a ﬁnite set of quadratic ﬁelds and then
+take the supremum. Every individual weight is positive.
+
+One explicit curve.√ Take A to be entry 4239 in the ICARM database [EKL] and E its −3
+twist. Over K = Q( −3) we gain at least 32 ranks, because the additional summand is A(Q) ⊗ Q.
+Section 7 of Quartic_Mixture.pdf and the attached integer certiﬁcate give
+
+                              bK,2 /C4 > 0.042,         lim inf EX g(F ) > 1.344.
+                                                           X
+
+The second inequality follows by multiplying the ﬁrst by 32. Neither depends on P, the lifting
+estimate, or an exact rank for A.
+
+A link to high ranks of twists. If an upper cutoﬀ R exists above which the fraction of quartics
+tends to zero, every quadratic twist by a nontrivial character has rank at most R. Conversely,
+under the proposed full law, a bound R on these twists puts the limiting support inside [0, R + 1].
+Thus even the question whether the predicted quartic distribution has bounded support encodes a
+separate rank problem. The quadratic density theorem alone does not discard a single high-rank
+twist from this sum.
+    For sextics there are three terms by top degree. A relative quadratic over a cubic carries
+the actual cubic gain. A relative cubic over a quadratic carries the actual quadratic gain. The
+remaining leading term comes from S6 ﬁelds. In particular no independence assumption on the
+earlier steps is justiﬁed by ordering the ﬁnal ﬁeld.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                        8
+
+
+―― Page 9 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+8 Which inputs are available?
+Field counts. For 2 ≤ n ≤ 5, F1 follows from [BSW, Theorems 1 and 2]. In degrees three and
+ﬁve, F2 follows by negligibility of non-symmetric groups [DH, B5]. In degree four combine [B4]
+with Section 1 of Quartic_Mixture.pdf, where the uniform quadratic count justifying summation
+over the quadratic ﬁelds is proved. In degree six F1 and F2 follow from the recent preprint [BL,
+Proposition 50 and Corollary 51] and [BSW] for the smaller relative degrees. The normalization
+for the imprimitive terms can also be derived directly as follows.
+                                                                                4/3+ε
+    For cubic extensions over quadratic ﬁelds use the uniform bound ≪ε DK             Y for noncyclic
+cubic extensions [LOW, Corollary 3.2], and for quadratic extensions over cubic ﬁelds the bound
+      1/2+ε
+≪ε D K      Y by the same class ﬁeld argument as for quartics. In the latter estimate use the bound
+≪ε DK Y for ideals of norm at most Y in bounded degree. For Y ≤ DK
+      ε                                                                 2 use the elementary divisor
+
+estimate. For larger Y , majorize the sharp cutoﬀ by e exp(−Na/Y ) and shift the Mellin integral of
+Γ(s)ζK (s)Y s to ℜs = 1/2. The residue is Oε (DKε Y ), and the line is O (D 1/4+ε Y 1/2 ) by convexity.
+                                                                         ε  K
+Thus at the absolute cutoﬀ Y = X/DK       m both sums over bases converge after division by X,
+
+since the base counts are O(Z) up to discriminant Z. Cyclic cubic steps satisfy the same needed
+                                                                              1/2+ε 1/2+ε
+summability by bounding characters of conductor norm ≤ Y 1/2 by Oε (DK             Y        ) from the
+class group and local units. They contribute o(X) for each ﬁxed base. These estimates also
+explain why one can ﬁrst let X grow for a ﬁxed K and only then vary the bound for DK . We
+make no claim that F1–F2 hold unconditionally in all higher degrees.
+
+Arithmetic. For n = 2 the upper-tail problem is solved by [S]. See Quadratic_Law.pdf for
+the separate low-corank input needed for rank one. For every ﬁxed E we obtain a comparison
+for the full cubic family in Cubic_Bounds.pdf. For particular rank-one curves, including 2z 2 =
+4x3 + 4x2 + 4x + 1, Cubic_Stability.pdf gives positive lower proportions of all cubic ﬁelds with
+ranks exactly one and exactly two, without P.
+    For every E and every n ≥ 3, Primitive_Growth.pdf gives
+
+                                          ≫E,n X 1/(n+3) /(log X)2
+
+Sn ﬁelds with gain at least two. Theorem C there improves the unconditional exponent to ⌊(n −
+3)/2⌋/(2n + 6) for n ≥ 10, which tends to 1/4. These lower counts are compatible with zero
+limiting proportion.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              9
+
+
+―― Page 10 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+Sources and scope
+  BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global ﬁelds
+      I, Theorems 1 and 2. Their automorphism weighting is removed in Section 2.
+
+      M M. Bhargava, Mass formulae for extensions of local ﬁelds, and conjectures on the density
+        of number ﬁeld discriminants.
+
+    DH H. Davenport and H. Heilbronn, On the density of discriminants of cubic ﬁelds II, Proc.
+       Roy. Soc. London Ser. A 322 (1971), 405–420.
+
+     B4 M. Bhargava, The density of discriminants of quartic rings and ﬁelds, Theorems 1 and
+        4.
+
+     B5 M. Bhargava, The density of discriminants of quintic rings and ﬁelds.
+
+     BL M. Bhargava and R. J. Lemke Oliver, The density of discriminants of sextic rings and
+        ﬁelds, Proposition 50 and Corollary 51. The degree-six assertion here takes the recent
+        preprint as an additional input.
+
+  LOW R. J. Lemke Oliver, J. Wang and M. M. Wood, The average size of 3-torsion in class
+      groups of 2-extensions, Corollary 3.2.
+
+    DD T. Dokchitser and V. Dokchitser, Root numbers and parity of ranks of elliptic curves,
+       Theorem 1.2.
+
+       O OpenAI, Finiteness of Tate–Shafarevich groups of abelian varieties over number ﬁelds,
+         December 19, 2026. Only cited as a possible route to P.
+
+       S A. Smith, The Birch and Swinnerton-Dyer conjecture implies Goldfeld’s conjecture, The-
+         orem 1.1.
+
+   EKL N. Elkies, Z. Klagsbrun and S. Li, ICARM Elliptic Curve Rank Leaderboard entry 4239.
+       The original high-rank curve and points are theirs.
+
+Scope of the prediction. The variable in (1) counts rank gain. Add rank E(Q) for the absolute
+rank. The use of a uniform distribution on isomorphism classes matters. Counting embedded
+subﬁelds, marked towers, polynomials, or ﬁelds with a speciﬁed closure group changes the problem.
+Total variation convergence, even if proved, would not by itself establish convergence of unbounded
+moments.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        10

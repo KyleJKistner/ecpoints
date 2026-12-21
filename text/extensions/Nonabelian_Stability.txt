@@ -1,0 +1,500 @@
+Nonabelian_Stability.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 9 ――
+
+RESEARCH DRAFT           /   NONABELIAN EXTENSIONS                          20 DECEMBER 2026
+
+
+Point and Selmer stability in nonabelian
+p-extensions
+Arbitrary generator rank and a test using commutator pairings
+
+    Fix an odd prime p and an elliptic curve E/Q with surjective mod-p representation. Let G be
+a finite nonabelian group of nilpotency class two and exponent p. Every commutator is central
+and every nonidentity element has order p. Sample all Galois extensions F/Q with group G by
+| Disc F | ≤ X, counting each field once. Set s(J) = corankZp Selp∞ (E/J).
+
+Main theorem (Proposed). Suppose G is a direct product of groups of the following forms, in
+any combination.
+  1. Groups as above in which the largest noncentral conjugacy class is at most p times the size
+     of the smallest noncentral class. This includes the cases |[G, G]| ≤ p2 or |G/Z(G)| ≤ p3 .
+  2. Elementary abelian p-groups.
+Then as X → ∞,
+                             P E(F ) = E(Q),      s(F ) = s(Q) −→ 1.
+                               (                               )
+
+Both statements then hold simultaneously at all intermediate fields.
+
+     In particular this covers every group in the stated class of order at most p6 . Indeed
+if |[G, G]| ≥ p3 then |G/Z(G)| ≤ |G/[G, G]| ≤ p3 in that range. Examples of unbounded order
+include the Heisenberg groups of order p2n+1 for every n ≥ 1 and the free class-two exponent-p
+groups on every m ≥ 2 generators, of order pm(m+1)/2 . Neither the number of generators nor the
+degree of an irreducible representation is bounded in this list. Each limit fixes G. No field inside
+F is held fixed.
+
+Status. This draft extends [CT] to higher-dimensional representations. It depends on the
+counting and conditional sampling arguments of [CC], [CT] and [HD], and the finite-level argument
+of [HD, Appendix A]. It has no complete formal proof or external peer review. Section 5 identifies
+the main tests for a specialist. We make no claim of priority.
+
+
+
+
+   Prepared with OpenAI Codex. Research draft, 20 December 2026.
+
+―― Page 2 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                                    20 DECEMBER 2026
+
+
+
+1 The finite group criterion
+Write C = [G, G], A = G/C and use the group law of [CC]
+
+                                  (h, c)(h′ , c′ ) = (h + h′ , c + c′ + 21 β(h, h′ ))
+
+in additive coordinates A × C for the alternating commutator map β. For 0 ̸= τ ∈ C ∨ , the form
+τ β has some rank 2n > 0. Take its nondegenerate quotient ρ : A → P , with alternating form ω.
+Put
+
+       K(h) = ker β(h, ·),       U (v) =                        Z(v) =           |K(h) ∩ ker ρ|,
+                                            ∑                              ∑
+                                                  |K(h)|,                                              v ∈ P.
+                                           ρh=v                           ρh=v
+
+These are positive weights, including at zero. For a nonzero v one has Z(v) ≤ U (v)/p, since
+h ∈ K(h) maps to v. We will test only the restriction to P × = P \ {0}. We retain the values at
+zero for taking products.
+    For a weight M on P × write M (S) for its sum over the nonzero vectors in a subset S. Define
+
+                                            2(p − 1)
+                                      α=              ,        M = U + αZ.
+                                            p(p2 + 1)
+The test for τ is
+
+                  M (R) ≤ M (P \ R⊥ )         for every totally isotropic subspace R ⊂ P.                       (1)
+
+Theorem 1.1. The proposed conclusion on points and corank holds if (1) is satisfied for every
+nonzero τ .
+
+Lemma 1.2. For any positive rational weights M , (1) is equivalent to a coupling with both
+marginals proportional to M and supported on pairs (v, w) with ω(v, w) ̸= 0. In particular
+max M/ min M ≤ pn suffices, on nonzero vectors.
+
+Proof. Use the bipartite graph given by nonorthogonality and Hall’s theorem after replicating
+vertices on both sides according to the cleared integer weights. Every subset spanning T has
+neighborhood P \ T ⊥ . It is enough to test the full subspaces T . The difference of the two sides of
+the Hall inequality is
+
+                        M (T ) − M (P \ T ⊥ ) = M (T ∩ T ⊥ ) − M P \ (T ∪ T ⊥ ) .
+                                                                          (                )
+
+
+Here R = T ∩ T ⊥ is isotropic and T ∪ T ⊥ ⊂ R⊥ . This proves sufficiency, and necessity follows
+by taking T = R. If dim R = j > 0, the right side of (1) involves p2n−j (pj − 1) vectors, the left
+pj − 1, and j ≤ n.
+
+1.1 Groups satisfying the criterion
+Put r(h) = dim β(h, A), the base-p logarithm of the conjugacy class size above h. Suppose the
+spread of r(h) on A \ ker ρ is at most one. Then the ratio of largest to smallest U on nonzero
+vectors is at most p by equal fiber sizes. This works for every weight U + tZ with 0 ≤ t ≤ α.
+Indeed for n ≥ 2 its ratio is at most p(1 + α/p) ≤ pn . For n = 1, K(h) maps onto the line through
+ρh when ρh = ̸ 0, so Z = U/p there. Thus the test holds in each case. The same proof for n ≥ 2
+allows spread at most n − 1.
+
+Research draft · Subject to verification                                                                         2
+
+―― Page 3 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                               20 DECEMBER 2026
+
+
+
+    In particular 1 ≤ r(h) ≤ min(dim C, dim G/Z(G) − 1) on this set. This proves the criterion
+when |C| ≤ p2 or |G/Z(G)| ≤ p3 , and constant noncentral class size is also sufficient. For the free
+group take A = Fm  p , C =    A and β(h, k) = h ∧ k. This group is free in the indicated variety by
+                           ⋀2
+
+choosing images of the basis and their brackets in the additive coordinates. Here r(h) = m − 1 for
+h ̸= 0. In the Heisenberg case β is a nondegenerate alternating form with one-dimensional target,
+so r(h) = 1 for h ̸= 0.
+    For a direct product, P is the orthogonal sum of the corresponding quotients Pi , using
+Pi = 0 on factors where τi = 0. The kernels K(h) and ker ρ are products, so U (v) = Ui (vi ) and
+                                                                                       ∏
+
+Z(v) = Zi (vi ) including zero components. Draw v with weights M on nonzero vectors. Condition
+         ∏
+
+on the first nonzero component index i and every other component value. The conditional weight
+on vi ̸= 0 is proportional to
+
+                          Ui (vi ) + tZi (vi ),    t=α          Zj (vj )/Uj (vj ) ∈ [0, α].
+                                                         ∏
+
+                                                         j̸=i
+
+Couple this component as above and leave all others unchanged. The resulting vector has the
+desired marginal and the pairing is nonzero since each unchanged component contributes zero.
+This proves the main theorem from Theorem 1.1.
+
+1.2 Two more sufficient conditions
+The same argument works if dim C ≤ n + 1 for the given τ . Indeed |K(h)| ranges over a ratio at
+most pdim C−1 when ρh ̸= 0. The same ratio bound holds for |K(h) ∩ ker ρ| since β(h, ker ρ) ⊆ ker τ .
+Equal fiber sizes give the required ratio bound pn for any nonnegative combination of U, Z.
+   Here is a criterion using the ranks of the scalar forms only. It works simultaneously for every τ
+if
+                                          p− rank(ℓβ) ≤ (1 − 1/p)2 .                             (2)
+                                    ∑
+
+                                        0̸=ℓ∈C ∨
+
+In particular it suffices that every nonzero scalar form has rank strictly larger than dim C. For
+the proof take B = ker ρ, Dℓ = rad(ℓβ), Bℓ⊥ = {h : ℓβ(h, B) = 0}. Orthogonality of the additive
+characters of C gives, for 0 ≤ t ≤ α,
+
+           |C|                    ∑ (                                                )
+               (U (v) + tZ(v)) =       #{h ∈ Dℓ : ρh = v} + tp−2n #{h ∈ Bℓ⊥ : ρh = v} .
+           |A|                   ℓ∈C ∨
+
+Indeed sum first over the second argument in A or B. At ℓ = 0 the contribution per vector is
+|B|(1 + tp−2n ). For R of dimension 1 ≤ j ≤ n the surplus on the right of (1) from this term is
+
+                           |A|(1 + tp−2n )(1 − p−j )(1 − pj−2n ) ≥ |A|(1 − 1/p)2 .
+
+For each ℓ ̸= 0 the entire mass off zero is at most
+
+                                    |Dℓ | − |B ∩ Dℓ | + tp−2n |Bℓ⊥ | ≤ |Dℓ |.
+
+Here |Bℓ⊥ | = p2n |B ∩ Dℓ | by the rank of the pairing between B and A, and t ≤ 1. Summation
+proves the claim. Since these arguments apply to all t ∈ [0, α], the product proof also allows these
+factors.
+
+
+
+
+Research draft · Subject to verification                                                                    3
+
+―― Page 4 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                                      20 DECEMBER 2026
+
+
+
+2 Representations and integral lattices
+Let H(P ) = P × Fp with bracket ω and the same half-bracket law. For each τ and linear
+L : A → Fp use
+                      θ : G → H(P ),    (h, c) 7→ (ρh, τ c + L(h)).
+As in [CT], any irreducible representation over Qp with central character ζpτ on C factors through
+such a map. Elements above ker ρ act by scalars and their exponents on (h, 0) extend to L. Linear
+characters are treated by [CT, Proposition 1.1], which handles the abelianization inside the original
+field measure for every such G.
+    Choose symplectic coordinates (a, b) with ω((a, b), (a′ , b′ )) = b · a′ − a · b′ . Let ζ = ζp . Act on
+the basis bj for j ∈ Fnp by
+
+                      Xa bj = bj+a ,       Yb bj = ζ b·j bj ,     R(a, b, c) = ζ c+(a·b)/2 Xa Yb .
+
+The factor 1/2 in the exponent is in Fp . The multiplication law follows from Yb Xa = ζ b·a Xa Yb . This
+is the unique irreducible with this action of the center. Indeed the Yb have distinct simultaneous
+weights and the shifts permute them transitively. In any such irreducible, translating one weight
+vector supplies this entire basis. Its conjugates by Gal(Qp (ζ)/Qp ) exhaust the nontrivial central
+characters. The contragredient occurs among them as well.
+    Let π = ζ − ζ −1 , λ2 = π, Λ = Zp [ζ, λ]. With Xi the ith basic shift use the tensor lattice B
+with basis                                n
+                                 eJ = λ−|J|         (Xi − 1)Ji b0 ,      0 ≤ Ji < p.
+                                                ∏
+
+                                                i=1
+
+This is a tensor product of the integral shift and phase lattices of [HF, Section 2] over the same
+coefficient ring. It is defined over the global order Z[ζ, λ]. For one factor stability follows from
+the binomial expansion of Xip = 1 with vλ (p) = 2(p − 1), and from the formula Yi (Xi − 1) =
+(ζ(Xi − 1) + ζ − 1)Yi . Thus all tensor products and central scalar actions are integral.
+    Twisting a product of E by the resulting global integral representation of G gives an abelian
+variety over Q with Tate module T = Tp E ⊗ B, tensor over Zp . The involution fixing the original
+bj and negating λ preserves this variety and commutes with the action. Denote it by C. Put
+V = E[p]. Modulo λ the module is V ⊗ D, where
+
+                                  D = Fp [u1 , . . . , un ]/(upi ),       eJ ↔ uJ .
+
+The action on D is trivial and C splits it by total parity as D0 ⊕ D1 . The lattice action above
+v = (a, b) is 1 + λAv modulo λ2 , where
+
+                                            Av =          ai ui + (bi /2)∂ui .
+                                                    ∑(                      )
+
+                                                      i
+
+For v ̸= 0 let Kv = ker Av , Iv = im Av . These refer to D, as distinct from K(h) ⊂ A.
+
+Lemma 2.1. For v ̸= 0 the operator Av has pn−1 blocks, each of length p. Whenever ω(v, w) ̸= 0
+the map Kv → D/Iw is an isomorphism. The algebra generated by the squares A2v is End(D0 ) ⊕
+End(D1 ).
+
+Proof. Expanding Rp = 1 and dividing by λp gives Apv = 0. The commutator [Av , Aw ] = ω(v, w)/2
+is a nonzero scalar for such a pair. For a basis ki of Kv the vectors Ajw ki , 0 ≤ j < p, are
+
+Research draft · Subject to verification                                                                           4
+
+―― Page 5 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                        20 DECEMBER 2026
+
+
+
+independent by applying the highest power of Av first. Since dim Kv ≥ dim D/p, they form
+a basis. This proves the block and complement assertions. Taking homogeneous ki also gives
+dim(Kv ∩ D0 ) − dim(Kv ∩ D1 ) = 1 since p is odd and dim D0 − dim D1 = 1.
+    By polarization the squares generate 2ui ∂i + 1, whose eigenvalues distinguish the p powers in
+each variable. Thus the algebra contains every monomial projector. It also contains u2i , ∂i2 , and
+ui uj , ∂i ∂j , ui ∂j for distinct indices. These moves, isolated by the projectors, connect the monomials
+within each total parity. Indeed remove pairs of powers and pairs of odd exponents, then move a
+remaining single power to the first variable. All reverse moves have nonzero coefficients since the
+exponents are below p. This gives all matrix units in each sign.
+
+2.1 The pairing
+Set m0 = n(p − 1)/2. Use the involution on the basis just described and the scalar automorphism
+∗ of [HD, Appendix A], adjoining ι2 = −1 unramified if necessary. Thus λ∗ = ιλ, ζ ∗ = ζ −1 and
+ι∗ = ι. On the permutation coordinates take
+
+                                           [x, y] = π m0       ⟨xj , yj∗ ⟩E .
+                                                           ∑
+
+                                                           j
+
+This uses one Weil pairing and the tensor product of n scalar Gram forms of [HD]. Each scalar
+Gram matrix is integral, with reduction supported on the anti-diagonal ji + ki = p − 1 and units
+there. The tensor product is therefore perfect. On total parity s normalize the reduction by ιs .
+The entries are then over Fp , the signs are orthogonal and the transpose sign is ϵs = −(−1)m0 +s .
+In fact the ratio of the swapped scalar entries on the anti-diagonal is ι|K|−|J| = (−1)m0 −|J| . All
+Kummer comparisons in [HD, Appendix A] apply with pn copies of V , so the positive conditions
+are self-annihilating separately in each sign. In particular at each finite level the residual images
+of the left and right kernels coincide in the indicated coordinates. This follows by pairing a lifted
+right class against degree two at that level, then projecting the resulting functional to the original
+coefficient ring and using equal dimensions in Smith form. The coefficient extension is made only
+once.
+
+3 Ramification with independent commuting directions
+At a good tame prime q of the original support write h, c, f for the marked inertia and quotient
+Frobenius data of [CT]. Put v = ρh and z = ρf . We have ω(v, z) = 0. Write Fq for the untwisted
+residual Frobenius on V , Jq = V Fq , Uq = V /(Fq − 1)V and w = dim Jq = dim Uq . Use coordinates
+of local H 1 in
+                                        (Uq ⊗ D) ⊕ (Jq ⊗ D)
+given by evaluation at the chosen Frobenius and tame inertia. The natural map Jq → Uq is denoted
+by a 7→ ā. It has rank zero at width one and rank two at width two.
+
+Lemma 3.1. If v ̸= 0 the full residual Kummer condition is
+
+                       (Uq ⊗ Kv , 0) + span{(ā ⊗ Az b, a ⊗ Av b) : a ∈ Jq , b ∈ D}.
+
+In particular it needs no scalar coordinate of the lifted Frobenius. It allows nonproportional v, z.
+
+Proof. Let R0 be the lattice inertia matrix. Conjugation multiplies it by any prescribed pth root of
+unity, hence every eigenvalue occurs pn−1 times. The map (R0 − 1)/λ therefore has rank pn − pn−1
+
+Research draft · Subject to verification                                                                5
+
+―― Page 6 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+in both characteristics by Lemma 2.1. Its nonzero Smith factors are units, and the saturated fixed
+lattice B 0 reduces onto Kv . It is Frobenius stable since the two images commute.
+    Write D = T [1/p]/T . The infinite local Kummer image at q is zero. Thus the residual condition
+is the kernel of the map into H 1 (Qq , D) under division by λ. On the divisible group from Tp E ⊗ B0 ,
+Frobenius minus one is surjective by the good reduction eigenvalues and the finite order of the
+lattice action. The unramified classes in the first summand of the formula therefore map to zero.
+For a, b as stated take integral lifts. The class of a ⊗ b/λ is locally invariant in D. Its connecting
+cocycle is d(a ⊗ b)/λ modulo λ. The elliptic action on the lift of a differs from the identity by a
+multiple of p at Frobenius, and both lattice actions have the indicated linear terms. This gives the
+displayed pair. The span has inertia image Jq ⊗ Iv and contains the full Uq ⊗ Kv in its kernel after
+the first summand is included. These dimensions sum to wpn , the full local positive dimension.
+This proves equality.
+
+3.1 Excess of a restricted condition
+For J ⊆ Dg let δq (J) be the dimension on V ⊗ J of the pulled-back condition minus w dim J. Use
+the notation
+                           tv (J) = dim(J ∩ Kvg ) − dim im(J → Dg /Ivg ).
+In the case v ̸= 0, the formula just proved gives
+                         δq (J) = w tv (J) − rank(Jq → Uq ) rank Φv,z,J ≤ w tv (J),                  (3)
+                        Φv,z,J : J ∩ Ivg −→ Dg /(J + Kvg ),   Av b 7−→ Az b.
+The map is defined since Az preserves Kv by commutation. Indeed the unramified kernel contributes
+w dim(J ∩ Kvg ). The possible inertia values in Jq ⊗ (J ∩ Ivg ) must satisfy exactly the displayed
+tensor obstruction to lifting into Uq ⊗ J. For instance, take n = 2, Av = u1 , Az = u2 , J = ⟨u1 ⟩ and
+w = 2. Then tv (J) = 0 but Φv,z,J has rank one since the class of u2 survives. The excess is −2.
+   For v = 0 and trivial projected inertia use the unramified condition. For v = 0 with nontrivial
+projected inertia let c0 = (ζ τ c+L(h) − 1)/λ2 mod λ, nonzero. The central calculations of [HF,
+Section 2] give
+   • At w = 1, a graph (−A2z b, c0 b) in unramified and ramified coordinates. The excess is
+     − codimJ {b ∈ J : A2z b ∈ J}.
+   • At w = 2 and z ̸= 0, the condition (V ⊗ Iz ) ⊕ (V ⊗ Kz ) with excess 2tz (J).
+   • At w = 2 and z = 0, a scalar graph with excess zero. At w = 0 there are no local terms.
+For clarity, inertia forces divisibility representatives of invariants to have the form b′ /λ2 . At width
+one the numerator modulo λ2 has form a1 ⊗ b − λa2 ⊗ Az b + λa1 ⊗ b′′ with (Fq − 1)a2 = a1 . Its
+connecting value in coinvariants uses only the a2 term at second order, giving the stated graph.
+At width two and z ̸= 0 the image Iz comes from numerators divisible by λ. Every vector of Kz
+lifts to a Frobenius-fixed vector of the lattice factor by the same Smith rank calculation as for R0 ,
+including any central phase. This gives the second summand since p ∈ λ3 Λ. For z = 0 both lattice
+operators are scalar.
+
+4 Counting the increments and using the prime switches
+The marked law of [CT, Lemma 2.1] is on the original G-extensions. With T the logarithm of the
+logarithm of the tame support bound, every admissible (h, c, f ) has limiting frequency per T equal
+
+Research draft · Subject to verification                                                               6
+
+―― Page 7 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+to 1/((p − 1)|A|), further multiplied by γw for width w, where γ1 = 1/p, γ2 = 1/(p(p2 − 1)). This
+uses the weighted symbol comparison before imposing lift equations. It permits oP (T ) small primes.
+The fact that the group H(P ) is now larger does not change these frequencies. In particular the
+following mass formulas count each element, without identifying scalar multiples.
+    For each nonzero v ∈ P ,
+   • There are |C|U (v) admissible triples with ρh = v.
+   • There are |C|(p − 1)Z(v)/p admissible triples with ρh = 0, nontrivial projected inertia and
+     ρf = v. Indeed sum first over f and use h ∈ ker ρ ∩ K(f ). The scalar τ c + L(h) must be
+     nonzero, leaving |C|(p − 1)/p choices even for h = 0.
+Thus the upper bound for the combined noncentral excess and the width-two central excess,
+summed and divided by T , is
+                              |C|(γ1 + 2γ2 ) ∑
+                                               (U (v) + αZ(v)) tv (J) + oP (1).
+                                (p − 1)|A| v̸=0
+
+The sum is nonpositive. For coupled v, w′ as in Lemma 1.2, Lemma 2.1 gives dim(J ∩ Kvg ) ≤
+dim im(J → Dg /Iwg ′ ). Take the mean with the two common marginals. At width one the central
+contribution is strictly negative in the limit unless J is stable under every A2z , since Z(z) > 0 for
+all z ̸= 0. By Lemma 2.1 the exceptions are precisely
+
+                                 J = (D0 ⊗ B0 ) ⊕ (D1 ⊗ B1 )    (Bi ⊆ Fgp ).
+
+They have zero excess at each good prime. For the noncentral formula, both Av , Az are odd, so
+Φv,z,J = 0 on each such J by choosing preimages of the opposite parity with the same multiplicity
+indices as the input. Also tv (J) = 0 there by the isomorphism Kv → D/Iw′ , which preserves parity,
+and the equality of parity dimensions for all Kw′ in Lemma 2.1. The central formulas give zero
+immediately. All actual increments, including the correction in (3), depend only on the retained
+labels and widths.
+
+4.1 Application of the residual argument
+We detail which assertions are needed from the companion proofs. Use the localization systems on
+subspaces of V ⊗ Dg obtained from all J ⊂ Dg , and their dual restrictions. For each fixed g there
+are finitely many. Enlarge the conditions at the fixed places to full cohomology for this calculation.
+Select a silent slot with h = 0 and τ c = 1 by labels, width and interval order, before revealing any
+of its readings. This removes the dependence of all width-two scalar graphs with v = z = 0 and
+nontrivial projected central inertia on the unrecorded central Frobenius values, by [CT, Section 4].
+In fact this slot is absent from every bracket equation. Its character values at the relevant good
+primes translate the graph parameters independently in the group model. No other condition
+needs this slot by Lemma 3.1. After replacement omit this slot and its readings. The two lists of
+directed symbols determine both v, z for every other slot. These steps have the same error o(1) in
+total variation as in [CT].
+    On revealing the primes as in [HD, Section 5], the residual coefficient is a sum of copies
+of V and the test fields are generated by a bounded list of V -cocycles. Thus the conditional
+localization estimate there applies, including at p = 3. The dimension proof uses only bounded
+jumps, negative mean on all nonexceptional spaces, zero increments on the exceptions, and dual
+excess on a restricted space R ⊆ J ∨ equal to δq (R⊥ ) − δq (J). These have just been verified or,
+
+Research draft · Subject to verification                                                            7
+
+―― Page 8 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+for the last identity, follow from local duality. The width-one central reserve is transverse. A
+sufficiently small positive multiple of T such slots leaves all strict gaps intact for the fixed finite
+list. Consequently the subspace and dual estimates of [HD, Section 5] give vanishing in probability
+on every J containing no nonzero exceptional space. On each whole sign the local conditions are
+self-annihilating outside the fixed set. The codimension bound there for the strict dual therefore
+holds here as well. The reserve argument gives tight residual dimensions and joint independence
+in H 1 (Q, V ) of the coordinates within each basis vector’s own sign, jointly across both signs, with
+probability tending to one, first for enlarged conditions and hence also for the true ones.
+
+4.2 Higher lifts and descent
+Restart with the actual sample. For each projection separately use silent positions with h = 0
+and the same fixed c satisfying τ c = 1. Keep both external lists as in [CT, Section 4]. There are
+no bracket equations involving these slots, so two draws per slot and independent bits preserve
+the measure. Each change acts as a scalar switch by ζ ψi on the lattice, trivial at the required
+fixed places. The finite-level comparison and the mixed term in [HD, Appendix A] apply using
+the pairing above. In particular, over the square-free ring R′ before introducing the next variable,
+the reduced global action is the common action on V times the old scalar switches. The original
+H(P )-action is trivial there. No projected field ramifying at a trial slot occurs in the testing field.
+    For precision, the proof in [HD, Section 6] uses the image of the tuple of old cocycles on the
+kernel of the action on V and old switches. Write ds for the residual dimensions in the two signs
+and d∗ = d0 + d1 . The image in the coordinates of the respective signs fills
+                            (V ⊗ R′ )N ,      N = d0 (pn + 1)/2 + d1 (pn − 1)/2.
+The opposite-sign coordinates of each vector vanish identically and are omitted. The following
+three steps prove surjectivity. Modulo the maximal ideal independence persists since the joint
+linear and switch quotient contains the central (−1, 0) by a pth power. Simplicity and scalar
+endomorphisms give full residual image. Conjugation by inertia at an old mark multiplies by 1 + ti
+or its inverse, making the image an R′ -submodule. Apply Nakayama.
+                                                                                      n    2
+    For k old slots the record degree is thus bounded above by | GL2 (Fp )|pk |R′ |2p d∗ +d∗ . Commuta-
+tors on this kernel preserve both sets of readings and translate the primitive matrices by −Q + ϵs Q†
+on sign s. The two perfect residual forms and the full tuple allow all elementary Q independently
+in the signs. This gives the targets of [HD, Section 6] with exactly the transpose signs ϵs (−1)j at
+mixed degree j. The Fourier argument therefore applies, with precision and dimension bounds
+fixed before the number of trials is taken. At depths 2j in λ the two signs alternate which one
+has the full symmetric block. The equality of kernel reductions and their sign splitting give a
+probability of a drop at least 1 − 1/p over each pair of tested digits while the kernel survives, up
+to the averaged errors of [HD, Section 7]. Telescoping as there gives probability tending to zero
+for a free factor of the twist Selmer dual.
+    To see the exact corank implication, write Fθ = F ker θ and Lθ for its maximal abelian subfield.
+Let B be the abelian subgroup of H(P ) generated by phases and the center. Put K ′ = FθB and
+         {phases}
+M ′ = Fθ          , where the latter subgroup consists of (0, b, 0). On the rational Selmer module the
+characters of B nontrivial on the center are grouped by their kernels into pn orbits under scalar
+powers, all conjugate by shifts. Thus
+                                    s(Fθ ) − s(Lθ ) = pn (s(M ′ ) − s(K ′ )).
+The induced representation of the central-coordinate character of B is exactly the shift and phase
+
+Research draft · Subject to verification                                                              8
+
+―― Page 9 of 9 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+representation. By Shapiro, the augmentation decomposition over K ′ , and isogeny invariance, the
+Zp -corank of the integral twist used here is 2(s(M ′ ) − s(K ′ )). The factor two comes from adjoining
+λ once to the cyclotomic coefficient field. Vanishing therefore rules out the contribution of every
+irreducible factoring through this projection and nontrivial on its center. Take the finite union
+over τ, L. The linear contributions, descent of torsion by the ramification of each cyclic quotient,
+and passage from equal rank to equal points are exactly the arguments of [CT, Section 1]. That
+paper’s support-to-discriminant comparison applies to the original G. This proves Theorem 1.1
+subject to the indicated companion proofs.
+
+5 Boundaries and verification priorities
+The criterion is substantive. For A = Fp ⊕ F3p , C = F3p , β((a, y), (a′ , y ′ )) = ay ′ − a′ y, a nonzero
+central character has a plane as its symplectic quotient. One line has mass p2 times each of the
+other p lines, violating (1). By [CT, Section 5] a restricted residual Selmer dimension actually
+grows at least linearly in log log X in probability in this example. It gives no lower bound for
+Mordell–Weil rank. The method here handles higher ranks of the commutator form. It does not
+eliminate the imbalance in this example. Groups having elements of order p2 , groups of higher
+nilpotency class, and the prime two also lie outside this theorem.
+    The central points to audit are the weighted comparison of directed symbols in [CC], the
+conditional exposure under the actual lifting constraints in [HD] and [CT], the compatible finite-
+level comparison of [HD, Appendix A], and Lemma 3.1 here. The count is an independent question.
+Neither its explicit leading constant nor its Gaussian limit is needed for the Selmer conclusion.
+
+Companion drafts
+[CC] Counting Galois extensions of class two. Especially the lift parametrization and Proposition
+      3.1. The analytic input is Lemke Oliver and Smith, Faithful Artin induction and the
+      Chebotarev density theorem, Theorems 1.9 and 6.7.
+[CT] Selmer stability for groups of class two. The 2-dimensional projection case. Sections 2 and 4
+       give the distribution and switch argument inside the original family.
+[HD] Varying the quotient in Heisenberg extensions. Sections 5–7 and Appendix A are the
+      principal dependencies.
+[HF] Central twists of a fixed Heisenberg extension, Sections 1–2. Use [HD, Appendix A] for the
+      higher argument.
+
+
+
+
+Research draft · Subject to verification                                                                9

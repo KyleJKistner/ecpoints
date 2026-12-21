@@ -1,0 +1,9 @@
+.DS_Store
+.lake/
+__pycache__/
+*.py[cod]
+.venv/
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz

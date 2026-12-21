@@ -1,0 +1,219 @@
+Uniform_Moments.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 4 ――
+
+RESEARCH SUPPLEMENT                                                              20 DECEMBER 2026
+
+
+Uniform rank moments in towers
+with a cubic last step
+
+1 The assertion and the summation over bases
+Let k be a number ﬁeld and E/k an elliptic curve admitting a degree-two isogeny over k. Write
+DJ = | Disc(J/Q)| and s(J) = corankZ2 Sel2∞ (E/J). Fix a nonempty collection K of degree-d
+extensions K/k, up to k-isomorphism, with #{K ∈ K : DK ≤ B} ≪ B. Let F(X) consist of the
+ﬁelds F/k with DF ≤ X admitting a k-embedding of some K ∈ K with [F : K] = 3. Count F
+once up to k-isomorphism, forgetting the embedding.
+
+Theorem 1.1. For some η > 0 one has #F(X) ⟨glyph 10⟩ X and
+                            ∑                            ∑
+                                     2η rank E(F ) ≤              2ηs(F ) ≪ X.
+                          F ∈F (X)                     F ∈F (X)
+
+Consequently the proportion with s(F ) ≥ t is O(2−ηt ), uniformly for t ≥ 0 and all suﬃciently
+large X. All positive power moments of the full rank and corank are bounded.
+
+1.1 Two estimates with diﬀerent dependence on the base
+Put n = [K : Q], D = DK and DJ = NK/Q dJ/K for an extension of K. Constants may depend on
+E, k, d and on the ﬁxed collection in the theorem. For Y ≥ 1, let NK (Y ) count cubic extensions
+of K up to K-isomorphism with DF ≤ Y . By Lemke Oliver–Wang–Wood [1, Corollary 3.2], and
+the cyclic estimate below,
+                                       NK (Y ) ≪ε D4/3+ε Y.                                   (1)
+We will show for a constant A independent of K, Y that
+                                         ∑
+                                                   2s(F )/2 ≪ DA Y.                            (2)
+                                 DF ≤Y, [F :K]=3
+
+
+    The point of (2) is linear growth in Y . Even a large ﬁxed exponent A suﬃces, since we can
+give that estimate arbitrarily small weight.
+    By the discriminant formula DF = D3 DF , take Y = X/D3 , skipping D3 > X. Hölder’s
+inequality with 0 < 2η < 1 bounds the sum of 2ηs(F ) for this K by
+
+                                     ≪ε XD−3+(4/3+ε)(1−2η)+2Aη .
+
+For suﬃciently small ε, η > 0 the exponent is below −1. Dyadic summation over K proves
+the upper bounds, since repetitions only increase the sum. One ﬁxed K already supplies ≫ X
+extensions by [2, Theorem 2], and each F aﬀords at most 3d embeddings of that K over k.
+Kummer theory gives rank E(F ) ≤ s(F ).
+
+―― Page 2 of 4 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+2 From squareclasses to quartic ﬁelds
+Fix a ﬁnite set S of places of k containing inﬁnity, the dyadic places and the places of bad
+reduction of E. Let H(J) ⊂ J × /J ×2 be the classes unramiﬁed away from the places above S.
+The two kernels of the isogeny and its dual are isomorphic to µ2 . At good places of odd residue
+characteristic the Kummer images are unramiﬁed. The exact sequence of Selmer groups for the
+composition [2] therefore gives
+
+                    2s(J) ≤ # Sel2 (E/J) ≤ # Selϕ (E/J) # Selϕb(E ′ /J) ≤ #H(J)2 ,
+
+where ϕ : E → E ′ is the isogeny. The ﬁrst inequality uses the surjection from Sel2 onto Sel2∞ [2].
+The S-unit sequence gives #H(J) ≪ # Cl(J)[2] in bounded degree, since the class group of the
+ring of S-integers is a quotient of Cl(J).
+
+2.1 Cyclic cubic extensions
+                                √
+The conductor has norm at most Y . Per conductor f there are ≪ε h3 (K)(Nf)ε cubic characters,
+where h3 (K) = # Cl(K)[3]. Indeed there are at most three choices on units at each tame conductor
+prime and boundedly many above three, with the remaining choices unramiﬁed. Use ζK (1 + ε) ≤
+ζ(1 + ε)n to count ideals and the usual class number bound h(K) ≪ε D1/2+ε . Thus there are
+≪ε D1/2+ε Y 1/2+ε cyclic ﬁelds. By [3, Theorem 1.1], #H(F ) ≪ (D3 Y )1/2−δ for some δ > 0
+depending only on n. This proves their part of (2) on taking ε < δ.
+
+2.2 The noncyclic case
+The norm on H(F ) splits by restriction from H(K) since [F : K] = 3, and #H(K) ≪ D. Each
+nonzero class in the norm kernel gives a distinct S4 -quartic ﬁeld L/K with cubic resolvent F .
+Indeed Shapiro’s lemma identiﬁes the full norm kernel on squareclasses with H 1 (K, M ) for the
+sum-zero plane M ⊂ F32 on the three embeddings. If ρ : GK → S3 is the cubic action, a cocycle
+z yields the action x 7→ ρ(g)x + z(g) in M ⋊ S3 = S4 . The image of ker ρ is an S3 -submodule of
+M . A zero image would give a class inﬂated from H 1 (S3 , M ) = 0, by inﬂation–restriction at the
+normal C3 with no invariants. Otherwise simplicity gives every translation, hence full image.
+    The action on partitions into pairs is precisely ρ. Conjugacy by translations gives cobound-
+ary equivalence. Any further conjugacy preserving the cubic action would give an element of
+AutK (F ) = 1. Thus the correspondence is injective, including as F varies.
+    Outside S, restrict the permutation module to inertia. Shapiro on each orbit gives zero
+restriction for the class because the stabilizers are inertia groups of the local cubic factors. The
+plane M is a direct summand, so vanishing holds there too. Hence inertia ﬁxes an aﬃne point and
+acts on the other three letters as on the cubic embeddings. The permutation conductors agree,
+even at wild primes. Above S all local degrees are bounded, so local ﬁniteness gives DL ⟨glyph 10⟩ DF .
+Thus (1) handles the zero class, and it suﬃces to count the lifts with T ≤ DF < 2T and DL ⟨glyph 10⟩ T
+by O(DC T ) for T ≥ 1. Summing the dyadic intervals then proves (2).
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            2
+
+―― Page 3 of 4 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                          20 DECEMBER 2026
+
+
+
+3 Integral coordinates for the lifts
+Write U ⟨glyph 16⟩ V for U ≪ DC V with an exponent independent of K, T that can increase from line to
+line. Write U ⟨glyph 10⟩D V when both inequalities hold.
+
+3.1 The quadratic map
+For x ∈ L write xi for its four conjugates over K. The three partitions into pairs are the
+embeddings of F . The formula
+
+     q : L/K −→ F/K,          x 7−→ (x1 x2 + x3 x4 , x1 x3 + x2 x4 , x1 x4 + x2 x3 ) (mod constants)
+
+deﬁnes a quadratic map on quotient vector spaces by Galois descent. Translation by a constant
+adds a common term, and integral inputs have integral outputs. In K-bases the two ternary
+quadrics cut out four geometric points in P2 . Indeed their diﬀerences in the displayed triple
+factor, for example as (x1 − x4 )(x2 − x3 ), so equality of all three entries means that three xi
+coincide. The points are the images of the four coordinate axes and form a projective frame.
+They recover L as a Galois set of embeddings. There is no common K-point. Every nonzero
+K-linear combination is nonsingular, since a singular conic through this frame must be two lines
+joining paired points, and no partition is Galois ﬁxed.
+
+3.2 Choosing integral vectors
+For J = L, F put m = [J : K] − 1. Realize ΛJ = OJ /OK as a lattice by orthogonally projecting
+conjugate coordinates oﬀ the constants above each embedding σ of K. Use the usual Euclidean
+norm with conjugate embeddings both counted. Taking the quotient by the diagonal lattice OK
+                                         1/2
+shows that the covolume is ⟨glyph 10⟩ Dm/2 DJ , by the discriminant formula.
+      Greedily take shortest vectors independent over K of their predecessors, with lengths b1 ≤
+· · · ≤ bm . The ith length is at most the ordinary successive minimum of index (i − 1)n + 1, as the
+preceding K-span has
+        ∏              √ real dimension (i − 1)n after scalar extension. Minkowski’s second theorem
+gives i bni ≪ Dm/2 T . Let Bσ be the column matrix of this basis in orthonormal coordinates
+over σ and I the index of its OK -span in ΛJ . Computing the same sublattice covolume in two
+ways yields                            √      ∏              ∏
+                                     I T ⟨glyph 10⟩      | det Bσ | ≤    bni .
+                                                σ              i
+                      ∏              √                                    ∏
+Hence I ⟨glyph 16⟩ 1 and ( i bi )n ⟨glyph 10⟩D T . Each determinant is ≫ D−C                    i bi , by bounding the other
+factors separately. Cofactors now bound row i of Bσ−1 by ⟨glyph 16⟩ 1/bi .
+
+3.3 The coeﬃcient bounds
+Denote the input lengths by λ1 ≤ λ2 ≤ λ3 and output lengths by µ1 ≤ µ2 . Each coeﬃcient
+of xi xj in output h belongs to IF−1 OK , where IF is the output index, and has supremum norm
+⟨glyph 16⟩ λi λj /µh by the inverse matrix bound. Mixed coeﬃcients use polarization by subtraction. Indeed
+multiplying by IF puts every integral output in the span of the output vectors. At each embedding
+the centered input representatives have lengths at most λi . Products of their entries bound the
+centered output before converting to coordinates. Applying row h of the inverse output matrix
+gives the claimed bound. It continues to hold if the vectors are changed within their respective
+OK -spans by unimodular transformations preserving the length upper bounds up to ﬁxed factors.
+
+
+
+Research draft · Subject to veriﬁcation                                                                 3
+
+―― Page 4 of 4 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                20 DECEMBER 2026
+
+
+
+4 Counting the coordinate arrays
+4.1 Multiplicity from triangular changes of basis
+In each frame independently, add to vector j arbitrary multiples aij ∈ OK of the original earlier
+vectors i < j, with maxσ |σaij | ≤ bj /bi . This preserves all the upper bounds and determinant
+                                      √ For R ≥ 1 the number of elements of OK of supremum
+estimates of Section 3 up to constants.
+norm at most R lies between ≫ Rn / D and ≪ Rn . For the lower bound translate a half-sized
+box to contain at least its volume divided by the covolume in lattice points, then take diﬀerences
+from one point. For the upper bound distinct elements are separated by at least one in supremum
+norm, by the algebraic norm.
+    Each ﬁeld therefore supplies at least a constant times
+                                                  [                      ]n
+                                              D−2 (λ3 /λ1 )2 (µ2 /µ1 )
+
+distinct arrays. Indeed an input shear preserving the projective zero set centralizes the full S4 on
+its four points, hence ﬁxes the frame pointwise and is scalar. A unipotent scalar is the identity.
+The output change is then trivial since the two forms are independent. Distinct ﬁelds have disjoint
+arrays by the same zero set construction.
+
+4.2 Estimating one box
+Group the original lengths into dyadic boxes, using the same symbols for their lower endpoints.
+Summing over IF ⟨glyph 16⟩ 1, the number of possible arrays in a box is
+
+                                              ∏
+                                              2 ∏
+                                          ⟨glyph 16⟩             max(1, λi λj /µh )n .
+                                              h=1 i≤j
+
+Without the maxima the product is
+
+                                                 (λ1 λ2 λ3 )8n
+                                                               ⟨glyph 10⟩D T.
+                                                  (µ1 µ2 )6n
+
+A nonzero coeﬃcient has norm at least 1/IF in supremum norm. Absence of a common zero at
+(1, 0, 0) gives µ1 ⟨glyph 16⟩ λ21 . Nonsingularity of the second form gives µ2 ⟨glyph 16⟩ min(λ1 λ3 , λ22 ), since a zero
+ﬁrst row or a zero upper left two-by-two block would force determinant zero. Thus only entries
+11, 12 of the second form can cost more than a power of D. Writing r = λ2 /λ1 , u = λ3 /λ2 , their
+combined loss is ⟨glyph 16⟩ [ru min(r, u)]n ≤ (ru)3n/2 .
+     Dividing by the multiplicity gives ⟨glyph 16⟩ T (ru)−n/2 (µ2 /µ1 )−n ﬁelds per box. At ﬁxed dyadic ratios
+the two product bounds leave O((1+log D)2 ) choices of scales. All three geometric sums converge,
+proving the required estimate.                                                                       □
+
+
+
+
+[1] R. Lemke Oliver, J. Wang and M. M. Wood, The average size of 3-torsion in class groups of 2-extensions.
+[2] M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global ﬁelds I.
+[3] M. Bhargava et al., Bounds on 2-torsion in class groups of number ﬁelds and integral points on elliptic curves.
+
+
+
+Research draft · Subject to veriﬁcation                                                                           4

@@ -1,0 +1,514 @@
+Extension_Parity.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 10 ――
+
+
+RESEARCH DRAFT               /    ARITHMETIC STATISTICS                               20 DECEMBER 2026
+
+
+Rank parity in every degree
+Fields where every quadratic twist gains a point
+
+   For an elliptic curve E/k, a ﬁnite extension F/k and a quadratic character χ of k, including
+the trivial one, write
+                              ∆rχ (F ) = rank E χ (F ) − rank E χ (k).
+Deﬁne ∆sχ (F ) by replacing rank with the 2∞ -Selmer corank. Throughout, (Fin) denotes the
+ﬁniteness of Tate–Shafarevich groups over number ﬁelds claimed in the December 19 preprint [O].
+We isolate this recent input. It has not been independently certiﬁed here.
+
+Theorem A (Fixed extension). Let F/k be any ﬁnite extension and E/k any elliptic curve. The
+parity of ∆sχ (F ) is a function only of χ at the archimedean and dyadic places and the primes of
+bad reduction of E/k. A ﬁnite formula gives its joint distribution for any ﬁnite list of ﬁelds. If k
+has a real place and [F : k] is even, exactly half in limiting proportion have odd gain. Under (Fin)
+these statements hold for ∆rχ (F ), so at least half the twists gain rank in that case. Characters
+are ordered by conductor norm.
+
+Theorem B (Fixed curve, varying primitive ﬁelds). Assume (Fin). Fix E/Q and any odd n ≥ 3.
+For each b = 0, 1 there are
+                                   ≫E,n X 1/2+1/(n−1)
+pairwise nonisomorphic degree-n ﬁelds F of absolute discriminant ≤ X, with normal closure group
+Sn , such that
+                   ∆rχ (F ) ≡ b mod 2 for every quadratic character of Q.
+For n = 3, 5 the count can be strengthened to ≫ X. When b = 1 every twist, including E itself,
+gains an independent point in the same ﬁeld. If the image on E[2] is S3 , we can further require
+that ∆rχ (F ) = b for a density-one set of twists for each such F . For b = 0 these twists have
+E χ (F ) = E χ (Q) outside a density-zero set.
+
+Without (Fin). For nonintegral j and mod-two image S3 , Theorem 7.1 gives stable ﬁelds with
+nonsolvable closures in every degree 2a d with a ≥ 1 and odd d ≥ 5, for almost every twist at each
+ﬁxed degree.
+Exact example. For y 2 − y = x3 − x2 , under (Fin) the share of ﬁelds where every rational
+quadratic twist gains rank is 369/1064 among cubic ﬁelds and 149213/844324 among quintic
+ﬁelds. See Sections 5–6.
+
+
+
+
+Proposed deductions for specialist review. No formal veriﬁcation or priority claim. The twist distribution results
+use the companion Primitive_Twists.pdf. We make no interchange of the ﬁeld and twist limits.
+
+
+―― Page 2 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                                          20 DECEMBER 2026
+
+
+
+1 The joint formula for arbitrary extensions
+Fix E/k and write S for the archimedean, dyadic and bad places of k. For a local quadratic
+character α at v put
+                                                                                 (                        )
+                  ωv (α) = (−1)hv (α) α(∆E ),            hv (α) = dimF2 E(kv )/N E(kv (α)) .
+
+Here ∆E is a discriminant of E, the evaluation uses local reciprocity, kv (α) is the quadratic
+extension for nontrivial α, and hv (1) = 0. Use the same notation at w in an extension F . Put
+                                                                  ∏
+                                      RF,v (α) = ωv (α)−1               ωw (α|GFw ).
+                                                                  w|v
+
+Restriction of characters corresponds to composition with the local norm. The pointwise formula
+of Klagsbrun–Mazur–Rubin [KMR, Proposition 7.2 and Lemma 5.5] over both ﬁelds gives
+                                                                        ∏
+                                    (−1)∆sχ (F ) = (−1)∆s1 (F )               RF,v (χv ).                              (1)
+                                                                        v∈S
+
+Indeed the change in ordinary two-Selmer dimension has the same parity as the change in corank.
+Two-torsion is ﬁxed by quadratic twisting, and the reduced two-primary part of Sha has even
+dimension on two-torsion by the Cassels–Tate pairing for elliptic curves. The auxiliary sets in
+[KMR] may be enlarged to meet their hypotheses. At every odd prime of good reduction all ω
+factors are one by [KMR, Proposition 7.9], including after any base change, so those extra places
+disappear. This explains why no ﬁnite primes depending on the ramiﬁcation of F/k have to be
+added to S.
+    For a ﬁnite list Fi /k let Zi = (−1)∆sχ (Fi ) . For any subset I the limiting moment is
+                                               ∑                       ∑              ∏
+                             ∏                                   ∏
+                                                     ∆s1 (Fi )           α mv (α)      i∈I RFi ,v (α)
+                     lim E         Zi = (−1)   i∈I                              ∑                     .
+                             i∈I                                 v∈S
+                                                                                      m
+                                                                                     α v (α)
+
+
+The sum runs over all local quadratic characters, with mv (α) = (Nv)−condexp(α) at ﬁnite places
+and 1 at inﬁnity. This follows from [BSW, Theorem 2] for quadratic ﬁelds. All local algebras have
+                                                                                   ∏
+two automorphisms, and the discriminant is the character conductor. Expand i ((1 + zi Zi )/2)
+for prescribed signs zi to recover joint probabilities.
+    At a real place changing the character changes ωv by −1. Among the places above it the
+number of real factors has parity [F : k]. Hence changing just this sign reverses every even-degree
+gain parity and leaves every odd-degree one unchanged. The two real signs have equal weight.
+Under (Fin) the Kummer sequence identiﬁes rank with corank, proving Theorem A.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                                 2
+
+
+―― Page 3 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                20 DECEMBER 2026
+
+
+
+2 A ﬁeld that works for every twist
+Let n = 2m + 1. Require at the ﬁnite places of S that
+
+                                 F ⊗k kv ≃ kv × Bv × Bv ,   dimkv Bv = m,                      (2)
+
+with Bv a product of separable ﬁeld extensions. Complete splitting is one option. The two copies
+contribute identical factors in (1) and hence cancel. The single copy cancels the denominator. At
+real places the ratio is one by oddness. Thus the relative Selmer parity is unchanged for every
+twist, without a ﬁniteness assumption.
+
+Determining the common sign. By [DD, Theorem 1.2] under (Fin) the rank parity of E
+over a number ﬁeld J equals its root number since (Fin) holds also over J(E[2]). Hence
+
+                              (−1)∆rχ (F ) = (−1)∆r1 (F ) = w(E/F )/w(E/k).
+
+The ﬁnite factors in (2) cancel again. All remaining ﬁnite places are good for the untwisted curve
+and stay good. Each archimedean completion contributes −1. For k = Q and i complex pairs
+this gives
+                                 (−1)∆rχ (F ) = (−1)n−i−1 = (−1)i .                            (3)
+We used the root-number comparison only for the untwisted curve. There are no extra splitting
+conditions at primes dividing the twist parameter. Choose i = 0 for even parity and i = 1 for
+odd parity. Section 3 counts ﬁelds with either signature. For primitive Sn ﬁelds any point outside
+E χ (Q) generates F since a point stabilizer is maximal. In the odd parity case the rank gain over
+the normal closure is at least n − 1. Indeed the rational permutation module on the embeddings
+is the sum of a trivial line and the irreducible standard representation. By Frobenius reciprocity
+the multiplicity of the latter in rationalized points over the closure equals ∆rχ (F ).
+
+Simultaneous curves. One can require (2) at the union of the bad primes for a ﬁnite list of
+curves, together with two. Every rational twist of each of those curves will have the same gain
+parity in a single chosen ﬁeld. The twists here are all deﬁned over the base.
+
+Even degrees. For even n, universal odd gain is impossible over Q under (Fin), by Theorem
+A. For one ﬁxed curve of any rank, both parities in degree n ≥ 3 still occur with the lower count
+of Theorem B. Impose complete splitting at all ﬁnite bad primes. The ﬁnite quotient of root
+numbers is then ﬁxed, and changing the number of complex pairs by one reverses the sign.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                         3
+
+
+―― Page 4 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+3 Counting ﬁelds with speciﬁed completions
+We detail the deduction from Bhargava–Shankar–Wang [SF, §7], in order to keep the real signa-
+ture and the small primes under control. For ﬁxed n ≥ 3, prescribe a signature and at ﬁnitely
+many primes prescribe degree-n étale algebras. We claim ≫ X (n+1)/(2n−2) diﬀerent Sn ﬁelds of
+discriminant at most X in absolute value. For 3 ≤ n ≤ 5 the stronger linear count follows directly
+from [BSW, Theorem 2].
+                                      ∑
+     Use integral binary forms f = nj=0 aj xn−j y j in a dilate HB of a small closed box of positive
+volume. Choose the box so that a0 is bounded away from zero before dilation, all roots of f (x, 1)
+are distinct with the desired signature and the absolute discriminant before dilation lies between a
+positive constant and one. Set H = X 1/(2n−2) . At each prescribed prime choose a monic separable
+local polynomial for the algebra, with integral coeﬃcients. A product of repeated isomorphic
+factors of the algebra may be realized by distinct integral translates of a primitive generator. A
+ﬁxed suﬃciently small congruence neighborhood preserves the algebra and the valuation of the
+discriminant. At three further large primes impose squarefree reductions with cycle types (n),
+(n − 1, 1) and (2, 1n−2 ). Transitivity, a cycle of length n − 1 and a transposition force Sn by double
+transitivity.
+     By the squarefree sieve of [SF, Theorem 7.1 and proof], ≫ H n+1 such forms have discriminant
+squarefree away from these ﬁxed primes. For clarity, use the ordinary ﬁnite congruence count in
+the box and bound the large-prime tail by that in a containing centered box. The tail is o(H n+1 )
+as the prime cutoﬀ tends to inﬁnity after taking the limit superior in H, by the same sieve. At
+all remaining primes the product of local densities is positive. The ﬁxed congruences are imposed
+before the sieve, which omits these primes. This allows bounded nonmaximality there.
+
+Bounding multiplicity without a shape restriction.             Let θ be a root. The associated order
+has basis 1 and
+                    zj = a0 θj + a1 θj−1 + · · · + aj−1 θ,        1 ≤ j < n.
+Its discriminant is that of f by the binary form order construction [SF]. Hence its index in OF is
+bounded. Modulo the constant line in Minkowski space the zj form a basis with singular values
+between cH and CH by compactness and the Vandermonde determinant. Thus the projected
+lattice OF /Z has shortest length ≫ H, since its index over this sublattice is bounded. There are
+only O(1) choices for the ordered projected vectors by packing.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              4
+
+
+―― Page 5 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+4 Distinctness and the twist conclusion
+If two forms give the same projected vectors in the same ﬁeld, write z1′ = z1 + t, z2′ = z2 + s with
+t, s ∈ Z. The identities
+                               z12 = a0 z2 − a1 z1 ,  Tr z1 = −a1
+and their primed analogues imply a′0 = a0 and a′1 = a1 − 2t by comparing the coeﬃcients of z2 , z1
+in the ﬁrst identity. The trace gives a′1 = a1 − nt. Since n ≥ 3, t = 0, so θ′ = θ and both forms
+coincide by their leading coeﬃcients. This proves bounded multiplicity, hence the claimed count.
+This version of the argument permits an arbitrary open signature condition.
+
+Disjointness. When E[2] has image S3 , we may impose one more local condition for Theorem
+B. Choose a large prime splitting in Q(E[2]) and require unramiﬁed transposition type in F . A
+nontrivial intersection of the two normal closures would give a common nontrivial quotient of S3
+and Sn , hence a common quadratic subﬁeld, since every nontrivial quotient of S3 has a quotient
+of order two. This is impossible because the unique quadratic subﬁeld of the Sn closure is inert
+at that prime. For any such ﬁxed F the companion Primitive_Twists.pdf, Theorem A, gives
+∆sχ (F ) ∈ {0, 1} with density one. Together with (Fin) and (3) this proves the last claims of
+Theorem B. For b = 0 and L/Q the quadratic ﬁeld of χ, there is a ﬁxed-curve consequence for
+density one of L,
+                                     E(F L) = E(F ) + E(L).
+Indeed for P ∈ E(F L) the diﬀerence Q = P −τ P for the quadratic involution τ over F corresponds
+to a point of E χ (F ) = E χ (Q) and hence belongs to E(L). Now R = TrF L/L P satisﬁes (1 − τ )R =
+nQ, whereas (1 − τ )Q = 2Q. Since n is odd, some integral combination S of R, Q satisﬁes
+(1 − τ )S = Q. Thus P − S ∈ E(F ). For b = 1 the rank of the quotient by this sum is at least one
+for every quadratic L and equals one in density one, by the rational plus and minus decomposition.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           5
+
+
+―― Page 6 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+5 When does every twist gain rank?
+Suppose E/Q is semistable, n ≥ 3 odd and F an Sn ﬁeld. Let i denote its number of complex
+                                                          ∏
+pairs. At each multiplicative prime q, write Aq = F ⊗ Qq = j Jj and make a list of integers
+
+                       c0 = #{j} − 1,     cD = #{j : D embeds over Qq in Jj }
+
+for every quadratic ﬁeld D/Qq . Count factors with multiplicity. If all these numbers have the
+same parity, call that bit bq . Otherwise leave bq undeﬁned.
+
+Theorem 5.1. Assume (Fin). Suppose the image on E[2] is S3 and the normal closure of F is
+disjoint from Q(E[2]). Then every rational quadratic twist gains rank over F if and only if all bq
+are deﬁned and                           ∑
+                                     i+      bq ≡ 1 mod 2.
+                                            q|NE
+
+When this holds the gain is one in density one. If the criterion fails, a positive proportion of twists
+have equality of point groups.
+
+Proof. At a good prime E χ acquires good reduction over an abelian extension. By [Law, Theorem
+2] the local root number after base change to J equals its original value to the power [J : Qq ].
+Hence the product over F cancels the base factor, also at two.
+    At a multiplicative prime let η be the unramiﬁed character of order dividing two making E η
+split multiplicative. Write β = ηχq and βj = β|GJj . The local root number over Jj is
+
+                                          βj (−1)(−1)[βj =1] .
+
+For unramiﬁed characters the sign distinguishes split and nonsplit reduction. For ramiﬁed char-
+acters the special representation has zero inertia invariants and the two character factors have
+root-number product βj (−1) by local duality of epsilon factors. This is Rohrlich’s potentially
+                                                                     ∏
+multiplicative formula as used in [DD, §3]. Local reciprocity gives j βj (−1) = β(−1)n . Thus
+the relative sign is
+                                      (−1) #{j:βj =1}−[β=1] .
+Trivial β gives c0 in the exponent. Nontrivial β gives cD for its quadratic ﬁeld. The choices vary
+independently with positive densities by quadratic ﬁeld counting. Together with the archimedean
+sign (−1)i this gives the criterion for universal odd parity. An even-parity proﬁle would give rank
+gain zero and equality of point groups for almost every twist in that proﬁle by the companion
+Theorem A and (Fin). This proves necessity as well as suﬃciency.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              6
+
+
+―― Page 7 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+6 Exact densities in degrees three and ﬁve
+Consider E : y 2 − y = x3 − x2 . Its discriminant is −11 and c4 = 16, so its only bad prime is
+11, of multiplicative reduction. The cubic 4x3 − 4x2 + 1 deﬁning the nonzero two-torsion has no
+rational root and has nonsquare discriminant. Hence E[2] has image S3 .
+    In degrees three and ﬁve the Sn ﬁelds have density one [DH, B5]. Among these, disjointness
+as in Theorem 5.1 has density one: at arbitrarily many large primes splitting in Q(E[2]) require
+the absence of transposition type to bound the exceptional set. For any ﬁnite list the limiting
+probabilities multiply by [BSW], and each forbidden type has probability bounded below for ﬁxed
+n. Thus the exceptional upper density is zero. Signature and ﬁnite local data are independent in
+the limit.
+
+The mass convention. A local algebra A receives mass | Disc(A)|q /# Aut(A) with normalized
+                                                                    ∑
+q-adic absolute value. The mass for single ﬁelds of degree j is Mj = f |j q f −j /f . Indeed group by
+maximal unramiﬁed subextension of degree f , apply the totally ramiﬁed mass formula over that
+ﬁeld and divide by f to forget the labeling [M]. Repeated identical factors cost an extra factorial.
+The archimedean weights are proportional to 1/((n − 2i)! 2i i!).
+
+Cubics. A single cubic ﬁeld and three linear factors give bit zero. A quadratic and a linear
+factor give a variable sign. Hence universal growth requires one complex pair and has density
+
+                                          3 M3 + 1/6          369
+                                                 −1  −2
+                                                           =      .
+                                          4 1 + q + q q=11   1064
+
+Quintics. Put t = 1/q with q = 11. For bit zero the possible degree partitions are 5, 3 + 1 + 1,
+15 and 2 + 2 + 1 with identical quadratic factors. The bit-zero mass is
+
+                      P = M5 + M3 /2 + 1/120 + (1 + 2t2 )/8 = 1/2 + 3t2 /4 + t4 .
+
+The last summand before simpliﬁcation uses one unramiﬁed and two ramiﬁed quadratic ﬁelds.
+Bit one is possible for 4 + 1 if the quartic ﬁeld contains all three quadratic ﬁelds, hence is their
+unique biquadratic compositum. Its mass is B = t2 /4 by conductor–discriminant. All other cases
+give a variable sign. With total mass 1 + t + 2t2 + 2t3 + t4 , odd and even archimedean weights
+5/13 and 8/13 give density
+
+                                          5P + 8B            149213
+                                               2    3   4
+                                                           =        .
+                                  13(1 + t + 2t + 2t + t )   844324
+
+Both boxed densities of actual universal rank growth use (Fin).
+
+Explicit ﬁelds. Take a root of x3 − x − 3 or x5 − 3x − 1. Both polynomials are irreducible
+modulo 11, and their discriminants are −239 and −59083. They have one and three real roots
+respectively. Thus 11 gives a single unramiﬁed local ﬁeld and there is one complex pair. The
+sign calculation alone gives growth on every twist under (Fin). Both groups are symmetric since
+a transitive group of prime degree containing a transposition contains the symmetric group: the
+graph of its conjugate transpositions is connected by primitivity.
+
+
+
+Research draft · Subject to veriﬁcation                                                            7
+
+
+―― Page 8 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+7 An unconditional application to nonsolvable extensions
+Here we can discard (Fin) entirely. This is a consequence of the two-parity theorem over totally
+real ﬁelds and the odd-degree Smith argument in the companion paper.
+
+Theorem 7.1. Let E/Q have nonintegral j and image S3 on E[2]. Fix any odd d ≥ 3. There
+are ≫ X 1/2+1/(d−1) totally real Sd ﬁelds F of degree d and absolute discriminant at most X such
+that
+              E χ (F ) = E χ (Q) for a density-one set of rational quadratic twists.
+The count is ≫ X for d = 3, 5. For each ﬁxed a ≥ 1, a density-one set of twists E χ each has
+≫χ,E,d,a X stable ﬁelds of degree 2a d and discriminant at most X, whose closure group starts
+with Sd and adjoins a full quadratic wreath products. For d ≥ 5 these groups are nonsolvable.
+
+Proof. In Sections 2–4 take i = 0, require complete splitting at the dyadic and bad primes,
+and enforce disjointness from Q(E[2]). For both J = Q and J = F , [DD, Theorem 1.7] gives
+(−1)s1 (J) = w(E/J), with s denoting two-primary Selmer corank. Indeed the ﬁelds are totally
+real and j remains nonintegral. The relative root number is +1. By (1), ∆sχ (F ) is even for every
+twist. Theorem A of Primitive_Twists.pdf shows it is zero for a density-one set of twists and
+yields the actual point equality.
+    For the second assertion ﬁx one such F . For any twist in this density-one set, the curve over
+F still has image S3 on two-torsion by disjointness, and its j is unchanged. Apply Sections 3–5
+of All_Degrees.pdf starting from this F over Q, using only quadratic steps. At the ﬁrst step
+take the avoided ﬁeld to be Q(E[2]) and the initial normal closure to be the closure of F . The
+disjointness, group and counting arguments there use no restriction on the initial permutation
+group. A ﬁxed preﬁx and a varying quadratic last step give the linear lower bound. The ﬁnal
+ﬁeld has exactly the original rational points on the twist.
+
+Quantiﬁers. For any ﬁxed ﬁnite list of these F one can intersect the corresponding density-one
+sets of twists. There is no countable intersection argument. In particular the ﬁrst assertion alone
+gives no lower count for one prescribed twist. The second ﬁxes a twist before counting the ﬁnal
+ﬁelds. It gives no stability assertion over their Galois closures.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          8
+
+
+―― Page 9 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+8 Separating the unconditional and conditional counts
+For a semistable E/Q with a multiplicative prime and mod-two image S3 , take n = 3 or 5. At
+each multiplicative prime q use the probabilities Aq , Bq of bits zero and one in Section 5, relative
+to the full local mass. A missing bit accounts for the rest. Set
+                                      ∏                          ∏
+                                 C=          (Aq + Bq ),   D=          (Aq − Bq ).
+                                      q|NE                      q|NE
+
+These are ﬁnite products including the dyadic place if it is bad. For odd q the calculations in
+Section 6 apply with 11 replaced by q. At two the original bit test and local mass deﬁnition apply
+with all quadratic extensions of Q2 .
+
+No ﬁniteness input. The relative two-primary corank parity varies across twists for a fraction
+1 − C of all ﬁelds. Indeed for J = Q, F ,
+
+                                      (−1)sχ (J)−s1 (J) = w(E χ /J)w(E/J)
+
+by [DD, Corollary 1.6] over the quadratic extension of J cut out by χ, using the isogeny decom-
+position of the restriction of scalars and induction of root numbers. If the restriction of χ is
+trivial both sides are one. Thus the parity varies exactly when the root sign varies, even if its
+initial label is unknown. Section 5 computes that variation. In the varying case there is a positive
+proportion of twists with even relative corank, and almost every twist in that set gives equality
+of point groups by the companion theorem, outside the density-zero exceptional ﬁelds of Section
+6.
+    For totally real F with constant sign, [DD, Theorem 1.7] determines the initial parity as well,
+since a semistable curve with multiplicative reduction has nonintegral j. The ﬁnite proﬁles with
+all bits deﬁned and even bit sum have total probability (C + D)/2. The totally real signature has
+probability r3 = 1/4 or r5 = 1/26. Thus the lower density of ﬁelds for which a positive proportion
+of twists have equality of point groups is at least
+
+                                               1 − C + rn (C + D)/2.
+
+For the conductor-11 curve this is 695/1064 in degree three and 944277/1688648 in degree ﬁve.
+The totally real term alone gives density-one equality in the inner twist limit.
+
+With (Fin). The fraction of all ﬁelds where every twist gains rank is exactly (C − en D)/2,
+where e3 = −1/2 and e5 = 3/13 are the expectations of (−1)i . This follows by independence of
+the signs in the local mass formula. The complement has a positive proportion of stable twists,
+up to density zero in the outer ﬁeld count.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            9
+
+
+―― Page 10 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+9 Interpreting the two limits
+The two fractions in Section 6 count a property of a ﬁeld. A single ﬁeld must work for all twists.
+To see why the distinction matters, take a complex cubic in which 11 has degrees 1 + 2. By
+choosing the local twisting character one can make the gain parity even. A positive proportion of
+the twists then have no new point for the disjoint ﬁelds of the theorem. The same ﬁeld can add
+points on many other twists.
+    There is a second conclusion that does not require (Fin). For E/Q with image S3 on E[2] and
+any ﬁxed disjoint Sn ﬁeld of odd degree, the companion Theorem A bounds ∆sχ (F ) by one in
+density one. Combining this with (1) gives its distribution from ﬁnitely many local conditions and
+the untwisted parity. If the latter is not computed, the two possible labels must not be identiﬁed.
+The use of (Fin) in this paper determines the label by root numbers and turns corank one into
+rank one.
+
+Sources and dependence
+ KMR Z. Klagsbrun, B. Mazur and K. Rubin, Disparity in Selmer ranks of quadratic twists
+     of elliptic curves. See Lemma 5.5 and Propositions 7.2 and 7.9. We use the pointwise
+     identity with a separate count by conductor.
+
+    DD T. Dokchitser and V. Dokchitser, Root numbers and parity of ranks of elliptic curves,
+       Theorems 1.2 and 1.7 and Corollary 1.6.
+
+   Law T. Dokchitser and V. Dokchitser, Elliptic curves with all quadratic twists of positive
+       rank, Theorem 2. This is an important precedent for universal twist statements. Here
+       we study the relative rank over odd-degree ﬁelds and twists from the base.
+
+       O OpenAI, Finiteness of Tate–Shafarevich groups of abelian varieties over number ﬁelds,
+         December 19, 2026. We take its general ﬁniteness assertion as hypothesis (Fin).
+
+  BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global ﬁelds
+      I, Theorem 2.
+
+     SF M. Bhargava, A. Shankar and X. Wang, Squarefree values of polynomial discriminants
+        II, Theorems 3 and 7.1. Section 3 above supplies the bounded-multiplicity argument
+        with signatures.
+
+      M M. Bhargava, Mass formulae for extensions of local ﬁelds, and conjectures on the density
+        of number ﬁeld discriminants.
+
+    DH H. Davenport and H. Heilbronn, On the density of discriminants of cubic ﬁelds II, Proc.
+       Roy. Soc. London Ser. A 322 (1971), 405–420.
+
+     B5 M. Bhargava, The density of discriminants of quintic rings and ﬁelds.
+
+The density-one input for the converse in Section 5 is the odd-degree part of the companion
+Primitive_Twists.pdf, applying A. Smith, The distribution of ℓ∞ -Selmer groups in degree ℓ
+twist families II, Theorem 2.14. Neither the lattice modiﬁcation in even degree nor any earlier
+conjectural matrix calculation is used here.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        10

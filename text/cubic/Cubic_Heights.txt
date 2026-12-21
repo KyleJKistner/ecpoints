@@ -1,0 +1,348 @@
+Cubic_Heights.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 7 ――
+
+RESEARCH DRAFT               /    CUBIC FIELDS                                      20 DECEMBER 2026
+
+
+The ﬁrst relative height in cubic ﬁelds
+Splitting statistics of ﬁelds and of plane sections
+
+  Fix any elliptic curve E/Q. Choose a cubic ﬁeld F uniformly from the isomorphism classes
+F(X) of absolute discriminant at most X. For P ∈ E(F ) set
+                                1b
+                       h⊥ (P ) = h([3]P − TrF/Q P ),          µ(F ) =     min h⊥ (P ),
+                                9                                       h⊥ (P )>0
+
+
+with empty minimum +∞. Here h(P b ) = 1 h(x(P )) + OE (1) is canonical height using absolute
+                                         2
+logarithmic heights. The orthogonal projection away from rational points has squared length
+h⊥ (P ). Write L = log log X.
+
+Theorem A. For every ﬁxed −1/2 < c < 1/2,
+                             (                      )
+                         PX 9µ(F ) ≤ log X + cL ≪E,c (log X)−(1/2−c) /2+o(1) .
+                                                                              2
+
+
+
+
+Theorem B. For every real b, writing Φ for the standard normal distribution function,
+                               (                         √ )
+                    lim sup PX 9µ(F ) ≤ log X + L/2 + b L ≤ Φ(b).
+                             X→∞
+
+
+     √ almost all cubic ﬁelds have no new independent point up to the height (log X + L/2 −
+   Thus
+ω(X) L)/9 for any ω(X) → ∞. These are upper bounds on the proportion with a small point.
+The arguments do not bound the proportion with two independent points of unrestricted height.
+
+Why a logarithmic improvement is possible. Counting all rational lines already handles a
+height cutoﬀ (log X − ω(X))/9. The improvement at and above (log X)/9 comes from a small but
+cumulative discrepancy. At a good prime p, the expected number of rational intersection points
+of a random line with E has bias about −ap (E)/p relative to the mean number of linear factors
+of an unramiﬁed cubic ﬁeld. The squared biases have divergent sum.
+
+
+
+
+Proposed proof for review. No parity conjecture or ﬁniteness of Tate–Shafarevich groups is used. No priority or
+formal certiﬁcation claim.
+
+―― Page 2 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+1 From points to rational lines
+The map P 7→ P − 13 Tr P in E(F )⊗Q is orthogonal projection for the height pairing. Indeed Galois
+invariance gives hTr P, Ri = 3hP, Ri for every rational R. Multiplying the projected subgroup by
+three puts it in the free Mordell–Weil lattice, proving discreteness. Thus µ(F ) is ﬁnite exactly
+when the rank increases.
+    Choose once and for all representatives T of E(Q)/3E(Q), a ﬁnite group. A point P of positive
+relative height may be translated by a rational point so that Tr P = T for one such representative,
+without changing h⊥ (P ). Its three conjugates P1 , P2 , P3 are distinct since the degree is prime.
+Their sum as an eﬀective divisor belongs to |2O + T | by the group law on E. This complete linear
+system embeds E as a smooth plane cubic. In this embedding a unique rational line ℓ cuts out
+the divisor. Conversely a line whose section is one closed point of degree three determines its
+cubic ﬁeld up to isomorphism.
+
+Lemma 1.1. For each of these ﬁnitely many embeddings, in ﬁxed homogeneous coordinates on
+the dual plane,
+                                h(ℓ) = 3h⊥ (P ) + OE (1).
+
+Proof. Pick U ∈ E(Q) with [3]U = T . Translating by −U takes the system to |3O| via a ﬁxed
+projective change of coordinates. This aﬀects logarithmic heights by OE (1). Let Ai = Pi − U .
+      b i ) is h (P ) because [3]Ai = [3]Pi − T and the heights of these conjugates agree.
+Each h(A        ⊥
+   On E consider the map to |3O| sending (A, B) to the unordered divisor A + B + (−A − B),
+         2
+
+where the last term denotes the group inverse of the sum. This is a morphism by the symmetric
+power description of the complete linear system. The hyperplane of divisors containing O pulls
+back to
+                              {A = O} + {B = O} + {A + B = O}
+with multiplicities one, as checked at generic points where the three entries are distinct. Functo-
+riality and additivity of Weil heights now give the asserted equality at (A1 , A2 ) since the height
+of (O) diﬀers by a bounded amount from h.  b
+
+  Consequently a cutoﬀ 9h⊥ (P ) ≤ log X + u requires only primitive integer line vectors of
+maximum norm
+                                 H = CE X 1/3 exp(u/3)
+or less, for a suﬃciently large ﬁxed CE . We will count in the entire integral box of side 2bHc + 1,
+which can only enlarge upper bounds.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           2
+
+―― Page 3 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                  20 DECEMBER 2026
+
+
+
+2 Two local probability spaces
+Omit a ﬁxed ﬁnite set of primes containing 2, 3 and those where any of the ﬁnitely many plane
+models fails to have good smooth reduction with the chosen coordinates. Put
+                       (           )                                        ∑
+            Y = exp log X/L2 ,              wp = ap (E)/p,            V =         wp2 = L + OE (log L).
+                                                                            p≤Y
+
+All prime sums omit the ﬁxed set. To justify the estimate, the Rankin–Selberg L-function of
+the unitary modular form of E against its contragredient has a simple pole at one [RS]. At good
+primes its logarithm has ﬁrst coeﬃcient a2p /p, with higher-power terms summably bounded at one
+                   ∑
+by Hasse. Thus p wp2 p−t = log(1/t) + OE (1) as t ↓ 0. Taking t = 1/ log Y changes the sharp
+cutoﬀ sum by O(1), by wp2 ≤ 4/p and the Chebyshev bound for primes. Indeed below Y use
+1 − p−t ≤ t log p, and above Y use partial summation. This includes CM curves.
+
+Cubic ﬁelds. Let Up (F ) be zero when p ramiﬁes, and otherwise the number of degree-one
+primes above p minus one. Set               ∑
+                                 Sﬂd (F ) =   wp Up (F ).
+                                                         p≤Y
+
+The independent comparison model uses the main-term local probabilities of [BTT, Theorem 1.3].
+Splitting types (111), (21), (3) have probabilities
+                                                              (        )
+                                                 p2               1 1 1
+                                                                   , ,  ,
+                                             p2 + p + 1           6 2 3
+
+and the remaining probability gives Up = 0. Hence wp Up has mean zero and variance wp2 (1 +
+O(1/p)).
+
+Lines. For each plane model deﬁne Bp (v) on a vector v ∈ F3p . For a nonzero vector deﬁning a
+transverse line with Np rational intersection points put Bp (v) = wp (Np − 1). For a zero vector or
+a nontransverse line put Bp (v) = 2|wp |. Set
+                                                        ∑
+                                          Sline (v) =         Bp (v mod p).
+                                                        p≤Y
+
+If the rational line represents a cubic ﬁeld F then Sﬂd (F ) ≤ Sline (v) for any integral vector
+representing it. At a transverse nonzero reduction the section is ﬁnite étale locally over Zp , so the
+local splitting is precisely that of its reduction. At all other reductions the chosen value majorizes
+any possible ﬁeld contribution.
+    The independent comparison model here takes uniform vectors modulo each prime. Condi-
+tional on a nonzero vector the line is uniform on the dual plane. A nontransverse line occurs with
+probability O(1/p) since the discriminant is a nonzero form of bounded degree.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                       3
+
+―― Page 4 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                             20 DECEMBER 2026
+
+
+
+Incidence calculation. For a uniform projective line, let Np count distinct rational points even
+in the nontransverse case. Put np = p + 1 − ap (E). Counting incident points and ordered pairs
+gives
+                              np (p + 1)                     np (np − 1)
+                      ENp = 2            ,   ENp (Np − 1) = 2            .
+                             p +p+1                          p +p+1
+It follows that the independent local variables satisfy
+
+                      EBp = −wp2 + O(|wp |/p),             Var Bp = wp2 (1 + O(p−1/2 )).
+
+Here the exceptional rule changes the ﬁrst two moments by at most O(|wp |/p) and O(wp2 /p),
+respectively. Denote the sum of the local line means by m. Then m = −V + OE (1), while the
+sum of local variances is V + OE (1) in both models.
+
+3 A comparison for growing moments
+Use the centered sums S = Sﬂd for ﬁelds and S = Sline − m for lines, with expectations over
+uniform ﬁelds in F(X) or over uniform integer vectors in the height box, respectively. Let S ∗
+denote the corresponding sum of independent locally centered variables. For |u| ≤ 2L we have
+H = X 1/3+o(1) . Uniformly for integers 1 ≤ j ≤ 5L,
+
+                                          ES j = E(S ∗ )j + OE (X −1/10 ).
+
+    Indeed, expand both powers. A tuple of j primes, with repetitions allowed, involves a square-
+free product q of its distinct primes, at most Y j = X o(1) . For ﬁelds, the joint law of the indicated
+splitting types has probabilities diﬀering from the product main law by
+
+                                            Oϵ (X −1/6 + X −1/3+ϵ q 2/3 )
+
+per speciﬁcation, by [BTT, Theorem 1.3] after division by the total ﬁeld count. The secondary
+probabilities are bounded by one by their normalized positive local description. One may replace
+a non-strict discriminant cutoﬀ by a strict half-integer cutoﬀ. Summing over the at most 5j
+speciﬁcations costs X o(1) . For the integral box, reduction modulo q has total variation error
+O(q/H) from uniformity by counting representatives in each coordinate. The uniform model
+factors by the Chinese remainder theorem. The bounded local factors cost at most O(1)j in
+either calculation. There are at most Y j tuples, proving the estimate with room to spare.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                  4
+
+―― Page 5 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                           20 DECEMBER 2026
+
+
+
+4 Tails, the critical window and the regulator
+                                                                    ∑
+                                                                      p |wp | < ∞ give
+For either model and bounded real t, Taylor expansion and                    3
+
+
+                                     log E exp(tS ∗ ) = t2 V /2 + OE (1).
+
+The error is uniform for |t| ≤ 2 since each local centered variable is O(|wp |). For any ﬁxed δ > 0
+and δ ≤ t ≤ 3/2, take k = bt2 V /2c. The moment comparison and the nonnegative even terms of
+the hyperbolic cosine give
+
+                   (2k)! t−2k exp(t2 V /2 + OE (1)) + OE (X −1/10 )
+   P(|S| ≥ tV ) ≤                                                   ≪E,δ exp(−t2 V /2 + O(log V ))
+                                        (tV )2k
+                                          √
+by Stirling’s formula. In addition Sﬂd / L converges in law to a standard Gaussian. Indeed the
+independent centered ﬁeld model satisﬁes the central limit theorem by bounded summands and
+divergent√ total variance. Its normalized moments converge as well by the exponential bound at
+t = ±1/ V giving uniform exponential integrability. The comparison transfers each ﬁxed moment
+and the Gaussian law is moment determinate.
+
+Proof of Theorem A. Put θ = 1/2−c > 0 and u = cL. Fields with Sﬂd < −θL have probability
+at most exp(−θ2 L/2 + OE,c (log L)). Any remaining ﬁeld counted by the theorem requires a line
+with Sline ≥ −θL. Under the line law this costs at most exp(−(1 − θ)2 L/2 + OE,c (log L)) since
+m = −L + OE (log L). Each successful line represents at most one ﬁeld. There are OE (Xeu )
+vectors across all the boxes, and #F(X) ⟨glyph 16⟩ X. Therefore the second contribution has the same
+upper bound as the ﬁrst by c − (1 − θ)2 /2 = −θ2 /2.
+                                                √                                            √
+Proof of Theorem B. Now take u = L/2 + b L and ﬁx η > 0. Fields with Sﬂd ≤ (b + η)√ L
+have limiting probability Φ(b + η). For
+                                     √ all other ﬁelds the line statistic must exceed (b + η) L.
+Its centered threshold is V + (b + η) L + OE (1). The tail bound after multiplying by OE (eu ) is
+                                           √
+                              ≪E,b,η exp(−η L + O(log L)) = o(1).
+
+Letting η decrease to zero proves the result.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                5
+
+―― Page 6 of 7 ――
+
+ARITHMETIC GEOMETRY           /   SELMER GROUPS                                             20 DECEMBER 2026
+
+
+
+Consequences for pairs of points. For any two points P, Q independent modulo E(Q) and
+torsion, let G⊥ (P, Q) be their two-by-two height pairing matrix after orthogonal projection. Then
+
+                                           det G⊥ (P, Q) ≥       3      2
+                                                                 4 µ(F ) .
+
+Indeed choose a shortest nonzero vector in the plane lattice generated by their projections, extend
+it to a basis, and subtract a suitable integer multiple of the ﬁrst vector from the second. The
+absolute inner product is now at most half the squared length of the ﬁrst. Both squared lengths
+are at least the ﬁrst squared length, itself at least µ(F ). The determinant is unchanged.
+    Consequently, for any ﬁxed ϵ ∈ (0, 1/2), outside a set of OE,ϵ (X(log X)−ϵ /2+o(1) ) cubic ﬁelds,
+                                                                               2
+
+
+every such pair satisﬁes
+                                                  (                            )2
+                                              log X + (1/2 − ϵ) log log X
+                              det G⊥ (P, Q) >                                       .
+                                                         108
+There is no upper bound on the larger height in this assertion. In particular a pair with arbitrarily
+large individual heights but a small determinant is covered.
+
+                                                                                        √
+An estimate with no height cutoﬀ. Deﬁne R(F ) to be the inﬁmum of det G⊥ (P, Q) over
+independent pairs as above, with empty inﬁmum +∞. For every ﬁxed 0 < λ < 1 one has
+                          √
+                  EX e−6 3 λR(F ) ≤ EX e−9λµ(F ) ≪E,λ X −λ (log X)−λ(1−λ)/2+o(1) .
+
+To see this, put W = 9µ(F ) − log X. The bound of Theorem A is uniform for c in compact
+subintervals of (−1/2, 1/2) by the proof. In the identity
+                                                      ∫ ∞
+                                         −λW
+                                  EX e         = λL         e−λcL PX (W ≤ cL) dc
+                                                      −∞
+
+apply that estimate on [−1/2 + (1 − λ)/4, 1/2 − λ/4]. The minimum of λc + (1/2 − c)2 /2 there
+is λ(1 − λ)/2. To the left use PX (W ≤ cL) ≪E ecL from counting nonzero vectors in the line
+boxes. To the right use one. Both tails then give strictly smaller orders. This proves the displayed
+bound.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                   6
+
+―― Page 7 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+What remains. This proves a density-zero assertion for a class of potential witnesses of rank
+growth by two. Removing the determinant threshold would require additional input. A high-rank
+lattice may have very long shortest vectors. The argument here distinguishes the local statistics
+of bounded-height lines from those of discriminant-ordered ﬁelds, and provides no upper bound
+on the least height or regulator in the rank-gain family.
+
+Why ﬁxed weights cannot ﬁnish the problem. As λ ↓ 0 the ﬁrst expectation tends to the
+proportion of cubic ﬁelds with rank gain at least two for each ﬁxed X. The estimate is for ﬁxed
+λ. This distinction matters even in an abstract toy example where R(F ) takes the ﬁnite value
+(log X)2 everywhere. For every ﬁxed λ > 0 its exponential average would decay faster than the
+bound, despite being supported entirely on ﬁnite values. Thus the weighted conclusion requires
+additional information at a scale that sees very large determinants.
+
+Finite checks. The companion script check_lines.py veriﬁes both ﬁnite-plane incidence mo-
+ments and the tangent-line description for the reductions of y 2 = x3 − x and y 2 = x3 − x + 1 at
+good primes between 5 and 101. The ﬁrst example has complex multiplication. The script is a
+check of the local counting formulas only.
+
+Sources.
+   BTT M. Bhargava, T. Taniguchi and F. Thorne, Improved error estimates for the Davenport–
+       Heilbronn theorems, Theorem 1.3 and the table following it. The local speciﬁcation
+       error is needed only for a product of primes of size X o(1) .
+
+     RS H. Jacquet, I. I. Piatetski-Shapiro and J. A. Shalika, Rankin–Selberg convolutions, Amer-
+        ican Journal of Mathematics 105 (1983), 367–464. We use the simple pole for a unitary
+        cuspidal representation against its dual, together with the modularity theorem for elliptic
+        curves over Q.
+
+       H M. Hindry and J. H. Silverman, Diophantine Geometry, An Introduction, Graduate
+         Texts in Mathematics 201, Springer, 2000, Part B. We use basic functoriality of Weil
+         heights and comparison with the canonical height.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          7

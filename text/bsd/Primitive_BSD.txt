@@ -1,0 +1,1809 @@
+Primitive_BSD.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                         20 DECEMBER 2026
+
+
+
+
+    RESEARCH DRAFT                /        ELLIPTIC CURVES
+
+
+ Prescribed ranks over fields
+of prime degree
+Can a fixed elliptic curve gain an arbitrary prescribed number of independent points in an extension
+with no proper intermediate fields, with every new rank accounted for by a simple zero? We
+propose an affirmative answer when the initial analytic rank is zero or one. The proof also gives a
+different result for arbitrary initial rank.
+
+1 Results and scope
+Theorem 1.1. Fix a non-CM elliptic curve E/Q of analytic rank r ∈ {0, 1}, and an integer n ≥ 1.
+There is a set of primes p of positive natural density among primes such that, for each such p,
+there are infinitely many degree-p fields L with
+
+                     rank E(L) = ordz=1 L(E/L, z) = r + n,          | Sha(E/L)| < ∞.
+
+Their normal closures T have group Cp ⋊ Ce , with faithful action and e = (p − 1)/n. Every subfield
+of T satisfies rank BSD for E and has finite Tate–Shafarevich group. Each of the n nonlinear
+irreducible representations has dimension e, occurs once in E(T ) ⊗ C, and gives a twist with a
+simple zero at 1.
+    One can choose a single infinite sequence of these fields such that the compositum M of any j
+of them satisfies
+
+           [M : Q] = pj ,        rank E(M ) = ordz=1 L(E/M, z) = r + n(1 + p + · · · + pj−1 ).
+
+Rank BSD and finiteness hold over every finite subfield of the compositum of all their normal
+closures.
+
+For example, take n = 1. Each degree-p field supplies one new rank, from a single irreducible
+twist of dimension p − 1. Two members of the simultaneous sequence supply p + 1 new ranks
+together. Each prime-degree field has one real place. The theorem specifies a positive-density set
+of degrees. Section 6 counts fields for a fixed degree by discriminant. Section 8 specifies a field of
+degree 2 003 669 over which X0 (11) has rank 1 001 834.
+
+
+Status as of 20 December 2026. These are proposed proofs. The main theorem uses existing rank-zero and
+rank-one results. The arbitrary-rank application on the next page makes explicit where rational rank BSD is
+required.
+
+
+
+
+Research draft · Subject to verification                                                                 1
+
+―― Page 2 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                      20 DECEMBER 2026
+
+
+
+What rational rank BSD adds
+For a non-CM E/Q of any initial rank, choose an imaginary quadratic field k of odd discriminant
+< −4 splitting the conductor. Theorem 7.1 gives a set of primes of density 1/2 such that
+for any finite abelian p-group H and infinitely many generalized dihedral extensions T /Q with
+Gal(T /k) = H, every subfield L satisfies
+
+                                                                       [L : L0 ] − 1
+rank E(L) − rank E(L0 ) = ordz=1 L(E/L, z) − ordz=1 L(E/L0 , z) =                    ,   L0 = L ∩ k.
+                                                                         [k : L0 ]
+
+In particular a degree-p reflection field gains (p − 1)/2 ranks. Allowing k to vary gives this
+conclusion for every sufficiently large prime p with ap (E) ∈    / {0, 1}, hence a density-one set by
+Corollary 7.2. This equality of increments uses no rational rank conjecture. If we assume the rank
+equality of the 19 December rational rank manuscript for E and its quadratic twist by k, it follows
+over all subfields, since the only base fields are Q and k. The kernel of corestriction on Sha is
+finite. Absolute finiteness in this application requires the corresponding base finiteness. We do not
+verify the December manuscript or prove the general leading-coefficient formula here.
+
+How the proofs differ
+Sections 2–5 first produce a cyclic CM field K/Q of degree e over which the order is exactly
+one. The choice e = (p − 1)/n would be restrictive if the primes dividing e/2 had to be chosen
+successively larger. A parity argument for modular symbols removes this dependence. We next
+construct a quotient of a ring class group carrying a prescribed action, retaining a nontorsion
+point in every character. Gross–Zagier and an Euler system then determine both ranks and give
+finiteness.
+    Section 7 deals with the possibility that the trace at conductor one vanishes. It selects
+ramification using the two signs of complex conjugation on residual Selmer groups. A mixed
+coefficient of a Heegner point sum detects all the desired characters at their respective exact
+conductors. Sections 9–10 give an explicit rank-zero curve realizing every rank n in degree 2n + 1
+with any prescribed odd abelian group of that order as the rotation subgroup. Composite degrees
+here can have intermediate fields.
+
+Relation to earlier work
+Mazur and Rubin studied Selmer rank growth in nonabelian extensions. Burns and Macias Castillo
+treat refined dihedral identities in §12, including a p-indivisibility condition in Theorem 12.2(ii).
+Choi and Im used growing traces to obtain infinite rank in fixed fields. The present question
+asks for exact increments in finite primitive extensions, with simultaneous analytic and algebraic
+control. Darmon and Tian give a conditional exact result in Kummer towers, Theorems 1.8–1.9,
+where the rank is tied to the layer. We make no claim of exhaustive priority.
+
+
+
+
+Research draft · Subject to verification                                                           2
+
+―― Page 3 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                     20 DECEMBER 2026
+
+
+
+2 Keeping one simple zero under cyclic base change
+Let E/Q be non-CM of analytic rank r ∈ {0, 1} and conductor N . Fix an imaginary quadratic
+field k of odd discriminant D in which every prime dividing N splits and such that
+
+                                           ords=1 L(E/k, s) = 1.
+
+Such fields exist by the quadratic twist nonvanishing theorems of Bump–Friedberg–Hoffstein and
+Murty–Murty. See also Choi–Im, Lemma 3.1 for precisely this use in both cases. Write ϵ for the
+character of k and order {E, E (D) } as (A, B) with analytic ranks 1, 0. In particular B is the twist
+of A by ϵ.
+Proposition 2.1. There is a finite set S0 of rational primes with the following property. Let d be
+any positive odd integer. Suppose each ℓ | d lies outside S0 and satisfies aℓ (A) ∈
+                                                                                  / {0, 1}. Given any
+finite set of primes to avoid, there is a totally real cyclic field F/Q of degree d, unramified there
+and at every prime dividing N dD, such that
+
+                             L(A, ψ, 1)L(B, ψ, 1) ̸= 0                 \
+                                                            (1 ̸= ψ ∈ Gal(F/Q)).
+
+In particular for K = F k the only vanishing character factor of L(E/K, s) is the original simple
+zero of A.
+
+   The point of the proposition is the quantifier on d. At an intermediate step the primes still to
+be used are already fixed. They could divide any number of the previously obtained central values.
+We will absorb all those divisibilities by varying the number of auxiliary primes.
+
+2.1 The input from modular symbols
+                                                                                      t∫
+For C = A, B write fC for its normalized newform and [t]C for the real part of 2πi i∞   fC (z) dz,
+divided by a real period of C. We use the plus normalization of Sakamoto for A. A change by
+a fixed nonzero rational scaling is harmless after excluding its prime divisors in numerator and
+denominator. At denominators m coprime to the level and (a, m) = 1, these numbers [a/m]C have
+bounded denominators. Indeed the cusp a/m is equivalent to 0. Differences of paths contribute
+periods of the pulled-back differential under a modular parametrization, up to a fixed rational
+factor. The end cusps differ by torsion in the Jacobian by Manin–Drinfeld. Complex conjugation
+gives the same assertion for the real projection after allowing a factor of two.
+    For Gm = (Z/mZ)× put
+                                                ∑
+                                     Θm (C) =          [a/m]C [a] ∈ Q[Gm ].
+                                                a∈Gm
+
+We take G1 trivial with coefficient [0]C . For an even primitive character η of conductor m,
+evaluation gives a nonzero constant times τ (η)L(C, η̄, 1), by the finite Fourier transform of the
+modular integral. This includes the trivial character at 1. If v ∤ m is a good prime then
+
+                                 prm Θmv (C) = av (C) − [v] − [v]−1 Θm (C).
+                                                (                     )
+                                                                                                  (1)
+
+Indeed integrating the Tv relation at a/m gives the term [va/m]C and all v lifts. The lift with
+numerator divisible by v contributes [(v −1 a)/m]C . The other lifts give the left side.
+   Enlarge S0 to contain primes ≤ 5, those of bad reduction of either curve, the divisors of D, the
+period and denominator exclusions, and the divisors of the Tamagawa numbers, rational torsion
+
+Research draft · Subject to verification                                                           3
+
+―― Page 4 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                          20 DECEMBER 2026
+
+
+
+order and | Sha(A/Q)|. Gross–Zagier and Kolyvagin give rank A(Q) = 1 and finiteness of this last
+group. By Serre’s open image theorem we can also require full ℓ-adic image for A outside S0 . For
+ℓ as in Proposition 2.1, Hasse’s bound now gives good ordinary reduction and ℓ ∤ #A(Fℓ ). Write
+M = A[ℓ]. Then dimFℓ Selℓ (A/Q) = 1.
+    Call a good prime v ̸= ℓ admissible here if its Frobenius on M is a nonidentity unipotent. Then
+v ≡ 1 mod ℓ and av (A) ≡ 2 mod ℓ. For a finite set T of these primes put mT = v∈T v. Choose a
+                                                                                  ∏
+
+generator gv of Gv and write logv for its exponent map reduced modulo ℓ. Define
+                                           ∑               ∏
+                                 δT =           [a/mT ]A         logv (a)   (mod ℓ).
+                                        a∈GmT              v∈T
+
+
+Let S(T ) denote the classical residual Selmer group with the local condition at each v ∈ T replaced
+by the kernel of restriction to the completion of the maximal ℓ-subextension of Q(µv )/Q. This is
+called the transverse condition.
+
+                                                                                ̸ 0 if and
+Lemma 2.2 (Sakamoto with the cyclotomic main conjecture). For every such T , δT =
+only if S(T ) = 0.
+
+Proof. The ordinary integral main conjecture follows from Burungale–Castella–Skinner, Theorem
+1.1.2(b). Indeed the image contains a determinant-one integral transvection with free coinvariants
+of rank one. The other hypotheses just verified are those in Sakamoto, p-Selmer group and modular
+symbols, §1. The primes here are exactly of the required type in N1,0 , and Definitions 2.3–2.4 give
+our local modifications. Corollary 4.3, Proposition 3.19 and the paragraph before Lemma 4.4 give
+the basis used in that lemma. Lemma 4.4 then gives the equivalence for every allowed product.
+Only existence of a minimal product is needed there. No minimality or size restriction is imposed
+on T .
+
+2.2 Arranging all odd subsets at once
+Let F0 /Q be cyclic of odd degree D0 prime to ℓ, unramified at ℓ. Choose a generator γ of its
+Galois group, including the trivial case.
+
+Lemma 2.3. There are arbitrarily long finite lists of distinct admissible primes, outside any fixed
+finite set, all inert in k with Frobenius γ in F0 , such that S(T ) = 0 for every odd subset of the list.
+
+Proof. The fields F0 k and Q(M ) are disjoint. Indeed F0 k is abelian and unramified at ℓ, whereas
+the maximal abelian subfield of Q(M ) is Q(µℓ ) by the determinant. Put J = F0 kQ(M ).
+     For any finite-dimensional space of classes in H 1 (Q, M ) we can prescribe their unramified
+localization at a new prime of the indicated type as an arbitrary linear functional. To see this take
+a basis c1 , . . . , ct . Restriction to GJ is injective on global cohomology by inflation–restriction, since
+H 1 (Gal(J/Q), M ) = 0 by the central scalar −I on M , acting trivially on F0 k. On GJ the cocycles
+are homomorphisms and their joint image is all of M t . Otherwise a nonzero linear combination
+would vanish there, by simplicity of M and EndGL2 (Fℓ ) M = Fℓ . Fix a lift of the required Frobenius,
+with a specified nontrivial unipotent matrix U . Multiplying by elements of GJ varies the t cocycle
+values arbitrarily. Reduce them in the line M/(U − 1)M . Chebotarev applied to the joint finite
+quotient gives the prime and a choice above it realizing these data. We exclude all ramification of
+the finitely many classes in this step.
+    At such a prime the local H 1 is a split plane for the symmetric local Tate pairing from the Weil
+pairing. In detail, the unramified line has dimension one by coinvariants and is self-annihilating.
+
+Research draft · Subject to verification                                                                   4
+
+―― Page 5 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                                   20 DECEMBER 2026
+
+
+
+The transverse line has dimension one by inflation from the totally ramified cyclic extension, with
+values in the Frobenius-fixed line. It is isotropic by the Weil pairing on that line and intersects
+the unramified line trivially. The dimension two follows from local duality and the local Euler
+characteristic. Choose coordinates (xi , yi ) with form x2i − yi2 so the unramified and transverse lines
+are yi = xi and yi = −xi , respectively. One can fix the coordinate on the unramified line and scale
+the other isotropic generator to do this.
+     For the current list relax all its local conditions and let W be the image of this global group
+in the sum of the planes. Finite Poitou–Tate duality, with the self-dual classical conditions
+elsewhere, gives W = W ⊥ . The first prime is chosen with nonzero ordinary localization on the
+one-dimensional classical group. Hence the strict group (the kernel of this localization for the
+relaxed group) is zero, and W is the ordinary line. The strict group stays zero as we enlarge the
+list.
+     Inductively make W the graph yi = xπ(i) for a single cycle π. At a new prime ∗ prescribe on
+the entire old relaxed group the ordinary functional x∗ = y∗ = yi for a chosen old index i. Its
+graph over W , say U0 , is the intersection of the new image with x∗ = y∗ by the definition of the
+old group. The split plane U0⊥ /U0 gives exactly two maximal isotropic extensions. The sum of W
+and the new ordinary line violates that intersection condition. The other extension is the graph
+obtained by replacing yi = xπ(i) by
+
+                                               yi = x∗ ,        y∗ = xπ(i) .
+
+Indeed it is isotropic of the right dimension and contains U0 . This inserts one index into the cycle.
+Imposing transverse conditions on an odd subset and ordinary conditions at the other indices
+makes a circuit identify a coordinate with its negative. Every coordinate vanishes, and the strict
+group is zero.
+
+2.3 From the derivative to a character value
+                                                                                             ∏
+Lemma 2.4. For a finite set T of admissible primes and a character χ = v∈T χv with each χv
+of the same exact order ℓb modulo v for some b ≥ 1, let π = ζℓb − 1 and normalize vπ (π) = 1. Then
+                              (                 )
+                            vπ χ(ΘmT (A)) ≥ |T |,                with equality if δT ̸= 0.
+
+Proof. For U ⊂ T let χU be the product over U , inflated to the full modulus when necessary. Form
+
+                                                      (−1)|T |−|U | χU (ΘmT (A))
+                                               ∑
+                                   DT =
+                                               U ⊆T
+                                                ∑                  ∏(              )
+                                           =            [a/mT ]A         χv (a) − 1 .
+                                               a∈GmT               v∈T
+
+
+If χv (gv ) = ζℓbbv , reduction of DT /π |T | modulo π gives δT bv . For each proper U , (1) rewrites its
+                                                                         ∏
+
+term up to sign as
+                                                    av (A) − χU (v) − χU (v)−1 .
+                                               ∏ (                            )
+                              χU (ΘmU (A))
+                                                v∈T \U
+
+Each extra factor has valuation at least two, since 2 − z − z −1 = −(z − 1)2 /z and vπ (ℓ) = φ(ℓb ).
+Induct on the size of the set, starting with integrality at the empty set. Each proper term has
+valuation at least |U | + 2(|T | − |U |) > |T |, giving both assertions. This induction includes the even
+subsets, for which we need only the inequality.
+
+
+Research draft · Subject to verification                                                                       5
+
+―― Page 6 of 32 ――
+
+ARITHMETIC GEOMETRY            /   PRIME DEGREE                                      20 DECEMBER 2026
+
+
+
+2.4 The simultaneous choice
+We use a finite Fourier argument related to the horizontal measures of Kriz–Nordentoft and
+Fischer–Nordentoft, Theorem 3.2. One of our forms vanishes at the trivial character. We treat
+it separately by finding an odd set of ramified primes on which all the other conditions hold
+simultaneously.
+Lemma 2.5 (Parity and finite Fourier expansion). Let O be the integer ring of a finite extension
+of Qℓ containing
+          ∑      ζℓa , with ℓ odd, and set h = ℓa , V = (Z/hZ)s . For x ∈ {0, 1}s use the character
+                xi wi
+χx (w) = ζh i           . If Z ∈ O[V ] and
+
+                                                               ⌈s/2⌉
+                                               vℓ (aug Z) <          ,
+                                                               φ(h)
+then some x of odd weight satisfies χx (Z) ̸= 0.
+
+Proof. For a single basis element [w] the function of x is
+                                       ∏ ( 1 + ζ wi         1 − ζhwi
+                                                                          )
+                                                    h
+                                                        +            (−1)xi .
+                                           i
+                                                2              2
+                                                                                ∑
+Hence in the Walsh expansion of x 7→ χx (Z) the coefficient at (−1) i∈I xi is divisible
+                                                                                 ∑        by (ζh − 1)|I|
+for every I. If the function vanishes on all odd weights, multiplication by (−1) i xi preserves it, so
+complementary coefficients are equal. All coefficients are then divisible by (ζh − 1)⌈s/2⌉ . Evaluating
+at the zero vector contradicts the valuation bound, with vℓ (ℓ) = 1.
+
+Proof of Proposition 2.1. Starting with F0 = Q, adjoin one full prime-power factor at a time. All
+auxiliary conductors avoid every prime dividing dN D, the specified finite set and earlier conductors.
+Suppose h = ℓa is the next factor. The old group has order D0 prime to ℓ and is cyclic. Let P be
+the finite list
+                    (A, α) (α ̸= 1),      (B, α) (all α),     α ∈ Gal(F\   0 /Q).
+
+Use each character at its exact conductor mα . All these characters are even. By induction and the
+rank of B the evaluations α(Θmα (C)) for (C, α) ∈ P are nonzero. Fix a place above ℓ of Q(µhD0 )
+and write O for the corresponding local integer ring. Choose s so large that
+                                   ⌈s/2⌉             ∑       (          )
+                                         > (h − 1)         vℓ α(Θmα (C)) .
+                                   φ(h)            (C,α)∈P
+
+    In Lemma 2.3 we may impose v ≡ 1 mod h as well. Indeed replace Q(M ) in J by Q(A[h]). Its
+abelianization is again the determinant since elementary matrices generate SL2 (Z/hZ) and are
+commutators with diagonal matrices. It is therefore disjoint from F0 k by unramifiedness at ℓ. The
+same scalar −I proves injectivity, and the same simple module M proves joint surjectivity. Choose
+the lift of the unipotent matrix with diagonal entries 1, 1 over Z/hZ.
+    Take a list of s such primes vi and write R = i vi . Map GR onto V = (Z/hZ)s by the
+                                                       ∏
+
+exponents on the generators gvi reduced modulo h. Inflate the characters χx of Lemma 2.5 along
+this map. For nonzero x and 1 ≤ j < h, the support of χjx consists exactly of the vi with xi = 1. All
+its active local characters have the same order h/(h, j). Thus when x has odd weight, Lemmas 2.3,
+2.2 and 2.4 give
+                                   L(A, χ̄xj , 1) ̸= 0 (1 ≤ j < h)
+
+Research draft · Subject to verification                                                              6
+
+―― Page 7 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                         20 DECEMBER 2026
+
+
+
+at the exact conductors.
+    For (C, α) ∈ P, map Θmα R (C) into O[V ] by evaluating at α on the old factor and using the
+surjection on the new one. Denote its image by ZC,α . By (1) its augmentation equals
+
+                                                    avi (C) − α(γ) − α(γ)−1 .
+                                               ∏(                                  )
+                                 α(Θmα (C))
+                                                i
+
+Every factor in the product is an ℓ-unit. Indeed the traces reduce to 2 for A and −2 for B by
+inertness in k. The reduced value z of α(γ) has the same odd order as α. Thus z + z −1 equals 2
+only for α = 1, excluded for A, and never equals −2.
+    For 1 ≤ j < h let [j]∗ be induced by multiplication by j on V . Apply Lemma 2.5 to
+
+                                                    ∏    h−1
+                                                         ∏
+                                           Z=                 [j]∗ ZC,α .
+                                                (C,α)∈P j=1
+
+The computed augmentation gives the required bound. At one odd x every factor is nonzero. By
+deleting unused primes with (1), the primitive evaluations at αχjx must therefore be nonzero as well.
+This proves all the required nonvanishings, since complex conjugation permutes the characters.
+The field cut out by χx is real cyclic of degree h, and its compositum with F0 is cyclic of degree
+D0 h. This proves the induction. Finally the factorization over F k pairs each ψ with its twist by ϵ,
+giving the asserted simple zero.
+
+3 A positive density of primes with restricted divisors of p − 1
+Lemma 3.1. Let A/Q be a non-CM elliptic curve, let n ≥ 1 be a fixed integer and let S be a
+finite set of primes containing all prime divisors of 2n. Set m = 2n and
+
+                      B = S ∪ {q prime of good reduction for A | aq (A) ∈ {0, 1}}.
+
+The primes p for which d = (p − 1)/m is an odd integer with no prime divisor in B have natural
+density among the primes
+                                    1 ∏       1                      1
+                                           (            )∏(                 )
+                                           1−                  1−               > 0.
+                                  φ(m) q|m    q         q∈B
+                                                                    q−1
+                                                        q∤m
+
+All products are over primes. The first two factors together equal 1/m.
+
+Proof. For y ≥ 3 let B(y) count the primes in B up to y. The unconditional fixed-trace bound of
+Serre, Quelques applications du théorème de densité de Chebotarev, Théorème 20, (241) applied to
+traces 0 and 1 gives
+                                                y
+                                B(y) ≪A,S             ,   δ = 81 .
+                                           (log y)1+δ
+In particular, partial summation gives q∈B, q>Y 1/q ≪A,S (log Y )−δ . The infinite product
+                                                    ∑
+
+therefore converges to a positive number, since 2 | m.
+    First impose p ≡ 1 mod m and the conditions at primes q ≤ Y , with Y larger than every prime
+in S. For q a ∥m we require vq (p − 1) = a. Exactly q − 1 of the q lifts of 1 mod q a to residue classes
+modulo q a+1 are allowed. This includes the oddness condition on d at q = 2. At q ∤ m we exclude
+1 mod q if q ∈ B and impose no restriction otherwise. By the Chinese remainder theorem and the
+
+Research draft · Subject to verification                                                              7
+
+―― Page 8 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                       20 DECEMBER 2026
+
+
+
+prime number theorem for fixed arithmetic progressions, the resulting density is the displayed
+product truncated at Y . For the latter theorem one may use Bennett, Martin, O’Bryant and
+Rechnitzer, Explicit bounds for primes in arithmetic progressions, Theorem 1.3.
+   It remains to bound the number of primes up to x lost by imposing the conditions at q > Y .
+Write π(x; b, 1) for the number of primes at most x congruent to 1 modulo b. We use the
+Brun–Titchmarsh inequality of Montgomery and Vaughan, The large sieve, Theorem 2 in the form
+                                                      2x
+                                 π(x; b, 1) ≤                         (1 < b < x).
+                                                φ(b) log(x/b)
+
+For the excluded prime divisors in B, this gives
+                                     ∑                                 x
+                                             π(x; q, 1) ≪A,S                     .
+                                        √                       (log x)(log Y )δ
+                                  Y <q≤ x
+                                     q∈B
+        √                                                                             √
+If q > x divides p − 1 with p ≤ x, then (p − 1)/q is even for x > 4. Thus 2 ≤ x/q < x.
+Group these q by 2j ≤ x/q < 2j+1 with j ≥ 1. In each nonempty group, Brun–Titchmarsh gives
+π(x; q, 1) ≪ 2j /j. The number of possible q in the group is at most
+                                                                  x
+                                           B(x/2j ) ≪A,S                   ,
+                                                           2j (log x)1+δ
+            √
+since x/2j > x. Summing over j gives OA,S (x log log x/(log x)1+δ ) = o(π(x)). After division by
+π(x) the upper limit of the total loss is OA,S ((log Y )−δ ). Letting Y tend to infinity proves the
+formula.
+
+
+
+
+Research draft · Subject to verification                                                           8
+
+―― Page 9 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                                  20 DECEMBER 2026
+
+
+
+4 A family of ring class points and its projections
+Here F is totally real cyclic of odd degree d and K = F k, where k/Q is imaginary quadratic with
+all primes dividing the conductor N of the non-CM curve E/Q split. We assume F unramified at
+N and the discriminant of k. Write N = N OF . For a squarefree ideal b supported on inert primes
+of K/F prime to N let
+
+     Rb = OF + bOK ,                                b × ),
+                                      c× /(K × Fb × R
+                                 Cb = K                          K[b]/K the corresponding class field.
+                                                      b
+
+Hats on fields indicate finite adeles. Reciprocity identifies Cb with the Galois group. We use
+the relative class group throughout this section. The nonidentity element c of Gal(K/F ) acts by
+inversion because t c(t) comes from Fb × .
+
+4.1 Geometric inputs and normalization
+We record the exact statements used below. For the norm relation and Euler system we use
+Nekovář, The Euler system method for CM points on Shimura curves and write av for the Hecke
+eigenvalue of E/F at a good prime v.
+
+Proposition 4.1. After omitting a fixed finite set of auxiliary primes, there are points yb ∈ E(K[b])
+for all the indicated squarefree conductors, with the following properties.
+  (i) For v ∤ b an allowed inert prime,
+                                                                            {
+                                                                             u0     b = (1),
+                             u(b) TrK[bv]/K[b] ybv = av yb ,       u(b) =
+                                                                             1      b ̸= (1),
+
+      where u0 is a fixed positive integer. The equality suffices modulo torsion.
+ (ii) If α is a character of Cb of exact conductor b, set Sα (yb ) =
+                                                                                ∑          −1
+                                                                                  g∈Cb α(g) gyb in the space
+      with complex coefficients. Then
+
+                                      Sα (yb ) ̸= 0   ⇐⇒       L′ (E/K, α, 1) ̸= 0.
+
+      The functional equation has sign −1.
+(iii) For any α of Cb with Sα (yb ) ̸= 0, the corresponding Mordell–Weil space has dimension one.
+      For a number field containing its character values with integer ring O, the α-eigensubgroup
+      of Sha(E/K[b]) ⊗Z O is finite.
+
+Proof. We give the identification of the objects in the cited theorems, since using points unrelated
+to the Euler system would not give the argument. Modularity and cyclic base change give a
+cuspidal Hilbert newform of parallel weight two, level N, rational eigenvalues and trivial central
+character. Cuspidality follows at each prime-degree step from the absence of a self-twist inducing
+a reducible restriction, also clear from the open image of the Tate-module representation over
+each number field. At primes over N the base change is unramified, so the conductor exponents
+are unchanged. The quaternion algebra over F ramified at all but one real place and at no finite
+places exists since d is odd, and admits K by the local embedding criterion. Choose an Eichler
+order of level N meeting K in OK . Locally use a lattice identified with OK,v away from the level,
+and the split diagonal torus preserving a lattice chain at the level. Intersecting these adelic orders
+with the rational algebra gives the required order.
+
+Research draft · Subject to verification                                                                      9
+
+―― Page 10 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                      20 DECEMBER 2026
+
+
+
+    Use the curve NH of Nekovář, with H the unit group of the Eichler order, i.e. the compact
+open group of units at the finite adeles. This curve divides out the finite central ideles. Use the
+compactification when needed. The Hodge map followed by the newform quotient gives a morphism
+to E/F after a fixed isogeny and clearing a fixed denominator. Indeed Jacquet–Langlands and
+the weight-two Shimura-curve realization give the factor with these Hecke eigenvalues on the
+central quotient since the central character is trivial (Nekovář, Proposition 1.18 and §1.19). The
+eigenvalue field is Q, so the factor is an elliptic curve isogenous over F to E by equality at good
+places and Faltings. Equivalently one can take the modular parametrization on the full curve of
+the Gross–Zagier formula below and descend it up to isogeny by averaging over the finite central
+action, which acts trivially on the newform. All denominators can be cleared once for this fixed
+map.
+    Start at the CM point [z, 1] of conductor one and translate at each v | b by the neighbor matrix
+of Nekovář, Definition 4.4. Its new order meets Kv in OF,v + vOK,v . Propositions 2.5 and 4.5 give
+the stated relative field of definition, since the original local intersections were maximal everywhere.
+Use the images under the fixed morphism for yb . Exclude the finite set in Definition 4.3, including
+primes below the ideal I0 of Proposition 2.10. Proposition 4.8(iii) now gives (i), with
+                                                            b × : F × ].
+                                           u0 = [K × ∩ Fb × O K
+
+In particular the exceptional multiplier occurs only once along a chain.
+    For (ii) apply Cai–Shu–Tian, Explicit Gross–Zagier and Waldspurger formulae, Theorem 1.5,
+Special case 1. The character is trivial on the base ideles, the discriminant and conductor are
+coprime to N, and the level primes are split. The local criterion in their Lemma 3.1 gives no
+finite ramification for the incoherent algebra and a definite place at every real place. Thus the
+sign is −1 and changing the chosen real place gives our algebra. For the translate h = h(b)
+replace the order by its conjugate by h. It has the prescribed intersection Rb and the same level.
+Right translation [z, g] 7→ [z, gh] takes the CM point used in their formula to our translate on the
+original curve. Pull the parametrization back from NH to the full curve. It satisfies the Hodge
+normalization. For instance at an auxiliary good prime split in the narrow Hilbert class field,
+the Hecke correspondence preserves components and acts on each normalized Hodge class by its
+degree Nv + 1, whereas it acts on the elliptic quotient by av ̸= Nv + 1. Thus the image of each
+such class is zero modulo torsion. Their sum after Definition 1.4 is indexed by the relative class
+group used here. It agrees with our sum up to the convention for reciprocity and inversion of the
+character. Choosing the principal polarization identifies the paired sums with conjugates, giving a
+positive definite Hermitian height on the complex Mordell–Weil space. This proves the equivalence,
+including the trivial character at conductor one.
+    Finally apply Nekovář, Theorem 3.2 with the data in §3.1. The forbidden CM never occurs
+since E is geometrically non-CM. The endomorphism ring is Z. The theorem gives the stated
+finiteness and generation modulo finite index by the character sum. Its conclusion is unchanged
+under the fixed isogeny or scaling used above, since isogeny kernels on these groups are killed by a
+fixed integer and fixed-order Selmer groups are finite.
+
+Lemma 4.2. Let T ⊂ K[b] contain K, and let H = Gal(T /K). If all the H-characters inflated
+to Cb have nonzero sums, then E(T ) ⊗ C is the regular representation of H, each character twist
+over K has a simple zero, and Sha(E/T ) and Sha(E/M ) for every subfield M ⊂ T are finite. If
+only the nontrivial characters have nonzero sums, the conclusions on those characters still hold,
+and the kernel of corestriction from Sha(E/T ) to Sha(E/K) is finite.
+
+
+Research draft · Subject to verification                                                            10
+
+―― Page 11 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                   20 DECEMBER 2026
+
+
+
+Proof. For each character of exact conductor a | b, first sum over the kernel of Cb → Ca . Part (i)
+of Proposition 4.1 gives a scalar times the sum at a. Nonzero at the upper conductor therefore
+implies nonzero at the exact conductor, giving the analytic assertion by (ii). Taking invariants in
+(iii) proves the multiplicity assertion over T .
+     For finiteness let O contain all character values and use unnormalized sums eα = h∈H α(h)−1 h.
+                                                                                      ∑
+
+Restriction from T to K[b] has finite kernel since it is killed by the degree and bounded-order
+subgroups of Sha are finite. This remains true after tensoring with O. For each character in
+question the image under eα restricts into the finite eigensubgroup of (iii), hence is finite. The
+sum of all eα is |H| times the identity. On the corestriction kernel the trivial sum vanishes by
+restriction–corestriction. This proves both assertions since the |H|-torsion is finite. Descent from
+T to any subfield in the first case uses the same restriction argument.
+
+
+
+
+Research draft · Subject to verification                                                        11
+
+―― Page 12 of 32 ――
+
+ARITHMETIC GEOMETRY            /   PRIME DEGREE                                        20 DECEMBER 2026
+
+
+
+5 Prescribing an action on the new points
+Keep the notation of Section 4, assume now that L(E/K, s) has a simple zero at 1, and put
+Γ = Gal(K/Q). It is cyclic of order e = 2d, with involution c. We use the trace-divisibility idea of
+Choi–Im, §4.1. Two further requirements arise here. We must prescribe the action of Γ on the
+extension and keep all old and new character sums nonzero simultaneously.
+
+5.1 Selecting a quotient without losing characters
+Fix a prime p, an unramified extension of Qp of degree f with integer ring R, and R = R/pa R for
+some a ≥ 1. Regard R as an additive group when it acts on a field. The case f = 1 suffices for
+prime degrees.
+Lemma 5.1. Let W/K be abelian with group U , and suppose QW ∈ E(W ) has nonzero projection
+to every character of U in characteristic zero. For arbitrarily large s suppose there are abelian
+extensions T /K with group U × V , where V = Rs , T V = W , E(T )[p] = 0, and points QT ∈ E(T )
+satisfying           ∑
+                        vQT = bs QW modulo torsion,          bs ∈ Z, p ∤ bs .
+                         v∈V
+Then for some such T an R-linear quotient V ↠ R with kernel J has the following property. The
+trace of QT to T J has nonzero projection to every character of U × R.
+
+Proof. Fix an embedding of algebraic coefficients into Qp . Take the integers O in a finite extension
+containing all character values, independent of s since the exponent is bounded. The modules
+MD = E(D) ⊗Z O for D = W, T are free lattices since E(T )[p] = 0. By flatness MW = MTV . The
+quotient MT /MW injects into a sum of copies of MT via v − 1, hence is free. In particular any
+O-linear functional on MW extends to MT .
+   For α ∈ Ub put
+                                  α(u)−1 uQW ,                 α(u)−1 uQT .
+                              ∑                             ∑
+                       Rα =                          Zα =
+                                    u∈U                                u∈U
+Choose λα on MW with λα (Rα ) ̸= 0 and extend it to MT . We use unnormalized sums, so p | |U |
+is allowed. Form the product in the group ring O[V ]
+                                                         (                      )
+                                           ∏     ∏           ∑
+                                    Ds =                         λα (vZα )[jv] .
+                                             b j∈R\{0}
+                                           α∈U            v∈V
+
+Its augmentation has valuation
+                                                                 ∑
+                                   vp (aug Ds ) = (|R| − 1)           vp (λα (Rα )),
+                                                                α∈U
+                                                                  b
+fixed independently of s, with vp (p) = 1.
+    For f s larger than this bound, some character χ of V of exact order pa has Ds (χ−1 ) ̸= 0.
+Otherwise Fourier inversion makes the coefficients constant on cosets of pa−1 V , of order pf s ,
+contradicting the augmentation. By the perfect unramified trace pairing,
+                                                     Tr          a (λ(v))
+                                            χ(v) = ζpa R/(Z/p )
+for an R-linear map λ : V → R. Exact order forces a unit coefficient, hence surjectivity. The
+characters v 7→ χ(jv) for j ∈ R are precisely the characters of the quotient by J = ker λ. For j ̸= 0
+the individual factors of Ds show that the corresponding mixed projections are nonzero. For j = 0
+use the trace hypothesis. Grouping by cosets of J proves the assertion.
+
+Research draft · Subject to verification                                                            12
+
+―― Page 13 of 32 ――
+
+ARITHMETIC GEOMETRY             /   PRIME DEGREE                                    20 DECEMBER 2026
+
+
+
+5.2 Producing arbitrarily many copies of a prescribed module
+Let p be odd, prime to e, unramified in K, with full mod p image for E/Q. A generator of Γ
+will act on R by multiplication by a primitive e-th root of unity ξ, where f = orde (p) is the
+multiplicative order of p modulo e (take f = 1 for e = 2). The involution acts by −1.
+
+Lemma 5.2. Outside any finite set of rational primes, one can choose a product a of full sets of
+primes of F above rational primes split completely in F and inert in k, such that all av for v | a
+are p-units and Ca admits a Γ-equivariant quotient Rs for any prescribed s. The images of inertia
+at a generate this quotient.
+
+Proof. The intersection of K and Q(E[p]) is trivial, by abelianization and unramifiedness at p.
+More precisely the maximal abelian subfield of Q(E[p]) is Q(µp ), and K is disjoint from Q(µpa ).
+Choose by Chebotarev many primes q with Frobenius c on K, inversion on µpa and matrix
+conjugate to ( 01 11 ) on E[p]. The prescriptions agree on the intersection since the matrix has
+determinant −1 and KQ(µpa ) is abelian. Then q + 1 is divisible by pa and av = aq (E) ≡ 1 mod p
+for all d primes above q. Impose the exclusions in Proposition 4.1.
+    Take l such rational primes, and let a be their product extended to F . The idelic description
+gives an exact sequence
+                                 ×       ×                                        b × )/F × .
+                                                                 J0 = (K × ∩ Fb × O
+                         ∏
+           J0 −→ P =            F(Nv)2 /FNv −→ Ca −→ C1 −→ 0,                       K
+                          v|a
+
+Here |J0 | = u0 is fixed and the local factors map to inertia by reciprocity. The sequence follows by
+taking the quotient of maximal local units by order units and accounting for the global elements
+trivial in the relative class group. Above each q there are d cyclic factors of order q + 1. They are
+permuted transitively, with stabilizer ⟨c⟩ acting by inversion. Consequently each q contributes to
+P/pa P one copy of the module induced from the sign of ⟨c⟩ over Z/pa .
+    The group ring (Z/pa )[Γ] splits into the product of the unramified rings for the orbits of e-th
+roots under Frobenius. Indeed factor X e − 1 modulo p and lift the coprime factors by Hensel’s
+lemma. Project to the factor with generator acting by ξ. On it the induced sign module gives
+exactly one copy of R, since c acts as −1. Thus the projected source is Rl .
+    For clarity we account for both the units and the possibly large p-class group. The kernel of
+P/pa P → Ca /pa Ca has order at most u0 |C1 [pa ]|, by first dividing by the image of J0 and then
+applying the multiplication-by-pa exact sequence. The cokernel is C1 /pa C1 . These bounds persist
+under projection. In the projected target kill lifts of a bounded number of generators of the
+projected cokernel. This kills a subgroup of bounded order, since the ring R is fixed. We are
+left with a quotient of Rl by a subgroup of bounded order. The elementary divisor theorem over
+R gives at least l − O(1) free R summands. Projecting to s of them gives the desired quotient,
+generated by inertia. All bounds here may depend on K, p, a.
+
+5.3 The general construction
+Theorem 5.3. Suppose E, F, K are as above with ords=1 L(E/K, s) = 1. Let H ̸= 0 be a finite
+abelian group of odd order with an action of Γ such that every γ ̸= 1 fixes only 0. For each p | |H|
+assume p ∤ e, p unramified in K, and Gal(Q(E[p])/Q) = GL2 (Fp ). Then there are infinitely many
+Galois extensions T /Q containing K, jointly linearly disjoint over K, with
+
+                                    Gal(T /Q) ≃ H ⋊ Γ,   Gal(T /K) = H,
+
+
+Research draft · Subject to verification                                                          13
+
+―― Page 14 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                     20 DECEMBER 2026
+
+
+
+realizing this action. Every character of H occurs exactly once in E(T ) ⊗ C restricted to H, and
+its twist over K has a simple zero at 1. Every subfield of T has finite Sha for E.
+
+Proof. By the group-ring decomposition just used, each primary component of H is a sum of
+additive groups R as in Lemma 5.2. Indeed a factor where the generator has order < e would be
+fixed by a nonidentity element. On every remaining factor the structure theorem for modules
+over the unramified discrete valuation ring gives the stated summands, with possibly different
+exponents.
+    Put Y1 = y1 and Yb = u0 yb for b =    ̸ (1). All one-prime trace multipliers for Y are now av ,
+including the first. Start with W = K and QW = TrK[1]/K Y1 , nontorsion by Proposition 4.1.
+Inductively suppose W ⊂ K[b] realizes the previous summands and all projections of QW =
+TrK[b]/W Yb are nonzero. Choose the next R and use Lemma 5.2 at fresh primes to obtain a field
+with group V = Rs over K. This field is Galois over Q since a is invariant and the quotient is
+equivariant. It is disjoint over K from W , and from any previously specified Galois compositum
+unramified at the new primes, because the inertia images generate V .
+    Write T ′ for the compositum with W . It lies in K[ab]. For QT ′ = TrK[ab]/T ′ Yab the trace
+identity in Lemma 5.1 follows by transitivity with bs = v|a av . Also E(T ′ )[p] = 0 since the full
+                                                             ∏
+
+image over K has commutator SL2 (Fp ) and T ′ /K is abelian. The lemma yields one new summand.
+Its kernel is Γ-stable by R-linearity, so the new field is again Galois over Q. All projections remain
+nonzero. Repeating and using Schur–Zassenhaus to split the group extension gives T . Apply
+Lemma 4.2 to finish. To repeat the construction independently, keep avoiding all ramification of
+every previous field at each step, so the corresponding inertia argument gives joint disjointness
+over K.
+
+5.4 Counting the new ranks
+Corollary 5.4. Suppose that F is obtained from Proposition 2.1 and T from Theorem 5.3. For
+every Q ⊆ M ⊆ T , write M0 = M ∩ K. Then
+
+                                                                        [M : M0 ] − 1
+                 rank E(M ) = ordz=1 L(E/M, z) = r + (1 − r)1k⊆M +                    .           (2)
+                                                                          [K : M0 ]
+
+Every nonlinear irreducible twist for Gal(T /Q) is entire, has dimension e, has a simple zero at 1
+and occurs once in the complex Mordell–Weil space.
+
+Proof. The H-invariants are E(K) ⊗ C of dimension one. The known rational rank theorem for A
+and the decomposition of E(k) under the quadratic involution show that this line is trivial if r = 1
+and is the quadratic character of k otherwise. The same statement holds for the vanishing orders
+of the linear factors by Proposition 2.1.
+    On the nontrivial characters of H every Γ-orbit has size e. Indeed γ − 1 is invertible on H
+      ̸ 1, hence also on its dual. The inductions IndH⋊Γ
+for γ =                                                 H    χ from one representative per orbit
+are irreducible and distinct by restriction to H and Frobenius reciprocity. Together with the
+linear characters they exhaust the irreducibles by the sum of squared dimensions. They occur
+with multiplicity one by Theorem 5.3. Artin formalism identifies each associated L-function with
+L(E/K, χ, z), entire by cyclic base change and cuspidality. In particular its simple zero is genuine.
+    For J = Gal(T /M ) let JH = J ∩ H and let Γ0 be its image in Γ. Then |Γ0 | = [K : M0 ] and
+[H : JH ] = [M : M0 ]. After taking JH -invariants the nontrivial character lines remaining are
+precisely the [M : M0 ] − 1 nontrivial characters of H/JH . The quotient J/JH permutes them
+
+
+Research draft · Subject to verification                                                          14
+
+―― Page 15 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                      20 DECEMBER 2026
+
+
+
+freely, and each orbit gives one invariant dimension, even if the transported basis vectors acquire
+scalars. This counts the algebraic contribution. On the analytic side each induction has exponent
+its J-invariant dimension in the permutation representation on cosets of J. This gives the same
+number by the simple-zero assertion.
+
+Proof of Theorem 1.1. Choose k as in Section 2 and apply Lemma 3.1 to A, enlarging S0 by the
+prime divisors of 2n. For each resulting p discard the finitely many exceptions to full mod p image
+for E and the primes dividing N D. Use Proposition 2.1 for d = (p − 1)/(2n), avoiding p as well.
+Then K is unramified at p, and Γ acts faithfully on the additive group Fp via its embedding in F×p.
+                                                                                             Γ
+Theorem 5.3 and Corollary 5.4 applied to H = Fp give the required fields by taking L = T . The
+complement has trivial core since its action is faithful, so T is the normal closure. The degree is
+prime and
+                                           n
+                                           ∏                                p−1
+                  L(E/L, z) = L(E/Q, z)       L(E, ρi , z),    dim ρi = e =       ,
+                                          i=1
+                                                                              n
+where ρi run over the distinct nonlinear inductions. Each has one fixed line under the complement.
+Complex conjugation projects to c and acts by an affine involution with exactly one fixed point on
+Fp . Thus L has one real place.
+     For the simultaneous assertion iterate the construction in the proof of Theorem 5.3 indefinitely
+with the same one-dimensional Γ-module Fp . Write Tj for the field at step j. The kernels at each
+step are independent over K and give Gal(Tj /K) ≃ Fjp . Complements may be chosen compatibly.
+Indeed a complement at the next step projects to a complement below, and any two below are
+conjugate by the kernel over K, so lift such a conjugation. The inverse limit has a complement
+acting by the same scalar in every coordinate. For each coordinate take the field fixed by this
+complement and the subgroup with that coordinate zero. Any j of the resulting degree-p fields
+have compositum of degree pj , by intersecting the fixing subgroups. Its intersection with K is Q.
+Formula (2) gives the claimed rank since all these fields occur at finite stages. Every finite subfield
+of the union lies in some finite stage, proving the simultaneous assertion.
+
+Remark 5.5. More generally a single additive module H = Fpf with a primitive e-th root acting by
+multiplication gives a primitive field of degree pf , where f = orde (p). Indeed a subgroup containing
+a complement corresponds to an invariant additive subgroup, and the action is irreducible. The
+increase is (pf − 1)/e.
+
+
+
+
+Research draft · Subject to verification                                                           15
+
+―― Page 16 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                                     20 DECEMBER 2026
+
+
+
+6 Prescribed ramification and counts by discriminant
+Fix E, n, p, K, Γ as in the proof of Theorem 1.1. Write e = 2d = |Γ|, w = p − 1, and choose a
+faithful λ : Γ ,→ F×
+                   p . At a good prime q ̸= p unramified in K, let γ be its arithmetic Frobenius in
+Γ and Aq its Frobenius matrix on E[p]. Let P consist of such primes outside the exclusions of
+Proposition 4.1 with
+                     ord(γ) = 2h even,            q ≡ λ(γ) mod p,          tr(Ahq ) ̸= 0 in Fp .
+
+Here h | d. There are d/h places of F above q, each of norm q h and inert in K/F , since γ h = c.
+                 ∏
+The number bq = v|q av is a p-unit by compatibility of Frobenius traces with base change.
+   Consider the degree-p fields obtained from all nonzero equivariant homomorphisms
+                                                 CmOF −→ Fp (λ)
+as m ranges over squarefree products of primes in P. Each kernel gives a Galois field with a
+complement, whose fixed field has degree p. Count up to Q-isomorphism and write N (X) for the
+number with absolute discriminant at most X. Let N∗ (X) count those satisfying the individual
+rank, finiteness and twist assertions of Theorem 1.1, including all subfields of the normal closure.
+Theorem 6.1. With constants allowed to depend on the fixed data,
+                                                                             ∑
+                                      1/(p−1)             κ−1           1   h|d hφ(h)  1  1
+            N∗ (X) ≍ N (X) ≍ X                  (log X)         ,     κ= −            ≥ −   .
+                                                                        2  2d(p − 1)   2 4n
+Thus the lower proportion is positive in this specified family. There is a finite B ⊂ P such that
+every nonzero finitely supported assignment of equivariant inertia maps outside B can be realized
+by a successful homomorphism, allowing corrections only at B.
+
+Proof. We compute the Chebotarev density δ of P. By disjointness, conditional on γ of order 2h,
+the determinant equals λ(γ) with probability 1/w. Write D = λ(γ). For a matrix of determinant
+D and eigenvalues α, β, the condition αh + β h = 0 forces {αh , β h } = {1, −1} since Dh = −1. The
+eigenvalues belong to Fp since 2h | p − 1. There are exactly h unordered pairs, choosing αh = 1
+and β = D/α. The resulting classes each have size p(p + 1) in a determinant fiber of size p(p2 − 1).
+Thus the excluded proportion is h/w. The number of elements of order 2h is φ(h) since d is odd.
+Summing gives wδ = κ, with the lower bound following from h ≤ d = w/(2n).
+    Write Cm = CmOF and K[m] = K[mOF ]. The union X of the indicated character spaces
+under inflation is an Fp -vector space. Restriction to local units gives a linear map
+                                                            ⨁
+                                                   X −→             Fp .
+                                                            q∈P
+
+Indeed above q the d/h local cyclic quotients of order q h + 1 form one orbit, and the stabilizer
+⟨γ⟩ acts on the chosen quotient by the q-th power on the residue fields. Since q h ≡ −1 mod p
+and q ≡ λ(γ), each orbit contributes exactly one line of equivariant maps, identified with Fp by a
+choice of generator. The kernel comes from the fixed group C1 . The cokernel is finite. In fact the
+idelic sequence in Lemma 5.2 for these local factors again bounds the kernel of P/pP → Cm /pCm
+by u0 |C1 [p]|. Dualizing and projecting to the desired character is exact since p ∤ e. This bounds
+the codimension uniformly at every finite support, hence also on the direct sum. Choose a finite
+B0 whose coordinates span the cokernel. Every assignment outside B0 thus lifts after correction
+on B0 . Triviality at an omitted prime permits deletion of that prime from the modulus by the
+idelic description.
+
+Research draft · Subject to verification                                                                        16
+
+―― Page 17 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                         20 DECEMBER 2026
+
+
+
+A finite set of corrections for nonvanishing
+The following argument adapts the finite correction method of Fischer–Nordentoft, Theorem
+3.2 to point-valued sums and a fixed equivariant quotient. Write π = ζp − 1, O = Zp [ζp ] and
+M = m (E(K[m]) ⊗Z O). These lattices are free and saturated in one another as in Lemma 5.1,
+      ⋃
+
+since all the extensions are abelian over K and E(K[m])[p] = 0. In particular a nonzero base point
+has finite π-divisibility in the union. For the scaled points Ym of Theorem 5.3 define
+                                                    −1
+
+                                                                  ζp−χ(g) gYm
+                                               ∏           ∑
+                                 Y(χ) =           bq                          ∈ M.
+                                             q|m           g∈Cm
+
+The norm relation gives independence of m representing χ. All denominators are p-units. At zero
+the value is the nontorsion bottom trace. Let t be its exact π-divisibility.
+    Write ∆η f (x) = f (x + η) − f (x). Every j-fold difference of Y takes values in π j M. Indeed at
+                                                         −η(g)
+a common conductor each difference inserts a factor ζp         − 1. Let j be the largest integer such
+that for some directions η1 , . . . , ηj the value
+
+                                                                / π t+1 M.
+                                           (∆η1 · · · ∆ηj Y)(0) ∈
+
+This exists since j = 0 works and j ≤ t. Fix these directions. At every x ∈ X the same difference
+has the same residue modulo π t+1 M, by maximality applied with one extra direction x. Thus
+some Y(x + i∈I ηi ) is nonzero.
+             ∑
+
+    Enlarge B0 to B by the supports of these finitely many directions. Lift the prescribed data
+outside B, setting the other freely chosen coordinates to zero. Applying the difference argument
+changes no prescribed coordinate and leaves the character nontrivial. Its nonzero projection gives
+nonzero projections for all nontrivial powers by Galois conjugation of the coefficients of a sum of
+rational vectors. The zero character has nonzero trace. Lemma 4.2 and the proof of Corollary 5.4
+now apply. This proves the assertion about corrections.
+
+The count
+If m is the product of the rational primes with nonzero inertia coordinate, then
+
+                                       mw ≤ | disc L| ≤ | disc K|p/e mw .
+
+At each q | m inertia is the whole translation group of order p, so L is totally and tamely ramified
+and the exponent is p − 1. The upper bound follows from the two tower discriminant formulas using
+| disc L|e ≤ | disc T | = | disc K|p mew since T /K is unramified elsewhere. A line of homomorphisms
+gives one field up to isomorphism. Conversely the normal closure recovers the line, since it is
+Galois over Q and two surjections with the same kernel differ by a scalar. All complements are
+conjugate. The upper count thus uses at most a constant times wω(m) fields for each support. For
+the lower count outside B each of the wω(m) assignments with exact support m > 1 succeeds after
+the fixed corrections. At most w assignments per field are counted and the primes in B increase
+the discriminant by a bounded factor.
+     For completeness let f (m) be wω(m) on squarefree products of the allowed primes and zero
+otherwise. We may remove any fixed finite set. We show
+                                            ∑
+                                                   f (m) ≍ Y (log Y )wδ−1 .
+                                           m≤Y
+
+
+Research draft · Subject to verification                                                            17
+
+―― Page 18 of 32 ――
+
+ARITHMETIC GEOMETRY           /     PRIME DEGREE                                                 20 DECEMBER 2026
+
+
+
+The Chebotarev Mertens theorem of Arango-Piñeros, Keliher and Keyes, Theorem A, applied to
+the finitely many conjugacy classes, gives q≤Z, q allowed (1 + w/q) ≍ (log Z)wδ by a convergent
+                                          ∏
+
+second-order correction. The log-weighted sum up to Y is bounded above by
+                          ∑                ∑                    ∑
+                      w           f (m)            log q ≪w Y         f (m)/m ≪ Y (log Y )wδ .
+                          m≤Y             q≤Y /m                m≤Y
+
+                                                                                   √
+Here we used the ordinary Chebyshev bound on primes. Divide by 12 log Y for m > Y and bound
+                        √ ∑
+the remaining sum by Y m≤√Y f (m)/m.
+    For the lower bound choose 0 < ε < 1/(12w). Normalize the weights f (m)/m in the
+Euler product up to Y ε to a probability distribution. The expectation of log m is at most
+w q≤Y ε log q/q ≤ 2wε log Y for large Y , by the ordinary prime number theorem. At least half
+  ∑
+
+the weight therefore lies on m ≤ Y 1/3 . For each such m append a prime q in (Y /(2m), Y /m] from
+the allowed set. It is uniquely largest, and Chebotarev gives ≫ Y /(m log Y ) choices uniformly
+since Y /m ≥ Y 2/3 . This gives the claimed lower bound. Taking Y a fixed multiple of X 1/w in the
+two estimates proves the theorem.
+
+
+
+
+Research draft · Subject to verification                                                                      18
+
+―― Page 19 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                   20 DECEMBER 2026
+
+
+
+7 Dihedral rank growth at arbitrary initial rank
+We allow a multiple zero at the trivial character. For the use of mixed derivatives compare
+Kriz–Nordentoft, §2.6. Their Remark 1.6 announces related work on ring class twists.
+
+Theorem 7.1. Let E/Q be a non-CM elliptic curve of conductor N . Fix an imaginary quadratic
+field k of odd discriminant D < −4 in which every prime dividing N splits. There is a set of
+rational primes of natural density 1/2 such that for every p in the set and every nontrivial finite
+abelian p-group H, there are infinitely many extensions T /k with Gal(T /k) ≃ H, jointly linearly
+disjoint over k. They are generalized dihedral over Q, with the following properties.
+   1. Every nontrivial character χ of H has squarefree ring class conductor greater than one,
+      supported on inert primes away from N p, and satisfies
+
+                                  ords=1 L(E/k, χ, s) = dimC (E(T ) ⊗ C)χ = 1.
+
+      For cyclic H all nontrivial characters can have the same conductor.
+   2. For every Q ⊆ L ⊆ T , put L0 = L ∩ k. Then
+
+                                                                                 [L : L0 ] − 1
+             rank E(L) − rank E(L0 ) = ords=1 L(E/L, s) − ords=1 L(E/L0 , s) =                 .
+                                                                                   [k : L0 ]
+
+      The kernel of corestriction Sha(E/L) → Sha(E/L0 ) is finite.
+The conductors can avoid any prescribed finite set of primes. In particular a reflection field has
+degree |H| over Q and both ranks increase by (|H| − 1)/2.
+
+Proof. We may use the optimal curve in the rational isogeny class and its optimal parametrization
+π taking ∞ to zero. Rationalized Mordell–Weil modules and L-functions are invariant under
+isogeny. The claim on Sha transfers by dual isogeny and finiteness of the torsion of any fixed
+exponent.
+
+Choice of primes and the residual derivative
+Take all sufficiently large p split in k with ap (E) ∈ / {0, 1}. Serre’s fixed-trace bound used in
+Lemma 3.1 and Chebotarev give density 1/2. By Hasse’s bound these primes are ordinary with
+p ∤ #Ẽ(Fp ). We take p > 5 away from N , the class number of k, deg(π) and all Tamagawa
+numbers. Serre’s open image theorem allows us to require the full GL2 (Zp ) image. The image
+over k is still full. Indeed the abelianization is the determinant and the unique quadratic field
+in the p-power division field is ramified at p. In particular E(U )[p] = 0 for every finite abelian
+extension U/k, since the commutator subgroup contains SL2 (Fp ) modulo p.
+    Write Hn for the ring class field of conductor n and P [n] for the point on E in Burungale,
+Castella, Grossi and Skinner (BCGS), (0.2). Fix H of exponent pb . For an integer h to be chosen,
+put u = 2h − 1 ≥ b. Call a prime q deep if it is inert in k, prime to N p, and
+
+                                           q + 1 ≡ aq (E) ≡ 0   (mod pu ).
+
+For a squarefree product n of deep primes let S(n) denote the classical p-Selmer group over k with
+the local condition at each q | n replaced by the transverse condition, the kernel of restriction to
+
+
+
+Research draft · Subject to verification                                                           19
+
+―― Page 20 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                      20 DECEMBER 2026
+
+
+
+the corresponding completion of Hq . We show that dimFp S(1) is odd and, for all sufficiently large
+h,
+            dimFp S(n) = 1 =⇒ κHeeg                 1
+                                      n,1 ̸= 0 in H (k, E[p])     for every such n.             (3)
+
+    We use the numbering of the final BCGS version. Theorem B applies by the splitting,
+discriminant, torsion and image conditions above and p ∤ deg(π), which gives p-optimality. The
+required integral main conjecture, Conjecture 1.2.10, follows by Theorem 1.2.13(iii) from Burungale,
+Castella and Skinner, Theorem 1.2.4(b) since p > 3 is good ordinary, every prime dividing N p
+splits in k and the residual image is surjective.
+    Theorem B gives divisibility index zero. To locate the residual classes, choose the auxiliary
+anticyclotomic character α ≡ 1 mod pa of BCGS, §2.2.3, for a large, with nonzero specialization
+of the Bertolini–Darmon–Prasanna function at α−1 , by their Theorem 1.2.1 and Definition 1.2.2.
+Write I = ind(κ1 (α)) for the index exponent of the twisted bottom class. It is finite by Lemma 1.2.5.
+In (2.10) the Tamagawa terms vanish and x = vp (#E(Qp )[p∞ ]) = 0 by good reduction and our
+choice of ap . Thus the finite Selmer quotient for the inverse twist in (2.10) has Zp -length 2I. In
+the proof of Theorem 2.2.2 this quotient is M (1) ⊕ M (1), so lengthZp M (1) = I.
+    Let Sh (n) be the twisted ordinary Selmer group with the same transverse modifications and
+coefficients Tp E(α)/ph . Its p-torsion identifies with S(n) by the paragraph after BCGS (2.6), which
+uses Castella–Grossi–Lee–Skinner, Lemma 3.3.1. Under surjectivity one can take the residual
+exponent there to be one, as explained after (2.8). We check the local conditions of BCGS, §1.1.1.
+Away from p and n the twisted residual condition is unramified. At the bad primes this uses
+vanishing of the p-part of the twisted Tamagawa factors by Remark 1.2.9. These are also the
+classical conditions since p divides no Tamagawa number. At the two places above p the ordinary
+quotient modulo p has unramified character with Frobenius ap ̸≡ 1 mod p, hence no invariants.
+The residual ordinary condition is the kernel of passage to this quotient, for either twist. Indeed
+the invariant group of the discrete ordinary quotient vanishes and local duality gives H 2 of the
+integral ordinary submodule zero, using the same residual vanishing for the dual twist. Thus the
+ordinary image propagates to this kernel, which for the untwisted curve is the Kummer condition
+at a good ordinary prime. At q | n the transverse kernel is defined directly on the residual module.
+    As the twisted bottom class is nonzero, (2.5) of BCGS has ϵ = 1 and gives
+
+                                    Sh (n) ≃ Z/ph ⊕ M (h) (n) ⊕ M (h) (n).
+
+This gives odd dimension at n = 1. For every n with dimFp S(n) = 1, the finite module M (h) (n) is
+zero.
+    Choose h sufficiently large with h > 2I + a as in (2.8) and 2h − 1 ≥ b. The proof of BCGS,
+Theorem 2.2.2, constructs a core vertex nρ ∈ N (2h−1) with Sh (nρ ) free of rank one over Z/ph . By
+(2.9) the index exponent of the twisted class there is j = I − lengthZp M (1) = 0. Now Lemma 2.2.4,
+equation (2.7), gives for every n ∈ N (2h−1)
+
+                                                  d+lengthZp M   (h) (n)
+                                     ⟨κ(h)
+                                       n (α)⟩ = p                          Sh (n)
+
+with a common exponent d ≥ 0. At nρ this forces d = 0. Thus at every product in (3) of residual
+dimension one the twisted class generates a free cyclic group of order ph . Multiplication by ph−1 is
+nonzero on a generator and factors through reduction modulo p. By Lemma 1.1.5 the reduction
+equals that of the untwisted derivative times (1 − αp )2 (1 − βp )2 = (p + 1 − ap )2 , a unit, where
+αp , βp are the Frobenius roots. This proves (3).
+
+
+Research draft · Subject to verification                                                          20
+
+―― Page 21 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                      20 DECEMBER 2026
+
+
+
+Simultaneous choice of conductors
+We now choose a squarefree product m of deep primes and a quotient of Gal(Hm /k) isomorphic
+to H such that the exact conductor n of every nontrivial character of H has dimFp S(n) = 1. Here
+Hm denotes the ring class field. The group S(1) has odd dimension. Let s+ , s− be the dimensions
+of its two complex conjugation eigenspaces. Put t = max(s+ , s− ) and s = min(s+ , s− ), so t − s is
+odd.
+    Write M0 = E[p]. At a deep prime q the Frobenius over Q has eigenvalues 1, −1 on M0 . Its
+square is the identity, so M0 is trivial locally over k there. The unramified and transverse conditions
+are complementary isotropic planes in the four-dimensional local cohomology. Indeed the former
+uses the unramified quotient and the latter the totally ramified cyclic ring class extension of degree
+q + 1. Each consists of the multiples by M0 of a single scalar cohomology class, whose cup square
+is zero since p is odd. They intersect trivially. Conjugation on the unramified coordinate acts by
+Frobenius on M0 . On the transverse coordinate it also inverts the cyclic inertia group. Thus each
+sign has one unramified and one transverse line. The two signs are orthogonal under the invariant
+local Tate pairing, so each sign gives a split plane as in Lemma 2.3. The ordinary conditions
+elsewhere are self-dual and conjugation-stable. Consequently Poitou–Tate gives a maximal isotropic
+relaxed image separately in each sign.
+    Here is the joint localization assertion needed to apply the graph construction. For any old
+finite list, take a basis of each sign of the global relaxed group over k. By inflation–restriction,
+the positive classes descend to H 1 (Q, M0 ) and the negative ones to H 1 (Q, M0 ⊗ ϵ), where ϵ is
+the character of k. The two modules are simple, nonisomorphic and have scalar endomorphisms
+for Gal(J/Q) with J = kQ(E[pu ]), by disjointness and full image. The central element acting by
+−I on the division field and trivially on k kills the obstruction to injectivity of restriction to GJ
+for both modules. As in Lemma 2.3, the joint map on GJ is onto the direct sum of all the basis
+copies. Indeed any proper image would be killed by a nonzero module map to one of the two
+simple modules, giving a forbidden linear dependence.
+    Prescribe a Frobenius lift σ nontrivial on k and with matrix diag(1, −1) on E[pu ]. The joint
+surjection permits arbitrary cocycle values at this lift by changing it within the coset of GJ . On
+restricting to the prime of k the value for a descended cocycle z is
+
+                                           z(σ 2 ) = (1 + σ)z(σ),
+
+where the action includes the twist in the negative case. These operators map onto the two
+respective unramified lines, acting there as 2. Chebotarev therefore realizes independent unramified
+localization functionals on the two relaxed groups at a common new deep prime. Any finite set of
+primes can be avoided.
+     Take t lists of places, each indexed by the maximal cyclic subgroups of H. On the sign of
+dimension t arrange a positive cycle on each list. On the other sign arrange s positive cycles on
+the first s lists and one negative cycle on the union of the remaining t − s lists. For precision,
+a signed cycle has equations yi = ϵi xπ(i) with ϵi = ±1 and its sign is i ϵi . Choose one initial
+                                                                            ∏
+
+prime on each of the first s lists, giving independent ordinary localizations in both signs. For the
+larger sign complete these to independent functionals on S(1) by the initial primes of the other
+lists. At each choice extend the functional arbitrarily to the larger relaxed space. In that sign the
+ordinary image then fills the sum of the initial ordinary lines and the strict kernel is zero. On the
+smaller sign the same is already true after the first s primes, including the empty case. At the next
+prime prescribe the zero functional on the smaller relaxed group. The two-extension argument
+of Lemma 2.3 forces the negative singleton y∗ = −x∗ , since the ordinary extension is excluded.
+
+Research draft · Subject to verification                                                           21
+
+―― Page 22 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                                       20 DECEMBER 2026
+
+
+
+Insert the other initial primes of the remaining lists into this negative cycle. Every subsequent
+insertion in either sign uses the functional yi on the desired edge, replacing yi = ϵi xπ(i) by yi = x∗
+and y∗ = ϵi xπ(i) . This proves the claimed simultaneous graphs with strict kernel zero.
+    Any support meeting every list in an odd number of places now kills all the positive cycles.
+The negative cycle has an odd number of switches since t − s is odd. It contributes exactly one
+dimension since going around it identifies its first coordinate with itself. The global modified
+dimension is therefore one.
+    It remains to realize these supports by characters. Choose a generator gC of each maximal
+cyclic subgroup C ≤ H, writing H additively. For any nontrivial character χ an odd number
+of these C satisfy χ(gC ) ̸= 1. Here are details. For U ≤ H the generators of maximal cyclic
+subgroups lying in U are precisely U \ pH. Each line of the image of U in H/pH contributes an
+odd number of such subgroups. Indeed fix a nonzero vector on the line. It has |U ∩ pH| lifts, and
+each contributing cyclic group of order pj accounts for pj−1 lifts. The parity of the number of lines
+in dimension a is a mod 2. Passing from U = H to U = ker χ drops the dimension by exactly one
+because H/U is nontrivial cyclic. Subtracting proves the assertion.
+    Let m be the product of all the chosen primes. The kernel of the map from the ring class group
+at m to the class group at 1 is the product of the inertia groups of orders q + 1, since D < −4.
+Send a generator at each occurrence of C to gC . These maps exist because pb | q + 1 and extend
+uniquely to the full class group by projection to its p-primary part, as p ∤ | Gal(H1 /k)|. They are
+jointly onto. Let T be the resulting extension. Each nontrivial χ has conductor precisely the
+product n of the primes at which χ(gC ) ̸= 1. Thus n > 1 meets all lists oddly, and (3) applies at
+n. When H is cyclic there is just one entry per list and every such n equals m.
+
+From the derivative to individual characters
+Fix 1 ̸= χ ∈ Hb and work at its exact conductor n = q1 · · · qr | m since tracing down from m can
+give zero. Put G = Gal(Hn /k) and Gi = Gal(Hn /Hn/qi ) = ⟨σi ⟩. As above Gal(Hn /H1 ) = i Gi
+                                                                                            ∏
+
+with |Gi | = qi + 1. Let xi : G → Z/pb be the unique homomorphisms with xi (σj ) = δij , and use
+representatives 0 ≤ xi (g) < pb .
+    The lattice M = E(Hn ) ⊗ Zp is free. Consider the polynomial with coefficients in M
+                                                            ∑              ∏
+                                 B(X1 , . . . , Xr ) =            gP [n]         (1 + Xi )xi (g) .
+                                                            g∈G              i
+
+The coefficient of X1 · · · Xr is nonzero modulo pM . In fact, choose representatives S of G/
+                                                                                                               ∏
+                                                                                                                 i Gi
+in the prime-to-p subgroup of G. Modulo p this coefficient equals
+                                                                        
+                                              r                 qi
+                                                                     jσij  P [n].
+                                            ∑ ∏                 ∑
+                                                  s         
+                                            s∈S       i=1    j=0
+
+This is the derivative of BCGS, §1.1.2, (1.3)–(1.4). Its Kummer image is the restriction of the raw
+residual class. The normalization in Howard, Theorem 1.7.5 uses an automorphism on the local
+condition and chosen generators in the tensor factors, so it preserves nonvanishing. Restriction is
+injective by E(Hn )[p] = 0, so (3) gives the assertion.
+    For any subset J of indices, setting Xi = 0 for i ∈ J makes the summand weights constant
+              ∏                          ∏
+on cosets of i∈J Gi . With nJ = n/ i∈J qi the inert trace relation in Proposition 4.1(i) gives
+TrHn /HnJ P [n] = ( i∈J aqi )P [nJ ] in M , since D < −4. Thus each coefficient missing the variables
+                    ∏
+
+in J lies in pu|J| M .
+
+Research draft · Subject to verification                                                                           22
+
+―― Page 23 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                        20 DECEMBER 2026
+
+
+
+    Choose a Zp -linear functional on M carrying the mixed coefficient to a unit. Evaluate the scalar
+polynomial at Xi = ζi −1, with ζi = χ(σi )−1 ̸= 1 by exactness of the conductor. Put wi = vp (ζi −1),
+so 0 < wi ≤ 1/(p − 1) < 1. The mixed term has valuation i wi . Every other monomial involving
+                                                             ∑
+
+all variables has strictly greater valuation. A monomial missing precisely the nonempty set J has
+                            ∑
+valuation at least u|J| + i∈J
+                                       ∑                                              −1 = ∏ ζ xi (g) ,
+                               / wi >    i wi . Hence the value is nonzero. Since χ(g)        i i
+this proves g∈G χ(g)−1 gP [n] ̸= 0, also over C by algebraicity. Proposition 4.1(ii)–(iii) over Q at
+             ∑
+
+level n, for the classical points of BCGS (0.2) and the optimal quotient, now gives the simple zero,
+multiplicity one, and finiteness of the χ-eigensubgroup of Sha(E/Hn ) ⊗ R, where R = Z[µpb ].
+
+Descent from the separate conductors
+Write Tχ = T ker χ ⊆ Hn . Taking invariants under Gal(Hn /Tχ ) and then inflating to T gives
+multiplicity one over T . On Sha, restriction from Tχ to Hn has finite kernel by finite descent, also
+after tensoring with R. Consequently the χ-eigensubgroup over Tχ is finite. The endomorphism
+eχ = g∈H χ(g)−1 g on Sha(E/T ) ⊗ R factors through this finite group. Indeed one first takes
+       ∑
+
+corestriction to Tχ , then the character sum for H/ ker χ, then restriction, by the norm identity.
+Every nontrivial sum therefore has finite image. On the corestriction kernel for T /k the trivial sum
+is zero. As all sums add to |H| times the identity and Sha(E/T )[|H|] is finite, this kernel is finite.
+    Conjugation acts by inversion, so T /Q is generalized dihedral. Successive avoidance of previous
+conductors gives joint linear disjointness over k. Indeed an intersection would be unramified and
+abelian of p-power degree, whereas p ∤ [H1 : k].
+    For any L as in the theorem put U = Lk and C = Gal(U/k). Inflating nontrivial characters of
+C to H gives multiplicity one on E(U ) ⊗ C and simple zeros. Thus over U/k the rank increases
+are |C| − 1, by invariants and Artin formalism. The corestriction kernel for U/k restricts into that
+for T /k, since the composite of restriction and corestriction to the starting field is multiplication
+by [T : U ]. Its restriction kernel is finite.
+    If L does not contain k, then [L : Q] = |C| and L is the fixed field of a reflection in Gal(U/Q).
+Restriction sends the corestriction kernel for L/Q into that for U/k by the base change formula,
+again with finite kernel. Reflection invariants of the trivial C-component give E(Q) ⊗ C, and each
+pair {χ, χ−1 } of nontrivial characters of C contributes one invariant dimension. Artin formalism
+gives the same count since
+                                                          ∏
+                             L(E/L, z) = L(E/Q, z)                    L(E/k, χ, z).
+                                                     {χ,χ−1 }, χ̸=1
+
+This proves the formula for every intermediate field.
+Corollary 7.2. For every non-CM E/Q, for every sufficiently large prime p with ap (E) ∈      / {0, 1}
+there exists a single k = k(p) for which Theorem 7.1 holds at p for every finite abelian p-group. In
+particular the admissible degrees p for a rank increase (p − 1)/2 have natural density one among
+primes.
+
+Proof. The conditions on p in the preceding proof which involve k are splitting in k, the discriminant
+restrictions and p ∤ hk . All level primes must also split. The depth of the auxiliary primes may
+depend on both k and p.
+    For 1 ≤ j ≤ p put mj = 8N j − 1. Exactly (p − 1)/2 of −mj are nonzero squares modulo p
+since p ∤ 8N . The number of indices with mj divisible by a square of a prime is at most
+                                                  √
+                                        l−2 + ON ( p) < (p − 1)/2
+                                      ∑
+                                    p
+                                           l≥3
+
+
+Research draft · Subject to verification                                                           23
+
+―― Page 24 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                    20 DECEMBER 2026
+
+
+                                                                                             √
+for sufficiently large p. Indeed no prime dividing 8N can occur and for every other prime l ≤ 8N p
+there are at most p/l2 + 1 indices. Thus we can take D = −mj fundamental, negative, congruent
+to 1 modulo 8N , and a nonzero                                                          √ D < −4.
+                                  √square modulo p. It gives all required splittings, with
+Minkowski’s bound gives hk ≪ |D| log(2|D|) by counting integral ideals of norm O( |D|), since
+                                                                                        √
+the coefficient at each norm is bounded above by the divisor function. Hence hk ≪N p log p < p
+eventually. All remaining exclusions depend only on E. Serre’s bound from Lemma 3.1 proves the
+density assertion.
+
+Corollary 7.3. Fix p, k as in the proof of Theorem 7.1 and one of its constructions with H of
+exponent pb and conductor m. We may prescribe arbitrary additional inertia maps to H at any
+finite set of fresh good inert primes q with q ≡ −1 mod pb and p ∤ aq (E), excluding the fixed bad
+places of the point system. Keeping the old maps unchanged, the resulting extension satisfies the
+simple-zero, rank and corestriction conclusions of that theorem.
+    In particular, for each prime of Corollary 7.2, the number of degree-p fields of absolute
+discriminant ≤ X with dihedral closure, rank increase (p−1)/2 on both sides, and finite corestriction
+kernel is at least
+                               ≫E,p,k X 1/(p−1) (log X)(p−2)/(2(p−1))−1 .
+
+Proof. Use the same ring class sequence and p ∤ hk to extend the maps. For a fixed nontrivial
+character of H, let n denote its old exact conductor and l the product of the additional primes
+where it is nontrivial. Its new conductor is nl. Repeat the polynomial argument at Hnl with
+variables only for primes of n, multiplying each term by the inverse character from the new primes.
+This latter character is defined on the full class group by the same prime-to-p class number
+argument. Reduce the mixed coefficient modulo the maximal ideal of Zp [µpb ]. All new weights
+                                                                        ∏
+become one. Tracing first to Hn leaves the old mixed coefficient times q|l aq (E), still nonzero by
+saturation and the unit conditions. For a monomial missing any subset of the old variables, the
+new weights are constant on the omitted inertia groups. Hence exactly the same divisibility by
+pu|J| holds. The strict valuation comparison proves the assertion. The descent argument uses the
+new exact conductors separately.
+    For H = Cp the fresh primes have density (p − 2)/(2(p − 1)2 ) by the computation in Section 6
+with e = 2. Each fresh prime of the added support allows p − 1 nonzero maps. The old maps
+are fixed and surjective, so distinct choices yield distinct kernels. The discriminant bound and
+the elementary weighted count from that section give the lower bound, with the old conductor
+contributing a constant factor.
+
+7.1 A simple abelian variety over the rational field
+We record a consequence of the rank formulas using the standard construction by twisting powers
+of an elliptic curve. Compare Mazur–Rubin–Silverberg, Twisting commutative algebraic groups, §6.
+
+Corollary 7.4. For every prescribed n ≥ 1, there are Q-simple abelian varieties A in unbounded
+dimensions p − 1 with
+
+                       rank A(Q) = ordz=1 L(A/Q, z) = n,      | Sha(A/Q)| < ∞.
+
+One can keep the same non-CM elliptic curve E with AQ ≃ EQp−1 throughout. In the prime-degree
+case of Theorem 7.1 the analogous variety has both ranks (p − 1)/2 and finite Sha even if no
+finiteness or rank equality is assumed for E/Q.
+
+
+Research draft · Subject to verification                                                          24
+
+―― Page 25 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                   20 DECEMBER 2026
+
+
+
+Proof. For a prime-degree field L from either theorem put
+                                                 (          Tr   )
+                                           A = ker ResL/Q E −→ E .
+
+Over the algebraic closure the map is addition on p factors, so the kernel is connected. Its
+rational rank and L-order are the two increments by restriction of scalars and the isogeny splitting
+induced by the diagonal. Under the Shapiro identification Sha(ResL/Q E/Q) = Sha(E/L), the
+trace induces corestriction. The map Sha(A/Q) → Sha(E/L) has finite kernel by the isogeny
+splitting, so finiteness of the corestriction kernel suffices.
+    To see simplicity, the integral representation on HomQ (E, A) is the augmentation lattice of
+the affine action on p letters since EndQ (E) = Z. The translation subgroup alone acts irreducibly
+over Q on the rationalization. More precisely a generator acting as ζp identifies the lattice with
+(ζp − 1)Z[ζp ]. Endomorphisms commuting with translations are multiplication by Z[ζp ]. The
+complement Γ acts by the corresponding field automorphisms, so EndQ A = Z[ζp ]Γ . Its fraction
+field has degree (p − 1)/|Γ|, the rank increment. The absence of nontrivial rational idempotents
+proves simplicity over Q by complete reducibility. The rank over the rational endomorphism field
+is one. Over Q these varieties are products.
+
+
+
+
+Research draft · Subject to verification                                                         25
+
+―― Page 26 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                                  20 DECEMBER 2026
+
+
+
+8 An explicit field of rank over one million
+This example uses the classical modular curve directly. It is independent of the cyclic preparation,
+the Iwasawa inputs and the December manuscript.
+                            √
+Theorem 8.1. Let k = Q( −7) and let Hq be its ring class field of conductor q = 12 022 013.
+Write T for the unique extension of k of degree p = 2 003 669 in Hq . With a fixed embedding into
+C, put L = T ∩ R. For
+                                 E : y 2 + y = x3 − x2 − 10x − 20
+one has [L : Q] = 2 003 669 and
+
+                                 rank E(L) = ordz=1 L(E/L, z) = 1 001 834.
+
+The normal closure T has dihedral group of order 2p. Over T the two ranks are 2 003 669. The
+Tate–Shafarevich group is finite over every subfield of T .
+
+Proof. Use the standard identification of E with X0 (11) carrying the cusp ∞ to the origin. See
+Fisher, §1, curve A0 . The discriminant is −115 and c4 = 496, so E has no CM. The field k has
+class number one, units {±1}, and both 2 and 11 split. Choose a prime n over 11. The point
+corresponding to the cyclic isogeny
+
+                                                  C/Ok −→ C/n−1
+
+has conductor one, and defines a point P of E(k) by CM reciprocity.
+
+Two point counts
+The first row provides a smaller test case with rank 75. The second row proves the theorem.
+
+                                  ℓ aℓ (E) p = ℓ + 1 + aℓ (E)                     q aq (E)
+                              157          −7                         151      1 811       12
+                        2 003 021          647                  2 003 669 12 022 013    1 634
+
+In each row ℓ, p, q are distinct primes greater than 11, ℓ and q are inert in k, p | q + 1 and p ∤ aq (E).
+The companion verify_example.py checks primality by trial division and computes the traces by
+counting the roots of the quadratic in y for each x. Explicitly, for v = ℓ, q it evaluates
+                                                           (                       )
+                                                  ∑            4x3 − 4x2 − 40x − 79
+                                 av (E) = −                                         .
+                                                 x mod v
+                                                                         v
+
+The separate program point_count.cpp uses finite differences of this cubic to reproduce the two
+traces.
+
+Certifying the bottom point
+The reductions of P and its conjugate P̄ modulo ℓ are distinct. Realize the CM source over
+Q with j = −3375, the singular modulus of discriminant −7, Table 5. For instance the model
+y 2 = x3 − 35x + 98 has this invariant and good reduction at ℓ. Its two subgroups attached to n
+and n̄ are the two distinct summands on the 11-torsion from Ok /11 ≃ F11 × F11 . Conjugation
+
+Research draft · Subject to verification                                                                     26
+
+―― Page 27 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                     20 DECEMBER 2026
+
+
+
+exchanges them. Prime-to-ℓ torsion specializes injectively, so these subgroups remain distinct
+on the same reduced curve. Its geometric automorphisms are just {±1} since −3375 reduces to
+neither 0 nor 1728. They cannot identify the two subgroups. Thus the two modular points are
+distinct after reduction. Here we use the good reduction model of X0 (11) at ℓ and the extension
+of the elliptic curve isomorphism to the good models.
+    Write ϕ for Frobenius on E(Fℓ2 ). As ℓ is inert, the reduction of P − P̄ is a nonzero element of
+ker(1 + ϕ). This kernel is the group of points on the nonsplit quadratic twist over Fℓ , hence has
+order ℓ + 1 + aℓ = p. If P = pQ in E(k), its reduced difference would equal p(1 − ϕ)Q̃ = 0. Also
+E(k)[p] = 0 by reduction at a prime above 2, where the group has order 5. The difference cannot
+be torsion since its reduction has order p. Consequently P is nontorsion and its image in the free
+lattice E(k) ⊗ Zp is primitive.
+
+One conductor and all its nontrivial characters
+Since q is inert, Gal(Hq /k) is cyclic of order q + 1, the quotient of F×           ×
+                                                                            q 2 by Fq . Thus T exists
+and is unique, with complex conjugation acting by inversion. The group E(T )[p] is zero because
+any nonzero vector space in characteristic p acted on by a finite p-group has a nonzero invariant,
+whereas E(k)[p] = 0.
+     Choose the classical Heegner neighbor Pq of conductor q compatible with P . The relation
+TrHq /k Pq = aq (E)P holds in the Mordell–Weil space. Indeed the q + 1 cyclic subgroups of the CM
+source form a single free orbit under F×        ×
+                                          q 2 /Fq by CM reciprocity. The neighbors give precisely the
+Tq correspondence at P with its transported level structure. On the Jacobian the correspondence
+acts by aq (E) and Tq sends the cusp at infinity to (q + 1) copies of itself. This argument has no
+auxiliary prime exclusions. See also Gross, Kolyvagin’s work on modular elliptic curves, Proposition
+3.7(i).
+     Put Y = TrHq /T Pq . If all nontrivial character projections of Y vanished, it would be invariant
+in E(T ) ⊗ Zp , hence in E(k) ⊗ Zp by flatness and absence of p-torsion. Its trace would be divisible
+by p, contradicting p ∤ aq (E) and the primitivity just proved. Thus a nontrivial projection is
+nonzero. All p − 1 are nonzero by conjugacy of the coefficients. The trivial projection is nonzero
+by the same trace identity.
+     Use the classical Gross–Zagier formula (Cai–Shu–Tian, Theorem 1.1) at the exact conductors
+1, q, and Nekovář’s Theorem 3.2 as in Lemma 4.2. All p components over k give one rank and
+one simple zero each, and finiteness follows. The line over k is anti-invariant because P − P̄ is
+nontorsion. The analytic factor over Q has order zero since the order over k is one and the sign
+over Q is +1 (split multiplicative reduction at 11, as −c6 ≡ 1 mod 11). Thus the reflection fixes
+one line from each of the (p − 1)/2 inverse pairs and no base line, giving exactly the claimed ranks.
+The reflection subgroup has trivial core, so T is the normal closure.
+
+
+
+
+Research draft · Subject to verification                                                          27
+
+―― Page 28 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                                     20 DECEMBER 2026
+
+
+
+9 A rank-one example throughout the cyclotomic tower
+                                                            √
+Proposition 9.1. Let E/Q be y 2 + y = x3 − x, let k = Q( −3), and let Fr be the degree 5r
+subfield of Q(ζ5r+1 ) for r ≥ 0. Put Kr = Fr k. The curve is non-CM with conductor 37. The
+extension Kr /Q has group C5r × C2 , and every prime of Fr over 37 splits in Kr . For every
+nontrivial character θ of this group,
+
+                                 L(E, θ, 1) ̸= 0,         ords=1 L(E/Q, s) = 1.
+
+In particular E has analytic rank one over every subfield of Kr .
+
+Proof. The invariants are ∆ = 37, c4 = 48, c6 = −216. Thus j is nonintegral and the only bad
+prime is 37, of multiplicative reduction. It is nonsplit since 21618 ≡ −1 (mod 37). The global sign
+is therefore −1. The fields Fr are totally real and cyclic, and 37 ≡ 1 (mod 3) gives the splitting.
+Write f = n≥1 an q n for the normalized weight-two newform attached to E. Counting points
+             ∑
+
+gives (a2 , a3 , a5 ) = (−2, −3, −2).
+                                            √                    ∫ ∞ −u
+The simple zero  √ over Q. Let x = 2π/ 37 and E1 (t) = t e ∫du/u.             Splitting
+                                                                               √        the Mellin
+integral at 1/ 37 and using the sign gives the completed function as 1∞ f (it/ 37)(ts−1 − t1−s ) dt.
+Differentiation at 1 and integration by parts give
+                                                          ∑ an
+                                           1 ′
+                                           2 L (E, 1) =          n
+                                                                      E1 (nx).
+                                                          n≥1
+
+Writing E1 (t) = e−t 0∞ e−u /(t + u) du gives e−t /(t + 1) ≤ E1 (t) ≤ e−t /t by convexity. Since
+                         ∫
+                                                                    √
+1 < x < 21/20, the first term is greater than 1/7. Use |an | ≤ d(n) n ≤ 2n, where d(n) counts
+divisors, and e−x < z = 3/8. The absolute tail is at most
+
+                             z 2 /2 + z 3 /3 + z 4 /(2(1 − z)) = 531/5120 < 1/8.
+
+This proves simplicity.
+                                                              t            ∫
+Two small modular-symbol calculations. Put I(t) = 2πi i∞        f (w) dw for a rational cusp t. Let
+I + , I − be its real and imaginary parts, each rescaled by a nonzero real constant to be specified
+below. They are periodic of period one, with parities +1, −1, and I ± (0) = 0 since L(E, 1) = 0.
+For a primitive nontrivial Dirichlet character η of conductor M and parity δ the identity
+                             ∑
+                                    η(a)I δ (a/M ) = Cδ τ (η)L(E, η̄, 1),               Cδ ̸= 0,
+                          a mod M
+
+follows by the finite Fourier transform of the integral. Indeed one can first integrate along the
+vertical lines with Mellin weight y s−1 for large ℜ(s), then continue to 1 by cuspidality. Pairing a
+and −a selects the indicated part. Also, integrating the Hecke eigenrelation for ℓ = 2, 5 gives
+                                                               ℓ−1
+                                                               ∑
+                                     aℓ I δ (t) = I δ (ℓt) +         I δ ((t + b)/ℓ).                           (4)
+                                                               b=0
+
+
+   For g ∈ SL2 (Z) with bottom row (c, d) set mδ (c : d) = I δ (g∞) − I δ (g0). This is well defined
+on P1 (F37 ) by Γ0 (37)-invariance of the differential. Both real and imaginary systems are nonzero.
+Otherwise decomposition into unimodular edges would make all periods of the corresponding real
+
+
+Research draft · Subject to verification                                                                        28
+
+―― Page 29 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                              20 DECEMBER 2026
+
+
+
+differential vanish, and an exact harmonic differential on the compact curve is zero. Reversal, the
+triangle relation and reflection give
+
+                                                    m(c : d) + m(d : −c) = 0,
+                          m(c : d) + m(d : −c − d) + m(−c − d : c) = 0,
+                                                                   m(−c : d) = δm(c : d).
+
+Here m = mδ . We have m+ (0 : 1) = m+ (2 : 1) = 0 by I + (0) = 0 and (4) at t = 0, ℓ = 2.
+For the odd system m− (10 : 1) + 2m− (5 : 1) = 0 by the same relation at t = 1/5, since
+I − (2/5) + I − (3/5) = 0 and mδ (n : 1) = I δ (1/n) for n > 0.
+     Here is a reproducible linear algebra certificate. In each parity the displayed system, including
+its additional equations, has rank 37 modulo 101 on the 38 columns (0 : 1), . . . , (36 : 1), (1 : 0).
+The following integral vectors solve the equations, so the rational rank is exactly 37. We choose
+our scales accordingly. Entries for 1 ≤ t ≤ 18 are given below, with all unlisted entries zero and
+the other half determined by parity.
+
+                                       mδ (t : 1) = 1 mδ (t : 1) = −1
+                                     +    14, 15, 16       5, 7, 8
+                                     − 8, 9, 12, 13, 14   3, 4, 17
+
+The companion seed.py verifies the two ranks and all entries using integer arithmetic. For clarity,
+for successive continued fraction convergents u/v, w/h, beginning with 1/0, the edge contributes
+mδ (h : (wv − uh)v), by making the matrix of columns (w, h)t , (u, v)t have determinant one.
+Even characters. Write Γm = (Z/5m+1 Z)× /µ4 for m ≥ 0, where µ4 denotes the subgroup of fourth
+roots of unity. This is cyclic, generated by 6, and identifies with Gal(Fm /Q). Write [a]m for the
+class of a. Form
+                                              ∗
+                                              ∑
+                                 Pm =                   I + (a/5m+1 )[a]m ∈ Z[Γm ],
+                                           a mod 5m+1
+
+where the star restricts to units. Equation (4) at zero gives P0 = 0. At modulus 25 the five classes
+in order of powers of 6 are represented up to sign by the pairs (1, 7), (6, 8), (2, 11), (9, 12), (3, 4). The
+corresponding pairs of I + values are (0, −1), (0, 0), (0, 1), (1, 0), (−1, 0), giving P1 = (−2, 0, 2, 2, −2).
+For m ≥ 2, summing (4) at t = a/5m gives
+
+                                    prm−1 Pm = a5 Pm−1 − Trm−1
+                                                           m−2 Pm−2 ,
+
+where projection is induced by reduction and the transfer sends each basis element to the sum of
+its five lifts. The transfer term vanishes for m = 2 and projects to zero modulo 5 on Γ1 for m ≥ 3.
+Consequently pr1 Pm ≡ (−2)m−1 P1 ̸≡ 0 mod 5.
+     If Pm vanished at a character of order 5m , its polynomial of degree less than 5m in the generator
+                                              m−1
+would be divisible by Φ5m (X) = 4i=0 X i5
+                                    ∑
+                                                   over Q. Its coefficients would then be constant on
+every fiber above Γm−1 . This contradicts the values of P1 for m = 1 and the projection modulo 5
+for m ≥ 2. Every nontrivial character in the tower is primitive at its minimal level, proving the
+even case.
+Odd characters. Let ϵ be the quadratic character modulo 3 and set
+                                                  ∗
+                                                            ϵ(a)I − (a/(3 · 5j )).
+                                                  ∑
+                                      Jj =
+                                               a mod 3·5j
+
+
+Research draft · Subject to verification                                                                  29
+
+―― Page 30 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                            20 DECEMBER 2026
+
+
+
+The table gives J0 = 2m− (3 : 1) = −2. From (4),
+
+         J1 = (a5 − 2ϵ(5))J0 = 0,          J2 = a5 J1 − 4J0 = 8,   Jj = a5 Jj−1 − 5Jj−2    (j ≥ 3).
+
+Indeed at denominator 3 the term with 5t and the excluded lift divisible by 5 each give ϵ(5)J0 . At
+denominator 15 the reduction to 3 has four unit lifts, and at subsequent steps there are five. Thus
+5 ∤ Jj for every j ≥ 2. For a character ψ of exact order 5m with m ≥ 1, ϵψ has conductor 3 · 5m+1 .
+Its odd sum is congruent to Jm+1 at any prime above 5, since every 5-power root of unity reduces
+to 1. The remaining character ϵ uses J0 . The Gauss sum identity now proves all the required
+nonvanishings, and the subfield claim follows by abelian Artin factorization.
+
+10 Every odd degree in the generalized dihedral case
+For the curve of Proposition 9.1, the degree can be specified exactly if we allow intermediate fields.
+We can also prescribe the abelian subgroup of the normal closure.
+                                                  √
+Theorem 10.1. Put E : y 2 + y = x3 − x, k = Q( −3), and let B = E (−3) be the quadratic twist
+by k. Let H be any finite abelian group of odd order m > 1. There are infinitely many extensions
+N/Q, successively linearly disjoint over k, with
+
+          Gal(N/k) = H,           Gal(N/Q) = H ⋊ ⟨c⟩,          c2 = 1,   chc−1 = h−1      (h ∈ H).
+
+For each curve the analytic and Mordell–Weil ranks agree and the Tate–Shafarevich group is finite
+over every subfield of N . Over N both ranks are m. Over L = N ⟨c⟩ we have [L : Q] = m and
+                                               m+1                       m−1
+                              rank E(L) =          ,       rank B(L) =       .
+                                                2                         2
+For every nonlinear irreducible representation ρ of this group, the Artin twist of either curve
+by ρ has a simple zero at 1, and ρ occurs with multiplicity one in the corresponding complex
+Mordell–Weil space over N .
+
+    In particular a single rank-zero curve B realizes every positive rank n in degree 2n + 1. On the
+rank-one curve E the degree is 2n − 1 for n > 1. These formulas count one new rank per pair of
+inverse nontrivial characters. They make no assertion of minimality among unrestricted number
+fields.
+
+10.1 Auxiliary primes and the first trace
+We give the image check to include the small odd primes. For each odd prime p the mod p
+image of E is GL2 (Fp ). Indeed, if reducible, its two diagonal characters are unramified away from
+p by semistability. At p the usual inertia description for semistable elliptic curves gives 1 and
+the cyclotomic character on the diagonal. Good supersingular reduction would give irreducible
+inertia over Fp and so is excluded here. The two characters are thus globally 1 and the cyclotomic
+character, since Q has no nontrivial extension unramified at every finite prime. At 2 this forces
+p | 3 − a2 = 5, and for p = 5 the same argument at 3 forces 5 | 4 − a3 = 7. This proves irreducibility.
+At 37 the Tate parameter has valuation one. Over the unramified quadratic extension with µp
+adjoined it still has valuation prime to p, including when p = 37 since the ramification index then
+equals 36. Adjoining its pth root supplies a nonidentity transvection. A conjugate with a different
+fixed line exists by irreducibility. In a basis of the two lines their powers give both elementary
+unipotent subgroups, hence SL2 (Fp ). The determinant gives the full image.
+
+Research draft · Subject to verification                                                               30
+
+―― Page 31 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                              20 DECEMBER 2026
+
+
+
+    Since the commutator subgroup of GL2 (Fp ) is SL2 (Fp ) for p odd (commute diagonal matrices
+with elementary matrices), the image over k contains SL2 (Fp ). For every finite abelian extension
+T /k we have
+                                         E(T )[p] = 0.                                          (5)
+Indeed its fixed space in E[p] is stable under Gal(Q/k). A nonzero fixed space would therefore be
+the whole module and the image over k would be abelian.
+    Fix h = pa , a ≥ 1. We may choose arbitrarily many distinct primes q outside any given finite
+set, prime to 6 · 37p, such that
+
+                           q is inert in k,      3h | q + 1,          aq ≡ 1     (mod p).                (6)
+
+In fact the maximal abelian subfield of Q(E[p]) is Q(µp ) by the commutator calculation. The
+matrix ( 01 11 ) and inversion on µ3h agree on this intersection, so Chebotarev gives the claim, also
+for p = 3.
+    Use Proposition 4.1 with F = Q, omitting its exceptional primes throughout. For a squarefree
+product b of allowed inert primes write Pb = y(b) and ub = [Ob× : {±1}] for the order of conductor
+b. The relative field k[b] is the usual ring class field since Q has class number one. Here 37 splits in
+k, u1 = 3, and ub = 1 for b > 1. Use the integral multiples Yb = (3/ub )Pb . We take point identities
+modulo torsion. The inert-prime trace relation gives
+
+                                       Trk[bq]/k[b] Ybq = aq Yb       (q ∤ b).                           (7)
+
+In the first step the q + 1 neighbors represent the Galois orbit with multiplicity three, so
+3 Tr Pq = aq P1 . The field k has class number one, and Y1 = P1 is nontorsion by Gross–Zagier and
+Proposition 9.1 at r = 0.
+    The ring class exact sequence here takes the form
+                                                         
+
+                                  Gal(k[b]/k) ≃  F×2 /F×  im(O× ).
+                                                 ∏          /
+                                                            q     q              k
+                                                      q|b
+
+Indeed the map to the ordinary class group has trivial target, and the local quotient follows by
+reduction modulo b. Each factor is cyclic of order q + 1, and the image of the units in it has order
+dividing three. For q as in (6) the quotient of order h kills that image. Taking such quotients at
+distinct new primes gives independent cyclic factors, independent also of every quotient from the
+old primes. Complex conjugation acts by inversion, since it acts on the residue group by the qth
+power.
+
+10.2 Keeping all character components nonzero
+Suppose W ⊂ k[b] has already been constructed with all character projections of QW = Trk[b]/W Yb
+nonzero. This holds at b = 1. Choose s new primes as in (6), with product a′ . Their order-h
+quotients give V = (Z/h)s independently of W . Write T for the compositum with W . For
+                                              ∏
+QT = Trk[ba′ ]/T Yba′ the norm to W equals ( q|a′ aq )QW by (7). The multipliers are p-units. Thus
+(5) and Lemma 5.1 with residue degree one allow us to adjoin a cyclic factor of order h while
+preserving all projections, even if p | [W : k].
+
+Conclusion of the proof of Theorem 10.1. Apply the induction to the cyclic prime-power factors
+of H. The resulting N/k has group H. Every subgroup of the ring class group is stable under
+
+Research draft · Subject to verification                                                                 31
+
+―― Page 32 of 32 ――
+
+ARITHMETIC GEOMETRY          /    PRIME DEGREE                                      20 DECEMBER 2026
+
+
+
+inversion, so N/Q is Galois with the asserted action of complex conjugation c. All characters of
+H have nontorsion projections. For a character of smaller conductor, tracing first to its exact
+conductor simply removes the unused primes by (7), with nonzero multipliers. Gross–Zagier and
+Nekovář’s theorem therefore give a simple zero and a one-dimensional Mordell–Weil component
+for each character over k.
+     The characters of H other than 1 pair under inversion. Each pair gives a distinct irreducible
+two-dimensional induction over Q, whose L-function is the corresponding twist over k by Artin
+formalism. Its multiplicity is one by restriction to H. The two linear characters are 1 and the
+quadratic character of k. Their orders of vanishing and multiplicities for E are 1 and 0, respectively.
+Indeed Proposition 9.1 gives the orders, and E(k) has rank one with a nontorsion rational point
+(0, 0). Rational torsion is trivial by reduction at 2 and 3, where the group orders are 5 and 7.
+Twisting by k interchanges these two characters and preserves each induction. Thus for either
+curve the two ranks over any subfield are the same sum of dimensions of subgroup invariants.
+Each induction has a one-dimensional c-fixed space, giving the displayed ranks over L. A reflection
+subgroup has trivial core since H has odd order > 1, so N is the normal closure of L.
+     Nekovář’s finiteness assertion for every character and Lemma 4.2 give finiteness of Sha(E/N )
+and of the Tate–Shafarevich groups over every subfield. The same argument applies to B since E
+and B are isomorphic over N .
+     Repeat with disjoint sets of conductor primes. The intersection over k with the compositum of
+previous fields is abelian and unramified everywhere, hence trivial by class number one.
+
+10.3 Explicit choices for the prime-degree theorem
+Corollary 10.2. Let E and B be the curves of Theorem 10.1. For every integer i ≥ 0 and prime
+p > 5 with e = 2 · 5i | p − 1, there is a simultaneous family as in Theorem 1.1 for both curves, with
+n = (p − 1)/e. In particular the following choices are possible.
+
+                         [L : Q] dim ρ rank B(L) rank E(L) rank B(L1 L2 )
+                            101        50         2          3             204
+                            251       250         1          2             252
+                           4001       250        16         17           64032
+
+Each listed degree has infinitely many such fields. In the last column L1 , L2 are distinct members
+of a chosen sequence in that row.
+
+Proof. Take Ki of Proposition 9.1. The field is unramified at p and the full mod p image was
+proved in Section 10. Apply Theorem 5.3 with H = Fp and the specified faithful scalar action.
+The proof of Corollary 5.4 uses only the factor orders verified for Ki . Iterate as in the proof of
+Theorem 1.1. Over every normal closure in the sequence E and B are isomorphic. The twist
+interchanges the two rational characters and fixes every nonlinear induction, since the twisting
+character factors through Γ. This gives the stated ranks, orders and finiteness for both curves.
+The last column is n(p + 1).
+
+    These are existence results with explicit degrees, curves and representations. The finite
+calculation for the base field supplies no defining polynomials for the final extensions.
+
+
+
+
+Research draft · Subject to verification                                                           32

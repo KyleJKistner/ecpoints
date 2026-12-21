@@ -1,0 +1,2632 @@
+BSD_Orientation.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 48 ――
+
+   RESEARCH DRAFT                                                              20 DECEMBER 2026
+
+
+   Leading terms after the rank conjecture
+   A square class in the cyclotomic main conjecture, tame heights
+and the Tate–Shafarevich group in two cyclic directions
+
+   The unresolved target is already present at rank two. For a rational elliptic curve E of rank
+two, can one prove
+                                       L′′ (E, 1)
+                                                   ∈ Q× ?
+                                    2ΩE Reg(E/Q)
+Given the algebraic rank, the rank conjecture gives nonvanishing. Rationality and the exact value
+of this quotient remain open in this work.
+
+What the arguments give. For suitable good ordinary odd primes we compare two restrictions
+of one main conjecture to calculate a square class in a question of Mazur and Rubin. With
+one rank-zero twist as input, the remaining unit for positive sign is a norm. Transferring the
+comparison to finite extensions gives an exact leading congruence at 3 in a family of elementary
+abelian extensions. The proof works even if the ordinary p-adic height determinant vanishes.
+     A separate integral calculation gives all elementary divisors of the dual Selmer group over
+two cyclic extensions with a nonsingular pencil of first derivatives. For example, over the cubic
+fields of conductors 7 and 37 and the other two cubic subfields of their compositum, the curve of
+conductor 563 studied below has trivial 3-primary Tate–Shafarevich group. Over the compositum
+the group at 3 is (Z/3)4 . We compute the corresponding complex leading-term ratio by exact
+modular symbols. At higher depth we find an example with 3-primary group of order 392 and
+exponent 243, still trivial in every cyclic subfield. For this curve, at every fixed depth n, the
+two-direction formula holds on a relative proportion 16/81 of the eligible prime pairs at p = 3.
+
+A consequence for complex twists. Assuming the rank and finiteness claims and a recent
+µ-vanishing claim, we obtain a law for pairs of auxiliary primes. Of the p + 1 degree-p subfields,
+count those whose primitive twist norm has p-valuation larger than the analytic rank r. In an
+iterated limit the count has the law of the number of fixed points of a uniform permutation of r
+letters.
+
+Status and priority. These are proposed proofs, subject to specialist verification. The cyclic
+distribution and polygon arguments for p ≥ 5 have priority in B. Shaibat’s December 17 preprint
+[Sh]. We include them to cover 3 and to track the analytic normalizations. The two-variable
+elementary divisor calculation starts in Section 5. The direct comparison with tame heights in
+Section 2.4 eliminates an auxiliary finiteness hypothesis. No absolute complex leading-term formula
+is claimed.
+
+
+
+
+   Prepared with OpenAI Codex. The accompanying source contains the exact Python checks for the examples.
+Numerical checks concern the stated finite calculations only.
+
+―― Page 2 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                              20 DECEMBER 2026
+
+
+
+Guide to the argument
+
+1 The orientation of the cyclotomic main conjecture                                                  3
+
+2 Finite extensions and the disappearance of the unit at three                                     12
+
+3 A nonzero quadratic term at conductor 563                                                        20
+
+4 A distribution law for the whole Selmer group                                                    23
+
+5 All elementary divisors over a product of two cyclic groups                                      28
+
+6 Recovering the elementary divisors from one prime conductor                                      31
+
+7 A signed statistic and a test of the remaining unit                                              34
+
+8 The relative complex leading term                                                                36
+
+9 A distribution of complex twist values indexed by the analytic rank                              40
+
+A How many curve integrals determine a regulator?                                                  43
+
+Which hypotheses enter where
+The December 19 rank preprint and the separate finiteness preprint are treated as hypotheses
+where relevant. The former identifies the analytic Taylor order at the base in Sections 8 and 9.
+The latter would supply all finiteness conditions used here. The main calculations do not require
+these preprints. The square-class input (O1) follows from a different low-corank claim [Low] or
+can be verified on one twist, as in Section 3. Appendix A is independent of the preceding proofs
+and assumes a separate period statement (PO).
+
+Reading the comparisons
+The key point of Section 1 is to compare two values of the same unit at the augmentation. The
+anticyclotomic restriction supplies two squares and a local factor. The cyclotomic restriction then
+supplies the desired square class. In Section 2 we use the same principle with a finite Galois group
+in place of one variable. An orientation fixes only a square class. At exponent three that is enough
+to fix a positive-degree leading term exactly.
+    For the group structure, Sections 4 and 5 may be read separately, using the finite Selmer
+presentation in Lemma 2.3. The later analytic applications use the unit comparison of Lemma 2.5.
+The signed density also uses the orientation. The relative comparison cancels the unknown leading
+coefficient over Q. Section 9 uses the rank equality to predict a distribution of central twist values.
+
+
+
+
+Research draft · Subject to verification                                                             2
+
+―― Page 3 of 48 ――
+
+ARITHMETIC GEOMETRY            /   LEADING COEFFICIENTS                                        20 DECEMBER 2026
+
+
+
+1 The orientation of the cyclotomic main conjecture
+In the introduction to Organizing the arithmetic of elliptic curves, Mazur and Rubin ask how the
+analytic generator of a determinant line compares with its canonical orientation. The ambiguity of
+an orientation is a norm of a unit. We calculate this invariant by passing to an imaginary quadratic
+field and comparing two restrictions of the same two-variable determinant. The comparison uses
+the first nonzero term on the anticyclotomic line, whatever its order. In particular, a conjectural
+nonvanishing of a derived height is unnecessary.
+
+1.1 Conventions and statements
+Let A/Q be an elliptic curve, let ωA be a minimal Néron differential and put
+                           ∫                               ∏
+                    ΩA =           |ωA |,       C(A) =          cℓ (A),     mA = #π0 (A(R)).
+                            A(R)                          ℓ<∞
+
+Use the cyclotomic Zp -extension, let γ correspond to 1 + p under the cyclotomic character and put
+Λ = Zp [[T ]], T = γ − 1. The involution ∗ sends each group element to its inverse. At an odd prime
+of good ordinary reduction write α for the unit root of X 2 − ap (A)X + p. Normalize LA = Lp (A)
+using the total period ΩA . Our convention at a nontrivial finite-order character ψ of conductor ps
+uses the ordinary Gauss sum τ (ψ) and gives
+                                            L(A, ψ −1 , 1)                              L(A, 1)
+                   LA (ψ) = α−s τ (ψ)                      ,     LA (1) = (1 − α−1 )2           .
+                                                ΩA                                        ΩA
+Here evaluation at the trivial character means T = 0. Write w(A) for the global root number.
+The functional equation is L∗A = w(A)bA LA for a group element bA . Indeed the conductor factor
+for the complex twist is the value of ψ on the prime-to-p conductor or its inverse according to
+reciprocity, and τ (ψ)τ (ψ −1 ) = ps since ψ is even. Interpolation gives the identity of bounded
+                          1/2
+measures. Put LsymA   = bA LA , so that (Lsym    ∗          sym
+                                             A ) = w(A)LA . The square root is unique in the
+pro-p group.
+    Use the following convenient hypotheses throughout the integral comparison for E/Q of
+conductor N .
+   1. p is odd, E has good ordinary reduction at p, and p ∤ #Ẽ(Fp ).
+   2. The image on Tp E contains SL2 (Zp ).
+   3. There is a prime q ∥ N . At every bad prime ℓ the order of the geometric component group
+      of E is prime to p.
+At q the last condition says p ∤ n where n = vq (∆E ) for the minimal discriminant. It implies
+ramification of E[p] at q by the Tate curve description over an unramified extension. For a
+semistable E these hypotheses hold for all sufficiently large ordinary non-anomalous primes.
+   For each curve A occurring below let HA (T ) be a basic skew-Hermitian matrix for its cyclotomic
+Nekovář complex in the sense of Mazur–Rubin [MR, §§6–7]. Write
+                                                          LA (T )
+            DA (T ) = det HA (T ),            UA (T ) =           ,       o(A) = [UA (0)] ∈ Q×   ×2
+                                                                                             p /Qp .
+                                                          DA (T )
+Here and below square brackets around a scalar denote its square class. We use the sign of the
+self-duality for which the induced cyclotomic Bockstein pairing is the p-adic height hγ in the p-adic
+
+Research draft · Subject to verification                                                                     3
+
+―― Page 4 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                            20 DECEMBER 2026
+
+
+
+BSD formula, with the cyclotomic logarithm divided by logp (1 + p). Simultaneously reversing this
+sign changes o(A) by [w(A)], which has no effect on the even-sign result or the product comparison.
+The ratio is taken in the fraction field before evaluation, even when both arguments vanish.
+
+Theorem 1.1 (Comparison with a quadratic twist). Assume the three hypotheses above. Let K
+have negative fundamental discriminant −D prime to 6N p, with q inert and every prime dividing
+pN/q split. Put E ′ = E (−D) . Then
+
+                                           o(E)o(E ′ ) = [C(E)C(E ′ )] .
+
+Equivalently, the two invariant units Lsym                         ′
+                                        A /(C(A)DA ), for A = E, E , represent the same class
+modulo {vv ∗ : v ∈ Λ× }. No assumption about ranks, finiteness of Tate–Shafarevich groups or
+nondegeneracy of heights enters this comparison.
+
+Corollary 1.2 (Orientation for positive sign). Suppose w(E) = +1. Assume for one such K that
+L(E ′ , 1) ̸= 0 and that the rank-zero square-class formula
+
+                                                 L(E ′ , 1)
+                                                             ∈ Q×2                             (O1)
+                                                ΩE ′ C(E ′ )
+
+holds. Then a unit v ∈ Λ× satisfies
+
+                                             Lsym
+                                              E   = C(E)DE vv ∗ .                              (O2)
+
+The input (O1) follows from the exact low-corank formula of [Low] and the Cassels–Tate pairing.
+A nonvanishing twist can be chosen by [FH]. The condition (O1) can also be checked separately on
+a single auxiliary curve.
+
+Reduction to Theorem 1.1. The quadratic twist formula gives w(E ′ ) = w(E)χ−D (−N ) = w(E).
+The splitting prescriptions, including the unramified local condition at 2, are congruences on −D
+in invertible residue classes. They define a set of positive density among signed squarefree integers
+by the elementary squarefree sieve. Choose one quadratic character of this type, so its twist has
+root number +1. By [FH, Theorem B(1)] there are infinitely many quadratic characters agreeing
+with it locally at ∞ and all finite primes dividing 6N p whose twists have nonzero central value. For
+analytic rank zero, the one-variable main conjecture and LE ′ (1) ̸= 0 imply DE ′ (0) ̸= 0. It is the
+determinant of a nonsingular alternating matrix, hence a square. Consequently o(E ′ ) = [C(E ′ )]
+by (O1). The theorem now gives (O2). If the period used is instead the integral on a positive
+generator of H1 (E(C), Z)+ , the factor in (O2) becomes mE C(E).
+
+1.2 Matrices, units and the two restrictions
+For the curves E, E ′ over Q, and E over K, the hypotheses of [MR, Theorems 7.5, 7.7] hold.
+We give the checks. The restriction to the quadratic field still contains SL2 (Zp ): this subgroup
+is generated by elementary unipotents, which are in pro-p subgroups and survive passage to a
+subgroup of index two. The same containment follows for the twist. In each case over Q the
+determinant is cyclotomic and surjective, giving the full general linear group. In particular there
+are no global points of order p over the base fields in question. Above p all residue fields are Fp .
+The geometric component orders are unchanged by unramified twisting and unramified extension.
+At primes dividing D the twist of good reduction has type I0∗ and geometric component group of
+order four. Thus for each bad place v the p-primary subgroup over the maximal unramified local
+
+Research draft · Subject to verification                                                           4
+
+―― Page 5 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                              20 DECEMBER 2026
+
+
+
+extension is divisible. Indeed it is that of the connected special fibre over the algebraic closure of
+the residue field, since the formal group is uniquely p-divisible there. Perfect control follows from
+[MR, Corollary A.3]. The cotorsion hypothesis follows from [SU, Theorems 3.6.5 and 3.6.9], using
+the injection of the primitive Selmer group into its relaxed version and the nonzero cyclotomic
+restriction. The ordinary residual characters at p are distinct on inertia. The inert level in [SU] is
+precisely q, where residual ramification was checked above. Twisting at q does not change inertia.
+    The one-variable theorem in [SU, §3.6.7] gives UA ∈ Λ× for each A = E, E ′ . Indeed HA
+presents the dual Selmer module, the Néron period agrees up to a p-unit with the period used there
+under residual irreducibility, and p is odd. A change of basis in an organizing module multiplies
+its determinant by a norm. Since the paired module is unique up to isometry [MR, Theorem 7.5],
+                                                           ∗ = (−1)dA D . Applying the involution to
+the square class is well-defined. If dA is its size, then DA            A
+LA = DA UA and evaluating the quotient at 0 gives (−1)dA = w(A). It follows that Lsym      A /DA is
+invariant under ∗. An invariant Λ-unit is a norm if and only if its augmentation is a square in Qp .
+Necessity is immediate. For sufficiency lift a square root of its residue by Hensel’s lemma. The
+root is invariant by uniqueness for that residue, so its square is also its norm.
+    Write R = Zp [[T, S]] for the Iwasawa algebra of the composite of the cyclotomic and anticyclo-
+tomic Zp -extensions of K. Here S is an anticyclotomic generator minus one. Inversion in both
+variables is ∗, and complex conjugation σ fixes T and inverts 1 + S. Let HK be the two-variable
+                           alg
+organizing matrix and DK       = det HK . Use a superscript to distinguish this determinant from a
+field discriminant.
+Lemma 1.3 (Restrictions of the algebraic determinant). There is a unit a(T ) ∈ Λ× with [a(0)] = 1
+such that
+                                 alg
+                              DK     (T, 0) = a(T )DE (T )DE ′ (T ).                        (O3)
+    alg
+If DK   (0, S) is nonzero then its first nonzero coefficient has square class [w(E)].
+
+Proof. We spell out the compatibility of the pairings that is needed here. For A = E, E ′ write CA
+for the cyclotomic ordinary Selmer complex with coefficients Tp A, and write CK for its two-variable
+counterpart for E/K. All complexes use the same cup-product and local-invariant conventions.
+The cyclotomic specialization identifies
+
+                                           CK ⊗L
+                                               R Λ ≃ CE ⊕ CE ′ .                                  (O4)
+
+For clarity, the Selmer complex is the shifted cone of the map from global cochains and the chosen
+local subcomplexes to local cochains. In its Iwasawa cochain model, passage to the indicated
+quotient is derived base change [N, §§8–9]. Equivalently one takes the cone of multiplication
+by S on the cochains with Iwasawa coefficients. The coefficient quotient is the cyclotomic one.
+Away from p the Iwasawa characters are unramified, so the inertia invariants in the unramified
+subcomplex commute with this quotient. Above p the same assertion holds for the ordinary direct
+summand. Apply Shapiro to the resulting complex, using the two eigenspaces of the permutation
+module Zp [Gal(K/Q)]. At ramified primes away from p the same identification on local conditions
+follows by taking inertia invariants on the induced representation. The inertia quotient of order
+two has exact invariants since 2 is invertible. At p the two split factors give the ordinary local
+condition on both eigenspaces.
+     On the right of (O4) the pairing from K is twice the orthogonal sum of the original pairings,
+with the isomorphism taken from right to left by restriction and the twist isomorphism. Indeed
+the permutation pairing on the two cosets is the sum of coordinate products, and the two vectors
+(1, 1), (1, −1) are orthogonal of norm two. Equivalently, the trace of the cup product of two restricted
+
+Research draft · Subject to verification                                                              5
+
+―― Page 6 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                       20 DECEMBER 2026
+
+
+
+classes is twice its original trace. At a place v this follows from invw ◦ resw/v = [Kw : Qv ] invv and
+summation over w | v. The comparison of determinants below only requires the pairing identity on
+the closed fibre. The degree-one twist isomorphism preserves the Weil pairing. These assertions
+are identities of the derived pairings since the same trace and cup products define the pairings
+on the local cones. In particular the two idempotents are also orthogonal at the closed point.
+Complex conjugation acts on the two summands by +1, −1.
+    All models here are minimal two-term complexes concentrated in degrees 1, 2. Specialization
+preserves minimality. Thus dK = dE + dE ′ is even. Represent the map from right to left by a
+chain map F = (F1 , F2 ). The matrices are invertible since the reduction of a quasi-isomorphism
+between minimal complexes over the residue field is an isomorphism. The chain map gives
+                                      HK (T, 0)F1 = F2 diag(HE , HE ′ ).
+In the basic model [MR, Definition 6.3 and the display following it], the pairing between degrees 2
+and 1 is the identity. After reduction modulo (p, T ) all differentials are zero, so the pairing compat-
+                t
+ibility gives F 2 F 1 = 2I. The unit a = det F2 / det F1 therefore has square residue 2dK /(det F 1 )2 ,
+proving (O3).
+     Specialize next to T = 0 and denote the differential by M . On this line σ acts on the
+coefficients as ∗. The semilinear conjugation is an isometry with the same action on the value ring
+by functoriality of cup product and the trace. Conjugation acts also on the Tate twist in the Weil
+pairing. The local invariant maps are natural under the induced field isomorphisms, so permuting
+the places introduces no sign. Composing the second entry of the skew-Hermitian degree-three
+pairing with conjugation gives a bilinear alternating degree-three pairing in the derived category.
+In fact ⟨σx, σy⟩ = ⟨x, y⟩∗ and σ 2 = 1, giving the required sign on transposition. Represent it on
+the free model by a chain pairing and take half its difference with its graded transpose. This gives
+a strictly alternating representative of the same derived pairing. If B is the matrix on degrees
+(2, 1), the matrix on (1, 2) is −B t . The chain identity is
+                                                M t B + B t M = 0.
+Thus B t M is alternating and det(B) det M = Pf(B t M )2 . The reduction of B modulo (p, S) is
+conjugation on degree one in the closed fibre of (O4), since the original pairing there is the identity
+on (2, 1). Its determinant is (−1)dE′ = w(E). The matrix B is consequently invertible, with
+[det B(0)] = [w(E)]. Taking first nonzero coefficients in the Pfaffian identity proves the second
+assertion.
+
+1.3 The common analytic normalization
+Let f be the normalized newform of E. Write (f, f ) for Γ0 (N )\H |f (z)|2 dx dy. On the definite
+                                                                     ∫
+
+quaternion algebra of discriminant q choose a rational Jacquet–Langlands eigenfunction g of Eichler
+level N/q. For the ideal classes x let wx be the order of the unit group of the associated order
+modulo {±1}. Use
+                                      ∑                                8π 2 (f, f )
+                        (g, g)def =        g(x)2 /wx ,    BK = √                         .              (O5)
+                                       x                             D ΩE ΩE ′ (g, g)def
+The calculation below will show BK ∈ Q>0 . Rescaling g by a nonzero rational number changes
+BK by a square.
+   Take a finite set Σ of rational primes including the divisors of N D and excluding p, and set
+SSU = Σ ∪ {p}. Write F Σ for the two-variable series of [SU, §3.4.6 and Theorem 3.6.5] with
+
+Research draft · Subject to verification                                                                   6
+
+―― Page 7 of 48 ――
+
+ARITHMETIC GEOMETRY          /     LEADING COEFFICIENTS                               20 DECEMBER 2026
+
+
+
+omitted set SSU . At p the Selmer condition stays ordinary, and the p-Euler factors are one at the
+ramified characters used below. One can extend the coefficient ring as in that theorem. Let P Σ be
+the product of the polynomials removing the Euler factors above Σ at s = 1 for the base change
+to K, with the corresponding universal characters. Its value P0 at the trivial character is nonzero.
+This follows from the bounds on good Frobenius roots and from the local factors at bad reduction.
+We retain this product throughout the comparison.
+Lemma 1.4 (One scalar for the two axes). There is a single nonzero scalar b such that the
+restrictions are
+
+                                 F Σ (T, 0) = b P Σ (T, 0) b+ (T )LE (T )LE ′ (T ),
+                                 F Σ (0, S) = b P Σ (0, S) b− (S)w(E) BK Θ(S)2 .
+
+Here b+ (0) = b− (0) = 1 and Θ is a nonzero bounded Qp -valued distribution on the anticyclotomic
+group. Inverting a chosen reciprocity variable on either line is harmless, provided it is done
+consistently.
+
+Proof. Use the ordinary stabilization fα with a(p, fα ) = α and prime-to-p level N in [SU]. At
+weight two the interpolation formula in [SU, §3.4.6] is
+
+                                  F Σ (ξ) = b0 α−2s gK (ξ) P Σ (ξ) L(E/K, ξ, 1)                  (O6)
+
+for sufficiently ramified finite characters on either line whose conductor at each of the two primes
+over p is ps . All periods and the unit depending only on f in that formula are included in the
+single constant b0 . These identities are read using fixed compatible comparison embeddings as in
+[SU]. In the following calculation they are only used in ratios in which the transcendental periods
+cancel.
+    For the cyclotomic line let the Hecke character be induced by the Dirichlet character ψ −1 under
+the norm. Its L-function is the product of the two twists by ψ −1 . At the split prime p the Gauss
+sum in [SU, §8.1.3] has two identical factors with product τ (ψ)2 . Indeed the two local characters
+on units are ψ, each is trivial on the uniformizer p, and changing the sign of the additive character
+has no effect for these even characters. Away from p, the different contributes evaluation on a
+fixed idele. This is a group element in the measure algebra with augmentation one. To define b,
+divide the cyclotomic specialization at one sufficiently ramified character by the nonzero right side
+of the first identity with b omitted. Compare every other formula with that one by division. The
+formal expression b0 ΩE ΩE ′ thus always means a ratio of algebraically normalized values. With
+inverse reciprocity the argument just replaces ψ by ψ −1 in the parametrization of this line.
+    On the anticyclotomic line the two local characters at p are inverse under the identifications
+Kv = Qp . Their values on powers of p cancel. The Gauss sum product is now ps by the primitive
+Gauss sum identity, since −1 is killed by characters of odd order. Again the different contributes
+only evaluation on a fixed idele. In particular there is no scalar ambiguity between the two
+calculations.
+    For clarity we describe the theta measure and the absolute normalization separately. On ring
+class groups of conductor ps use the weight-two regularized Gross points of [CH, Definition 4.1 and
+Lemma 4.2], formed with g and the unit root α, and project to the anticyclotomic Zp -quotient.
+For a character ξ of exact conductor ps , s ≥ 2, one has
+
+                                       Θ(ξ) = α−s
+                                                        ∑
+                                                                   g(xs (t))ξ(t).                (O7)
+                                                     t∈Pic(Ops )
+
+
+Research draft · Subject to verification                                                            7
+
+―― Page 8 of 48 ――
+
+ARITHMETIC GEOMETRY          /     LEADING COEFFICIENTS                                     20 DECEMBER 2026
+
+
+
+In fact the second summand in the p-stabilization factors through conductor ps−1 and the primitive
+character kills it. The distribution relation makes this a bounded measure, since α is a unit and g
+has a bounded denominator. Its coefficients are in Qp . Theorems B and C of [CH] give
+
+                                  Θ∗ = w(E)b1 Θ,         b1 (0) = 1,         Θ ̸= 0.                   (O8)
+
+Here p ∤ N , the tame branch is trivial, (D, N ) = 1 and the residual representation is absolutely
+irreducible. Replacing a p-optimal rational eigenfunction by any nonzero rational multiple preserves
+the functional equation and nonvanishing.
+    Use [CST, Theorem 1.2] with conductor ps . The unit index of the nonmaximal order is one.
+The only inert prime of the level is q ∥ N , and ξ is trivial on the rational ideal (q). There are no
+                                                      ∑
+common prime factors of D and N . With Pξ (g) = t g(xs (t))ξ(t), the formula is
+
+                                                    8π 2 (f, f )
+                                 ps L(E/K, ξ, 1) = √             Pξ (g)Pξ−1 (g).                       (O9)
+                                                     D (g, g)def
+                                                                                        ∑
+The divisor convention in [CST] associates to the function g the vector x g(x)[x]/wx . Its norm
+is exactly the one in (O5). Changing the initial Gross point by an ideal class multiplies the last
+two factors by inverse character values. Inserting (O7)–(O9) in (O6) proves the second formula
+with the same b. Each finite-character identity proves the corresponding series identity. The
+first identity evaluated at one sufficiently ramified character with nonzero value puts b in a finite
+coefficient extension. Such a character exists by the one-variable main conjecture and Weierstrass
+preparation. After clearing denominators each difference is a bounded one-variable series over
+a finite extension and has infinitely many distinct zeros, so it vanishes by the same preparation
+theorem.
+
+1.4 The period and the local factors
+Lemma 1.5. One has
+
+                                 [BK ] = [mE n] = [C(E)C(E ′ )]          in Q× /Q×2 .                 (O10)
+
+Proof. Let ϕ : X0 (N ) → E be a modular parametrization of degree δ, with ϕ∗ ωE = cϕ 2πif (z) dz.
+                i ∫
+The area AE = 2 E(C) ωE ∧ ωE satisfies
+
+                                              4π 2 c2ϕ (f, f ) = δAE .                                (O11)
+
+The definite eigenvector satisfies
+                                              (g, g)def ∈ δn Q×2 .                                    (O12)
+Here is the monodromy argument keeping track of the square class. The geometric character
+group of J0 (N ) at q identifies with degree-zero divisors on the supersingular points with level
+Γ0 (N/q), and its monodromy form is the restriction of diag(wx ) [R, §§2–3]. The supersingular
+description identifies this set with the above definite ideal classes. The Hecke action on divisors
+is the transpose of that on functions for the evaluation pairing. The monodromy form identifies
+a divisor with coefficients vx with the function having values wx vx . At primes away from N
+the Hecke operators are self-adjoint for this form. Let π : J0 (N ) → E be induced by ϕ and e a
+generator of the geometric character group of E at q. Functoriality of the monodromy pairing and
+ππ ∨ = [δ] give
+                         (π ∗ e, π ∗ e)J0 (N ) = (e, (π ∨ )∗ π ∗ e)E = δ(e, e)E = δn.
+
+Research draft · Subject to verification                                                                  8
+
+―― Page 9 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                20 DECEMBER 2026
+
+
+
+The last equality uses the geometric component order at multiplicative reduction. The image lies
+on the f -eigenline by Hecke equivariance away from N . This line is one-dimensional over Q by
+multiplicity one and newness at the full level. It therefore corresponds to a rational multiple of g,
+proving (O12). No saturation or optimality of the quotient is required.
+    For the real periods,                 √
+                                            D ΩE ΩE ′ = 2mE AE .                                     (O13)
+                                                                                      √
+Indeed the twist isomorphism over K identifies the lattices up to the scale 1/ −D and sign. For
+minimal differentials there is no extra rational scale. Outside D this follows by unramified base
+change for Néron models, and at ℓ | D the original curve has good reduction, ℓ ≥ 5, and the
+twisted discriminant has valuation 6, already minimal. For mE = 2 the period lattice is rectangular
+and the product of the primitive real and absolute imaginary periods is AE . For mE = 1 the
+rectangular sublattice they span has index two and the product is 2AE . Each total real period
+contributes mE components, since twisting preserves the discriminant sign. This proves (O13).
+Equations (O11)–(O13) give BK ∈ (mE n)−1 Q×2 .
+    At split bad primes the local product of Tamagawa numbers is a square. At q one curve has
+split and the other nonsplit multiplicative reduction, giving product n gcd(2, n). At ℓ | D Tate’s
+algorithm for I0∗ gives cℓ (E ′ ) = #Ẽ[2](Fℓ ), since the residual cubic is the good cubic up to a change
+of scale. This contributes a factor 2 modulo squares exactly when Frobenius is a transposition on
+the three nonzero two-torsion points. The parity of the number t of these transpositions is given
+by
+                                    ∆E
+                                  (    )
+                      (−1)t =            = sgn(∆E )χ−D (|∆E |) = sgn(∆E )(−1)n .
+                                    D
+The middle identity is quadratic reciprocity, including its supplement at 2, since D ≡ 3 mod 4.
+Hence the exponent of 2 in 2t gcd(2, n) is odd exactly when ∆E > 0, that is, when mE = 2. This
+proves (O10).
+
+1.5 Proof of the comparison and the leading-term consequence
+Proof of Theorem 1.1. Over a sufficiently large finite coefficient extension L/Qp the two series
+           alg
+F Σ and DK     generate the same ideal in L[[T, S]]. To see this, use [SU, Theorem 3.6.5] for the
+imprimitive Fitting ideal, and [MR, Theorem 7.7] for the primitive presentation. Localizing at the
+augmentation and completing discards the difference of the two Selmer conditions. Indeed away
+from p the rational specialization of the local cochain complex and of its unramified subcomplex is
+acyclic. There are no invariants of Vp E over a finite local field away from p by finiteness of local
+p-power torsion, the second cohomology vanishes by duality, and the local Euler characteristic
+gives vanishing of the first. On inertia invariants Frobenius minus one is invertible. Equivalently
+the dual local correction modules are killed after completion by Euler polynomials with nonzero
+augmentation. In the ordinary condition at p the unramified quotient has no invariants at the
+rational special fibre, since α ≠ 1. Thus the usual ordinary and strict ordinary conditions also agree
+there. Fitting ideals commute with this base change. If the dual action uses inverse reciprocity
+the algebraic determinant is replaced by its involute, which here equals itself since dK is even.
+                        alg
+    Write F Σ = W DK        for a unit W over the completed coefficient ring. The restrictions of W
+have the same constant term. On the cyclotomic line, (O3) and Lemma 1.4 give
+
+                                           W (0, 0)   UE (0)UE ′ (0)
+                                                    =                .                             (O14)
+                                            bP0           a(0)
+
+
+
+Research draft · Subject to verification                                                                9
+
+―― Page 10 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                               20 DECEMBER 2026
+
+
+
+In particular this ratio belongs to Q× p . For a nonzero series G(S) write in(G) for the scalar
+                                                                            alg
+coefficient of its lowest nonzero power. Nonvanishing in (O8) implies that DK   (0, S) is nonzero.
+On this axis we have
+                                    W (0, 0)   w(E)BK in(Θ)2
+                                             =      alg
+                                                                .                           (O15)
+                                     bP0        in(DK   (0, S))
+Every quantity on the right is already in Q×p . This order of comparison is important. A nonsquare
+in Qp can become a square after coefficient extension. By Lemma 1.3 the two signs in (O15) cancel
+modulo squares, and [a(0)] = 1. Combining (O14), (O15) and (O10) proves the theorem.
+
+Corollary 1.6 (Leading coefficient up to a square unit). Suppose (O2) holds and Sha(E/Q) is
+finite. Write r = rank E(Q) and let Regγ (E) be the determinant of hγ on a basis modulo torsion.
+Then LE ∈ T r Λ and there exists u ∈ Z×
+                                      p with
+
+                                                                # Sha(E/Q) C(E)
+                           [T r ]LE = u2 (1 − α−1 )2 Regγ (E)                   .                 (O16)
+                                                                   #E(Q)2tors
+The identity includes the possibility of a zero regulator. At p = 3 the quotient of the left side by the
+predicted leading coefficient, when defined, is consequently 1 mod 3.
+
+Proof. Choose an integral basis at T = 0 starting with a basis of the kernel of HE (0), and lift it
+to Λ. By [MR, Theorem 7.7] this kernel identifies with the completed free Mordell–Weil group,
+and the torsion of the cokernel has order # Sha(E/Q)[p∞ ]. The matrix at 0 is alternating, with a
+nonsingular complementary block J. The determinant of J is a square and has valuation vp (# Sha).
+The degree-one term on the kernel is hγ by the Bockstein formula. Expanding the determinant,
+all terms have order at least r and the degree-r coefficient is det J Regγ (E) in this basis. A basis
+change contributes only a square unit at zero. The finite Tate–Shafarevich group has square order
+by the alternating perfect Cassels–Tate pairing, so det J/# Sha is a square unit. Both 1 − α−1
+and the torsion order are p-units by hypothesis. This proves (O16) from (O2), including the zero
+case. At 3 every unit square reduces to one.
+
+1.6 Scope and sources
+The product comparison is independent of the recent low-rank BSD and finiteness claims. For
+positive sign the individual orientation uses the rank-zero square class for just one twist. The
+resulting square class does not determine the full unit. The argument neither identifies the
+complex leading coefficient in rank two nor proves that its ratio to the real regulator and period is
+rational. A related square-class result for the p-adic quotient of rank-two CM curves, via derived
+Heegner classes and under additional hypotheses, appears in [CF]. The multiplicative prime in the
+comparison here excludes those curves.
+
+[MR] B. Mazur and K. Rubin, Organizing the arithmetic of elliptic curves, Adv. Math. 198 (2005),
+    504–546. See the orientation question in the introduction, Propositions 6.5–6.6, Theorems
+    7.3, 7.5, 7.7 and Corollary A.3.
+[N] J. Nekovář, Selmer complexes, Astérisque 310 (2006), §§6–9 and 11, for derived control,
+     self-duality and heights.
+[SU] C. Skinner and E. Urban, The Iwasawa main conjectures for GL2 , Invent. Math. 195 (2014),
+     1–277. See the odd-prime convention in §2, §§3.4.4–3.4.6, 3.6.7, 8.1.3 and Theorems 3.6.5,
+     3.6.9.
+
+Research draft · Subject to verification                                                             10
+
+―― Page 11 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                       20 DECEMBER 2026
+
+
+
+[CH] M. Chida and M.-L. Hsieh, Special values of anticyclotomic L-functions for modular forms,
+    J. Reine Angew. Math. 741 (2018), 87–131. We use the construction in §4 and Theorems B
+    and C.
+[CST] L. Cai, J. Shu and Y. Tian, Explicit Gross–Zagier and Waldspurger formulae, Theorem
+    1.2, for the absolute normalization of the toric periods.
+[R] K. Ribet, On modular representations of Gal(Q/Q) arising from modular forms, Invent. Math.
+     100 (1990), 431–476, §§2–3.
+[Low] OpenAI, Exact Birch–Swinnerton-Dyer Formula from Low Selmer Corank, October 2026
+    preprint, used as a hypothesis.
+[FH] S. Friedberg and J. Hoffstein, Nonvanishing theorems for automorphic L-functions on GL(2),
+    Ann. of Math. 142 (1995), 385–423.
+[CF] M. Calonge Fabregat, Elliptic units, derived Heegner classes and the p-adic Birch and
+     Swinnerton-Dyer quotient of CM elliptic curves of rank two, November 2026 preprint,
+     Theorems 6.2 and 6.4.
+
+
+
+
+Research draft · Subject to verification                                                    11
+
+―― Page 12 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                       20 DECEMBER 2026
+
+
+
+2 Finite extensions and the disappearance of the unit at three
+There is a use for the orientation calculation in which the square class can give an exact leading
+term. This works in a finite group ring. It leaves open both the full p-adic leading coefficient and
+the real one.
+    Let p be an odd prime and let E/Q be semistable of conductor N . Impose the three hypotheses
+in Section 1, and suppose further that
+ (A1) w(E) = +1, r = rank E(Q) > 0 is even, and Sha(E/Q)[p∞ ] is finite.
+            ∏
+ (A2) p ∤      ℓ|N #Ens (Fℓ ), where Ens denotes the nonsingular part of the reduced minimal model.
+
+ (A3) µ(LE ) = 0, i.e. at least one coefficient of the ordinary cyclotomic series is a p-adic unit.
+ (A4) Lsym
+       E   = C(E)DE vv ∗ for some v ∈ Λ× . Sufficient conditions appear in Corollary 1.2.
+Let F/Q be a nontrivial finite abelian p-extension, with group G and squarefree conductor m
+prime to N p. Require                      ∏
+                                        p∤    #E(Fℓ ).
+                                                   ℓ|m
+
+All its characters are even. Each ℓ | m has nontrivial inertia of order dividing ℓ − 1, so ℓ ≡ 1 mod p.
+Use I = ker(Zp [G] → Zp ) and put
+                                                                         hE C(E)
+                              hE = # Sha(E/Q)[p∞ ],             AE =               .
+                                                                        #E(Q)2tors
+If the full group is finite we may instead take hE = # Sha(E/Q) throughout, since the quotient
+of the two orders is a square unit by Cassels–Tate duality. We use this full order for the usual
+BSD normalization. At p = 3 the two normalizations agree in the congruence of Corollary 2.2.
+Let RF be the determinant of the Mazur–Tate pairing on a basis of E(Q) modulo torsion, with
+values multiplied in the graded ring of I. In the construction the second lattice is the kernel of
+reduction at m and of the component maps at N . The index is prime to p, so both lattices become
+E(Q) ⊗ Zp . We take g 7→ g − 1 from G to I/I 2 .
+    Put S = {ℓ : ℓ | mN }, τm (χ) = a∈(Z/m)× χ(a)e2πia/m and use the element characterized by
+                                     ∑
+
+
+                                     χ(θF,S ) = τm (χ) LS (E, χ−1 , 1)/ΩE .
+
+Here a subscript on an L-function omits the indicated Euler factors. We use the total real period.
+This is the normalization in Burns–Kurihara–Sano [BKS, Conjecture 2.3]. We verify integrality
+below. Set ν(m) = #{ℓ : ℓ | m}.
+Theorem 2.1 (A common square multiplier). Under these hypotheses there is one sE,p ∈ Z×2
+                                                                                      p ,
+independent of F , such that θF,S ∈ I r and
+                                                                   
+                                                     ∏ #Ens (Fℓ )
+                       θF,S ≡ sE,p (−1)ν(m) AE                      RF     (mod I r+1 ).              (H1)
+                                                     ℓ∈S
+                                                            ℓ
+
+If the orientation assumption (A4) is omitted, the argument still gives one sE,p ∈ Z×
+                                                                                    p in place of a
+square unit.
+Corollary 2.2 (Exact congruence). If p = 3 and G has exponent 3, the formula in Theorem 2.1
+holds with sE,3 = 1.
+
+Research draft · Subject to verification                                                                  12
+
+―― Page 13 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                              20 DECEMBER 2026
+
+
+
+Proof. For each g ∈ G, the relation g 3 = 1 gives 3(g − 1) ∈ I 2 . Thus 3I r ⊆ I r+1 since r > 0. Every
+square in Z×
+           3 is 1 modulo 3.
+
+   The corollary concerns the actual element of I r /I r+1 , including its sign. It applies even if
+the usual cyclotomic height determinant is zero. For higher exponents the same reasoning gives
+equality after passing to the quotient by 3 of the indicated graded piece.
+
+2.1 One determinant in the two directions
+Let Γ = Gal(Q∞ /Q) be cyclotomic, and set R = Zp [G][[Γ]], a complete local ring with maximal
+ideal (p, I, T ). We need a presentation that specializes simultaneously to the two axes. Comparing
+characteristic ideals separately on the axes would lose the constant in (H1).
+
+Lemma 2.3. There is a square matrix M over R giving the ordinary Selmer complex in degrees
+1, 2. We can choose it so that projection to G = 1 is HE (T ). Projection to T = 0 gives the finite
+Selmer complex of F with the ordinary local conditions. Its connecting pairing on the integral
+Kummer lattice agrees with the Mazur–Tate pairing up to a global sign.
+
+Proof. Take Tp E with the universal inverse tautological twist over R and denote it by V. Thus the
+group ring coordinate records the arithmetic Galois action on compact cohomology under Shapiro.
+Write V − for the ordinary quotient with the same twist. Take the homotopy fibre of
+
+                                    RΓ(GQ,S∪{p,∞} , V) −→ RΓ(Qp , V − ).                          (H2)
+
+For ℓ | mN we have E(Qℓ )[p] = 0 by reduction, including the component group. This stays true
+over local p-extensions, since a nonzero vector space in characteristic p with an action of a finite
+p-group has nonzero invariants. Local duality and the local Euler characteristic formula give
+H i (Qℓ , E[p]) = 0 in every degree. The deformed local complexes vanish by derived reduction and
+Nakayama. At a good prime ramified in F this uses the full local complex, without assuming base
+change for inertia invariants. At infinity we use the modified local term, zero at odd p.
+     At p the unramified quotient on p-power torsion has no invariants by non-anomaly at every
+finite layer. The local H 2 of the ordinary submodule vanishes by duality. The ordinary subcomplex
+thus realizes the Kummer condition, with no defect from unramified invariants [N, Lemma 9.6.7.3].
+The unramified H 1 on the quotient is zero since Frobenius minus one is invertible. These facts
+also identify the discrete local conditions in duality.
+     Continuous cochains with finite free coefficient modules over the complete local group ring
+commute with derived reduction [N, §§3,8]. The cohomology with residual coefficients is finite and
+bounded by p-cohomological dimension two for both Galois groups, so the minimal free models
+are finite. This argument does not require the coefficient ring to be regular. In the fibre the
+residual H 0 vanishes by irreducibility, and the residual H 3 vanishes since H 2 (Qp , E[p]− ) = 0 by
+local duality and the nontrivial inertia action on E[p]+ . In particular the minimal model has terms
+only in degrees 1, 2. After G-augmentation it is a minimal model of the cyclotomic complex. By
+[MR, Theorems 7.3 and 7.5] its two ranks agree. A quasi-isomorphism of bounded minimal free
+complexes is a termwise isomorphism, as is seen on the residue field. Fix once for all an isometry
+in the derived category from the basic model to the cyclotomic Selmer complex. For every F
+compose it with the canonical identification with the specialization of (H2), including the removal
+of the acyclic local terms at the extra primes. This identification preserves the pairing, since the
+maps are induced by restriction of cochains and compatible local invariants. Lift precisely the two
+
+
+Research draft · Subject to verification                                                            13
+
+―― Page 14 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                          20 DECEMBER 2026
+
+
+
+basis maps of this composite from Λ to R. Fixing the paired map here makes the coordinates on
+both free cohomology groups at the joint augmentation independent of F .
+    At T = 0, Shapiro identifies (H2) with the classical complex over F . The local identifications
+respect cup products and trace, so at the base the dual map is restriction to the Kummer lattice
+under the evaluation pairing. For the height identification use Proposition 2.6 below. Under
+additional finiteness hypotheses this also follows from Burns–Macias Castillo [BMC, Proposition
+6.3 and Theorem 10.3], who obtain a minus sign in additive notation. Either sign gives the same
+determinant for even r.
+
+Lemma 2.4. For the normalized M , there is bE,p ∈ Z×2
+                                                   p , independent of F , such that
+
+                                   det M T =0 ≡ bE,p hE RF         (mod I r+1 ).                           (H3)
+
+Proof. At joint augmentation the differential HE (0) is alternating and its integral kernel is the
+free Mordell–Weil lattice over Zp . Its cokernel is the dual Selmer group. The free quotient of that
+cokernel is the dual of the kernel, by restriction of functionals. Indeed the map from H 2 to the
+dual of H 1 in the perfect duality is cup product, hence evaluation on the Kummer classes under
+the Poitou–Tate description of H 2 . These identifications use [MR, Theorem 7.7] and the finiteness
+assumption.
+     Extend a fixed Mordell–Weil basis of the saturated kernel to a basis of the source using a
+matrix B over Zp . Then B t HE (0)B = 0r ⊕ J where J is nonsingular over Qp and alternating. Its
+determinant is a square with valuation vp (hE ). In B t M |T =0 B every entry of the first r rows and
+columns is in I. Terms of degree r in the determinant use only the upper left r-block modulo I 2
+and J. Indeed any crossing between blocks needs at least one additional entry from I. The upper
+left block is exactly the connecting map projected to the free dual quotient, since it is obtained by
+lifting a kernel basis, applying M , then reducing modulo I 2 . Thus its determinant is RF by the
+preceding lemma. This gives
+                                     bE,p = det J (det B)2 hE .
+                                                  /(            )
+
+The Cassels–Tate pairing makes the denominator a square, and the valuation calculation makes
+the ratio a unit. No division by an element of the graded ring has occurred.
+
+2.2 A bounded measure and divisibility over the group ring
+For d prime to N write
+                                        ∫ x                          ∑         ℜIf (a/d)
+                         If (x) = 2πi           f (z) dz,   Yd =                         [a].
+                                           i∞                                ×
+                                                                                 ΩE
+                                                                   a∈(Z/d)
+
+Here f is the normalized newform of E, [a] denotes arithmetic action on roots of unity, and
+Y1 = L(E, 1)/ΩE . The even projections are p-integral. Indeed all endpoints a/d are equivalent to
+the cusp 0 on X0 (N ), and its image under the parametrization based at infinity is rational torsion,
+of order prime to p. The semistable optimal quotient has Manin constant ±1 by [Ce]. An isogeny
+from it to E may be chosen of degree prime to p, since irreducibility allows one to remove a full
+p-torsion kernel each time the degree is divisible by p. The real parts of periods have denominator
+at most a power of two relative to ΩE . These facts give the assertion.
+    Write π for projection and cor for the additive sum of lifts, before passing to any smaller
+quotient. The Hecke relation at ℓ ∤ dN gives
+
+                                           πYdℓ = (aℓ − [ℓ] − [ℓ]−1 )Yd .
+
+Research draft · Subject to verification                                                                     14
+
+―― Page 15 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                20 DECEMBER 2026
+
+
+
+In fact the full sum over lifts at a/d is aℓ If (a/d) − If (ℓa/d) and the unique nonunit lift contributes
+If (ℓ−1 a/d), with the inverse read modulo d. For ℓ | d prime to N the relation is πYdℓ =
+aℓ Yd − cor Yd/ℓ , since all lifts are units.
+     Project to G × Γ at each finite level the compatible system
+
+                                  α−n Ympn − α−1 cor Ympn−1 ,
+                                       (                       )
+                                                                     n ≥ 1.
+
+Compatibility follows from the second relation and ap = α + p/α. Let Y ∈ R be the limit. The
+restrictions with σp ∈ G arithmetic Frobenius and [ℓ]Γ the image in Γ are
+
+                                   Y|T =0 = (1 − σp /α)(1 − σp−1 /α) πF Ym ,                        (H4)
+                                  Y|G=1 = LE (aℓ − [ℓ]Γ − [ℓ]−1
+                                                ∏
+                                                             Γ ).                                   (H5)
+                                            ℓ|m
+
+For (H4) the transfer at the first step projects to p − 1 times the original element. For (H5) use the
+tame relations successively. At m = 1 primitive character evaluation gives precisely the ordinary
+interpolation in Section 1 by the finite Fourier transform, including the factor (1 − 1/α)2 at the
+trivial character. Each displayed Euler multiplier is a unit by non-anomaly or ℓ ≡ 1 mod p and
+p ∤ #E(Fℓ ).
+    There is substantial precedent for this step. See M. Kurihara, The structure of Selmer groups
+of elliptic curves and modular symbols (2014), Theorem 6(2), and T. Kataoka, Remark 1.4, for the
+equivariant main conjecture in the ordinary setting. We give the argument with the chosen basis
+maps to retain the same constant at all tame levels.
+
+Lemma 2.5. There exists W ∈ R× with Y = W det M .
+
+Proof. First invert p and split the finite abelian group algebra by characters. For χ of G with
+primitive conductor d | m, use the primitive ordinary eigenform g = f ⊗ χ−1 . Its ordinary root
+is αχ−1 (p). With arithmetic Frobenius, Kato’s cohomological representation V (g)(1) in weight
+two is Vp E ⊗ χ. Thus the χ-part of the compact dual corresponds to the χ−1 -part of the discrete
+group, or the discrete Selmer group of this twist. This also follows directly from the inverse
+tautological twist in (H2) and duality. More explicitly H 2 of the compact complex is the dual of
+the discrete ordinary Selmer group over the tower by Poitou–Tate and passage to limits. There are
+no additional local invariant terms by the vanishing checks in Lemma 2.3. Taking a finite character
+after inverting p is exact. Away from p, omitted conditions at mN contribute zero. At p the
+ordinary quotient realizes the condition of [Ka, Proposition 17.2]. In detail, the compact coefficient
+at χ carries χ−1 and the discrete dual carries χ. The twist (−1) of the discrete group in [Ka,
+§17.3] becomes (1) on the compact dual. Undo it on the two characteristic series by [u] 7→ κ(u)[u]
+with κ the cyclotomic character, before taking the trivial torsion branch. In [Ka, §16.2(i)] this
+evaluates at κψ and gives the Gauss factor pn /τpn (ψ −1 ) = τpn (ψ) for even ψ of conductor pn .
+     By [Ka, Theorem 17.4(1),(2)] the module is torsion and at each height-one prime away from p
+its length is bounded above by the order of the ordinary analytic series of g. Its presentation is the
+χ-specialization of M , so its characteristic generator is det Mχ . To compare the analytic series,
+take ψ of conductor pn , n large. At tame conductor d the interpolation of the projected system is
+
+                              α−n χ(p)n ψ(d)τd (χ)τpn (ψ)L(E, χ−1 ψ −1 , 1)/ΩE .
+
+Indeed τdpn (χψ) factors by the Chinese remainder theorem and the lower transfer vanishes. The
+χ(p)n is absorbed by the new unit root and ψ(d) by a group element. The ratio of the period
+
+Research draft · Subject to verification                                                              15
+
+―― Page 16 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                               20 DECEMBER 2026
+
+
+
+and Gauss constants is a fixed nonzero scalar, after finite coefficient extension. One may also
+obtain the scalar by dividing at a nonvanishing specialization. Existence follows already from
+assumption (A3), since reduction of Yχ modulo the maximal ideal of the coefficient ring equals the
+nonzero reduction in (H5), and a nonzero bounded series has only finitely many zeros in the open
+disk. The omitted tame primes give factors aℓ − x − x−1 with x = χprim (ℓ)[ℓ]Γ , which are units.
+Uniqueness of interpolation now gives Yχ / det Mχ ∈ Oχ [[T ]][1/p] by the height-one inequalities
+over this normal ring. If the coefficient field was enlarged, the containment descends by faithful
+flatness. Thus Y/ det M ∈ R[1/p].
+    The integral step is essential. The image of det M in Fp [[T ]] at G = 1 is nonzero by the
+one-variable main conjecture and µ = 0. Its image in Fp [G][[T ]] is therefore a non-zero-divisor.
+Indeed filter by powers of the nilpotent augmentation ideal of Fp [G]. On each graded piece it
+acts by the same nonzero scalar series on a free Fp [[T ]]-module. Clearing a minimal power of p in
+the quotient and reducing modulo p now shows that no power was needed. Finally (H5) and the
+integral one-variable main conjecture [SU, Theorem 3.6.9] show that the quotient specializes at
+G = 1 to a unit. Since R is local, it is a unit.
+
+2.3 Identifying the multiplier
+Proof of Theorem 2.1. By (H5) and the normalization of M , the joint augmentation of W is
+UE (0) ℓ|m (aℓ − 2). Hence (H3) and (H4) give, in I r /I r+1 ,
+      ∏
+
+
+                                             UE (0)bE,p hE ∏
+                                   πF Ym =                   (aℓ − 2) RF .                         (H6)
+                                              (1 − α−1 )2 ℓ|m
+
+Membership in I r follows before this calculation because the factor in (H4) is a unit. In particular
+the scalar independent of the tame conductor is
+                                                                     )2
+                                            UE (0)      #E(Q)tors
+                                                       (
+                                     sE,p =        bE,p                   .
+                                            C(E)         1 − α−1
+It is a unit, and assumption (A4) makes it a square. The symmetrizing group element has
+augmentation one.
+     We record the passage from raw symbols to the omitted-factor normalization. At ℓ | m choose
+a lift x ∈ G of arithmetic Frobenius modulo inertia Jℓ , and put
+                                                                     (                 )
+                     1 ∑                             −1                   aℓ x−1 x−2
+               eℓ =           h,     Aℓ = aℓ − x − x      ,   Bℓ = −x 1 −       +          .
+                    |Jℓ | h∈J                                                ℓ    ℓ
+                              ℓ
+
+
+In the components unramified at ℓ, Ym uses Aℓ by the Hecke relation. The Gauss sum with
+modulus enlarged by ℓ acquires −x and the omitted Euler factor is the parenthesis in Bℓ . Thus the
+required correction on every component is 1 + eℓ (Bℓ /Aℓ − 1). This is an integral unit, since Aℓ is a
+unit, Bℓ − Aℓ is divisible by ℓ − 1, |Jℓ | | ℓ − 1, and the augmentation is a unit. It is independent of
+the lift. At ℓ | N the correction is 1 − aℓ σℓ−1 /ℓ, also a unit. The product of these corrections times
+πF Ym is θF,S , as can be checked on every character. At augmentation each aℓ − 2 in (H6) therefore
+becomes −#E(Fℓ )/ℓ, and at bad primes the multiplier is #Ens (Fℓ )/ℓ. This proves (H1).
+
+    For exponent three, (H6) also gives the raw-symbol version directly, since ℓ ≡ 1 mod 3 gives
+aℓ − 2 ≡ −#E(Fℓ ) mod 3 at all tame primes. The restrictions on the local factors ensure that the
+change of normalization preserves nonvanishing.
+
+Research draft · Subject to verification                                                             16
+
+―― Page 17 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                               20 DECEMBER 2026
+
+
+
+2.4 Direct comparison on rational points
+Here is a calculation that avoids using finiteness of Sha over any auxiliary field. We use the notation
+and conditions on local torsion in Section 2. Neither the orientation nor the analytic comparison is
+needed. Choose an odd k = pa annihilating G, and a homomorphism χ : G → R = Z/k. Use the
+Weil pairing additively, with values in R(1) = µk . The first-order twist sends g to 1 − ϵχ(g), with
+ϵ2 = 0. Let Bχ be its connecting pairing on the finite Selmer group for E[k]. This is the pairing of
+the connecting map with degree one, using Poitou–Tate duality.
+
+Proposition 2.6. On rational Kummer classes, Bχ equals the projection by χ of the Mazur–Tate
+pairing, up to a single overall sign. The same sign works for all characters. In particular the
+determinants agree in even rank. There is no finiteness hypothesis.
+
+Proof. A pairing with values in G = I/I 2 is determined by these characters. We give a calculation
+on the diagonal and use polarization. The connecting pairing is symmetric. This follows from the
+duality with inversion of the twist, or the cochain calculation (D1)–(D3) below, which applies
+for any such χ after allowing all primes of m in the local sum. The same calculation for the
+biextension uses symmetry on points reducing to the identity at m.
+    Multiply a rational point P by a common integer prime to p so that its new value R0 is on the
+identity components at bad reduction and reduces to O at every prime dividing pm. The index
+conditions allow the same multiplier on both entries. On the Néron identity model put D = O([O])
+with rigidification at O given by the minimal differential. Choose a generator e of the integral
+fibre DR0 over Z. On the generic fibre the rigidified cubical isomorphism gives
+                                                         2
+                                             [k]∗ D = D⊗k .
+
+It extends over the identity model. A discrepancy could only be a vertical divisor, which is
+pulled back from the base by irreducibility of the smooth connected fibres and is fixed to zero by
+rigidification. The same observation applies to the diagonal of the Poincaré bundle, which is D⊗2
+or its inverse according to the chosen principal polarization convention.
+    In the biextension definition of the tame height, the integral generator gives trivial contributions
+at all unramified finite places. The contribution at v | m is the image under local reciprocity of the
+rigidified reduction of e at O, raised to the common power 2 or −2. Indeed the unramified splitting
+uses the integral lattice, and the tame splitting over points reducing to O uses the reduction of
+the fibre with its trivialization along the zero section. Principal units map to zero. There is no
+contribution at infinity in odd order. These are the local splittings of the Mazur–Tate biextension
+pairing [Tan, §2.1, (L3)–(L4) and Remarks 1–3, §2.2, Definitions 2.6 and 2.8]. The tame set
+consists of primes dividing m alone. A local integral frame reducing to the rigidified vector one
+gives the tame splitting, since changes of such frames are principal units and rigidification is
+compatible with both addition laws. Changing e by −1 has no effect.
+
+A symmetric section. On the elliptic curve use the theta group of D⊗k . Recall its description
+as the lifts of translations by t ∈ E[k] to that line, with scalar kernel Gm . Its commutator is the
+Weil pairing or its inverse. These are the usual theta group properties for the k-fold principal
+polarization [Mu]. They hold also as group schemes over Zp by the same description for abelian
+schemes. More explicitly the homomorphism to the dual defined by this line is k times a principal
+polarization, so over its kernel lifts exist fppf locally and form a scalar torsor. The commutator
+identity extends from the generic fibre by flatness.
+
+
+Research draft · Subject to verification                                                             17
+
+―― Page 18 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                             20 DECEMBER 2026
+
+
+
+    Write ι for conjugation by the normalized symmetry over [−1]. For any lift h over t/2 set
+
+                                             s(t) = h ι(h)−1 .
+
+This definition is independent of the lift, hence descends and is Galois equivariant. It has
+ι(s(t)) = s(−t) = s(t)−1 . On the k-th tensor power [k]∗ D, s(t) gives just the canonical translation
+over [k]. In fact h on that tensor power differs from canonical translation by a scalar, and ι(h) has
+the same scalar. Thus
+                             s(t)s(u) = c(t, u)s(t + u),    c(t, u) ∈ µk .
+Conjugating by ι gives c(t, u) = c(u, t)−1 , so c(t, u)2 is the commutator. In additive notation,
+c(t, u) = δ0 [t, u]/2 with a fixed δ0 ∈ {1, −1}.
+
+A global primitive. Choose Y with kY = R0 in the formal group at the chosen place over p.
+Choose a vector W ∈ DY⊗k with W ⊗k = e under the cubical isomorphism. For x(g) = gY − Y
+define the multiplicative cochain δ by
+
+                                           gW = δ(g)s(x(g))W.
+
+The action on the k-th tensor power shows that δ(g) lies in µk . Computing ghW in two ways gives
+dδ(g, h) = c(x(g), gx(h)) in additive notation. Hence b = 2δ0 δ satisfies db = x ∪ x. At good primes
+away from p both choices are unramified, since multiplication by k and taking the k-th root of the
+integral generator are étale there. Thus these are cochains on the Galois group unramified outside
+pN and infinity.
+    For v | N m, take Yv ∈ E(Qv ) with kYv = R0 . Such a point exists uniquely because there is no
+local p-torsion and the formal group is uniquely k-divisible. It is on the identity component, and
+at v | m it reduces to O. Set u = Y − Yv , so x(g) = gu − u locally. Writing W = s(u)Wv shows
+that the local cochain δ equals the Kummer cocycle of Wv⊗k = e plus c(u, x) in additive notation.
+Indeed s(x)s(u) = c(x, u)s(gu). Therefore
+
+                                                b−u∪x
+
+is 2δ0 times the Kummer class of the scalar of e relative to the k-th power of any local basis of
+DY⊗k
+   v
+     . Taking an integral basis gives a unit by the extended cubical isomorphism. At v | m its
+reduction modulo k-th powers is the rigidified reduction of e, since Yv reduces to O.
+
+The ordinary place. The restriction of x takes values in the connected part H = E[k]0 at p.
+This finite flat subgroup is isotropic for the Weil pairing, as one sees on the cyclic generic fibre.
+Consequently s|H is a group action. The formal preimages of R0 under [k] constitute a finite flat
+H-torsor over Zp . Indeed the fibre of [k] is finite flat, and the open and closed part reducing to
+the identity of the special fibre is nonempty and finite flat by henselianity. Subtraction of two
+such lifts factors through H, proving the torsor assertion. Over this torsor the choices of W form
+a µk -torsor. The action of s|H on the choices is integral, commutes with scalars, and preserves the
+power condition. Faithfully flat descent gives a µk -torsor over Zp . Its generic cocycle is precisely
+δ|p , by the defining equation for gW . Hence the Kummer class of b|p has zero valuation, by the
+flat Kummer sequence over Zp .
+     Finally use the mapping-fibre calculation in the proof of Lemma 4.2. It requires only the local
+conditions just verified and db = x ∪ x. At all v | pN the character is unramified and the corrected
+Kummer classes are units. At v | m the remaining contributions are 2δ0 times the reciprocity
+
+Research draft · Subject to verification                                                          18
+
+―― Page 19 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                           20 DECEMBER 2026
+
+
+
+evaluations of the rigidified reductions of e, up to a common sign. This is the desired diagonal
+identity. Polarization and division by the square of the initial multiplier prove the result. The
+argument for the integral connecting map uses Zp [G]/I 2 → R[ϵ]/(ϵ2 ) given by g 7→ 1 + ϵχ(g). This
+gives the inverse twist on coefficients. On a free two-term complex in degrees 1, 2 the second
+cohomology commutes with reduction by right exactness. Cup products and local traces with
+1/k sent to 1 ∈ R are compatible with the reduction, so evaluating the connecting map against
+integral classes gives precisely the required projection. The characters separate the entries before
+taking any determinant. This proof also works for a single nonfaithful character when the quotient
+has smaller exponent.
+
+2.5 Sources for the finite comparison
+[BKS] D. Burns, M. Kurihara and T. Sano, On derivatives of Kato’s Euler system and the
+    Mazur–Tate Conjecture, §§2.2 and 5.3. Their Remark 2.8 explains the exclusion of 3 in
+    that approach. We use their normalization and give the group-ring argument here. For a
+    wider study of refined formulas see also D. Bullach and M. H. L. Honnor, On the refined
+   ‘Birch–Swinnerton-Dyer type’ conjectures of Mazur and Tate, whose Hypothesis 1.2 requires
+    p > 3.
+[BMC] D. Burns and D. Macias Castillo, On refined conjectures of Birch and Swinnerton-Dyer
+   type for Hasse–Weil–Artin L-series, §6, Theorem 10.3 and Appendix B.
+[Ka] K. Kato, p-adic Hodge theory and values of zeta functions of modular forms, Astérisque 295
+     (2004), §§16–17.
+[Ce] K. Česnavičius, The Manin constant in the semistable case, Theorem 2.11.
+[Tan] K.-S. Tan, Refined theorems of the Birch and Swinnerton-Dyer type, Ann. Inst. Fourier 45
+     (1995), §§2.1–2.2.
+[Mu] D. Mumford, Abelian Varieties, §§20,23, on the Weil pairing and the theta group.
+
+
+
+
+Research draft · Subject to verification                                                         19
+
+―― Page 20 of 48 ――
+
+ARITHMETIC GEOMETRY          /     LEADING COEFFICIENTS                                 20 DECEMBER 2026
+
+
+
+3 A nonzero quadratic term at conductor 563
+We now exhibit an instance where the finite congruence determines a nonzero class. The auxiliary
+twist in this section is verified directly. This section uses the 3-primary normalization of hE .
+Proposition 3.1. Put
+                           E:       y 2 + xy + y = x3 + x2 − 15x + 16,        p = 3.
+Then E has algebraic and analytic rank two, Sha(E/Q)[3∞ ] = 0, and it satisfies the base-curve
+hypotheses of Theorem 2.1. For F = Q(ζ7 )+ , if σ is the image of 3 in G, and X = σ − 1, then
+                            θF,{7,563} = 2X 2 ,       RF = 2X 2    in I 2 /I 3 ≃ F3 .
+
+There are examples with nonzero quadratic term and Galois group (Z/3)k for every k ≥ 1.
+
+3.1 Arithmetic and modular symbols
+The file check3/verify563.py supplies all the finite integer and rational checks used below. The
+invariants are (c4 , c6 , ∆) = (721, −19385, −563). The curve has split multiplicative reduction at 563
+with c563 = 1, hence sign +1. At 2, 3, 7, 13, 17 its group orders are 4, 5, 13, 12, 21. Thus a3 = −1,
+3 ∤ 562, and the non-anomaly and local conditions hold. The two points P = (1, 1), Q = (4, 4) are
+independent modulo 3. Their images under multiplication by 4 modulo 13 are P, O and under
+multiplication by 7 modulo 17 are both (13, 13). These maps factor through reduction modulo 3
+in the corresponding groups, and detect the two coefficients successively.
+    Frobenius at 2 has irreducible characteristic polynomial modulo 3. Inertia at 563 supplies
+a full unipotent subgroup over Z3 by Tate uniformization and v563 (∆) = 1. A conjugate has a
+different residual fixed line by irreducibility. Using generators of the two lines as a basis gives both
+elementary unipotent groups, hence SL2 (Z3 ), and the determinant is cyclotomic.
+    For the precise real and imaginary normalizations, E is the optimal curve in its isogeny class.
+Indeed, no prime ℓ = 2, 3, 5, 7 admits a rational isogeny by the irreducible Frobenius polynomials
+at 3, 2, 2, 3 respectively. The other primes are excluded by Mazur’s semistable isogeny theorem,
+Theorem 4. Any nontrivial isogeny from E, after factoring off full multiplication maps, would give
+a prime cyclic isogeny. Use [Ce] for the Manin constant. Write Ω− for the absolute value of the
+primitive purely imaginary period and put
+                            J + (x) = 2ℜIf (x)/ΩE ,        J − (x) = 2ℑIf (x)/Ω− .
+The check gives the following normalized values.
+
+                         symbol arguments                               values
+                            J+       0, 1/3                             0, 0
+                            J+       1/7, 2/7, 3/7                      1, 1, −2
+                            J+       1/9, 2/9, 4/9                      1, 1, −2
+                            J−       1/11, 2/11, 3/11, 4/11, 5/11       0, 0, 0, 4, 0
+
+   Here are details certifying the scale and sign. Index the unimodular edges by their bottom
+rows in P1 (F563 ). For each parity the program forms the two Manin relations and reflection at all
+564 indices, and imposes
+                                 If (x) + If (2x) + If (x/2) + If ((x + 1)/2) = 0
+
+Research draft · Subject to verification                                                             20
+
+―― Page 21 of 48 ――
+
+ARITHMETIC GEOMETRY               /    LEADING COEFFICIENTS                                      20 DECEMBER 2026
+
+
+
+at 0 and 1/j for 1 ≤ j ≤ 100, using a2 = −1. Paths are decomposed by continued fractions. The
+rank of these 1793 rows modulo 101 is 563. A nonzero primitive integral solution is checked over Z
+itself, so it spans the line over Q and over R. Both period projections are nonzero. The vanishing
+at zero now follows independently of scale. There are two cusps since the level is prime, and their
+images agree by this vanishing. The edge integrals are therefore periods, and together they span
+all periods since the optimal quotient has connected kernel. As ∆ < 0, the projections of the
+lattice on the axes are ΩE Z/2 and Ω− Z/2. Thus the primitive solutions are exactly J ± up to sign.
+                                                            161 1
+                                                                                       √
+    For the even sign  √ use W z = −1/(563z) and γ = ( 1126 7 ). With z = (2 + i/ 563)/7 one
+has γW z = (1 + i/ 563)/7. The Fricke eigenvalue is −1 and γW ∞ = 1/7, hence If (1/7) =
+If (z) + If (γW z). The first 140 terms in the real part give more than 2.5 and the remaining
+absolute contribution is less than 0.53.
+    The discriminant d = −11 gives the twist [1,√−14, 1, −1755, −21629] in Weierstrass notation. It
+has ∆′ = −563 · 116 , 3 split and 563 inert in Q( d). At 11 the I0∗ cubic, up to a change of scale, is
+4x3 + 5x2 − 58x + 65 with roots 3, 7, 8. Thus C(E ′ ) = 4. The twist has sign +1. The first 250
+terms of                                                           √
+                                               ∑ ( n ) an
+                                L(E ′ , 1)/2 =            e−2πn/(11 563)
+                                               n≥1
+                                                   11 n
+give more than 0.7 with a tail below 0.21. This identity is the Mellin integral split at the Fricke
+                                                             √
+fixed point. The bounds in both sign checks use |an | ≤ d(n) n ≤ 2n√and rational intervals for the
+elementary functions. The odd Gauss transform with Gauss sum i 11 now fixes the other sign
+and gives
+                                  √                   10 (
+                     L(E ′ , 1)     11L(E ′ , 1)   1∑      a
+                                                             )
+                                =                =             J − (a/11) = 4.
+                       ΩE ′           Ω−           2 a=1 11
+In particular (O1) holds without a rank-zero BSD assumption.
+
+3.2 Ranks and the nonzero residue
+For a direct check
+               √
+                    of the analytic rank, write f (q) = qB(q) in the Fourier variable. Put z0 =
+           −2π/  563 . The partial sums jn=2 (n − 1)an z0n−2 are all at most −1 for 2 ≤ j ≤ 40.
+                                         ∑
+77/100 > e
+Abel summation at q/z0 gives the same bound for the polynomial derivative at every 0 ≤ q ≤ z0 .
+The remaining terms of B ′ (q) have absolute sum at most
+
+                                         2 · 40 · 41 z039 /(1 − 42z0 /40) < 0.65.
+
+Consequently B is strictly decreasing on this interval. The completed L-function at 1 + t is
+                √         1+t         −1−t
+                                                                     ∫ ∞         √
+                    563         (2π)         Γ(1 + t)L(E, 1 + t) =         f (iu/ 563)(ut + u−t ) du.
+                                                                     1
+
+The integral at t = 0 vanishes. Its integrand changes sign exactly once from negative to positive
+since B(0) = 1 and B is strictly decreasing. Weighting by log2 u gives a strictly positive integral,
+proving analytic rank two.
+    For the first cyclotomic layer use the generator γ = [4] modulo 9 up to sign. The table and the
+vanishing at denominator 3 give precisely α−2 (γ − 1)2 for the projection of LE . Modulo 3 this has
+order exactly two in F3 [T ]/(T 3 ). Thus µ = 0 and λ = 2. Since DE differs from the series by a unit,
+minimality gives dE ≤ 2 (the determinant modulo 3 is divisible by T dE ). The two independent
+points force dE ≥ 2 by control. This proves the algebraic rank and the assertion on Sha[3∞ ], since
+the dual Selmer group at the base has two generators and rank two.
+
+Research draft · Subject to verification                                                                      21
+
+―― Page 22 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                              20 DECEMBER 2026
+
+
+
+    Finally πF Y7 = X 2 by the same table with generator σ = [3]. The correction at 7 acts only on
+the trivial character and so does nothing. The factor at 563 has augmentation 562/563 ≡ 2 mod 3.
+Thus θF,S = 2X 2 in I 2 /I 3 . One sees X 2 ̸= 0 by reduction to F3 [X]/X 3 . The coefficient on RF in
+the exact congruence is −(13/7)(562/563)AE ≡ 1 mod 3, proving the claimed value.
+
+Independent height calculation. Here is a second check of RF using the integral biextension
+description of the Mazur–Tate pairing. At every finite prime the component group is trivial. On
+the identity components the rigidified Poincaré bundle pulled back to the diagonal is O([O])⊗2
+or its inverse, according to the identification with the dual. Indeed for the symmetric rigidified
+line D = O([O]) this pullback is [2]∗ D ⊗ D−2 by the theorem of the cube. The rigidified identity
+extends integrally because the fibres of the smooth identity model are irreducible and the section
+at O fixes the possible vertical factor.
+    All three points R = 13P, 13Q, 13(P + Q) reduce to O at 7. Write x(R) = a/d(R)2 in lowest
+terms with d(R) > 0. The divisor section of D evaluated at R and divided by d(R) generates the
+integral fibre. At each finite prime the valuation of the section is the intersection multiplicity with
+O, namely the valuation of d(R) by the formal parameter t = −x/y. Hence the local unramified
+splittings contribute nothing. At 7 the tame splitting uses the rigidification on the special fibre, so
+the resulting units are t(R)/d(R) mod 7, up to a common exponent ±2 from the diagonal pullback
+and the reciprocity convention. This follows also by writing the divisor section as t times a local
+frame with rigidified value one at O.
+    The script finds 3, 2, 6 respectively before that exponent. Their logarithms in F×7 /{±1} relative
+to 3 are 1, 2, 0. Polarization gives zero off the diagonal and determinant 2 modulo 3. Neither the
+common exponent, multiplication of the points by 13, nor a change of basis over Z3 changes this
+determinant, since each contributes a unit square.
+    Choose further primes ℓ with ℓ ≡ 1 mod 3 and 3 ∤ #E(Fℓ ), omitting all previous primes and
+3, 563. There are infinitely many, by Chebotarev applied to the class of −I on E[3]. Adjoin the
+unique cubic subfields of Q(ζℓ ) for any k − 1 distinct such primes. Disjoint ramification gives the
+claimed group. Projection of the raw symbols to conductor 7 multiplies X 2 by units, by the tame
+Hecke relations. The corrections also have unit augmentation. Therefore the resulting class is
+nonzero at every such level. This completes the proof of Proposition 3.1.
+
+
+
+
+Research draft · Subject to verification                                                            22
+
+―― Page 23 of 48 ――
+
+ARITHMETIC GEOMETRY          /     LEADING COEFFICIENTS                                20 DECEMBER 2026
+
+
+
+4 A distribution law for the whole Selmer group
+Theorems 1 and 3 and Proposition 7 of B. Shaibat, Selmer groups at one auxiliary prime and
+growth in cyclic fields [Sh, December 17, 2026 preprint], give the distribution, growth and higher
+precision results for p ≥ 5 in greater generality, including the supersingular case. We give the
+calculation here under stronger local assumptions, including p = 3, to specify the normalization
+needed in Sections 6 and 7. We make no claim of priority for [Sh]’s results.
+    Here the local calculation involves all residual Selmer classes. This includes classes which do
+not come from rational points. We will then be able to distinguish different group structures
+having the same order.
+    In this section take any elliptic curve E/Q, an odd prime p and conductor N , with the following
+hypotheses.
+  (L1) The residual image on V = E[p] is GL2 (Fp ).
+  (L2) At p reduction is good ordinary and non-anomalous.
+  (L3) E(Qv )[p] = 0 at each v | N .
+In particular we do not assume µ = 0, finiteness of Sha, an orientation, or an equality of ranks.
+Fix n ≥ 1 and consider primes
+
+                                 Pn = {ℓ ∤ pN : ℓ ≡ 1 mod pn ,         p ∤ #E(Fℓ )}.
+
+These have positive density. For example, in the residual image choose −I and in the cyclotomic
+extension of level pn choose the identity. They agree on the intersection, since the abelianization
+of GL2 (Fp ) is given by the determinant also for p = 3. Write Fℓ,j for the unique field of degree pj
+in Q(ζℓ ) for 0 ≤ j ≤ n.
+     Let S = Selp (E/Q) denote the finite Selmer group for multiplication by p and put d = dimFp S.
+A marking of ℓ is a surjection χ : (Z/ℓ)× → Fp with additive target. We count all p − 1 markings
+equally. Via arithmetic reciprocity view χ as a Galois character. Twisting V by 1 − ϵχ over
+Fp [ϵ]/(ϵ2 ), with the ordinary local condition, defines a connecting map S → S ∗ by Poitou–Tate
+duality. Write Bχ for the resulting pairing.
+
+Theorem 4.1 (Residual distribution). For every n the matrices of Bχ in a fixed basis are uniformly
+distributed in Symd (Fp ) as marked primes of Pn vary. One can also fix a possible conjugacy class
+of the residual Frobenius. Hence the relative natural density of unmarked primes for which Bχ is
+nonsingular is
+                                                   ⌈d/2⌉
+                                                   ∏
+                                            Pd =           (1 − p1−2j ).
+                                                   j=1
+
+   The same proof gives the distribution modulo pa on the reductions of a Mordell–Weil basis, for
+a ≤ n. We include the higher precision in the argument.
+
+4.1 From cup products to a single Frobenius
+Fix 1 ≤ a ≤ n, put R = Z/pa , Va = E[pa ], and write the Weil pairing [ , ] : Va2 → R(1) = µpa
+additively. Take any s Selmer classes for Va whose reductions in H 1 (Q, V ) are independent. These
+may be all d classes of a basis at a = 1, or the Kummer classes of a Mordell–Weil basis at any a.
+Markings now have target R.
+
+Research draft · Subject to verification                                                            23
+
+―― Page 24 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                    20 DECEMBER 2026
+
+
+
+    Set S0 = {v : v | pN } ∪ {∞} and use inhomogeneous continuous cochains on GQ,S0 . Choose
+cocycles xi of the classes with restriction at p taking values in the ordinary line Va+ . This is
+possible since the quotient class vanishes by the Kummer condition, so we may subtract a global
+coboundary lifting the required local coboundary. At v | N write xi |v = duiv , possible uniquely by
+local acyclicity. Outside S0 the cocycles are unramified.
+    The two-cocycle xi ∪ xj , with cup taken using the Weil pairing, is locally zero in cohomology.
+At p it even vanishes as a cochain by isotropy. At the good places outside S0 use the cohomological
+dimension of the unramified quotient. Therefore we can choose bij with
+
+                                              dbij = xi ∪ xj .                                       (D1)
+
+Indeed H 2 (GQ,S0 , R(1)) injects into the sum of the local Brauer groups by Kummer theory on
+Z[1/N p], whose Picard group is zero, and Brauer reciprocity. Equivalently use Poitou–Tate and
+the absence of nontrivial everywhere locally trivial characters unramified outside S0 and trivial at
+S0 .
+     For each v | N , the cochain bij |v − uiv ∪ xj is a local cocycle. At p use just bij |p . We may and
+do make the valuation of each such Kummer class zero in R. To do this subtract from bij the
+global Kummer cocycle of a product of powers of the rational primes in S0 . These valuations can
+be fixed independently. Use the same corrections in transposed positions. Indeed we can take, for
+i < j,
+                                     bji (g) = bij (g) + [xi (g), xj (g)].
+The differential of the added function is xj ∪ xi − xi ∪ xj . At p the function vanishes and where
+xi = dui , xj = duj the two corrected cocycles differ by d[ui , uj ].
+    Now let ℓ ∈ Pn , σ an arithmetic Frobenius and A its action on Va . Then det A = 1 in R and
+A − 1 is invertible. Set
+
+                        uiℓ = (A − 1)−1 xi (σ),     Zij (σ) = bij (σ) − [uiℓ , xj (σ)].              (D2)
+
+Thus Zij is the value of the unramified local cocycle bij − uiℓ ∪ xj at Frobenius. The matrix is
+symmetric since d[ui , uj ](σ) = 0.
+Lemma 4.2 (Local evaluation). Up to the common sign for the connecting map, the pairing on
+xi , xj is                         (                        )
+                               invℓ χ ∪ (bij |ℓ − uiℓ ∪ xj ) .                        (D3)
+The map from R(1) to R taking the unramified Frobenius value to this invariant is an isomorphism
+for each marking. As markings vary it runs through all such isomorphisms.
+
+Proof. We give the cochain calculation so that (D3) applies even to classes without lifts to rational
+points. For this calculation enlarge S0 by ℓ and inflate the cochains chosen before enlargement. At
+p the map to the local quotient is the projection to Va− , so the kernel of the projection on cochains
+is the positive subcomplex. In the mapping fibre convention write a compactly supported cochain
+as a pair (c, (hv )v ) with differential (dc, (resv c − dhv )v ). The ordinary complex is the corresponding
+fibre with the local positive subcomplex included at p. At v | N ℓ the full local complex is acyclic,
+so a zero local condition may be used. The input is represented there by xi with homotopy uiv ,
+and at p by its positive restriction with zero homotopy.
+    Lift by constant coefficients to the infinitesimal twist. The linear part of the group differential
+on a cochain c is −χ ∪ c. The connecting cochain consequently has global component −χ ∪ xi and
+local homotopies χ ∪ uiv at v | N ℓ. Its positive component at p is the restriction of the global
+
+Research draft · Subject to verification                                                               24
+
+―― Page 25 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                             20 DECEMBER 2026
+
+
+
+one. Pair it with xj by the Weil pairing. In the cup product on the mapping fibre, the compactly
+supported representative has global component −χ ∪ xi ∪ xj and local components χ ∪ uiv ∪ xj at
+v | N ℓ, zero at p. Indeed the product uses the first homotopy against the second global restriction,
+plus the first local condition against the second homotopy. The latter term vanishes, and at p both
+positive components pair to zero. This is the cochain realization of the duality evaluation [N, §6].
+    Subtract the compactly supported coboundary of (χ ∪ bij , 0). The global component disappears
+by (D1). The trace is now a sum of local invariants, with one overall minus sign. At v | N p
+the character is unramified and the local Kummer class has zero valuation, so local reciprocity
+gives zero. Only (D3) remains. At ℓ the unramified classes of R(1) are precisely the unit classes
+by Kummer theory, and Frobenius evaluation identifies them with R(1). The restriction of χ to
+local units induces an isomorphism from the quotient by pa -th powers to R. This proves both
+assertions.
+
+4.2 Central translations
+The Frobenius in (D2) can be interpreted in a fixed finite Galois group. Choose a common finite
+quotient through which the actions on Va , µpn and all the cochains xi , bij factor. Continuity and
+finiteness suffice for this choice. Write U for the kernel on Va and µpn in this quotient.
+
+Lemma 4.3. The map U → Vas given by the xi is onto. The commutator subgroup of U acts by
+every symmetric translation on (D2).
+
+Proof. On U the xi are homomorphisms. Their joint image modulo p is a submodule of V s . If
+proper it is killed by a nonzero linear combination of the coordinates, by simplicity of V and
+EndGL2 (Fp ) V = Fp . That combination would be inflated from the joint image on Va , µpn . This
+group has a central element acting as −1 on V . Indeed lift −I modulo p, then raise to a sufficiently
+high p-power. Its square lies in the kernel of reduction on V , a p-group, so the resulting lift has
+order two. In the matrix coordinate it equals −I over R since its difference from I is invertible,
+and in the cyclotomic coordinate it is trivial. Sah’s lemma now gives vanishing of the inflating H 1 ,
+contrary to independence. Nakayama gives surjectivity at level a.
+   For u, v ∈ U , write Xi = xi (u) and Yi = xi (v). By (D1)
+
+                                     bij (uv) = bij (u) + bij (v) − [Xi , Yj ].
+
+Consequently bij (uvu−1 v −1 ) = −[Xi , Yj ] − [Xj , Yi ]. All xi vanish on the commutator. Choosing
+X, Y supported in single coordinates and using perfectness of the Weil pairing gives all elementary
+symmetric translations, since 2 is a unit. On products of commutators the bij add. Left multi-
+plication of σ by such a product keeps A and xi (σ) fixed, adding just the indicated matrix to
+(D2).
+
+Proof of Theorem 4.1. For each allowed action on Va , µpn , the elements of the finite group above
+it give each symmetric Z equally often by Lemma 4.3. Under conjugation by h, the values in (D2)
+transform by the action of h on R(1). Here is a direct check. The primitive of xi on the conjugate
+cyclic subgroup is hui − xi (h), where ui is the primitive on the original subgroup. Substitution
+in (D1)–(D2), using that σ acts trivially on R(1), gives Zij (hσh−1 ) = hZij (σ). Thus averaging
+over all isomorphisms R(1) ≃ R makes every matrix test a class function. By Lemma 4.2 this is
+exactly averaging over all markings. Chebotarev now gives uniform distribution in Syms (R). In
+particular a = 1, s = d proves the residual assertion. Without a marking, only tests invariant
+under multiplication by a common unit are being asserted.
+
+Research draft · Subject to verification                                                           25
+
+―― Page 26 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                  20 DECEMBER 2026
+
+
+
+   For a random symmetric matrix over Fp pivot on the first diagonal element when nonzero.
+When zero and the rest of its row is nonzero, use a two-dimensional pivot. In both cases the
+remaining Schur complement is uniform by translation of the untouched block. Hence P0 = 1,
+P1 = 1 − 1/p and Pd = (1 − p−1 )Pd−1 + p−1 (1 − p1−d )Pd−2 . Induction yields the product in the
+theorem.
+
+Corollary 4.4. For a ≤ n, the marked matrices of the connecting pairing on the Kummer images
+of a Mordell–Weil basis are uniform in Symr (Z/pa ). Under the local conditions of Section 2, the
+same is true for the projected Mazur–Tate matrices.
+
+Proof. The higher precision argument applies since the classes reduce to an independent set at p.
+Applying the connecting map to a free integral class and reducing modulo pa gives the connecting
+map for its reduction, by the cochain formula. The possible overall sign in Proposition 2.6 preserves
+uniformity.
+
+4.3 Exact growth at every layer
+For a number field L put XL = Selp∞ (E/L)∨ . Write
+                                            d−ρ
+                                            ⨁
+                             XQ ≃ Zρp ⊕            Z/pai ,    1 ≤ a1 ≤ · · · ≤ ad−ρ .
+                                             i=1
+
+Indeed the residual Selmer dimension is the minimal number of generators since E(Q)[p] = 0. The
+finite elementary divisors occur in pairs by Cassels–Tate duality modulo the divisible part.
+
+Theorem 4.5 (Exact cyclic growth). Assume (L1)–(L3). Among the primes of Pn the condition
+
+                                            dimFp Selp (E/Fℓ,1 ) = d
+
+has relative density Pd . At precisely these primes one has, simultaneously for 1 ≤ j ≤ n,
+
+                                                             d−ρ
+                                                             ⨁
+                                           XFℓ,j ≃ Zρp ⊕           Z/pai +j                        (D4)
+                                                             i=1
+
+
+as Zp -modules. The rank does not grow. In particular, if Sha(E/Q)[p∞ ] is finite, every displayed
+finite summand belongs to the dual of Sha(E/Fℓ,j )[p∞ ], and these are all its elementary divisors.
+An empty sum remains empty.
+                                                                                           n
+Proof. Use the finite ordinary complex over Zp [Gal(Fℓ,n /Q)] = Zp [[X]]/((1 + X)p − 1), where
+1 + X is a generator. It has a minimal square differential of size d, specializing to one and the same
+base matrix M0 with cokernel XQ . Here one can use the proof of Lemma 2.3 for the finite coefficient
+ring alone. We detail what is needed to avoid any appeal to a finiteness or main conjecture. The
+local terms at N ℓ vanish by (L3) and the definition of Pn . The ordinary condition and its dual at
+p equal the Kummer conditions by (L2). Poitou–Tate identifies H 2 with the dual of the discrete
+Selmer group at every finite level. Over the residual field the duality between H 1 and H 2 gives
+both dimension d, while H 0 = H 3 = 0. These statements and derived reduction give the asserted
+minimal model. Choose the bases at the closed fibre dual for this pairing. At every layer there is
+no p-torsion in E(Fℓ,j ) by the p-group invariants argument. Therefore the number of generators of
+XFℓ,j really is the dimension of the finite p-Selmer group.
+
+Research draft · Subject to verification                                                             26
+
+―― Page 27 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                            20 DECEMBER 2026
+
+
+
+    Lift the matrix arbitrarily to M (X) = M0 + XM1 + · · · over D = Zp [[X]], keeping its constant
+term. Modulo p, M0 = 0. The first derivative modulo p is exactly the connecting map in the
+definition of Bχ for the marking sending the chosen generator to 1. Indeed the dual-number
+quotient sends X to ϵ, and the linear coefficient of a lifted differential is the connecting map.
+Hence M1 is invertible precisely when Bχ is nonsingular. If singular, reduction of the first layer
+even modulo (p, X 2 ) gives a cokernel of Fp -dimension 2d − rankFp (M 1 ) > d.
+    Suppose M1 invertible. The module L = cokerD M (X) is free of rank d over Zp . In fact
+modulo p the matrix is X times an invertible matrix, so the reduction is injective as a map of free
+modules and has cokernel Fdp . Injectivity gives L[p] = 0. Finiteness over Zp follows by Weierstrass
+preparation applied to the determinant, which annihilates L and has residual order d. On L,
+multiplication by X is a matrix A ∈ p Matd (Zp ). For j ≥ 1,
+                                                             j
+                                                                             
+                                                             p     (   )
+                                      pj
+                                                             ∑     pj − 1 k−1 
+                            (1 + A)        − 1 = pj A 1 +               A /k .
+                                                             k=2
+                                                                   k−1
+
+The parenthesis is invertible since k − 1 − vp (k) ≥ 1 for k ≥ 2 and odd p. Specialization to level j
+now gives L/pj AL, whereas L/AL = XQ . The Smith form of A proves (D4). At each layer this
+has d generators, proving the equivalence and hence the density by Theorem 4.1. Even without
+finiteness, the group generator acts trivially on the torsion-free quotient L/(AL)sat of L/pj AL,
+where the saturation is inside L. Thus it acts trivially on the rational Mordell–Weil representation,
+by dualizing the Kummer inclusion and inverting p. Taking invariants gives equality of ranks.
+When the base p-primary group is finite, ρ = rank E(Q), so the Kummer exact sequence also gives
+the last assertions.
+
+
+
+
+Research draft · Subject to verification                                                         27
+
+―― Page 28 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                 20 DECEMBER 2026
+
+
+
+5 All elementary divisors over a product of two cyclic groups
+There is a qualitative change when two independent primes are used. Even if the p-primary
+Tate–Shafarevich group vanishes in every cyclic subfield, it can be large in the compositum. We
+determine its group structure, including the exponents at all depths. No main conjecture is needed
+for the algebraic calculation.
+    The order at the first level has an earlier explanation by Brauer relations. See A. Bartel,
+Elliptic curves with p-Selmer growth for all p, (2.5) and §4. For example, if the base and all cyclic
+subfields have trivial p-primary Sha and there is no rank growth, the order in a Cp2 extension here
+is pr(p−1) . Even its exponent follows from summing the subgroup norms, which gives p plus the
+full norm. The additional issue in (B2) is to recover individual exponents at arbitrary depths,
+including in the presence of base torsion.
+    Assume (L1)–(L3), and d ≥ 2. Choose two distinct primes ℓ1 , ℓ2 ∈ Pn and let K be the
+compositum of the two fields Fℓi ,n . Disjoint ramification gives Gal(K/Q) = (Z/pn )2 . For markings
+of the two primes let B1 , B2 be the matrices of Theorem 4.1 in the same Selmer basis. Impose the
+condition
+                            det(xB1 + yB2 ) ̸= 0      (x, y) ∈ F2p \ {(0, 0)}.                  (B1)
+It is independent of the markings. Equivalently every degree-p subfield has residual Selmer
+dimension d, by the linear connecting map and the cyclic argument of Section 4.
+Theorem 5.1 (Two cyclic directions). The condition (B1) holds for a positive relative density of
+ordered pairs of distinct primes from Pn , ordered in boxes. For every such pair and every subfield
+F of K of type Gal(F/Q) ≃ Cpa × Cpb , n ≥ a ≥ b ≥ 0, the rank of E stays unchanged and
+                                                   d−ρ
+                                                   ⨁
+                                      XF ≃ Zρp ⊕           Z/paj +a+b
+                                                   j=1
+                                                                                                   (B2)
+                                                b                             i
+                                                                a+b−2i+1 )dφ(p )
+                                                ⨁     (
+                                            ⊕             Z/p                      .
+                                                i=1
+Here C1 is trivial, φ is Euler’s totient, and the aj are the base exponents in Section 4. If
+Sha(E/Q)[p∞ ] is finite, so is Sha(E/F )[p∞ ], whose elementary divisors are precisely the finite
+ones in (B2). For d = 2 the density is (p − 1)2 (p2 − 1)/(2p4 ).
+
+Existence and density. Sample each prime up to an independent cutoff tending to infinity, and
+average independently over markings. The limiting law is the product of the two uniform
+distributions by Theorem 4.1. Removing the diagonal has no effect. For a nonzero u in Fpd ,
+the form (z, w) 7→ TrFpd /Fp (uzw) is nonsingular by separability. Taking two linearly independent
+parameters gives (B1) by linearity. This proves positive density, in fact exactly the proportion of
+ordered pairs of symmetric matrices satisfying (B1). The same construction works for any number
+of independent directions up to d.
+    For d = 2 the projective singular locus in the plane of symmetric
+                                                                 (p+1)
+                                                                         matrices is the nonsingular
+             2           2
+conic ac = b . Of the p + p + 1 lines, p + 1 are tangents and 2 are secants. Thus p(p − 1)/2
+disjoint lines are available, each giving (p2 − 1)(p2 − p) ordered bases. Divide by p6 .
+
+5.1 The two-variable calculation
+Here is a module calculation that retains the information lost by taking the product of special
+                             m
+values. Put ωm (Z) = (1 + Z)p − 1 for m ≥ 0. Suppose M (X, Y ) is a square matrix of size d over
+
+Research draft · Subject to verification                                                            28
+
+―― Page 29 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                    20 DECEMBER 2026
+
+
+
+Zp [[X, Y ]]. Its constant matrix is divisible by p and its two linear coefficients modulo p satisfy
+(B1). Write
+                        Ta,b = coker M (X, Y )/(ωa (X), ωb (Y )) coker M (X, Y ).
+We claim that
+                                           pTa,b ≃ Ta−1,b    (a > b),
+                                            2                                                         (B3)
+                                           p Tn,n ≃ Tn−1,n−1 (n > 0),
+as Zp -modules. The dimensions modulo p of Ta,b and pTn,n are respectively dpb for a ≥ b and
+dpn−1 . The higher coefficients of M need no restrictions.
+   Let D = Zp [[Y ]]. As a D-module, L = coker M is free of rank d. In fact its reduction
+modulo (p, Y ) is the cokernel of X times an invertible matrix and the reduced map is injective.
+Weierstrass preparation on det M gives finiteness, and the presentation by D-flat modules gives
+TorD
+   1 (L, Fp ) = 0, proving freeness. Use the images of the target basis as a D-basis. Multiplication
+by X is a matrix A(Y ) in (p, Y ) and
+                       A(Y ) = Y U (Y ) + pC,         U ∈ GLd (D),      C ∈ Matd (Zp ).
+Indeed modulo (p, Y 2 ) all higher powers of A vanish, and the column relations read U (0)B1 +B2 = 0.
+Hence U (0) has no eigenvalue in Fp . Put Fj = ωj (Y ) and Gj = ωj (A), so Ta,b = L/(Fb L + Ga L).
+                                                b          a
+Modulo p the two relations have images Y p L and Y p L after reduction. This proves the first
+dimension statement.
+    For any endomorphism Z divisible by p on a finite free Zp -module, ω1 (Z) = pZ times an
+invertible polynomial in Z with rational coefficients acting integrally, by binomial expansion and
+p > 2. If a > b, then Ga−1 acts by a multiple of p on L/Fb L, a finite free Zp -module. Consequently
+Ga there has image pGa−1 (L/Fb L). Cancelling p gives the first isomorphism in (B3).
+    For n > 0, put q = pn , e = pn−1 and take the matrix
+                                            H = (Gn − U (Y )q Fn )/p.
+It is integral. Moreover
+                                                 (                            )
+                                 H mod p = Y e U (Y )e − U (Y )q + Y V (Y )                           (B4)
+
+for a power series matrix V over Fp . To see this, among the terms of degrees 1,  . . . , q − 1 of ωn
+exactly the degrees ie, 1 ≤ i ≤ p − 1, have coefficient of valuation one, and qe /p ≡ 1 mod p.
+                                                                                ( )
+
+This follows from qj = (q/j) q−1
+                   ( )         ( )
+                                j−1 and the binomial expansion modulo p. In the top degree the
+discrepancy A − (Y U ) divided by p is, modulo p, a sum of terms each divisible by Y q−1 , since
+               q         q
+
+only one factor pC can occur. We do not commute C and U . Since q − 1 > e, (B4) follows. Its
+parenthesis is invertible. Indeed a nonzero eigenvalue λ satisfying λe = λq would be in Fp .
+    Since L/Fn L is free over Zp and Fn is scalar, we have
+                                            pTn,n ≃ L/(Fn L + HL).
+Its dimension modulo p is de by (B4). In particular L/HL itself is finite free of rank de over Zp
+by the same preparation and injectivity argument. On this module Fn−1 acts by a multiple of p,
+since Fn−1 reduces to Y e . Applying the binomial observation again gives
+                                           p2 Tn,n ≃ L/(Fn−1 L + HL).
+On L/Fn−1 L we have pH = Gn and Gn−1 acts by a multiple of p. This quotient is also Zp -free.
+Thus the image of H is exactly that of Gn−1 , proving (B3).
+
+Research draft · Subject to verification                                                               29
+
+―― Page 30 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                              20 DECEMBER 2026
+
+
+
+Proof of the group formula. Use the finite presentation over Zp [Gal(K/Q)] as in the proof of
+Theorem 4.5, now with two deformation variables. Both additional local complexes are acyclic.
+The differential has the specified size and reduces to zero at the closed point. The linear coefficients
+modulo p are the two connecting maps in paired bases. Reduction to any subextension is derived
+base change. For an arbitrary subfield we can first change the two generators of Gal(K/Q) by
+elementary divisors so that projection to F takes precisely the form of the two relations in Ta,b .
+This change is invertible modulo p and preserves (B1). Lift the differential for the full compositum
+in these new coordinates to the power series ring before imposing the two relations. This keeps
+both linear coefficients even if b = 0.
+    The free rank stays ρ throughout by (B3). The rational action on the free quotient is trivial,
+since the coinvariants are XQ by the presentation and have the same free rank. As in Theorem 4.5
+this proves rank stability and the finiteness assertion. To read the torsion, replacing a module
+by p times itself decreases each positive exponent by one, dropping the zeros. Its free rank stays
+fixed. At a square step n − 1, n − 1 to n, n, the old positive exponents increase by two, there are
+no new summands of exponent two since pTn,n and p2 Tn,n have equal dimension modulo p, and
+d(pn − pn−1 ) new summands of exponent one appear. At each remaining step from b, b to a, b
+every positive exponent increases by one, with no new summands. This is exactly (B2).
+
+
+
+
+Research draft · Subject to verification                                                            30
+
+―― Page 31 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                     20 DECEMBER 2026
+
+
+
+6 Recovering the elementary divisors from one prime conductor
+The algebraic polygon, including the proportion attaining every vertex, is [Sh, Theorem 5] for
+p ≥ 5. The additional step here is the identification with the coefficients of actual modular symbols
+via Lemma 2.5. We also include 3.
+    Retain (L1)–(L3), and assume the analytic hypotheses of the comparison over R in Section
+2: E is semistable, the image contains SL2 (Zp ), p divides no geometric component order, and
+µ(LE ) = 0. The conductor has a multiplicative prime. We require neither a sign condition nor
+any finiteness of Sha. We use (H2), (H4), (H5) and Lemma 2.5 only. Their proofs do not use the
+leading-term comparison, [BMC] or the orientation.
+    For ℓ ∈ Pn project Yℓ to Zp [Gal(Fℓ,n /Q)], choose a generator 1 + X and take the unique
+polynomial representative
+                                                               n −1
+                                                              p∑
+                                                Yℓ,n (X) =            cj X j .
+                                                               j=0
+
+It is obtained from real modular symbols of denominator ℓ. For a different recovery theorem via
+derivatives at products of auxiliary primes see C.-H. Kim with an appendix by R. Pollack. Write
+Ai = a1 + · · · + ai , with A0 = 0, and put b = d − ρ. The relevant lower convex boundary has
+vertices among
+                                     (j, Ad−j ),   ρ ≤ j ≤ d.                              (P1)
+Its left endpoint gives ρ and its successive slopes, read from right to left and negated, give all the
+ai with multiplicities. The statement below explains in what sense a single polynomial gives this
+boundary. There is no assertion that an arbitrary single prime certifies its own genericity.
+
+Theorem 6.1 (Prime-conductor polygon). Assume d > 0. Fix an integer h > Ab and take
+n ≥ h + ⌊logp d⌋. Plot the points (j, vp (cj )) for 0 ≤ j ≤ d, discarding valuations ≥ h. Then no
+point lies to the left of or below (P1). The probability that the lower convex boundary, including
+both endpoints, is exactly (P1) is the following relative natural density in Pn :
+                                                      ∏
+                                                 Pρ         P#{i:ai =a} .                              (P2)
+                                                      a≥1
+
+In particular it is positive and independent of h, n. The lower envelope over all primes recovers
+(P1). For d = 0 the constant term is a unit.
+
+Proof. Write M (X) for the lift in the proof of Theorem 4.5. Its reduction to the actual group ring
+agrees, after compatible basis choices, with the specialization at T = 0 of the matrix in Lemma
+2.3. Since the cyclotomic Euler factor in (H4) is a unit, Lemma 2.5 shows that Yℓ,n is a unit times
+                                                                                         n
+det M (X) in the group ring. Lift the unit to a power series unit. The relation (1 + X)p − 1 does
+not affect any coefficient through degree d modulo ph . In fact
+                                      (    )
+                                      pn
+                                 vp            ≥ n − vp (j) ≥ h             (1 ≤ j ≤ d).
+                                       j
+
+    Make (one integral congruence change of basis at the base so that the alternating HE (0) has
+blocks pa −10 1 in increasing order of a, followed by a zero block of size ρ. This uses the elementary
+                )
+              0
+divisor theorem for alternating matrices over Zp . Each finite exponent is therefore listed twice per
+block. The bases modulo p remain dual. Write M (X) = M0 + XL(X). In degree j at least d − j
+
+
+Research draft · Subject to verification                                                                31
+
+―― Page 32 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                             20 DECEMBER 2026
+
+
+
+columns of each determinant term come from M0 . Fewer than ρ moving columns cannot give a
+nonzero term. Otherwise the valuation is at least Ad−j by the minors of M0 . Multiplication by a
+unit cannot lower this bound and does not change attainment at the vertices, since the bounds
+strictly decrease through the indicated range.
+    At a vertex j the d − j least costly constant columns form an entire union of blocks and are
+forced for equality. Choosing more constant columns costs an extra factor of p or gives zero. The
+leading residue after division by pAd−j is therefore a unit times the determinant of the last j rows
+and columns of L(0) modulo p. This reasoning also covers j = d, and the empty determinant for
+ρ = 0. Theorem 4.1 gives a uniform symmetric matrix for the linear coefficient modulo p. The
+event to be counted is simultaneous nonsingularity of its nested trailing submatrices at the vertices.
+Starting with the block of size ρ, condition on nonsingularity and take a Schur complement each
+time a block is added. Given the previous matrix and the rectangular cross block, the next Schur
+complement is uniform since it translates a fresh uniform symmetric block. This proves (P2). The
+tests are invariant under a common nonzero scalar, so markings do not affect the count. When
+d = 0 the minimal presentation is empty and its determinant is one.
+
+   The dimensions can also be specified without prior bounds. At degrees j < pn , the first nonzero
+coefficient modulo p is never earlier than d and reaches d on a fraction Pd of Pn for pn > d. For
+j ≤ d consider the least valuation, capped at h, among primes in Ph+⌊logp d⌋ , and let h increase.
+Discard the values reaching the cap, and take the lower convex hull at each precision. For every
+h > Ab the result is exactly (P1). This is a characterization by an envelope. An individual sample
+may miss some vertices.
+
+6.1 A relative leading-coefficient formula in every layer
+For a totally real field L put
+                                                              ∏
+                                     Reg(E/L) # Sha(E/L) w finite cw (E/L)
+                             AL =                                          .
+                                                  #E(L)2tors
+
+Use the absolute Néron–Tate pairing scaled by [L : Q] over L. The field discriminant factor is kept
+separate. A star denotes the first nonzero Taylor coefficient, including the factorial.
+
+Theorem 6.2 (Relative p-part). Keep the hypotheses of this section. For every prime in the
+nonsingular event of Theorem 4.5 and every L = Fℓ,j , 1 ≤ j ≤ n, all nontrivial twists belonging to
+L are nonzero at the centre. The analytic ratio
+
+                                                L∗ (E/L, 1)
+                                                              √
+                                            an                 |∆L |
+                                           DL  = ∗
+                                                 L (E/Q, 1) Ω[L:Q]−1
+                                                              E
+
+                         an ) = jd. Assuming finiteness of the two Sha groups, A /A is rational
+is rational and has vp (DL                                                      L  Q
+and
+                                           an
+                                      vp (DL  ) = vp (AL /AQ ).                            (P3)
+No leading coefficient assumption on the base curve is used. If the rank conjecture holds at the
+base it holds at every such layer.
+
+Proof. At a nontrivial character of order pt take π = ζpt − 1 for its value on the generator minus
+one. Since p is odd, p ∈ (π 2 ). In the proof of Theorem 4.5, M0 is divisible by p and M1 is
+invertible. Hence M (π)/π is an invertible matrix over Zp [ζpt ]. The unit comparison for Yℓ,n shows
+
+Research draft · Subject to verification                                                          32
+
+―― Page 33 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                            20 DECEMBER 2026
+
+
+
+that its value has π-valuation exactly d. This is τℓ (χ)L(E, χ−1 , 1)/ΩE by primitive interpolation.
+The product over characters of exact order pt has p-valuation d, as there are φ(pt ) of them and
+vp (π) = 1/φ(pt ).
+    Every nontrivial character has conductor ℓ and is even. Pairing inverses gives τℓ (χ)τ   −1
+                                                                                       √ ℓ (χ ) = ℓ.
+By the conductor-discriminant formula the product of all the Gauss sums equals |∆L |. Artin
+                                    an with the product of the nontrivial evaluations of the rational
+factorization therefore identifies DL
+group-ring element. This proves rationality, the valuation and equality of analytic orders at the
+two fields.
+    By (D4) the ranks are equal and the p-valuation of the quotient of Sha orders is j(d − r)
+under finiteness. The base lattice has index prime to p modulo torsion. Indeed the presence of
+a new p-division of a base point would contradict injectivity of restriction on H 1 (Q, E[p]), since
+E(L)[p] = 0. The regulator ratio therefore has valuation jr. At bad primes the extension is
+unramified and the geometric component orders are p-units. At the ramified prime reduction is
+good. The torsion terms are p-units. The base minimal differential remains minimal throughout,
+                                      [L:Q]
+so its total archimedean factor is ΩE . This proves (P3).
+
+     For a single nontrivial character of the first layer the π-valuation is always at least d, with
+equality exactly on the nonsingular event. This follows by reducing M (π)/π modulo π. The same
+event works for every character in the whole tower. In rank two with Sha(E/Q)[p] = 0 the density
+is 1 − 1/p. In particular the example at 563 gives relative density 2/3 at each depth, among primes
+in Pn . All assertions about relative valuations cancel the unknown leading coefficient at the base.
+They leave its absolute normalization open.
+
+
+
+
+Research draft · Subject to verification                                                         33
+
+―― Page 34 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                            20 DECEMBER 2026
+
+
+
+7 A signed statistic and a test of the remaining unit
+For comparison, D. Angdinata studies residues of central twists in analytic rank zero. M. Jaswal
+studies a common scalar and its square class for congruent number curves of rank two, using
+a tame pairing in a CM setting. Here we use the determinant of a full symmetric form on the
+residual Selmer group for a non-CM curve.
+    Keep the assumptions of Section 6 and impose the orientation (A4). Suppose d = 2k > 0,
+allowing arbitrary Sha and arbitrary Mordell–Weil rank compatible with these hypotheses. Let ψ
+be any character of exact order p and conductor ℓ ∈ P1 . Fix a primitive p-th root of unity ζ, and
+put π = ζ − 1. Consider the residue
+
+                                                ψ(Yℓ )
+                                       zℓ =               mod π   ∈ Fp .
+                                              (aℓ − 2)π d
+
+The denominator factor aℓ − 2 is a unit, and integrality follows from the last paragraph of Section
+6. Changing either choice scales zℓ by a d-th power. Its quadratic character is therefore intrinsic.
+
+Theorem 7.1 (Signed density). With η the quadratic character of F×
+                                                                 p , the relative densities within
+P1 are                                                     (                      )
+                                                       P2k       η((−1)k C(E))
+         Pr(zℓ = 0) = 1 − P2k ,     Pr(η(zℓ ) = ±1) =        1±                     .         (S1)
+                                                        2               pk
+
+Proof. Choose a generator σ of the quotient of order p with ψ(σ) = ζ. In the paired bases of
+Lemma 2.3 the minimal matrix at T = 0 has constant coefficient divisible by p and linear coefficient
+modulo p equal to Bχ for the marking χ(σ) = 1, up to the overall duality sign. Since p ∈ (π 2 ),
+division of the specialized matrix by π and reduction gives that very matrix up to sign. The sign
+disappears in even dimension. The quotient W modulo the maximal ideal equals (aℓ − 2)UE (0) by
+(H5), and the factor in (H4) reduces to (1 − α−1 )2 . Thus
+
+                                           zℓ ∈ C(E) det(Bχ ) F×2
+                                                               p
+
+by (A4), since a paired change of basis contributes a square. No step here uses [BMC]. By
+Theorem 4.1 it remains to compute the determinant character of a uniform symmetric matrix. The
+determinant character is unchanged by scaling the matrix, so we may average over the markings.
+    For completeness write Dj for the mean quadratic character of the determinant of a uniform
+symmetric j-by-j matrix, with character extended by zero at zero and D0 = 1. A nonzero first
+diagonal entry contributes mean zero by the one-dimensional pivot. A zero first diagonal and
+nonzero remaining row contribute p−1 (1 − p1−j )η(−1)Dj−2 by the two-dimensional pivot, whose
+determinant is a negative square. Thus D2k = η((−1)k )P2k /pk . Multiplying by η(C(E)) gives
+(S1).
+
+    For the curve of Section 3, p = 3, C(E) = 1 and k = 1. Among the eligible primes the relative
+densities of zℓ = 0, 1, 2 are respectively 1/3, 2/9, 4/9. In this example d = r = 2 and the auxiliary
+twist was checked independently, so the proof can use the residual argument without any of the
+recent BSD hypotheses. In particular the same residual statement is obtained if Sha(E/Q) is only
+known to have trivial 3-primary subgroup.
+
+
+
+
+Research draft · Subject to verification                                                          34
+
+―― Page 35 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                            20 DECEMBER 2026
+
+
+
+7.1 Detecting the full multiplier at finite precision
+Assume again the hypotheses of Theorem 2.1. For a cyclic group of order pn with generator
+1 + X, the element X r generates I r /I r+1 of order exactly pn for r ≥ 1. Indeed the first term of
+           n
+(1 + X)p − 1 is pn X, so each relation starting in degree r has leading coefficient divisible by pn ,
+and pn X r vanishes in this quotient. Take h = vp (hE ). For each a ≥ 1 set n = a + h. By Corollary
+4.4, on a proportion Pr of Pn the matrix of the projected Mazur–Tate pairing on the rational
+lattice is invertible modulo p. In this event the right side of (H1) without sE,p has additive order
+pa in I r /I r+1 . Consequently its comparison with the left side determines sE,p modulo pa uniquely.
+In particular the unscaled equality for one such prime at each unbounded precision is equivalent
+to sE,p = 1. This identifies a limitation of the square-class argument. For a > 1, even at p = 3,
+being a square unit does not force congruence to one modulo pa .
+
+
+
+
+Research draft · Subject to verification                                                         35
+
+―― Page 36 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                  20 DECEMBER 2026
+
+
+
+8 The relative complex leading term
+The restriction to the nonsingular event and to one ramified prime in (P3) can be removed. This
+uses the integral comparison of determinants but does not require the orientation. It determines
+valuations of relative leading coefficients even if the base curve has arbitrarily high rank.
+    Keep the base hypotheses of Section 6, including µ = 0. Let F satisfy the conductor and local
+conditions of Section 2 with G = Gal(F/Q), without any sign, rank or finiteness assumption. Set
+ρF = rankZp XF and h0F = #(XF )tors , and use the definition of DFan preceding (P3). Write ρ = ρQ .
+Theorem 8.1 (Relative formula without a rank jump). The following are equivalent.
+   1. ρF = ρ.
+   2. L(E, χ, 1) ̸= 0 for every nontrivial character of G.
+   3. The analytic order over F equals the analytic order over Q.
+In this case the Mordell–Weil rank stays unchanged, DFan ∈ Q× and
+
+                                       vp (DFan ) = ρ vp (|G|) + vp (h0F /h0Q ).                    (R1)
+
+When the base p-primary Sha is finite it stays finite, and (R1) is precisely the relative p-part of
+the complex BSD formula. In particular, assuming the rank equality over Q, the two leading terms
+compared here are the coefficients at the common Mordell–Weil rank. Under finiteness of both
+p-primary groups, the analytic order goes up if and only if the Mordell–Weil rank goes up. The
+sizes of positive jumps are not determined.
+
+Proof. Take the finite differential MF = M |T =0 of Lemma 2.3 in its original group ring. It presents
+XF , with augmentation M0 presenting XQ , by the local vanishing and duality argument of Theorem
+4.5. By (H4) and Lemma 2.5 its determinant is a unit times πF Ym . At a nontrivial character χ of
+primitive conductor fχ the latter equals
+
+                                     L(E, χ−1 , 1) ∏
+                           τfχ (χ)                      (aℓ − χprim (ℓ) − χ−1
+                                                                           prim (ℓ)).
+                                        ΩE        ℓ|m/f  χ
+
+
+All factors in the product are units at p. Decomposing over Qp proves the first equivalence and
+triviality of the rational Galois action on the dual Selmer group in that case. This also proves
+rank stability. Artin factorization and holomorphy give the other equivalence. Pairing inverse
+characters and applying the conductor-discriminant formula as in (P3) identifies the product of
+the primitive evaluations with DFan . This number is rational since each orbit product is rational by
+modular symbols.
+    Let I be the augmentation ideal. With the equivalent conditions in force, MF is injective on
+ ⊕d
+I . The additive order of its cokernel B there has valuation vp (DFan ), by taking the determinant
+on the nontrivial rational summands. The augmentation sequence gives
+
+                         0 −→ ker MF −→ ker M0 −→ B −→ XF −→ XQ −→ 0.
+
+The image of the first map is exactly |G| ker M0 . Indeed the rational kernel is invariant, so its
+integral vectors are multiples of the norm element in each coordinate, and MF acts on those
+vectors by M0 . The final surjection is an isomorphism on the free quotients, so its kernel has order
+h0F /h0Q . This proves (R1).
+
+Research draft · Subject to verification                                                             36
+
+―― Page 37 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                        20 DECEMBER 2026
+
+
+
+    If Sha(E/Q)[p∞ ] is finite, then ρ = r, and the Kummer sequence gives finiteness over F and
+identifies the two h0 with the orders of these p-primary groups. The regulator ratio has valuation
+rvp (|G|) by the restriction argument of (P3), with the same checks on periods, torsion and local
+factors. This proves the last statements.
+
+8.1 The minimum and its equality case
+Let c(G) count nontrivial cyclic subgroups of the character group of G. With zero allowed to have
+infinite valuation, write DF′ for the product of the primitive nontrivial evaluations in the preceding
+proof, even when there is a rank jump. Then
+                                                vp (DF′ ) ≥ d c(G).                                       (R2)
+Indeed a character of order pt evaluates the entries of the minimal matrix into (ζpt − 1). The φ(pt )
+generators of its cyclic group each contribute at least d/φ(pt ). Equality in (R2) holds exactly
+when every nonzero additive character χ : G → Fp gives a nonsingular Bχ . To see this, write the
+                                   h(g)
+multiplicative character as g 7→ ζpt . Dividing the matrix by ζpt − 1 and reducing gives Bh mod p
+since p ∈ (ζpt − 1)2 . Conversely all the additive characters occur already for t = 1.
+    For d > 0, equality requires dimFp G/pG ≤ d. In fact evaluating the linear family of matrices
+on a fixed nonzero vector embeds the parameter space into Fdp . For every abelian p-group with at
+most d generators, equality occurs for a positive proportion of ordered tuples of primes specifying
+independent cyclic factors, by the trace forms in the proof of Theorem 5.1. When the base
+p-primary group is finite this gives the sharp bound, in the case of no Selmer corank increase,
+                   vp # Sha(E/F )[p∞ ] ≥ vp # Sha(E/Q)[p∞ ] + d c(G) − r logp |G|.                        (R3)
+This order bound also follows algebraically from the restricted determinant argument without the
+Iwasawa main conjecture. In two directions (B2) determines the group itself.
+   For G = Cpa × Cpb with a ≥ b, counting characters of each exact order gives
+
+                                                       pb − 1
+                                      c(G) = (p + 1)          + (a − b)pb .
+                                                       p−1
+Thus for all fields of Theorem 5.1, with the analytic assumptions of this section, the normalized
+relative leading coefficient has valuation d times this expression. This is also the sum of the
+increments of the exponents in (B2) plus ρ(a + b).
+
+8.2 Four cubic subfields and their compositum
+For the curve of Section 3, let F be the compositum of the cyclic cubic fields of conductors 7 and
+37. In the basis P, Q of the 3-adic lattice, the tame matrices, up to nonzero scalars, are
+                                            (      )                  (       )
+                                            1 0                       0 2
+                                     B7 =       ,          B37 =          .
+                                            0 2                       2 0
+
+For the second calculation #E(F37 ) = 44. The three units for the 44-fold multiples in the procedure
+of Section 3 are 11, 27, 25. Their exponents modulo cubes relative to 2 are 0, 0, 1. Proposition 2.6
+and polarization give the stated matrices. The determinant of the pencil is 2x2 − y 2 , nonzero off
+the origin in F23 . Consequently (B2) gives
+
+               Sha(E/L)[3∞ ] = 0 for each cubic L ⊂ F,                    Sha(E/F )[3∞ ] ≃ (Z/3)4 .
+
+Research draft · Subject to verification                                                                   37
+
+―― Page 38 of 48 ――
+
+ARITHMETIC GEOMETRY              /       LEADING COEFFICIENTS                                         20 DECEMBER 2026
+
+
+
+All the ranks are two. Independently, here are the primitive modular-symbol calculations. A
+direction (i, j) is the character with exponents i, j in the indicated two markings. The three entries
+are the coefficients of twice the projection of Yf in the group basis, for the primitive conductor f .
+The norm in the last column is for the undoubled evaluation.
+
+                                           (i, j)     f      2Yf projected Norm
+                                           (1, 0) 7            (2, −4, 2)     9
+                                           (0, 1) 37           (−8, 4, 4)     36
+                                           (1, 1) 259         (−2, 4, −2)     9
+                                           (1, 2) 259         (−2, 4, −2)     9
+
+The table is checked in check3/verify563.py. All eight twists are nonzero, so the analytic ranks
+also stay two. The product DFan = 26244 = 4 · 38 has exactly the predicted 3-part. Four powers of
+3 come from the regulator ratio and four from the new Tate–Shafarevich group. This calculation
+does not verify the remaining factor at 2 or the absolute leading term of E/Q.
+
+8.3 Two tests at higher depth
+For each row take the subfields of degree 3n at the two specified prime conductors and form their
+compositum F . Both pencils satisfy (B1). The table gives the resulting 3-primary Sha over F and
+the valuation computed by taking the product of the primitive modular-symbol evaluations. In
+each case the 3-primary group is trivial in every cyclic subfield, and both ranks stay two.
+
+                  n         (ℓ1 , ℓ2 )      [F : Q]              Sha(E/F )[3∞ ]             v3 (DFan )
+                  2   (19, 73)                81               (Z/27)4 ⊕ (Z/3)12               32
+                  3 (541, 1297)              729          (Z/243)4 ⊕ (Z/27)12 ⊕ (Z/3)36        104
+
+Here is how to reproduce the two independent computations.
+
+Heights. For each prime use the marking sending 2 to 1 modulo 3. Represent a symmetric
+matrix by its entries (a, b, c) on the upper triangle in row order, omitting a common nonzero scalar.
+The script check3/heights.py gives
+
+                        ℓ        m = #E(Fℓ ) squared units for P, Q, P + Q (a, b, c)
+                       19                      23                  (6, 4, 5)              (1, 0, 1)
+                       73                      68                 (8, 36, 65)             (0, 1, 1)
+                      541                     529               (222, 211, 418)           (2, 1, 1)
+                      1297                   1300               (987, 691, 368)           (1, 0, 2)
+
+The four projective determinants in directions (1, 0), (1, 1), (1, 2), (0, 1) are (1, 1, 2, 2) for the first
+pair and (1, 2, 1, 2) for the second.
+    For the computation let S be one of the three integral points and use the usual division
+polynomials ψm . Then d(mS) = |ψm (S)|. Indeed the quotient of the pullback of the divisor section
+by its m2 -th power is ±ψm by the divisor and the leading coefficient in the normalized parameter
+at O. The cubical isomorphism is integral as in Proposition 2.6. Since S avoids O at every finite
+place, the valuation of the quotient is the intersection multiplicity of mS with O. In particular
+
+
+Research draft · Subject to verification                                                                           38
+
+―― Page 39 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                 20 DECEMBER 2026
+
+
+
+this argument works at 563, where the model has trivial component group. Now
+                                                               )2
+                       ψm−1 (S)ψm+1 (S)                t(mS)                   −1
+                                                   (
+        x(mS) = x(S) −                  ,                           ≡                      (mod ℓ)
+                           ψm (S)2                     d(mS)            ψm−1 (S)ψm+1 (S)
+
+because xt2 has value one at O. This permits a calculation entirely modulo ℓ. Taking exponents
+modulo cubes and dividing by two recovers the units in additive notation.
+
+Analytic products. The script check3/towers.py computes the symbols at the two prime
+denominators and their product. For each order q = 3j the Galois orbits of characters are
+represented by (1, v) for 0 ≤ v < q and (u, 1) for 0 ≤ u < q divisible by 3. Each orbit uses its
+own primitive conductor. For the cyclotomic norm take the determinant of multiplication modulo
+X 2q/3 + X q/3 + 1 by exact integer elimination. Each norm has 3-valuation two. At depth three
+this checks 4 + 12 + 36 = 52 orbits. Thus the 104 powers of 3 split into 12 from the regulator and
+92 from Sha by (B2). The norms independently check the total valuation. They alone cannot
+distinguish the elementary divisors.
+
+
+
+
+Research draft · Subject to verification                                                             39
+
+―― Page 40 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                           20 DECEMBER 2026
+
+
+
+9 A distribution of complex twist values indexed by the analytic rank
+This section states precisely how a rank theorem over Q enters the results. It also gives a finite
+counting formula for the density of (B1).
+    Fix a semistable E/Q and an odd prime p as in Section 6. Fix n ≥ 1 and choose an ordered
+pair of distinct primes of Pn as in Theorem 5.1. The compositum has p + 1 degree-p subfields L.
+For each L let ψ be a character defining it, of primitive conductor f . Put
+                                           (             (                            ))
+                           V (L) = vp NormQ(ζp )/Q τf (ψ)L(E, ψ −1 , 1)/ΩE
+
+with V (L) = +∞ at zero. This statistic is independent of the generator. It is defined entirely by
+complex central values. Let d = dimFp Selp (E/Q) as before and set J = #{L : V (L) > d}. No
+orientation or finiteness statement is needed for the finite-p law.
+
+Theorem 9.1 (Exceptional directions). Every V (L) is either d or at least d + 2, including infinite
+valuation in the latter case. Define two power series by
+                               1 ∏          1                             1 ∏           1
+                  Wq (t) =                           ,       Uq (t) =                            .
+                             1 − qt i≥0 1 − q −2i t2                    1 − t i≥0 1 − q −2i−1 t2
+
+The coefficients are real, with the infinite products interpreted coefficientwise. For 0 ≤ j ≤ p the
+relative density is
+                                                         ( )        (                        )
+                                 p+1         Pd     p       Wp (t)
+                   Pr(J = j) =             d
+                                                      [td ]         (Up (t) − 1)j .                          (L4)
+                               p + 1 − j [t ]Wp (t) j       Up (t)p
+
+The remaining mass is at p + 1. The law is independent of n. Its total variation distance from
+the law of the number of fixed points of a uniform random permutation on d letters is at most
+1/(p − 1) + e2 /p, uniformly in d.
+
+Proof. Apply (R2) to each degree-p field. If the norm is nonzero, (R1) and Cassels–Tate duality
+modulo divisible subgroups give V (L) ≡ ρ ≡ d mod 2, since the finite torsion subgroups of the
+dual Selmer groups have square order. By the equality criterion in (R2), J counts the singular
+projective directions in a pair of independent uniform symmetric d-by-d matrices over Fp . This is
+a statement about the limiting box densities, using Theorem 4.1 and invariance under changes of
+markings. We give the count to include repeated factors of the determinant polynomial.
+    For the related counts with fixed form see Brouwer–Gow–Sheekey, Counting symmetric nilpotent
+matrices, and for finer classification see Tóth–Zábrádi, Symmetric transformations of inner product
+spaces.
+    First work over any odd finite field Fq and insist that the first matrix A be nonsingular. A
+second symmetric matrix B amounts to an endomorphism T = A−1 B self-adjoint for the symmetric
+form A. Count all such pairs in dimension m with weight 1/|GLm (Fq )| for each pair. Their total
+weight is
+                                     ∏⌈m/2⌉
+                           q m(m+1) i=1 (1 − q 1−2i )          qm
+                                                      = ∏⌊m/2⌋              .
+                                    |GLm (Fq )|                (1 − q −2i )
+                                                                   i=1
+The generating function is Wq by summing even and odd terms separately. For instance the series
+for the products of reciprocal factors follows by comparing coefficients in (1 − z)F (z) = F (q −2 z)
+with constant term one.
+
+Research draft · Subject to verification                                                                      40
+
+―― Page 41 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                            20 DECEMBER 2026
+
+
+
+    Let Uq0 denote the generating function for the same weighted count with T nilpotent. Then
+                                                      ∏
+                                           Wq (t) =       Uq0deg f (tdeg f ),
+                                                      f
+
+over monic irreducibles f of Fq [X]. Indeed primary summands are orthogonal by the polynomial
+idempotents in T . On an f -primary summand the semisimple part of T generates the field Fqdeg f
+with the specified element X mod f . Both this part and the nilpotent part are polynomials in T
+over the ground field by separability. The form is balanced over that field. Equivalently it is the
+trace of a unique symmetric form over the extension, by perfectness of the trace pairing applied to
+a 7→ A(ax, y). Nondegeneracy and self-adjointness of the nilpotent part are preserved. Isometries
+commuting with T are exactly the extension-linear isometries commuting with its nilpotent part.
+Since the weight of an isomorphism class is the reciprocal order of its automorphism group, the
+product follows. This argument introduces no extra factor for the choice of a root of f .
+    The series Uq in the theorem solve this product identity by f (1 − z deg f )−1 = (1 − qz)−1 .
+                                                                     ∏
+
+They are its unique solution for all odd prime powers simultaneously with constant term one.
+Induct on degree m > 0. Only the q linear factors involve the unknown coefficient in degree m,
+and its total multiplier is q. Thus Uq0 = Uq .
+    Given A nonsingular, the singular directions correspond to distinct eigenvalues in Fq . For
+exactly j of them choose the j linear factors and replace each by Uq − 1, omitting all other linear
+factors. This gives the coefficient in (L4) divided by the total weight, with the binomial factor.
+To remove the conditioning, given j singular directions a particular direction is nonsingular with
+probability (q + 1 − j)/(q + 1) by the action of GL2 (Fq ) on the pair. Its unconditional probability
+is Pd at q = p. This proves (L4).
+    Each fixed monic characteristic polynomial of degree d has weight at least one, since every
+coefficient of Uqe is at least one. Thus the conditional characteristic polynomial law contains the
+uniform monic polynomial law with weight at least q d /[td ]Wq (t) ≥ 1 − 1/(q 2 − 1). Removing the
+conditioning costs at most 1 − Pd ≤ q/(q 2 − 1) in total variation.
+    If Z counts the distinct roots of a uniform monic polynomial, E Zj = qj q −j for 0 ≤ j ≤ d,
+                                                                         ( )    ( )
+
+by imposing j distinct roots. For the number of (fixed   points of a uniform permutation the same
+moments are 1/j!. The difference is bounded by 2j /(qj!) by a union bound on collisions, also for
+                                                     )
+                                                                    1 ∑       j j       2
+                                                                               ( )
+j > q. Binomial inversion bounds the total variation distance by 2q      j≥0 2 2 /j! = e /q. Adding
+the preceding bounds proves the claim.
+
+Corollary 9.2 (The analytic rank as a parameter). Let E/Q be semistable with analytic rank
+r ≥ 2. Assume the rank equality over Q, finiteness of Sha(E/Q), and the all-but-finitely-many
+ordinary primes assertion of H. Geng and S. Zhai, On Greenberg’s conjecture for elliptic curves,
+December 17, 2026 preprint. For all sufficiently large good ordinary non-anomalous p, Theorem
+9.1 holds with d = r. In particular, first taking box densities in the two auxiliary primes, then
+letting p tend to infinity through these primes, the probability that every V (L) equals r tends to
+                                                  r
+                                                  ∑ (−1)j
+                                                                 .
+                                                  j=0
+                                                           j!
+
+On this event (B2) and (R1) hold in every subfield at the specified depth, with ρ = d = r and no
+base torsion summands.
+
+Proof. A semistable curve over Q has a multiplicative prime and is non-CM. Serre’s open image
+theorem gives the required image for all large p. The fixed bad local orders and component orders
+
+Research draft · Subject to verification                                                         41
+
+―― Page 42 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                              20 DECEMBER 2026
+
+
+
+exclude only finitely many primes. The cited µ assertion transfers to the analytic series by [SU].
+For large p finiteness gives Sha(E/Q)[p] = 0 and there is no rational p-torsion. Kummer theory
+and the rank equality now give d = ρ = r. The sum is the probability of a permutation with
+no fixed points, by inclusion-exclusion. The equality case of (R2) identifies this event on the
+arithmetic side with (B1) at each prime p.
+
+    There is also a limit of the matrix laws at fixed p as d → ∞. Write P∞ = i≥1 (1 − p1−2i ).
+                                                                                      ∏
+
+Then J tends in distribution to Binomial(p + 1, 1 − P∞ ). Indeed the pole of Wp at t = 1/p is
+simple, and all the other factors in the coefficient quotient in (L4) are analytic on a larger disk
+about   zero. The ratio therefore tends  to the value of the multiplier there. Using 1/Up (1/p) = P∞
+and pj (p + 1)/(p + 1 − j) = p+1
+      ( )                      (    )
+                                  j   gives the limit, including the remaining mass by subtraction.
+This concerns finite-field counts and does not presume unbounded ranks.
+    As finite checks, check3/law.py enumerates all pairs for (p, d) = (3, 1), (3, 2), (5, 2), (3, 3)
+and compares them to (L4). At (3, 2) the counts at J = 0, 1, 2, 3, 4 divided by their total are
+(48, 88, 96, 0, 11)/243.
+    For rank two the limiting probabilities of zero, one and two exceptional directions are 1/2, 0, 1/2.
+These are iterated limits. There is no uniform error estimate for the prime cutoffs as p or n grows
+in this argument. At fixed p and n the density with no exceptional direction in this rank and
+d = 2 is the exact proportion in Theorem 5.1.
+    The rank equality in this corollary has a precise role. It converts a Selmer dimension into the
+order of a complex zero. The orbit norms cancel the base leading coefficient, so their distribution
+cannot by itself normalize that coefficient.
+
+9.1 What can be recovered about the arithmetic coefficient
+For even positive analytic rank there is a second consequence if one also assumes (O1) for the
+needed twists, for instance by [Low]. Put
+                                                  # Sha(E/Q)C(E)
+                                           BE =
+                                                     #E(Q)2tors
+and let ∆p denote the relative density in (S1) with positive character minus the one with negative
+character. Under the hypotheses of Corollary 9.2, for r = 2k and all sufficiently large ordinary
+non-anomalous primes,
+                                       BE        −1 k pk ∆p
+                                     (     ) (      )
+                                             =                .                               (L5)
+                                        p         p      P2k
+In particular the signed distributions of the normalized complex central twists determine the
+rational square class of the arithmetic coefficient predicted by BSD after removing the period and
+regulator.
+    Indeed the functional equation gives positive sign, so [FH] and (O1) supply the orientation.
+Equation (S1) applies with d = r. The Cassels–Tate pairing implies [BE ] = [C(E)] in Q× /Q×2 ,
+proving (L5). The primes used here have density one. For large primes the excluded good primes
+have trace zero or one by the Hasse bound. For each fixed large auxiliary prime λ the fraction
+of matrices in GL2 (Fλ ) with either of these traces is O(1/λ). Apply the open image theorem
+and Chebotarev and let λ grow. If two possible rational classes in (L5) differ, their quotient has
+quadratic character −1 at a set of primes of density 1/2, which is impossible.
+    This uniqueness result supplies no finite sampling bound and does not prove the rationality of
+the complex quotient.
+
+Research draft · Subject to verification                                                            42
+
+―― Page 43 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                 20 DECEMBER 2026
+
+
+
+A How many curve integrals determine a regulator?
+Let E/Q have rank two. For a basis modulo torsion, write the Néron–Tate matrix and regulator as
+                                            (      )
+                                                a b
+                                     HE =           ,      RE = ac − b2 .
+                                                b c
+
+This section gives a conditional reason that the two diagonal heights cannot determine the regulator
+algebraically. Even allowing ordinary abelian integrals on other curves, exactly three such integrals
+are required over the coefficient field specified below. A second result identifies precisely which
+rational endpoints and poles on E suffice. Neither assertion requires a rank conjecture or finiteness
+of a Tate–Shafarevich group.
+
+A.1 The period hypothesis and the coefficient field
+We assume the period orbit bound in OpenAI, Monodromy and algebraic relations among periods,
+December 11, 2026 edition, Theorem 7.3. Call this hypothesis (PO). For the comparison c from
+Betti to de Rham cohomology of a compatibly presented system at a number field point, the
+connected dyadic algebraic monodromy group descends in Betti coordinates to a group G/Q. With
+M = c−1 , the assertion used is
+
+                        f (M ) = 0     =⇒    f (gM ) = 0    (g ∈ G(C), f ∈ Q[Xij ]).
+
+In particular it applies to finite direct sums of the cohomologies of smooth curves relative to
+finite reduced divisors, including disconnected divisors, and to Tate objects. See the definition
+of the systems. We take (PO) as a separate hypothesis. The scope statement for the associated
+formalizations explicitly excludes this theorem.
+    Fix an embedding Q ⊂ C. For a smooth projective geometrically connected curve C/Q and
+finite disjoint sets A, B of algebraic points, denote by P(C; A, B) the entries of the integration
+matrix for H 1 (C \ B, A), in rational Betti and algebraic de Rham bases. An ordinary integral
+means a single such period, allowing any rational relative cycle and any algebraic de Rham class.
+This includes integrals of meromorphic differentials with poles in B along paths with endpoints in
+A. No iterated integrals are allowed in the count.
+    Let F be generated over Q by
+                                                  ×
+                           2πi,    log α   (α ∈ Q ),    P(C; A, ∅),   P(C; ∅, B)
+
+for all such curves and sets. Arbitrary branches of the logarithm give the same field. Thus absolute
+periods of open curves and relative periods of proper curves are free in this count. Logarithms are
+periods of the multiplicative group relative to two points.
+    Let E be any set of pairwise Q-nonisogenous elliptic curves over Q of positive rank. Enlarge F
+to FE by adjoining the canonical heights of all points of all elliptic curves Y /K over number fields
+satisfying
+
+               HomK (EK , Y ) = 0 for every E ∈ E,             taking only points in Y (K).         (1)
+
+For E = {E} and rE ≥ 2 this includes every Y /K of rank at most one. A nonzero map would be
+an isogeny and would send E(Q) to a subgroup of Y (K) of rank rE .
+
+
+Research draft · Subject to verification                                                            43
+
+―― Page 44 of 48 ――
+
+ARITHMETIC GEOMETRY          /     LEADING COEFFICIENTS                                       20 DECEMBER 2026
+
+
+
+Theorem A.1 (Joint independence under (PO)). For each E ∈ E choose a basis of E(Q) modulo
+torsion, and let HE = (hij ) be its Néron–Tate matrix with diagonal h(P
+                                                                     b i ). All the entries hij with
+i ≤ j, taken jointly over all the curves, are algebraically independent over FE . In particular the
+regulators RE = det HE are jointly algebraically independent over this field.
+
+Theorem A.2 (Sharp integral counts under (PO)). Fix E ∈ E, put r = rE , and take any β ∈ FE× .
+The least m for which βRE is algebraic over FE (I1 , . . . , Im ) for ordinary integrals Ij is r(r + 1)/2.
+The least total degree of a polynomial in any finite number of ordinary integrals representing βRE
+over FE is r.
+   For finite disjoint A, B ⊂ E(Q), the following are equivalent.
+   1. RE is algebraic over FE (P(E; A, B)).
+   2. RE belongs to this field.
+   3. The differences of points of A span E(Q) ⊗ Q, and so do the differences of points of B.
+Consequently at least r + 1 points in each set are necessary and sufficient with appropriate choices
+of points.
+
+A.2 Writing each height with one additional period
+For a basis P1 , . . . , Pr on E take T = 3P1 and
+
+                          A = {T, T + P1 , . . . , T + Pr },     B = {O, P1 , . . . , Pr }.
+
+Independence modulo torsion makes the sets disjoint. Use the divisors Di = [T + Pi ] − [T ] and
+Zj = [Pj ] − [O]. Choose an algebraic differential θj over Q with just simple poles and residue
+divisor Zj by the residue exact sequence. Take a rational relative chain γi with boundary Di in
+E \ B, averaged with its complex conjugate. For a nonzero invariant differential ω over Q, choose
+a conjugation-invariant rational
+                             ∫
+                                 cycle δ on E \ B lifting a generator of the + part of H1 (E, Q). A
+lift exists by averaging and δ ω ̸= 0. Set
+                                        ∫
+                                          θj
+                                   dj = ∫δ ∈ F ∩ R,             ηj = θj − dj ω.
+                                               δω
+
+All periods of ηj are purely imaginary. The invariant cycle has zero period, the anti-invariant
+cycles have imaginary periods by reality, and the peripheral loops have periods in 2πiZ.
+    The local decomposition of the Néron pairing now gives
+                                           ∫
+                                 hij = q        θj + fij ,   0 ̸= q ∈ Q,    fij ∈ F.                       (2)
+                                           γi
+
+Indeed the archimedean term for the divisors is the ∫real part of the integral of ηj , which is the
+integral over the averaged chain. The correction −dj γi ω lies in F . The finite terms are rational
+multiples of log p from intersection numbers and vertical corrections, with finitely many nonzero
+terms. The common factor q converts the sign and normalization of the divisor pairing to the
+chosen quadratic height convention. See Bloch, de Jong and Sertöz, Heights on curves and limits of
+Hodge structures, §4.1, equations (4.1)–(4.4). The same argument applies to any disjoint rational
+degree-zero divisors. It proves both upper bounds and implication (3) to (2) by bilinearity and
+change of basis.
+
+
+Research draft · Subject to verification                                                                   44
+
+―― Page 45 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                                       20 DECEMBER 2026
+
+
+
+    For an auxiliary Y /K in (1) we will use the heights only as coefficients. Torsion points have
+height zero. For any other point take the same construction with this one point, including all
+embeddings of K. At ∫
+                       a complex∫
+                                  place the normalization subtracts dω with d complex. The two
+real equations Re(d δk ω) = Re δk θ on a period basis have a unique solution, since the two periods
+are real-linearly independent. The real and imaginary parts of d are in F because conjugate
+integrals occur on the conjugate curve. Thus each such height is in the field generated over F
+by the corresponding relative periods at all embeddings. This observation lets us translate all
+polynomial relations into the form required by (PO).
+
+A.3 The central action on relative homology
+All arguments involve only finitely many curves, points and periods at a time. Work first with the
+full dyadic Zariski closure H of the absolute Galois group of Q on their joint realization. For data
+over a number field include all conjugates, equivalently use the underlying variety over Q obtained
+by composition of structure maps with the finite étale field map. Its geometric cohomology is
+the sum over embeddings. This preserves the full Q-Galois action permuting the summands.
+The geometric components and all their marked points are split after a finite extension. Include
+the finite permutation representations of these sets, the Tate line, and the Tate modules of the
+relevant Jacobians using restriction of scalars. Equivalently the latter modules come from the first
+homology of the complete curves.
+    The three graded pieces of the dyadic homology of a pair are, in order from bottom to top,
+                                                                                      ∑
+                  H1 (C \ B, A) :          (QB
+                                             2 /Q2 1)(1),     V2 Jac(C),    ker(QA
+                                                                                 2 −
+                                                                                   −→ Q2 ).
+Missing sets contribute zero. These are the localization and relative exact sequences. The lowest
+piece is generated by the positive loops about the punctures with their single sum relation. Write
+U for the kernel on all the graded pieces and the added pure and finite representations. Then
+U is unipotent and connected since it is unitriangular in characteristic zero. The quotient H/U
+is linearly reductive by Faltings’ semisimplicity theorem applied to the product of the abelian
+varieties, together with the Tate and finite representations. In particular this argument allows
+H/U to have several components.
+     For the special sets A, B attached to E above, put V = V2 E. In a splitting of the filtration an
+element u ∈ U acts by
+                                
+              1 b(u) z(u)
+             0   1  x(u) ,               x(u) = (xi (u))ri=1 ∈ V r ,     b(u)j (v) = ϵ e(xj (u), v)
+                         
+              0   0   1
+where e : V × V → Q2 (1) is the alternating Weil pairing and ϵ is a common sign from duality.
+Here x is the Kummer map of the tuple (Pi ) on U . Indeed, after filling the punctures, lifting the
+translated path from O to Pi through the covers [2n ] gives compatible division points of Pi . The
+displacement of that path is their Kummer cocycle. The lower two layers are H1 (E \ B), dual with
+a Tate twist to H1 (E, B) by relative Poincaré duality. The latter has the same Kummer tuple,
+since Pj − O = Pj . This proves the formula for b. One may also compare the mixed extension
+diagram in Besser, The p-adic height pairings of Coleman–Gross and of Nekovář , §3, Definition
+3.1. On U the adjacent blocks are independent of the splitting.
+
+Independence of the Kummer coordinates. For the finitely many target curves let W =
+⨁         rE
+  E (V2 E) . The image of U in W under the tuple of maps x is a vector subspace stable under
+
+
+Research draft · Subject to verification                                                                  45
+
+―― Page 46 of 48 ――
+
+ARITHMETIC GEOMETRY          /        LEADING COEFFICIENTS                                     20 DECEMBER 2026
+
+
+
+the full Galois group. It is all of W . Otherwise semisimplicity gives a nonzero equivariant map
+W → V2 E0 annihilating the image for some target E0 . By the homomorphism theorem of Faltings
+this map is a Q2 -linear combination on the E0 coordinates alone. Indeed EndQ E0 = Z even in the
+CM case. Take the extension of the trivial line by W obtained from the individual path extensions
+by pulling back along the diagonal on their top lines. Its pushout by the indicated map has trivial
+U action, so factors through H/U and splits. This contradicts the injectivity of
+
+                                           E0 (Q) ⊗ Q2 −→ H 1 (Q, V2 E0 )
+
+from the Kummer sequences and finite generation. The use of the full group here distinguishes
+rational twists that become isogenous over a larger field.
+    Moreover the target tuple can vary freely with zero auxiliary Kummer coordinates for every
+Y /K used in (1). In fact these auxiliary tuples lie in a sum W ′ of copies of V2 (ResK/Q Y ). The joint
+image in W ⊕ W ′ projects onto W , and this projection has an equivariant section by semisimplicity.
+Its component in W ′ vanishes by Faltings and the adjunction
+
+                                     HomQ (E, ResK/Q Y ) = HomK (EK , Y ) = 0.
+
+Thus the image contains W ⊕ 0.
+
+Commutators. For two such elements with Kummer tuples x, y, their commutator has only a
+top-to-bottom displacement. In each target its entries are
+                                 (                     )      (                       )
+                              ϵ e(xj , yi ) − e(yj , xi ) = ϵ e(xj , yi ) + e(xi , yj ) .                     (3)
+
+These span all symmetric matrices independently for the different targets. Taking one nonzero
+coordinate of x and one of y gives an off-diagonal symmetric pair or twice a diagonal entry. The
+commutators are trivial on the auxiliary height systems, and on all two-layer systems defining F .
+On any additional relative curve systems they still act only from top to bottom.
+    For clarity, this computation transfers to (PO) by linear algebra. The group U lies in H ◦ ,
+which descends in rational Betti coordinates by (PO). The conditions of acting trivially on the
+graded pieces and having zero auxiliary adjacent blocks are rational in these coordinates, as are
+the filtrations, the peripheral loops and the relative boundary bases. Take the span of brackets of
+the Lie algebra of this kernel. It commutes with extension of scalars, and its elements square to
+zero on every summand. Exponentiation is therefore Z 7→ 1 + Z. The resulting complex vector
+group, denoted D, still surjects onto the product of the symmetric matrix spaces by (3). The
+computation on homology is equivalent to acting on the rows of M in (PO), with the inverse
+action if one uses the dual convention. This only changes a common sign.
+
+A.4 Translation and sharpness
+                                                                         ∫
+A shift of γi by a peripheral loop about Pk adds 2πi δjk to                 γi θj . Thus, after absorbing nonzero
+scalar factors, the D-orbit transforms the matrices as
+                                                                       ∏
+                               HE 7−→ HE + SE ,             (SE )E ∈         SymrE (C)
+                                                                        E
+
+with arbitrary independent SE . All the coefficients from FE used here stay fixed. In (2) the
+averaging with complex conjugation took place on rational chains before the orbit action. No
+real-part operator is applied to a translated complex period.
+
+Research draft · Subject to verification                                                                      46
+
+―― Page 47 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                            20 DECEMBER 2026
+
+
+
+    A putative polynomial relation over FE involves only finitely many generators. Express the
+coefficients by the periods above and clear the fixed, nonzero denominators. By (PO) the resulting
+relation holds for every translation. A polynomial vanishing on the whole product of symmetric
+matrix spaces is zero. This proves Theorem A.1, since the determinants in separate variables can
+also be prescribed independently.
+    Now include arbitrary ordinary integrals I1 , . . . , Im in the joint system. On D these become
+Ij + λj (z) with λj linear in z ∈ D. Write S(z) for the surjective linear translation map for E.
+If the regulator is algebraic over the field generated by the Ij over FE , clear denominators to
+obtain a polynomial equation in the regulator whose leading coefficient at the original integrals is
+nonzero. For any v ∈ j ker λj and generic z ∈ D, this same equation along z + tv has coefficients
+                       ⋂
+
+independent of t and nonzero leading coefficient. Hence
+
+                                           t 7−→ det(HE + S(z) + tS(v))
+
+takes only finitely many values and is constant. This polynomial identity extends to every z.
+Differentiating at zero gives tr(X −1 S(v)) = 0 for every invertible symmetric X. The trace form
+on symmetric matrices is nondegenerate and invertible symmetric matrices are dense. Therefore
+S(v) = 0, and
+                         m ≥ rank(λ1 , . . . , λm ) ≥ rank S = r(r + 1)/2.
+For the polynomial degree claim choose v with S(v) = 1r . The determinant has degree r along tv,
+whereas each integral is affine linear. This proves the two lower bounds.
+    Finally, for rational A, B on E, the additional period shifts are the restrictions of S to the
+product of their difference spans, up to a fixed nonzero scalar and choice of bases. Indeed for each
+difference the Kummer coordinate is the same rational linear combination of the basis coordinates,
+by additivity of the Kummer class. Coboundaries vanish on U . Applying (3) to the two lists of
+differences gives the asserted restriction. If either span is proper, take a nonzero rational linear
+functional ℓ vanishing on it and translate by tℓℓt in basis coordinates. All these additional periods
+remain fixed, while
+                              det(HE + tℓℓt ) = det(HE )(1 + t ℓt HE−1 ℓ)
+varies by positive definiteness. The same argument applies to an empty set. This rules out
+algebraicity and completes Theorem A.2.
+
+A.5 Consequences for leading coefficients and relation to prior work
+For analytic rank one the classical Gross–Zagier and Kolyvagin results, with modularity and
+nonvanishing of an auxiliary twist, give L′ (E, 1)/(ΩE RE ) ∈ Q× . See Jetchev, Skinner and Wan,
+The Birch and Swinnerton-Dyer formula for elliptic curves of analytic rank one, p. 2 after Theorem
+1.2.1, citing Gross–Zagier, Theorem 7.3. Since ΩE ∈ F , (PO) implies joint algebraic independence
+over F of the nonzero leading derivatives for pairwise Q-nonisogenous curves of analytic rank
+one. For a target of rank two the arithmetic BSD prediction ΩE RE #Sha(E) p cp /#E(Q)2tors
+                                                                                 ∏
+
+(assuming finiteness) is transcendental even over F enlarged by all these rank-one derivatives and
+the two diagonal heights of the target. This conclusion concerns the predicted value. It does not
+establish the comparison with L′′ (E, 1)/2.
+    Kontsevich and Zagier, Periods, §3.5, already realize ΩE RE as a period determinant. For
+the unipotent groups and brackets of 1-motives see Jossen, §§4–7, and Bertolin and Philippon,
+§§3–4. The Grothendieck period conjecture for these 1-motives would likewise force the orbit
+identities. The specific deductions here are joint independence over the auxiliary field, sharp
+
+Research draft · Subject to verification                                                          47
+
+―― Page 48 of 48 ――
+
+ARITHMETIC GEOMETRY          /    LEADING COEFFICIENTS                               20 DECEMBER 2026
+
+
+
+integral counts across curves, and the rational support criterion. We claim no priority for the
+period or monodromy methods.
+
+A.6 The constant that the relative argument loses
+There is an exact analytic expression for the remaining target. In addition to rank equality assume
+the Riemann
+    √         hypothesis for L(E, s), as in the separate December 19 companion preprint. Write
+A = N /(2π), and list the positive ordinates γ of its noncentral completed zeros with multiplicity.
+The equality still needed is
+
+                                 A L(E, 2) ∏                ?
+                                              (1 + γ −2 )−1 = BE det HE .                           (Z1)
+                                    ΩE     γ>0
+
+Here BE is the arithmetic coefficient of (L5), and we write HE for the real height matrix in this
+appendix.
+    To see the normalization, let Ξ(z) = A1+z Γ(1 + z)L(E, 1 + z). This is entire of order one by
+modularity and the Mellin representation. The order of vanishing at zero is r. In its Hadamard
+product, pairing the zeros iγ, −iγ cancels the linear exponential factors. The remaining product
+converges normally since γ>0 γ −2 < ∞. The functional equation makes Ξ(z)/z r even, so the
+                           ∑
+
+residual exponential is constant. Consequently
+
+                                    Ξ(z) = AL∗ (E, 1) z r
+                                                            ∏
+                                                                (1 + z 2 /γ 2 ).
+                                                            γ>0
+
+Evaluation at z = 1 gives the left side of (Z1) as L∗ (E, 1)/ΩE . This use of factorization is classical.
+    The computations in Section 8 take quotients in which the full base factor on the left of (Z1)
+cancels. The signed law in (L5) detects a square class on the right. Under (PO), if the left side is a
+nonzero algebraic multiple of the regulator, any expression for it by ordinary curve integrals in the
+sense of this appendix requires at least r(r + 1)/2 such integrals. In particular the known rank-one
+leading terms and two individual diagonal heights leave a genuine independent coordinate missing
+in rank two. We have no comparison identifying the analytic product with that determinant.
+
+
+
+
+Research draft · Subject to verification                                                             48

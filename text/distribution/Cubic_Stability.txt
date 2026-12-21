@@ -1,0 +1,700 @@
+Cubic_Stability.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 14 ――
+
+
+RESEARCH DRAFT              /    CUBIC FIELDS                                         20 DECEMBER 2026
+
+
+Stable cubic ﬁelds for a ﬁxed curve
+of positive rank
+Matching localizations on both sides of a quadratic resolvent
+
+   Fix a rational isogeny φ : E → E ′ of degree three. Write ω for the mod-three cyclotomic
+character and ψ for the character of the kernel. Require
+
+       / {1, ω},
+      ψ∈                                                       b −→ 0
+                         0 −→ U = E[φ] −→ V = E[3] −→ W = E ′ [φ]                       nonsplit over Q.
+
+Thus U, W have characters ψ, η = ωψ. Put
+
+         a = dimF3 Selφ (E/Q),        b = dimF3 Selφb(E ′ /Q),     g(F ) = rank E(F ) − rank E(Q).
+
+Count cubic ﬁelds up to isomorphism by absolute discriminant.
+
+Theorem A. A positive lower proportion of all cubic ﬁelds are totally real with g(F ) ≤ 2a.
+Another positive lower proportion are complex with
+
+                                             g(F ) ≤ |2a + ψ(c)|,
+
+where c is complex conjugation. All may be required to have S3 closure and to split completely
+at every ﬁnite prime in any ﬁxed ﬁnite list.
+    Both bounds also hold for the increase in 3∞ -Selmer corank. In particular if a = 0, the ﬁrst
+family satisﬁes E(F ) = E(Q) after deleting ﬁnitely many ﬁelds. The second has corank increase
+exactly one, with g(F ) = 1 assuming rank parity over Q and these cubic ﬁelds.
+
+   The dual Selmer dimension b is unrestricted. The next result uses a Heegner point to obtain
+the rank increase without a parity assumption.
+
+Theorem B. Fix the rank-one curve E : 2z 2 = 4x3 +4x2 +4x+1. A positive lower proportion of all
+cubic ﬁelds F satisfy E(F ) = E(Q) and another positive lower proportion satisfy rank E(F ) = 2.
+More generally, a positive lower proportion of the quadratic twists of 19a3, ordered by absolute
+fundamental discriminant, have rank one and each satisﬁes both cubic-ﬁeld conclusions.
+
+    No BSD or ﬁniteness hypothesis is used for Theorem B. Its proof combines Theorem A with
+the Heegner trace method of [G], using [KL]. The constants for counting cubic ﬁelds may depend
+on the ﬁxed twist.
+
+
+
+
+Proposed proof for specialist review. No priority claim or formal certiﬁcation. A positive lower proportion leaves
+the complementary ﬁelds uncontrolled.
+
+
+―― Page 2 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+1 The primes and the quadratic ﬁelds
+Let S be a ﬁxed set of ﬁnite primes containing 2, 3, all bad primes of both curves and any
+prescribed primes. Enlarge it to include all primes ramiﬁed in ψ. We use two disjoint kinds of
+primes outside S.
+
+Critical primes. There is a set T of b primes q with q ≡ 1 mod 3, ψ(q) = 1, Frobenius on V
+nonidentity unipotent, and
+                                             ⨁
+                          Selφb(E ′ /Q) −→          1
+                                                   Hur (Qq , W )   an isomorphism.                (1)
+                                             q∈T
+
+Here and below we denote a character on Frobenius at an unramiﬁed prime by its value on that
+prime. The local Kummer conditions for the isogenies at good places away from three are precisely
+the unramiﬁed subspaces. This follows by good reduction and Lang’s theorem, or the usual ﬁnite
+étale Kummer sequence.
+    To prove (1), let J be cut out by ψ, ω together. On GJ the extension cocycle of V is a nonzero
+additive character. Indeed its class in H 1 (Q, Hom(W, U )) is nonzero, and restriction is injective
+by corestriction since [J : Q] divides four. Similarly any nonzero remaining dual Selmer class
+restricts to a nonzero additive character on GJ . The union of their two proper kernels cannot
+exhaust GJ . Chebotarev in the joint ﬁnite quotient gives a fresh prime as required with this
+Selmer class nonzero locally. Nonvanishing is invariant under conjugacy since the characters on
+U, W are trivial on GJ . Each such reading lowers the remaining dimension by one, since the target
+is one-dimensional. Iterate, taking T = ∅ if b = 0.
+
+Auxiliary primes. There are inﬁnitely many l with l ≡ 1 mod 3 and ψ(l) = −1 by ψ 6= 1, ω.
+At these primes Frobenius on V has both eigenvalues −1. Choose one such l0 and a disjoint ﬁnite
+set R of such primes. Its size will be ﬁxed in Section 4.
+
+Quadratic proﬁles.√     For either sign, take all fundamental discriminants D of that sign, |D| ≤ Y ,
+such that K = Q( D) splits at all primes of S ∪ T ∪ R ∪ {l0 }. We discard the trivial ﬁeld and any
+K cut out by ψ, η or ω. Each proﬁle has positive linear count by quadratic ﬁeld counting. Write
+χD for the quadratic character, and ED , ED  ′ for the twists. Here D is squarefree since two splits,
+
+so the squarefree twist and ﬁeld orderings agree.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            2
+
+
+―― Page 3 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+2 A local count with a varying quadratic character
+We justify an extra localization test in the ﬁrst moment. Take any ﬁxed quadratic or trivial
+character δ unramiﬁed away from S at ﬁnite places. For each D put WD∗ = F3 (δχD ), ignoring any
+trivial δχD . Let HD ⊂ H 1 (Q, WD∗ ) be given by ﬁxed local subspaces at S on our split proﬁle and
+by the unramiﬁed condition everywhere else. The archimedean cohomology is zero. For a prime
+p∈/ S where K splits and δ(p) = 1, we may instead impose zero localization.
+
+Lemma 2.1. The average of #HD − 1 has a ﬁnite limit on each sign and split proﬁle. Further
+requiring K to split at any ﬁnite list of fresh primes away from S preserves this limit. Imposing
+zero localization at m distinct split primes outside S with δ(p) = 1 multiplies the unrestricted limit
+by 3−m .
+
+Proof. A nonzero cocycle class gives an aﬃne action on three letters with multiplier δχD . Its
+restriction to the kernel of the multiplier is a nonzero homomorphism by inﬂation–restriction,
+hence the image is S3 . Conjugation by translations is coboundary equivalence, and the remaining
+relabeling changes the sign. Thus a pair of opposite nonzero classes gives one non-Galois cubic
+ﬁeld. Conversely its action recovers the multiplier as the sign, hence D since δ is ﬁxed, and
+recovers the pair. Locally the same argument with aﬃne actions, allowing intransitivity, shows
+that subspaces are tests on cubic algebras, since they are invariant under negation.
+    Outside S the unramiﬁed cohomology condition is exactly that inertia on the three letters ﬁx
+a letter, by translating that letter to zero. This allows all unramiﬁed and simply ramiﬁed types
+and excludes total ramiﬁcation. In particular at p ∈    / S the discriminant exponent of this cubic
+ﬁeld is precisely that of D. At S there are ﬁnitely many possible local algebras, while K is split.
+Partition by these algebras. On each piece the cubic discriminant in absolute value is a ﬁxed
+multiple of |D|. The required sign at inﬁnity follows from δχD . Any excluded ﬁxed multiplier
+contributes only boundedly many ﬁelds by these discriminant conditions.
+    Use [BSW, Theorem 2] on these acceptable local speciﬁcations. At a fresh prime p the allowed
+cubic mass is 1 + 1/p. For K to split we need an unramiﬁed cubic algebra of prescribed Frobenius
+sign δ(p), of mass 1/2 for either sign. The local probability (1/2)/(1 + 1/p) agrees with quadratic
+splitting in the denominator. If the multiplier is trivial locally, imposing zero gives the completely
+split cubic algebra, of mass 1/6 in place of 1/2. These changes multiply independently on each
+piece. This proves the assertion, including zero limiting masses.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             3
+
+
+―― Page 4 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+3 The two sides of the evaluation
+Write aD , bD for the two Selmer dimensions of the twisted isogeny in the order used on page one.
+Deﬁne
+                             e = 0 (D > 0),     e = −ψ(c) (D < 0).
+Cassels’ formula for the isogeny, with no rational kernel on either side, gives
+
+                                            bD − aD = b − a + e.                               (2)
+                                     ∏
+Indeed the global ratio c(φ) = v cv (φ) is 3a−b , with cv equal to local cokernel size divided by
+local kernel size. At S every twist in the proﬁle is locally unchanged. At good primes outside
+S the local ratio is one for an unramiﬁed twist. For a ramiﬁed twist both kernel characters are
+ramiﬁed and local H 1 of either is zero by local duality and the Euler characteristic formula, so
+the ratio is again one. At inﬁnity the map on real points is onto by odd degree. A negative twist
+interchanges kernel sizes three and one, giving (2).
+    Let kD be the kernel dimension of
+                                                     ⨁
+                                         ′
+                                 Selφb (ED /Q) −→           1
+                                                           Hur (Qq , W ⊗ χD ).
+                                     D
+                                                     q∈T
+
+
+The ordinary mean of the number of nonzero elements in this dual Selmer group is 3b−a+e by [BK,
+Theorem 2.1] and (2). Away from S its local conditions are precisely unramiﬁed, including the
+zero spaces at the ramiﬁed twist primes. The split proﬁle ﬁxes the local subspaces at S. Applying
+Lemma 2.1 with δ = η to its b extra zero tests gives
+
+                                          lim AvgD (3kD − 1) = 3e−a .                          (3)
+                                          Y →∞
+
+The target dimension is b, so (2) implies kD ≥ max(0, e − a). For e ≤ a, (3) bounds the upper
+proportion with kD ≥ 1 by 3e−a /2 ≤ 1/2. For e > a we have a = 0, e = 1. Then kD ≥ 1 and the
+upper proportion with kD ≥ 2 is at most 3/8. Thus on either proﬁle the lower proportion with
+
+                                             kD = max(0, e − a)                                (4)
+
+is at least 1/2. This holds with any ﬁxed auxiliary set R.
+
+Interpretation. The reading over Q in (1) is deliberately chosen on the dual side. The ﬁrst
+moment (3) then controls the failure of the corresponding reading for the twist. We do not need
+to identify the full twisted three-Selmer group or estimate its mean size.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                         4
+
+
+―― Page 5 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /       SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+4 Realizing the ramiﬁcation
+For the nontrivial automorphism τ of K/Q let
+                                 {                                              }−
+                    B(K) = x ∈ K × /K ×3 : ordv (x) ≡ 0 mod 3 for ﬁnite v ∤ S        ,
+
+where the superscript denotes the −1 eigenspace for τ and v ∤ S means v is outside the primes
+over S. This ﬁnite group includes possible class group obstructions.
+    Restriction and Kummer theory identify it with HD of Section 2 for δ = ω and unrestricted
+subspaces at S. Indeed the degree-two restriction identiﬁes H 1 (Q, µ3 ⊗χD ) with the anti-invariant
+cohomology over K. Away from S the valuation condition over K is exactly unramiﬁedness, and
+restriction detects unramiﬁedness by injectivity on inertia cohomology for index dividing two. At
+each l ∈ R select one place over l. Since l splits in K, zero on the chosen place is zero localization
+over Q.
+    By Lemma 2.1, the mean number of nonzero elements of B(K) vanishing at the chosen places
+is C3−#R in the limit, with C ﬁnite and independent of R. Fix R large enough for this number
+to be below 1/4 for both signs. On a positive lower proportion of either proﬁle, (4) holds and the
+map                                                ⨁
+                                      B(K) −→         Kv×l /Kv×3
+                                                               l
+                                                     l∈R
+
+is injective. No independence between the two events is needed.
+
+A character of the idèles. Let JK denote the idèles and take the open subgroup US of all
+local groups at inﬁnity and over S, and local units elsewhere. At each q ∈ T ∪ {l0 } take a nonzero
+character of the units to F3 at one place and its negative transported by τ at the other. These
+exist since q ≡ 1 mod 3. Put zero on all other factors except those over R. By dualizing the
+injection above, choose opposite unit characters over R to make the total vanish on B(K). Indeed
+the readings of valuation-zero-modulo-three classes lie in unit quotients Ov× /Ov×3 , and the two
+opposite readings add twice the chosen reading on the minus part.
+    For precision, evaluation on a class of valuation divisible by three uses the unit part modulo
+cubes, independent of uniformizer. The total is anti-invariant, so it also kills the plus part of the
+virtual units. It therefore vanishes on US ∩ K × JK
+                                                  3 : if u = xj 3 there, x has valuations divisible by
+
+three away from S.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             5
+
+
+―― Page 6 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+5 The local descent over the quadratic ﬁeld
+The character thus extends linearly to JK /(K × JK3 ), and is continuous since its restriction to the
+
+open subgroup was continuous. Project to the minus part by (1−τ )/2, preserving all prescriptions.
+Global class ﬁeld theory gives a cyclic cubic M/K, Galois over Q with group S3 by inversion. It
+splits at every place over S, ramiﬁes at every place over T and l0 , and can ramify elsewhere only
+above R. The additional l0 ensures a nontrivial character even when b = 0.
+    Put A = ker(Tr : ResM/K E → E) and λ = 1 − σ on A for a generator of Gal(M/K). The
+kernel is the diagonal V , so
+
+                                 A(K)/λA(K) ,→ Selλ (A/K) ⊆ H 1 (K, V ).
+
+This is the trace-kernel descent used for cyclic stability by Mazur–Rubin [MR]. We need one
+additional fact at the primes above T . For any z ∈ Selλ (A/K), thus locally in the Kummer image
+at each place, we obtain the following conditions.
+ (i) Away from the places above T , the class is in the ordinary local Kummer image for [3] on E.
+(ii) Its projection β ∈ H 1 (K, W ) is zero at every place over T .
+
+Proof. Work locally with P = (P0 , P1 , P2 ) a trace-zero tuple of conjugate points. Solve λZ = P
+by choosing the numbering with
+
+                           3Z0 = 2P0 + P1 ,   Z 1 = Z 0 − P0 ,   Z 2 = Z 1 − P1 .
+
+The cocycle of the lift is diagonal. At a split place the zeroth component is the ordinary Kummer
+cocycle of 2P0 + P1 . At a good unramiﬁed place away from three the lift can be taken over an
+unramiﬁed extension by good reduction, so the class is ordinary.
+    At a ramiﬁed place v with unique w over it, the Pi reduce to the same point killed by three.
+Thus 2P0 +P1 reduces to zero and can be divided by three in the formal group over Mw . The class
+restricts to zero there. Inﬂation–restriction puts it in the image of H 1 (Gal(Mw /Kv ), E[3](Mw )).
+Good reduction away from three and total ramiﬁcation give E[3](Mw ) = V Frobv . This is zero
+above l0 and R. Above T it equals U because Frobenius is nonidentity unipotent preserving the
+line U . The projection to W therefore vanishes as claimed.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            6
+
+
+―― Page 7 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+6 The rank estimate and the count
+Let TK denote the places over T . Restriction and averaging for the quadratic extension identify
+Selφ (E/K) with the direct sum of the isogeny Selmer groups for E and ED over Q, and similarly
+on the dual side. This follows by inﬂation–restriction and the same restriction and corestriction
+operations on local Kummer images. At a split prime the two summands give diagonal and
+anti-diagonal readings, independent since two is invertible. Hence (1) gives
+                                                                        
+                                                      ⨁
+                          dim ker Selφb(E ′ /K) −→           1
+                                                             Hur (Kv , W ) = kD .
+                                                      v∈TK
+
+The target dimension is 2b and the image dimension is b + bD − kD .
+    For z of Section 5, β belongs to this kernel: oﬀ TK the projection of the ordinary Kummer
+condition is contained in the dual isogeny condition by φφb = [3]. If β = 0 then z lifts to a class
+     1
+in H (K, U ) ordinary for φ away from TK . Indeed the inverse image of the [3] Kummer subspace
+under H 1 (Kv , U ) → H 1 (Kv , V ) equals the φ Kummer subspace, by mapping both to H 1 (Kv , E).
+    Relaxing the φ condition at TK increases its Selmer dimension by at most 2b − (b + bD − kD ).
+To see this, pair localizations modulo the ordinary condition against the dual Selmer readings by
+local Tate duality. The ordinary conditions are mutual annihilators, and global reciprocity gives
+orthogonality to the dual image. The relaxed space modulo ordinary injects into this annihilator.
+Combining the bounds gives
+
+                dim Selλ (A/K) ≤ kD + a + aD + 2b − (b + bD − kD ) = 2a − e + 2kD .
+
+This equals 2a for the selected positive discriminants and |2a − e| for the selected negative ones,
+by (4) and e ∈ {−1, 0, 1} there.
+    Let F be any cubic subﬁeld of M . The standard representation in E(M ) ⊗ Q has multiplicity
+g(F ) by taking reﬂection invariants. Its copies give exactly A(K) ⊗ Q on restriction to the
+cyclic subgroup and removal of invariants. Each has determinant three for 1 − σ, so g(F ) ≤
+dim A(K)/λA(K) by the free quotient. The discriminant of F is |D| in absolute value times the
+square of a divisor of the ﬁxed product of primes in T ∪R∪{l0 }. Indeed the only extra ramiﬁcation
+is tame of inertia order three at these primes. Thus the linear count of distinct resolvents gives a
+linear count of cubic ﬁelds, proving both lower proportions by Davenport–Heilbronn.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            7
+
+
+―― Page 8 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+7 Selmer corank and points
+For a number ﬁeld J, let s(J) denote the Z3 -corank of Sel3∞ (E/J). We claim
+
+                                     s(F ) − s(Q) ≤ dimF3 Selλ (A/K).
+
+In the rational representation ring of S3 , the regular representation plus two trivial representations
+equals the permutation module on embeddings of K plus two copies of the permutation module
+on embeddings of F . This gives a Q-isogeny
+
+                                 ResM/Q E × E 2 ∼ ResK/Q E × (ResF/Q E)2
+
+by clearing denominators in the equivariant linear maps between the permutation modules and
+using these integer matrices on the factors over M . Over K we also have ResM/K E ∼ EK × A by
+the diagonal and inclusion. Shapiro identiﬁes the Selmer groups of the restrictions of scalars with
+those over their respective ﬁelds, by compatibility of Kummer maps. Corank is isogeny invariant
+by taking a reverse isogeny with scalar composites. Thus
+
+                       corankZ3 Sel3∞ (A/K) = s(M ) − s(K) = 2(s(F ) − s(Q)).
+
+    Write X = Sel3∞ (A/K). The endomorphism 1 + σ + σ 2 is zero on A, so the Pontryagin dual
+of X is a ﬁnitely generated module over the discrete valuation ring Z3 [ζ3 ] with uniformizer 1 − ζ3 .
+Its rank over that ring is s(F ) − s(Q). Reduction modulo the uniformizer has dimension at least
+that rank, giving the same lower bound for dim X[λ] by duality. The map Selλ (A/K) → X[λ]
+is surjective. Indeed λ is surjective on A[3∞ ] with kernel A[λ], giving a global lift for each class
+killed by λ. Its images in all H 1 (Kv , A) vanish by the local Selmer conditions, so the lift belongs
+to the λ-Selmer group. This proves the claim.
+    By [DD, Theorem 1.8], (−1)s(J) = w(E/J) over both J = F and J = Q since the isogeny
+persists under base change. Thus an odd relative sign gives odd corank increase unconditionally.
+In the case a = 0 the complex family has s(F ) − s(Q) = 1, using the root number computation
+below.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              8
+
+
+―― Page 9 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+8 Actual points and a rank-one example
+When g(F ) = 0, only ﬁnitely many cubic ﬁelds can have E(F ) 6= E(Q). Indeed, 3P − Tr P is
+torsion for every P ∈ E(F ), with ﬁnitely many possibilities by bounded degree. Changing P by
+a rational point allows Tr P to range over ﬁxed representatives modulo 3E(Q). Finite ﬁbres of
+multiplication by three give ﬁnitely many remaining points, and each nonrational one generates
+its cubic ﬁeld.
+    All bad primes split in F , since they split in K and then completely in M/K. Their relative
+root numbers cancel in odd degree and good primes contribute one. For a complex cubic the
+archimedean relative sign is −1, so rank parity gives odd g(F ). This proves the last assertions of
+Theorem A.
+
+Example. Take E0 : y 2 + y = x3 + x2 + x and the isogeny of kernel generated by (0, 0), where
+y = x has triple contact. The quotient is
+
+                                      E0′ : y 2 + y = x3 + x2 − 9x − 15
+
+by Vélu’s formula, or by X = x + 2/x + 1/x2 , Y + 1/2 = (y + 1/2)dX/dx. Their discriminants
+are −19 and −193 with c4 = −32, 448, respectively. The source has split multiplicative reduction
+at 19 since −c6 = −8 is a square there.
+    Twist                                      2      3     2
+      √ both by 2. The source becomes 2z = 4x + 4x + 4x + 1. Its kernel character is that
+of Q( 2), distinct from 1, ω. Its 3-torsion sequence is nonsplit because type I1 at 19 gives a
+nontrivial unipotent inertia action on E[3] by Tate uniformization over the unramiﬁed splitting
+ﬁeld. Both twists are nonsplit multiplicative there since 2 is nonsquare modulo 19. The local
+isogeny ratio is one since both component counts are one and the residue characteristic is prime
+to three. At three the unramiﬁed twist has good reduction and étale isogeny kernel, as the two
+nonidentity kernel points before twisting have distinct reductions. The local ratio is one by the
+minimal diﬀerential formula. At two both kernel characters are ramiﬁed, giving ratio one by local
+duality as in Section 3. All remaining ﬁnite factors are one. At inﬁnity the ratio is 1/3, hence
+b − a = 1.
+                  √
+    Over J = Q( 2) the dual kernel becomes µ3 . Restriction embeds the dual Selmer group
+into the anti-invariant part of J × /J ×3 . Its valuations vanish modulo three outside 2, 3, 19 by
+unramiﬁedness, and also above those primes because each place is ﬁxed by the involution. The
+real quadratic ﬁeld J has class number one by Minkowski. Its units modulo cubes have dimension
+one. Thus b ≤ 1, forcing b = 1 and a = 0.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          9
+
+
+―― Page 10 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                                        20 DECEMBER 2026
+
+
+
+9 The example and a larger family
+The point (x, z) = (1/2, 3/2) has inﬁnite order. Direct counting gives the orders 2, 9, 10 at 3, 5, 13
+respectively. Good reduction injects prime-to-residue-characteristic torsion, and no prime can
+divide rational torsion by these three counts. For a concrete reading prime take q = 7. Before
+twisting, the 3-division polynomial is 3x4 + 4x3 + 6x2 + 3x and has only the root zero modulo
+seven. The twist parameter two is a square there, and 7 ≡ 1 mod 3, so Frobenius  √ is nonidentity
+unipotent. In the dual Selmer √description over J, the fundamental unit 1 + 2 generates the
+unit classes modulo cubes. At 2 ≡ 3 mod 7 its reduction is 4, a noncube. This veriﬁes (1) for
+T = {7}.
+                                  b bounds the full three-Selmer dimension by a + b = 1. Hence
+    The exact sequence for [3] = φφ
+the base rank is exactly one.
+
+Choice of the ﬁxed curve. For a fundamental discriminant u write h(u) for the class number
+of its quadratic ﬁeld. In the rest of the paper let Em be the twist of E0 in Section 8 by m, with
+the corresponding isogeny. Choose a positive fundamental discriminant
+                                                              (   )       (        )       (        )
+                                                             m                m                m
+              m = 8t,     t ≡ 1 mod 8,      t squarefree,             =                =                = −1,
+                                                              3               13               19
+                                              3 ∤ h(m)h(−3m).
+
+The example above has m = 8 and h(−24) = 2, by the reduced forms (1, 0, 6) and (2, 0, 3). For
+any such m the class number hypothesis and the argument of Section 8 give a = 0, b = 1. The
+              √
+kernel ﬁeld Q( m) is real, the primes 3, 19 are inert, and all primes dividing m are ramiﬁed in
+both kernel characters. The type I1 argument at 19 is unchanged. The stable conclusion therefore
+follows from Theorem A.
+
+Choice of the varying quadratic ﬁeld. Fix this m. Take negative  √    fundamental discriminants
+D such that every prime dividing 3 · 13 · 19 · m splits in K = Q( D) and
+
+                                                 3 ∤ h(mD).
+
+Here mD is fundamental. The twist EmD has ratio one for the forward isogeny: inﬁnity contributes
+one by √negativity, and the other factors are one as in Section 8. Over the imaginary quadratic
+ﬁeld Q( mD) the dual Selmer group is again detected by anti-invariant virtual units. The primes
+above 3, 19 are ﬁxed by conjugation, as are the primes above mD. Thus all valuations vanish
+modulo three. Now there are no noncube units and the class group has order prime to three. This
+gives dual Selmer vanishing, hence also forward Selmer vanishing by the ratio. In particular
+
+                                 Sel3 (EmD /Q) = 0,     dim Sel3 (Em /K) ≤ 1,
+
+by the two quadratic eigenspaces and a + b = 1.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                              10
+
+
+―― Page 11 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+10 Counting the two quadratic parameters
+For any ﬁxed ﬁnite list of prescribed quadratic local algebras and a ﬁxed sign, the mean number
+of elements killed by three in the ordinary class group is 4/3 for real ﬁelds and 2 for imaginary
+ﬁelds. We recall the count to justify its use after multiplication of a varying discriminant by a
+ﬁxed integer.
+    A pair of opposite nonzero cubic class group characters gives one non-Galois cubic ﬁeld of the
+same discriminant, and conversely. Indeed conjugation on the class group acts by inversion. The
+resulting cyclic cubic extension of the quadratic ﬁeld is everywhere unramiﬁed and dihedral over
+Q. In the reverse direction, the conductor–discriminant formula for the character induced from
+the quadratic ﬁeld gives trivial relative conductor. Equivalently one counts cubic ﬁelds in which
+inertia at every ﬁnite prime ﬁxes at least one letter. The possible local algebras are unramiﬁed or
+a product of a linear and a ramiﬁed quadratic factor. The quadratic sign algebra is the prescribed
+quadratic algebra.
+    By [BSW, Theorem 2] the ﬁnite masses of these cubic and quadratic counts agree even at the
+speciﬁed places. For a split quadratic the cubic mass is 1/6 + 1/3, and for an unramiﬁed quadratic
+ﬁeld it is 1/2. For a ramiﬁed quadratic the discriminant weight and the order-two automorphism
+group are identical for it and its product with one linear factor. At inﬁnity the cubic-to-quadratic
+mass ratios are 1/3 and 1 for the real and imaginary cases. Quadratic ﬁelds have two global
+automorphisms and non-Galois cubic ﬁelds one. Thus the cubic count relative to the unweighted
+quadratic count has limiting ratio 1/6 or 1/2. Doubling for the two characters and adding the
+trivial one proves the means.
+    Consequently among positive m with the listed local conditions the upper proportions failing
+the individual class number conditions are at most 1/6 and 1/2, respectively. For −3m the
+family is again given by ﬁxed local conditions: at three the valuation becomes one with the unit
+squareclass ﬁxed, and at 2, 13, 19 one multiplies the prescribed squareclass by −3. Conversely the
+local conditions recover m by division by −3. The scaling of the cutoﬀ is ﬁxed. Hence at least
+1/3 in lower proportion of this positive-density proﬁle meet both conditions.
+    For ﬁxed m, the map D 7→ mD also gives exactly a family speciﬁed by ﬁnitely many local
+conditions. At primes dividing m impose the local class of m, which ﬁxes its exact fundamental
+discriminant exponent. At 3, 13, 19 impose the same local class. Dividing by m then gives an
+odd squarefree integer congruent to one modulo eight with all required splittings. The converse
+is immediate. The negative-discriminant mean thus shows that at least half in lower proportion
+pass the condition on h(mD).
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          11
+
+
+―― Page 12 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+11 An indivisible trace
+Let B be the optimal modular elliptic curve in the isogeny class of Em , of conductor N . Write
+Hf for the ring class ﬁeld of K of conductor f . Choose a compatible Heegner point of conductor
+one and let P ∈ B(K) be its trace from H1 , using the Abel–Jacobi map based at the cusp at
+inﬁnity followed by the optimal quotient. We use [KL, Theorem 7.1] at p = 3.
+    Every prime of N splits in K, and three splits as well. The semisimpliﬁcation of the residual
+representation is preserved by isogeny and has characters ψ = χm and ψ −1 ω. At three these
+have Dirichlet values −1 and 0. The only multiplicative prime is 19, nonsplit, and every additive
+prime divides m, where ψ is ramiﬁed. These reduction properties are invariant under isogeny, and
+at each prime dividing m the good original curve has a ramiﬁed quadratic twist with integral j.
+Finally ψ is even. The two Bernoulli factors in [KL, (29)] are
+
+                                          B1,χmD ,   B1,χ−3m .
+
+The nonsplit factor at 19 is 20/19. Both Bernoulli factors are three-adic units by the imaginary
+quadratic class number formula [KL, (35)] and the two class number conditions. Thus [KL] gives
+inﬁnite order of P and
+                                     2
+                                       logωB (P ) 6≡ 0 mod 3,
+                                     3
+where ωB is the modular diﬀerential, since #B(F3 ) = 2 by the local twist and isogeny. The
+optimal Manin constant is a three-adic unit by [MC], since 3 ∤ N . For every Q ∈ B(K), twice
+Q belongs to the formal group at the chosen completion Q3 and its Néron logarithm lies in 3Z3 .
+Consequently (2/3) logωB (Q) is integral, proving P ∈ / 3B(K).
+    The rank of Em /K is therefore at least one and at most one by the Selmer bound in Section
+9. Since EmD /Q has rank zero, Em /Q has rank one.
+
+A cubic quotient. The split prime 13 is prime to N D. The ring class group of conductor 13 has
+order 12h(D) by the class number formula, as the only units are ±1. Choose a quotient of order
+three and write M/K for the associated cyclic extension. Complex conjugation acts by inversion,
+so M/Q has group S3 . The conductor divides 13 and the cubic subﬁeld F has | Disc F | ≤ 132 |D|
+by induction of the cubic character. The quotient is allowed to be unramiﬁed.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                       12
+
+
+―― Page 13 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+12 Rank exactly two over the cubic ﬁeld
+Trace the compatible conductor-13 Heegner point from H13 to M , obtaining Y ∈ B(M ). The
+split-prime Hecke relation gives
+
+                                     TrM/K Y = (a13 (B) − 2)P = 2P.
+
+Indeed the 14 cyclic subgroups of order 13 of the CM curve of conductor one have two horizontal
+quotients, one for each prime above 13. The other 12 give the conductor-13 orbit over H1 by
+complex multiplication reciprocity, since the split Cartan modulo scalars acts transitively on lines
+other than its two eigenlines. The horizontal translates each have trace P to K. Applying the
+optimal quotient to the Hecke correspondence gives the formula, as the cusp at inﬁnity is ﬁxed
+with total multiplicity 14. Finally a13 (B) = 4 by the twist condition and the point count of
+Section 9.
+   The trace is indivisible by three in B(K). Moreover B(M )[3] = 0: the two composition
+characters are nontrivial over K by their ramiﬁcation at two and remain so over the odd-degree
+extension. If Y belonged to B(K)⊗Q after rationalizing, multiplying it by the order of the torsion
+in B(M ), prime to three, would put it in B(K). Taking traces contradicts indivisibility. Thus
+B(M ) gains rank over B(K), so the standard representation occurs, giving g(F ) ≥ 1 also for Em .
+
+Upper bound. Use the cyclic descent of Section 5 over K. We show Selλ (A/K) ⊆ Sel3 (Em /K)
+for this choice of M . At 13 Frobenius on Em [3] has both eigenvalues −1, so even total ramiﬁcation
+is harmless. At primes dividing m the full local H 1 is zero since inertia has no invariants on either
+composition factor. At 19 the same vanishing follows because the inertia invariants form the kernel
+line, on which Frobenius is −1. In both cases use local self-duality and the Euler characteristic
+formula away from three.
+    At three the extension is unramiﬁed and Em has good reduction. The restriction of scalars
+and its trace kernel extend to abelian schemes over the local integers, as seen after an unramiﬁed
+splitting extension. There λ is a ﬁnite ﬂat isogeny with kernel the diagonal Em [3], so its Kummer
+image comes from ﬂat cohomology over the integers. This is the ordinary local condition since
+H 1 of the good elliptic scheme over the integers vanishes by Lang’s theorem and Hensel lifting.
+At all remaining places the ordinary condition holds by Section 5. Thus g(F ) ≤ 1 by Sections 6
+and 9, proving equality. Distinct D give distinct F and the cutoﬀ loss is bounded. This proves
+Theorem B.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           13
+
+
+―― Page 14 of 14 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+Scope and an explicit lower bound
+For m = 8 the complex rank-two family can be bounded below explicitly. The number of negative
+fundamental discriminants D up to absolute value Y with 2, 3, 19, 13 split is asymptotic to
+                                                   3 1 3 19 13
+                                                                 Y
+                                                   π 2 3 8 40 28
+by quadratic local masses. The condition 3 ∤ h(8D) retains at least half in lower proportion.
+Taking Y = X/132 and using the Davenport–Heilbronn total count X/(3ζ(3)) asymptotically, the
+lower proportion among all cubic ﬁelds is at least
+
+                                          3ζ(3) 3 1 3 19 13
+                                                                > 0.000089.
+                                          2 · 132 π 2 3 8 40 28
+This deliberately conservative bound chooses only one cubic ﬁeld per successful resolvent. The
+stable family in Theorem A uses its own auxiliary primes, and we have not evaluated its constant.
+Neither construction determines the actual limiting share or excludes a tail at larger ranks.
+
+Sources and comparisons
+     BK M. Bhargava, Z. Klagsbrun, R. Lemke Oliver and A. Shnidman, Three-isogeny Selmer
+        groups and ranks of abelian varieties in quadratic twist families over a number ﬁeld,
+        Theorem 2.1, equation (9.2) and Section 10.
+
+  BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global ﬁelds
+      I, Theorem 2. See also H. Davenport and H. Heilbronn, On the density of discriminants
+      of cubic ﬁelds II, Proc. Roy. Soc. London Ser. A 322 (1971).
+
+    MR B. Mazur and K. Rubin, Diophantine stability, Sections 7–9, for the trace-kernel con-
+       struction and selection of ramiﬁed primes using Selmer localizations.
+
+     DD T. and V. Dokchitser, Root numbers and parity of ranks of elliptic curves, Theorems
+        1.2 and 1.8.
+
+     KL D. Kriz and C. Li, Goldfeld’s conjecture and congruences between Heegner points, Forum
+        Math. Sigma 7 (2019), e15, Theorem 7.1, equations (29), (35) and Corollary 8.3.
+
+    MC A. Agashe, K. Ribet and W. Stein, The Manin constant, Theorem 2.3 citing Mazur for
+       the prime-to-level assertion at odd primes.
+
+       G P. Graham, Elliptic curves with rank zero and rank one over positive proportions of
+         cubic ﬁelds, December 2026 preprint. This gives an earlier approach varying quadratic
+         resolvents for certain rank-zero twists of 19a3, including results on analytic ranks. Our
+         conductor-13 argument follows Section 5 of that paper. We apply the published Heegner
+         congruence directly and replace the analytic upper bound by descent. Here the original
+         curves have rank one.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        14

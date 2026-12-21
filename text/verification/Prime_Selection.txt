@@ -1,0 +1,475 @@
+Prime_Selection.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                               20 DECEMBER 2026
+
+
+
+Conditional prime selection
+in abelian extensions
+Companion to Lemmas 1.4 and 5.3 of Rank stability and Selmer groups in abelian extensions of the rationals
+A marked prime has to satisfy a prescribed list of local values. After seeing one copy of the prime
+we may choose a new test field and sample a second copy with the same list. Does the second
+Frobenius still have the predicted distribution when the list grows with the conductor? The issue
+is that a very small probability appears in the denominator.
+
+The result
+
+Fix the odd prime p, a bound Q for the scalar order q = pk , and a bound D for the degree of the
+test field over the cyclotomic base. Set T = ⌈log log X⌉. In the setting of the two lemmas, away
+from histories of total probability o(1), the following holds uniformly for all feasible width and
+evaluation conditions with |B| ≤ T 2 + O(1). Let Pb be the empirical law on the conjugacy classes
+of the test group, counting an omitted prime in the denominator only. Let P be the corresponding
+conditional group law. Then
+                                             ∑
+                                        T2         |Pb (x) − P (x)| = o(1).
+                                             x∈A
+
+
+Every possible class event has empirical probability at least 1/(2D) for large X. The number of
+admissible marks exceeds any fixed power of log X. The same conclusions hold with a lower bound
+on the mass of the condition in place of the length bound, as on page 7.
+
+What Lean checks
+Marked.conditional_prime_law starts with counts for individual conjugacy classes at two endpoints,
+in groups of order at most Dq. It proves the displayed conclusion in rational epsilon form. A
+signed counting identity over Z/qZ replaces complex Fourier inversion. Separate theorems control
+exceptional histories, repetitions and adaptive trials. The arithmetic realization and the external
+analytic estimates on pages 5–6 remain mathematical inputs.
+
+Independent verification
+A fresh GPT-6.3 reviewer rebuilt and replayed the 17 modules used by the final theorem. The full
+project separately passed a clean build and kernel replay for all 53 source modules plus the root
+import.
+
+
+
+
+The conditional estimate is one part of the proposed rank stability argument. The full theorem for elliptic curves
+has not been formalized.
+
+
+Research supplement       /   Lean 4.19.0                                                                  1 / 9
+
+―― Page 2 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                      20 DECEMBER 2026
+
+
+
+Which prime is being sampled?
+
+Fix F = Q(ζph ), 1 ≤ k ≤ h, and q = pk . For the cyclic case take h = k = 1, independently of the
+number of selected positions. Outside the fixed bad primes, a rational prime t ≡ 1 mod ph admits
+φ(ph ) markings of the specified inertia type. They are the degree-one primes t of F over t. With
+compatible roots of unity the local value ab at a rational prime b ̸= t is characterized by
+
+                                            ζqab ≡ b(t−1)/q   (mod t).
+
+This is the action of arithmetic Frobenius on b1/q , since raising the root to the tth power multiplies
+it by b(t−1)/q . The test uses a mark, so counting once per rational prime would generally give the
+wrong law on the local values.
+
+The two probability spaces
+Write M/F for the chosen Galois test field, U = Gal(M/F ) and R = Z/qZ. For the prescribed set
+B let
+               G = Gal M (b1/q : b ∈ B)/F , ρ : G −→ U,         κ : G −→ RB .
+                        (                    )
+
+The class label is c(g) = [ρ(g)] ∈ A = Cl(U ). The width cut is a predicate W on A. Fix a ∈ RB
+and put
+                       W = {g : κ(g) = a, W (c(g))},     w = |W|/|G| > 0.
+For a uniform g in W, the law of c(g) is P .
+Let Y contain the marked degree-one primes in the interval after the fixed exclusions and before the
+two cuts. Write gy for a Frobenius representative. At primes over the already exposed support, use
+any lift of the data in the smaller torsion and radical field, where the marked prime is unramified.
+A lift exists by restriction. Mark these primes inactive. The set YW = {y : gy ∈ W} includes
+inactive marks. Precisely,
+
+                                            #{y ∈ YW : y active, c(gy ) = x}
+                                 Pb (x) =                                    .
+                                                         |YW |
+
+All conditions use only the class and the abelian readings. At an inactive mark only the width
+and the readings matter.
+
+A check with dependent readings
+In the finite test in finite_check.py, take G = SL2 (F3 ) × Z/9 and let t be the quotient by the
+quaternion subgroup of order eight in the first factor. Use κ(x, z) = (z, 3t(x), 2z + 3t(x)). Only 27
+of the 729 vectors occur. The script checks 162 feasible combinations of a vector and a nonempty
+width cut. Scoring one mark zero in the numerator leaves a detectable deficit of 1/|YW | in its cell.
+
+
+
+
+Marked.cell_mean and Marked.to_raw check the sampling convention. The marking and Frobenius identifi-
+cations are used on paper.
+
+
+Research supplement       /   Lean 4.19.0                                                       2 / 9
+
+―― Page 3 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                                20 DECEMBER 2026
+
+
+
+One scalar detects a whole vector
+
+For u, v ∈ RB , put u · v =                               k−1 ∈ R. The following identity uses only integers.
+                                   ∑
+                                    b ub vb and t0 = p
+
+                                                 1u·v=0 − 1u·v=t0 = q |B| 1v=0 .
+                                         ∑ (                      )
+                                                                                                           (1)
+                                       u∈RB
+
+For v = 0 every summand is one. Otherwise pick a nonzero coordinate vb = pj z with j < k and
+z a unit. A vector supported there with entry pk−1−j z −1 has dot product t0 . Translation by
+this vector bijects the zero fibre with the t0 fibre. This also explains why 1 would be a wrong
+replacement for t0 . Over Z/9Z and v = (3) the image is {0, 3, 6}. Each value has three preimages,
+and there are none over 1. The argument includes B = ∅.
+
+What the analytic estimate has to see
+Apply (1) to v = κ(g) − a. For fixed u the signed summand times 1W (c(g)) f (c(g)) depends only on
+the class in U and the scalar u · κ(g). Choose integer representatives for ub and set
+                              ∏
+                      αu =         (b1/q )ub ,       Mu = M (αu ),       Gu = Gal(Mu /F ).
+                               b
+
+                                                 u·κ(g)
+Then αuq = b bub and g(αu )/αu = ζq
+            ∏
+                                            . The fixed roots of unity make the scalar a homomor-
+phism. The pair consisting of restriction to M and this scalar embeds Gu into U × R. In particular
+|Gu | ≤ Dq.
+A pair consisting of a class in U and a scalar is either absent or a single class of Gu . Indeed a
+conjugator in U lifts by surjectivity, preserves the scalar and thus gives the specified element by
+injectivity of the pair. Restriction from G to Gu preserves uniform measure. This argument works
+when the radical already lies in M .
+
+Why the joint distribution matters
+In the preceding example the 729 scalar probes give quotient orders 24, 72 and 216 with multiplicities
+81, 162 and 486. The scalar can already be determined by the first factor or can introduce another
+factor of three or nine. Treating the scalar as uniform on R independently of the first factor fails
+on the first two groups of probes. The calculation above uses the actual class sizes in each quotient.
+
+
+
+
+Probe.orthogonality, Kummer.Radicals.descend and ClassCounts.bounded_counts separate the count-
+ing identity, the group action and the use of the small quotient.
+
+
+Research supplement       /   Lean 4.19.0                                                              3 / 9
+
+―― Page 4 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                    20 DECEMBER 2026
+
+
+
+The finite error budget
+
+Let n = πF (H1 ) − πF (H0 ) > 0. At each endpoint assume a count for every class C of every Gu
+with
+                                                       |C|
+                                  πC (Hi ) − πF (Hi )       ≤ Ri .
+                                                      |Gu |
+In each class the endpoint difference equals the active count plus between zero and Z extra primes.
+Suppose that Y has at most Z inactive marks. Restoring any subset of them changes the difference
+from the raw count to a number in [−Z, Z]. Thus the same budget works for both the numerator
+and the denominator. Put
+                                      R1 + R0 + Z
+                                 e=                 ,    E = |A| q e.
+                                            n
+For any class function |f | ≤ 1, let x be its active sum over YW divided by n and put y = |YW |/n.
+Let v = |G|−1 g∈W f (c(g)). Each scalar test costs at most E by summing over pairs. Averaging
+               ∑
+
+(1) costs no further factor. Hence |x − v| ≤ E and |y − w| ≤ E.
+
+The cost of division
+When E < w, we have y > 0 and |x| ≤ y. The identity
+
+                                   w(x/y − v/w) = (x − v) + (w − y)x/y
+
+gives an error at most 2E/w. Apply this inequality with f (x) = sgn(Pb (x) − P (x)), taking either
+sign at zero. This single rational test gives
+                                            ∑
+                                                |Pb (x) − P (x)| ≤ 2E/w.                       (2)
+                                            x
+
+The triangle inequality now covers every complex test of modulus at most one. No factor of one
+half is used for the subprobability law.
+
+A sharper threshold for positive events
+Given κ = a, the restriction to U is uniform on a coset of ρ(ker κ). Cutting by width leaves a
+uniform subset of at most D elements. Every possible event therefore has group probability at
+least 1/D. Its joint mass and w are each at least 1/(Dq |B| ) by counting in the compositum. If
+3E ≤ 1/(Dq |B| ), the numerator retains at least 2/3 of its ideal value and the denominator is at
+most 4/3 of its ideal value. This gives 1/(2D).
+
+
+
+
+Selection.Model.from_endpoints, Discrepancy.all_labels
+and Selection.Model.positive_from_endpoints give the absolute and relative estimates.
+
+
+Research supplement       /   Lean 4.19.0                                                   4 / 9
+
+―― Page 5 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                           20 DECEMBER 2026
+
+
+
+One exceptional set for every exposure
+Let m0 , m1 be the two completed outside-pN conductors. They may share almost all their primes.
+The argument below needs only the marginal divisor bound
+                                                                 ω(s)
+                                              P(s | mi ) ≤ C W0         /s
+
+for square-free s prime to pN , with fixed C, W0 . On retained data this is a bound for the original
+mixture. Discarded outcomes have zero mass. The bound is never invoked after fixing rare values.
+If s | m0 m1 , allocate each prime of s to one copy in which it occurs. Bounding an intersection by
+the geometric mean of the two masses gives
+                                  ∑ √
+                                            P(u | m0 )P(v | m1 ) ≤ C(2 W0 )ω(s) s−1/2 ≪ s−1/3 .
+                                                                             √
+            P(s | m0 m1 ) ≤
+                                 uv=s
+
+The last inequality absorbs primes below (4W0 )3 into a constant. One copy is covered by taking
+the two conductors equal.
+
+A quantitative bound
+Take D∗ = DQ maxF [F : Q]. For a bad Galois extension V /F of relative degree at most DQ
+let sV be the product of rational primes outside pN under its ramification. Then ∆V ≤ C0 sD∗
+                                                                                          V .
+Primes larger than D∗ are tame and the different exponents at smaller primes are bounded in
+fixed degree. The cyclotomic base is ramified only at p.
+Fix 0 < ϵ < 1/(12D∗ ). By Lemke Oliver–Smith, Definition 1.8 and Theorem 1.9, the cumulative
+count of such ϵ-bad fields below Y is O(Y 1/(12D∗ ) ). At any stage the revealed support divides
+m0 m1 . Thus a bad field encountered at any stage with ∆V ∈ [Y, 2Y ) costs in total
+
+                                   O Y 1/(12D∗ )−1/(3D∗ ) = O(Y −1/(4D∗ ) ).
+                                     (                       )
+
+
+                                        −1/(4D∗ )
+Summing above Y0 gives O(Y0                         ), including the finite choice of bases. This bound is
+independent of the number of trials.
+
+
+
+
+Support.BadFields.exceptional_power uses bands of ratio 212D∗ .
+Boxes.exceptional applies it to the retained mixture.
+
+
+Research supplement       /   Lean 4.19.0                                                           5 / 9
+
+―― Page 6 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                         20 DECEMBER 2026
+
+
+
+Applying the two analytic theorems
+
+Write LX = log X. Take η = 1/20 in Lemma 5.3 and η = 1 in Lemma 1.4. With H the lower
+endpoint, the interval ratio is 1 + L−a
+                                     X
+                                       0
+                                         for a0 = 2 and 1 respectively, and log H ≫ LηX . Set
+           η/3
+Y0 = exp(LX ).
+
+Checking Lemke Oliver–Smith, Theorem 6.7
+
+Each field Mu has degree at most DQ over F . Its absolute discriminant is ≪ X 2D∗ by the
+same local bound, since the ramification support outside pN divides the completed product.
+Both endpoints exceed every fixed power of log ∆Mu . The bad extensions in the theorem are
+those contained in Mu . They are supported on the primes already available to the test. Off the
+exceptional histories of page 5 each satisfies
+                                                        2η/3
+                                      (log(3∆V ))2 ≪ LX        = o(log H).
+
+The extra real-zero condition in Definition 6.3 concerns quadratic extensions. The image on E[p]
+over F is SL2 (Fp ) by the full-image hypothesis and the cyclotomic intersection. Its elementary
+generators have odd order, and the kernel in Gu is a p-group. This precludes a quadratic quotient,
+including at p = 3. Thus for√either endpoint t and every class C of Gu the error from πF (t)|C|/|Gu |
+is at most (t/ log t) exp(−c log t) with uniform c > 0.
+
+Counting the whole interval
+                                                    √
+For the fixed base use πF (t) = Li(t) + OF (te−cF log t ), obtained for example from Thorner–Zaman
+(1.2) on F/F . A fixed exceptional zero β < 1 contributes√OF (tβ ), absorbed here. Subtraction
+gives n ≍ H/(LaX0 log H). Higher residue degrees cost OF ( H) and the primes over pN and the
+exposed product cost OF (log X). These bounds cover both uses of Z on page 4. After division,
+               η/2
+e ≪ exp(−c′ LX ) for a smaller c′ > 0.
+
+
+
+
+Lemke Oliver and Smith, arXiv:2405.08383, Definitions 1.8 and 6.3, Theorems 1.9 and 6.7. Thorner and Zaman,
+arXiv:1803.02823, equation (1.2). These analytic theorems are external to Lean.
+
+
+Research supplement       /   Lean 4.19.0                                                           6 / 9
+
+―― Page 7 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                            20 DECEMBER 2026
+
+
+
+When the list of readings can grow
+
+By (2) a sufficient criterion is T 2 E/w → 0. In the manuscript w ≥ 1/(Dq |B| ), so the loss from
+division is exp(O(T 2 )). One can instead use the actual joint mass w. With the same uniform
+analytic estimates, any fixed δ ∈ (0, c′ ) permits
+
+                                        log(1/w) ≤ (c′ − δ)(log X)η/2 .                                   (3)
+                                        η/2
+Indeed E ≤ DQe and T 2 e−δ(log X) → 0. Also |YW | ≥ n(w − E), which beats any power of log X.
+For example it suffices that log | im κ| + log D satisfy (3), because conditional on any possible
+vector at least a 1/D fraction of the coset survives a feasible width cut. The ramification and
+discriminant budgets must still hold. This relaxation concerns sampling alone.
+
+The precise version in Lean
+The checked proof uses rational bounds. Choose positive integers m, d with m > 2 log 2/η and
+d log 2 > 3. Write
+                                          ⌊T /m⌋
+                             Sm (T ) = 2 2       , L(T ) = 2dT +c .
+Then log Sm (T ) = o((log X)η/2 ). For large X we have H ≥ (Sm (T ))4 , and the logarithmic integral
+increment exceeds H/L(T ) with room to round both main terms to rationals. Take I.hi, I.lo to be
+actual base counts. The two base remainders and both class remainders are at most H/Sm (T ),
+and Z 2 ≤ H(L(T ))2 . These are the inputs of Increments. For a nonintegral endpoint one may
+use an integer height scale comparable with H throughout. The lemma Base.grows proves the
+positivity required to construct the interval.
+Under these inputs the checked law allows either |B| ≤ T 2 + b0 or
+
+                                              Sm (T ) w ≥ Sr (T )
+
+for fixed positive integer r. Take r > m to allow small masses. For example |G|2 ≤ Sm (T ) suffices
+with r = 2m for large T . For any ε > 0, K ≥ 0 rational and integer ℓ ≥ 0, one cutoff gives
+T 2 ∥Pb − P ∥1 < ε and |YW | > K2ℓT for every such model.
+
+
+
+
+The logarithmic comparisons and (3) are on paper. The two explicit rational alternatives are in PrimeLaw.lean.
+
+
+Research supplement       /   Lean 4.19.0                                                              7 / 9
+
+―― Page 8 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                     20 DECEMBER 2026
+
+
+
+From one step to an adaptive search
+Discard collisions in the selected intervals and enforce the conductor cut with their upper endpoints.
+Once outside choices, occupied intervals and required types are fixed, every allowed tuple of marks
+has the same weight. This is the product description from Sections 1.3 and 5.3 of the manuscript.
+Conditioning on a separate vector in each position restricts each factor separately. Conditioning
+on a constraint coupling positions would require a new argument.
+
+Revealing the first copy
+Draw two independent tuples with replacement given the vector labels. Reveal the whole first
+copy, then reveal positions of the second. If a history A specifies the labels and depends only on
+the baseline and the past, at an unrevealed position we have
+
+                                    P(A and success) = P(A) Pb (target).
+
+The target, test field and lifts can depend on that history. In Lean, Marked.endpoint_of_history
+uses a bijection between the unrevealed cell and YW , with pointwise identification of the active
+success event. The identity holds even for zero-mass histories.
+
+Paying for exceptions only once
+In s blocks of b trials, search for one required hit in each block, stopping at its first success. At
+each live history the conditional probability of success is at least 1/(2D). On a newly exceptional
+history stop and charge the common discard set. A repeated prime can be charged on its draw.
+The total mass of discard or failure on the target set is at most
+                                                                      )b
+                                                                  1
+                                                         (
+                                            P(discard) + s 1 −             .
+                                                                 2D
+This follows by contraction of the pending mass for each block. It never requires the law conditional
+on future success. With at most J markings above one rational prime and at least n0 marks per
+qualifying cell, the extra repeat cost across k0 positions is at most k0 J/n0 . For k0 = O(T 2 ) the
+abundance bound suffices.
+
+The cyclic width cut
+For widths {0, 1} a lift of −I fixing the readings translates every nonsilent matrix to a silent one.
+In odd characteristic a determinant-one matrix with eigenvalue 1 cannot also have eigenvalue −1.
+Translation is injective, so the conditional silent probability is at least 1/2 − o(1). This uses a
+separate symmetry of the action.
+
+
+
+
+Relative.failure, Repeats.retained and GroupLaw.silent_probability address the three distinct esti-
+mates.
+
+
+Research supplement       /   Lean 4.19.0                                                      8 / 9
+
+―― Page 9 of 9 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                            20 DECEMBER 2026
+
+
+
+What to check in the source
+The new development adds 22 modules to the earlier 31. In namespace Selmer, start with
+Marked.conditional_prime_law in PrimeLaw.lean. The cutoff precedes the quantifiers over the
+finite models, so the bound applies uniformly as the history changes. In particular, the proof never
+asks for pre-existing estimates conditional on a vector.
+
+Reading the hypotheses
+
+Source object                          What a number theorist supplies
+                                       The actual restriction maps, the class quotient, the uniform degree
+Selection.Model                        bound and a feasible condition.
+                                       The restriction onto the one-radical field and its two readings. See
+ClassCounts.Scalar                     Kummer.lean for the group action calculation.
+                                       The two integer counts for a small class, their absolute errors and
+ClassCounts.Endpoints                  the number of extra primes relative to the active marks.
+                                       The base main-term increment and the rational majorants on page 7.
+Increments
+                                       Discriminant versus ramified support and a cumulative upper bound
+Support.BadFields                      for bad fields, used separately on page 5.
+                                       A mixture of retained boxes with the original marginal divisor bound.
+Boxes.completed                        The theorem transfers the bound to the two completed copies.
+                                       A search with past-measurable decisions, valid tests and a discard
+Relative.failure                       set covering interruptions.
+
+
+Scope of the review
+Independent AI referees examined the manuscript, the formal translation and the final class-count
+theorem in separate fresh contexts. The manuscript now specifies the quantitative prime ideal
+estimate and distinguishes the limiting transition from its finite approximation. The review
+summaries and prompts are in Prime_Reviews.md. No human referee has certified these claims.
+The next arithmetic checks are the conductor-to-product identification, the realization of the small
+fields and endpoint estimates, and the instantiation of the actual adaptive searches. The cochain
+comparison in the earlier supplement is a separate issue. The full density theorem still requires
+these arithmetic arguments.
+
+
+
+
+Reproduction instructions and the transcript are in lean/README.md and lean/CHECKS.txt. The replay audits
+local declarations using the Lean kernel.
+
+
+Research supplement       /   Lean 4.19.0                                                             9 / 9

@@ -1,0 +1,316 @@
+OddStep.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 6 ――
+
+
+RESEARCH NOTE                 /   STABLE EXTENSIONS                               20 DECEMBER 2026
+
+
+Stable cyclic steps at odd primes
+including three
+Auxiliary ramiﬁcation with no new local Selmer classes
+
+    Let K be a number ﬁeld, p an odd prime and E/K an elliptic curve of any rank. Let ρ be the
+action on V = E[p]. Write D(L/K) = NK/Q dL/K . No endomorphism or ﬁniteness conjecture is
+assumed.
+
+Theorem. Suppose ρ(GK ) contains SL2 (Fp ). Fix ﬁnitely many places of K to split completely,
+a ﬁnite extension H/K to avoid and a ﬁnite list of rational primes to exclude from ramiﬁcation.
+Put                                         (            )
+                                          1          p
+                  h = [K(µp ) : K],  δ=       1− 2         ,    κ = (p − 1)δ.
+                                          h        p −1
+There are
+                                           ≫ X 1/(p−1) (log X)κ−1
+cyclic extensions L/K of degree p, counted once up to K-isomorphism, satisfying the prescribed
+splitting and exclusions, with
+
+                             D(L/K) ≤ X,      [LH : H] = p,         E(L) = E(K).
+
+Each can be required to ramify at a prime q of absolute residue degree one, of norm ≫ X 3/(4(p−1)) ,
+with no other ramiﬁcation in L/K over the same rational prime. This rational prime is unramiﬁed
+in the normal closure of H/Q. With Nq ≍ X 1/(p−1) one obtains ≫ X 1/(p−1) / log X extensions.
+All constants may depend on the ﬁxed data.
+
+    For example, over Q at p = 3 with full image this gives ≫ X 1/2 (log X)−3/8 stable cyclic cubics.
+This is a lower count, insuﬃcient to deduce a positive proportion among cyclic cubics or among
+all cubic ﬁelds. One such ﬁeld suﬃces as a ﬁxed earlier step in a tower.
+
+
+
+
+AI-assisted research draft for specialist review. The argument adapts Mazur–Rubin [MR]. No priority or formal
+veriﬁcation claim is made.
+
+
+―― Page 2 of 6 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+1 The selection of ramiﬁed primes
+The method, the critical and silent primes, and the logarithmic exponent come from [MR, §§9 and
+11]. Their hypothesis (H.5) excludes a cyclic quotient of order p over K(µp ). At p = 3, SL2 (F3 )
+has a normal quaternion subgroup with quotient C3 . We therefore select critical primes without
+prescribing their action on radicals of units. A separate argument, using −I, lets us meet the unit
+constraints afterwards. We only need degree p.
+    Choose a ﬁnite set S containing the prescribed places, all places above excluded rational
+primes, the archimedean places, the places over p and all places of bad reduction. Enlarge it so
+its ﬁnite primes generate Cl(K). For v ∈  / S, write
+                                           1
+                                     Uv = Hur (Kv , V ) = V /(Frv −1)V.
+
+This is the ordinary local Kummer image. Indeed E has good reduction and multiplication by p is
+invertible on the formal group. Unramiﬁed division follows by lifting from the algebraic closure of
+the residue ﬁeld, and both spaces have dimension dim V Frv . Call a prime critical if its Frobenius
+on V is nontrivial unipotent and silent if the Frobenius has determinant one and no eigenvalue one.
+The corresponding dimensions of Uv are one and zero. The Weil pairing implies Nv ≡ 1 mod p in
+either case.
+
+Lemma 1.1. There is a ﬁnite set T of critical primes outside S such that
+                                                          ⊕
+                                          Selp (E/K) −→         Uv
+                                                          v∈T
+
+is an isomorphism.
+
+Proof. If no nonzero classes remain, stop. Otherwise let c be a cocycle for a nonzero class vanishing
+at previously selected primes. Its restriction to GK(V ) is a surjective homomorphism to V . Indeed
+H 1 (ρ(GK ), V ) = 0, since the central element −I acts as the identity on group cohomology by inner
+action and also as −1 on coeﬃcients. Inﬂation–restriction gives nonvanishing and irreducibility
+gives surjectivity.
+     Choose g ∈ GK acting by a nontrivial unipotent u. Multiplying on the left by an element of
+GK(V ) makes c(g) nonzero modulo (u − 1)V . This condition is invariant under conjugating g and
+transporting the quotient. Apply Chebotarev to the ﬁnite joint image of (c, ρ) in V ⋊ GL(V ). A
+fresh prime in this conjugacy class lowers the dimension of the kernel by exactly one. Iteration
+gives the isomorphism.
+
+Relaxing local conditions. A class of H 1 (K, V ) satisfying ordinary Kummer conditions oﬀ T
+automatically satisﬁes them at T . Pair it with every ordinary Selmer class via the Weil pairing
+and sum local invariants. Terms oﬀ T vanish by local Kummer self-duality and the total is zero
+                                                               ⊕
+by reciprocity. By the lemma its localizations at T annihilate   Uv , which is its own annihilator
+by local Tate duality.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            2
+
+
+―― Page 3 of 6 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+2 Solving the unit constraints
+          ×       ×
+Let B = OK,S /(OK,S  )p . The natural map into K × /K ×p is injective by valuations outside S. The
+group B is ﬁnite by the S-unit theorem.
+
+Lemma 2.1. There is a ﬁnite set T0 of silent primes outside S ∪ T such that
+                                                  ∏
+                                          B −→          Ov× /(Ov× )p
+                                                 v∈T0
+
+is injective. Here Ov is the local ring of integers.
+
+Proof. Take a nonzero class represented by b. It remains nonzero over K(µp ) by the degree,
+which divides p − 1. Choose g ∈ GK(µp ) moving a pth root of b. If ρ(g) has eigenvalue one, both
+eigenvalues equal one, since it has determinant one. Take a ∈ GK lifting −I. It ﬁxes µp , so ap
+ﬁxes the pth root of b, whereas ρ(ap ) = −I. Replacing g by ap g in this case preserves its action
+on that root and makes both eigenvalues −1.
+                                    √
+    Chebotarev applied to K(V, p b)/K gives a silent prime outside any speciﬁed ﬁnite list at
+which the class is nonzero. Indeed Frobenius ﬁxes µp and moves every pth root of b. This holds
+for its conjugates, and b is a unit at the chosen prime. Repeat for every nonzero element of B.
+
+    Fix any nonempty ﬁnite set R of silent primes outside S ∪ T ∪ T0 . At each prime of R ∪ T
+independently prescribe a nonzero homomorphism from the units to the additive group Fp . There
+are p − 1 choices per prime because the residue multiplicative group is cyclic of order divisible by
+p and the higher units are pro-` for ` ̸= p. By dualizing Lemma 2.1 we can choose unit characters
+on T0 so the sum is zero on B. Elsewhere outside S use zero on units, and on S impose the zero
+character on each full local group.
+    This gives a continuous idèle class character. Indeed the idèles are the product of K × with
+                                           ∏             ∏
+                                                 Kv× ×          Ov×
+                                           v∈S           v ∈S
+                                                           /
+
+since the primes of S generate the class group. The intersection is the diagonal group of S-units,
+on which the local sum vanishes. By global class ﬁeld theory the resulting cyclic degree-p extension
+splits at S, ramiﬁes at every prime of T ∪ R, and has additional ramiﬁcation only in T0 . Every
+ramiﬁed prime is tame and totally ramiﬁed. With R ﬁxed, distinct prescriptions give distinct
+characters, and each ﬁeld corresponds to exactly p − 1 nonzero scalar multiples of a character.
+
+Scope of the correction. The silent primes in T0 may be reused for every choice of R. Their
+local conditions give no global obstruction in the argument below. This replaces the need to keep
+all the critical primes split in a Kummer extension of the S-units.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           3
+
+
+―― Page 4 of 6 ――
+
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+3 Why these extensions add no rank
+Here we give the prime-degree calculation directly. It is the trace-zero version of [MR, Lemma 7.3,
+Proposition 7.8, Proposition 8.8 and the proof of Proposition 9.17(ii)]. Write A for the kernel of
+                                                                                  ∑
+the trace ResL/K E → E. Geometrically its points are tuples (Pi )i mod p with i Pi = 0. Choose
+a cyclic numbering for which a generator σ of Gal(L/K) acts by (σP )i = Pi+1 . This permutation
+commutes with the Galois descent action. The endomorphism λ = 1 − σ of A has ﬁnite kernel
+the diagonal copy of V and is an isogeny. Thus
+
+                                          A(K)/λA(K) ,→ H 1 (K, V ).
+
+    For P ∈ A(K) solve λQ = P over an algebraic closure. Explicitly,
+
+                                                             ∑
+                                                             p−2
+                                 Qi+1 = Qi − Pi ,    pQ0 =         (p − 1 − j)Pj .
+                                                             j=0
+                                     ∑
+The second equation enforces           i Qi = 0. The cocycle gQ − Q is diagonal. Let c be its class.
+
+
+Split and unramiﬁed places. At a split place there is no permutation in the local Galois
+action. Reading the zeroth coordinate shows that c is the ordinary Kummer image of the displayed
+weighted sum in E(Kv ). This includes all v ∈ S. At an unramiﬁed place outside S the Pi are
+deﬁned over an unramiﬁed extension. We can divide the weighted sum by p over the maximal
+unramiﬁed extension by good reduction, since p is a unit. Inertia ﬁxes all the Qi , so locv c ∈ Uv .
+
+Totally ramiﬁed places. At every ramiﬁed v put w | v in L. All Pi are deﬁned over Lw and
+have the same reduction P because they are conjugate and the extension is totally ramiﬁed. Thus
+pP = 0 and the weighted sum reduces to [p(p − 1)/2]P = 0, using oddness. Choose Q0 in the
+formal group over Lw by invertibility of p there. All Qi are then deﬁned over Lw , so c restricts to
+zero over Lw . Restriction on Uv is injective, since the residue ﬁelds coincide and V is unramiﬁed.
+At a silent place the entire local H 1 vanishes by local duality and the Euler characteristic formula
+away from p, since V is self-dual with Tate twist and has no invariants.
+    Hence c is ordinary oﬀ T , and therefore ordinary everywhere by Section 1. At T it is both
+unramiﬁed and zero after restriction, so vanishes locally. The isomorphism of Section 1 forces
+c = 0. Thus λ is surjective on A(K). If A(K) had positive rank, its rationalization would
+                                                 ∑
+be a nonzero vector space over Q(ζp ) since i σ i = 0 on A. The absolute determinant of λ
+would be a positive power of p, contradicting surjectivity on the free quotient. Consequently
+rank E(L) = rank E(K), as trace has image containing pE(K).
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                4
+
+
+―― Page 5 of 6 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+4 Counting and the marked prime
+There are only ﬁnitely many rank-stable extensions of degree p that add a point. Indeed pP −
+TrL/K P is torsion when the ranks agree. Its bounded degree gives ﬁnitely many possible values
+by Northcott and comparison of heights. Subtracting an element of E(K) from P lets us choose
+the trace from a ﬁxed ﬁnite set of representatives modulo pE(K). Multiplication by p has ﬁnite
+ﬁbres, so there are only ﬁnitely many possible representatives P . Each non-base point generates
+L by primality of the degree. We may delete these ﬁnitely many ﬁelds.
+    Let P be the silent primes outside S ∪ T ∪ T0 , excluding also the rational primes ramiﬁed in
+the normal closure of H/Q and the residue characteristics in S ∪ T ∪ T0 . Their Chebotarev density
+is δ. Indeed the determinant image has size h and its kernel is SL2 (Fp ). Exactly p2 elements of
+this kernel have eigenvalue one, namely the identity and p − 1 nontrivial unipotents per ﬁxed line,
+among p(p2 − 1) elements.
+              ∏
+    Put C = v∈T ∪T0 Nv and Y = X 1/(p−1) /C. For each squarefree ideal a supported on P with
+Na ≤ Y 1/4 choose a prime q of absolute degree one in P with
+
+                                           Y /(2Na) < Nq ≤ Y /Na.
+
+Chebotarev supplies ≫ Y /(Na log Y ) choices uniformly for large Y , since the lower cutoﬀ tends
+                                                                 √
+to inﬁnity and primes of higher residue degree contribute OK ( z) up to norm z. Use R equal to
+the support of aq. Tame total ramiﬁcation gives D(L/K) ≤ (CN(aq))p−1 ≤ X. Only q ramiﬁes
+above its rational prime, by the size gap and the exclusions. This also ensures [LH : H] = p since
+H cannot contain L and L/K is cyclic of prime degree.
+    The ramiﬁed primes outside T ∪ T0 recover a and q by size, so diﬀerent pairs count disjoint
+ﬁelds. For each pair Section 2 gives at least (p − 1)ω(a) ﬁelds, where ω counts prime ideal factors.
+Taking just a = 1 yields the stated bound with the larger marked prime. For the full result we
+need
+                                    ∑            (p − 1)ω(a)
+                                                             ≫ (log Y )κ .
+                                             1/4
+                                                     Na
+                                 a squarefree, Na≤Y
+                                       supp(a)⊂P
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           5
+
+
+―― Page 6 of 6 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+5 The logarithmic factor
+Restrict to primes of norm at most z = Y η for a small ﬁxed η > 0. Before the restriction
+Na ≤ Y 1/4 , the sum of these positive weights is
+                                             ∏ (         p−1
+                                                               )
+                                   W (z) =          1+             ≍ (log z)κ .
+                                             v∈P
+                                                          Nv
+                                             Nv≤z
+
+This follows from Mertens’ theorem for Chebotarev sets [AKK] by taking logarithms and using
+convergence of the sum of inverse norm squares. After normalizing by W (z) the primes occur
+independently, giving
+                                      ∑ (p − 1) log Nv
+                          E log Na =                    ≪K,p log z
+                                      v∈P
+                                           Nv + p − 1
+                                             Nv≤z
+
+by the prime ideal theorem and partial summation. Choose η small enough that this is at most
+(log Y )/8 for large Y . Markov’s inequality leaves at least half the weight on Na ≤ Y 1/4 . This
+proves the required lower bound. Multiplication by Y / log Y completes the proof.              □
+
+Use over an earlier ﬁeld. Suppose K/k is any ﬁxed extension with normal closure group G
+acting on d = [K : k] embeddings. The normal closure of each constructed L/k has group Cpd ⋊ G
+in the induced imprimitive action. Indeed the block stabilizer acts through the regular Cp on each
+ﬁbre after identifying the embeddings by transport from a ﬁxed ﬁbre. This embeds the group in
+the indicated wreath product. At the prime below q in k the action on the block system has trivial
+inertia, and precisely one block ramiﬁes since q has relative residue degree one and no companion
+ramiﬁed place. Tame inertia gives a p-cycle supported on that block. Conjugation supplies every
+factor of Cpd , and the projection to G is surjective.
+
+References and limitations. [MR] B. Mazur and K. Rubin, with an appendix by M. Larsen,
+Diophantine stability, especially Proposition 9.17, Theorem 11.2, Example 11.3 and Lemmas 11.4–
+11.5. The construction here uses their approach and reproduces their exponent in the large-image
+setting. The unit adjustment explains why the displayed (H.5) in that paper is unnecessary for
+this prime-degree argument.
+[AKK] S. Arango-Piñeros, D. Keliher and C. Keyes, Mertens’ theorem for Chebotarev sets, The-
+orem A.
+The extra ramiﬁcation condition controls the permutation group. It does not prove point stability
+over the entire normal closure of an iterated tower.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                         6

@@ -1,0 +1,261 @@
+Local_Signs.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 6 ――
+
+RESEARCH DRAFT                 /    CUBIC FIELDS                                    20 DECEMBER 2026
+
+
+A sharp bound for relative root numbers in complex cubic
+ﬁelds
+The contribution of ramiﬁed quadratic extensions at 2 and 3
+
+   Let E/Q be an elliptic curve of conductor N . Count isomorphism classes of cubic ﬁelds F with
+−X ≤ Disc F < 0, each once. Set WE (F ) = w(E/F )/w(E/Q). For an étale cubic Qp -algebra
+    ∏
+A = i Li write
+                          ∏
+                                                                                         ∏
+                              i w(E/Li )
+               sp (A) =                     ,   µp = lim EX sp (F ⊗ Qp ),        ME =         µp .
+                            w(E/Qp )                 X→∞
+                                                                                        p|N
+
+Theorem A. The limits exist. For every E/Q,
+
+                                                              1 + ME   11
+                                   lim PX (WE (F ) = −1) =           ≥    .
+                                   X→∞                           2     26
+
+Equality holds for y 2 + 182xy + 27 · 912 y = x3 .
+
+1 The ﬁnite product
+At inﬁnity F ⊗ R = R × C. Both archimedean local signs are −1, giving relative sign −1. Good
+reduction persists under extension, so sp = 1 for p ∤ N . By [BTT, Theorem 1.3], local algebras at
+any ﬁxed ﬁnite list of primes are independent in the limit with either signature ﬁxed. In particular
+lim EX WE = −ME . This proves the equality in the box involving ME .
+    We prove µp ≥ −2/13 at every prime. Since |µp | ≤ 1, a negative product has absolute value at
+most the absolute value of any of its negative factors. Thus ME ≥ −2/13. This gives the asserted
+inequality. The example in §6 has only one factor diﬀerent from 1.
+
+
+
+
+The sign calculation is unconditional. The bound concerns the frequency of the sign and supplies no upper bound
+for the order of vanishing at the center.
+
+―― Page 2 of 6 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+2 Local means
+Put fp = vp (N ) and Dp = p2 + p + 1. By [BTT, Table 1 and the description following it], the
+following masses are normalized by dividing by Dp . For an unramiﬁed extension of odd degree
+the local sign is unchanged. For an unramiﬁed extension of even degree the sign is (−1)fp [C,
+Corollary 4.6]. This gives the ﬁrst three rows.
+
+        Local algebra or condition                  Mass before division     Relative sign
+        Q3p                                                 p2 /6                 +1
+        Qp times an unramiﬁed quadratic ﬁeld                p2 /2              (−1)fp
+        Unramiﬁed cubic ﬁeld                                p2 /3                 +1
+        Qp times a ramiﬁed quadratic ﬁeld L              p in total            w(E/L)
+        Totally ramiﬁed cubic ﬁeld T                     1 in total        w(E/T )/w(E/Qp )
+
+    If fp is even, µp ≥ (p2 − p − 1)/Dp > 0. If fp is odd, the unramiﬁed contribution is zero.
+With multiplicative reduction the totally ramiﬁed cubic contribution is +1 before division, since
+splitting of the node depends only on the residue ﬁeld. Consequently
+                                                   p−1    2
+                                          µp ≥ −       ≥− .
+                                                    Dp   13
+
+The second inequality follows from (2p − 5)(p − 3) ≥ 0 for primes p. At split multiplicative
+reduction the ﬁrst inequality is an equality.
+
+Odd conductor exponent and additive reduction
+The conductor of an additive curve is 2 + δ, with δ the Swan conductor of the Tate module at an
+auxiliary prime ℓ 6= p. A potentially multiplicative additive curve is a ramiﬁed quadratic twist of
+a curve with split multiplicative reduction and has even conductor exponent 2a(χ), where a(χ)
+is the conductor exponent of the twisting character. Indeed its inertia invariants vanish and the
+wild part contributes twice the Swan conductor of χ. Thus only potentially good reduction with
+nontrivial wild inertia remains. At p ≥ 5 potential good reduction is tame, since inertia acts
+through an automorphism group of the good special ﬁbre whose order divides 24. Hence p = 2 or
+3.
+    We will show that the fourth row has mean zero in these additive odd cases. The last row
+then gives µp ≥ −1/Dp , which suﬃces at both primes.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          2
+
+―― Page 3 of 6 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+3 Cancellation among quadratic extensions
+For d ∈ Q×                     d
+         p write W (d) = w(E /Qp ) for the quadratic twist and χd for the quadratic character.
+For nonsquare d, local induction gives [CI, p. 1, note 1]
+                                        √
+                              w(E/Qp ( d)) = W (1)W (d)χd (−1).                           (1)
+                                     d
+In particular W (du) = (−1)fp (E ) W (d) if u represents the unramiﬁed quadratic extension, by the
+unramiﬁed sign formula applied to E d .
+
+At 3. The two ramiﬁed quadratic characters diﬀer by the unramiﬁed one and have equal masses.
+Twisting by either preserves the Swan conductor because it is tame. Wild inertia still has no
+invariants. Indeed its ﬁnite nontrivial image has determinant one, and a nonidentity ﬁnite-order
+matrix of determinant one in dimension two has no eigenvalue 1. Thus f3 (E d ) = f3 (E) is odd. The
+two values of W (d) are opposite, whereas χd (−1) is the same for both. This proves cancellation.
+
+At 2. Use U = {1, 5, −1, −5} and h(u) = (−1)(u−1)/2 for odd u. The unramiﬁed class is 5. The
+six ramiﬁed classes are −1, −5 of discriminant exponent two and 2u for u ∈ U of exponent three.
+Conditional on partial ramiﬁcation their individual weights are 1/4 and 1/8, respectively [BTT,
+§8]. The Hilbert symbol gives χ2j u (−1) = h(u) for j = 0, 1. Set
+                                                              (        )
+                            R = (W (−1), W (−5)),        S = h(u)W (2u) u∈U
+
+in the displayed order of U . By (1), the mean conditional on partial ramiﬁcation is
+                                               (                  )
+                                          W (1)    ∑2       ∑4
+                                                −2     Ri +     Si .
+                                           8       i=1      i=1
+
+Lemma 3.1. Suppose E/Q2 has additive reduction and f2 is odd. Either the entries of R sum
+to zero and those of S sum to zero, or all six entries of R, S are equal.
+
+    In either event the displayed expression vanishes. This ﬁnishes the bound subject to the lemma.
+Its proof uses only the local table over Q2 , so no table over a ramiﬁed base is needed.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          3
+
+―― Page 4 of 6 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+4 Veriﬁcation of the dyadic lemma
+Following [KD, Appendix A], start with the triple (v2 (∆), v2 (c6 ), v2 (c4 )). Subtract (12, 6, 4) re-
+peatedly while all three entries remain nonnegative. Write (d, b, a) for the resulting triple and
+(z, y, x) for the odd parts of (∆, c6 , c4 ), respectively. For zero use valuation ∞ and interpret its
+scaled contribution as zero. Then
+
+                                          23a x3 − 22b y 2 = 27 · 26+d z.                                (2)
+
+A twist by u ∈ U replaces (x, y, z) by (u2 x, u3 y, u6 z). A twist by 2u also adds (6, 3, 2) to the triple
+and reduces again. In the table below this amounts to adding (6, 3, 2) for d < 6 and subtracting
+it for d ≥ 6.
+    Only rows permitting W (5) = −W (1) enter the calculation. In [KD] the triples (d, 0, 0) with
+d > 0 have v2 (j) = −d < 0, already treated in §2. In the other rows test x 7→ 25x, y 7→ 125y and
+z 7→ 56 z. Every remaining triple outside the following list gives unchanged sign. The letters r, s, t
+denote signs that may depend on the curve.
+
+                           Triple (d, b, a)   Triple for 2u      R               S
+                           (0, 3, 3)          (6, 6, 5)       (r, −r)   (s, s, −s, −s)
+                           (0, ≥ 4, 2)        (6, ≥ 7, 4)     (r, −r)   (s, s, −s, −s)
+                           (1, 3, 2)          (7, 6, 4)       (r, −r)   (s, −s, t, −t)
+                           (2, 4, 3)          (8, 7, 5)       (r, −r)   (s, −s, t, −t)
+                           (6, ≥ 7, 4)        (0, ≥ 4, 2)     (r, −r)   (s, s, −s, −s)
+                           (7, 6, 4)          (1, 3, 2)       (r, −r)   (s, −s, t, −t)
+                           (8, 7, 5)          (2, 4, 3)       (r, −r)   (s, −s, t, −t)
+                           (9, 6, 4)          (3, 3, 2)       (r, −r)   (s, s, −s, −s)
+                           (4, 5, 4)          (10, 8, 6)      (+, +)        (+, +, +, +)
+                           (4, 5, 5)          (10, 8, 7)      (+, +)        (+, +, +, +)
+                           (8, 6, 4)          (2, 3, 2)        (r, r)        (r, r, r, r)
+                           (8, 7, 6)          (2, 4, 4)       (+, +)        (+, +, +, +)
+                           (10, 6, 4)         (4, 3, 2)       (+, +)        (+, +, +, +)
+                           (11, 6, 4)         (5, 3, 2)       (+, +)        (+, +, +, +)
+
+The next page gives the reductions that produce these entries.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                   4
+
+―― Page 5 of 6 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+5 Residue calculations
+First eight rows. For (0, 3, 3) the permitted y mod 8 for sign +1 form a pair exchanged with
+its complement under multiplication by 5. Its 2u twist has sign −h(x) independent of u. In
+(0, ≥ 4, 2) odd conductor requires x ≡ 1 mod 4 and in (6, ≥ 7, 4) it requires x ≡ 3 mod 4. In
+either case multiplying the twist parameter by 5 adds 8 modulo 16 to the test expression in [KD],
+reversing the sign for either odd unit class modulo 4. The 2u sign depends only on the valuations
+and x mod 4.
+    For (1, 3, 2) and (7, 6, 4), (2) implies x ≡ 3 mod 4. In the ﬁrst triple, when x ≡ 3 mod 8
+the positive test is x ≡ 11 mod 16. When x ≡ 7 mod 8 it is x + 4y ≡ 3 mod 16. Both tests
+switch truth value under the unramiﬁed twist. In the second triple the positive residues of y are
+5, 5x mod 8, one from each pair exchanged by multiplication by 5. For (2, 4, 3) the positive test
+is x + y ≡ 0, 6 mod 8. For (8, 7, 5) it is y ≡ 3, 7 − 2x mod 8. Both tests again switch under the
+unramiﬁed twist.
+    For (9, 6, 4) one has x3 − y 2 ≡ 8 mod 16. For y ≡ 3 mod 4 the positive test is y ≡ 7 mod 8.
+For y ≡ 1 mod 4 one has x + 2y ≡ 11 mod 16, and the test x + 2y ≡ 11 mod 32 switches under
+the unramiﬁed twist since 24x + 248y ≡ 16 mod 32. The 2u sign depends only on z mod 4.
+
+Last six rows. For (4, 5, 4) odd conductor forces (x, y) ≡ (1, 3) mod 4. For (4, 5, 5) and (8, 7, 6)
+it forces y ≡ 1 mod 4, and for (10, 6, 4) and (11, 6, 4) it forces y ≡ 3 mod 4. Substitution gives
+W (−1) = W (−5) = 1 and W (2u) = h(u) in all ﬁve cases.
+     For (8, 6, 4) one has x ≡ 5 mod 8 by (2), and the sign can switch only if y ≡ 1 mod 4. Then
+W (−1) = W (−5) is positive exactly when x − 2y ≡ 3 mod 16. This is equivalent to z = (x3 −
+y 2 )/108 ≡ 1 mod 4 by testing x = 5, 13 and y = 1, 5 modulo 16 and 8, respectively. The 2u sign
+is h(zyu) = h(z)h(u). This proves Lemma 3.1.                                                      □
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           5
+
+―― Page 6 of 6 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                          20 DECEMBER 2026
+
+
+
+6 Attainment of the bound
+Write a1 = 182 and a3 = 27 · 912 . The model y 2 + a1 xy + a3 y = x3 has
+
+          a31 − 27a3 = −912 ,         ∆ = a33 (a31 − 27a3 ) = −39 · 918 ,   c4 = a1 (a31 − 24a3 ).
+
+At 3 the tangent cone y(y + a1 x) has two distinct rational lines, so reduction is split multiplicative.
+This gives µ3 = −2/13.
+     At p = 7, 13 one has vp (∆) = 8 and vp (c4 ) = 3. For a local extension of ramiﬁcation
+index e = 1, 2, 3, the minimal discriminant valuation is 8, 4, 0, respectively. Indeed in residue
+characteristic at least ﬁve one may scale the short model by a uniformizer b8e/12c times, since
+vp (c6 ) = 4 by c34 − c26 = 1728∆. The resulting valuations below 12 give minimality. The three
+reductions are IV∗ , IV and good. Their signs are all +1 by [KD, Corollary 2.4], since −3 is a square
+in each residue ﬁeld. Hence µ7 = µ13 = 1. Every other prime is good. This proves ME = −2/13.
+
+Reproducibility
+The companion script local_sign_checks.py checks the two alternatives of Lemma 3.1 on the
+listed triples. It enumerates odd x, y modulo 64 subject to (2) and W (5) = −W (1). This modulus
+detects the valuation test, including the largest cancellation of ﬁve bits. Only rows with at most
+three bits of cancellation use z mod 4. The upper tails b ≥ 6 in (0, b, 2) and b ≥ 9 in (6, b, 4)
+are constant in the tests and include c6 = 0. The transcript records 8,688 residue cases, with no
+failures.
+
+References
+ BTT M. Bhargava, T. Taniguchi and F. Thorne, Improved error estimates for the Davenport–
+     Heilbronn theorems, Theorem 1.3, Table 1, pp. 3–4 and §8.
+     C K. Česnavičius, The ℓ-parity conjecture over the constant quadratic extension, Corollary
+       4.6.
+    CI K. Česnavičius and N. Imai, The remaining cases of the Kramer–Tunnell conjecture, p. 1,
+       footnote 1.
+   KD L. Cowland Kellock and V. Dokchitser, Root numbers and parity phenomena, Bull. Lond.
+      Math. Soc. 55 (2023), 2557–2597, Theorem 2.3, Corollary 2.4 and Appendix A.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                               6

@@ -1,0 +1,526 @@
+Cubic_Average.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 10 ――
+
+RESEARCH DRAFT              /    ARITHMETIC STATISTICS                                        20 DECEMBER 2026
+
+
+An average over all cubic extensions
+Selmer groups of degree-two isogenies and bounds for rank growth
+
+    Fix a number ﬁeld k and a degree-two isogeny ϕ : E → E ′ of elliptic curves over k. Choose
+uniformly among all cubic extensions F/k up to k-isomorphism of relative discriminant norm at
+most X. The normal closure and the quadratic resolvent both vary. The base curve may have
+arbitrary rank.
+
+The counting formula. The new part Rϕ (F ) is the kernel of corestriction of the isogeny Selmer
+group to k. At a place v of k put
+                                                                                 ∏
+                                #(E ′ (kv )/ϕE(kv ))                         ∏       w|v cw (ϕ)
+                                                                 t(F )
+                       cv (ϕ) =                      ,       2           =                        .
+                                   #E(kv )[ϕ]                                v       cv (ϕ)
+
+Only inﬁnity, the places over two and bad reduction can matter. Our proposed ﬁrst moment on
+every positive-density stratum t(F ) = t is
+
+                                        lim Avg #Rϕ (F ) = 1 + 2t .
+                                       X→∞
+
+It also holds after specifying the cubic completions at any ﬁxed ﬁnite list of places, with t ﬁxed.
+We give a local counting formula for individual Selmer elements. The proof counts quartic ﬁelds
+using Bhargava–Shankar–Wang. It requires no random-matrix hypothesis.
+
+Consequences. Let g be the Mordell–Weil rank increase and s the 2∞ -Selmer corank increase.
+With m = |t|, for every integer j ≥ 1,
+
+                                                                                          2−m
+                      lim sup P(g ≥ m + 2j) ≤ lim sup P(s ≥ m + 2j) ≤                           .
+                                                                                         2j − 1
+In particular the average rank increase is bounded in the full family. For every elliptic curve over
+Q with a rational point of order two, a positive lower proportion of all cubic ﬁelds have s = 1
+and g ≤ 1. For an inﬁnite twist family we obtain a lower proportion 3/8 for this event. The
+rank and corank bounds on each stratum transfer to all S3 -Galois sextics ordered by their own
+discriminants, measuring growth above the quadratic subﬁeld in units of two.
+
+Limitation. The mean in the balanced case t = 0 permits a one-dimensional group in every
+ﬁeld. It gives no positive lower bound for the probability of zero. Corank one permits a genuine
+new independent point or a divisible contribution to the Tate–Shafarevich group.
+
+
+
+
+Prepared with OpenAI Codex for specialist review. These are proposed deductions, with no claim of priority or
+end-to-end formal veriﬁcation. No BSD, ﬁniteness of Sha, or Riemann hypothesis is used.
+
+―― Page 2 of 10 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                20 DECEMBER 2026
+
+
+
+1 The relative group and the theorem
+For a number ﬁeld J containing k write Sϕ (J) = Selϕ (E/J). Both an order-two kernel and its
+Cartier dual are constant, identiﬁed with µ2 . We use H 1 (J, µ2 ) = J × /J ×2 . Write S for a ﬁnite
+set containing the inﬁnite places, those above two and those of bad reduction. A proﬁle speciﬁes
+Av = F ⊗k kv up to isomorphism at each v ∈ S.
+    For any cubic kv -algebra A that is a product of ﬁelds, put
+                                          (                       )
+                         V (A) = ker A× /A×2 −
+                                             → kv× /kv×2 ,
+                                                    N
+                                                                        h(A) = 2r(A)−1 ,
+
+where r(A) counts the ﬁeld factors. Let Wϕ (A) be the intersection of V (A) with the local Kummer
+image of E ′ (A)/ϕE(A). The norm and the diagonal map respect Kummer images by functoriality
+of the connecting map under restriction and corestriction. Their composite is multiplication by
+three, hence the identity on squareclasses. Thus
+                                                          ∏
+                                              #Wϕ (A)         B|A cB (ϕ)
+                                                      =                    .                               (1)
+                                               h(A)            cv (ϕ)
+
+Here B runs over ﬁeld factors with multiplicity and each kernel has size two. Likewise Sϕ (F ) is the
+direct sum of the image of Sϕ (k) and Rϕ (F ). Outside S the local Kummer image is precisely the
+unramiﬁed group by good reduction and the prime-to-residue-characteristic isogeny. The norm
+on unramiﬁed squareclasses is onto by the same diagonal splitting. Its kernel has size h(A).
+
+Theorem 1.1 (Local form). Fix a proﬁle. For each v ∈ S let Bv ⊆ Wϕ (Av ) be any subset
+invariant under Autkv (Av ). Then
+                                                                                       ∏ #Bv
+               lim AvgF #{0 6= z ∈ Rϕ (F ) : locv z ∈ Bv for every v ∈ S} =                           .
+              X→∞
+                                                                                       v∈S
+                                                                                             h(Av )
+
+In particular the limiting mean of #Rϕ (F ) is 1 + 2t and that of #Rϕb(F ) is 1 + 2−t .
+
+    The averages count each cubic ﬁeld once. The formula describes the expected number of
+classes with the given readings. Sampling a ﬁeld and then a uniform class in that ﬁeld weights the
+data diﬀerently. With no imposed proﬁle, take the ﬁnite mixture with independent local weights
+proportional to
+                                         | Disc(A/kv )|v
+                                           # Autkv (A)
+at each ﬁnite place, omitting the discriminant factor at inﬁnity. This follows from [BSW, Theorem
+2]. Equation (1) gives the unrestricted mean by multiplying the local averages of the ratios and
+adding one.
+
+A more general use. The proof applies without change to the norm kernel in the group of
+squareclasses unramiﬁed outside S, with arbitrary invariant subsets of V (Av ) as tests. No elliptic
+curve enters that counting statement. The isogeny identiﬁes a particular collection of tests for
+which the product has an arithmetic interpretation.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                     2
+
+―― Page 3 of 10 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+2 An aﬃne action on four letters
+Let F/k ﬁrst be non-Galois and ρ : Gk ↠ S3 its action on the embeddings. Deﬁne
+                                                      ∑
+                                                  (           )
+                                          M = ker F32 −−→ F2 .
+
+The permutation module splits into M and the constants by odd degree. Shapiro’s lemma identi-
+ﬁes H 1 (k, M ) with the norm kernel of squareclasses over F . The same holds over every completion,
+with any cubic étale algebra and the corresponding permutation action. The three nonzero vectors
+in M are permuted as the three embeddings. The aﬃne group M ⋊ S3 acts faithfully on the four
+elements of M and equals S4 . Its quotient on the three partitions into two pairs is the original
+S3 .
+
+Lemma 2.1 (Global correspondence). Nonzero classes in H 1 (k, M ) correspond bijectively to
+isomorphism classes of S4 -quartic ﬁelds with cubic resolvent isomorphic to F .
+
+Proof. For a cocycle z use the aﬃne action g : x 7→ ρ(g)x + z(g). Translation conjugacy is
+precisely passage modulo coboundaries. The image on ker ρ is an S3 -submodule of M . If zero,
+z inﬂates from H 1 (S3 , M ) = 0, by inﬂation–restriction at the normal C3 of order prime to two
+with no invariants. Otherwise simplicity forces the entire translation group and hence image S4 .
+Conversely any such quartic action has this form after its resolvent is identiﬁed with F . There is
+no remaining ambiguity from automorphisms of a non-Galois cubic ﬁeld.
+
+Lemma 2.2 (Local mass). For a local cubic algebra A and an automorphism-invariant subset
+B ⊆ V (A), the sum of 1/# Aut(D) over quartic étale algebras D above A arising from B equals
+
+                                               1     #B
+                                                          .
+                                            # Aut(A) h(A)
+
+Proof. Fix a representative ρ of the local action. Classes modulo translations are V (A) by the
+same argument. Forgetting the labeling of the resolvent quotients by the centralizer of ρ in S3 , i.e.
+Aut(A). The automorphisms of a lift map onto the stabilizer of its class in that centralizer. Indeed,
+any element ﬁxing the class can be corrected by a translation to commute with the lift. The kernel
+is translation by M Gkv , of size h(A) because the invariant permutation vectors are constant on
+each ﬁeld factor and the sum map is split. Summing over orbits proves the formula.
+
+    This mass calculation includes split algebras, archimedean places, and wild ramiﬁcation. It
+explains why simply counting the number of isomorphism classes of local lifts would give an
+incorrect formula. For example over a split real cubic algebra there are four allowed relative
+squareclasses before any Kummer condition. One is trivial and the other three lie in a single orbit.
+The two quartic algebras have masses 1/24 and 1/8 respectively, adding to 1/6.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             3
+
+―― Page 4 of 10 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+3 Discriminants and the global average
+3.1 The comparison away from the prescribed places
+For v ∈/ S a class is unramiﬁed on every factor of A exactly when its restriction in H 1 (Iv , M )
+vanishes. Indeed restrict the split permutation module to inertia and apply Shapiro to each orbit.
+The stabilizers are conjugates of the inertia groups of the factors. Vanishing for the permutation
+module is equivalent to vanishing on its relative summand for a relative class.
+    The aﬃne action of inertia therefore has a ﬁxed point. After translating that point to zero,
+its action is the cubic one together with one ﬁxed letter. The same translation works on every
+ramiﬁcation subgroup, so the Artin conductors of the two permutation representations agree.
+Thus the discriminant ideals agree away from S by the conductor–discriminant formula.
+    The resulting local speciﬁcations for the quartic count are acceptable in [BSW]. Unramiﬁed
+actions are allowed, and a single transposition has a ﬁxed point, so all the required simply ramiﬁed
+actions at large places are allowed. Conversely the condition used in the sieve is precisely that
+inertia have a ﬁxed letter. For each local cubic algebra the allowed set has size h(A) before
+quotienting by automorphisms, by the unramiﬁed calculation in Section 1. Lemma 2.2 thus
+identiﬁes the two local masses, including the discriminant weights, outside S.
+
+3.2 The ratio of the counts
+Use [BSW, Theorem 4] in degrees three and four, imposing the indicated local conditions. The
+norm cutoﬀ on the discriminant away from S is X divided by the norm of the prescribed cubic
+discriminant part at S. This cutoﬀ is the same for both counts. No quartic discriminant factor
+at a place in S enters the ratio. Both global automorphism groups are trivial. The degree-
+independent residue and numerical constant cancel, and all factors outside S cancel. Those in S
+are the masses of Lemma 2.2. This proves the claimed product for non-Galois cubic ﬁelds. An
+empty Bv is immediate. For the dual identity use the isogeny Selmer ratio formula
+
+                                 #Sϕ (J)   #E(J)[ϕ] ∏             ∏
+                                         =               cw (ϕ) =   cw (ϕ),
+                                 #Sϕb(J)            b
+                                           #E ′ (J)[ϕ] w          w
+
+from ﬁnite-module global duality and the locally dual Kummer conditions. Dividing the instances
+for F and k gives dim Rϕ − dim Rϕb = t ﬁeld by ﬁeld.
+
+3.3 The cyclic contribution
+                                                                                    √
+There are Ok,ε (X 1/2+ε ) cyclic cubic extensions. Their conductor norm is at most X and each
+conductor f supports Ok,ε ((Nf)ε ) characters by class ﬁeld theory. There are at most three inertia
+choices per tame prime, boundedly many above three and at most # Cl(k)[3] unramiﬁed choices.
+Squareclasses unramiﬁed outside the places over S number Ok,S (# Cl(F )[2]) by the S-unit se-
+quence. The uniform power saving of [BSTTTZ, Theorem 1.1] for degree 3[k : Q] makes their
+sum o(X), since the absolute discriminant is Ok (X). Every ﬁxed proﬁle has positive linear count.
+This completes the proof.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           4
+
+―― Page 5 of 10 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+4 Rank and Selmer corank
+Write s2 (E/J) = corankZ2 Sel2∞ (E/J), s = s2 (E/F ) − s2 (E/k) and g = rank E(F ) − rank E(k).
+Let a = dim Rϕ (F ), b = dim Rϕb(F ), l = min(a, b) and m = |a−b|. Dimensions of ﬁnite elementary
+groups here are over F2 .
+
+Proposition 4.1. We have 0 ≤ g ≤ s ≤ m + 2l. If m = 1 and l = 0, then s = 1. For each ﬁxed
+proﬁle and j ≥ 1,
+
+                                             2−m
+                       lim sup P(l ≥ j) ≤          ,   lim sup Avg s ≤ m + 21−m .
+                        X→∞                 2j − 1     X→∞
+
+In particular every positive power of g or s has bounded average. Even Avg 2s/2 has limit superior
+at most 2m/2 (1 + 2−m ).
+
+Proof. The ﬁrst comparison uses the Kummer sequence and injectivity of restriction on 2-primary
+Sha by odd degree. No new 2-torsion occurs over F : the other two nonzero geometric points are
+already rational or conjugate over a quadratic ﬁeld. Use
+
+                    0 → E(J)[2∞ ]/2E(J)[2∞ ] → Sel2 (E/J) → Sel2∞ (E/J)[2] → 0.
+
+The left term has dimension dim E(J)[2], so the dimension of the relative 2-Selmer group is the
+increase in dim Sel2∞ [2], which bounds s by the split restriction map.
+    The exact sequence for ϕϕb = [2], on taking relative summands, gives
+                                             (                       )
+                     0 −→ Rϕ (F ) −→ ker Sel2 (E/F ) → Sel2 (E/k) −→ Rϕb(F ).
+
+                                    b
+Indeed the left correction E ′ (F )[ϕ]/ϕE(F )[2] comes from k. Projection to the kernel of corestric-
+tion is functorial, using the idempotent 1 − res cor on groups killed by two. The same holds with
+the two curves interchanged. This gives s ≤ a + b. Coranks agree for isogenous curves, since the
+compositions act by two. If (a, b) = (1, 0) the middle term has dimension one. Over each ﬁeld
+the dimension of Sel2∞ [2] diﬀers from its corank by an even number. Indeed the ﬁnite quotient
+modulo the divisible part is the reduced 2-primary Sha, with perfect alternating Cassels–Tate
+pairing for elliptic curves. Thus s is odd and equals one. Use the other curve for (0, 1).
+    Theorem 1.1 on the smaller side gives Avg(2l − 1) → 2−m . Use l ≤ 2l − 1 for the mean and
+Markov’s inequality for the tail. The exponential bound follows from 2s/2 ≤ 2m/2 2l .
+
+The remaining obstruction at balance. When m = 0 the limiting ﬁrst moment is two.
+Exactly P(l = 0) = 2 − Avg 2l + Avg(2l − 2)+ . For a positive lower density of l = 0 this method
+needs positive excess from groups of dimension at least two. The calculation of one marked
+nonzero class does not supply it.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            5
+
+―― Page 6 of 10 ――
+
+ARITHMETIC GEOMETRY             /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+5 An event for every rational two-isogeny
+Theorem 5.1. Let E/Q have a rational point of order two. Among all cubic ﬁelds, ordered by
+absolute discriminant, the lower proportion with s = 1 and g ≤ 1 is at least
+                                                        {
+                      ∏           q2 + 3                3/8    E has good reduction at 2,
+                 b2                          ,   b2 =
+                      q|NE
+                              3(q 2 + q + 1)            1/14   otherwise.
+                      q odd
+
+Proof. Choose a complex cubic ﬁeld, so A∞ = R × C. The relative local exponent is −1 since the
+complex isogeny is onto with kernel of order two. At each odd bad prime require a single ﬁeld of
+degree three. There V (A) = 0: both squareclass groups have dimension two and the norm splits.
+Hence the local ratio is one.
+    If E has bad reduction at two, require the unramiﬁed cubic there. The squareclass kernel
+has dimension [A : Q2 ] − 1 = 2 by the dyadic squareclass formula. It has no C3 -invariants, since
+averaging over this odd order identiﬁes invariant squareclasses with the base ones. As an F2 [C3 ]-
+module it is irreducible, so its stable Kummer subspace is zero or the whole plane. With h(A) = 1
+the exponent is zero or two.
+    For good reduction at two use every cubic algebra. The ratio on a ﬁnite extension B/Q2 is
+|α|−1
+   B for the scalar on minimal diﬀerentials. Indeed the component groups are trivial and the
+two reductions have the same order. Good reduction preserves minimal diﬀerentials under base
+change. The valuations of the two dual scalars over Q2 are nonnegative and sum to one, so the
+relative exponent is zero or two again. Consequently |t| = 1 throughout the selected family. Apply
+Proposition 4.1 with j = 1.
+    The complex share is 3/4. At an odd prime q the mass for a single cubic ﬁeld is 1/3 + q −2 out
+of 1 + q −1 + q −2 , by the unramiﬁed mass and the totally ramiﬁed mass formula, including q = 3.
+At two the unramiﬁed cubic share is (1/3)/(1 + 1/2 + 1/4) = 4/21. Multiply the independent
+shares by 1/2.
+
+A simultaneous version. In the unramiﬁed inert dyadic proﬁle above, removing the relative
+Kummer condition at two on one side and imposing zero on the other leaves the same pair of
+spaces for every curve with the indicated restrictions at its bad primes. More explicitly at two the
+two images are mutual annihilators under the perfect relative Tate pairing, so one is zero and the
+other is all of V (A). At the real place V (A) = 0. At every other place the condition is unramiﬁed
+or V (A) = 0. Thus imposing the listed prime conditions for the union of bad primes gives the
+1/14 bound with that union for simultaneous s = 1 for any ﬁxed ﬁnite list of such curves.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              6
+
+―― Page 7 of 10 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+6 An inﬁnite family with a uniform bound
+Consider a ﬁxed squarefree d ≡ 1 mod 4, positive for the moment. Twist
+
+                             E : y 2 + xy = x3 + 16x2 + 65x,     T = (0, 0)
+
+by d and use the isogeny with kernel generated by T . Write Ed for the resulting curve. For every
+complex cubic ﬁeld t = −1, and for every totally real cubic ﬁeld t = −2. In particular
+
+                      Family              lim Avg #Rϕ lim Avg #Rϕb lim sup Avg g
+                      Complex                 3/2           3            2
+                      Totally real            5/4           5           5/2
+                      All cubic ﬁelds        23/16         7/2          17/8
+
+There is a lower proportion 3/8 of all cubic ﬁelds with s = 1 and a disjoint lower proportion 3/16
+in the totally real family, measured among all cubic ﬁelds, with s ≤ 2. Thus at least 9/16 in lower
+proportion have g ≤ 2.
+
+6.1 Checking the local ratios
+Complete the square and write the twist in the form y 2 = x3 + ax2 + bx. For the two curves the
+coeﬃcients are
+                   (a, b) = (65d/4, 65d2 ),   (a′ , b′ ) = (−65d/2, 65d2 /16).
+These follow from a′ = −2a, b′ = a2 − 4b. Both
+                                             √    discriminants are 653 d6 , the j-invariants are 173
+and 257 , and both 2-division ﬁelds are Q( 65).
+         3
+
+     At two the original integral model has odd discriminant and the kernel is étale since T spe-
+cializes away from inﬁnity. The twist is unramiﬁed there. Good reduction and the étale kernel
+persist over every extension, giving ratio one. At any odd ﬁnite place of any number ﬁeld the two
+curves have potentially good reduction. Good reduction gives ratio one. Otherwise both have
+additive reduction and the 2-primary subgroups of local points have order at most four by the
+component group bound and unique 2-divisibility on the identity subgroup. If 65 is a square, full
+2-torsion forces order four on both. Otherwise neither distinguished point has a half, since the
+duplication formula x(2P ) = (x(P )2 − b)2 /(4y(P )2 ) would force b to be a square, and likewise for
+b′ . Both groups have order two. The local ratio is one in either case, since the kernel and cokernel
+are computed on the ﬁnite 2-primary parts.
+     Both real curves have two components. The root zero is largest on the source for d > 0, so T
+lies in the identity component. The map surjects on that component and induces an isomorphism
+on component groups. Thus cR = 1/2, and cC = 1/2. The asserted values of t follow. For d < 0
+the root is smallest instead and cR = 1, changing the real cubic exponent to zero while preserving
+the complex result.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            7
+
+―― Page 8 of 10 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+7 All S3 normal closures in their own discriminant order
+Let M/k range over all S3 -Galois extensions. Let K be its quadratic ﬁeld and F any cubic
+subﬁeld. Count M once, by NdM/k ≤ X. The cubic subﬁelds are conjugate and determine M
+up to isomorphism. We do not ﬁx K. The rank and corank increments above K are 2g and
+2s respectively. Indeed, on rationalized points and on the rational dual of the 2∞ -Selmer group,
+taking subgroup invariants computes the ranks over the corresponding ﬁxed ﬁeld. For Selmer this
+follows by restriction and corestriction, whose composition upstairs is the subgroup norm. Each
+standard constituent contributes two above K and one above k in F . Trivial and sign constituents
+contribute zero to these diﬀerences.
+
+Theorem 7.1. For a ﬁxed cubic proﬁle as in Section 1, Proposition 4.1’s probability bounds and
+the bound lim sup Avg s ≤ m + 21−m hold in this ordering. For each 0 < η < 1/6 the averages of
+2ηs are bounded. The proportions 3/8 and 3/16 in Section 6 carry over for the respective events
+on s. We do not assert the exact ﬁrst moment of #Rϕ in this ordering.
+
+Proof. Enlarge the proﬁle to include all places over three. Put f equal to the squarefree ideal
+supported on the places outside S totally ramiﬁed in F , and Y = X 1/3 . At tame places with
+inertia a transposition the exponents in the cubic and regular representations are 1, 3. For inertia
+of order three they are 2, 4. The local closure at each place of S is determined by the local cubic
+action. Thus for some ﬁxed C > 0 the cutoﬀ is exactly
+
+                                          NdF/k ≤ CY (Nf )2/3 .
+
+For a ﬁxed f the requirement of no other total ramiﬁcation outside S is acceptable in [BSW]. In
+the quartic count pull it back through the cubic resolvent, keeping the inertia ﬁxed-point condition.
+All simply ramiﬁed and unramiﬁed quartic actions outside S and f are still allowed. The local
+factors cancel there and at the places of f by Section 3. Thus the original moment formula and
+all its consequences hold for each ﬁxed f . The ﬁeld count is asymptotic to a positive constant
+times Y for each such proﬁle and f .
+    The uniform count of noncyclic cubic ﬁelds totally ramiﬁed at the places of a squarefree ideal
+f , of discriminant norm at most Z, is Ok,ε (Z/(Nf )2−ε ) [DW, Proposition 6.2, as stated in W,
+Theorem 4.1]. Thus the number in the dyadic range U ≤ Nf < 2U is O(Y U −1/3+ε ). Summing
+proves tightness of f and transfers each probability bound.
+    The proof of the moment assertion and the normalization of signatures continues on the next
+page.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            8
+
+―― Page 9 of 10 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+7.1 Control of unbounded quantities
+For clarity, the same dyadic range has sum of 2l at most O(Y U 2/3 ), by the unconditioned cubic
+ﬁrst moment up to CY (2U )2/3 , since 2l ≤ #Rϕ . For 0 < θ < 1/3 Hölder’s inequality bounds the
+sum of 2θl by                       (                       )
+                                  O Y U (−1/3+ε)(1−θ)+(2/3)θ .
+The exponent is negative for suﬃciently small ε. Summing gives a bounded exponential moment
+of s ≤ m + 2l with η = θ/2 and uniform integrability of s. The contribution of large f to the
+average of s therefore vanishes uniformly. Truncation proves the mean bound in Theorem 7.1.
+     The discriminant correction at the places of S depends only on the ﬁnite part of the proﬁle.
+For each ﬁxed f and ﬁxed ﬁnite data the ratio of complex to totally real cubic ﬁelds over Q is
+still 3 : 1 by [BSW]. Summation gives the same ratio for the cubic subﬁelds in this ordering. This
+proves the remaining numerical assertion. In particular in the family of Section 6, the 2∞ -Selmer
+corank above the quadratic ﬁeld rises by exactly two in lower proportion at least 3/8, and the
+rank gain on those ﬁelds is at most two.
+
+8 What this method leaves open
+Points. A relative corank of zero gives equality of ranks. Among cubic extensions all but
+ﬁnitely many rank-stable extensions of a ﬁxed base preserve all points. Indeed 3P − TrF/k P is
+torsion in the cubic case. There are ﬁnitely many possible torsion values by bounded degree and
+Northcott. Modulo E(k) one can also restrict the trace to ﬁnitely many representatives modulo
+3E(k). Finiteness of the ﬁbres of [3] now gives ﬁnitely many possible representatives, and any
+non-base representative generates its cubic ﬁeld. The diﬃculty lies in proving the frequency of
+corank zero.
+
+The next counting problem. For a balanced proﬁle write Z = #Rϕ (F ) − 1. To force positive
+lower density of trivial groups it would suﬃce to prove a positive lower bound for Avg(Z −
+1)+ . With M again the module of Section 2, counting ordered pairs of distinct nonzero classes
+introduces the group (M ⊕ M ) ⋊ S3 of order 96, instead of S4 . Indeed the restriction to the kernel
+of the cubic action is a submodule of M 2 . A proper one is annihilated by a nonzero equivariant
+map to M since EndS3 M = F2 . This would give a nontrivial linear dependence as in Section 2.
+A positive second moment of Z alone need not control rare large values. An upper-tail estimate
+or a truncated count would also be required.
+
+Curves without a rational two-isogeny. The relative module for ordinary 2-descent is E[2]⊗
+M . Without a rational line there is no reduction by the present argument to one copy of M . A
+theorem about all elliptic curves over the original base remains open here.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           9
+
+―― Page 10 of 10 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+Sources and veriﬁcation
+Field counts.
+    BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global ﬁelds
+        I: Prehomogeneous vector spaces, arXiv:1512.03035, Theorems 2 and 4. We need the
+        version using the discriminant away from a ﬁnite set. The hypotheses of acceptability
+        are checked in Sections 3 and 7.
+      BV M. Bhargava and I. Varma, On the mean number of 2-torsion elements in the
+         class groups, narrow class groups, and ideal groups of cubic orders and ﬁelds,
+         arXiv:1402.5738. See also Z. Klagsbrun, arXiv:1701.02838, on local restrictions
+         and quotients of class groups.
+BSTTTZ M. Bhargava, A. Shankar, T. Taniguchi, F. Thorne, J. Tsimerman and Y. Zhao, Bounds
+       on 2-torsion in class groups of number ﬁelds and integral points on elliptic curves,
+       arXiv:1701.02458, Theorem 1.1.
+     DW B. Datskovsky and D. Wright, Density of discriminants of cubic extensions, J. reine
+        angew. Math. 386 (1988), 116–138. For the precise uniform estimate used here see J.
+        Wang [W], arXiv:1705.00044, Theorem 4.1.
+         B M. Bhargava, Mass formulae for extensions of local ﬁelds, and conjectures on the den-
+           sity of number ﬁeld discriminants, IMRN (2007), rnm052. We use the degree-three
+           masses.
+Arithmetic and comparison. The global ratio is the Greenberg–Wiles formula for the kernel
+of an isogeny with its local Kummer conditions. See R. Paterson, The failure of Galois descent
+for p-Selmer groups of elliptic curves, Theorem 4.2, for the ﬁnite-module comparison, or use
+Poitou–Tate duality. Local input includes the isogeny formula on minimal diﬀerentials and Tate’s
+algorithm. The evenness used here follows from the Cassels–Tate pairing on an elliptic curve
+modulo its maximal divisible subgroup.
+    The shape of the answer has a precedent in M. Bhargava, Z. Klagsbrun, R. J. Lemke Oliver and
+A. Shnidman, arXiv:1709.09790, Theorem 2.1, for degree-three isogenies and quadratic twisting.
+The varying object here is a cubic ﬁeld. The local counting method is a specialization of the
+classical correspondence with quartic ﬁelds. The new application proposed here is to norm kernels
+of isogeny Selmer groups with their actual local tests.
+
+Review priorities. Check the mass with automorphisms at split and wild places, the omission
+of S from the discriminant, and uniform integrability in the Galois ordering. The companion
+calculation checks ﬁnite permutation identities and numerical constants only. Neither the older
+abelian manuscript nor the positive-proportion construction with a three-isogeny is an input to
+this paper.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                       10

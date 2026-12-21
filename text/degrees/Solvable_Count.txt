@@ -1,0 +1,570 @@
+Solvable_Count.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 11 ――
+
+
+RESEARCH DRAFT               /    FIELD COUNTING                                    20 DECEMBER 2026
+
+
+A relative counting bound for solvable extensions
+Application to ﬁelds above arbitrary solvable intermediate ﬁelds
+
+    Write DK = | Disc(K/Q)| and δ(L/K) = NK/Q dL/K . Let NK (n, Y ) count K-isomorphism
+classes of degree n extensions L/K with δ(L/K) ≤ Y whose normal closure over K has solvable
+group. The extension L/K need not itself be Galois.
+
+Theorem A (Proposed). Fix a positive integer M and put A = 3/2 − 1/(12M ). For all n, K
+with n[K : Q] ≤ M , every ε > 0 and Y ≥ 1, we have
+
+                                                         A(n−1)+ε
+                                     NK (n, Y ) ≪M,ε DK             Y A+ε .
+
+Theorem B (Application). Fix a number ﬁeld k, an arbitrary d ≥ 1 and e ∈ {2, 3}. Count
+k-isomorphism classes of F admitting some k ⊆ K ⊂ F with [K : k] = d, [F : K] = e and K/k
+having solvable normal closure. Then
+
+                                         #{F : DF ≤ X} ⟨glyph 10⟩k,d,e X.
+
+Each ﬁnal ﬁeld is counted once. The family is exactly the solvable degree-de ﬁelds over k having
+an intermediate ﬁeld of index e.
+
+    The strict inequality A < 3/2 makes summation over all intermediate ﬁelds possible. It
+also allows a bounded exponential moment of elliptic curve ranks in the cubic case, under the
+two-isogeny hypothesis and the separate estimate in Uniform Moments. Section 7 gives these
+deductions. Section 8 proves a linear upper bound for all solvable ﬁelds when 4 ∤ n, 5 ∤ n and
+9 ∤ n. Section 9 treats stronger inputs separately.
+
+
+
+
+AI-assisted mathematical argument for specialist review. The result is proposed, with no formal certiﬁcation or
+claim of priority. The proof uses published torsion and ﬁeld-counting estimates. It does not invoke any recent
+announced general multiplicity conjecture.
+
+
+―― Page 2 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                         20 DECEMBER 2026
+
+
+
+1 Reduction to primitive ﬁelds
+Fix M throughout. Constants may depend on M and the indicated small exponents. There are
+boundedly many permutation groups of bounded degree. We can count ﬁelds, transitive permuta-
+tion representations of the absolute Galois group, or labeled actions with a ﬁxed image, allowing
+bounded factors. Indeed the Galois set of embeddings of a ﬁeld determines its isomorphism class,
+and one may label it in at most n! ways.
+
+Induction. We use strong induction on n with the same M and A for every base. The result
+is immediate for n = 1. Suppose L/K admits a proper intermediate ﬁeld B, with [B : K] = a
+and [L : B] = b, both greater than one. Both relative normal closures have solvable group, as
+subquotients of the original group. Put T = δ(B/K). Then DB = DK    a T and δ(L/B) ≤ Y /T b .
+
+The count of top steps for ﬁxed B is at most
+
+                                                                        Y A+η T −A ,
+                                 A(b−1)+η                  aA(b−1)+aη
+                           ≪ DB             (Y /T b )A+η ≤ DK
+
+for any small η > 0. By induction summing T −A over B with T ≤ Y 1/b costs ≪ DK
+                                                                                            A(a−1)+η
+                                                                                            Yη
+by dyadic subdivision. Since a(b − 1) + a − 1 = n − 1, choosing η suﬃciently small proves the
+assertion for imprimitive ﬁelds.
+    Henceforth L/K is primitive. Every time estimates with arbitrary positive exponents are
+multiplied, or a bounded number of dyadic parameters up to O(Y ) is summed, we absorb the
+losses into DK ε Y ε . This is permitted by ﬁrst invoking the estimates with a suﬃciently small
+
+exponent depending on M, ε.
+
+Primitive solvable actions. A minimal nontrivial normal subgroup of a solvable primitive
+group is elementary abelian. Its orbits are blocks, so it is transitive. An abelian transitive
+subgroup is regular, since a point stabilizer ﬁxes every point. Thus n = q = pa is a prime power.
+Identifying the letters with the regular subgroup gives the group V ⋊ H with V = Fap . The
+stabilizer H acts faithfully and irreducibly by linear transformations. Subspaces invariant under
+H would give blocks, and a stabilizer element commuting with every translation ﬁxes all letters.
+   Let GK = Gal(K/K). A labeling gives a linear action ρ : GK ↠ H and an aﬃne action
+
+                                              x 7−→ ρ(g)x + z(g).
+
+Here z is a 1-cocycle for V with action ρ. For ﬁxed ρ, passage modulo translation conjugacy gives
+a class in H 1 (K, V ). Counting these classes bounds the number of ﬁelds from above. We need
+not require every class counted to yield the full aﬃne group.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                2
+
+
+―― Page 3 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+2 Ramiﬁcation and the number of lifts
+All normal closures used in the aﬃne argument have degree bounded in terms of M . We allow
+arbitrary ramiﬁcation at primes over rational primes ≤ M ! and at inﬁnity. Their total discriminant
+contribution is bounded in terms of M , by local ﬁniteness in bounded degree. At every other prime
+the actions are tame.
+
+Character counts. For a ﬁeld C of bounded absolute degree, write h(C) = # Cl(C), hj (C) =
+# Cl(C)[j]. If a ﬁnite set of ﬁnite places of C has product of norms ≪ Y OM (1) , the number of
+Cj -valued characters of GC unramiﬁed oﬀ this set and inﬁnity is
+
+                                           ≪M,ε hj (C)Y ε
+
+for every bounded j. Indeed local unit characters at a prime away from j have at most j choices,
+since the residue unit group is cyclic. At primes over j there are boundedly many by ﬁniteness
+of the local power-class groups in bounded degree. Inﬁnite places cost a bounded factor. Fixing
+the restrictions to these unit and inﬁnite groups leaves at most hj (C) choices by class ﬁeld theory,
+since two choices diﬀer by a character of the ordinary class group. The product of the bounded
+factors at the tame primes is ≪ Y ε by the usual divisor bound in bounded degree. We use
+            1/2+ε
+h(C) ≪ DC         by Minkowski’s theorem and the uniform bound OM,ε (Z 1+ε ) for ideals of norm
+at most Z, obtained by comparing the coeﬃcients of ζC with those of ζ [C:Q] .
+
+Lemma 2.1 (A dual orbit). Let O ⊂ V ∗ \ {0} be an H-orbit of size t in the linear dual. Let C/K
+be the degree-t ﬁeld deﬁned by ρ on O. The ﬁeld C determines ρ up to boundedly many choices.
+For ﬁxed ρ and a prescribed allowed ramiﬁcation set of norm product ≪ Y OM (1) , the number of
+aﬃne lifts up to translation is ≪ hp (C)Y ε .
+
+Proof. Irreducibility implies that O spans the dual, so H acts faithfully on O. Labeling the
+embeddings of C determines ρ. Evaluation embeds V equivariantly into FO               1
+                                                                            p . On H the kernel has
+size at most p , by the invariant group of the quotient. Shapiro identiﬁes the target with H 1 (C, Fp ),
+              t
+
+the continuous additive characters of GC . Explicitly restrict the cocycle to the stabilizer of one
+chosen functional and evaluate at that functional. The resulting character is unramiﬁed above
+any prime where the full aﬃne action is unramiﬁed. Pulling back the allowed set to C raises the
+product bound by at most a bounded power, so the character count applies.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                               3
+
+
+―― Page 4 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                20 DECEMBER 2026
+
+
+
+3 Discriminant comparisons and low degrees
+For a permutation g let ind(g) denote the number of letters minus the number of cycles. At a
+tame prime the discriminant exponent equals the index of an inertia generator. On the q letters
+every power of an aﬃne map has at most as many ﬁxed points as the corresponding power of its
+linear part, since an aﬃne linear equation has either no solution or a coset of the kernel. The
+linear map and its dual have equal ﬁxed-space dimensions for every power. Averaging ﬁxed-point
+counts over the cyclic group yields
+                                                                 ∑
+                             indV (gaﬀ ) ≥ indV (glin ) =                  indO (glin ),
+                                                              O⊂V ∗ \{0}
+
+where the sum is over the dual orbits. A nonzero pure translation has index c = q(1 − 1/p). Let
+a be the squarefree product of the tame primes outside the exceptional set of Section 2 where the
+aﬃne action ramiﬁes but ρ is unramiﬁed. If Ci denote the ﬁelds of any distinct dual orbits, then
+                                          ∏
+                                              δ(Ci /K) (Na)c ≪ Y.                                          (1)
+                                          i
+
+Here distinct orbits may give isomorphic ﬁelds. They are still both included in the inequality. Since
+each orbit action is faithful, the ramiﬁcation set of ρ is the support of any one of these relative
+discriminants. Fixing a and ρ therefore bounds the full support as required in Lemma 2.1.
+
+Degrees two and three.            The uniform estimates [LOW, Lemma 5.8 and Corollary 3.2] give
+                                          1/2+ε                                  4/3+ε
+                           NK (2, Y ) ≪ DK        Y,        NK (S3 , Y ) ≪ DK            Y.
+
+Here S3 means noncyclic cubic ﬁelds. Cyclic ﬁelds of degree m ≥ 2 in bounded degree have count
+                                                   1/2+ε
+                                              ≪ DK         Y 2/m+ε .                                       (2)
+
+Indeed a ramiﬁed tame prime has regular index at least m/2, so the allowed supports are counted
+by ideals of norm O(Y 2/m ). Apply the character bound. This suﬃces for m = 3.
+
+Primitive quartics. Irreducibility on F22 forces a single dual orbit of size three, giving a cubic
+                                                 4/3+ε
+ﬁeld C. For T ≤ δ(C/K) < 2T we have ≪ DK               T choices, using 2/3 + ε < 1 in (2). By
+[BSTTTZ, Theorem 1.1], h2 (C) ≪ (DK  3 T )1/2−1/(2M )+ε since 3 ≤ [C : Q] ≤ M . Here c = 2 in (1).
+
+Multiplying the orbit and support counts and summing dyadically gives
+                                                   4/3+3/2
+                                     ≪ (DK Y )ε DK            Y 3/2−1/(2M ) .
+
+This is within the desired bound since 17/6 < 3A. This use of a strict saving for two-torsion is
+the reason for allowing A to depend on M .
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                     4
+
+
+―― Page 5 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                    20 DECEMBER 2026
+
+
+
+4 Multiple orbits and projective lines
+We now take q ≥ 5. In the displayed upper bounds in this section and the next, suppress the
+common factor (DK Y )ε .
+
+4.1 Two or more nonzero dual orbits
+Choose any two, of sizes t1 , t2 , and sort the two relative discriminants into dyadic ranges [Ti , 2Ti ).
+Fix a from (1). Applying induction to Ci /K is valid since ti < q and the group is solvable.
+                          ti
+Lemma 2.1 and DCi ≪ DK        Ti then give two upper bounds for the same count, one for each i,
+                                              A(t −1)+ti /2    A+1/2
+                                          ≪ DK i              Ti       .
+
+Both are valid even if one forgets the condition on the other orbit. Take their geometric mean.
+Since t1 + t2 ≤ q − 1, summing over a by (1) gives
+                                                                           (           )1/c
+                                  (A+1/2)(q−1)/2−A                              Y
+                            ≪ DK                     (T1 T2 )(A+1/2)/2                        .
+                                                                               T1 T2
+
+The exponent of DK is at most A(q − 1). As 1/c ≤ 1/2 and (A + 1/2)/2 < 1, the bound is
+suﬃcient. The O((1 + log Y )2 ) pairs of dyadic ranges are absorbed into the suppressed loss.
+
+4.2 A single nonzero dual orbit in odd characteristic
+Here H acts transitively on the projective lines of V ∗ . Let B be the corresponding ﬁeld of degree
+h = (q − 1)/(p − 1) and take T ≤ δ(B/K) < 2T . The kernel of this action is the scalar subgroup
+of H, since a linear map preserving every line is a scalar. This also covers h = 1. The projective
+permutation representation determines the projected homomorphism up to bounded choices.
+    For an orbit of j lines under an inertia generator, there are (p − 1)j vectors on these lines and
+at most p − 1 cycles. Thus the index on vectors is at least p − 1 times that on lines. At a tame
+prime where the projective action is unramiﬁed, a nonidentity aﬃne inertia generator acts by a
+translation or by an aﬃne map with nontrivial scalar linear part. The latter is conjugate to that
+scalar, which has index at least (q − 1)/2. For the product a′ of the additional ramiﬁed primes
+invisible to the projective action, excluding the ﬁxed exceptional set, we obtain
+
+                                          T p−1 (Na′ )(q−1)/2 ≪ Y.
+
+For ﬁxed projected action and a′ , any two lifts to H diﬀer by a character with values in the cyclic
+                                                                                            1/2
+scalar kernel, by centrality. It is unramiﬁed oﬀ the known support. This costs at most DK . For
+each lift the vector orbit ﬁeld of degree q − 1 has relative discriminant ≪ Y , so the aﬃne step
+                 (q−1)/2 1/2
+costs at most DK        Y     by Lemma 2.1. We complete this estimate on the next page.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                         5
+
+
+―― Page 6 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                          20 DECEMBER 2026
+
+
+
+    The projective ﬁeld count, the two lifting costs and the count of a′ give together
+                                                          (           )2/(q−1)
+                                     A(h−1)+q/2 A 1/2          Y
+                                  ≪ DK         T Y                               .
+                                                              T p−1
+
+The exponent of DK is at most A(q − 1) since h ≤ (q − 1)/2. As 1 ≤ T ≪ Y 1/(p−1) , the exponent
+of Y is at most 1/2 + max(A/(p − 1), 2/(q − 1)) ≤ 5/4. This ﬁnishes the odd-characteristic case.
+
+5 A single nonzero dual orbit in characteristic two
+Now q = 2a ≥ 8. Burnside’s orbit formula and equality of ﬁxed-space dimensions on the dual
+show that H is also transitive on nonzero vectors of V . Thus V ⋊ H is doubly transitive. By
+the solvable doubly transitive classiﬁcation [P, Theorem I], the aﬃne action is semilinear over Fq ,
+since all the exceptional degrees are odd. Equivalently H acts by x 7→ uσ(x), where u ∈ F×   q and
+σ ∈ Gal(Fq /F2 ). The image of V must meet the ambient translation group nontrivially, since the
+two-part of |ΓL1 (q)| = (q − 1)a is at most a < q. This intersection is normal, hence equals V by
+minimality. Thus the two translation groups coincide.
+    Let B/K correspond to the ﬁeld-automorphism projection of H, a cyclic extension of degree
+m | a. Use the same dyadic notation T as before. For an inertia generator with projection of
+                                                              √
+order j, each power with nontrivial projection ﬁxes at most q vectors. Indeed the nonzero ﬁxed
+vectors, if present, form a coset of the multiplicative group of the ﬁxed ﬁeld of a nonidentity
+                                                  √
+automorphism. The aﬃne index is at least (q − q)(1 − 1/j) by the ﬁxed-point average, whereas
+the cyclic quotient contributes m(1 − 1/j). With trivial projection, any nonidentity aﬃne inertia
+has index at least q/2, since a nontrivial scalar has odd order at least three. Hence, as before,
+                                              √
+                                          T (q− q)/m (Na′ )q/2 ≪ Y.
+
+    For a ﬁxed projection and ﬁxed additional support a′ , choose one allowable lift to H if any.
+All other lifts diﬀer from this one by cocycles with values in the cyclic scalar subgroup, acted
+on through the projection. Restricting to GB gives ordinary characters. Each restriction has
+boundedly many preimages, since two cocycles agreeing there diﬀer by a cocycle on the cyclic
+                                                                      m/2
+quotient of order m. The character estimate over B thus costs ≪ DK T 1/2 . The vector orbit
+                        (q−1)/2 1/2
+ﬁeld again costs ≪ DK          Y . Count B using (2), or just B = K for m = 1. The resulting
+bound, allowing the same overestimate when m = 1, is
+                                                           (                )2/q
+                                    (q+m)/2 2/m+1/2 1/2               Y
+                                 ≪ DK      T       Y                  √              .
+                                                               T (q− q)/m
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                6
+
+
+―― Page 7 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                         20 DECEMBER 2026
+
+
+
+    Here (q + m)/2 ≤ A(q − 1), and the exponent of Y is at most
+                                                    (               )
+                                          1             2 + m/2 2        5
+                                            + max           √ ,         < .
+                                          2              q− q q          4
+
+Indeed m ≤ log2 q and the ﬁrst ratio with m = log2 q decreases for q ≥ 8, starting below 0.68.
+Dyadic losses are absorbed into ε. This ﬁnishes the induction, proving Theorem A.           □
+
+6 Counting the ﬁnal ﬁelds
+Proof of Theorem B. Write K for the degree-d ﬁelds K/k with solvable normal closure. By The-
+orem A, for λ = 3/2 − 1/(24d[k : Q]) we have
+
+                                          #{K ∈ K : DK ≤ Z} ≪ Z λ .
+
+For ﬁxed K the cutoﬀ upstairs is δ(F/K) ≤ X/DK       e . Sum the degree-two and degree-three
+
+estimates of Section 3 over K. For suﬃciently small η > 0 the respective upper bounds are
+                                          ∑    −3/2+η               ∑     −5/3+η
+                                 ≪X           DK        ,   ≪X          DK         .
+                                          K                         K
+
+Both converge since λ < 3/2. Repeated ﬁelds can only increase these upper counts.
+    The set K is nonempty. For instance, take a cyclic degree-d subﬁeld of a prime cyclotomic
+extension of Q with conductor prime congruent to one modulo d and unramiﬁed in k, and compose
+with k. Total ramiﬁcation at the conductor gives disjointness. For d = 1 take k itself. One ﬁxed K
+supplies ≫ X extensions by [BSW, Theorem 1]. The quadratic automorphism weight is constant
+and the noncyclic cubic count suﬃces. Each F has at most [F : k] embeddings of K over k, so
+forgetting the embeddings preserves the linear lower bound.
+    Finally the normal closure of such F/k has solvable group since it embeds into the wreath
+product of Se by a solvable group acting on the embeddings of K. Conversely the normal clo-
+sure group of the intermediate ﬁeld is a quotient of that of F . This proves the asserted family
+description.
+
+   At this stage the linear upper bound applies only to the indicated families. A primitive solvable
+ﬁeld of degree greater than three does not enter Theorem B. Theorem A does cover such ﬁelds
+with a weaker exponent.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              7
+
+
+―― Page 8 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+7 Consequences for elliptic curves
+The counting results above stand independently. The following consequences use the indicated
+arguments of the accompanying research drafts.
+
+Bounded moments. Take e = 3 in Theorem B. Let E/k admit a degree-two isogeny over k
+and put s(F ) = corankZ2 Sel2∞ (E/F ). Estimate (2) of Uniform Moments gives, for some ﬁxed
+C,                                    ∑
+                                               2s(F )/2 ≪ DK
+                                                           C
+                                                             Y.
+                                     δ(F/K)≤Y, [F :K]=3
+
+Using Hölder and the cubic count, the sum of 2us(F ) for all ﬁelds in Theorem B is bounded above
+by                                   ∑ −3+(4/3+η)(1−2u)+2Cu
+                              ≪X         DK                       .
+                                          K∈K
+
+Since λ < 3/2 < 5/3, the series converges for suﬃciently small η, u > 0. Thus an exponential
+moment of the full rank and corank is bounded, allowing every solvable intermediate ﬁeld of the
+ﬁxed degree. The denominator is the count of unmarked ﬁnal ﬁelds.
+
+Actual points and the meaning of the lower count. For every ﬁxed K ∈ K, a positive
+lower share of the ﬁnal ﬁelds contain a copy of K, by the lower bound argument. Consequently
+any independent points already present over this K occur on a positive lower share. For example
+write d = 2a 3b m with (m, 6) = 1. The point constructions of Tower Fields, Section 7, produce
+a + b independent new points by successive quadratic and cubic steps. Composing with a cyclic
+degree-m ﬁeld gives a solvable degree-d intermediate ﬁeld since the degrees are coprime. Thus for
+every E/k a positive lower share of the ﬁnal ﬁelds have rank gain at least a + b.
+    If there is one such K over which a given degree-three isogeny E → E ′ has both full three-
+Selmer groups zero, Tower Fields, Sections 3–5, gives a positive lower share with no new points
+on either curve above that K. To conclude equality with the original groups over k this argument
+needs K itself to preserve both groups of points. When m = 1 and (H) of that manuscript holds
+over k, its iteration produces just such a K. For general m the counting theorem alone does not
+supply one.
+
+Limitations. All proportions concern the discriminant of the ﬁnal ﬁeld. A single ﬁxed interme-
+diate ﬁeld can carry positive mass. Neither a typical intermediate ﬁeld of growing discriminant
+nor the proportion of points appearing for the ﬁrst time in the ﬁnal step is determined.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        8
+
+
+―― Page 9 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                          20 DECEMBER 2026
+
+
+
+8 A linear bound for unrestricted solvable families
+Corollary 8.1. If 4 ∤ n, 5 ∤ n and 9 ∤ n, then
+                                                             A(n−1)+ε
+                                          NK (n, Y ) ≪M,ε DK            Y.
+
+In particular, for any ﬁxed k and such n divisible by two or three, the number of all degree-n ﬁelds
+over k with solvable normal closure and DF ≤ X is ⟨glyph 10⟩k,n X. A lower count of order X in either
+family of Theorem B therefore gives a positive lower share among all the solvable ﬁelds of that
+degree.
+
+Proof. Choose a maximal proper intermediate ﬁeld B of L/K, allowing B = K. Set a = [B : K],
+q = [L : B], T = δ(B/K). The top extension is primitive, so q is a prime power. For q = 2, 3,
+Section 3 gives a count of the form
+                                 C +η
+                          ≪ DBq         Z,    Z = Y /T q ,   C2 = 1/2,       C3 = 4/3.
+
+The other possible prime powers q have underlying prime p ≥ 7. For these we can use Section
+4 directly. In particular we use the unrestricted Theorem A on the smaller orbit ﬁelds, whose
+degrees need not divide n. Including an arbitrarily small loss in both exponents, the upper bound
+                               C +η
+for the primitive top step is DBq Z θq +η with
+                                   (                             (              )    )
+                                   (A + 1/2)(q − 1)        q−1      q
+                       Cq = max                     − A, A     −1 +   ,
+                                          2                 6       2
+                                 (                )
+                                   A + 1/2 1 1
+                        θq = max          , +       < 1.
+                                      2     2 3
+The second term in each maximum uses p − 1 ≥ 6 and q − 1 ≥ 6. Taking η small we can bound
+the power of Z by Z itself. Both terms in Cq are at most q − 1 − A, since A < 3/2 and q ≥ 7.
+   Thus in every case q −Cq > A and Cq ≤ A(q −1). Substituting DB = DK    a T , we sum T −q+Cq +η
+                         A(a−1)+η A+η
+against the bound ≪ DK           Z0    for ﬁelds B with T ≤ Z0 . This converges dyadically for
+suﬃciently small η. The resulting exponent of DK is at most A(a−1)+aA(q−1)+ε = A(n−1)+ε.
+For the lower bound use Theorem B with e = 2 or 3 dividing n and d = n/e.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                9
+
+
+―― Page 10 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+9 A conditional extension without solvability
+For clarity we isolate two hypotheses on ﬁeld counts. They correspond to [AAC, §34(c),(d)]. We
+do not certify the announced results here. Neither hypothesis was used above.
+
+ C1. For each ﬁxed absolute degree m, the number of ﬁelds J with DJ ≤ X is Om,ε (X 1+ε ).
+ C2. For each ﬁxed absolute degree m, the number of such ﬁelds whose normal closure group,
+     acting on the embeddings of J, has no transposition is Om,ε (X 1/2+ε ).
+
+Corollary 9.1 (Conditional). Under C1, Theorem B holds for arbitrary degree-d intermediate
+ﬁelds K/k with no condition on the group. Under C1 and C2, Corollary 8.1’s ﬁxed-base conclusion
+for all solvable ﬁelds of degree divisible by two or three holds whenever 4 ∤ n, allowing factors of
+ﬁve and nine.
+
+Proof. A ﬁxed absolute ﬁeld K of degree d[k : Q] has at most [k : Q] embeddings of k into K.
+Hence C1 gives a count ≪ Z 1+ε for intermediate k-ﬁelds with DK ≤ Z. The same two convergent
+series as in Section 6 prove the ﬁrst assertion, with the lower bound unchanged. The moment
+argument in Section 7 also applies with the new denominator and λ = 1 + ε.
+    For the second assertion remove all solvable ﬁelds admitting an intermediate ﬁeld of index two
+or three. Their total is O(X) by Theorem B. For each remaining ﬁeld F/k, choose a maximal
+proper intermediate ﬁeld B, allowing B = k. The degree q of F/B is a prime power distinct
+from two, three and four, so q ≥ 5. Its primitive solvable group has no transposition. Indeed
+the conjugates of a transposition would give the edges of a graph whose connected components
+form blocks. Primitivity forces connectivity and the edge transpositions would generate the full
+nonsolvable Sq .
+    A transposition on the absolute embeddings of F would ﬁx each block of embeddings over
+B setwise, as the blocks have size q > 1. It would therefore induce a transposition within one
+such block. But the stabilizer of this block acts through the normal closure group of F/B, up to
+conjugacy. This is impossible. Hence C2 bounds the remaining contribution by O(X 1/2+ε ). The
+lower bound follows again from Theorem B.
+
+   Direct division by the upper bound in C1 alone gives no positive lower proportion among all
+ﬁelds of a ﬁxed degree.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          10
+
+
+―― Page 11 of 11 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                20 DECEMBER 2026
+
+
+
+Sources and checks
+      LOW R. J. Lemke Oliver, J. Wang and M. M. Wood, The average size of 3-torsion in class
+          groups of 2-extensions, Forum of Mathematics, Pi (2025), Corollary 3.2 and Lemma
+          5.8. We use the estimates uniform in the varying base ﬁeld.
+
+ BSTTTZ M. Bhargava, A. Shankar, T. Taniguchi, F. Thorne, J. Tsimerman and Y. Zhao,
+        Bounds on 2-torsion in class groups of number ﬁelds and integral points on elliptic
+        curves, Theorem 1.1. We use the saving 1/(2m) for absolute degrees m > 4 and the
+        stated stronger estimates for degrees three and four.
+
+           P D. S. Passman, p-solvable doubly transitive permutation groups, Paciﬁc Journal of
+             Mathematics 26 (1968), Theorem I. The solvable case goes back to Huppert. All
+             exceptional degrees in the classiﬁcation used here are odd.
+
+      BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global
+          ﬁelds I: Prehomogeneous vector spaces, Theorem 1.
+
+         LO R. J. Lemke Oliver, Uniform exponent bounds on the number of primitive extensions
+            of number ﬁelds, Theorem 1.4 and Section 7.4.
+
+           A B. Alberts, The weak form of Malle’s conjecture and solvable groups, Research in
+             Number Theory 6 (2020). See the approach via abelian normal subgroups and class
+             groups.
+
+      AAC Description of the Alpöge–Anonymous–Claude Lean statements, §34, December 2026.
+          We refer to the statements for the conditional section only.
+
+Comparison. The exponent 14 in [LO, Theorem 1.4] is for absolute discriminant and has
+diﬀerent dependence on the base. Theorem A proposes a smaller exponent suﬃcient for the
+present application. Theorems A and B use no announced general ﬁeld-counting bounds. The
+conditional section explains how stronger general bounds would change the range of applications.
+We make no priority claim.
+
+Checks for a referee. The sensitive points are the support of characters after Shapiro, scalar
+ramiﬁcation in the projective case, the semilinear classiﬁcation, and the dependence on DK at
+each induction step. Constants depend on the bound on absolute degree. There is no useful
+uniformity asserted in M .
+
+
+
+
+Research draft · Subject to veriﬁcation                                                      11

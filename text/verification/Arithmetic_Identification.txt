@@ -1,0 +1,518 @@
+Arithmetic_Identification.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                               20 DECEMBER 2026
+
+
+
+Arithmetic identification
+of the paired Selmer matrix
+A square-zero calculation for a switch of two marked primes
+
+
+What the calculation determines
+
+Let q0 be the baseline prime and q1 its replacement. Mark each by the residue-symbol convention
+of the article. Put ψ = η1 − η0 , where ηe is the corresponding additive character. We compute a
+differential for the deformation by 1 − εψ. The calculation concerns equation (6) of Cyclic Stability
+and its use in prescribing a leading term.
+Let R be the old finite local Fp -algebra, p odd. Its involution acts trivially on the residue field.
+Put D = R[ε]/(ε2 ) with ε∗ = −ε and maximal ideal m. Write M for the differential in a minimal
+model over D, with the second basis dual to the first for the skew projection. The old differential
+vanishes. Let Ze be the corrected matrix at arithmetic Frobenius above qe defined on page 3.
+
+
+Conditional theorem
+
+For the cochain, local, residual and trace inputs on the following pages, a paired minimal model
+exists. In aligned residual bases there is an invertible matrix V ≡ 1 mod m such that
+
+                                            V † M V = ε (Z1 − Z0 )t .
+
+Here † is conjugate transpose and t is ordinary transpose. The scalar is exactly +1 for the specified
+trace. If mR (Z1 − Z0 ) = 0, the formula holds for M itself and passes through any sequence of
+compatible comparisons, in either direction.
+
+Lean declarations
+Arithmetic.construct           Identification.identify         Transfer.specialize
+The proof constructs the two cup blocks, compares the cochain lift with the model, and derives
+the marked invariants. It requires arithmetic input, notably the residual duality and compatible
+normalized traces. Page 10 gives the precise scope.
+
+
+
+
+The identity concerns one infinitesimal specialization. The analytic estimates, existence of a prescribed array of
+primes and the full rank law are separate questions.
+
+
+Research supplement       /   Lean 4.19.0                                                                1 / 10
+
+―― Page 2 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                             20 DECEMBER 2026
+
+
+
+1    Which cochains are being compared?
+
+Write W for the old coefficient module with action L and skew-Hermitian Weil form [ , ], linear in
+the first variable. Thus [Lg v, Lg w] = χ(g)[v, w] with scalar action χ on R(1). In the article W is
+the old twist of E[p] ⊗ R. The new direction ψ has values fixed by the involution.
+
+
+The full complex
+
+Use continuous inhomogeneous global cochains C, the sum of continuous local cochains Lloc and
+the positive subcomplex U . The positive maps in this model are degreewise injective, so we write
+the positive terms by their images. In degree i take
+
+                    S i = C i ⊕ U i ⊕ Li−1
+                                       loc ,      ∂(c, a, h) = (dc, da, res c − a − dh).
+
+The real Tate complex may be omitted for odd p. At a silent prime the residual representation is
+unramified, χ = 1 and Frobenius minus one is invertible. The full and unramified local complexes
+are acyclic by local duality and the Euler characteristic, first residually and then by the coefficient
+filtration. In this application use zero positive terms at every silent site. Require ψ|Gv = 0 at
+every fixed site, including p and the active places, and require ψ unramified at old silent sites.
+
+
+Three different finite records
+
+Before selection. Record the old action, old characters, global cocycles and normalized primitives.
+This defines the governing field M0 of the article. At either future mark this record must be
+unramified.
+After selection. Use a finite quotient Γ of the enlarged global group Λ recording also ψ and the
+Kummer corrections. At a silent place take the joint local image of the old local record (including
+the comparison data) and the unramified Fp character sending Frobenius to one. Each local map
+into Γ may have a kernel. Restriction commutes with the quotient maps. Density of Frobenius
+powers modulo inertia gives actual generation on the finite image. The extra coordinate leaves
+inertia unchanged.
+For scalar tests. An integer a can introduce new ramification. Use a separate auxiliary quotient
+recording also its Kummer class. Only local scalar traces on cycles have to agree at the marks.
+
+
+
+
+All finite tables inflate to continuous cochains. No step identifies the cohomology of a finite recording group
+with absolute Galois cohomology.
+
+
+Research supplement       /   Lean 4.19.0                                                              2 / 10
+
+―― Page 3 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                                    20 DECEMBER 2026
+
+
+
+2    The corrected Frobenius values
+
+Choose old fibre cycles (xi , ai , ui ) representing a basis. Thus xi |v = aiv + duiv . In the following
+cup formulas the action is included, so (xi ∪ xj )(g, h) = [xi (g), Lg xj (h)].
+
+
+Producing the primitive
+
+Suppose the positive cups are locally exact. The restricted global cup differs from ai ∪ aj by
+the differential of ui ∪ res xj − ai ∪ uj . Injectivity of localization in continuous H 2 for the scalar
+coefficient gives a continuous primitive bij . Over Q this injectivity follows by Poitou–Tate since a
+character in the dual kernel would be unramified everywhere. Work over Fp and extend coefficients.
+Taking the differential of [xi (g), xj (g)] and averaging gives
+
+                              dbij = xi ∪ xj ,   bji (g)∗ = bij (g) + [xi (g), xj (g)].
+
+At an old silent place take ai = 0. Then zij = bij − ui ∪ xj is a scalar cocycle. The displayed
+                                                              ∗ =z .
+symmetry, dui = xi and the local invariance of the form give zji    ij
+
+
+Normalizing all old places at once
+
+For an old silent v the Kummer class of the rational prime v has valuation one there and zero
+at every other old silent place. Use a tame inertia generator with Kummer reading one. Such
+a generator can be chosen by rescaling a generator by a unit power, since the Kummer class of
+a uniformizer has order p on inertia. Its reading detects vanishing of every additive character
+on inertia because tame inertia is procyclic and wild inertia has order prime to p in each finite
+image. Subtract their linear combination with matrix coefficients given by the readings of z.
+The coefficients are Hermitian, so this preserves the symmetry and kills all old inertia readings
+simultaneously. Use b for the resulting primitive.
+At a new mark the old data are unramified. For σe = Frqe put
+
+                      uie = (Lσe − 1)−1 xi (σe ),      (Ze )ij = bij (σe ) − [uie , xj (σe )].
+
+The equality duie = xi extends from Frobenius and inertia to the whole local group. Thus Ze is
+Hermitian and the corrected cocycle is unramified. The marking trivializes R(1).
+
+
+
+
+Primitive.Cycles.exists_symmetric constructs a continuous primitive. OldPrimes.Kummer.prepare symmetrizes
+and normalizes the finite record.
+
+
+Research supplement       /   Lean 4.19.0                                                                 3 / 10
+
+―― Page 4 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                             20 DECEMBER 2026
+
+
+
+3    Local exactness and the scalar trace
+
+The ordinary and short positive complexes
+
+For a stable isotropic line all positive products vanish directly. For a positive complex ending in
+degree one, only the positive one-by-one scalar products need primitives in degree one. In the
+deformation the short nonzero conditions are fixed. Products over D follow by expanding both
+inputs into their two R-coordinates, with a minus on the second input’s ε term.
+There is a direct check at the cyclic active places. Suppose the scalar action is trivial and the
+reduced positive representative is X(g) = λ(g)v + dw(g) with v invariant and λ additive and fixed
+by ∗. For X ′ defined with the same λ, a primitive of the cup is
+
+                                 − 12 λ(g)2 [v, v ′ ] + [w, X ′ (g)] − [λ(g)v, Lg w′ ].
+
+Indeed the pure term follows by expanding λ(gh)2 . The two corrections follow by the degree-zero
+Leibniz rules. For the divided cocycle dz/π take λ to be the reduced first coefficient of the twisting
+character. An invariant vector mod p has an untwisted lift fixed mod π 2 since p is odd and p ∈ (π 2 )
+in Zp [ζp ]. Changing the lift adds a coboundary.
+There are separate integral arguments. If a positive class is annihilated by a nonzero scalar, so
+is its cup. Torsion-freeness of local integral H 2 then makes the cup exact. If exactness is known
+after restriction to a finite-index subgroup, a coset calculation produces a primitive of the index
+times the original cup. Torsion-freeness is used before reduction in this argument.
+
+
+A trace on actual cochains
+
+Normalize the scalar compact trace by (A.2), with 1/p 7→ 1. For the truncated targets pull it
+back by the local projections. Extend the linear form on continuous scalar tables over Fp to all
+tables using a vector-space complement, then extend coefficients. Finite dimensionality makes the
+coordinates of every continuous D-valued table continuous. The resulting D-linear form agrees on
+admissible inputs. Only continuous boundaries must have trace zero. A choice on discontinuous
+tables never enters the result.
+
+
+
+
+Active.Character.d_primitive, Active.Chart.descend, Subcomplex.shortJet and TraceExtension.extend_deformed
+give the cochain and extension steps.
+
+
+Research supplement       /   Lean 4.19.0                                                          4 / 10
+
+―― Page 5 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                          20 DECEMBER 2026
+
+
+
+4    Building the paired presentation
+
+Write x = (c, a, h) and y = (c′ , a′ , h′ ). For an input of degree i on the left, define
+                                            (                              )
+                                x ⌣S y = c ∪ c′ , h ∪ res c′ + (−1)i a ∪ h′ .
+
+Work before the scalar projection. In degrees (1, 1) the direct bar calculation gives
+
+                              ∂x ⌣S y − x ⌣S ∂y = dc (x ⌣S y) − (0, a ∪ a′ ).
+
+Here dc (b, k) = (db, res b − dk). Both terms on the right have trace zero by page 4. Thus the two
+traced blocks P21 and P12 obey the chain identity.
+
+
+Skew projection on actual representatives
+
+For x of degree one and a degree-two cycle z, the transpose defect of the two untraced products
+is a compact boundary, minus a local cup-one term on the positive inputs, plus a term linear in
+∂x. For example the homotopy on the global degrees (1, 2) is H12 (c, b)(g, l) = −[c(gl), b(g, l)]. The
+positive term vanishes on the isotropic line and on the short complexes. When ∂x ∈ mS 2 the
+last term dies after tracing and reducing. The trace respects pointwise conjugation modulo m by
+expanding a finite-valued function into its level-set indicators. No strict conjugation property of a
+chosen trace lift is needed.
+It follows that the projection P − = (P − P ad )/2 retains the residual pairing. The operation P ad
+reverses the arguments, conjugates and multiplies by the graded sign. In degrees (1, 2) this sign is
+positive.
+
+
+Splitting and dualizing
+
+Given the residual splittings, exact tail and projective terms, split off the contractible summands
+over D using nilpotence of m. Residual nondegeneracy makes the projected block invertible. Choose
+degree-two coordinates dual for this block. The chain identity then gives (M x)t y ∗ = −xt (M y)∗ ,
+hence M † = −M .
+
+
+
+
+RawFibre.leibniz and BarSymmetry.transpose supply the identities used by Subcomplex.Admissible.minimal_skew.
+Residual nondegeneracy is an input.
+
+
+Research supplement       /   Lean 4.19.0                                                          5 / 10
+
+―― Page 6 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                                  20 DECEMBER 2026
+
+
+
+5    What the constant lift computes
+
+Identify WD with W ⊕ εW . On pairs the deformed action and form are
+
+                                         L′g (v, w) = (Lg v, Lg w − ψ(g)Lg v),
+                               [(v, w), (v ′ , w′ )]D = [v, v ′ ] + ε [w, v ′ ] − [v, w′ ] .
+                                                                     (                   )
+
+
+The two terms involving ψ in the similitude law cancel. The sign of the second coordinate in the
+form is forced by ε∗ = −ε.
+At the two new places insert the primitives from page 3. Pull all three components of each cycle
+to the full groups and lift by constant coefficients. The chosen positive component is forced by
+ai = res xi − dui . Either ψ vanishes locally or that component is zero. The differential of the lift is
+therefore ε times the representative below for the connecting class βi .
+
+                              ((g, l) 7→ −ψ(g)Lg xi (l),        0,    g 7→ ψ(g)Lg uiv ) .
+
+The positive sign of the last term comes from the −dh in the fibre differential. A constant lift is
+additive over R. The argument never treats it as D-linear.
+
+
+Compact subtraction
+
+In the product with xj the global term −ψ ∪ xi ∪ xj is exactly d(ψ ∪ bij ). Subtract dc (ψ ∪ bij , 0).
+The remaining local two-cochain evaluated at (g, l) is
+
+                          ψ(g)χ(g)[uiv , xj (l)] − ψ(g)χ(g)bij (l) = −ψ(g)χ(g)zij (l).
+
+At fixed places it vanishes. At an old silent place both factors are unramified. Writing them as ay
+and by with y(Fr) = 1, a primitive of their positive cup is −aby 2 /2.
+The membership hypothesis Contains allows arbitrary recorded global one-cochains and local
+degree-zero corrections with the chosen positive component, and arbitrary recorded two-cochains
+with zero positive component. They are continuous by inflation. The chosen positive component
+is admissible since the old maps are unchanged at fixed places and it vanishes at silent places.
+For the matrix comparison one needs reduction of the trace on products even before they are
+cycles. If two D-valued tables have the same constant coordinate, their multiples by ε agree.
+Trace linearity therefore gives the same constant coordinate after tracing. This is the required
+compatibility.
+
+
+
+
+CochainLift.Square.difference and pair_constant prove the lift identities. The resulting Realization is constructed
+from membership in submodules.
+
+
+Research supplement       /   Lean 4.19.0                                                                 6 / 10
+
+―― Page 7 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                                       20 DECEMBER 2026
+
+
+
+6    Fixing the local sign
+
+At a mark qe let ye be the unramified additive character with ye (Frqe ) = 1. Define Ce = invqe (ψ∪ye ),
+using the chosen trivialization of Fp (1). For a positive integer a prime to both marks, choose
+αp = a and set κa (g) = gα/α.
+
+
+At a mark
+
+The reduction of κa (Frq ) is αq−1 = ā(q−1)/p . Reduction on µp is injective and inertia fixes the
+pth roots of units. Thus in the marked coordinates κa = ηe (a)ye . Here ηe (a) is the additive
+residue-symbol exponent, with ηe (ab) = ηe (a) + ηe (b). A generator of the residue units gives a
+primitive pth root after taking the indicated power, so some integer has reading one.
+One finite local refinement suffices for every a. In the residue field of degree p, the exponent
+1 + q + · · · + q p−1 is divisible by p. All base units acquire pth roots there and lift by Hensel. The
+unramified degree-p coordinate on page 2 consequently records the action on these roots.
+
+
+Away from both marks
+
+Here ψ is unramified, including at r = p. Write n(g) for its integer lift in [0, p − 1] and c(g, l) =
+(n(g) + n(l) − n(gl))/p. In multiplicative notation put B(g) = (gα)n(g) . Then
+
+                                            )n(g) gB(l) B(g)
+                                                               = (glα)n(g)+n(l)−n(gl) = ac(g,l) .
+                              (
+                                  gκa (l)
+                                                   B(gl)
+
+This is the positive carry cocycle. Valuation and the inverse connecting map for Z → Q → Q/Z,
+followed by evaluation at arithmetic Frobenius, give
+
+                                      invr (ψ ∪ κa ) = vr (a)ψ(Frr ) in units of 1/p.
+
+Only the first factor of the cup must be unramified. The proof applies even when κa is ramified at
+p.
+
+
+
+
+Residue.Data.mark derives the character from local units. Reciprocity.symbol_carry fixes the cup order. The
+invariant convention is Milne, Class Field Theory, III §1, pp. 99–100.
+
+
+Research supplement       /        Lean 4.19.0                                                               7 / 10
+
+―― Page 8 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                                   20 DECEMBER 2026
+
+
+
+7    Reciprocity from an auxiliary trace
+
+There is a way to avoid a separate global-sum hypothesis in the formal calculation. For each a of
+page 7 take the two marks and a finite set Sa of other primes containing p and all divisors of a.
+Allow entries vr (a) = 0. Use the scalar compact complex for this enlarged support and a finite
+quotient recording the scalar action, ψ and κa . The auxiliary groups at the marks may refine their
+earlier local records.
+On the finite quotient put z(g, l) = ψ(g)χ(g)κa (l) in additive notation. The two character equations
+imply dz = 0. If ta is the pullback of the scalar trace, vanishing on compact boundaries gives
+                                                             ∑
+                   0 = ta (dc (z, 0)) = ta (0, res z) =            ta (0, resv z supported at v).
+                                                               v
+
+This is an identity on actual tables. For the application its content comes from the normalized
+trace. Without that normalization it would give no sign information. More precisely, the same
+normalization on every support and compatibility after inflation are part of the arithmetic
+assumptions. This reduction does not give an independent proof of global class field theory.
+At a mark require agreement under inflation on local scalar two-cocycles. At r ∈ Sa require
+compatibility with the ordinary local invariant applied to the same symbol. The calculation of
+page 7 gives the sum away from the marks as
+                                     ∑
+                                           vr (a)(η1 (r) − η0 (r)) = η1 (a) − η0 (a).
+                                    r∈Sa
+
+The two marked terms are ηe (a)Ce . It follows that
+
+                                        (C0 − 1)η0 (a) + (C1 + 1)η1 (a) = 0.
+
+The Chinese remainder theorem supplies readings (1, 0) and (0, 1). Hence C0 = 1 and C1 = −1.
+Inserting these in the remaining local expression of page 6 yields
+
+                              Tij = P21 (βi , xj ) = −(C0 Z0 + C1 Z1 )ij = (Z1 − Z0 )ij .
+
+The independent paper argument uses the global Brauer sum directly (Milne, VIII, Theorem 4.2).
+In Lean the argument above uses Auxiliary.Traces. Its compatibility at the marks makes no
+assignment of either ramified value.
+
+
+
+
+Auxiliary.sum_zero, Match.read, Cover.sum and marks give this route. The existence of the compatible normalized
+traces remains an arithmetic input.
+
+
+Research supplement       /     Lean 4.19.0                                                              8 / 10
+
+―― Page 9 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                         20 DECEMBER 2026
+
+
+
+8    From the entry to the matrix
+
+The transpose
+
+Pair the two lifted old cycles over D. The chain identity and ε∗ = −ε give P21 (βi , xj ) = −P12 (xi , βj )
+over R. Consequently the skew block evaluates to
+
+                                       P − (βi , xj ) = 21 (Tij + Tji∗ ) = Tij
+
+by Hermitian symmetry. If the matrix in the transported basis is εB, pairing its ith column with
+ej gives Bji . This yields B = (Z1 − Z0 )t with no adjoint on the right side.
+
+
+Residual alignment and transport
+
+Here construct takes an auxiliary linear map h sending each basis vector to the exact constant lift
+(reprs). This map is chosen before cancellation. For an existing presentation identify permits
+residual alignment up to boundaries. The chosen old cycles and the reduction of the model
+representatives can agree modulo m up to boundaries while differing as classes over R. Project the
+chosen cochain lifts to the minimal degree-one coordinates. Use the resulting columns to form V .
+Residual alignment gives V ≡ 1 mod m, hence invertibility by nilpotence. The contraction identity
+on a lift x reads
+                                     x − i1 p1 x = ∂sx + s∂x.
+Since ∂x is a multiple of ε, reduction modulo ε now gives the required equality up to a boundary
+over R. With the degree-two basis dualized, this changes the differential by M 7→ V † M V . This
+explains why residual agreement alone suffices for the congruence stated on page 1.
+
+
+Transfer to a final model
+
+Write H = εB with mR B = 0. Then mH = 0 and V † HV = H, so M = H. A cochain comparison
+preserving residual classes and the residual pairing gives M ′ P = QM with P, Q ≡ 1 mod m.
+Duality determines the residual degree-two comparison. Now HP = QH = H and either matrix
+equals H exactly when the other does. This works along an entire zigzag without a bound on the
+intermediate matrices.
+For R = PT /tj the degree-(j − 1) target is annihilated by t. This is the step needed in the
+prescription argument. An arbitrary higher coefficient lacks this guarantee.
+
+
+
+
+Transport.same supplies the old comparison. Excision.Compatible.comparison, Transfer.arrow and Trans-
+fer.specialize supply the transfer, given comparison data.
+
+
+Research supplement       /   Lean 4.19.0                                                          9 / 10
+
+―― Page 10 of 10 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                               20 DECEMBER 2026
+
+
+
+9    Verification and remaining obligations
+
+Reading the Lean result
+
+Start with Selmer.Arithmetic.construct. Its arguments describe the modules of cochains, the
+action and local data, the trace, the residual complex and the chosen representatives. It produces
+a minimal skew presentation and its coordinate matrix. For a presentation already in hand
+use Identification.identify. The transfer theorem takes the resulting equality, the annihilator
+condition and a path of comparisons as inputs.
+
+
+What a specialist still has to check
+
+Local and global cohomology. Realize the positive maps by the ordinary and Kummer
+conditions, including their continuity and degreewise splitting. Supply local Tate and global
+Poitou–Tate duality where used. The separate continuous primitive theorem starts from local
+witnesses and an injective localization on scalar H 2 . The main theorem takes its resulting finite
+cochain record as input.
+The full paired complex. Supply the residual low-degree decomposition, exactness of the
+tail, projectivity, and the nondegeneracy condition called radical. The exact-row argument and
+the change of places are in Appendix A. Compare Nekovář, Selmer complexes, Astérisque 310,
+5.4.3, 6.3.4 and 7.8.8(i). Actual arrows for a chosen specialization and their compatibility require
+arithmetic verification.
+The scalar traces. Realize the quotients, units, roots, Kummer corrections, and the normalized
+invariants on each support. For the outside invariant one may use finite Galois splitting fields, so
+the coboundary rule applies to every table there. The Lean proof of the global sum from traces
+retains this input.
+
+
+A finite check that detects the transpose
+
+The included local_check.py works over F5 [t]/t2 with t∗ = −t and two local groups C20 × C5 . It
+evaluates the compact subtraction on the ordered cycle [F |I] − [I|F ]. The untransposed difference
+has upper entry t and lower entry −t. The differential has upper entry −t and lower entry t, after
+removing ε. All 625 changes of basis reducing to the identity preserve this target. A separate
+matrix outside the socle changes.
+
+
+
+
+This finite check tests orientation and basis dependence. It supplies no Galois realization. Run lean/check.sh for
+the source build and kernel replay.
+
+
+Research supplement       /   Lean 4.19.0                                                               10 / 10

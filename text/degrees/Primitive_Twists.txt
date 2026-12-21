@@ -1,0 +1,499 @@
+Primitive_Twists.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 10 ――
+
+
+RESEARCH DRAFT              /     ARITHMETIC STATISTICS                                20 DECEMBER 2026
+
+
+Quadratic twists over primitive ﬁelds
+Relative Selmer corank in unbounded degrees, including nonsolvable closures
+
+   Fix a number ﬁeld k, an elliptic curve E/k and a ﬁnite extension F/k. Vary the quadratic
+character χ of k by the norm of its ﬁnite conductor. We twist over k and then pass to F . Put
+
+  sχ (J) = corankZ2 Sel2∞ (E χ /J),          dχ = sχ (F ) − sχ (k),        gχ = rank E χ (F ) − rank E χ (k).
+
+The following proposed application of Smith’s distribution theorem requires no ﬁniteness assump-
+tion on Tate–Shafarevich groups.
+
+Theorem A. Let n = [F : k] ≥ 3 be odd or satisfy n ≡ 4 mod 8. Suppose the normal closure
+M/k acts as Sn on the embeddings of F , the image on E[2] is S3 , and M and k(E[2]) are linearly
+disjoint over k. Then
+
+                             0 ≤ gχ ≤ dχ ≤ 1          for a density-one set of χ.
+
+The same holds in any family cut out by prescribing ﬁnitely many local characters. The density p0
+of dχ = 0 is given by a ﬁnite local formula in Section 5. Outside ﬁnitely many exceptions, dχ = 0
+implies E χ (F ) = E χ (k).
+ (i) If n ≡ 4 mod 8 and k has a real place, then p0 = 1/2.
+(ii) If n is odd and some odd ﬁnite place v of multiplicative reduction has F ⊗k kv ≃ kvn−2 × kv,2
+     with kv,2 /kv unramiﬁed quadratic, then p0 and 1 − p0 are each at least 1/(Nv + 1).
+
+    These proportions concern quadratic twists for a ﬁxed extension. The curve need not have an
+isogeny of degree three or rank zero. The result applies to extensions without proper intermediate
+ﬁelds. Corank one still allows rank gain zero. Section 6 proves an integral statement for every F/k
+and E/k. For almost all cyclic prime-degree ﬁelds L/k in each ﬁxed prime degree, E(F L)/(E(F )+
+E(L)) is torsion free. Section 7 combines the two results.
+
+
+
+
+AI-assisted manuscript for specialist review. No formal veriﬁcation or priority claim. The proofs depend on Smith’s
+theorems for twistable modules.
+
+
+―― Page 2 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+1 The trace kernel and an odd-degree polarization
+Let R = ResF/k E and A = ker(Tr : R → E). Geometrically R is E n , the map is addition and A
+is connected. The diagonal and the inclusion give a k-isogeny E × A → R with kernel isomorphic
+to E[n]. Twisting commutes with all these operations. Restriction of scalars identiﬁes the Selmer
+groups of Rχ /k and E χ /F by global and local Shapiro, since the Kummer maps correspond. An
+isogeny preserves Selmer corank, including when its degree is even, because a reverse isogeny gives
+multiplication by a nonzero integer in both compositions. Thus
+
+                           dχ = corankZ2 Sel2∞ (Aχ /k),   gχ = rank Aχ (k).
+
+The Kummer sequence gives 0 ≤ gχ ≤ dχ for every χ.
+                       ∑
+    Let L = ker(Zn2 −−→ Z2 ) and u = 1−ne1 , where 1 is the all-ones vector and ei are the standard
+basis vectors. We have
+                                           T2 A = T2 E ⊗ L.
+The product principal polarization on R descends from the factors and restricts to a polarization
+λA on A. On Tate modules its pairing is the Weil pairing times the dot product on L. The Gram
+matrix in the basis ei − en for i < n is identity plus the all-ones matrix, of determinant n. In
+particular λA has odd degree when n is odd. In this case put B = A.
+
+1.1 The modiﬁcation when the degree is four modulo eight
+For 4 ∥ n put B = A/ diag E[2] with quotient f : A → B. Under the rational identiﬁcation
+induced by f , its Tate lattice is T2 E ⊗ L′ where
+
+                                           L′ = L + Z2 u/2.
+
+Indeed the image of u in L/2L is the diagonal vector. The lattice L′ has index two over L and is
+integral since u · L ⊂ nZ2 and u · u = n(n − 1). Its determinant is n/4, a two-adic unit.
+    The rational morphism λB = (f ∨ )−1 λA f −1 is then an odd-degree polarization over k. To
+justify integrality, 4λB is a morphism because [2] factors through f . Unimodularity of the pairing
+on T2 B means that λB identiﬁes this lattice with the full dual lattice, with the Tate twist. Thus
+4λB kills B[4] and factors through [4]. This proves integrality, and perfection at two gives odd
+degree. Positivity follows by pullback to λA under the isogeny f (the criterion for a polarization
+under a ﬁnite isogeny). The coranks and ranks above can equally be computed on B χ .
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          2
+
+
+―― Page 3 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+2 Checking the residual hypotheses
+                                  ∑
+Set V = E[2], W = ker(Fn2 −−→ F2 ) and N = B[2∞ ]. The joint action factors through
+
+                                                 Γ = S3 × Sn
+
+with full image by hypothesis. In the odd case N [2] = V ⊗ W . When 4 ∥ n let D = W/⟨1⟩.
+Reduction of the larger lattice gives
+
+                                 L′ /2L′ = D ⊕ F2 ,   N [2] = V ⊗ (D ⊕ F2 ).
+
+Indeed the image of L is L/(2L + Z2 u), and u/2 supplies the complementary invariant vector
+because every translate diﬀers by a vector in (n/2)L ⊆ 2L.
+    For odd n, W is absolutely simple. A nonzero vector over the algebraic closure has two unequal
+coordinates, since constants do not lie in W except for zero. Subtract a transposition to obtain a
+nonzero multiple of ei + ej , and conjugate to span W . For even n ≥ 4 the same argument, starting
+with a nonconstant representative and reducing modulo constants, proves absolute simplicity of
+D. As V is absolutely simple for GL2 (F2 ) = S3 , these exterior tensor products for Γ are absolutely
+simple as well. One can see this directly from the full matrix algebras generated over the algebraic
+closure by each factor.
+    The two summands for 4 ∥ n are nonisomorphic. Consequently in both cases the only equiv-
+ariant automorphism of N [2] is the identity. For the two-summand case this uses that F×         2 is
+trivial. In particular the condition on automorphisms commuting with the connecting maps in
+[S2, Deﬁnition 2.9] holds.
+
+2.1 Universal classes
+Take the normal subgroup C3 × 1 in Γ. It has order prime to two and no invariants on V , hence
+none on N [2]. Inﬂation–restriction gives H 1 (Γ, N [2]) = 0. A universal Selmer class for any
+local proﬁle restricts to zero on every closed cyclic subgroup of the absolute Galois group by [S2,
+Deﬁnition 2.10], since the quadratic twisting scalars are deﬁned over k. In particular the class
+restricts trivially to the kernel of the surjection onto Γ, where a cocycle is a homomorphism. It
+thus inﬂates from the zero group above. This works even when Γ acts nonfaithfully on the residual
+module, as may occur for n = 4.
+
+2.2 Alternating structure
+We use the usual local Kummer conditions on B χ . By [S1, Examples 4.4 and 4.13] these are the
+required conditions and an odd-degree polarization gives alternating structure. The polarization
+from Section 1 suﬃces. In particular, no assumption about the evenness of the order of a ﬁnite
+Tate–Shafarevich group is an input.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            3
+
+
+―― Page 4 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+3 The Tamagawa comparisons
+We verify the direction of the inequalities in [S2, Deﬁnitions 2.4 and 2.7]. For T ⊆ N [2] a Galois
+submodule, the local factors for primes outside the ﬁxed set at which the character ramiﬁes are
+
+                                           #((N/T )[2])⟨σ⟩
+                                                           ,
+                                             #N [2]⟨σ⟩
+
+where σ is Frobenius. To make every twist favored we prove each factor is at most one. To prove
+N uncofavored we must also exhibit strict inequality for some group element for every nonzero
+proper T . At T = 0, N [2] both modules in the comparison are isomorphic. For odd n there are
+no further cases.
+
+Lemma 3.1. For 4 ∥ n the two nonzero proper submodules T give residual quotients (N/T )[2]
+isomorphic to V ⊗ W and V ⊗ W ∨ , respectively.
+
+Proof. The two choices correspond to the two direct summands in Section 2. For a divisible group
+with Tate lattice Λ, quotient by a submodule of ( 12 Λ)/Λ replaces Λ by the inverse image of that
+submodule in 21 Λ. For T = V ⊗ D, the image of L in L′ /2L′ gives larger lattice T2 E ⊗ ( 21 L), since
+L′ ⊆ 12 L. Its reduction is V ⊗ W . For T = V ⊗ F2 , the lift u/2 gives T2 E ⊗ (L + Z2 u/4). The
+latter factor equals L∨ under the dot product. Indeed u/n is in the dual and has order 4 modulo
+L over Z2 , equal to the index by the Gram determinant. Here n/4 is a unit. Reduction gives the
+dual of W .
+
+    For every σ, the exact sequence 0 → F2 → W → D → 0 gives
+
+                         dim(V ⊗ W )σ ≤ dim V σ + dim(V ⊗ D)σ = dim N [2]σ .
+
+The ﬁxed dimension is identical for a module and its dual, and V is self-dual. Thus the same
+inequality holds for the second choice. To see strictness for both take σ = (1, h) with h an n-cycle.
+Then W h consists of constants. The alternating vector (1, 0, 1, 0, . . .) belongs to W since n/2 is
+even, and maps to a nonzero invariant in D. Hence the right side is strictly larger.
+    All twists are therefore favored, so potential favorability holds with proportion one. Each
+proper nonzero submodule fails the equality required to be cofavored. This proves the remaining
+conditions of [S2, Case 2.13].
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             4
+
+
+―― Page 5 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                           20 DECEMBER 2026
+
+
+
+4 From Smith’s distribution to actual points
+Fix a ﬁnite set of places Σ of k containing inﬁnity, the places above two, those of bad reduction of E
+or B, and those ramifying in M . Enlarge it to include any additional local speciﬁcations. For one
+ﬁxed proﬁle α = (χv )v∈Σ all quadratic characters are admissible [S2, Deﬁnition 2.2]. Smith uses
+the norm of the squarefree ramiﬁcation product outside Σ. On this proﬁle, the conductor norm
+diﬀers by a ﬁxed factor since all primes outside Σ are odd. Each proﬁle has positive density by
+quadratic ﬁeld counting [BSW, Theorem 2]. These proﬁles are realizable by weak approximation.
+    Sections 1–3 verify the alternating case of [S2, Theorem 2.14] for N = B[2∞ ]. In particular, in
+each proﬁle the entire nonincreasing sequence of Selmer ranks has limiting law, in total variation,
+given by the initial distribution and alternating transitions there. We need only its eventual value.
+Indeed B χ (k)[2] = 0 by Section 2. Thus the ﬁnite-level ranks used in [S2, Notation 2.1] are
+                                            (                  )
+                                 dimF2 2j−1 Sel2∞ (B χ /k)[2j ] ,     j ≥ 1,
+
+since passage from H 1 (k, B χ [2j ]) identiﬁes it with the 2j -torsion in H 1 (k, B χ [2∞ ]). Their eventual
+value is the corank dχ , by the structure theorem for coﬁnitely generated groups. For every ﬁnite
+state m ≥ 2 the random alternating matrix has a positive probability of positive rank. The
+sequence is nonincreasing and therefore almost surely leaves each such state if it reaches it. Only
+0 and 1 can be terminal states. This proves the density-one assertion, also for ﬁnitely many local
+conditions by partition.
+
+4.1 No new torsion or division points
+In fact, outside ﬁnitely many characters, E χ (M ) is torsion free. A torsion point would correspond
+to a torsion point P of E over an extension of M of degree at most two with σP = χ(σ)P
+for all σ ∈ GM . Only ﬁnitely many such P are possible by bounded degree, Northcott and
+the comparison of heights. A nonzero point of order two is impossible since E(M )[2] = 0 by
+disjointness. For every remaining nonzero P its sign rule uniquely determines χ|GM , and there
+are only ﬁnitely many characters of Gk extending this ﬁxed character, by ﬁniteness of Gal(M/k).
+    If gχ = 0, every point of E χ (F ) has a positive multiple in E χ (k) by ﬁnite generation. Its
+diﬀerences from its k-conjugates are torsion in E χ (M ) and hence vanish outside the exceptional
+set. This proves the point equality in Theorem A. If the 2-primary Tate–Shafarevich group of
+E χ /F is ﬁnite, then gχ = dχ since the corank upstairs equals rank and restriction is injective after
+rationalizing. Without that assumption, dχ = 1 need not yield a point.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                    5
+
+
+―― Page 6 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                               20 DECEMBER 2026
+
+
+
+5 An explicit parity formula
+For a place v of k let Cv denote its quadratic characters, including the trivial character. For
+α ∈ Cv put                                                  (                  )
+               ωv (α) = (−1)hv (α) α(∆E ),  hv (α) = dimF2 E(kv )/N E(kv (α))
+with hv (1) = 0. Here ∆E is the discriminant squareclass, α is viewed by local reciprocity, and
+kv (α) denotes the corresponding quadratic extension for α ̸= 1. Deﬁne ωw in the same way over
+Fw . Put
+                                                                        {
+                                   ∏                                     (Nv)−condexp(α)    v ﬁnite,
+                              −1
+            Rv (α) = ωv (α)              ωw (α|GFw ),        mv (α) =
+                                   w|v
+                                                                         1                  v inﬁnite.
+
+The relative parity formula and resulting density are
+                                                  ∏
+                          (−1)dχ = (−1)d1               Rv (χv ),
+                                                 v∈Σ
+                                                                   ∑                 
+                                                  ∏                                                         (1)
+                                     1                              α∈Cv mv (α)Rv (α) 
+                                 p0 = 1 + (−1)d1                    ∑                  .
+                                     2            v∈Σ                  α∈Cv mv (α)
+
+
+Here d1 denotes the untwisted corank diﬀerence. To compute its parity it suﬃces to compute the
+two ordinary 2-Selmer dimensions, since there is no rational two-torsion over either ﬁeld and the
+reduced 2-primary Tate–Shafarevich group has even dimension on two-torsion by the Cassels–Tate
+pairing for elliptic curves.
+    For the ﬁrst formula, apply [KMR, Lemma 5.5 and Proposition 7.2] over both ﬁelds. One can
+enlarge the auxiliary sets in each to satisfy their conditions (6.1)–(6.2), since the local factors at
+odd good places are identically one by [KMR, Proposition 7.9, proof, Case 4]. The same parity
+comparison with 2∞ corank holds for the twists. For the second formula, each ﬁxed proﬁle has
+density-one minimal corank by Section 4. The limiting weights of the proﬁles in the present
+ordering follow from [BSW, Theorem 2] in degree two. A quadratic algebra, split or a ﬁeld, has
+two automorphisms, and its discriminant is the conductor of the character, giving the weights
+mv . Independence for this ﬁnite set gives (1). We use the pointwise identity of [KMR], since its
+counting convention diﬀers from the present one.
+    At a real place, ωv is −1 on the nontrivial sign [KMR, proof of Proposition 7.9, Case 1]. The
+number of real places above it is congruent to n modulo two. Thus for even n the real factor
+averages to zero. For the prime in (ii), the n − 2 split factors cancel the base sign. Over the
+unramiﬁed quadratic completion the reduction is split multiplicative, and ωw is −1 exactly on
+nontrivial characters [KMR, Case 2]. The restriction there is nontrivial exactly when α is ramiﬁed,
+of mass 1/(Nv + 1). This gives (ii).
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                      6
+
+
+―― Page 7 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+6 Actual points for a ﬁxed curve and an arbitrary ﬁeld
+The next statement has no restriction on the ﬁxed extension, on E, or on the prime. The varying
+ﬁeld is cyclic of prime degree. It addresses the distinction between rational linear span and integral
+generation of points.
+
+Theorem 6.1. Fix any ﬁnite extension F/k of number ﬁelds, any elliptic curve E/k, and a
+prime p. Let L/k run over cyclic degree-p extensions ordered by absolute discriminant. For a
+density-one set of L,            /(             )
+                         E(F L) E(F ) + E(L) is torsion free.
+In particular, outside a set of density zero, equality E(F L) = E(F ) + E(L) is equivalent to
+rank E(F L) = rank E(F ) + rank E(L) − rank E(k).
+
+Proof. Let M be the normal closure of F/k and omit ﬁnitely many L to ensure disjointness from
+M . Write τ for a generator of Gal(L/k), also acting trivially on M in M L. We ﬁrst record a
+ramiﬁcation observation.
+
+Sieve. For any positive-density Chebotarev set of places v of k away from p with Nv ≡ 1 mod p,
+a density-one set of L ramiﬁes at some v in that set. Indeed [W, Corollaries 1.7 and 1.9] give
+independence for each ﬁnite list, with ramiﬁcation probability
+                                               p−1
+                                                        .
+                                             Nv + p − 1
+
+The local homomorphisms to Cp include p unramiﬁed choices and p(p − 1) ramiﬁed choices of
+conductor exponent one, weighted by inverse conductor. The exceptional Grunwald–Wang phe-
+nomenon does not arise for prime exponent. Marking the group multiplies every global count by
+p − 1. The discriminant equals the conductor to the power p − 1 in relative ideals. The product
+of avoidance probabilities tends to zero by divergence of the sum of reciprocal norms.
+
+Descending diﬀerences. By bounded degree and Northcott there is a common bound on
+torsion orders in all E(M L). Use the sieve at good primes splitting in M k(µp ) of residue charac-
+teristic larger than this bound. Fix a resulting ramiﬁed prime for L. If P ∈ E(F L) has a nonzero
+multiple in E(F ) + E(L), set Q = (1 − τ )P . Then σQ − Q is torsion for every σ ∈ Gal(M L/L).
+At the chosen place upstairs, τ belongs to inertia, so Q and σQ = (1 − τ )σP both reduce to zero.
+Injectivity of reduction on prime-to-residue-characteristic torsion gives Q ∈ E(L). Its trace is
+zero.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             7
+
+
+―― Page 8 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+A ﬁxed ﬁnite set of classes. Let C = ker(Tr : ResL/k E → E). The endomorphism π = 1 − τ
+of C is an isogeny with kernel the diagonal E[p]. This follows on the p geometric factors, where
+the only ﬁxed tuples are constant and their sum vanishes exactly on p-torsion. View Q as an
+element of C(k). Its π-Kummer class z belongs to H 1 (k, E[p]). We claim all possible z lie in a
+ﬁxed ﬁnite set independent of L.
+    Over F , regard P as a point on the restriction of scalars. Choose U ∈ E(k) with pU =
+TrF L/F P . Then P − diag U belongs to C(k) and maps to Q under π. Its coboundary on GF is
+the diagonal of the coboundary of −U . Thus the image of z in H 1 (k, E) restricts to zero over
+F . This kernel is ﬁnite, since it lies in the inﬂation of H 1 (Gal(M/k), E(M )), a ﬁnitely generated
+group killed by the group order. The kernel of H 1 (k, E[p]) → H 1 (k, E) is also ﬁnite, by ﬁnite
+generation of E(k).
+
+Eliminating each nonzero class. Put Vp = E[p]. If z ̸= 0, its restriction to k(µp ) is nonzero by
+corestriction. Choose a ﬁnite Galois quotient of Gk through which the action, the cocycle and the
+cyclotomic character factor. In the subgroup over k(µp ) some element γ satisﬁes z(γ) ∈ / (γ − 1)Vp .
+Indeed otherwise the cocycle vanishes on the kernel of the action and inﬂates from a subgroup of
+GL2 (Fp ). A Sylow p-subgroup there is cyclic of order at most p. The restriction to it vanishes
+by the assumed condition on every element, contradicting injectivity of restriction to a Sylow
+subgroup. Chebotarev now supplies a positive-density set of odd good primes away from p where
+Nv ≡ 1 mod p and the local class is unramiﬁed and nonzero.
+    At any such v ramiﬁed in L, a local π-Kummer class cannot be unramiﬁed and nonzero. To
+see this, choose a lift R ∈ C(kv ) under π. Unramiﬁedness forces R ﬁxed by inertia since E[p] is
+unramiﬁed. Inertia acts transitively on the p factors and trivially on the residue ﬁeld. Hence the
+reductions of all coordinates coincide and their common value is p-torsion by the trace equation.
+Subtract its unique diagonal p-torsion lift using good reduction. Every coordinate now reduces to
+zero, so the diagonal p-torsion coboundary reduces to zero and vanishes. This proves the assertion.
+    Apply the sieve to each nonzero class in the ﬁnite set. Outside a density-zero set z = 0, so
+Q = (1 − τ )S with S ∈ C(k) ⊂ E(L). Thus P − S ∈ E(F ). Finally E(F ) ∩ E(L) = E(k) by
+disjointness. This proves the theorem.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            8
+
+
+―― Page 9 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+7 A ﬁxed-curve application to primitive ﬁelds
+                                       √
+Specialize Theorem 6.1 to p = 2, L = k( s) of character χ. The plus and minus decomposition
+on rationalized points gives
+
+                                   E(F L)
+                         rank                 = rank E χ (F ) − rank E χ (k) = gχ .
+                                 E(F ) + E(L)
+
+Under Theorem A, for a density-one set of L this quotient is therefore zero or inﬁnite cyclic. It is
+zero on a set of lower density at least p0 . This is a statement about the original curve E.
+     For odd n there is also a short direct proof of equality on the zero-corank proﬁles. If E χ (F ) =
+E χ (k) and P ∈ E(F L), the point Q = P − τ P belongs to E(L) and satisﬁes τ Q = −Q. Put
+R = TrF L/L P . Then
+                                 (1 − τ )R = nQ,       (1 − τ )Q = 2Q.
+As n is odd, an integral linear combination S of R and Q satisﬁes (1−τ )S = Q. Thus P −S ∈ E(F ).
+
+7.1 When a single calculation gives density one
+Suppose n is odd and for each bad or dyadic ﬁnite place v of E/k the local algebra has the form
+
+                                          F ⊗k kv ≃ kv × Bv × Bv
+
+with Bv any ﬁnite étale algebra. Every such place contributes Rv = 1 in (1) by pairwise can-
+cellation. Odd good places have constant factor one, including those ramifying in F . At a real
+place the number of real completions above it is odd, so the relative factor is also one. Therefore
+dχ ≡ d1 mod 2 for every χ. If d1 is even, the conclusion is
+
+                 E(F L) = E(F ) + E(L)           for a density-one set of quadratic L/k.
+
+The evenness of d1 can be tested by two ﬁnite 2-Selmer computations. We do not assume that
+the local pairing condition by itself implies this evenness.
+
+Ordering. Here the height is the discriminant of L/k in norm, with F ﬁxed. The discriminant
+of F L/k in norm agrees with its nth power up to a factor from the ﬁnitely many places above
+two or ramifying in F . Indeed, elsewhere an unramiﬁed algebra stays unramiﬁed under base
+change, and a ramiﬁed quadratic extension has discriminant exponent one on every unramiﬁed
+factor. Thus the density-one conclusions also persist when this same family is ordered by the
+discriminant of F L. This ordering claim concerns density-one events. Exact positive proportions
+can change with the local weights.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              9
+
+
+―― Page 10 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+8 Rank bounds over every ﬁnite extension
+Fix any F/k and E/k, with no hypothesis on their degrees or Galois representations. For a prime
+ℓ let Lℓ (H) be the cyclic degree-ℓ extensions of k of absolute discriminant at most H. For some
+C, c > 0 depending on F, E, k, ℓ and for integers 1 ≤ m < c log log log H with H suﬃciently large,
+                             1       ∑        (             )
+                                           exp m rank E(F L) ≤ exp(Cm2 ).
+                           #Lℓ (H) L∈L (H)
+                                          ℓ
+
+
+This is a direct consequence of [S2, Theorem 1.1] applied to ResF/k E. The algebra F ⊗k L is a
+product of ﬁelds with a factor isomorphic to F L, and the rank on the restriction of scalars is the
+sum over the factors. At ℓ = 2, outside ﬁnitely many L ⊆ F , we have
+
+                                 rank E(F L) = rank E(F ) + rank E χ (F )
+
+by the rational plus and minus decomposition. This ordering coincides with the conductor ordering
+up to a ﬁxed factor in the bound. In particular all ﬁxed positive moments of the rank of the
+descended twists over F are bounded. Neither this bound nor Theorem A asserts a uniform rate
+as F varies.
+
+Limits of the lattice argument. For n ≡ 2 mod 4 with n > 2, quotienting the trace lattice by
+the diagonal two-torsion already gives its dual at two. The cyclic ﬁxed dimensions of a module and
+its dual agree, giving a proper cofavored submodule. When 8 | n, the index-two enlargement has
+nonunit determinant and its next enlargement by u/4 still reduces to D ⊕ F2 , since (n/4)L ⊆ 2L.
+Thus the tested construction also fails the uncofavored condition there. These are limitations of
+the chosen application of Smith’s theorem.
+
+Sources
+       S1 A. Smith, The distribution of ℓ∞ -Selmer groups in degree ℓ twist families I,
+          arXiv:2207.05674. See Examples 4.4 and 4.13.
+       S2 A. Smith, The distribution of ℓ∞ -Selmer groups in degree ℓ twist families II,
+          arXiv:2207.05143. See Theorems 1.1 and 2.14, Case 2.13 and the intervening
+          deﬁnitions.
+  KMR Z. Klagsbrun, B. Mazur and K. Rubin, Disparity in Selmer ranks of quadratic twists
+      of elliptic curves, Annals of Mathematics 178 (2013), 287–320.
+       W M. M. Wood, On the probabilities of local behaviors in abelian ﬁeld extensions,
+         arXiv:0811.3774, Corollaries 1.7 and 1.9.
+   BSW M. Bhargava, A. Shankar and X. Wang, Geometry-of-numbers methods over global
+       ﬁelds I: Prehomogeneous vector spaces, arXiv:1512.03035, Theorem 2.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                         10

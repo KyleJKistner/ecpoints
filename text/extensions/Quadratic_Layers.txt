@@ -1,0 +1,1054 @@
+Quadratic_Layers.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 18 ――
+
+RESEARCH DRAFT                                                                     20 DECEMBER 2026
+
+
+Quadratic layers and nonabelian extensions
+    Selmer groups, parity and points of order eleven
+
+   Fix an elliptic curve E/Q. A literal extension of the odd abelian stability claim is impossible.
+Already in quadratic fields, the 2∞ -Selmer corank must rise in half the family by parity. For
+dihedral quartic fields, even equality of points over Q fails on a positive proportion. We propose
+the following replacements.
+
+A quadratic layer. For a typical quadratic extension L/K of a fixed number field and irreducible
+E[2] over K, we recover the integral 2-primary Selmer module over L from the base, the twist
+and the local norm indices. In particular, for the reduced 2-primary Tate–Shafarevich groups B
+defined below,
+                               2B(E/L) ≃ B(E/K) ⊕ B(E χ /K)
+with opposite actions on the two summands. This part reuses the integral argument of the earlier
+draft. It is independent of the proposed odd-prime distribution theorem.
+
+Nonabelian families. For fixed degree 2j , count fields whose normal closures have 2-power
+degree by their own absolute discriminants. Under the curve hypotheses in Section 2, almost every
+such field has a unique last quadratic step. Rank rises by at most one at this step with probability
+tending to one. For dihedral quartics we obtain two possible leading growth rates, 5/6 and 2/3,
+for log2 #B divided by log log X. The weights are determined by the quadratic subfield.
+
+An application. Among all quartic fields ordered by absolute discriminant, the proposed bounds
+in Section 3 give lower asymptotic densities above 5.2% for fields admitting no elliptic curve with
+a point of order 11 and above 3.7% for those admitting infinitely many distinct j-invariants. The
+first bound uses Smith’s theorem and existing field counts. Neither bound uses the higher Selmer
+distribution argument of the earlier draft.
+
+Other groups. We give a separate weighted argument for all fixed elementary abelian 2-groups
+in conductor order, an obstruction over pure cubic fields and an existence construction for the odd
+Heisenberg group. A general density theorem for nonabelian Galois extensions remains open here.
+
+
+
+
+    Prepared with OpenAI Codex for specialist review. These are proposed deductions, without human
+refereeing or Lean verification. No assertion of priority is made. No finiteness conjecture for Sha is assumed
+unless explicitly indicated.
+
+―― Page 2 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+1 The integral change in a quadratic step
+Fix a number field K and an elliptic curve E/K with E(K)[2] = 0. Let L/K be quadratic, with
+character χ and nontrivial automorphism σ. We identify ELχ with EL by a twisting isomorphism.
+For an elliptic curve A over a number field J write
+
+                S(A/J) = Sel2∞ (A/J),                           s2 (A/J) = corankZ2 S(A/J),
+                                            ∞
+               B(A/J) = Sha(A/J)[2 ]red ,                       h(A/J) = log2 #B(A/J).
+
+The subscript red means quotient by the maximal divisible subgroup. The Kummer sequence gives
+S(A/J)red ≃ B(A/J) because its Mordell–Weil kernel is divisible and hence splits as an abstract
+abelian group. In particular B(A/J) is finite without a finiteness hypothesis on Sha. For w | v put
+                                                                             ∑
+                            δv = dimF2 E(Kv )/NLw /Kv E(Lw ),           b=        δv .
+                                                                             v
+
+Include archimedean and dyadic places. For a finite abelian 2-group U = i Z/2ei with ei ≥ 1,
+                                                                                         ⨁
+
+write U ↑ = i Z/2ei +1 and d(U ) = dimF2 U [2]. Superscripts (+) and (−) specify the action of σ
+           ⨁
+
+by +1 and −1, respectively.
+
+Theorem 1.1. Order all quadratic L/K by the absolute norm of their relative discriminant. With
+probability tending to one the following hold simultaneously. Set B+ = B(E/K), B− = B(E χ /K)
+and s+ = s2 (E/K), s− = s2 (E χ /K). Then
+
+                                           E(L) = E(K)(+) ⊕ E χ (K)(−) ,
+                            dimF2 Sel2 (E/L) = b,          s2 (E/L) = s+ + s− ,
+                                                 ↑ (+)   ↑ (−)
+                                      B(E/L) ≃ (B+ ) ⊕ (B− ) ⊕ F2m ,
+                                                m = b − s+ − s− − d(B+ ) − d(B− ).
+
+The last finite summand has trivial action. The same decomposition for S(E/L) adds (Q2 /Z2 )s+
+with positive action and (Q2 /Z2 )s− with negative action. In particular
+
+                              h(E/L) = b − s2 (E/L) + h(E/K) + h(E χ /K).                                 (1)
+
+The corank identity holds for every L. All conclusions hold whenever C = Sel2 (E/K) ∩
+Sel2 (E χ /K) = 0, with the intersection taken in H 1 (K, E[2]) via the canonical identification on
+2-torsion.
+
+Proof. The common classes disappear. Put V = E[2], D = K(V ). The image of Gal(D/K)
+in GL2 (F2 ) = S3 is transitive on the three nonzero vectors, hence is C3 or S3 . In particular
+E(L)[2] = 0. The normal subgroup of order three has odd order and no invariants on V ,
+giving H 1 (Gal(D/K), V ) = 0. Thus any nonzero class c ∈ Sel2 (E/K) restricts to a nonzero
+homomorphism on GD . The cocycle and the action factor through a finite Galois group. Chebotarev
+gives a positive-density set of good odd primes of K split completely in D where c has nonzero
+localization. Indeed choose a Frobenius class acting trivially on V with nonzero cocycle value.
+Conjugation preserves nonvanishing.
+    At every place, the intersection of the two local Kummer images is the Kummer image of the
+norm subgroup by Kramer’s Proposition 7, as in Morgan–Paterson, Lemma 4.3. At an odd good
+ramified prime, reduction of a norm is twice a residue point, and the formal group is uniquely
+
+Research draft · Subject to verification                                                                   2
+
+―― Page 3 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+2-divisible. Thus this intersection vanishes and δv = dimF2 E(kv )[2] for residue field kv . At an odd
+good unramified prime the index is zero by surjectivity of the residue norm and 2-divisibility on
+the formal group.
+    For any finite set of odd primes, ramification is asymptotically independent with probabilities
+1/(#kv + 1) by Wood, Theorem 1.6 and Corollary 1.9. Quadratic conductor equals relative
+discriminant, and weak approximation realizes every finite tuple of local square classes. At an odd
+place two unramified characters have weight one each and two ramified characters have weight
+1/#kv each. The reciprocal norms in the detecting set for c have divergent sum. Taking the
+discriminant limit for finite subsets, then enlarging the subsets, shows that c survives in C with
+probability tending to zero. A finite union suffices.
+    The first layer. Assume C = 0. Here are the details extending Morgan–Paterson, Lemmas
+4.2–4.6 and Corollary 4.8 to this base field. Let Fv be the inverse image under local restriction of the
+Kummer condition over Lw . Its orthogonal complement for local Tate duality is the corestriction
+of that condition, hence the common condition Cv above. Indeed restriction and corestriction are
+adjoint and the Kummer condition is self-dual. The base Kummer condition lies between Cv and
+Fv , with successive codimensions δv . The Greenberg–Wiles formula, compared with the self-dual
+base condition, gives dim SelF (K, V ) − dim C = b. Inflation–restriction identifies SelF (K, V ) with
+Sel2 (E/L)⟨σ⟩ since V GL = 0. Corestriction of Sel2 (E/L) lands in C = 0, so 1 + σ vanishes there.
+Hence the whole group is invariant of dimension b.
+    Integral points and Selmer groups. The sum of restrictions on the two base 2-Selmer groups
+is injective by C = 0 and injectivity of restriction on H 1 (K, V ). By Kummer this also holds
+on points modulo two. The sum map E(K) ⊕ E χ (K) → E(L) is injective since the two images
+intersect in E(L)[2] = 0. Its cokernel is killed by two by the sum and difference of conjugates.
+If 2P belongs to the image, injectivity modulo two expresses 2P as twice a point in the image.
+Therefore P lies in the image.
+    Put A = S(E/K) ⊕ S(E χ /K) and SL = S(E/L). Let g : A → SL sum restrictions and
+f : SL → A collect corestrictions using the same twisting identification. On these groups
+
+                                 g± f± = 1 ± σ,   gf = [2],     f g = [2],
+
+by the two trace formulas and cancellation of the mixed terms. This gives corank additivity
+without assuming C = 0. Since rational 2-torsion vanishes, S[2] identifies with Sel2 for all three
+groups. Thus g is injective on A[2], hence on A. It maps Adiv onto (SL )div by gf = [2] and
+divisibility, so gred is injective as well.
+    The reduced Cassels–Tate pairings are perfect. With the product pairing on the source, fred is
+adjoint to gred by Morgan–Smith, Example 4.6 and Corollary 4.9 applied to each factor, using
+that the twisting isomorphism preserves the canonical polarization. Thus fred is surjective. Also
+f ((SL )div ) = Adiv by f g = [2]. Consequently f is surjective and 2SL = g(A).
+    Choose a finite complement to the divisible subgroup in each factor of A. For a cyclic generator
+x of order 2e of either complement, choose y ∈ SL with 2y = g(x). Then y has order 2e+1 and
+f (y) = x by injectivity of g. The formula g∓ f∓ = 1 ∓ σ gives σy = ±y with the sign of the
+chosen factor. These cyclic groups and g(Adiv ) sum directly since their order-two subgroups are
+independent by injectivity of g and a nonzero kernel would contain an element of order two. Their
+sum U satisfies 2U = 2SL , so a vector-space complement of U [2] in SL [2] completes the direct sum.
+It has trivial action by the first-layer calculation. Counting the order-two dimensions gives m and
+taking orders after reduction gives (1).
+
+
+
+Research draft · Subject to verification                                                              3
+
+―― Page 4 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+2 Discriminant order and nonabelian normal closures
+2.1 The law for a fixed lower field
+                                                   (2)
+Fix K and E/K as in Theorem 1.1. Let GK = Gal(K(E[2])/K). Assume either that this image
+is S3 , or that it is C3 and the exceptional automorphism in Smith II, Example 3.2 is absent. We
+verify a uniform sufficient condition below. Use the same quadratic ordering as in Theorem 1.1
+with bound Y .
+
+Theorem 2.1. Set T = log log Y and
+                                                   
+                                                                   (2)
+                                                   (5/6, 7/6)   GK = S3 ,
+                                    (µK , νK ) =                   (2)
+                                                   (2/3, 4/3)   GK = C3 .
+
+Except on a set of probability tending to zero, the increase s2 (E/L) − s2 (E/K) is the parity bit of
+dimF2 Sel2 (E χ /K). The Mordell–Weil rank increases by at most this bit. On bit zero, E(L) = E(K)
+with at most a negligible exceptional set. Moreover
+                                           h(E/L) − µK T
+                                              √          =⇒ N (0, 1),
+                                                νK T
+also after fixing any finite set of local types of χ. The limit is independent of the parity bit.
+
+Selmer input. By Smith II, Theorem 2.14 and Examples 3.2–3.3, the entire decreasing sequence
+of higher 2-Selmer ranks of the twist converges in total variation, for fixed local twists on a
+sufficiently large finite set Σ. There are no proper nonzero residual submodules, so all twists are
+favored. Outside Σ the height used there is the product of norms of ramified primes. It differs
+from the relative discriminant norm by the fixed local factor. The alternating matrix chain reaches
+zero or one almost surely and preserves parity. Its eventual value is the Selmer corank. The sum
+over the sequence of the excesses over its eventual value is h(E χ /K), by the elementary divisor
+formula and absence of rational 2-torsion. This quantity is tight by total variation convergence.
+Rational decomposition under the involution gives the two rank differences as the corresponding
+twist ranks. Apply Theorem 1.1 and (1) to obtain the rank assertions and h(E/L) = b + OP (1),
+where the error is bounded in probability. No estimate uniform in K is needed.
+
+The parity bit. Take Σ containing the infinite, dyadic and bad places. Give local characters
+the conductor weights of Wood, Theorem 1.6, proportional to inverse conductor norm and equal
+at infinity. All local tuples are viable by weak approximation. Put ωv (ξ) = (−1)δv (ξ) ξ(∆E ), with
+the character evaluated via local reciprocity. By Klagsbrun–Mazur–Rubin, Definition 7.1 and
+Propositions 7.2, 7.9, the probability qK of an odd bit in the limit satisfies
+                                                                   ∏
+                                    1 − 2qK = (−1)dim Sel2 (E/K)         Eωv .
+                                                                   v∈Σ
+
+This uses their local parity identity with Wood’s measure. A real place gives qK = 1/2. At an odd
+place of multiplicative reduction with residue size Q, the two unramified characters give opposite
+signs. Indeed for split multiplicative reduction only the trivial character has sign +1, and the
+nonsplit case follows by unramified twisting. The combined ramified mass is 1/(Q + 1). Hence
+|1 − 2qK | ≤ 1/(Q + 1).
+
+Research draft · Subject to verification                                                            4
+
+―― Page 5 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+Fluctuations of the ramified primes. Use Σ as above, enlarged to include the types to be
+fixed. Write I for fractional ideals away from Σ, and let P be generated by the away-from-Σ ideals
+of elements locally square at Σ. The quotient I/(I 2 P ) is finite since P contains principal ray
+relations of sufficiently high modulus. For one local prescription choose a representative a0 ∈ K ×
+by weak approximation. Quadratic squareclasses of this type map by valuation parity to precisely
+the squarefree ideals in a fixed class of this quotient. Indeed their ratios to a0 are locally squares,
+and equality of the ideal classes gives the converse. The fibers have the same finite size by finiteness
+of the Σ-units modulo squares and of the Σ-class group. Omit the trivial character if present.
+    Write H for Y divided by the fixed local factor. For a squarefree ideal d outside Σ with at
+most k factors the probability of divisibility is
+                                                  1
+                                                       + OK,Σ,k (H −η )
+                                            ∏
+                                                                                                    (2)
+                                            p|d
+                                                Np + 1
+
+for some η > 0. Use character orthogonality in the finite quotient. Each squarefree Dirichlet series is
+a ray L-function away from Σ divided by ζK  Σ (2s). Requiring divisibility inserts ∏            −s
+                                                                                    p|d ψ(p)(Np) /(1+
+           −s
+ψ(p)(Np) ) for that character ψ. Ray ideal counting gives a linear main term only for the trivial
+character, with error O(H 1−η ) for 1 − η sufficiently close to one (see Gun, Ramaré and Sivaraman).
+The remaining factors have absolutely summable coefficients at 1 − η > 1/2, uniformly for fixed k.
+Convolution, including the tail of the main term, proves (2).
+    At a good odd prime the norm index is zero for unramified extensions and wp = dim E(kp )[2]
+for ramified ones, by reduction and 2-divisibility of the formal group. For the first 2k moments
+truncate the weighted prime count at H η/(4k) . The discarded terms have bounded total weight
+for fixed k, by the product bound. For the truncated sum, expansion of the centered moments
+and (2) give the independent Bernoulli moments with error Ok (H −η/2 (1 + log log H)2k ), with
+fixed-field dependence understood. By Chebotarev and partial summation its mean and variance
+are µK T +Ok (1) and νK T +Ok (1). The fixed dimensions at identity, transpositions and three-cycles
+are 2, 1, 0, respectively. The constants are the first and second raw moments on the image. For
+the independent sum all cumulants of fixed positive order are Ok (T ), so the normalized moments
+converge to the Gaussian moments. The 2kth moment bounds the lower absolute moments needed
+to restore the bounded discarded terms in the kth moment. The finite local contribution to b is
+bounded too. This proves the limit by the method of moments. The conditional limit is the same
+for every local type, and parity is determined by those types.                                       □
+
+2.2 Allowing the lower field to vary
+For a transitive permutation 2-group H on n letters use its given action. Write C2 ≀ H = C2n ⋊ H
+on n pairs, where the factors flip pairs independently. Here K runs over embedded degree-n fields
+in Q with normal closure group H in this action. Write DK = | Disc(K)| and
+
+                                            Ress=1 ζK (s)                 ∑
+                                 wK =       r       2 ζ (2)
+                                                            ,   WH =          wK ,                  (3)
+                                           2 2 (K) DK  K                  K
+
+with r2 (K) the number of complex pairs. The group H = 1 is allowed.
+Theorem 2.2. Suppose E/Q has image S3 on E[2] and positive discriminant. Order degree-2n
+fields L/Q with closure group C2 ≀ H by DL ≤ X up to Q-isomorphism. There is a unique subfield
+K with [L : K] = 2. The conclusions of Theorems 1.1 and 2.1 hold with this K, with log log X in
+the normalization. In distribution, choose K with weights wK /WH on the embedded fields and then
+
+Research draft · Subject to verification                                                              5
+
+―― Page 6 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+an independent standard normal and a bit of probability qK given K. In particular the absolute
+corank has limiting law s2 (E/K) plus that bit.
+    The same description applies to all degree-2j fields whose normal closures have 2-power degree
+for each fixed j ≥ 1, summing over all embedded K of degree 2j−1 of this kind. Here uniqueness of
+K holds outside a set of density zero.
+                                      √
+Proof. Put A = Q(E[2]), D = Q( ∆E ) and write K ′ for the normal closure of K. Since K ′ is a
+2-extension, the image over K is still S3 unless D ⊆ K, in which case it is C3 . In the latter case
+AK ′ /D has group C3 × Gal(K ′ /D) by coprime degrees. For the roots of a short Weierstrass cubic
+write d1 = c2 − c1 , d2 = c3 − c2 , d3 = c1 − c3 , cyclically permuted by a generator τ of C3 . Smith II,
+Example 3.2 and equations (3.2)–(3.3), show that an extra automorphism would make r = d2 /d1
+a square in AK (after cyclic ordering, or reversing the orientation). Indeed for roots 0, d, −dz 2 the
+ratios are squares since −1 − z 2 is a square, and an affine change preserves ratios. If r becomes a
+                                                          √
+square in AK ′ , the quadratic or trivial extension A( r)/A is preserved by τ by the direct product.
+Thus [r] in A× /A×2 is fixed by τ . The equality r τ r τ 2 r = 1 then forces [r] = 1. All three ratios
+would be squares in the totally real field A, impossible since the nonzero di sum to zero. This
+verifies the hypotheses even for a totally imaginary lower field.
+    The tower discriminant is DL = DK     2 N Disc(L/K). By Klüners, Theorems 6–7 and Corollaries
+
+3–5, the count of embedded towers is WH X + o(X) with a convergent main term, and the towers
+with smaller group contribute o(X). The needed upper bound for H-fields holds for transitive 2-
+groups. A fixed embedded K contributes wK X + oK (X) by quadratic field counting. Consequently
+one can truncate to finitely many K with arbitrarily small limiting loss. Apply the fixed-field
+theorems on that finite set with Y = X/DK      2 . There log log Y − log log X = o(1). Then remove the
+
+truncation. This also transfers any bounded test of the pair consisting of the isomorphism class of
+K and the bit.
+    In the full action the stabilizer of one letter fixes its partner and no other letter, by independent
+flips. Hence the pair through it is the unique block of size two containing it. This proves uniqueness
+of K and gives | Aut(L/Q)| = 2. Each isomorphism class has n embedded copies, independent of
+K. In particular for n = 2, a fixed quadratic K contributes 12 wK X + o(X) quartic isomorphism
+classes. For comparison see Bucur, Florea, Serrano López and Varma, Theorem 1.
+    Every field of the second family has such a tower by the subgroup chain property of finite
+2-groups. Conversely every quadratic extension of such a lower field has 2-group closure by
+adjoining all the conjugate square roots. Sum over the finitely many possible permutation groups
+H. Multiple towers can occur only among the discarded cases, so they do not affect the result.
+
+What this says about dihedral extensions. For n = 2, let M be the D4 normal closure, of
+degree eight, and let P be its biquadratic subfield fixed by the center. For either Mordell–Weil
+rank or Selmer corank r one has
+                                       r(M ) − r(P ) = 2(r(L) − r(K)).
+Indeed on the negative eigenspace for the central involution, an order-four rotation interchanges the
+two eigenspaces of the reflection fixing L. The positive reflection eigenspace there has dimension
+r(L) − r(K). This uses rationalized invariants, so there is no integral splitting assumption. If
+the rank increment is zero, E(M ) = E(P ) outside finitely many M . A torsion point outside P
+has stabilizer missing the center, hence trivial core, so its field generates M by normal closure.
+Northcott leaves only finitely many such M . Otherwise σP0 − P0 for the central involution σ and
+any point P0 is torsion fixed by σ, thus killed by two, and E(M )[2] = 0.
+
+Research draft · Subject to verification                                                               6
+
+―― Page 7 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+    The ordering here is by the quartic field. One can also count M once by the smaller absolute
+discriminant of its two quartic isomorphism classes. Double counting up to X occurs o(X) times.
+Indeed truncate both quadratic bases
+        √                           √ to finite lists as above. For fixed bases K, K1 , writing
+L = K( a), the second base is Q( NK/Q a), by multiplying the conjugate square roots. The
+norm of the squarefree odd ramification
+                                 √        ideal then belongs to one of finitely many squareclasses.
+Up to OK (X) there are OK,K1 ( X) such integers, each supporting Oϵ (X ϵ ) quadratic-field ideals
+by the divisor bound. Each ideal allows boundedly many squareclasses of a, as in the proof above.
+This proves the claim. No octic discriminant ordering is asserted.
+    For quartics the limit of h(E/L)/ log log X√ has two atoms. The atom at 2/3 has weight
+wD /WC2 for the single quadratic field D = Q( ∆E ). The remaining mass is at 5/6. The same
+∆E > 0 assumption applies to this statement. The application below only needs the fixed-base
+theorem for S3 image and does not use the positivity assumption.
+
+2.3 An example and the role of the ordering
+Take E : y 2 + y = x3 − 3x − 2. Its discriminant is 405 = 5 · 92 and 4x3 − 12x − 7 has no rational root.
+Its mod-two image is therefore S3 . The normal closure of a dihedral quartic has an abelian quotient,
+but the quartic itself is a quadratic extension of just one quadratic field. This distinguishes two
+cases in the count.
+
+                           Quadratic subfield K     Limiting weight     µK    νK
+                              √
+                           Q( 5)                    c5 /cD4 ≃ 14.2%     2/3   4/3
+                           All others             1 − c5 /cD4 ≃ 85.8%   5/6   7/6
+
+Here c5 = wQ(√5) /2 and cD4 = WC2 /2, with numerical values from the same formulas used in
+Section 3. The two cases differ because the three transpositions disappear from the residual Galois
+group in the first case. They would each contribute one to the ramification sum. Thus a single
+unconditional normal approximation centered at the averaged coefficient would miss the separation
+on the log log X scale.
+   This example
+            √       also gives a direct obstruction to absolute√stability. At x = 0 we obtain
+y = (−1 + −7)/2. Every quartic in our family containing Q( −7) therefore has a new point, a
+positive proportion by (3). The same reasoning for arbitrary elliptic curves is given in Section 6.
+
+Scope of the transfer. The last-step argument uses a convergent sum over lower fields. It
+cannot be applied without change to orderings that move essentially all their mass to larger lower
+fields. For example, ordering quartics by their discriminant and ordering Galois closures by their
+degree-eight discriminant give different weights. The last-step result also supplies no estimate
+uniform in the length of the tower.
+
+
+
+
+Research draft · Subject to verification                                                              7
+
+―― Page 8 of 18 ――
+
+ARITHMETIC GEOMETRY           /   SELMER GROUPS                                                        20 DECEMBER 2026
+
+
+
+3 Points of order eleven over quartic fields
+For a number field L, let J11 (L) be the set of j-invariants of elliptic curves over L with an L-rational
+point of exact order 11. Count fields up to Q-isomorphism by absolute discriminant.
+Theorem 3.1. Among all quartic fields the lower density of J11 (L) = ∅ exceeds 5.2%, and the
+lower density of #J11 (L) = ∞ exceeds 3.7%. Within the quartic fields with dihedral Galois closure
+of order eight, these lower densities exceed 30.3% and 21.8%, respectively.
+
+Proof. The modular curve and its completed-square equation are
+                      E = X1 (11) : y 2 + y = x3 − x2 ,             (2y + 1)2 = 4x3 − 4x2 + 1.
+Noncuspidal L-points classify curves with the marked point. The map to the j-line has finite fibres.
+See Kamienny–Najman, §2 and Theorem 2, and Najman, Lemma 10 with s = −y. The point at
+infinity and the four points at x = 0, 1 are rational cusps. Over any quadratic field K these five
+points give all the torsion. Indeed, the cubic above is irreducible over Q, so there is no 2-torsion.
+At a prime above 2, odd torsion injects under good reduction, and #E(F2 ) = #E(F4 ) = 5. The
+five points are torsion by the rational rank calculation below.
+                     √
+    Write KD = Q( D) for fundamental discriminants D ̸= 1. We use two finite sets
+                   A = {−3, −4, 5, 12, −15, −20, −23},                  B = {−7, 8, −8, 13, 17}.
+For D ∈ B take respectively x = −1, 1/2, −1/2, 1/4, 2. The completed square takes values
+−7, 1/2, −1/2, 13/16, 17. Each point lies outside the five cusps above and has infinite order. Hence
+J11 (L) is infinite for every L containing any of these five quadratic fields.
+
+Rank zero in the   √ other seven fields. For D ∈ A ∪ {1} put d = |D|, χD = (D/·) and
+zD = exp(−2π/(d 11)). The case D = 1 denotes the untwisted curve. The curve 11.a3 has
+conductor 11 and split multiplicative reduction at 11, so its root number is +1. The coprime
+quadratic twist formula√gives conductor 11d2 and sign χD (−11) = +1 in each case. Splitting the
+Mellin integral at 1/(d 11) and using the functional equation gives
+                               ∑ an χD (n)                 ∑                  ∏
+              L(E D , 1) = 2                     n
+                                                zD ,             an q n = q        (1 − q m )2 (1 − q 11m )2 .
+                               n≥1
+                                         n                 n≥1                m≥1
+
+Equivalently, compute aℓ = ℓ + 1 − #E(Fℓ ) for good primes, a11r = 1, and use multiplicativity
+and the good-prime recurrence aℓr = aℓ aℓr−1 − ℓaℓr−2 for r ≥ 2.
+
+                  D                  1         −3        −4         5         12    −15     −20      −23
+                  ⌊104 zD ⌋       1504        5318      6227    6846     8539       8813    9096    9209
+                  L(E D , 1) >    .253       1.684     1.458   2.837    1.831       .751    .630    .541
+                                                                √
+For the first row use 3.1415926 < π < 3.1415927, 3.3166247 < 11 < 3.3166249 and the Taylor
+polynomials for e−t of degrees 15 and 14 as lower and upper bounds. Given the integer k in
+that row, evaluate the first 80 terms at k/104 for positive coefficients and u = (k + 1)/104 for
+                                                                          √ ∑
+negative coefficients. Subtract 4u81 /(1 − u) for the tail, using |an | ≤ n a|n 1 ≤ 2n. This
+proves the second row by rational arithmetic. The Gross–Zagier–Kolyvagin theorem (as recalled in
+Remark 1.2) gives rank zero over Q for each twist. The quadratic rank decomposition now gives
+E(KD ) = E(Q) for D ∈ A.
+
+Research draft · Subject to verification                                                                             8
+
+―― Page 9 of 18 ――
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+From quadratic
+           √      to quartic fields. The splitting field of the cubic has group S3 with quadratic
+subfield Q( −11). Hence E[2] has image S3 over each KD for D ∈ A. For L/KD quadratic with
+character χ, Section 2 gives s2 (E χ /KD ) ≤ 1 outside a set of relative density zero. For positive
+D the real place makes the two parities equally likely. For negative D in A, 11 is inert. At the
+multiplicative place of norm 121, the trivial and unramified nontrivial characters have opposite
+parity factors and equal weights. The other two have weight 1/121 each, against 1 for each
+unramified choice. Thus the absolute parity bias is at most 1/122. In particular the limiting
+fraction with corank zero is at least
+                                                   {
+                                                     1/2        D > 0,
+                                            bD =
+                                                     121/244    D < 0.
+
+Corank zero forces rank zero. This gives E(L) = E(KD ) outside finitely many exceptions, even
+without the integral theorem. Indeed only finitely many torsion points have degree at most four,
+and each new one generates L over the fixed KD . For the remaining fields σP − P is torsion fixed
+by σ, hence killed by two and therefore zero, for every P ∈ E(L). Every such L has J11 (L) = ∅.
+The argument needs no rank assertion in corank one.
+
+Field counts and rounding. The count in Section 2 for dihedral quartics with quadratic
+subfield KD is cD X + o(X), where
+
+                                                        L(1, χD )
+                                       cD =     1+r  (K  ) d2 ζ(2)L(2, χ )
+                                                                           .
+                                              2    2   D
+                                                                        D
+
+Here r2 counts complex pairs. The factor 1/2 counts the two conjugate extensions of KD once.
+Their Q-isomorphism class has a unique quadratic subfield, so the contributions are disjoint. The
+following are strict integer lower bounds.
+
+                      D∈A             −3       −4          5      12     −15    −20    −23
+                      107 cD >     130628    81425     74067   16895     8450   4731   4023
+                      D∈B             −7         8       −8       13       17
+                      107 cD >      31965    33919     24767   14148     9485
+
+To verify the table, truncate both Dirichlet series at T = 5000d. Round each term to a multiple of
+10−12 , down for s = 1 and up for s = 2. Subtract d/T from the first sum and add d/T 2 to the
+second. These bounds follow by partial summation since each complete period sums to zero. Use
+ζ(2) < 3.14159272 /6. Consequently
+                             ∑                                 ∑
+                                   bD cD > 0.0159169,                cD > 0.0114283.
+                             D∈A                               D∈B
+
+By Bhargava, proof of Theorem 4, p. 1060, the linear counting constants are less than 0.306 for
+all quartics and 0.0524 for dihedral quartics. Dividing gives the asserted lower densities. The
+companion script check_eleven.py verifies the two tables with rational bounds and compares
+both ways of computing an .
+
+
+
+
+Research draft · Subject to verification                                                                    9
+
+―― Page 10 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+4 Quadratic twists with a multiplicity at each ramified prime
+For an elliptic curve A/Q write s2 (A/Q) for the Z2 -corank of Sel2∞ (A/Q). A quadratic character
+here may be trivial. Let S be any fixed finite set of places containing ∞, 2 and all primes of bad
+                               ∏
+reduction of E. Put hS (χ) = q∈S,  / χ ramified at q q, and let ω(h) denote the number of distinct
+prime factors.
+Theorem 4.1. Suppose Gal(Q(E[2])/Q) = S3 . For each fixed integer z ≥ 1,
+                                       ∑
+                                                   z ω(hS (χ)) = o H(log H)z−1 .
+                                                                (             )
+
+                                   χ: hS (χ)≤H
+                                   s2 (E χ /Q)>1
+
+The same upper bound holds with any prescribed local characters at S, or with any subset of the
+possible local types. In particular it holds for twists by the product of a fixed character supported at
+S and the primitive quadratic characters of prime conductor q for q | h, as h ranges over squarefree
+integers prime to S.
+
+   The issue is that a fixed multiplicity z > 1 changes the typical number of prime factors. We use
+Smith’s estimates on individual products of prime sets and verify separately how much weight these
+products carry. Throughout, Smith I and Smith II refer to arXiv:2207.05674 and arXiv:2207.05143.
+
+4.1 What is needed on one grid
+Enlarge S to a fixed V0 so that the starting tuple for K = Q(E[2]), base field Q and exponent 2 is
+unpacked (Smith I, Proposition 3.12). It suffices to prove the estimate for V0 . The product of
+omitted primes in V0 \ S takes finitely many values, its weight is bounded, and hV0 ≤ hS . We use
+the notation h = hV0 .
+    Fix one globally represented tuple of local twists at V0 . On any filtered grid of good ideals of
+height H in the sense of Smith II, Definition 8.3 and Notation 8.4, take the uniform measure on
+the twists of this local type whose h is in the grid, when this set is nonempty. Then
+
+                                           P(s2 (E χ /Q) > 1) = o(1)                                 (4)
+
+uniformly as H → ∞. We spell out the inputs because a global density estimate alone would not
+justify the weighting.
+    The module E[2∞ ] with its elliptic curve local conditions is in Smith’s alternating case
+by Smith II, Section 3.1 and Example 3.3. Irreducibility leaves no nonzero proper residual
+submodule to test for favorability. In particular every twist is favored, and E χ (Q)[2] = 0. Write
+r2 = dimF2 Sel2 (E χ /Q). Smith II, Proposition 10.3 with m = 1, gives E2r2 = 3 + o(1) on this grid.
+Thus we can discard r2 > R at cost at most (3 + o(1))2−R .
+    For each remaining fixed r2 , use the gridwise part of the proof of Smith II, Theorem 2.14,
+Section 10.4, pp. 60–62. After passing to the refinements in Section 9 with their constant counting
+multiplicity (Proposition 9.2), the argument there fixes one refinement of a good grid, the twist
+data and the residual rank of the permitted parity. For each fixed residual rank, the bounds there
+for small grid classes, failure of full residual image and deficient vectors bound the number of
+unready points of that rank by o(#X) on each refinement X. Use the unconditional counts on
+pp. 61–62, summing over the boundedly many vectors for that rank. There is no need to divide
+                                                                                           √     by
+the fraction of points of the given rank. The actual grid height in Smith I is between H and
+H, and the two interior bands used below work throughout this range. These estimates use the
+
+Research draft · Subject to verification                                                             10
+
+―― Page 11 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+defining bounds of a good grid, uniformly in the grid, before summing over grids. In particular
+the availability of prefix and later indices uses part (7) of Notation 8.4. The resulting higher-rank
+transition law is Smith I, Theorem 4.18 and Definition 4.19 (the cross-reference in Smith II uses
+earlier numbering).
+    Starting from r2 , each step of that law takes the nullity of a uniform alternating matrix over F2
+of the current size. At every size j ≥ 2 there is a positive probability of a strict drop, for instance
+from a matrix containing a single nonzero alternating block of size two. Sizes never increase
+and parity is preserved. The chain therefore reaches zero or one almost surely. The limiting
+higher Selmer rank is the corank by the structure theorem for cofinitely generated Z2 -modules.
+Equivalently one can first use only finitely many steps, bounding the corank by the last observed
+rank, then let the number of steps grow. Taking R large proves (4). All local types at V0 form a
+fixed finite set.
+
+4.2 Good grids for the weighted measure
+Let T = log log H. Give squarefree positive integers h ≤ H coprime to the finite primes of V0
+weight z ω(h) . Use Wz (H) for the total weight. For any fixed real u > 0, the Selberg–Delange
+theorem gives
+                              Wu (H) ∼ cu H(log H)u−1 ,     cu > 0.
+                     −s                 u
+          / 0 (1 + uq ) divided by ζ(s) has an absolutely convergent Euler product for ℜs > 1/2
+        ∏
+Indeed q∈V
+and positive value at one. In particular, for squarefree d ≤ H,
+                              P(d | h) ≤ z ω(d) Wz (H/d)/Wz (H) ≪z z ω(d) /d,
+where z ≥ 1 and constants may also depend on the fixed tuple. We check the eight conditions of
+Smith II, Notation 8.4.
+
+Size and separation, conditions (1)–(4). The exponential moments Wzea (H)/Wz (H) for
+fixed positive and negative a show that cT ≤ ω(h) ≤ CT with probability 1 − o(1) for suitable
+c, C > 0. In Smith II, Notation 8.2, the cutoff and interval ratio are
+                           a0 = exp(exp(T 1/3 )),    log α = exp(− exp(T 1/4 )).
+Small primes are fixed individually, while each remaining prime varies in an interval [a0 αi , a0 αi+1 ).
+If the cutoff is itself prime, discard the initial interval including that endpoint to avoid any overlap
+in conventions. The sum of reciprocals of primes in any one interval is O(α − 1 + 1/a0 ) by counting
+integers. The divisibility bound and Mertens’ estimate give probability Oz (T (α − 1 + 1/a0 )) = o(1)
+                                                     2
+of a repeated interval. The range h > Hα−T has negligible weight by the asymptotic for Wz .
+Outside these exceptions, with ω(h) ≤ T 2 , every choice in the product of intervals still has product
+at most H. Thus there is a full unfiltered grid. The expected counts of small and medium primes
+are Oz (T 1/3 ) and Oz (T 1/2 ), respectively, by the same divisibility bound and the cutoff for medium
+indices in Notation 8.2. Markov’s inequality gives the required bounds T 1/3+1/100 and T 1/2+1/100
+with probability 1 − o(1).
+
+Exceptional discriminant, condition (6). If the exceptional squarefree integer in Smith II,
+Proposition 8.7, exists at the parameter of condition (6), it tends to infinity along such parameters.
+Each fixed quadratic field has a zero-free real interval immediately to the left of one. Removing
+primes in V0 leaves a squarefree integer d → ∞. The probability that d divides even the full
+product h is o(1), since z ω(d) /d = d−1+o(1) .
+
+Research draft · Subject to verification                                                             11
+
+―― Page 12 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                      20 DECEMBER 2026
+
+
+                                                          3/5 has negligible mass, so outside it
+Positions available for condition (7). The √ range h ≤ H
+the minimum product in its grid is at least H for large H. Consider the two bands
+                           1 2/3
+                           2T    ≤ log log q ≤ 34 T 2/3 ,   1                 3
+                                                            2 T ≤ log log q ≤ 4 T.
+
+Use only intervals entirely in each band. Their harmonic prime masses M are respectively ≍ T 2/3
+and ≍ T by Mertens’ estimate. These are large indices strictly inside the ranges in condition (7).
+For either band let Z be the number of its primes dividing h. Then
+
+                                       Ee−Z ≪z exp(−z(1 − e−1 )M ).
+
+To see this, for a nonnegative multiplicative function a supported on squarefree integers with
+a(q) ≤ z, one has
+                              ∑              H ∏
+                                  a(h) ≪z            (1 + a(q)/q).
+                              h≤H
+                                           log H q≤H
+
+Multiply the sum by log H = log h + log(H/h) term by term. For the first term sum over h = mq
+using q≤y a(q) log q ≪z y. For the second use log(H/h) ≤ H/h. Both are bounded by a constant
+     ∑
+        ∑
+times H m≤H a(m)/m. Apply this with the prime weights reduced from z to z/e in the band
+and zero on V0 , then divide by Wz (H). Consequently Z ≫z M with probability tending to one.
+
+Frobenius classes, conditions (5), (7) and (8). The preceding bounds permit us to retain
+whole unfiltered grids except for negligible mass. Indeed counts and small factors are fixed on
+them, the band counts used whole intervals, and we impose the two product bounds on the
+extremal products of the grid. Conditional on any such grid, the weight is constant, so the
+variable primes are independent and uniform in their intervals. The classes in Smith II, Notation
+8.2, have probabilities #C/#G1 + o(T −A ) for every fixed A > 0, uniformly in the medium and
+large indices. This follows by differencing effective Chebotarev estimates    √ in the fixed field of
+that notation. The relative error from the endpoints is negligible since log a0 = exp(T 1/3 /2)
+dominates log(1/(α − 1)) ∼ exp(T 1/4 ). Any exceptional zero for this fixed field is fixed as well.
+    Concentration of the large-index counts gives (5), because the omitted small and medium
+counts are o(T 3/4 ). The identity class has fixed positive probability in each band, giving at least
+T 2/3−1/100 and T 1−1/100 identity positions, respectively, with probability tending to one. This
+completes (7).
+    For (8), the joint class law at large indices can be replaced at total variation cost o(1) by
+independent samples of the fixed proportions, since there are O(T ) indices. For any nonconstant
+integer function f on classes choose two classes where its values differ. Reveal which large indices
+hit this pair and all classes elsewhere. Except with exponentially small probability there are ≫ T
+hits. Given these data, the sum of f over all positions has the law of a translate of a binomial
+variable multiplied by a nonzero integer. Its largest atom is O(T −1/2 ) by Stirling’s formula, with
+a constant uniform over the finitely many pairs. Thus the probability of absolute value below
+ω(h)1/4 is O(T −1/4 ). Nonzero√constant functions already satisfy the condition. The number of
+permitted functions is exp(O( log T )) = T o(1) , so the union bound suffices.
+
+Conclusion of Theorem 4.1. The filtered good grids cover all but o(Wz (H)) of the weighted integers.
+Each h occurs for at most a bounded number of characters since at each odd prime outside V0
+there is just one nontrivial quadratic inertia character, and the choices supported on V0 are finite.
+The weight is constant on each grid. Sum (4) over these grids and the finite set of local types,
+counting bad integers by the bounded multiplicity estimate. This gives the assertion.
+
+Research draft · Subject to verification                                                          12
+
+―― Page 13 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                            20 DECEMBER 2026
+
+
+
+5 The multiquadratic law
+Fix G = Fr2 with r ≥ 1, put n = 2r and d = n − 1, and let E/Q have conductor N and full
+mod-two image. We give each G-extension F/Q of conductor at most X equal weight. A marking
+identifies Gal(F/Q) with G. For λ ∈ G∨ = Hom(G, F2 ) let χλ be the quadratic character induced
+by (−1)λ . Write W (A) for the global root number of A/Q, and use the notation s2 (A/J) for the
+corank of its 2∞ -Selmer group over J. Put
+
+                                     B(F ) = #{λ ̸= 0 : W (E χλ ) = −1}.
+
+This count does not depend on the marking.
+
+Theorem 5.1. With probability tending to one, simultaneously for all λ ̸= 0,
+                                                               1 − W (E χλ )
+                                            s2 (E χλ /Q) =                   .
+                                                                    2
+Consequently on this event
+
+               s2 (E/F ) − s2 (E/Q) = B(F ),                 0 ≤ rank E(F ) − rank E(Q) ≤ B(F ).
+
+The same conclusions hold on every intermediate field using the characters factoring through its
+Galois group. Outside an additional event of probability o(1), B(F ) = 0 implies E(F ) = E(Q). If
+Mordell–Weil rank has the root-number parity for the twists in question, the rank increment equals
+B(F ) on the displayed event. Finiteness of their 2-primary Tate–Shafarevich groups also suffices.
+
+Proof. Set P = {p : p | 2N } and S = P ∪ {∞}. By Kronecker–Weber we can first count continuous
+homomorphisms Z    b × → G, and then impose surjectivity. At p ∈ P prescribe maps ap : Z× → G.
+                                                                                            p
+The tuple a = (ap )p∈P has conductor ca = p∈P pfp (ap ) , where fp is the least conductor exponent,
+                                            ∏
+
+zero for a trivial map. Only finitely many tuples occur, since the odd-prime maps factor modulo p
+and the map at two factors modulo eight. At each q ∈   / P the choice is a label vq ∈ G, the image
+                                                                   ∏
+of the nontrivial element in the quotient by squares. Put m = vq ̸=0 q over these primes. The
+conductor is ca m, with dω(m) choices over each squarefree m prime to P . Hence the number for
+fixed a is asymptotic to C(X/ca )(log X)d−1 by the weighted counting estimate above, with C > 0
+independent of a.
+    Nonsurjections land in one of finitely many proper subgroups. For each nontrivial such
+subgroup the exponent d − 1 decreases, and the trivial subgroup contributes at most one map.
+Thus surjections have full limiting proportion, even with a fixed. Every field has | GLr (F2 )|
+markings. This justifies passing from all maps to equally weighted fields with a uniform random
+marking. A condition on a that depends on the marking is always interpreted in this latter space.
+    Fix λ ≠ 0. Let h be the product of those primes of m for which λ(vq ) = 1, and let b = m/h.
+The numbers of available labels are respectively z = n/2 and t = n/2 − 1. The character χλ is
+determined by h and a. For each q | h its factor is the Legendre character of conductor q. Thus
+the weighted exception count of h ≤ H with corank greater than one is Bz (H) = o(H(log H)z−1 )
+by Theorem 4.1. Dropping the coprimality between h and b, the total number of exceptional maps
+with the fixed data is at most
+                                            ∑
+                                                         µ2 (b)tω(b) Bz (X/(ca b)).
+                                           b≤X/ca
+                                           ∏
+                                     (b,    p∈P
+                                                  p)=1
+
+
+Research draft · Subject to verification                                                                13
+
+―― Page 14 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                                               20 DECEMBER 2026
+
+
+
+When t = 0 only b = 1 contributes. Otherwise b≤X µ2 (b)tω(b) /b ≪ (log X)t . For X/(ca b) ≥ H0
+                                                            ∑
+
+the sum is therefore ≪ ϵX(log X)z+t−1 once H0 is large enough. For arguments below H0 the cost
+is OH0 (X(log X)t−1 ). Since z + t = d, the total is negligible. Take the finite union over λ and a.
+    For each rational elliptic curve A the parity theorem of T. and V. Dokchitser (Annals of
+Mathematics 172 (2010), Theorem 1.4) gives (−1)s2 (A/Q) = W (A). Thus corank at most one gives
+the stated value. The rational character decomposition gives a Q-isogeny
+                                                                     ∏
+                                           ResF/Q EF ∼Q                          E χλ .
+                                                                    λ∈G∨
+
+Indeed the character table is invertible over Q and identifies the regular representation with
+the sum of all the sign representations. Restriction of scalars identifies the Selmer groups by
+Shapiro and local Kummer compatibility. Isogeny preserves corank, including for isogenies of
+even degree, by composing in both directions to get multiplication by a nonzero integer. The
+same decomposition computes rank. Each twist has rank bounded by its Selmer corank, with
+equality in the asserted cases. Passing to a quotient of G keeps exactly the characters trivial on
+the corresponding subgroup.
+    Finally, torsion of bounded degree on E is finite by Northcott’s theorem and the bounded
+difference of canonical and naive heights. Any new torsion point in such a field generates a
+nontrivial multiquadratic subextension, hence gives one of finitely many fixed quadratic subfields.
+For any fixed quadratic character and fixed λ ̸= 0, requiring χλ to equal it fixes h. The same
+count over b is O(X(log X)t−1 ) for t > 0, and O(1) otherwise. Thus torsion is unchanged with
+probability tending to one. If rank is unchanged as well, gP ′ − P ′ is rational torsion for every
+P ′ ∈ E(F ) and g ∈ G. It is a homomorphism in g and must vanish since E(Q)[2] = 0.
+
+5.1 A finite description of the limiting distribution
+Extend a trivially at primes outside P , and write Aλ for the twist of E by the projection (−1)λ◦a .
+Let Nλ be its conductor, supported on P . Use the following finite experiment.
+                                                 −1
+   1. Draw a with probability c−1
+                                           ∑
+                               a /           a′ ca′ .
+
+   2. Independently draw uniform elements gj of G, one for each j ∈ {−1} ∪ P .
+   3. For all λ ̸= 0 form                                       (                                     )
+                                                                           ∑
+                                                              λ g−1 +            p∈P
+                                                                                       ordp (Nλ )gp
+                                    wλ = W (Aλ ) (−1)                                                     .
+      Set B = #{λ ̸= 0 : wλ = −1}.
+
+Proposition 5.2. The joint signs and a for uniformly marked fields converge in total variation
+to this experiment. Thus the corank increment has limiting law B, also conditionally on any
+fixed a. In this experiment, conditional on a, the mean and variance of B are d/2 and d/4, and
+P(B = 0 | a) ≤ 1/n.
+
+Proof. For a homomorphism with labels vq define
+                                                            ∑
+                                               gj =                       vq .
+                                                        q ∈P,
+                                                          /      vq ̸=0
+                                                          ( qj )=−1
+
+
+
+
+Research draft · Subject to verification                                                                                   14
+
+―― Page 15 of 18 ――
+
+ARITHMETIC GEOMETRY          /      SELMER GROUPS                                                 20 DECEMBER 2026
+
+
+
+The remaining part of χλ has conductor h prime to Nλ . The coprime quadratic twist formula
+multiplies W (Aλ ) by that character evaluated at −Nλ (see Cowland Kellock–Dokchitser, Theorem
+2.15). This gives the displayed signs exactly.
+    Fix a. A Fourier test on the tuple of gj is specified by ℓj ∈ G∨ . For v ̸= 0 write ηv (q) =
+∏ j ℓj (v)
+  j(q )    , a Dirichlet character outside P . If the test is nontrivial, at least one ηv is nonprincipal
+because −1 and the distinct positive primes in P are independent rational squareclasses. The sum
+of the test up to X/ca is the coefficient sum of
+                                                             
+
+                                                      ηv (q)q −s  = D(s)
+                                 ∏             ∑                            ∏
+                                        1 +                                       LP (s, ηv ),
+                                 q ∈P
+                                   /           v̸=0                         v̸=0
+
+where the Euler factors at P are omitted. The correction D(s) has absolutely summable Dirichlet
+coefficients weighted by m−σ for every σ > 1/2, by cancellation of the first-order terms. A
+nonprincipal factor has bounded partial sums. For d ≥ 2, summing that factor first and bounding
+the other d − 1 character factors absolutely gives O(X(1 + log X)d−2 ) by the elementary divisor
+bound for the sum of the (d − 1)-fold divisor function. Convolving with D preserves this estimate.
+For d = 1 the result is o(X) by absolute convergence of the correction at one and dominated
+convergence. All nontrivial Fourier averages therefore tend to zero. The count in Theorem 5.1
+gives the probabilities of a and permits removal of nonsurjections.
+    Even after fixing all gp for positive p, each sign is a fair bit from g−1 and any two are independent
+since distinct nonzero linear forms over F2 are independent. This proves the two moments of B.
+The requirement that every sign be positive prescribes all values of linear forms on g−1 , hence at
+most one element of G.
+
+5.2 Conductors coprime to 2N
+Here a = 0, a condition of positive limiting probability. The signs are W (E)(−1)λ(g) for a single
+                  ∑
+uniform g = g−1 + p∈P ordp (N )gp . Counting linear forms gives
+                                                      g = 0 (1/n) g ̸= 0 (1 − 1/n)
+                              W (E) = +1                 B=0           B = n/2
+                              W (E) = −1               B =n−1        B = n/2 − 1
+For example, when r = 2 and W (E) = +1, the limiting Selmer corank increment is zero in one
+quarter of this family and two in three quarters. If r ≥ 2 and W (E) = −1 it is always positive in
+the limiting law. These are assertions about corank. The rank conclusions have the qualifications
+in Theorem 5.1.
+
+6 Obstructions to absolute stability
+Quadratic extensions. For curves with full mod-two image, Theorem 5.1 at r = 1 gives a
+2∞ -Selmer increase of one in half the fields in the limit. The parity obstruction itself follows from
+the root-number law and the Selmer parity theorem over Q. The exact frequency of Mordell–Weil
+growth requires an additional argument in the odd case. At two the symmetric-diagonal calculation
+of the earlier draft cannot prescribe a diagonal entry via its factor of two. The alternating pairing
+and parity law replace that step.
+
+Dihedral quartics. For every E/Q the density of E(L) = E(Q) in this family cannot be one.
+In a model y 2 = f (x) with integral cubic f , choose an integer x with vq (f (x)) = 1 for a prime q
+
+Research draft · Subject to verification                                                                       15
+
+―― Page 16 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+away from the leading coefficient and discriminant. Such a prime exists by Schur’s theorem on
+prime divisors of polynomial values, and a simple root lifts to a value of valuation one by choosing
+the residue modulo q 2 . Thus some fixed quadratic K gives a new point. All dihedral quartics
+above it inherit that point, and their limiting fraction is wK /WC2 > 0. This is an obstruction
+about points, independent of Selmer conjectures.
+
+                                                                                          √
+An odd-prime
+       √         obstruction in a nonabelian family. Take E : y 2 +y = x3 +x2 , K = Q( −3),
+J = Q( 3 d) for any rational noncube d, and M = JK. Write s3 (U ) for the 3∞ -Selmer corank over
+U . Then
+
+             s3 (J) − s3 (Q) is odd and positive,   s3 (M ) − s3 (K) = 2(s3 (J) − s3 (Q)).
+
+Indeed ∆ = −43, c4 = 16 and the conductor is 43. The counts at 2, 3 are 5, 6 so a2 = a3 = −2.
+The curve is ordinary at 3. The Frobenius polynomial at 2 has nonsquare discriminant modulo
+three. Inertia at 43 contains a transvection by Tate uniformization and v43 (∆) = 1. Irreducibility
+gives a conjugate with distinct fixed line. Their powers generate SL2 (F3 ) and the cyclotomic
+determinant gives full image.
+    The quadratic character takes value −1 at −43, hence s3 (K) is odd by Mazur–Rubin, Growth
+of Selmer rank, Theorem 1.3. The only bad prime splits in K, and M/K is cyclic cubic with
+inversion by conjugation. Thus Mazur–Rubin, Finding large Selmer rank, Theorem 7.1 gives
+odd multiplicity for the nontrivial rational cubic constituent. This equals the multiplicity of the
+standard S3 representation in the rationalized Selmer dual. Its dimensions of invariants under
+a transposition and a three-cycle are one and zero. The trivial and sign contributions cancel in
+each difference, giving the formulas. This concerns pure cubics with a fixed quadratic resolvent. It
+gives no frequency statement for all S3 fields or for odd-order groups.
+
+7 The Heisenberg group and a fixed abelian quotient
+Let p be odd, E/Q of conductor N , and V = E[p] with full GL2 (Fp ) image. Let H be the group of
+upper unitriangular three-by-three matrices over Fp , with generators x, y in the first superdiagonal
+and z = [x, y]. Put Z = ⟨z⟩ and B = ⟨y, z⟩. Write r(J) for either the Mordell–Weil rank or the
+p∞ -Selmer corank of E/J.
+
+Proposition 7.1. Fix a surjection ϕ0 : GQ → H, with fields K ⊂ L corresponding to B ⊃ Z. All
+lifts of the fixed map to H/Z are ϕχ = ϕ0 z χ for additive Fp -valued rational Galois characters χ.
+Let Fχ be the resulting field and Mχ /K the cyclic degree-p field of the z-coordinate θ0 + χ|GK of
+ϕχ |GK . Then                                     (               )
+                                 r(Fχ ) − r(L) = p r(Mχ ) − r(K) .
+
+Proof. Two lifts differ by a central character. Each image surjects onto H/Z and contains the
+commutator z. The same field occurs exactly when the difference factors through Gal(L/Q), since
+automorphisms over H/Z fix z and change x, y by central factors. Over K the group B ≃ Cp2
+has p + 1 index-p subgroups. The corresponding fields are L and the p conjugates of Mχ , since
+xyx−1 = yz. For either rank the gain over K is the sum of the gains in those fields. Indeed
+each nontrivial character of B has exactly one such kernel. Use the rationalized Mordell–Weil
+group or the rational Tate module of the Selmer group, where restriction and corestriction identify
+invariants after inverting p.
+
+
+
+Research draft · Subject to verification                                                          16
+
+―― Page 17 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+Theorem 7.2. For some fixed L as above there are infinitely many distinct Fχ with E(Fχ ) = E(L)
+and r(Fχ ) = r(L) for both ranks. If Selp (E/Q) = 0, there also exist infinitely many mutually
+linearly disjoint H-fields F with Selp (E/F ) = 0 and E(F ) = E(Q).
+
+Proof. We give the construction, using cyclic rank lowering as in Mazur–Rubin, §§7–10. A good
+prime q ∤ pN congruent to 1 mod p is silent if V Frq = 0. Its full local H 1 vanishes by duality
+and Euler characteristic. At a fresh silent prime we can choose a character of conductor q taking
+arbitrary prescribed values on a finite list of other rational primes. Indeed over D = Q(ζp ) their
+pth roots give independent Kummer coordinates by valuations, including v(p) = p − 1 above p.
+The element −I lies in the derived group of Gal(D(E[p])/D) = SL2 (Fp ), since the abelianization
+is generated by images of order-p elementary matrices and −I has order two. This includes p = 3.
+Hence −I is compatible with every Kummer prescription on the compositum. Chebotarev at
+degree-one primes of D gives the desired markings by the pth power residue symbol, avoiding any
+fixed finite set.
+
+A rational twist. Choose fresh good primes q with nonidentity unipotent Frobenius so that
+localization identifies S = Selp (E/Q) with the direct sum of the unramified lines Uq = V /(Frq −1)V
+at the chosen primes. Indeed for any nonzero class c in the kernel so far, its restriction to GQ(V )
+fills V by simplicity and inflation-restriction, since the central −I gives H 1 (GL2 (Fp ), V ) = 0 by
+Sah’s lemma. Thus Chebotarev allows a nonzero value in Uq . Each choice decreases the kernel
+dimension by one. The determinant gives q ≡ 1 mod p.
+     Sum characters of conductor q at these primes and use a fresh silent character to cancel all
+evaluations at primes of pN . Write ν for the sum including this correction. The cyclotomic twist of
+E ⊗Z Z[ζp ] by ν has zero π-Selmer space S(ν) ⊂ H 1 (Q, V ), where π = ζp − 1. Indeed the π-torsion
+identifies with V , and local conditions away from the chosen q are the original ones by splitting at
+pN , silence, and good unramified reduction. At q the new Kummer condition meets Uq trivially
+by Mazur–Rubin, §7, equations (7.9)–(7.11). It restricts to zero over a totally ramified extension,
+where unramified classes inject. By global reciprocity against S, every class of S(ν) localizes into
+Uq⊥ = Uq at every chosen q, since the original conditions are self-annihilating and localization onto
+the direct sum is surjective. Thus it vanishes there, lies in S, and is zero by injectivity.
+
+A lift with prescribed splitting. Put T = {v : v | pN f (ν)}. Choose independent characters
+α, β at two fresh silent primes, trivial at T and each other’s conductor prime. For the second
+choice impose also splitting in the first character field. This and the zero Kummer coordinates
+prescribe identity on an abelian extension of D, compatible with −I as above. The cup α ∪ β
+vanishes locally everywhere, since away from the two primes it is unramified. It vanishes globally
+by restriction to D, Brauer reciprocity with local-global injectivity there, and corestriction. The
+matrix multiplication law now gives a lift ϕ0 to H, by solving dc = −α ∪ β for its upper-right
+entry.
+    At any extra ramified prime the inertia is central. The local image is abelian since the quotient
+image is cyclic and the kernel central. It has exponent dividing p, so the inertia coordinate extends
+to a character of this image by linear algebra. Thus the central inertia coordinate is a character
+on local units by local class field theory. Cancel it by a rational central twist of prime conductor
+there, or conductor p2 at p. Indeed the local units modulo pth powers are realized on the inertia
+of the corresponding cyclotomic field, including 1 + pZp modulo 1 + p2 Zp at odd p. These changes
+introduce no further ramification. The Frobenius images at T are now central, so one more silent
+character cancels them all. Consequently T splits completely and only silent primes ramify.
+
+Research draft · Subject to verification                                                           17
+
+―― Page 18 of 18 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+Descent. Take χ = ν + η for a character η at a fresh silent prime trivial at T . Over K the
+residual Selmer space for θ0 + χ|GK uses the conditions of S(ν) above T , zero ambient cohomology
+at the silent ramification, and unramified conditions elsewhere. Silence persists over a p-extension
+since raising eigenvalues to a p-power cannot create the eigenvalue one. Thus the conditions are
+Gal(K/Q)-stable and the invariant space equals S(ν) by inflation-restriction. Indeed V GK = 0 by
+full image and normality, and at unramified places inertia is unchanged. A nonzero Fp -space with
+p-group action has nonzero invariants, so the whole space vanishes. The twist has zero p∞ -Selmer
+corank by Kummer theory. The rational decomposition of restriction of scalars for Mχ /K into E
+and this twist therefore gives r(Mχ ) = r(K).
+    Distinct fresh primes give distinct fields. Bounded-degree torsion is finite and [Fχ : L] = p, so
+only finitely many acquire new torsion over L. For the rest, rank equality makes g 7→ gP − P a
+homomorphism from Z to E(L)tors for every P ∈ E(Fχ ). It vanishes since E(L)[p] = 0. Finally, if
+Selp (E/Q) = 0, use the silent lift with T just the primes of pN and descend the ordinary Selmer
+group directly from its H-field to Q by the same invariant argument. Choose all ramification
+disjoint from previous fields, giving linear disjointness since Q has no nontrivial everywhere
+unramified extension. Discard finitely many fields as before.
+
+Remaining density question. For a fixed lift, do almost all χ, ordered by conductor, give
+r(Mχ ) = r(K)? The characters over K lie in a translate of the restrictions from Q. Primes above
+a single rational prime are coupled. A density theorem for unrestricted cyclic extensions of K
+would not by itself settle this question. The construction above imposes special ramification and
+supplies no such density.
+
+A test for a proposed variation argument. One cannot generally manufacture arbitrary
+nonsingular first variations by summing conjugate copies of the same form. Here is the precise
+linear algebra. Let U be a finite dimensional Fp [Cp ]-module, σ a generator and A any bilinear
+form. Consider
+                                                         p−1
+                                                         ∑
+                                           DA (u, v) =         A(σ i u, σ i v).
+                                                         i=0
+
+If u is fixed then DA (u, v) = A(u, (σ − 1)p−1 v). In the Jordan decomposition of σ on U , the
+number of blocks is dim U σ , but the rank of (σ − 1)p−1 counts only the blocks of length p. Thus
+the left radical of DA contains a subspace of dimension at least the number of shorter blocks.
+Conversely if every block has length p, take a regular permutation basis on each block. A diagonal
+form supported at one basis element of each orbit with coefficient one gives the identity matrix
+after summation. So a nonsingular form of this type exists exactly for free U . This test concerns
+the variations themselves. An initial matrix plus a singular variation can still be invertible. It
+remains to identify which variations occur in the arithmetic family.
+
+
+
+
+Research draft · Subject to verification                                                          18

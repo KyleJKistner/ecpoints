@@ -1,0 +1,306 @@
+Cubic_Signs.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 7 ――
+
+RESEARCH DRAFT               /     CUBIC FIELDS                                     20 DECEMBER 2026
+
+
+A uniform lower bound for exact rank growth by one in
+cubic ﬁelds
+Removing the splitting conditions in the complex case
+
+   Fix E/Q of conductor N . Sample cubic ﬁelds F up to isomorphism with | Disc F | ≤ X. Write
+g(F ) = rank E(F )−rank E(Q), and ran (F ) for the order at the center of the twist by the sum-zero
+permutation representation ρF . Write WE (F ) = w(E/F )/w(E/Q) for its root number.
+
+Theorem A. Assume GRH for the twists of E by the trivial character, quadratic and order-
+three Dirichlet characters and standard two-dimensional representations of S3 -extensions of Q
+(hypothesis G). Then for every E, including those with complex multiplication,
+
+                                   (                      )          3             33
+                       lim inf PX g(F ) = ran (F ) = 1          ≥      (1 + ME ) ≥     .
+                        X→∞                                         32             416
+
+Here ME is the product of the local mean relative signs at the primes dividing N . In the complex
+cubic ﬁelds with WE (F ) = −1, the lower proportion is at least 1/4, including after any ﬁxed ﬁnite
+local speciﬁcations of positive mass in this family.
+
+Theorem B. Let F be a complex cubic ﬁeld and K its imaginary quadratic resolvent. Then
+ran (F ) = 1 implies g(F ) = 1 without GRH or BSD.
+
+   Theorem B is an application of the general Gross–Zagier formula of Yuan–Zhang–Zhang and
+Nekovář’s theorem on CM points, with the case of coincident CM ﬁelds treated separately. The
+analytic estimate for Theorem A is Theorem B of Cubic_Analytic.pdf. Its narrower Theorem
+A also has a separate proof of the arithmetic step.
+
+
+
+
+Proposed deduction for specialist review. The fraction is uniform in the curve. The threshold in X may depend on
+the curve. The density of gains of at least two remains open.
+
+―― Page 2 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+1 From a simple zero to one new point
+Write L for the normal closure of F . Its group is S3 since the discriminant is negative. Choose
+either nontrivial character χ of Gal(L/K), also viewed as a Hecke character of K. It has order
+three and χc = χ−1 for complex conjugation c. Its restriction to the idèles of Q is trivial, since
+on them the value equals its inverse. Induction gives
+
+                            ρF = IndQ
+                                    K χ,        L(E ⊗ ρF , s) = L(E/K, χ, s).
+
+In Sections 1 and 2 suppose K is not the CM ﬁeld of E. Use unitary normalization and write π
+for the automorphic representation of E.
+
+The general formula. Suppose ran (F ) = 1. The global sign is −1. We detail the choices
+needed to apply [YZZ, Theorem 1.2], as recalled in [D, §1.1]. At each place choose the quaternion
+algebra supporting the local toric functional for χ, by the Tunnell–Saito criterion. In the notation
+of [D, (1.1.1)] its invariant sign is
+                                                      (               )
+                                    ϵ(1/2, πK,v ⊗ χv )/ χv (−1)ηv (−1) ,
+
+where η is the quadratic character of K. The product is −1. The inﬁnite algebra is division,
+since π∞ has weight two, χ∞ is trivial and the transfer on the compact group modulo its center
+is trivial. The ﬁnite division set therefore has even cardinality. At those places K is nonsplit and
+πv is discrete series. The indeﬁnite rational quaternion algebra B with that ﬁnite division set
+admits an embedding of K and the Jacquet–Langlands transfer of π. This is the algebra for the
+Shimura curve, obtained by switching the inﬁnite place in the incoherent collection.
+    By modularity, Jacquet–Langlands and the Eichler–Shimura construction, the corresponding
+rational quotient at suitable level is isogenous to E over Q (compare [Ne, §1.18] and use the
+isogeny theorem). Its central character is trivial. The local pairings give a nonzero generator of
+the product of the two toric functional spaces [D, (1.1.2)]. Choose vectors with nonzero pairing,
+spherical outside ﬁnitely many places. The general formula [D, (1.1.3)] gives a nonzero height
+pairing of toric CM averages since the derivative is nonzero. In particular there is a nonzero χ or
+χ−1 projection of a CM point mapped to E. No particular new vector is prescribed at the primes
+of N . This freedom matters at common ramiﬁcation.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           2
+
+―― Page 3 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+2 Checking the descent hypotheses
+We spell out the passage from an automorphic vector to [Ne, Theorem 3.2]. Use the notation of
+[Ne, §3.1] with ground ﬁeld Q.
+
+Level and map. The ﬁnite representation on the elliptic side is the direct limit of rational
+homomorphisms from Shimura Jacobians to E, with scalars extended if needed. Since the toric
+average is linear, at least one rational homomorphism has nonzero average. Enlarge its stabilizing
+compact open H by the central units Z      b × , permissible by trivial central character. In taking
+invariants one can descend a rational homomorphism through a ﬁnite quotient using trace divided
+by degree. As A×          × b×                                   ∗
+                 Q,f = Q Z , this gives the central quotient NH used in [Ne]. The spherical Hecke
+operators away from a ﬁnite set act through the eigenvalues of E. In particular this is a Hecke-
+linear quotient as required in [Ne, §§1.17–1.18]. We have EndQ (E) = Z even in the CM case.
+Clear denominators to take an integral map. The Hodge-class map into the Jacobian in [Ne,
+§1.19] uses a nonzero multiple of the normalized map. Any componentwise constants disappear
+on projection since the component ﬁelds on this quotient are elementary two-extensions [Ne, §1.5],
+whereas χ has order three.
+
+Character and CM condition. Let x be the resulting CM point, deﬁned over K(x), abelian
+over K. A nonzero character average forces χ to factor through Gal(K(x)/K), since integrating
+over the kernel of the restriction to K(x) would otherwise give zero. The average is a nonzero scalar
+times the unnormalized projection eα of [Ne, §3.1.6] for α = χ or its inverse. Its nonvanishing
+after tensoring with C gives the required nontorsion over the coeﬃcient ring Z[ζ3 ]. The ﬁeld K(α)
+is L. Its unique quadratic subﬁeld is K. Thus the CM exclusion in Section 1 is exactly what is
+needed for condition (⋆) in [Ne].
+
+Rank. By [Ne, Theorem 3.2] the α-space has dimension one after extension of scalars. Taking
+invariants by ker α identiﬁes it with the same space in E(L) ⊗ C. This is the multiplicity of
+the standard representation of S3 , since each standard copy restricts to χ ⊕ χ−1 and the other
+irreducibles restrict trivially. Taking invariants by a reﬂection adds one dimension per standard
+copy to the rational rank. This proves Theorem B in the stated range of Sections 1 and 2.      □
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            3
+
+―― Page 4 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+3 The coincident CM case
+For completeness the implication of Theorem B extends to K equal to the CM ﬁeld.√ This re-
+ﬁnement is unnecessary for any density bound. A ﬁxed resolvent accounts for OK ( X log(2X))
+ﬁelds by the elementary conductor count in Section 1 of Cubic_Pencils.pdf.
+
+Reduction to two classical forms. By the theory of complex multiplication the represen-
+tation of E is induced from an algebraic Hecke character ψ of K of inﬁnity type (1, 0), up to
+choice of embedding. Its values on ideals prime to the conductor lie in K. Indeed the Frobenius
+endomorphisms over the CM ﬁeld are in the CM algebra. We use classical normalization in this
+section. Tensoring two inductions from the same quadratic ﬁeld gives
+
+                          L(E ⊗ ρF , s) = L(f+ , s)L(f− , s),   f± = θ(ψχ±1 ),
+
+where the theta series are taken at primitive conductor. These are holomorphic weight-two cuspi-
+dal newforms. Their nebentypes are trivial because that of E is trivial and χ is trivial on rational
+idèles. These statements follow from the Hecke theta-series construction or equivalently auto-
+morphic induction. The diﬀerent inﬁnity types of a character and its complex conjugate ensure
+cuspidality.
+               √
+    If K ̸= Q( −3), an automorphism ﬁxing K and inverting ζ3 interchanges the two systems of
+good eigenvalues and therefore the two newforms by multiplicity one. They have the same Fricke
+eigenvalue since the Fricke involution on the modular curve X0 of their common level is deﬁned
+over Q and the eigenvalues are rational signs. Their product has sign +1, excluding a simple zero.
+                √
+    If K = Q( −3), both systems have rational coeﬃcients since their good coeﬃcients are real
+and belong to K. They correspond to elliptic curves E+ , E− over Q by Eichler–Shimura. Let A
+be the connected kernel of the trace from ResF/Q E to E. Over Q this is the kernel of addition
+on E 3 . Its rational Tate module is the tensor of that of E with ρF . Thus A is isogenous over Q
+to E+ × E− by equality of the good local factors and the isogeny theorem. A simple zero gives
+analytic orders zero and one, so Gross–Zagier and Kolyvagin for rational elliptic curves give ranks
+zero and one. Since rank A(Q) = g(F ) this proves the asserted extension.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           4
+
+―― Page 5 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+4 The sign proportion and the mean bound
+For each bad prime p, let mp be the average of
+                                               ∏
+                                                    i w(E/Bi )
+                                                    w(E/Qp )
+                                          ∏                        ∏
+over the limiting local cubic algebras i Bi at p. Put ME = p|N mp . At primes of good reduction
+the quotient is one. The complex signature has mass 3/4 and its archimedean relative sign is −1.
+Independence for the ﬁnite list of local places [BTT, Theorem 1.3] gives
+                                    (                             )    3 1 + ME
+                            lim PX Disc F < 0, WE (F ) = −1 =                   .
+                             X                                         4    2
+
+An elementary uniform bound. The unramiﬁed mass at p is p2 /(p2 + p + 1). Within this
+mass, types (111), (21), (3) have weights 1/6, 1/2, 1/3. Their relative signs are 1, (−1)vp (N ) , 1 by
+the unramiﬁed extension formula [C, Corollary 4.6]. If the exponent is even, mp is positive because
+the unramiﬁed mass exceeds one half. If it is odd,
+                                                      p+1         3
+                                          |mp | ≤                ≤ .
+                                                    p2 + p + 1    7
+
+Thus ME ≥ −3/7. This gives 3/56 with no tables at two or three. For the stronger constant use
+ME ≥ −2/13 from Local_Signs.pdf, Theorem A.
+
+Counting simple zeros. Work on complex ﬁelds of relative sign −1, or on any further positive-
+density restriction by ﬁnitely many local algebras. This family is a ﬁnite union of local speciﬁca-
+tions, so Theorem B of Cubic_Analytic.pdf gives upper limiting average at most 5/2 for ran (F )
+under G. Every order is odd. If aX is the fraction with a simple zero, the average is at least
+3 − 2aX . Thus lim inf aX ≥ 1/4. Theorem B and Section 3 give a rank increase of exactly one for
+these ﬁelds. Multiplying by the mass above proves Theorem A.                                     □
+
+Example. For y 2 − y = x3 − x2 the only bad prime is 11, with split multiplicative reduction.
+The unramiﬁed contribution cancels, the partial ramiﬁcation contributes negatively, and total
+ramiﬁcation positively. Thus ME = (−11 + 1)/133 and the lower bound is 369/4256, about 8.67%
+of all cubic ﬁelds.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              5
+
+―― Page 6 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+5 A sharp unconditional parity law
+Let s(J) = corankZ3 Sel3∞ (E/J) and d(F ) = s(F ) − s(Q). Then for every E/Q, with both
+endpoints attained,
+                         6            (        )    1 ME       3
+                            ≤ lim PX d(F ) odd = +          ≤ .
+                        13    X→∞                   2    4     4
+This is also the limiting probability of odd relative analytic order. For Mordell–Weil rank gain the
+same statement follows under rank parity. It suﬃces, for example, that the relevant three-primary
+Tate–Shafarevich groups be ﬁnite for Q and all but a density-zero set of these ﬁelds.
+
+Proof. The normal closure is a three-extension of an abelian extension, with group either S3
+or C3 . Thus [DD, Theorem 1.11] with p = 3 gives three-primary parity over every subﬁeld. It
+follows that (−1)d(F ) = WE (F ) individually. The same identity for analytic order follows by the
+functional equation. In the totally real case the relative archimedean sign is +1, so the probability
+of negative sign there tends to (1 − ME )/2. Averaging with the complex case gives
+
+                                    1 1 − ME   3 1 + ME  1 ME
+                                             +          = +   .
+                                    4    2     4    2    2  4
+By Local_Signs.pdf, −2/13 ≤ ME ≤ 1 and the lower endpoint occurs for y 2 +182xy +27·912 y =
+x3 .
+     For the upper endpoint take
+
+                                          y 2 + xy = x3 − 86x + 227.
+
+Here c4 = 4129, c6 = −49 · 4129 and ∆ = 41292 , where 4129 is prime and 1 mod 12. At this
+prime, over any extension of degree at most three with ramiﬁcation index e, the integral model
+is minimal because v(∆) = 2e < 12. For e = 1, 2, 3 the types are respectively II, IV, I∗0 with
+potentially good reduction. All signs are positive since −1 and −3 are squares in the residue ﬁeld
+[KD, Corollary 2.4]. Thus ME = 1.                                                               □
+
+A consequence for the conditional result. In Theorem A one can also impose d(F ) = 1 on
+the events being counted, with the same lower bound. Indeed [Ne, Theorem 3.2] gives ﬁniteness in
+the indicated character part of the Tate–Shafarevich group. Restriction and corestriction identify
+rationalized Selmer duals with invariants in a ﬁnite Galois extension. Thus the same multiplicity
+argument as in Section 2 gives d(F ) = g(F ) there. One may omit the single CM resolvent.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            6
+
+―― Page 7 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+6 Interpretation and sources
+The proof of the positive lower proportion uses a mean bound on each ﬁxed family before passing
+to the union. A mean bound only on all ﬁelds would not give the same estimate. The number
+1/4 is the best deduction from oddness and the bound 5/2 alone. A mixture of one quarter at
+order one and three quarters at order three has precisely that mean. This observation describes
+a logical limitation and makes no prediction of such a mixture.
+    The analytic estimate in the companion draft needs its own specialist review. The present
+argument makes no use of a conjecture equating algebraic and analytic ranks in general. It avoids
+a converse by using a simple zero as the input to a point construction. It gives no general inference
+from vanishing of the derivative to an upper bound on the algebraic rank.
+
+References
+  BTT M. Bhargava, T. Taniguchi and F. Thorne, Improved error estimates for the Davenport–
+      Heilbronn theorems, Theorem 1.3 and Table 1.
+       C K. Česnavičius, The ℓ-parity conjecture over the constant quadratic extension, Corollary
+         4.6.
+       D D. Disegni, The p-adic Gross–Zagier formula on Shimura curves, §1.1, equations (1.1.1)–
+         (1.1.3). We use the account of the classical theorem preceding the p-adic results.
+    DD T. Dokchitser and V. Dokchitser, Root numbers and parity of ranks of elliptic curves,
+       Theorem 1.11.
+    KD L. Cowland Kellock and V. Dokchitser, Root numbers and parity phenomena, Corollary
+       2.4 and Appendix A.
+     Ne J. Nekovář, The Euler system method for CM points on Shimura curves, in L-functions
+        and Galois representations, London Mathematical Society Lecture Note Series 320 (2007).
+        See §§1.5, 1.17–1.19, 3.1–3.2 and 3.5.
+   YZZ X. Yuan, S.-W. Zhang and W. Zhang, The Gross–Zagier Formula on Shimura Curves,
+       Annals of Mathematics Studies 184, Princeton University Press, 2013, Theorem 1.2.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            7

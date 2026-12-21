@@ -1,0 +1,1510 @@
+Dihedral_Layers.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 26 ――
+
+RESEARCH DRAFT           /      DIHEDRAL EXTENSIONS                            20 DECEMBER 2026
+
+
+Minimal Selmer growth in dihedral fields
+An argument for every fixed quadratic resolvent
+
+   Fix an odd prime p, a quadratic field K and an elliptic curve E/Q whose Galois action on
+E[p] is onto GL2 (Fp ). Count isomorphism classes of degree-p fields L by absolute discriminant at
+most X, requiring that their Galois closures F have dihedral group of order 2p and contain K.
+For p = 3 these are the non-Galois cubic fields with quadratic resolvent K. Write
+
+                                                            s(F ) − s(K)            p−1
+              s(J ′ ) = corankZp Selp∞ (E/J ′ ),    m=                   ,     e=       .
+                                                                p−1                  2
+
+For any faithful irreducible complex two-dimensional representation ρ of Gal(F/Q) let wρ = w(E, ρ)
+denote the twisted root number.
+
+Main theorem (Proposed). With probability tending to one,
+                     1 − wρ
+               m=           ,      0 ≤ rank E(L) − rank E(Q) ≤ s(L) − s(Q) = e m.
+                        2
+Outside a set of density zero, wρ = +1 implies E(L) = E(Q). Moreover the logarithm to base p
+of the order of the reduced p-primary Tate–Shafarevich group over L has a Gaussian limit after
+centering and scaling, given below.
+
+                                                                                        √
+Concrete consequence. For almost every cubic field with quadratic resolvent Q( 5), the
+result would rule out an L-rational point of order eleven on every elliptic curve defined over L.
+The obstruction is the lack of new points on a single modular√curve, X1 (11). For that curve the
+predicted logarithmic order has centre 11
+                                       24 log log X and scale
+                                                                     1
+                                                                     2 log log X.
+
+
+Proof status. This draft combines [PC] and [S] with a marked prime argument and a weaker
+matrix requirement. It gives a proposed proof for scrutiny. The main technical check is the
+comparison of the mixed cohomological obstruction with one finite presentation over a group ring.
+The first obstruction and residual laws have separate proofs. No result here has been checked end
+to end in Lean or certified by a specialist. The counting limit fixes K before X grows. It gives no
+uniform estimate for varying K and no density among all cubic fields.
+
+
+
+
+   Prepared with OpenAI Codex. No priority claim is made.
+
+―― Page 2 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+Guide to the argument
+
+1 The multiplicity and its parity                                                                 3
+
+2 Global characters and conditional prime selection                                               4
+
+3 Local conditions and a common equivariant presentation                                          9
+
+4 Variation with a twisted auxiliary coefficient                                                12
+
+5 Local norms and the joint residual law                                                        15
+
+6 A bound from the first lift alone                                                             17
+
+7 From partial randomness to minimal growth                                                     19
+
+8 Integral reconstruction and the two reflection signs                                          22
+
+9 A cubic example and verification priorities                                                   25
+
+What each step buys
+The support count and one-prime changes give a joint residual law. The first lifting obstruction
+gives numerical lower bounds without a common group-ring presentation. The higher argument
+only asks that the next matrix digit admit certain random translations. A two-step rank estimate
+then gives minimal growth and tightness of the finite twist contribution. A separate integral
+calculation transfers this to the reduced order over the degree-p field.
+    In the existing literature, [KP, Theorems 1.1–1.2] give bounds and an auxiliary Selmer distri-
+bution for certain S3 families in a fan ordering, with a disjointness hypothesis. [MR] supplies the
+arithmetic of local constants and parity for the dihedral twist. Our statistical target concerns the
+entire p∞ -corank in absolute discriminant order. An upper bound for actual rank can be strict
+when divisible Tate–Shafarevich groups intervene.
+
+
+
+
+Research draft · Subject to verification                                                          2
+
+―― Page 3 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                         20 DECEMBER 2026
+
+
+
+1 The multiplicity and its parity
+Write H = Gal(F/K) = ⟨σ⟩, τ for a reflection with L = F τ , η for the quadratic character of K,
+and ω for the mod-p cyclotomic character. Put
+
+   V = E[p],      V+ = V,        V− = V ⊗ η,      δ = ωη,   A = Fp (η),   B = Fp (δ),    M = K(µp ).
+
+The Weil pairing makes V± self-dual with Tate twist. Restriction to GK contains SL2 (Fp ) in the
+residual image, since that subgroup is generated by elements of odd order p. It acts absolutely
+irreducibly, with scalar commutant. In particular V+ , V− are nonisomorphic over Q, as any
+intertwiner is scalar on restriction and must then be zero. Also E(F )[p] = 0, since a nonzero
+H-stable space of F -rational points killed by p would give a nonzero K-rational invariant.
+    Use ζ = ζp , O = Zp [ζ], π = ζ − ζ −1 , and star for inversion on ζ. The fixed ring O+ has
+uniformizer π 2 , and O = O+ ⊕ πO+ . Let J be the trace kernel of ResF/K E → E and set
+
+                      C = Selp∞ (E/K),         W = Selp∞ (J/K),    U = Selp∞ (E/F ).
+
+Here the geometric reflection acts on J via its descent from the trace kernel over Q for L/Q. On
+the augmentation lattice the identification (σ − σ −1 )f 7→ f (ζ) takes this reflection to −∗, since the
+difference generator is anti-invariant. It generates the ideal because 1 + ζ is a unit. In particular
+W has a semilinear reflection.
+    A nonzero crossed character κ with coefficients A describes F as in the next section. Over
+K, J is the integral twist of E ⊗ Z[ζ] with action ζ −κ , by the augmentation calculation (choose
+the generator accordingly). Write Yκ = ResK/Q J, Xκ = Selp∞ (Yκ /Q)∨ . Shapiro identifies its
+underlying dual with W ∨ . The rational isogeny ResF/K E ∼ E × J gives m = rankO Xκ . In
+rationalized dual Selmer groups subgroup invariants recover the groups below by restriction and
+corestriction. The same holds for rationalized points. Over Qp the unique nontrivial irreducible
+representation of Cp is Qp (ζ), with reflection acting by conjugation up to isomorphism. Indeed the
+nontrivial part of any representation is a vector space over this field with a semilinear involution,
+so descends by quadratic descent. Its reflection-fixed dimension per copy is e. Each faithful
+complex two-dimensional constituent occurs once per copy after extension of scalars. Consequently
+s(L) − s(Q) = em and the Kummer sequence bounds the corresponding point multiplicity by m.
+    For p = 3 apply [DD, Theorem 1.11] to the p-extension of the abelian field K. For p ≥ 5 apply
+[dLR, Theorem 2.7 in the preprint] to 1 ⊕ η ⊕ ρ and cancel the known p-parities for E and its
+quadratic twist over Q. In both cases
+
+                                                 (−1)m = wρ .
+
+The quotient w(E/L)/w(E/Q) = wρe alone loses this information for p ≡ 1 mod 4. We will also
+use [MR, Proposition 6.3], which gives for every field
+
+                    d± = dimFp W [π]τ =±1 ,        d = d+ + d− ,     m ≡ d (mod 2),
+
+where the rational torsion correction is zero. These statements make no finiteness assumption
+on Sha. Later C will also denote a coefficient involution when applied to vectors in a cochain
+complex.
+
+
+
+
+Research draft · Subject to verification                                                               3
+
+―― Page 4 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                               20 DECEMBER 2026
+
+
+
+1.1 What the matrix argument must supply
+Put D = diag(Id+ , −Id− ). The candidate symmetry in [PC] would place a matrix in
+                       {(                  )                                                      }
+                           π 2 A0 πB0                                                         +
+               HD =                            : A0 , H0 alternating, B0 arbitrary over O             .
+                           πB0t π 2 H0
+
+Here the two diagonal blocks also have coefficients in O+ before multiplication by π 2 . We will
+only need its leading directions
+
+             Vj = {B∗ ∈ Matd (Fp ) : B∗t = (−1)j+1 B∗ ,                DB∗ D = (−1)j B∗ },     j ≥ 1.
+
+The spaces DV1 , DV2 together span all alternating matrices. We prove a rank bound using
+conditional translations by these spaces, leaving other matrix coordinates unrestricted.
+
+2 Global characters and conditional prime selection
+Write ω for the mod-p cyclotomic character, η for the quadratic character of K, and put
+
+                  M = K(µp ),          δ = ωη,             A = Fp (η),       B = Fp (δ) = A∨ (1).
+
+Use the standard generators of the two coefficient lines and identify A ⊗ B with Fp (1). All local
+invariants below are in Fp , in units of 1/p. Write Mδ for the fixed field of ker δ and put
+
+                                    mδ = [Mδ : Q],              ℓ = (p − 1)/mδ .
+
+The primes available for ramification outside a fixed set split in Mδ . They need not split in M .
+
+2.1 The exact global constraints
+For a finite set of places S containing ∞ and the primes dividing pNE DK , put HS (U ) =
+H 1 (GQ,S , U ), with DK the discriminant of K. We can and do enlarge S once so that
+                              (                                    )
+                                               ⨁
+                                                       1
+                          ker HS (U ) −→             H (Qv , U )       =0      (U = A, B).                 (1)
+                                               v∈S
+
+Indeed each initial space is finite by Hermite–Minkowski. For each nonzero class, restriction to the
+field killing the action on U is nonzero by inflation–restriction, since the degree is prime to p. On
+that field the class is a homomorphism. Chebotarev therefore supplies an outside prime split in
+that field where the localization is nonzero. Add one such prime for each nonzero class in the two
+initial kernels. A class locally zero at a newly added prime is unramified there, so no new kernel
+appears. In particular (1) persists under further enlargement.
+     Nonzero lines in H 1 (Q, A) parametrize the degree-p fields with dihedral closure of order 2p and
+quadratic resolvent K, up to isomorphism. Restriction identifies the space with the anti-invariant
+characters GK → Fp since 2 is invertible. A nonzero class gives a surjection g 7→ (κ(g), η(g))
+to Fp ⋊ {±1}. Coboundaries conjugate by translations, scaling changes the generator and all
+reflection subgroups are conjugate. Conversely the kernel over K recovers the character up to a
+scalar. We count nonzero classes, giving each field p − 1 markings. Fix any τ ∈ GQ with η(τ ) = −1.
+Use the unique cocycle in each class with κ(τ ) = 0, since η(τ ) − 1 is a unit. This choice is linear
+and does not require τ to have order two.
+
+Research draft · Subject to verification                                                                    4
+
+―― Page 5 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                                   20 DECEMBER 2026
+
+
+
+   For q ∈ / S, the quotient of H 1 (Qq , A) by its unramified subspace is dual by local Tate duality to
+ 1
+Hur (Qq , B). It has dimension one just when δ(Frq ) = 1, or q ≡ η(q) mod p, and is zero otherwise.
+Call the former primes eligible. At an eligible prime choose an embedding defining arithmetic
+Frobenius σq . Mark a nonzero singular class ρq (t) by t ∈ F×
+                                                            p using the convention
+
+                                                                            1
+                              − invq (ρq (t) ∪ u) = t u(σq )          (u ∈ Hur (Qq , B)).                      (2)
+
+Here any lift of the first argument gives the same answer, and B is locally trivial. Under conjugation
+of the embedding by γ, the scalar t changes by δ(γ)−1 , compensating the factor δ(γ) in the cocycle
+value. In particular the paired reading is intrinsic.
+    Write WS = HS (B), n for the product of ramified primes outside S, and α = (κv )v∈S for the
+local cohomology classes. For squarefree eligible n with a mark tq at each of its primes, there is
+exactly one global class with these singular data and α if
+                                 ∑                   ∑
+                                       tq u(σq ) =         invv (κv ∪ uv )     (u ∈ WS ),                      (3)
+                                 q|n                 v∈S
+
+and none otherwise. This is the Poitou–Tate comparison sequence for nested local conditions. The
+smaller structure is zero at S and unramified elsewhere, with zero Selmer group by (1). The larger
+one relaxes it to the full spaces at S and at q | n. The dual of the smaller structure is unrestricted
+at S and unramified elsewhere, hence has Selmer group WS . The obstruction map to WS∨ is the
+sum of local pairings, giving (3). This includes the constraints coming from units and class groups.
+    For explicit lifts take a complement CS to the localization of HS (A) in v∈S H 1 (Qv , A). The
+                                                                                ⨁
+
+sum of pairings identifies CS with WS∨ by Poitou–Tate and (1) for both modules. Indeed the two
+localization images are mutual annihilators. Let y(q, t) be the normalized cocycle with singular
+class ρq (t), no other ramification outside S, and localization at S in CS . It exists uniquely by (3).
+Thus for a compatible tuple                        ∑
+                                         κ = κ0 +     y(q, tq )
+                                                               q|n
+
+with κ0 determined by projecting α along CS onto the image of HS (A). Interchanging A and B
+likewise permits arbitrary singular data for a B-cocycle at any finite list of outside primes, with
+unrestricted classes at S and no other ramification outside S.
+
+2.2 Counting and the distribution of local types
+At each v ∈ S the local class determines the permutation action on the p letters up to conjugacy,
+hence the local discriminant factor Dv (κv ) of the degree-p algebra. Use the factor one at infinity.
+Elsewhere the nontrivial inertia is tame, generated by a p-cycle. Consequently
+                                                              ∏
+              | Disc L| = D(α)np−1 ,              D(α) =           Dv (κv ),      Y = (X/D(α))1/(p−1)          (4)
+                                                             v∈S
+
+for field discriminant bound X and corresponding support cutoff Y . We first take n ≤ Y with
+independent uniform nonzero marks, before imposing (3). The support weight is w(n) = (p − 1)ω(n)
+on squarefree products of eligible primes outside S and zero otherwise. Here ω(n) on an integer
+denotes its number of prime divisors. For a constant c > 0 depending on the fixed data,
+               ∑
+                    w(n) = cY (log Y )ℓ−1 1 + O(1/ log Y ) ,                   P(r | n) ≪ (p − 1)ω(r) /r
+                                              (                       )
+                                                                                                               (5)
+              n≤Y
+
+
+
+Research draft · Subject to verification                                                                        5
+
+―― Page 6 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                            20 DECEMBER 2026
+
+
+
+for squarefree r. Indeed the Dirichlet series factors as χ∈Gal(Mδ /Q)∨ LS (s, χ)ℓ times an Euler
+                                                                  ∏
+
+product absolutely convergent in ℜs > 1/2, where the dual here denotes complex characters and
+the factors at S are omitted. This follows by matching the prime terms. The stated estimate follows
+by Selberg–Delange with fixed moduli, and the leading constant is positive by the nonvanishing at
+one of the nonprincipal factors and positivity along the real axis. The divisibility bound follows by
+counting the cofactor, since ℓ ≥ 1.
+    Put T = log log Y . For a fixed h and r a product of at most h distinct eligible primes in
+                                                                        1/3 )
+                                           exp(T 1/3 ) ≤ q ≤ Y exp(−T
+
+one has uniformly
+                                                (p − 1)ω(r) (            1/3 )
+                                  P(r | n) =                  1 + Oh (e−T ) .                           (6)
+                                                     r
+                                                                                     1/3
+In (5) at Y /r, removing the primes of r from the cofactor costs Oh (e−T ) relatively by the
+                                                1/3
+divisibility bound, and log r/ log Y ≤ he−T . For any fixed positive-density Frobenius set of
+eligible primes, its count among the divisors of n in this range is therefore asymptotic in probability
+to its prime density times (p − 1)T , by expanding the first two moments and using fixed-field
+Chebotarev with partial summation.
+    For 0 ̸= u ∈ WS , the eligible primes with u(σq ) ̸= 0 have positive density by restriction
+to Mδ . Conditional on n, the Fourier coefficient indexed by u of the left side of (3) in WS∨ is
+(−1/(p − 1))tu (n) , where tu (n) counts those prime divisors. Its absolute value thus tends to zero in
+mean. Since WS is fixed and finite, the conditional law of the sum given the support approaches
+uniform in mean total variation. In particular each fixed α imposes a constraint of probability
+|WS |−1 + o(1), and conditioning on it changes the marginal law of the support by o(1) in total
+variation. The bound on divisibility in (5) persists up to a fixed constant. The zero global class
+can be omitted at negligible cost.
+    It follows from (4) that the limiting law of the local types of a uniformly marked field is the
+product law
+                                           ∏        Dv (κv )−1/(p−1)
+                               P(α) −→        ∑                      −1/(p−1)
+                                                                              .                     (7)
+                                          v∈S    a∈H 1 (Qv ,A) Dv (a)
+
+This independence refers to the limit. For example, by including an additional eligible good prime
+q in S, its ramification probability tends to (p − 1)/(q + p − 1), since each singular coordinate has
+equally many lifts. All support limits below hold for each fixed α. Replacing log log Y by log log X
+changes the centering by a bounded amount.
+
+2.3 Widths and parity
+For eligible q put wq = dimFp E[p]Frq . Let ni count the divisors of n that are primes of width i,
+and put b = n1 + 2n2 . Write θ for the proportion of eligible primes split in K. Set
+                   θ 1−θ                         θ
+            β1 =    +    ,           β2 =                ,   µ = ℓ(β1 + 2β2 ),   ν = ℓ(β1 + 4β2 ).
+                   p p−1                     p(p2 − 1)
+When K is disjoint from Q(E[p]), θ = 1/2 and ℓ = 1. Otherwise K is the unique quadratic subfield
+of Q(µp ), since SL2 (Fp ) is generated by elements of odd order and the determinant is cyclotomic.
+Then η = ω (p−1)/2 , so (θ, ℓ) = (1, 1) if p ≡ 1 mod 4 and (1/2, 2) if p ≡ 3 mod 4.
+    Conditional on eligibility and splitting, Frobenius is uniform in SL2 (Fp ) in the Chebotarev
+model. There are p2 − 1 nonidentity unipotents and one identity, since a trace-two determinant-one
+
+Research draft · Subject to verification                                                                 6
+
+―― Page 7 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+matrix has entries 1 + a, b′ , c′ , 1 − a with a2 + b′ c′ = 0. In the inert case the determinant is −1.
+The only positive width occurs for the class with eigenvalues 1, −1, of size p(p + 1), and it is one.
+In particular both residual signs E[p] and E[p] ⊗ η have the same width. This proves the two
+conditional width frequencies βi , and gives positive frequency for split silent primes, meaning
+primes split in K with wq = 0.
+    Take γ = 1/20. Use consecutive intervals of ratio 1 + (log Y )−2 between exp((log Y )γ ) and
+Y 1/4 , ignoring a last incomplete interval. Let k count width-one prime factors in these intervals.
+Then
+                                                 P     (                )
+                                 (n1 , n2 , k)/T −
+                                                 → ℓ β1 , β2 , (1 − γ)β1 .                          (8)
+There are also ≫ T split silent factors in the intervals with probability tending to one. These
+statements follow from (6) with h = 2, intersecting the middle range with the intervals for the
+third count and the silent count. The two extremes omitted from the middle range contribute
+O(T 1/3 + log T ) in expectation by (5) and Mertens’ theorem.
+Proposition 2.1. For each fixed α, in discriminant order,
+                                 b − µT
+                             (                  )
+                                  √     , b mod 2 =⇒ N (0, 1) ⊗ Unif(Z/2Z).
+                                    νT
+For p = 3 and K disjoint from Q(E[3]) one has (µ, ν) = (11/24, 1/2). For K = Q(µ3 ) at p = 3
+these are (11/12, 1).
+
+Proof. By the support comparison it suffices to work before √    imposing (3). For the Gaussian
+marginal, restrict to the middle range of (6), with an error oP ( T ). Compare with independent
+Bernoulli variables of means (p − 1)/q weighted by wq on eligible primes in that range. By
+                                                                    1/3
+expansion each centered moment of fixed order h differs by Oh (e−T (1 + T )h ), using (6) on the
+distinct prime indices and centering at µT . The independent mean is µT + O(T 1/3 + log T ) and
+the variance is νT + O(T 1/3 + log T ) by fixed-field Chebotarev and partial summation. Higher
+cumulants of each fixed order sum to Oh (T ) by boundedness of each summand and the sum of
+its nonzero probabilities. The result follows by the method of moments and Gaussian moment
+determinacy.
+    For parity retain the entire support. Discard an interval collision, ω(n) > T 2 , or a product
+exceeding Y after rounding every prime in the intervals to its upper endpoint. The collision
+probability is O(T ((log Y )−2 + exp(−(log Y )γ ))) by (5), summing the reciprocals of the other
+integers in each interval. The second loss is o(1) by the first moment, and the last is o(1) by (5)
+                              2
+at Y and Y /(1 + (log Y )−2 )T . Given the occupied intervals and the primes outside them, before
+specifying any width, the interval primes are independent and uniform among eligible primes there.
+Fixed-field effective Chebotarev gives width-one probability β1 + o(1) uniformly in these intervals
+by differencing endpoints. For every fixed real u the modulus of the interval mean of
+                                                        √
+                                      (−1)wq exp(iuwq / νT )
+tends uniformly to |1 − 2β1 | < 1. Since the number of occupied intervals tends to infinity in
+probability, the joint characteristic function with the nontrivial parity character tends to zero.
+This proves the product limit.
+
+2.4 Preserving the local conditions exactly
+Retain the same interval cuts, now with (3) imposed. For the residual argument select all width-one
+positions in the intervals. For switches select a fixed number of split silent positions in interval
+
+Research draft · Subject to verification                                                             7
+
+―― Page 8 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+order. Specify the corresponding labels, meaning the width or split-silent tests, and expose the
+outside primes and their marks. Include the latter primes in S ′ ⊃ S and put W ′ = HS ′ (B).
+Recording inertia at the added primes gives dim W ′ ≤ dim WS + |S ′ \ S|. At every selected position
+record the entire individual vector
+
+                                  Λ(q, t) ∈ (W ′ )∨ ,       Λ(q, t)(u) = t u(σq ).
+
+These vectors restrict to the readings in (3). Once they and the outside data are specified, the
+global constraint is decided. No further dependence between selected positions remains. Each
+marked prime is exactly uniform in its interval subject to the specified test and individual vector.
+The interval cuts use only the retained data.
+   If (q 0 , t0 ) and (q 1 , t1 ) have equal vectors in this space, the switch
+
+                                            ψ = y(q 1 , t1 ) − y(q 0 , t0 )
+
+is locally trivial in cohomology throughout S ′ . Indeed (3) with S ′ permits zero local classes there
+and the two opposite singular prescriptions. The solution agrees with this difference by uniqueness
+at S since the two CS coordinates agree. Thus all unselected local classes remain fixed, even at
+primes whose individual local conditions are sensitive to unramified twists. A zero local class can
+still have a nonzero coboundary representative. In the two-copy construction draw two independent
+samples in each selected cell given the data. Tossing independent fair coins to decide which sample
+to use at each position restores the original constrained marginal. These facts are exact on the
+retained mass. Discarded outcomes are charged in the original measure, without renormalizing.
+
+2.5 Conditional estimates for the marked primes
+Lemma 2.2. Expose the selected marked primes successively, allowing the entire baseline to be
+revealed first in the two-copy experiment. Let P be the product without multiplicities of the outside
+and already exposed primes outside S. For fixed D0 allow any history-dependent Galois field M0 /Q
+of degree at most D0 containing KQ(E[p]) with p-group kernel and ramified only in S and over
+P . Let R record δ and the cocycles of a basis of W ′ . Outside histories of total mass o(1) over
+all exposures, the next marked average agrees up to o(T −2 ) with the following group model. Take
+uniform σ ∈ Gal(M0 R/Q) and independent uniform t ∈ F×         p , conditional on eligibility, the label
+and the specified vector.
+    This comparison holds for tests of modulus at most one on (σ|M0 , t) invariant under (σ, t) 7→
+(gσg −1 , δ(g)−1 t), with primes dividing P counted as zero. Every feasible such event has conditional
+probability at least 1/(2(p − 1)D0 ) for large Y .
+
+Proof. We adapt [PC], Section 4. The field R is elementary abelian over Mδ , of relative degree
+                ′
+at most pdim W . Choose cocycle representatives linearly. On ker δ the values are independent of
+those choices and transform by δ(g) under conjugation. In particular the model vector is intrinsic
+on marked conjugacy classes.
+     Let D∗ = pD0 and 0 < ϵ0 < 1/(12D∗ ). For squarefree r outside S, the two marginal supports
+n0 , n1 satisfy                              √
+                                 P(r | n0 n1 ) ≪ 2ω(r) (p − 1)ω(r) /r ≪ r−1/3
+by Cauchy–Schwarz summed over uv = r and (5). The one-copy estimate is at least as strong.
+For a field U of degree at most D∗ let rU be the product of its ramified primes outside S. The
+local different estimate gives | Disc U | ≪S,D∗ rUD∗ , absorbing primes at most D∗ into the constant.
+
+Research draft · Subject to verification                                                              8
+
+―― Page 9 of 26 ――
+
+ARITHMETIC GEOMETRY           /    SELMER GROUPS                                                     20 DECEMBER 2026
+
+
+
+Before each draw exclude histories where rU | P for any ϵ0 -bad field of [LOS] of degree at most D∗
+with | Disc U | ≥ exp((log Y )γ/3 ). By [LOS, Theorem 1.9] there are at most Z ϵ0 +o(1) such fields in
+[Z, 2Z]. Exclusion at any step implies divisibility of the completed marginal product by rU . The
+dyadic cost O(Z ϵ0 −1/(3D∗ )+o(1) ) sums to o(1). This argument bounds the union of failures without
+conditioning an earlier trial on future success.
+    Expand the indicator of the prescribed vector Λ0 in additive characters. With ep (x) =
+exp(2πix/p) each term for a test f is, up to its constant phase, the following function on eligible
+elements satisfying the label, extended by zero elsewhere,
+                                    1 ∑
+                                             f (σ|M0 , t)ep (t u(σ)),        u ∈ W ′.
+                                  p − 1 t̸=0
+
+It is a class function because the change of t compensates the action on B. The omitted phase is
+ep (−Λ0 (u)). Each term uses only the field recording one u and δ together with M0 , of degree at
+most D∗ since M0 contains Mδ . It is unramified outside S and P and has discriminant ≪ Y 2D∗ .
+All its quadratic subfields lie in the fixed KQ(E[p]) because the remaining kernel is a p-group.
+    At either interval endpoint H, each contained bad field satisfies (log(3| Disc U |))2 ≪
+(log Y )2γ/3 = o(log H) on the retained histories. A possible exceptional real zero from the fixed
+quadratic subfields stays a fixed distance from one. Also H exceeds every fixed power of log Y .
+Thus [LOS, Theorem 6.7] applies to each term. Differencing endpoints, dividing by the ordinary
+interval prime count ≍ H/((log Y )2 log H), and omitting the primes of P gives absolute error
+O(exp(−c1 (log Y )γ/2 )) for some c1 > 0. The Fourier expansion has coefficient absolute sum one.
+The same estimate holds for the cell mass by taking f = 1, with omission of P in the denominator
+also negligible.
+    The observed vector and label are feasible on RKQ(E[p]) by the original marked prime, and
+a witnessing element lifts to the compositum with M0 . Thus the joint mass before conditioning
+                                 ′
+is at least 1/((p − 1)D0 pdim W ). Since dim W ′ ≤ T 2 + O(1), division still gives o(T −2 ) error. At
+fixed t, on ker δ the readings determine one element of Gal(R/Mδ ) if feasible. All such elements
+have equally many lifts. The label then cuts out a subset of the uniform pairs of a mark and a
+compatible projection to M0 , of size at most (p − 1)D0 . This gives the asserted lower bound. The
+interval counts also leave more than every fixed power of log Y choices in each retained cell, so
+coincident primes in the two-copy draws cost o(1) in total.
+
+3 Local conditions and a common equivariant presentation
+We use the fibre, free splittings and change of support of [S], Appendix A. Here we need a perfect
+pairing only on residual cohomology. We give the cohomological trace calculation directly, without
+assuming any skew symmetry of the integral differential.
+    Take disjoint pairs of marked primes (qi0 , t0i ), (qi1 , t1i ) outside S, split completely in M and silent
+(w = 0). The baseline κ uses the first member of each pair and is unramified at the second. Write
+                                                                        ∑
+                     ψi = y(qi1 , t1i ) − y(qi0 , t0i ),   κe = κ +         ei ψi ,   ei ∈ {0, 1}.
+                                                                        i
+
+Use crossed cocycle representatives throughout. Require each ψi to be locally trivial in cohomology
+at the finite places of S ∪ P , where P = {q | n : wq > 0} consists of the active primes. These
+places will be called fixed. Let ζ = ζp , π = ζ − ζ −1 , and for a = (p − 1)b > 0 put Λ = (O/π a )[Cpk ],
+a group ring with generators gi for the k pairs. The involution ∗ inverts each gi and conjugates O.
+
+Research draft · Subject to verification                                                                           9
+
+―― Page 10 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                           20 DECEMBER 2026
+
+
+
+On two copies of Tp E ⊗Zp Λ use the action
+                                      ∏ ψ (g)
+                      θ(g) = ζ κ(g)      i
+                                           gi   ,   Lg = diag(θ(g)−1 , θ(g)) Pg ρE (g).
+                                      i
+
+Here Pg swaps the copies if η(g) = −1 and is the identity otherwise, and ρE acts on both. The
+crossed law makes this an action. Setting gi = ζ ei gives Tκe /π a for Tκe = Tp Yκe by induction from
+GK . The first summand over GK carries the inverse twist and an element outside GK interchanges
+the summands.
+    On coefficient vectors use the operators C(x, y) = (y ∗ , x∗ ) and J(x, y) = (x, −y). Then C
+commutes with Lg , CJ = −JC and JLg = η(g)Lg J. The sum [ , ] of the two Weil pairings, linear
+in the first input and conjugate-linear in the second, is skew-Hermitian with values in Λ(1). It
+satisfies [Cx, Cy] = [x, y]∗ . The residual C-eigenspaces are V+ = V = E[p] and V− = V ⊗ η, via
+x 7→ (x, ±x). They are orthogonal, each with twice the Weil form.
+
+3.1 Integral positive complexes and local identifications
+At a fixed v begin with the p-adic completion Pv of Yκ (Qv ) inside H 1 (Qv , Tκ ) by Kummer. The
+quotient embeds in the torsion-free Tate module of H 1 (Qv , Yκ ), so Pv is saturated and contains
+all torsion. Its O-rank is 21v=p by local analytic dimension. The integral swap with conjugation
+on the two Z[ζ]-lattices intertwines the descent actions and defines an automorphism of Yκ , so C
+preserves Pv .
+     Lift an eigenbasis of Pv /πPv by applying (1 ± C)/2 to arbitrary lifts. This gives a free
+equivariant cover over O. Its kernel is free, contained in π times the cover, and has a basis of signs
+by the same lifting procedure. Use the resulting presentation Uv in degrees zero and one, lifting
+generators to cocycles and relations to primitives of the indicated signs by projection. Modulo
+π n the map to local cochains induces an isomorphism on H 0 and an injection on H 1 onto the
+finite Kummer condition. Indeed H 0 (Qv , Tκ ) = 0 by finiteness of local p-power torsion, so the two
+degree-zero groups identify with Pv [π n ] = H 1 (Qv , Tκ )[π n ]. In degree one use saturation and the
+reduction of the Kummer map, since the p- and π-power towers are cofinal. These cochain maps
+are split injections degreewise over the finite rings in use. Modulo the maximal ideal the source
+differential is zero and the assertion follows from the cohomology injections, then by lifting bases.
+     Cups of two positive classes vanish integrally for both [x, y] and [Jx, y], the latter with values
+in O(1) ⊗ η. In a finite local extension splitting the permutation and twists, the coordinates in an
+integral lattice basis are Kummer classes for E. Their cups vanish by local Tate duality at every
+p-power level. For the ordinary pairing restriction is injective by corestriction and torsion-freeness
+of H 2 (Qv , O(1)). For the other first kill η by restriction of degree at most two, injective since p
+is odd, then use the same argument. This proves vanishing also after reduction of the integral
+degree-one generators and extension of scalars.
+     Locally write ψi = dciv in A, so dciv (g) = (η(g) − 1)civ . Use zero when η is locally trivial.
+Put zv = i giciv and Gv = diag(zv , zv−1 ). The local action is Gv Lbase       G−1
+             ∏
+                                                                           g    v . Compose the local
+positive map with Gv after scalar extension. It commutes with C and preserves both pairings. At
+a specialization it comes from an isomorphism of integral twisting lattices, hence preserves the
+required Kummer condition. This change accounts for local coboundaries that are nonzero as
+cocycles.
+
+
+
+
+Research draft · Subject to verification                                                               10
+
+―― Page 11 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+3.2 Residual conditions
+At a good unramified prime outside S the Kummer condition is unramified by good reduction.
+At a ramified q outside S we have q ≡ η(q) (mod p). The two residual fixed spaces for Frobenius
+have the same dimension wq . Indeed in the inert case determinant −1 makes eigenvalues 1 and
+−1 occur together. If wq = 0 the full residual local complex is acyclic by local duality and Euler
+characteristic, and so is the unramified one. A residue filtration gives the same conclusion in finite
+deformations, using the unramified complex only for unramified coefficients.
+   For T = Tκ put Dκ = T [1/p]/T . At a ramified q as above, inertia fixes precisely Dκ [π], since a
+                                                                                      GQ
+generator acts by two inverse primitive roots. Consequently dimFp Dκ q = 2wq . For lifts z of a
+basis of the fixed space on T /π, the residual positive classes are represented by dz/π. Indeed z/π
+represents a local invariant in Dκ , the infinite Kummer image is zero at q ̸= p, and the connecting
+map for multiplication by π gives this cocycle under the identification T /π ≃ Dκ [π]. At an inertia
+element of κ-value one its reduction is a common nonzero multiple of Jz. Thus the positive
+condition is transverse to the unramified one.
+    At each fixed place, the residual positive condition is isotropic and has dimension 21v=p +
+dim H 0 (Qv , V+ ⊕V− ), half the local dimension by duality and Euler characteristic. By orthogonality
+and C-stability it is self-annihilating separately in each sign. When wq = 1 there is just one
+isotropic line other than the unramified line in each split symmetric plane, since p is odd. Thus
+the new condition there is independent of the other ramified primes.
+
+3.3 A cohomological trace and the common model
+Use the fibre of [S], (A.1), on S, the support and all alternatives. Take the positive maps ι above
+at fixed places and zero at silent primes. Real Tate terms are acyclic. The differential on the
+global, positive and shifted local terms is
+                                  ∂(x, a′ , h′ ) = (dx, da′ , res x − ιa′ − dh′ ).
+Over the residue field, H 1 identifies with the subgroup of global H 1 satisfying the local conditions
+by the local H 0 , H 1 comparisons. Fix a basis of signs for this Selmer space, taking signs on T /π,
+and write d± for the dimensions, d = d+ + d− and D = diag(Id+ , −Id− ). The same basis works
+throughout all switches because the local identifications reduce to the identity.
+   We need the following pairing over the residue field and over the characteristic-p rings R
+used below. For a degree-two cycle (f, 0, h) and a degree-one cycle (x, a′ , h′ ), choose a global
+two-cochain b′ with db′ = f ∪ x, using [ , ] and p-cohomological dimension two. Set
+                           ⟨(f, 0, h), (x, a′ , h′ )⟩ =       invv hv ∪ resv x − resv b′ .
+                                                          ∑       (                     )
+                                                                                                          (9)
+                                                          v
+
+The summands are defined on cocycles since dh = res f . The invariant is in units of 1/p, extended
+to R. The choice of b′ disappears by reciprocity. This is the compact against global pairing with
+the trace convention of [S], (A.2). Indeed the compact product is (f ∪ x, h ∪ res x), from which we
+subtract the compact boundary of (b′ , 0). Thus it factors through compact and global cohomology.
+Since the positives end in degree one, H 2 of the fibre is the quotient of compact H 2 by the image
+of positive H 1 . That image pairs to zero by local positive cup vanishing. This proves descent to
+the fibre over R. The formula commutes with reduction and takes simultaneous application of C
+to ∗.
+    Residually, compact duality identifies this quotient with the dual of the global classes whose
+restrictions annihilate positive H 1 . By self-annihilation this is precisely the residual Selmer space.
+
+Research draft · Subject to verification                                                                  11
+
+―― Page 12 of 26 ――
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                         20 DECEMBER 2026
+
+
+
+The resulting perfect pairing fixes degree-two coordinates dual to our chosen degree-one basis.
+Both residual summands have no global invariants, since the image over K contains SL2 (Fp ).
+Indeed it has index at most two in GL2 (Fp ) and contains the elementary unipotents of odd order.
+Hence H 0 and compact H 3 vanish, and only degrees one and two survive in the fibre.
+Lemma 3.1 (Equivariant presentation). There is one differential Φ ∈ Matd (Λ), zero at the residue
+field, with
+             Φ = DΦ∗ D,        ker Φe ≃ Selp∞ (Yκe /Q)[π a ],    Φe = Φ|gi =ζ ei .           (10)
+Here ∗ on matrices acts entrywise. On the left of the kernel identification C acts by x 7→ Dx∗ , and
+on the right by the integral swap with conjugation. As abstract O-modules, coker Φe ≃ Xκe /π a Xκe .
+
+Proof. Use the free splitting argument of [S], Appendix A. The continuous cochain terms are free
+by flatness from finite partitions over an Artinian local ring. Lift residual bases of complements of
+cycles and cohomology representatives, using the differentials of the former lifts for the boundary
+bases. The lifts are bases by nilpotence of the maximal ideal. Choose signs in each residual
+splitting and project the lifts by (1 ± C)/2. Splitting off contractible pairs leaves the indicated
+two terms, and the splitting persists under finite coefficient changes. The residual dual bases have
+the same signs by (9), giving the matrix identity.
+    The specialized fibre has H 1 equal to the global subgroup with the indicated finite local
+conditions by the local comparisons. Multiplication by π −n identifies T /π n with Dκ [π n ] and
+changes the C-action by (−1)n , since π ∗ = −π. The same holds for each κe . The finite Kummer
+condition is the preimage of the infinite one, both defined by mapping to local H 1 of the abelian
+variety. Global invariants of the divisible module vanish by residual vanishing, giving the kernel
+assertion with no sign change at even a. Over O/π a the kernel and cokernel of a square matrix have
+identical elementary divisors. Taking the Pontryagin dual also preserves these lengths, proving the
+last assertion.
+
+    For later comparison set an unused generator to one and reduce π to zero. Its baseline factor
+then disappears too. The corresponding primes may be omitted by the omission and inflation
+maps of [S], (A.5), since both full and unramified representation terms are acyclic there. To check
+(9), inflate the old b′ and note that each added local term factors through the unramified quotient
+of cohomological dimension one. Thus for minimal models aligned on the residual basis and its
+dual each comparison has the form Φ′ U = W Φ with U, W congruent to the identity. For any
+target H killed by the maximal ideal, HU = W H = H, so Φ′ = H if and only if Φ = H. This
+holds along any chain of comparisons in either direction.
+
+4 Variation with a twisted auxiliary coefficient
+For j ≥ 1 reduce π to zero, send selected gi to 1 + ui with u2i = 0, u∗i = −ui , and send all other
+                                                                   ∏
+generators to one. Kill monomials of degree > j and write uU = i∈U ui . The family of targets
+we shall produce is
+                         ∑
+                   Φ=            HU uU ,    HUt = (−1)j+1 HU ,       DHU D = (−1)j HU .              (11)
+                        |U |=j
+
+These symmetries describe the prescribed coefficients only. Suppose an initial set I of positions
+has been prescribed and h is next. Over
+
+                  R = Fp [ui : i ∈ I]/(u2i , (ui : i ∈ I)j ),    R′ = R[ε]/(ε2 ),   ε = uh ,
+
+Research draft · Subject to verification                                                              12
+
+―― Page 13 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                                20 DECEMBER 2026
+
+
+
+the old differential vanishes. The desired new differential over R′ is εH0 , with H0 =
+∑                                                                            ′
+  U ⊆I, |U |=j−1 HU ∪{h} uU . This matrix is killed by the maximal ideal of R .
+
+
+4.1 Primitives and marked Frobenius values
+Use support ΣI consisting of S, P and both primes of each old pair in I. Over R choose degree-one
+fibre cycles (xi , a′i , h′i ) lifting the residual basis with signs si = Dii , where i now indexes basis
+vectors. Their global cocycles are independent in residual cohomology by the local comparisons.
+Put β(x, y) = [Jx, y]. In place of the trivial coefficient in [PC], §3, its values belong to R ⊗Fp B,
+with
+                            β(Lg x, Lg y) = δ(g)β(x, y),     β(Cx, Cy) = −β(x, y)∗ .
+We use a fixed basis of B for coordinates. The cups β(xi ∪xs )(g, l) = β(xi (g), Lg xs (l)) vanish locally
+in cohomology by the second positive cup calculation and acyclicity at old marks. Localization
+in H 2 (GQ,ΣI , B) is injective by Poitou–Tate and (1) for A on ΣI . Extending scalars to R gives
+primitives bis satisfying
+
+              dbis = β(xi ∪ xs ),          bsi (g)∗ = bis (g) + β(xi (g), xs (g)),      b = −Db∗ D.
+
+Write H † = (H ∗ )t . Indeed F ′ (g) = (β(xi (g), xs (g)))is satisfies dF ′ = (db)† − db and (F ′ )† = −F ′ .
+Average b with b† −F ′ , then apply Y 7→ (Y −DY ∗ D)/2. Both the prescribed cup and the correction
+already have the latter symmetry.
+    At an old mark let vi be the unique local primitive of xi . Then zis = bis − β(vi , xs ) is a cocycle,
+z = z and z = −Dz ∗ D, by substitution and local triviality of δ. Kill its inertia at each old mark
+ †
+
+by subtracting from b matrix multiples of global B-valued cocycles with prescribed inertia there
+and zero inertia at the other marks, allowing ramification at S. This uses the inertia surjectivity
+for B and preserves both identities, since each correcting matrix has both symmetries.
+    At a future split silent mark with arithmetic Frobenius σ put
+
+                        vi = (Lσ − 1)−1 xi (σ),          Zis (σ) = bis (σ) − β(vi , xs (σ)).
+
+The inverse exists residually and all old data here are unramified. Thus Z has the same two
+symmetries. Under conjugation by τ , vi becomes Lτ vi − xi (τ ). Substitution in
+
+                              bis (gl) = bis (g) + δ(g)bis (l) − β(xi (g), Lg xs (l))
+
+gives Z(τ στ −1 ) = δ(τ )Z(σ), using δ(σ) = 1. The marking t ∈ A(−1) = B ∨ transforms inversely,
+with ∨ here denoting linear dual. The contraction tZ is intrinsic, and Z itself is a class function
+over M on the indicated Frobenius set.
+
+4.2 The connecting product
+Write ψ = ψh . The new action is (1 − εψ(g)J)Lg . Lift xi , a′i constantly, and at fixed places
+lift h′i by (1 + εchv J)h′i . The connecting cocycle for the sequence of the multiples of ε and the
+quotient by ε has global part −ψ(g)JLg xi (l), zero positive part and fixed local part −chv J res xi .
+At silent marks use the constant lift of vi , giving local part ψ(g)JLg vi . Pair against the old cycle
+indexed by s using (9). The global term is −ψ ∪ dbis = d(ψ ∪ bis ). Indeed its value on (g, l, k) is
+−ψ(g)δ(g)β(xi (l), Ll xs (k)), using A ⊗ B = Fp (1).
+     With b′ = ψ ∪ bis , the fixed local terms in (9) are −chv ∪ dbis − (dchv ) ∪ bis = −d(chv ∪ bis ). At
+silent marks they are −ψ ∪ zis , zero in cohomology at old marks since both factors are unramified.
+
+Research draft · Subject to verification                                                                    13
+
+―― Page 14 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+At a new mark the negative of the cup of its normalized lift with an unramified B-class of value Z
+has invariant tZ by (2). The baseline enters ψ negatively.
+    For the matrix interpretation, transport the old cycles by adjoining unramified primitives and
+inflating. They form a basis of degree-one cohomology over R since the old minimal differential
+vanishes and they reduce to the specified basis. On degree two take coordinates by pairing against
+these cycles as second inputs in (9). This gives an isomorphism to Rd by residual perfectness,
+since degree-two cohomology is free of rank d here. Lift both bases independently to the two free
+terms of the minimal model over R′ . The connecting map in the minimal complex sends a column
+to its differential divided by ε and reduced modulo ε. Naturality for the termwise exact coefficient
+sequence therefore gives                                           )t
+                                     [ε]Φ = t1h Z(σ1 ) − t0h Z(σ0 )
+                                            (
+                                                                                                (12)
+in these bases. The transpose comes from indexing inputs by columns. The comparison after
+Lemma 3.1 transfers the target εH0 to any model with the given residual coordinates.
+
+4.3 Reachability with the readings held fixed
+Record ρE mod p, η, all old ψi , and xi , bis in a field M0 . The crossed multiplication laws give a
+                                                                 2
+Galois quotient over Q of order at most 2| GL2 (Fp )|p|I| |R|4d+d with p-group kernel over K(E[p]),
+unramified outside ΣI . Put U0 = ker(ρE mod p, η, (ψi )i∈I ). Over GK take the first components
+ (1)
+xi . Then
+                                   (1)
+                                {(xi (u))i : u ∈ U0 } = (V ⊗ R)d .
+                                                                                                   |I|
+Indeed residual independence on GK follows by Shapiro. The image of GK /U0 in GL2 (Fp ) × Fp
+contains (−I, 0) by taking the pth power of a lift of −I. This central element kills H 1 with
+coefficients V , so independence persists on U0 by inflation–restriction. The additive image is stable
+under the old first-component action by conjugation. Its reduction fills V d by simplicity and scalar
+endomorphisms over SL2 (Fp ). Inertia at a mark of each old pair supplies multiplication by 1 + ui
+after choosing a generator. Thus the image is an R-submodule, and Nakayama gives the assertion.
+                                   (1)            (1)
+   For u, v ∈ U0 write Xi = xi (u) and Yi = xi (v). The second components are si Xi∗ , si Yi∗ . On
+uvu−1 v −1 the xi vanish and the multiplication law for b gives
+                              H − DH ∗ D,     His = −[Xi , Ys ]1 − [Xs , Yi ]∗1 ,
+using the single-copy Weil form. Taking X, Y supported on individual coordinates spans every
+Hermitian H by sums, by perfectness of the form and invertibility of two on the diagonal. Hence
+products of commutators yield every Hermitian Z ′ with Z ′ = −D(Z ′ )∗ D.
+    To witness feasibility in Lemma 2.2, keep the baseline scalar t = t0h and multiply the baseline
+Frobenius on the left by these commutators. This translates Z by Z ′ without changing the linear
+or xi data. The commutators lie in the commutator group of GM , so all B-valued readings are
+preserved even in a compositum with intersecting fields. The support ΣI lies in the outside or
+already exposed support with S adjoined. The next baseline prime is outside both ΣI and the
+support S ′ of the frozen readings. Thus it witnesses feasibility in the compositum even though
+we discard repetitions in the actual experiment. By (11), H0t is Hermitian and H0t = −D(H0t )∗ D.
+Consequently the group condition prescribing H0 in (12) is attained by taking Z ′ = t−1 H0t . The
+prescribed test on the new marked Frobenius is conjugacy invariant by the transformation rule for
+tZ. This argument imposes no restriction on scalar markings in the sample.
+    Finally, in the enlarged square-free ring truncated above degree j, the specialization killing uh
+and that killing degree j in the old variables have kernels with zero intersection. A monomial in
+
+Research draft · Subject to verification                                                          14
+
+―― Page 15 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                          20 DECEMBER 2026
+
+
+
+both would have degree at least j + 1. The first specialization retains the previous prescription
+and the second gives εH0 . Both targets are annihilated by their respective maximal ideals. Thus
+the two calculations apply to the same enlarged presentation and establish the induction, starting
+with the empty prescription. Keep the baseline local maps and residual basis fixed throughout.
+
+5 Local norms and the joint residual law
+We use the local calculation of §3, independently of the mixed coefficient argument. Return to the
+geometric J, C, W, U of the first section. On the induced Tate lattice the geometric reflection is the
+negative of the coefficient swap with conjugation, by the augmentation formula. Transporting Tκ /π
+to the π-torsion by division by π reverses the sign again. Thus the signs used in the local residual
+calculation agree with the geometric ones on W [π]. Equivalently the map J[π] ,→ (ResF/K E)[p]
+identifies it with the diagonal E[p], respecting the reflection. Write
+                                                        (                                       )±
+           d0± = dimFp C[p]± ,
+                                                         ⨁
+                                           b± = dimFp         E(Kv )/NF ⊗K Kv /Kv E(F ⊗K Kv )        .
+                                                          v
+
+Here v runs over places of K. At a split local extension the product norm is onto. At a good
+unramified place away from p, surjectivity follows from the finite-field norm and p-divisibility
+on formal points. At a good, totally ramified place away from p the norm image is pE(Kv ) by
+reduction. Over a split rational prime q | n the two summands are exchanged. In the inert case
+the reflection acts as the nontrivial residue automorphism on E(Fq2 )/p. Its positive part has
+dimension wq and its negative part has that same dimension by the two-width equality. Thus
+
+              b± = b + c± (α),         c± (α) = sign dimensions of the local terms above S.
+
+In particular c± are bounded and determined by the fixed profile.
+
+Lemma 5.1. For every character, d± ≡ d0± + b± mod 2. With probability tending to one the
+subspace of Selp (E/K) locally everywhere a norm under Kummer is zero, and dim(U [p]H )± = b± .
+
+Proof. Over Kv call the Kummer conditions for E[p] and J[π] Uv′ and Wv′ , using the diagonal
+identification. Both are self-annihilating. Their intersection Dv is the Kummer image of norms by
+[MR, Proposition 5.2]. Indeed for pQ = P the lift of P through the trace given by the diagonal Q
+has boundary in J[π]. Its image in H 1 (Kv , J) vanishes exactly when P is a norm. The preimage
+of the conditions upstairs under restriction is Dv⊥ = Uv′ + Wv′ by local duality, since corestriction
+takes local Kummer classes to norms.
+    Let Z0 , Z1 be the global Selmer spaces with local conditions Dv , Dv⊥ respectively. The second
+is U [p]H by inflation–restriction and E(F )[p] = 0. Poitou–Tate comparison for Dv ⊂ Uv′ gives
+
+                                                        Uv′ /Dv → Z1∨ → C[p]∨ → 0.
+                                                  ⨁
+                            0 → Z0 → C[p] →
+                                                   v
+
+Taking signs is exact, so dim Z1± = b± + dim Z0± . The image of Z1 in v Dv⊥ /Dv is isotropic
+                                                                                     ⨁
+
+by reciprocity and maximal by dimensions, also in each sign. The images of the two Kummer
+conditions are complementary maximal isotropics. In a split symmetric space of dimension 2b′ a
+maximal isotropic Y ′ meets a complementary pair in dimensions summing to b′ modulo two. Indeed
+quotient the orthogonal complement of the two intersections by their sum. The remaining image
+of Y ′ is transverse to both remaining summands, hence the graph of a nonsingular alternating
+
+
+Research draft · Subject to verification                                                                 15
+
+―― Page 16 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                        20 DECEMBER 2026
+
+
+
+form and of even dimension. Apply this with the two intersections of dimensions d0± − dim Z0±
+and d± − dim Z0± to obtain the congruences.
+    Each nonzero base class is detected at a positive-density set of rational primes split completely
+in K(E[p]). Its restriction there is nonzero by inflation–restriction since the central −I kills H 1 of
+the linear group with coefficients V . A central element acts trivially on group cohomology, so if its
+difference from the identity is invertible, cohomology vanishes. Use Chebotarev in a normal closure
+of the recording field, taking a conjugacy class containing a nonzero translation. At least one place
+above each such prime detects the class. If that prime divides n, the intersection there is zero.
+By the two-prime count and fixed-profile transfer of §2 such a prime divides n with probability
+tending to one. Take a union over the finitely many nonzero classes.
+
+   For i = 0, 1 let λi be the probability law on nonnegative integers of parity i with weights
+proportional to
+                                                 pr
+                                      a r = ∏r     j
+                                                         .
+                                             j=1 (p − 1)
+
+Theorem 5.2 (Residual approximation). Keep (α, b) with its actual law and, conditionally on
+it, draw independent r+ , r− from λ(d0± +b± ) mod 2 . The resulting joint law of (α, b, r+ , r− ) is within
+o(1) in total variation of the law using (d+ , d− ).
+
+Proof. Use the k width-one positions of (8). Start with unramified conditions at all of them, the
+final conditions elsewhere, then change one at a time in both signs. All the other conditions are
+fixed by the recorded vectors. For each sign let ri be the height after i changes. Localizing at the
+unselected positive-width primes bounds the initial dimension by
+
+                                  r0 ≤ OE,K,p,S (1) + n1 − k + 2n2 ≤ 2k/5
+
+outside a set of vanishing mass. The kernel is inside the fixed H 1 (GQ,S , V± ), and β2 /β1 ≤ 1/(p2 −1)
+gives the second inequality. At a width-one prime, the relaxed Selmer group has local image equal
+to its own orthogonal complement by Poitou–Tate. This is one of the two isotropic lines. Therefore
+the height rises by one exactly when the old Selmer space localizes to zero and otherwise drops by
+one.
+    Record any bounded numbers of independent old classes in the two signs. Their cocycles
+are unramified at the unrevealed primes since the actions and local conditions there are still
+unramified. On the kernel of (E[p], η) the joint translation image fills the product of copies of V± .
+Indeed restriction is injective on cohomology by the central (−I, +1) argument above. Any proper
+submodule would be killed by a nonzero projection to a simple factor, giving a linear relation
+within one sign because the two simple modules are nonisomorphic and have scalar commutants.
+Commuting these translations with a lift of (−I, +1) multiplies them by −2 and fixes every reading
+since both inputs lie in ker δ. Thus even after fixing the linear element and the readings the
+evaluations in the one-dimensional Frobenius quotients are independent and uniform in the finite
+group model. The tests of zero are invariant. Lemma 2.2 applies because the recording degree is
+bounded and its relative kernel is a p-group.
+    When ri ≥ 2 test two classes in that sign. On surviving histories the increase probability is at
+most p−2 + o(T −2 ) ≤ 1/8. Kill exceptional histories just before their next draw and let Gi record
+survival. Writing Fi for the history, this gives
+
+                                 E(2ri+1 1Gi+1 | Fi ) ≤ 1Gi (11/16)2ri + 4 .
+                                                          (               )
+
+
+
+Research draft · Subject to verification                                                                16
+
+―― Page 17 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                                 20 DECEMBER 2026
+
+
+
+At k − l steps for each fixed l the first term of the iteration is bounded by (11/16)k−l 22k/5 = o(1)
+as k → ∞. Thus both heights are tight there, with the limiting tail bound uniform in fixed l. The
+discarded mass is o(1).
+    Bound these two heights by a fixed R, then use all the classes of bases for the last l steps.
+Heights stay below R+l+1. The joint transition at each such step is within o(1) of two independent
+copies of
+                            P (r, r + 1) = p−r ,    P (r, r − 1) = 1 − p−r .
+This comparison is integrated over the surviving histories, without conditioning on future survival.
+By detailed balance the weights ar are invariant up to normalization. P 2 on either parity is
+irreducible, aperiodic and positive recurrent, hence converges in total variation to λi there. Take
+R large, then l large for mixing uniformly from the bounded states, then let X grow. The final
+parities were fixed at the outset by Lemma 5.1, since (b, α) are recorded. This proves the assertion
+without dividing by any small cell probability.
+
+6 A bound from the first lift alone
+The first lifting obstruction already gives a quantitative bound without a common presentation.
+Write V0 = V+ ⊕ V− and let S be its residual Selmer space.
+                                                                  (          )
+                                                                      0 H
+Proposition 6.1. There is a pairing on S with matrix                  Ht 0
+                                                                                 in a basis of signs, such that
+
+                                      m = rankO Xκ ≤ d − 2 rank H.
+
+In the sampling model, on any bounded range of d, the joint law of (d+ , d− , rank H) differs by o(1)
+in total variation from keeping the split and taking the rank of a uniform d+ × d− matrix over Fp .
+Both laws are restricted to that range without renormalization.
+
+Lifting local classes. Put ϖ = ζp − 1, so O/π 2 = Fp [ε]/(ε2 ) with ε = ϖ mod π 2 and ε∗ = −ε.
+Write T = Tκ and Y = Yκ . Division by ϖn identifies T /ϖn with Y [ϖn ]. Under this identification
+reduction from n = 2 to 1 is multiplication by ϖ and the map i : w 7→ εw from V0 to T /ϖ2 is
+inclusion of torsion. The local Kummer subgroup Ln (v) is the kernel of the map into H 1 (Qv , Y ).
+Reduction maps L2 (v) onto L1 (v) by the quotient map on Y (Qv )/ϖn Y (Qv ). Also i−1∗ L2 (v) = L1 (v)
+since the maps to H 1 (Qv , Y ) agree after inclusion. This allows a kernel for i∗ .
+
+A scalar obstruction. Write Lg for the action on V0 . At level two the action is (1 − εκ(g)J)Lg .
+The residual classes are unramified off S ∪ P by silence and good reduction. For representatives
+x, y on GQ,S∪P choose a B-valued cochain there with
+
+                                                dbxy = [Jx ∪ y].
+
+Indeed the auxiliary cup vanishes locally by the integral Kummer calculation. Poitou–Tate
+identifies the dual of the localization kernel in degree two with the strict H 1 for A, zero by the
+choice of S in (1). Enlarge the support to Σ including all silent ramification. At each v ∈ Σ take a
+local Kummer lift x + εXv , adjusting by a coboundary to get the specified reduction on cocycles.
+Then dXv = κ ∪ Jx. Define
+                                                ∑         (                       )
+                                  Fκ (x, y) =         invv [Xv ∪ y] + κ ∪ bxy .
+                                                v∈Σ
+
+
+Research draft · Subject to verification                                                                          17
+
+―― Page 18 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                         20 DECEMBER 2026
+
+
+
+The two differentials cancel in Fp (1) since J : V0 → V0 ⊗ A is equivariant and A ⊗ B = Fp (1).
+Extra unramified places contribute zero by unramified lifts and cohomological dimension one.
+    Changing bxy adds a global cocycle to the primitive, with zero total contribution by reciprocity.
+Two choices of Xv differ by a residual Kummer cocycle by the preimage identity, so isotropy
+applies. For x 7→ x + du change Xv by −κ ∪ Ju and bxy by [Ju ∪ y]. These changes cancel. For
+y 7→ y + dw change bxy by −[Jx ∪ w]. The summand changes by −d[Xv ∪ w]. Thus Fκ is well
+defined and bilinear by additivity of the choices.
+
+Necessity. If x lifts globally with the Kummer conditions, one may use the global lift everywhere,
+so reciprocity gives Fκ (x, −) = 0. The global finite Selmer groups are the ϖn -torsion of the divisible-
+coefficient Selmer group since Y [p∞ ]GQ = 0 and the local conditions are preimages. Reduction
+between them is multiplication by ϖ. Its image contains the ϖ-torsion of the maximal divisible
+subgroup, of dimension m. Thus m ≤ dim rad Fκ , where the radical here is the left kernel. No
+criterion for sufficiency of the obstruction is needed.
+
+Symmetry. Choose byx = bxy + h where h(g) = [Jx(g), y(g)]. Expanding dh gives [Jy ∪ x] −
+[Jx ∪ y]. For lifts x + εX, y + εZ at one place put q(g) = [x(g), Z(g)]. The coefficient of ε in their
+skew-Hermitian cup is
+                                   [X ∪ y] − [Z ∪ x] − κ ∪ h + dq.
+Indeed the second argument contributes −[x ∪ Z] and κ(g)[x(g), JLg y(l)] at (g, l), giving the
+formula by dZ = κ ∪ Jy. The cup vanishes in cohomology by reduction of the integral Kummer
+cup, as both classes come from the completed local points. The scalar action on Fp [ε](1)/(ε2 )
+respects each coefficient separately. Thus Fκ is symmetric. For equal signs take bxy = 0 and
+project the lift onto the sign of x by C. Then X has opposite sign, so the entry vanishes. This
+proves the matrix shape. The two off-diagonal blocks have disjoint images of equal dimension,
+giving the asserted bound.
+
+Marked switches. Fix the residual basis and primitives off all silent positions. For a switch
+κ 7→ κ + ψ with ψ = dc at S ∪ P , the local isomorphism 1 + εcJ changes Xv by cJx. The difference
+is d(cbxy ) there. At silent primes use x = du and the coboundary lift Xv (g) = −κ(g)JLg u. The
+difference is ψ ∪ z for z = bxy − [Ju ∪ y], an unramified cocycle. Only the two changed marks
+contribute. By (2) their increment is
+
+                             Fκ+ψ (x, y) − Fκ (x, y) = t0 zq0 (σq0 ) − t1 zq1 (σq1 ).
+
+These increments add exactly for simultaneous switches.
+    The commutator calculation of §4 at j = 1 permits every rectangular increment with the
+readings fixed. Its field only records the residual action, cocycles and primitives, hence has bounded
+degree independently of the number r of switches. Draw the baseline and then r alternatives at
+distinct silent positions split in M . By Lemma 2.2, each prescribed increment has conditional
+probability at least c > 0 for bounded d on surviving histories. For any nontrivial additive character
+λ, averaging the fair bit at increment U gives a factor of modulus |1 + λ(U )|/2, at most cos(π/p)
+for some prescribed U . Taking the product over bits and iterating the conditional bound gives
+an absolute character average on the mass of each split at most (1 − c(1 − cos(π/p)))r + o(1),
+including discarded mass. Fourier inversion, first letting the order bound grow and then r, proves
+the claim since the switched sample has the original marginal and rank is independent of basis.
+
+
+Research draft · Subject to verification                                                             18
+
+―― Page 19 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                                   20 DECEMBER 2026
+
+
+
+6.1 Numerical consequence with only one lift
+Fix any local profile α. By Lemma 5.1 and the parity theorems it fixes h = m mod 2. Proposition 2.1
+shows that the two splits of the parities consistent with h are equally likely in the limit. A sufficient
+condition for m = h in Proposition 6.1 is |d+ − d− | = h and full rectangular rank. By Theorem 5.2,
+writing λ(r) = λr mod 2 ({r}), we obtain
+                                                                    min(r,s)−1
+                                           1    ∑                      ∏
+                                                                                     1 − pj−max(r,s) .
+                                                                                 (                  )
+                 lim inf P(m = h | α) ≥                  λ(r)λ(s)
+                 X→∞                       2     r,s≥0                 j=0
+                                               |r−s|=h
+
+Indeed the product counts ordered independent vectors. Take the dimension cutoff to infinity by
+tightness. This yields the following lower bounds rounded down. Each applies if the corresponding
+parity occurs, with no uniformity in the fixed field K.
+
+                   p    Even m, probability of m = 0         Odd m, probability of m = 1
+                   3                            54.91%                                       93.15%
+                   5                            72.44%                                       98.50%
+                   7                            80.00%                                       99.44%
+                  11                            87.02%                                       99.85%
+
+The script in the source bundle sums through index 26. The remaining weight in either parity is
+bounded by twice the last weight since the successive ratios are p/(pr+1 − 1). The even conclusion
+gives point stability apart from finitely many fields by the argument at the end of the next section.
+
+7 From partial randomness to minimal growth
+We give the higher argument separately. Its only arithmetic input beyond the residual and sampling
+results is the common differential and the socle prescription (11) of §§3–4. In particular it requires
+neither an integral skew projection of the differential nor a statement that it has Haar distribution
+on HD .
+
+7.1 Random translations at one digit
+Fix a dimension cutoff d ≤ R0 and precision a a multiple of p − 1. Write Mj = π Matd (O/π j+1 )
+for 1 ≤ j < a. The projection of a matrix to this additive group records its digits through j.
+We claim that we can choose a sampling experiment and a model in it such that, for every j
+simultaneously, the law of the projection of Φe to Mj is arbitrarily close to its convolution with
+the uniform law on π j Vj . Use the subprobabilities on each fixed split (d+ , d− ), including their
+masses, and sum errors over the bounded splits. Precision and cutoff are fixed first, then the
+requested accuracy, then X large. Only the elementary divisors of the random matrix must agree
+with the arithmetic law. Its basis may depend on the experiment.
+    To prove this, consider an additive character λ of Mj nontrivial on π j Vj . Choose H∗ ∈ Vj on
+which λ((ζ − 1)j H∗ ) ̸= 1. This is possible since (ζ − 1)/π is a unit. Arrange j rows of l marked
+pairs and prescribe (11) on them with coefficient H∗ on every complete column and zero on every
+other j-set. Allocate r trials for each of the jl positions. Select this many split silent positions
+using the two-copy experiment of §2. Draw the whole baseline, then alternatives successively. The
+residual space, its basis, and the fixed local data are already determined before the alternative
+draws.
+
+Research draft · Subject to verification                                                                       19
+
+―― Page 20 of 26 ――
+
+ARITHMETIC GEOMETRY          /       SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+    At each trial the field in §4 depends on the previous successful positions, with degree bound D0
+depending on p, K, E, j, l, R0 but independent of r. A failed trial is omitted in computing the next
+target. Old silent primes outside the selected array can be forgotten in the calculation after killing
+π. Their contribution to the fixed local maps is already frozen. By feasibility and Lemma 2.2, the
+probability of failing anywhere is bounded by
+                                                                 )r
+                                                         1
+                                            (
+                                           jl 1 −                     + o(1).
+                                                    2(p − 1)D0
+Here exceptional histories are discarded just before the affected draw. The estimate follows by
+conditional iteration. Use separate batches for the finitely many characters, digits and splits,
+taking a union bound on the failures. On an unsuccessful search still choose a presentation and
+toss the bits, charging that event to the error. Even in that case the elementary divisors have the
+arithmetic marginal after averaging over all experiments. Coincidences and discarded histories cost
+o(1). Choose one differential for all pairs before drawing the bits. The socle comparisons imply
+the required prescriptions in this one differential, independently of which other batches succeeded.
+    For the chosen character fix every outside bit. In each row take two independent copies of
+the fair bits and let ∆Φ be the alternating sum over the 2j ways to choose one copy per row.
+Expanding the differential in the group basis gives
+
+                                                    ∑ j
+                                                    l ∏
+                                              j
+                            ∆Φ ≡ (ζ − 1) H∗               (e0ih − e1ih )   (mod π j+1 ).
+                                                    h=1 i=1
+
+Indeed each row supplies a factor ζ − 1 whose remaining leading coefficient is the dot product of
+that row’s group exponents with the bit differences. All outside factors reduce to one. Products of
+exponents from distinct rows are the square-free coefficients in (11). Applying Cauchy–Schwarz
+successively to the row averages gives
+                                 j                                                         )l
+                    |Ee λ(Φe )|2 ≤ |Ee0 ,e1 λ(∆Φ)| = 1 − 2−j (1 − ℜλ((ζ − 1)j H∗ )) .
+                                                          (
+
+
+The column product is zero with probability 1 − 2−j and takes each sign otherwise with equal
+probabilities. The base on the right is strictly below one. First take l large, then r, then X.
+Characters trivial on the translation subgroup are unchanged by convolution, and all the others
+have arbitrarily small averages. Finite Fourier inversion proves the claim, including when a split
+has small mass. The residual dimensions do not depend on the bits. No test of future bits has
+entered the choice of model.
+
+7.2 A two-digit rank lemma
+For a matrix A known modulo π j let rj be its number of elementary divisors of valuation < j,
+counting a zero divisor as valuation infinity. Thus r1 = 0 in our application. Write DA in place of
+A throughout the lemma, absorbing D into the translation spaces Wj = DVj .
+Lemma 7.1. Suppose for each digit through a−1 a matrix law is invariant on prefixes modulo π j+1
+under translation by π j Wj . Assume Wj + Wj+1 contains all alternating matrices. Conditional on
+a prefix modulo π j with rj ≤ d − 2 and j + 2 ≤ a, the chance of rj+2 = rj is at most 1/p.
+
+Proof. Use invertible row and column operations determined by the prefix to put it in Smith form,
+with a zero square block of size u = d − rj ≥ 2 in the lower right. For any lift, the next digit in
+that block determines the new pivots at level j. In fact the off-diagonal blocks are divisible by π j ,
+
+Research draft · Subject to verification                                                                     20
+
+―― Page 21 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+and eliminating the old pivots changes the bottom block by terms divisible by π 2j−(j−1) . The top
+left block still has the original pivot valuations, by factoring out the diagonal on the left.
+    On the residue field the allowed increments of this block are restrictions of the translation
+matrices to the left and right null directions selected by the last u rows and columns of the changes
+of basis. Both subspaces have dimension u. Choose a nonzero vector on the left and an independent
+vector on the right. Some alternating bilinear form is nonzero on the pair. Hence at least one
+of the two successive translation spaces has a nonzero restriction. When this happens at digit j,
+invariance conditional on the prefix bounds the probability of a zero block by 1/p. Otherwise, if
+there was no new pivot, the same left and right subspaces apply at digit j + 1. Indeed clearing the
+off-diagonal blocks uses multipliers divisible by π, so the last rows and columns are unchanged
+residually. The next digit now gives the bound, even after conditioning on the more precise prefix.
+This proves the lemma.
+
+   The argument includes nonsymmetric matrices. Only invariance of each prefix is used. In
+particular there is no assumption of independence of the unknown matrix coordinates. Iterating
+the lemma across N = ⌊(a − 1)/2⌋ disjoint pairs of digits, for d ≥ 2 one has
+                                                   min(d−2,N ) (   )
+                                                      ∑        N −(N −i)
+                                 P(ra ≤ d − 2) ≤                 p       .
+                                                      i=0
+                                                               i
+
+Indeed at most d − 2 pairs on such a history have any new pivot. For any specified subset of those
+pairs, each remaining pair costs at most 1/p while the height stays below the target.
+    For the passage from approximate to exact invariance fix a, R0 and take a subsequence realizing
+the upper limit of the arithmetic failure probability on d ≤ R0 . Along a further subsequence take
+experiments of accuracy tending to zero, possible by the preceding construction. The bounded-split
+matrix subprobabilities have a limit after extraction since their spaces are finite. Each limit is
+invariant on every prefix as in the lemma. The failure event uses only elementary divisors, so this
+gives the same upper bound for the arithmetic upper limit, taking the maximum over bounded
+splits. For d < 2 failure is impossible. Let a grow and use tightness of d.
+
+7.3 Corank and the finite contribution
+In the actual module Xκ , every free summand and every finite summand of length at least a yields
+one length-a summand in (10). The preceding argument shows that the probability of at least two
+such summands tends to zero in the iterated limit X → ∞ then a → ∞. In particular m ≤ 1 with
+probability tending to one. This and parity prove the corank statement.
+     There is a further point about finite tails. At odd d there is at least one free factor by parity,
+so any long finite factor would give two survivors. At even d with m = 0, a single long factor must
+occur with a partner. To see this, apply the alternating pairing for the dihedral twist in [MR,
+Appendix A], or the following direct argument. The anti-equivariant isomorphism u : J t → J in
+§8 is skew under duality since juj t = σ −1 − σ under the principal polarization of the restriction of
+scalars. It intertwines the dual of σ with σ −1 . Thus the perfect pairing B ′ (x, y) = CT(x, u−1 y) on
+Wred is symmetric, has π skew adjoint and changes sign under simultaneous reflection. Consequently
+B ′ (x, τ y) is alternating and perfect, with π self-adjoint. If x generates a summand of maximal
+length l, its cyclic span is isotropic since O = Zp [π] acts self-adjointly and two is invertible. A
+single longest summand would make π l−1 x orthogonal also to every shorter summand, impossible.
+This proves the claim. Thus logp #Wred is tight, since d is tight and the maximal finite length is
+tight.
+
+Research draft · Subject to verification                                                           21
+
+―― Page 22 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+   Finally rank stability over degree p implies point stability with only finitely many exceptions
+across all such fields. If P ∈ E(L) then some multiple lies in E(Q), so pP − TrL/Q P is torsion.
+Torsion of degree at most p lies in a fixed finite set by Northcott. Modulo rational points one can
+reduce the trace modulo pE(Q), leaving only finitely many possibilities for pP and hence for P . A
+nonrational one determines its field since the degree is prime.
+
+8 Integral reconstruction and the two reflection signs
+The cyclic reconstruction in [S] has two extra features here. The cyclotomic Selmer group may have
+positive corank, and a lift through the cyclotomic projection changes its reflection sign. Keeping
+both features gives a formula over the degree-p field itself.
+   We use local notation for the varieties and Selmer groups in this section. Write H = ⟨σ⟩ =
+Gal(F/K), let τ be the reflection fixing L, and put
+
+         Y = ker(Tr : ResL/Q E → E),             R = ResF/K E,       J = YK = ker(N : R → E).
+
+Use the natural descent from L for the reflection on R and J. Write i : E → R for the diagonal
+and j : J → R for inclusion. Put
+
+                   U = Selp∞ (E/F ),         C = Selp∞ (E/K),        W = Selp∞ (J/K).
+
+Shapiro identifies U with the Selmer group of R/K. The action of σ on J gives the cyclotomic
+action on W , with O = Zp [ζp ], π = ζp − ζp−1 . The reflection on W is semilinear for conjugation ∗
+on O. In particular π ∗ = −π. For any module here the superscripts ± denote the eigenspaces of
+the geometric reflection. Write
+
+               d0± = dimFp C[p]± ,         d± = dimFp W [π]± ,      t± = dimFp (Wdiv [π])± .
+
+For any abelian variety A/M put B(A/M ) = Sha(A/M )[p∞ ]red , h(A/M ) = logp #B(A/M ), and
+sp (A/M ) = corankZp Selp∞ (A/M ). Here red means quotient by the maximal divisible subgroup.
+The Kummer sequence identifies the reduced Selmer group with B, since its Mordell–Weil kernel
+is divisible and hence splits as an abstract group. No finiteness assumption on Sha is needed.
+    Work on the detection event where the strict base space of locally norm classes is zero and
+dimFp (U [p]H )± = b± . The latter numbers are the sign dimensions in the direct sum of local norm
+quotients. Only this event is needed for the integral identities. For a finite abelian p-group D
+with involution, D↑ increases the length of each cyclic summand in each eigenspace by one. Let
+(O/π a , ϵ∗) mean the cyclic module with reflection x 7→ ϵx∗ and σx = ζp x.
+Theorem 8.1. Write Wred = i (O/π ai , ϵi ∗) with ai ≥ 1. On the detection event, E(F ) =
+                                       ⨁
+
+iE(K)⊕jJ(K) and E(L) = E(Q)⊕Y (Q) under the corresponding maps. Put m± = b± −d0± −d± .
+Then equivariantly
+
+                    B(E/F ) ≃ (Cred )↑ ⊕
+                                            ⨁
+                                                 (O/π ai +1 , −ϵi ∗) ⊕ Fm        m−
+                                                                        p (+) ⊕ Fp (−).
+                                                                          +
+                                                                                                  (13)
+                                             i
+
+Outside the cyclotomic terms H acts trivially. For U adjoin Cdiv ⊕ Wdiv with their original actions.
+For the unreduced p-primary Sha adjoin instead the divisible subgroups of Sha(E/K)[p∞ ] and
+Sha(J/K)[p∞ ].
+
+Proof. The maps and their kernels. The connected trace kernel J has augmentation lattice in
+Z[H]. Define ∆ : R → J by j∆ = σ − σ −1 . The kernel is iE since σ 2 generates H and the
+
+Research draft · Subject to verification                                                           22
+
+―― Page 23 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+geometric action cyclically permutes the p coordinates. Thus ∆ is onto, ∆j = π, and jJ[π] = iE[p].
+In particular τ ∆ = −∆τ , with the two reflections on target and source understood. Under the
+standard principal polarizations of R and E, N t = i. The dual of ∆ is a closed immersion with
+image the annihilator of iE, namely jJ. It factors as ∆t = ju for an isomorphism u : J t → J over
+K reversing the descent sign. The polarizations are preserved by descent, so this last assertion
+follows by dualizing the sign identity for ∆.
+    We have E(F )[p] = 0 since every nonzero vector of E[p] has orbit of size p2 − 1 > 2p under
+the full image. In particular R(K)[p] = J(K)[p] = 0. For P ∈ R(K) the Kummer class of N P
+belongs to the strict space, hence N P = pQ for some Q ∈ E(K). Subtract iQ to obtain a point of
+J(K). The intersection is zero since E(K)[p] = 0. Taking fixed points gives the claimed integral
+decomposition over L.
+    Injectivity. On Selmer groups consider
+
+                       Φ = (N, ∆) : U −→ C ⊕ W,             g = i + j : C ⊕ W −→ U.
+
+The map i is injective by inflation–restriction. The map j is injective by the sequence of p-divisible
+groups for 0 → J → R → E → 0 since E(K)[p∞ ] = 0. If i(c) = j(w), applying N and ∆ gives
+pc = πw = 0. Both classes then come from H 1 (K, E[p]) via iE[p] = jJ[π]. They agree there
+because
+                         H 1 (K, E[p]) −→ H 1 (K, R[p]) −→ H 1 (K, R[p∞ ])
+is injective. For the first arrow use R[p]/iE[p] ≃ J[p] via ∆ and J(K)[p] = 0. For the second
+use R(K)[p∞ ] = 0. The finite-level Kummer conditions pull back from the infinite ones. Thus
+the class lies in the intersection of the base and cyclotomic conditions, which is the strict norm
+condition by [MR, Proposition 5.2]. It vanishes, proving injectivity of g.
+    Surjectivity without a rank restriction. Write NH = h∈H h. Then iN = NH and p − NH ∈
+                                                             ∑
+
+(σ − σ −1 )Zp [H], since 1 + σ is a unit there. It follows that pU ⊂ g(C ⊕ W ) and hence
+
+                                           Udiv = g(Cdiv ⊕ Wdiv ).
+
+Indeed Udiv ⊂ pU and its inverse under the injection g is divisible. In particular gred is injective.
+The isogeny Φ has dual g after the identification by u. Perfect reduced Cassels–Tate pairings and
+adjointness for dual isogenies therefore give surjectivity of Φred , by [Mil, I, Remark 6.10(a) and
+Theorem 6.26(a)]. On divisible parts Φg acts by (p, π), again onto. Thus
+                                                        Φ
+                                   0 −→ U [p]H −→ U −−→ C ⊕ W −→ 0
+
+is exact. For the kernel, ∆x = 0 is equivalent to x ∈ U H by injectivity of j and the generator
+property of σ 2 . On these invariants iN x = px. The sequence respects the reflection when the
+action on the target W is negated.
+    The individual lifts. Choose complements to the divisible parts in C, W over Zp , O respectively.
+Divisible modules over these discrete valuation rings are injective, and averaging the projections
+with their conjugates under τ makes them equivariant. For W the average is still O-linear by
+semilinearity. To see the asserted signed cyclic decomposition of M = Wred , choose an eigenbasis
+of M/πM adapted to the filtration by images of M [π a ]. Lift each new vector at step a inside
+M [π a ], projecting to its sign by (1 ± τ )/2. The lifts generate by Nakayama and the lengths sum
+to the length of M , by the elementary divisor theorem.
+    Lift a generator c of a finite base summand through Φ to x mapping to (c, 0) with its original
+sign. Then x ∈ U H and px = i(c). Lift a generator w of the ith finite cyclotomic summand to z
+
+Research draft · Subject to verification                                                           23
+
+―― Page 24 of 26 ――
+
+ARITHMETIC GEOMETRY          /     SELMER GROUPS                                               20 DECEMBER 2026
+
+
+
+mapping to (0, w) with sign −ϵi . These choices are possible by the sign projections. Since NH z = 0
+the span of z is a module over Zp [H]/(NH ) = O and πz = j(w). Its length is ai + 1.
+    Together with Udiv the lifted spans sum directly. Indeed applying Φ to a relation reduces every
+term to the kernel on its own summand. Those kernels are independent inside iC[p] ⊕ jW [π]
+by injectivity of g. Their sum equals this entire subspace of U [p]H , including the kernels on the
+divisible parts. The lifted spans and Udiv map onto the target. A signed complement in U [p]H
+therefore completes the direct sum, with multiplicities m± . The point decomposition identifies the
+Mordell–Weil tensor subgroup inside Udiv factor by factor. Taking its quotient proves the assertion
+for Sha as well.
+
+8.1 The field fixed by a reflection
+For [F : L] = 2 restriction identifies the Selmer group over L with U + by restriction and
+corestriction, since p is odd. The same holds on reduced groups, as the sign projectors split off
+                                                                             m
+direct summands. Hence in (13) retain just the positive base factors and Fp + , replacing each
+cyclotomic term by
+                                                                     {
+                      +     2 ri           +          2                  ⌈(ai + 1)/2⌉   ϵi = −1,
+                    O /(π ) ,          O = Zp [π ],           ri =
+                                                                         ⌊(ai + 1)/2⌋   ϵi = +1.
+
+Indeed O = O+ ⊕ πO+ and these are the even and odd powers respectively. In particular for p = 3
+the terms are cyclic of order 3ri .
+
+Corollary 8.2. On the detection event one has
+
+                           h(E/L) = h(E/Q) + b+ − sp (E/Q) − t+ + h(Y /Q),
+                                                                                                             (14)
+                                               h(Y /Q) = 12 logp #Wred .
+
+For every field, sp (E/L) − sp (E/Q) is (p − 1)/2 times the O-corank of W .
+
+Proof. On positives Φ maps onto C + ⊕ W − with kernel of dimension b+ . The kernel on divisible
+parts has dimension sp (E/Q) + t+ by the formula for Φg. Quotienting by divisible parts subtracts
+exactly this dimension. Descent identifies W + with Selp∞ (Y /Q) and, by u, W − with Selp∞ (Y t /Q).
+Their reduced orders coincide by Cassels–Tate duality. This proves (14). The corank assertion
+follows directly from the isogeny Φ on rationalized Selmer duals. The two signs of W have equal
+corank since multiplication by π exchanges them up to finite kernels and cokernels.
+
+8.2 Which Gaussian limits need higher precision
+Let T = log log X and use the coefficients µ, ν of the good-prime sum b outside S. On the detection
+event, b+ = b + OE,K,p,S (1). Consequently (14) transfers the central limit theorem for b directly
+to h(E/L) − h(Y /Q) + t+ . This step uses no higher Selmer law.
+                                                                          √
+    Suppose now d = d+ + d− is tight. For any positive integers aX = o( T ) the same limit holds
+jointly for
+
+h(E/L) − h(Y /Q),            logp #B(E/L)[paX ],          logp # Sha(E/L)[paX ],        logp # Selp∞ (E/L)[paX ].
+                                      √
+In each case subtract µT and divide by νT . Indeed t+ ≤ d and m+ = b + O(1 + d). Beyond the
+m+ copies of Fp , every displayed group has p-rank O(1 + d) by (13) and [Qp (ζp ) : Qp ] = p − 1.
+
+Research draft · Subject to verification                                                                       24
+
+―― Page 25 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                     20 DECEMBER 2026
+
+
+                                                                    √
+Thus each truncated logarithm differs from b by O(aX (1 + d)) = oP ( T ), so all limits use the
+same standard normal variable.
+   Finally if logp #Wred is tight as well, then
+                                           h(E/L) − µT
+                                              √        =⇒ N (0, 1)
+                                                νT
+jointly with the preceding statistics by (14). This last inference needs control of finite lengths. A
+bound on the number of generators alone would leave those lengths unrestricted.
+
+9 A cubic example and verification priorities
+Let p = 3 and E = X1 (11), given by y 2 + y = x3 − x2 . Its discriminant is −11. The nodal tangent
+cone at 11 splits and the discriminant valuation is one, so Tate uniformization gives a nonidentity
+transvection on E[3]. At 2 direct counting gives five points, hence Frobenius polynomial x2 + 2x + 2,
+irreducible modulo three. Conjugating the transvection gives another with distinct fixed line.
+Together they generate SL2 (F3 ) by elementary matrices, and the cyclotomic determinant is onto.
+                                                                           √
+    Take any fixed real quadratic K in which 11 splits, for instance Q( 5) since 42 ≡ 5 mod 11.
+Every cubic L in this family is totally real because complex conjugation would have to belong to C3 .
+The decomposition group at 11 also lies in C3 , giving one or three places upstairs. The semistable
+root-number formula [DD, p. 5] has a minus sign at each infinite and each split multiplicative
+place. Thus the relative sign is positive for every such L. The descent in [D, Example 4] gives five
+points and zero 3-torsion in Sha over Q(µ3 ). Restriction followed by corestriction is multiplication
+by two, so s(Q) = 0. The five rational points are ∞, (0, 0), (0, −1), (1, 0), (1, −1). All are cusps,
+also by Mazur’s rational torsion theorem. Hence the first obstruction by itself gives a proposed
+lower density of at least 54.91% for fields supporting no elliptic curve with an L-rational point of
+order eleven. The higher argument raises this to density one. Indeed any such point on any curve
+would give a noncuspidal point of X1 (11)(L).
+    At the same time, if T = log log X, the proposed order law is
+                                      h(E/L) − (11/24)T
+                                           √            =⇒ N (0, 1).
+                                             T /2
+On the density-one event s(L) = 0, the actual 3-primary Tate–Shafarevich group is finite by the
+Kummer sequence and cofiniteness. Thus for any fixed bound the proposal gives a density-one
+family with no new points and with actual 3-primary order above the bound. It gives no explicit
+discriminant threshold.
+                   √
+    With K = Q( −3) the pure cubic family of [PC] has twice these centering and variance
+coefficients. At 11 the unramified splitting type is (1, 2), giving relative sign +1 after the infinite
+places are included. Ramification there instead gives sign −1. The limiting weights 11/13 and
+2/13 follow from (7).
+
+9.1 Checks for a specialist
+   1. Check (9) on the nonreduced square-free coefficient rings and the residual comparison under
+      omission of silent positions. The auxiliary value in (12) is generally twisted even though the
+      marked product is intrinsic.
+   2. Recompute the mixed coefficient with two old variables. The induction uses an equality in a
+      socle, where residual identifications suffice.
+
+Research draft · Subject to verification                                                            25
+
+―― Page 26 of 26 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                           20 DECEMBER 2026
+
+
+
+      3. Check the conjugation action on each marked Fourier term and the cost of discarded histories
+         in Lemma 2.2. Check the residual pair of transitions separately.
+      4. For a shorter test, verify §6 with the classical Kummer maps. The first obstruction has a
+         sign convention opposite to that of the differential, irrelevant to the rank bound.
+      5. Check the signs on the trace kernel, on its torsion, and on the lifts through ∆ in Theorem 8.1.
+         These distinctions affect the order formula.
+
+The accompanying finite checks enumerate small linear groups, test the two-digit direction argument
+in low dimensions and reproduce the numerical table. They do not compute Selmer groups of
+fields or certify the comparison with Galois cochains.
+
+References and internal dependencies
+[S]        Rank stability and Selmer groups in abelian extensions of the rationals, revised research draft (20
+           December 2026). See the finite-coefficient appendix, local norm correction and integral assembly
+           sections.
+[PC]       Minimal Selmer growth in pure cubic fields, research draft (20 December 2026), especially §§2–6.
+           Both internal drafts are included in the source archive.
+[KP]       D. Keliher and S. W. Park, Rank growth of elliptic curves over S3 extensions with fixed quadratic
+           resolvents.
+[MR]       B. Mazur and K. Rubin, Finding large Selmer rank via an arithmetic theory of local constants,
+           §§1, 5–6 and Appendix A.
+[DD]       T. and V. Dokchitser, Root numbers and parity of ranks of elliptic curves, Theorem 1.11 and
+           pp. 5–6.
+[dLR]      T. de La Rochefoucauld, Invariance of the parity conjecture for p-Selmer groups of elliptic curves
+           in a D2pn -extension.
+[D]        T. Dokchitser, Ranks of elliptic curves in cubic extensions.
+[LOS]      R. J. Lemke Oliver and A. Smith, Faithful Artin induction and the Chebotarev density theorem,
+           Theorems 1.9 and 6.7.
+[Mil]      J. S. Milne, Arithmetic Duality Theorems, Chapter I. See also J. Nekovář, Selmer complexes,
+           Astérisque 310, for compact duality and change of support.
+
+
+
+
+Research draft · Subject to verification                                                                   26

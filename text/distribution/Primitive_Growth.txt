@@ -1,0 +1,475 @@
+Primitive_Growth.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 10 ――
+
+
+RESEARCH DRAFT              /     ELLIPTIC CURVES                                   20 DECEMBER 2026
+
+
+Two new points in primitive ﬁelds of every degree
+A genus-four construction and the eﬀect of counting multiplicities
+
+    Fix any elliptic curve E/Q. For d ≥ 3 write NE,d (X) for the number of isomorphism classes
+of degree-d ﬁelds F/Q satisfying
+
+     DF = | Disc F | ≤ X,         Gal(F nor /Q) = Sd ,        gE (F ) = rank E(F ) − rank E(Q) ≥ 2.
+
+The group is in its natural action. No intermediate subﬁeld can supply either of the new indepen-
+dent points.
+
+Theorem A. For every d ≥ 3,
+
+                                    NE,d (X) ≫E,d X 1/(d+3) /(log X)2 .
+
+No parity, ﬁniteness, or uniformity conjecture is required. This extends the odd-degree construc-
+tion in Forced_Tail.pdf to even degree.
+
+Theorem B. Suppose that for each ﬁxed smooth geometrically integral projective curve C/Q of
+genus two through four, #C(F ) is bounded as F runs over ﬁelds of degree d. Then
+
+                                                    max(2, d − 3)
+                NE,d (X) ≫E,d X βd ,         βd =                    except that β6 = 2/9.
+                                                      2d + 6
+
+Without this uniformity hypothesis, either NE,d (X) ≫E,d,ϵ X βd −ϵ for every ϵ > 0 or inﬁnitely
+many such ﬁelds have rank E(F ) ≫E,d log DF .
+
+Theorem C. Unconditionally, for d ≥ 8 put r = b(d − 3)/2c except that r = 2 for d = 9. Then
+
+            NE,d (X) ≫E,d X r/(2d+6) /(log X)κ ,           κ = 1 except that κ = 2 for d = 10.
+
+Thus the exponent approaches 1/4 without uniformity.
+
+
+
+
+Proposed arguments for specialist review. Theorem C uses a system of sections with prescribed derivatives and a
+prime norm. All counts are compatible with density zero.
+
+
+―― Page 2 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+1 Curves with two independent maps
+Put E : y 2 = f (x) = x3 + Ax + B. For even degree choose a rational number c 6= 0 such that
+f (x) and f (x − c) have disjoint root sets. Only ﬁnitely many values are excluded. Let C be the
+smooth projective curve with function ﬁeld
+
+                                 Q(x, y, z),   y 2 = f (x),   z 2 = f (x − c).
+
+The distinct ﬁnite branch loci imply independence of the radicals even over Q(x). The degree-four
+map x has seven branch values, with two points of index two at each, so g(C) = 4. The two maps
+ϕ1 = (x, y) and ϕ2 = (x − c, z) to E are independent modulo constants. In any integral relation
+one may negate just y and subtract, forcing the ﬁrst coeﬃcient to vanish. Negating z deals with
+the second.
+    Above inﬁnity are two rational points P, Q, distinguished by z/y reducing to −1, +1 respec-
+tively, since f (x − c)/f (x) is a square in Q((1/x)) with constant coeﬃcient one. The functions
+x, y, z have pole orders 2, 3, 3 at both places. All their other values are ﬁnite.
+
+Degree four.       Take π = y − z. At P it has pole order three. At Q, use
+
+                            (y − z)(y + z) = f (x) − f (x − c) = 3cx2 + O(x).
+
+The right side has pole order four and y + z has order three. Thus the pole divisor of π is 3P + Q.
+The arithmetic monodromy is transitive and contains a three-cycle by inertia at inﬁnity. For a
+suﬃciently large real parameter there is one real point near each pole, and no other real points, by
+the two odd pole orders and compactness oﬀ these neighborhoods. A regular rational parameter
+there gives a transposition by complex conjugation in the specialized action, hence in arithmetic
+monodromy. A transitive subgroup of S4 containing a three-cycle has order divisible by twelve
+and the transposition rules out A4 .
+
+Odd degrees. Use the pencils in Sections 3, 5 and 6 of Forced_Tail.pdf. These use a scaling
+in place of the shift, giving genus three or four. The scaled cubics have either disjoint roots or
+the single shared root zero. Their union with inﬁnity consists of seven or six branch values. The
+maps are independent by the same sign changes. Those pencils have arithmetic monodromy Sd
+and inﬁnity is a branch value.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           2
+
+
+―― Page 3 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+2 Even degrees at least six
+Put d = 2h, h ≥ 3, and D = h(P + Q) on the shifted curve. We show that there is a pencil over
+Q with pole divisor D and geometric group Sd .
+
+The complete system. The sections 1, x, y, z belong to H 0 (C, O(D)). On the ﬁnite aﬃne
+part they separate points and tangent directions, because the aﬃne equations are smooth by
+disjointness of the root sets. At both P and Q we have functions with exact pole orders h and
+h − 1, using xi and xi y for integers i ≥ 0. Thus the system has no base points and gives a
+birational map to its image in PN , immersive everywhere. We do not need it to separate P and
+Q.
+
+Choosing the pencil. Work ﬁrst over C. In C × (PN )∨ take the incidence of pairs (R, L) with
+the hyperplane section L vanishing to order at least two at R. This is a projective bundle with
+ﬁbre PN −2 by immersivity. Its projection to the dual space has ﬁnite ﬁbres, since every hyperplane
+section is a nonzero divisor of degree d. Its image is an irreducible hypersurface. Over a dense
+smooth open of the image the projection is étale, by characteristic zero.
+    At such a pair the order is exactly two. Order at least three would allow an inﬁnitesimal
+variation of R with L ﬁxed, contradicting injectivity on tangent spaces. Diﬀerentiating L(R) = 0
+gives L̇(R) = 0, since L also vanishes on the tangent direction. Hence the tangent space to the
+image hypersurface is the evaluation hyperplane at the image of R, by dimension. Two distinct
+points of tangency would have the same image in PN . Birationality excludes this generically, as
+the incidence over ﬁnitely many exceptional points has dimension at most N − 2.
+    Thus sections having worse than a single double zero and otherwise simple zeros lie in a closed
+locus of codimension at least two. Take a general rational line through the section 1 with divisor D.
+It avoids that locus away from 1, since the directions towards the locus have closure of dimension
+at most N − 2 among the N − 1 dimensional space of directions. Its second generator can be
+chosen nonvanishing as a section at P, Q, so the pencil has no base points. These open conditions
+admit rational choices by Zariski density.
+
+Monodromy. Every ﬁnite branch value now has inertia generated by a transposition. Loops
+around these values generate the fundamental group of the punctured aﬃne line, so these trans-
+positions generate the geometric monodromy. It is transitive by connectedness, hence Sd by the
+connected graph of transpositions.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            3
+
+
+―― Page 4 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+3 Counting the specializations
+Two marked primes. For all d ≥ 3 we have a pencil π with a branch above inﬁnity, arithmetic
+group Sd , and source of genus g ≤ 4. Let M = 2d + 2g − 2. We recall the counting argument of
+Forced_Tail.pdf, Sections 5–6. Fix a second branch value β and a ramiﬁed point above each
+chosen value. Take two distinct primes p, q in [H, 2H] splitting completely in a ﬁxed Galois ﬁeld
+of deﬁnition of the marked data. Choose t = a/p with a in a ﬁxed interval [c0 H, (c0 + 10)H], p ∤ a
+and ordq (a − pβ) = 1 in a chosen embedding. Three consecutive candidates modulo q suﬃce, and
+c0 can be chosen to avoid all real branch values.
+    At either prime, outside a ﬁnite exceptional set, specialization at distance of valuation one from
+the branch gives ramiﬁcation by the local equation z e U (z) = b with U (0) a unit and ord(b) = 1,
+by Weierstrass preparation and Eisenstein. Each t occurs boundedly many times, since p is
+recovered from its denominator and q divides a ﬁxed denominator-cleared norm of size O(H O(1) ).
+The thin exceptional set for full arithmetic monodromy costs O(H) such parameters by the thin-
+set estimate on the projective line. Independence fails for only ﬁnitely many more by Section 1
+of the companion note.
+    The ﬁeld discriminant is ≪ H M as detailed below. A ﬁeld can therefore have only boundedly
+many prime divisors of its discriminant in [H, 2H], bounding repetitions from pairs of primes.
+Chebotarev supplies ≫ H 2 /(log H)2 pairs. Taking H a small multiple of X 1/M proves Theorem
+A since M ≤ 2d + 6.
+
+Using all the sections. For the actual pole divisor D of each pencil put s = h0 (C, O(D)).
+Riemann–Roch and the pencil give
+
+                                  s ≥ max(2, d − 3),   s≥4     (d = 6)
+
+where the last inequality follows from 1, x, y, z. Over |D| = Ps−1 the universal zero divisor
+U ⊂ C × |D| is ﬁnite ﬂat of degree d over the parameter space. Indeed every ﬁbre is a divisor
+of length d, and the relative Cartier divisor is ﬂat by the ﬁbrewise non-zero-divisor criterion.
+The discriminant section of the determinant of the trace pairing has degree M . To compute the
+degree, restrict to the base-point-free pencil, where the incidence is C and the projection is π.
+There deg det π∗ OC = 1 − g − d by Euler characteristics.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             4
+
+
+―― Page 5 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+Discriminant and rank. Spread the family, the trace pairing and its determinant out over
+Z[1/S] for a ﬁxed ﬁnite set of primes. At a rational parameter of primitive integral coordinates
+of size at most H in the étale locus, the resulting local orders bound the ﬁeld discriminant
+away from S by the absolute value of the nonzero integral discriminant form, after clearing ﬁxed
+denominators. At S the valuations of ﬁeld discriminants are bounded in ﬁxed degree by local
+ﬁniteness. Thus DF ≪ H M .
+    The arithmetic monodromy on the étale locus contains the pencil’s group, hence is Sd . Hilbert
+irreducibility and the density-zero estimate for thin sets in projective space give ≫ H s sections
+of height at most H whose zeros form one closed point with symmetric group. Here height is the
+maximum absolute coordinate in a primitive vector. For any geometric zero R of such a section
+the trace Ti = TrF/Q ϕi (R) is ﬁxed as the section varies. The divisors are linearly equivalent, so
+their pushforwards to E have the same sum in the group law. The two points
+
+                                          [d]ϕi (R) − Ti ,   i = 1, 2,
+
+are independent outside a ﬁnite set of R. Indeed the height pairing divided by a degree-one
+height on C converges to the positive deﬁnite degree pairing, scaled by d2 , as proved in Section
+1 of Forced_Tail.pdf. Northcott’s theorem controls exceptions in bounded degree. A degree-d
+point determines its section in |D|, since it speciﬁes the entire zero divisor. Under the uniformity
+hypothesis of Theorem B the multiplicity for each isomorphism class of F is bounded by #C(F ),
+which proves the ﬁrst assertion on setting H ⟨glyph 10⟩ X 1/M with suﬃciently small constant.
+
+4 An alternative to uniformity
+Let r = gE (F ). The trace-zero points modulo torsion form a lattice of rank r in the canonical
+height norm, since the trace is multiplication by d on rational points. Every non-torsion trace-zero
+point A has Q(x(A)) = F . Indeed there are no proper intermediate ﬁelds in an Sd ﬁeld. If x(A)
+were rational then A would have degree at most two, forcing it to be rational as d ≥ 3, contrary
+to the trace condition.
+    Writing α = x(A), one has log DF ≪d h(α) + 1. To see this, multiply α by the leading coef-
+ﬁcient of its primitive integral minimal polynomial. The result is integral, and the logarithms of
+the absolute values of its conjugates are bounded above by Od (h(α) + 1) from the Mahler mea-
+sure. Bound the discriminant of this integral generator by the product of the squared conjugate
+                                                                                           √
+diﬀerences. Since ĥ(A) = h(α)/2 + OE (1), the minimum nonzero lattice length is ≫E,d log DF ,
+with the ﬁnitely many small ﬁelds absorbed by reducing the constant.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                           5
+
+
+―― Page 6 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+Bounding repetitions. On U the pullback of the hyperplane class from the parameter space
+is ample by ﬁniteness, so by height comparison
+
+                                      ĥ([d]ϕ1 (R) − T1 ) ≪E,d log(2H).
+
+Here all curves and divisors are ﬁxed once E, d are ﬁxed. Torsion of bounded degree is ﬁnite by
+Northcott, and the map [d]ϕ1 − T1 has bounded degree. Embedding each residue ﬁeld into a ﬁxed
+representative F , counting sections thus costs at most a constant times the number of lattice
+points in the indicated ball. Packing disjoint balls of half the minimum length gives the upper
+bound                                    (         √          )r
+                                                     log(2H)
+                                 OE,d (1) 1 + CE,d               .
+                                                      log DF
+If no sequence of the stated ﬁelds has rank E(F ) ≫E,d log DF , then r = o(log DF ) uniformly
+as DF → ∞. The displayed bound is H o(1) uniformly. Indeed set v = log DF / log(2H). The
+                         √
+function v log(1 + CE,d / v) is bounded for 0 < v ≤ M + O(1), and each ﬁxed ﬁeld costs only a
+power of log(2H). Dividing the count by the maximum multiplicity proves the second assertion
+of Theorem B.
+
+One suﬃcient conjecture. The usual conjecture #Cl(L)[2] ≪ϵ,d DL           ϵ for every ϵ > 0 and
+
+[L : Q] ≤ 6d suﬃces to give the exponent βd − ϵ. In fact take L = F (E[2]). This extension is
+unramiﬁed outside ﬁxed rational primes and of bounded degree, so the tower formula and local
+ﬁniteness give DL ≪E,d DF6 . Kummer theory embeds E(L)/2E(L) in two copies of the square
+classes of L unramiﬁed away from the bad primes and two. These classes have even valuations
+elsewhere. The exact sequence for the corresponding group of units and the two-torsion of the
+localized class group bounds its dimension by OE,d (1) + log2 #Cl(L)[2]. Here the localized class
+group is a quotient, and for a ﬁnite abelian group the dimension modulo two equals the dimension
+of its two-torsion. This gives rank E(F ) ≤ rank E(L) = o(log DF ) under the conjecture.
+
+References and status. See J.-P. Serre, Topics in Galois Theory, Chapter 3 for quantitative
+Hilbert irreducibility, and P. Pacelli, Uniform boundedness for rational points, for uniformity
+under Lang’s conjecture. Neither conjecture is used in Theorem A. The proof of Theorem A uses
+the companion paper Forced_Tail.pdf bundled with these sources.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        6
+
+
+―― Page 7 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+5 Prescribing a derivative at a closed point
+We prove Theorem C. Use the shifted curve of Section 1, also for odd d. We will impose double
+zeros at conjugate points whenever the section vanishes there. A prime norm for the value at one
+closed point will force ramiﬁcation at a large prime. This controls repetitions without bounding
+rational points over arbitrary ﬁelds.
+
+Divisors. Write d = b + 2r as in Theorem C, so b = 4 for even d, b = 3 for odd d ≥ 11, and
+b = 5 for d = 9. The diﬀerential dx/(yz) has divisor 3P + 3Q. It is a unit at every ﬁnite point,
+including the branch points where dx cancels one simple zero. Multiplication by 1, x, y, y + z gives
+canonical diﬀerentials of orders 3, 1, 0, 2 at P . Thus P is ordinary and
+
+                   h0 (3P ) = h0 (4P ) = 1,   h0 (5P ) = 2,   h0 (kP ) = k − 3 (k ≥ 4).
+
+For r ≥ 4 take a degree-r closed point Z disjoint from P, Q and any required ﬁnite exceptional set.
+Such choices exist by Hilbert irreducibility applied to y − z when r = 4, and to a function with
+exact pole divisor rP when r ≥ 5. In particular avoid all ﬁxed points of nonidentity geometric
+automorphisms, a ﬁnite set since g = 4.
+     For r = 2, 3 choose                                           ′
+                          √ the shift to make a quadratic point Z available. Pick rational t with
+f (t) < 0, take T = (t, f (t)), and put c = t − x([2]T ). This is a nonconstant rational function of
+t by duplication, so the disjointness and nonzero requirements exclude only ﬁnitely many t. The
+triple (t, y(T ), y([2]T )) has exactly degree two. Use Z = Z ′ when r = 2 and Z = Z ′ + Q when
+r = 3.
+
+Required space. Write Z1 , . . . , Zr for the geometric points of Z and take D = bP + 2Z. We
+construct a rational linear subsystem V of H 0 (D), viewing sections as functions. It contains
+H 0 (bP ) and, geometrically, one function fi for each i with poles conﬁned to P, Zi . The pole
+at Zi has order two. At least two of the functions will have pole order exactly b at P . Fix
+local parameters ui at the Zi compatibly with Galois action. The coeﬃcients of u−2i   will give a
+surjection
+                                V −→ H 0 (Z, OZ ), ker = H 0 (bP ).
+The coeﬃcients of u−1
+                   i  will be ﬁxed multiples of the respective leading coeﬃcients.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                            7
+
+
+―― Page 8 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+6 Construction of the space and its monodromy
+The case b ≥ 4. Here H 1 (bP ) = 0. Hence both principal-part coeﬃcients at every Zi can be
+prescribed simultaneously by the exact sequence for bP ≤ D. Impose a relation making the simple
+coeﬃcient a chosen multiple of the double one at each point. Choose the multiples generically
+in the rational algebra H 0 (Z, OZ ), whose rational vectors are Zariski dense in the geometric
+coeﬃcient space. Prescribing the double coeﬃcient vector to be the ith unit vector gives fi . If
+b = 5 we can add a function with an exact pole at P from H 0 (5P ). If b = 4, take Zi 6= Q. Then
+H 1 (3P + Zi ) = 0 since the only canonical section vanishing three times at P has remaining zeros
+3Q. Thus H 0 (3P + 2Zi ) has codimension one in H 0 (4P + 2Zi ), and a generic coeﬃcient ratio
+gives an exact pole of order four at P .
+
+The case b = 3.       Here r ≥ 4. At a general point Zi ,
+
+                   h0 (3P + Zi ) = 1,     h0 (3P + 2Zi ) = 2,   h0 (2P + 2Zi ) = 1.
+
+The ﬁrst two assertions follow from the canonical residual 3Q. For the last one, H 0 (KC − 2P ) is
+a pencil. The two conditions of vanishing to order at least two at Zi are independent away from
+its base points and the ramiﬁcation of its nonconstant map in characteristic zero. Now apply
+Riemann–Roch. These exclusions are ﬁnite. Thus a nonconstant fi in H 0 (3P + 2Zi ) has exact
+pole orders three and two. The sum of these spaces descends by Galois invariance and gives V ,
+since the separate double coeﬃcients are independent. The ratio of the simple to double coeﬃcient
+is unique at each point.
+
+Birationality. The series has no base points, by 1 and the exact poles. Suppose the map to
+the normalization of its image has degree k > 1. The fi factor through it since 1 is in the system.
+The ﬁbre through P consists only of P , by intersecting pole sets of two fi having an exact pole
+at P . Now Zi cannot map to the image of P , and the pole of fi at Zi has no other point in its
+ﬁbre. Thus k divides two. A double cover would give an involution ﬁxing every Zi .
+    For r ≥ 4 this is excluded by construction. For r = 2, 3 every involution ﬁxing a point acts on
+its parameter by u 7→ −u + au2 + O(u3 ) in characteristic zero. Invariance of u−2 + λu−1 + O(1)
+then forces λ = a. Exclude this ﬁnite list of ratios at the quadratic point when choosing the
+system. This proves birationality.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          8
+
+
+―― Page 9 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+The generic section. Over C the geometric group of the generic section is doubly transitive.
+Indeed, over the open curve on which the map is an embedding, a pair of distinct points imposes
+two independent conditions. The incidence over ordered pairs is therefore an irreducible projective
+bundle, and a general hyperplane avoids all excluded points. Irreducibility of this ordered-pair
+cover gives double transitivity.
+    The incidence proof of Section 2 applies on the same open curve. A general tangent hyperplane
+has one ordinary tangency there. It avoids the ﬁnitely many excluded images, since the dual
+hypersurface cannot be the hyperplane of sections through a ﬁxed image. Its tangent spaces
+at general points are evaluation hyperplanes at varying points, by the diﬀerential calculation
+of Section 2. Thus a transverse deformation at an ordinary tangency gives a transposition by
+the local double root. Double transitivity implies the full group Sd . This holds also over the
+vector space of sections, as passing from projective to aﬃne parameters is a purely transcendental
+extension of function ﬁelds.
+
+7 Large ramiﬁed primes and distinct ﬁelds
+                        ∏
+Write H 0 (Z, OZ ) = κj=1 Lj with ﬁelds of degrees rj summing to r. In the sole two-factor case
+the degrees are two and one. Put a = h0 (bP ). Choose rational coordinates on V by splitting the
+surjection of Section 5, using integral bases on the Lj and a basis beginning with 1 on the kernel.
+Work outside ﬁnitely many primes so that these data, the marked points, the parameters and the
+principal-part formulas have good integral models, with distinct marked sections after splitting.
+
+Choosing values. Independently for each j choose a rational prime
+
+                                          2H rj ≤ pj ≤ 4H rj
+
+split completely in the normal closure of the Hilbert class ﬁeld of Lj . Chebotarev supplies ≫
+H r /(log H)κ tuples. The primes in a tuple are distinct for large H. A chosen degree-one prime
+above pj is principal by the Hilbert class ﬁeld theorem. Choose an integral generator αj with
+coordinates O(H). Indeed its absolute norm is pj and Dirichlet’s unit theorem lets us translate the
+logarithms of its absolute conjugates into a bounded region around the constant vector (log pj )/rj .
+Equivalence of norms bounds the integral-basis coordinates. Fix one such choice for each prime.
+    Lift the vector of values (αj )j by the chosen splitting. Add kernel coeﬃcients in {1, . . . , bHc},
+choosing the coeﬃcient of 1 last. At the selected embedding of Lj in Qpj the local equation for
+the zeros is
+                                   αj + λi αj ui + ci u2i + O(u3i ) = 0.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                               9
+
+
+―― Page 10 of 10 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+Local ramiﬁcation. This expansion uses the local frame u−2       i   of O(D) at the selected point.
+The constant term has valuation one, the ﬁrst derivative is divisible by pj , and adding the function
+1 changes ci by one. Exclude at most one residue class modulo each pj to ensure every ci is a unit
+at the corresponding prime. Each prime exceeds H, so this deletes at most κ choices of the last
+coeﬃcient. Weierstrass preparation gives a degree-two Eisenstein factor at each marked prime.
+Hence every marked prime ramiﬁes if the section gives a single closed point.
+
+Exceptional sections. We obtained ≫ H r+a /(log H)κ distinct integral vectors of size O(H)
+in dimension r + a. Distinct tuples are recognizable by the absolute norms in the prescribed
+coordinates. By the generic group calculation and quantitative Hilbert irreducibility on aﬃne
+space, failures of separability or full symmetric group cost
+
+                                          O(H r+a−1/2 log H)
+
+vectors by S. D. Cohen’s estimate in Serre, Topics in Galois Theory, Theorem 3.4.4. This bound
+uses the entire box and thus needs no uniform sieve for prime norms. Among the good sections,
+the ﬁnitely many exceptions to the independence argument of Section 3 cost O(H) vectors, since
+each exceptional degree-d point determines a line of sections. The discriminant argument in that
+section applies here as well. The space has no base points, so a general pencil in it has no base
+points and computes the same degree 2d + 6 of the discriminant. Every ﬁeld obtained has
+
+                                          DF ≪E,d H 2d+6 .
+
+Counting ﬁelds. Each prime tuple contributes at most O(H a ) vectors. Thus ≫ H r /(log H)κ
+tuples remain. Every ﬁeld realizes only boundedly many tuples, since all the primes divide its
+discriminant and exceed H. Taking H a suﬃciently small ﬁxed multiple of X 1/(2d+6) proves
+Theorem C.                                                                                  □
+
+Comparison. R. J. Lemke Oliver and F. Thorne, Rank growth of elliptic curves in nonabelian
+extensions, obtain quantitative growth with prescribed signs. Their parity-based route to two new
+ranks is distinct from the two independent maps used here. We make no claim of optimality or
+priority for the bounds in this note. The main open issue for the distribution is an upper bound
+ruling out a positive density of multiple new ranks in a primitive step.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          10

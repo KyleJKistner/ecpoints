@@ -1,0 +1,791 @@
+Cubic_Analytic.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 16 ――
+
+RESEARCH DRAFT               /    ANALYTIC NUMBER THEORY                            20 DECEMBER 2026
+
+
+Exact rank growth in cubic ﬁelds for every rational elliptic
+curve under a twist GRH
+Shintani duality, reﬂected cubic characters and a Heegner point
+
+   Fix an elliptic curve E/Q of conductor N . For cubic ﬁelds F ordered by | Disc F | up to
+isomorphism, put g(F ) = rank E(F ) − rank E(Q). Let ρF be the sum-zero representation on the
+three embeddings and ran (F ) the order at the center of L(E ⊗ ρF , s). Normalize to center 1/2.
+
+Hypothesis G. Assume GRH for the twists of E by the trivial character, all quadratic and
+order-three Dirichlet characters, and all standard two-dimensional representations of S3 -extensions
+of Q. The recent preprint [Ch, Theorem 12.1] claims this input. We have not checked its proof
+and retain G as an explicit hypothesis.
+
+Theorem A. Under G, for every E including those with complex multiplication,
+
+                                                                     3ζ(3) ∏       p
+                   lim inf P| Disc F |≤X (g(F ) = ran (F ) = 1) ≥                        .
+                       X→∞                                          16ζ(2) p|2N 2(p + 1)
+
+In fact within
+           √ the complex cubic ﬁelds of fundamental discriminant D with every prime of 2N
+split in Q( D) the lower proportion is at least 1/4.
+
+Theorem B. Under G, among all cubic ﬁelds, or on ﬁxing a signature and ﬁnitely many local
+cubic algebra conditions of positive density,
+
+        lim sup Av| Disc F |≤X ran (F ) ≤ 5/2,      lim sup P| Disc F |≤X (ran (F ) ≥ R) ≤ e−cR log R
+         X→∞                                         X→∞
+
+for all suﬃciently large R and an absolute c > 0. One may also impose fundamental discriminant.
+
+    Neither conclusion uses rank equality in BSD or ﬁniteness of Tate–Shafarevich groups. The
+result leaves the density of ﬁelds gaining two or more ranks open.
+
+
+
+
+Proposed conditional proofs for specialist review. The analytic method builds on Cho, Bhargava–Taniguchi–Thorne
+and Ahlquist. The point argument uses Gross–Zagier and the descent of Bertolini–Darmon. No priority claim or
+formal certiﬁcation.
+
+―― Page 2 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                   20 DECEMBER 2026
+
+
+
+1 The analytic input and proof outline
+                                 √
+For p ∤ N write λE (p) = ap (E)/ p. If τ is one of the representations in G and C(τ ) its Artin
+conductor, we need the estimate
+                       ∑                                  √
+                             λE (p) Tr τ (Frobp ) log p ≪E P log2 (2P C(τ )).               (1)
+                           p≤P
+                         p∤N C(τ )
+
+This is the standard GRH prime number theorem
+                                          √        [IK, Theorem 5.15] applied to the corresponding
+                                                 2
+normalized twist. Prime powers cost OE ( P log (2P )) by the local bounds. The two-dimensional
+case is a Rankin–Selberg product of the modular form of E and a dihedral automorphic induction.
+It has no pole since the archimedean parameters of the two factors cannot agree up to a unitary
+power of the norm. The ﬁnite conductor is at most N 2 C(τ )2 and the possible archimedean types
+are ﬁxed. These facts also hold for the reducible standard representation of a cyclic cubic ﬁeld,
+taking the product for its two characters. See [Cho, Sections 2 and 5] and [LOT, Section 2] for
+the analytic framework. At all primes unitarily normalized reciprocal roots have absolute value at
+most one. This follows also from the good, potentially good and potentially multiplicative local
+descriptions after tensoring with a ﬁnite-image representation.
+
+Normalization. In the explicit formula with scale L = 2 log X the conductor contributes at
+most 1 + OE (1/L) for a ﬁeld with | Disc F | ≪ X, by the conductor–discriminant formula and the
+tensor-product conductor bound. A nonnegative even Schwartz test function ϕ, with ϕ(0) = 1
+and Fourier support inside (−1/2, 1/2), will majorize the central multiplicity on GRH. We use
+the Fourier kernel e−2πiut .
+   Prime squares contribute ϕ(0)/2 asymptotically. The main work is to prove that the ﬁrst
+                                                    b
+powers contribute o(1) for this support, allowing ϕ(0)   to approach two. Since the conductor
+                    2                              1−ϵ
+grows roughly as X , this entails primes up to X . The method follows the use of Shintani
+duality and reﬂected cubic characters for the untwisted Artin family in [A]. There are three
+modiﬁcations.
+   1. We ﬁrst work with all orders subject to ﬁxed local tests, using positivity at the end to pass
+      to ﬁelds.
+   2. The ﬁrst prime power can be replaced by a centered count of roots. Its ﬁnite Fourier
+      transform is exactly an indicator of a triple root times 1/p.
+   3. An idèle character calculation handles the dual sum with arbitrary local weights at the ﬁxed
+      primes. The prime dependence comes from characters in (1).
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          2
+
+―― Page 3 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                  20 DECEMBER 2026
+
+
+
+2 Cubic orders and the ﬁrst prime power
+Let Φ be the indicator on integral binary cubic forms of a ﬁxed ﬁnite collection of local maximal-
+order tests at primes in S, requiring an inert unramiﬁed ﬁeld at some prime in S. The tests are
+invariant under the twisted GL2 action and are deﬁned modulo a ﬁxed M supported on S, by
+local constancy on the maximal locus. Include 2, 3 and primes of N in S. Choose one sign for
+the discriminant. Let h be nonnegative smooth of compact support in (0, ∞), not identically zero.
+In sums over nondegenerate forms x of this sign take one representative per GL2 (Z)-orbit with
+weight
+                                            Φ(x)h(| Disc x|/X)
+                                   wX (x) =                    .
+                                                 |Stab(x)|
+                                                                                                         ∑
+The inert test ensures that the associated cubic algebra Fx is a ﬁeld. Write WX =                        x wX (x).
+The untwisted Shintani residue [BTT, Theorem 2.4] gives
+                                            ∫ ∞
+                                                                          π2            π2
+                        WX ∼ α± A(Φ)X                   h(t) dt,   α+ =      ,   α− =      .
+                                                0                         72            24
+Here A is the fraction of residue classes. The second part of the residue at one vanishes because the
+inert test excludes reducibles. The same asymptotic for maximal orders alone has the additional
+       ∏           −2        −3
+factor p∈S / (1 − p )(1 − p ) by [BTT]. The factors at each prime in S are unchanged.
+
+Proposition 2.1. For any smooth function v supported in (−∞, 1 − η), η > 0, under (1) we have
+                    ∑             ∑                                               (        )
+                1                          λE (p) log p                   log p
+                       wX (x)                  √        Tr ρFx (Frobp )v                       = o(1).
+             X log X x        p∤M N Disc F
+                                                 p                       log X
+                                                    x
+
+
+
+Replacing the character. For p ∤ M put
+
+                             bp (x) = #{z ∈ P1 (Fp ) : x(z) = 0} − (1 + p−1 ).
+
+If p ∤ Disc x this equals the trace minus p−1 . At primes dividing the discriminant and with
+x 6≡ 0 mod p, the diﬀerence from the summand’s trace, taken as zero if ramiﬁed, is bounded.
+Uniformly for 0 < |d| ≪ X,          ∑
+                                       p−1/2 log p = o(log X)
+                                          p|d
+
+by cutting ﬁrst at a large constant. Finally forms divisible by p cost O(X/p4 ) in count by
+dividing the form by p and using the linear bound on all cubic orders. This absorbs even the O(p)
+exceptional value of bp . Thus it suﬃces to use bp with no discriminant exclusion.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                         3
+
+―― Page 4 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+3 Shintani duality for the centered root count
+For the normalized ﬁnite Fourier transform on binary cubic forms modulo p > 3,
+                                              b
+                                              bp (y) = p−1 1   triple (y).
+
+Here the indicator selects a nonzero scalar times a cube of a linear form. Indeed the condition
+x(z) = 0 cuts out a hyperplane with Fourier transform 1/p on its annihilator and zero elsewhere.
+The centering cancels the contribution at zero. The distinct annihilator lines have no other
+common points and their union is the cone over the rational normal curve in the dual space.
+Under the usual identiﬁcation with cubic forms the evaluation vectors become cubes of linear
+forms.
+    Let ξ ± (s, Φbp ) be the signed-component Shintani series, summing over orbits of the indicated
+sign with reciprocal stabilizer weights and factor | Disc x|−s . By [BTT, Theorem 2.4, (19)–(26)]
+the residue at one is zero. The volume factor at p vanishes and the reducible factor at the ﬁxed
+inert prime vanishes. The residue at 5/6 is OΦ (p−1/3 ) by the root-count formula 1 + p−1/3 before
+centering. In the prime sum of Proposition 2.1 its contribution divided by X is
+                                                  ∑
+                                     ≪ X −1/6             p−5/6 log p = o(1).
+                                                p≤X 1−η
+
+Mellin invert h and move the line of the Shintani series to −ϵ. Equivalently, integrate the
+truncated-power identity [BTT, proof of Theorem 3.1, (33) and following] against (−1)k+1 h(k+1) (t)
+using (t − n/X)k+ /k! for ﬁxed suﬃciently large k. The polynomial from the value at zero inte-
+grates to zero. Applying the functional equation at 1 − s gives the remaining contribution to
+∑
+  x wX (x)bp (x) as a ﬁnite sum over both dual signs of integrals of the form
+                                 ∫                         ∑ Ψ(y)1triple,p (y)
+                            X
+                                          H(s)X −s p4s−1                              ds.                (2)
+                           2πi   (1+ϵ)
+                                                           [y]
+                                                               |Stab(y)| | Disc y|s
+
+The ﬁxed Mellin and gamma factor H decays faster than any power on this line, by Stirling’s
+formula. The dual test Ψ is a bounded product of ﬁxed local functions, including the dual lattice
+condition at 3. It is invariant under local changes of basis. The factors from Chinese remaindering
+the additive characters are units, and disappear by scalar invariance. Indeed scalar matrices in
+the twisted action act by all unit scalars. Thus neither H nor Ψ varies with p.
+    It remains to bound the sum of the inner expressions over primes p ⟨glyph 16⟩ P , including
+λE (p)(log p)p4s−3/2 v(log p/ log X) and taking s = 1 + ϵ + it. Absolute convergence permits
+reordering on this line.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                   4
+
+―― Page 5 of 16 ――
+
+ARITHMETIC GEOMETRY            /       SELMER GROUPS                                                     20 DECEMBER 2026
+
+
+
+4 Maximal algebras on the dual side
+Write A for an étale cubic algebra over Q, dA its absolute discriminant and m the index of an
+order in its maximal order. The discriminant of the order is m2 dA in absolute value. Orbit–
+stabilizer lets us count actual suborders with common weight 1/|Aut(A)|. Suborders of index
+                                                                                   ∑
+m are speciﬁed independently at its prime divisors. Their count is at most a(m) = d|m d, by
+counting sublattices of the free rank-two quotient by Z. We have
+                               ∑
+                                       d−σ
+                                        A (1 + log dA ) < ∞
+                                                       j
+                                                                    (σ = 1 + ϵ, j ≥ 0)
+                                   A
+
+by Davenport–Heilbronn and the linear bound for quadratic ﬁelds.
+
+Nonmaximality at the moving prime. Write pi km with i ≥ 1. For i = 1 there are at most
+three suborders locally, and the triple-root condition forces p | dA . For otherwise the maximal
+order modulo p is étale, and the suborder maps to a two-dimensional reduced subalgebra. Such
+an algebra cannot be a quotient of the local algebra Fp [u]/u3 attached to a triple root. The bound
+of three for i = 1, and the bound O(1) for i = 2, follow from the suborder generating series of
+                                                           ′
+Datskovsky–Wright [A, (4.2)]. Its local factor in z = p−s is
+                                                      ∏           fp
+                                                        p|p (1 + z )
+                                                    (1 − z 2 )(1 − pz 3 )
+
+with residue degrees in all components. For i ≥ 3 the lattice bound suﬃces.
+   The corresponding dyadic prime sum in Section 3 is therefore bounded by
+                                          (                                                                   )
+                                                    ∑ log(2dA )             (                       ∑
+                                                                                           3−6σ )
+               ≪ε P   4σ−3/2
+                               log(2P ) P     −2σ
+                                                                    +P P        −4σ
+                                                                                      +P                d−σ
+                                                                                                         A        .
+                                                     A
+                                                            dσA                                     A
+          ∑               ′   ′−2σ ≪ 1. This is O (P 1/2+2ϵ log(2P )).
+We used      (m′ ,p)=1 a(m )m       ε            ε
+
+
+Maximality at the moving prime. Only cubic ﬁelds totally ramiﬁed at p can remain, because
+a maximal local order with a triple root has just one residue ﬁeld of degree one. Write the signed
+ﬁeld discriminant as Df 2 p2 with D fundamental, or D = 1 for cyclic ﬁelds. Since p > 3 this
+ramiﬁcation is tame, p ∤ Df m and p occurs exactly once in the conductor of the cyclic cubic
+extension of the quadratic resolvent. The other part of the conductor is described below.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                                5
+
+―― Page 6 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+5 Reﬂected characters in the moving prime
+Let K be the quadratic étale algebra of discriminant D, including Q×Q for D = 1, with involution
+τ . Write χD for its character. Fix D, f, m, and put T = S ∪ {q : q | f m}. Prescribe local cubic
+algebras at the primes of T and the sign of the ﬁeld discriminant consistently with D. Away from
+T , for p ∤ D we count cubic ﬁelds with those data and discriminant Df 2 p2 .
+
+Lemma 5.1. As a function of p this count is a linear combination of traces of the representations
+allowed in G. The total absolute coeﬃcient size is ≪ϵ,S (f m)ϵ h3 (D), where h3 (D) = |Cl(K)[3]|.
+The conductors are bounded by a ﬁxed power of 2|D|f m, with constants depending on S.
+
+Proof. Cubic ﬁelds with quadratic resolvent K correspond to pairs of opposite nonzero idèle class
+characters JK /K × → F3 anti-invariant under τ . For a ﬁeld K this follows by class ﬁeld theory
+and inversion on the cyclic subgroup of S3 . In the split case a pair of opposite Dirichlet characters
+gives one cyclic ﬁeld. Inducing from K in the ﬁeld case gives the standard representation, so the
+conductor–discriminant formula identiﬁes the norm of the character conductor as f 2 p2 . For the
+split case the same formula uses the two opposite characters. This leaves unrestricted unramiﬁed
+values outside T ∪ {p}.
+    At T enumerate the full local characters β compatible with the data and the prescribed
+conductor exponents. These determine the local cubic algebras via the local standard action. In
+detail, restriction to the quadratic kernel determines an aﬃne three-letter action with speciﬁed
+multiplier up to translation, by inﬂation–restriction in index two. Local sign and discriminant
+data at primes outside T where q | D need no further test, since the character there is unramiﬁed.
+There are at most OS (C ω(f m) ) possible lists of β, by the local multiplicative groups modulo cubes.
+At p choose an anti-invariant nonzero character γ of the units. At all other primes prescribe zero
+on units. Inﬁnity has no order-three characters.
+    Write
+                         B = {x ∈ K × /K ×3 : vw (x) ≡ 0 mod 3 for w ∤ T }−
+with minus eigenspace for τ . The local prescriptions extend globally if and only if their sum
+vanishes on B.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             6
+
+―― Page 7 of 16 ――
+
+ARITHMETIC GEOMETRY          /    SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+    Indeed the subgroup of idèles with unrestricted components at T and units at all other ﬁnite
+places has intersection with K × JK3 detected by precisely these virtual units, taking unit parts
+
+outside T . The plus part pairs to zero. Extend a functional on its image in JK /(K × JK  3 ) and
+
+project by (1 − τ )/2. Continuity holds since the subgroup is open. The number U of extensions
+when compatible is independent of p and is at most h3 (D), since diﬀerences factor through the
+class group with primes above T inverted.
+    For a ﬁxed β the resulting count before division by two is therefore
+                                  U ∑                   ∑
+                                         exp(2πiβ(x)/3)      exp(2πiγ(x)/3).
+                                 |B| x∈B                γ6=0
+
+The inner sum is over the allowed anti-invariant unit characters. Their space√ has dimension one
+if (χD ω)(p) = 1 and zero otherwise, with ω the quadratic character of Q( −3). This follows by
+examining the split and inert residue groups. Thus for the identity x the inner sum is 1+(χD ω)(p).
+     For a nonidentity x, Kummer theory identiﬁes it with the restriction of a class in
+H 1 (Q, F3 (χD ω)) by taking the minus part over K. In the split case use the ﬁrst projection.
+The aﬃne action attached to this class gives a cubic ﬁeld Jx , since restriction to the kernel of the
+multiplier is nonzero by coprimality of its index to three. The group is S3 or cyclic of order three.
+At p the class is unramiﬁed. When the multiplier is −1 the aﬃne map is a transposition and has
+standard trace zero. When the multiplier is one the trace is 2 or −1 according as the translation
+vanishes or does not. These are exactly the two values of the inner sum. Indeed restriction to the
+local quadratic algebra detects the unramiﬁed class by the index-two argument, and the Kummer
+class there is detected by the unit characters.
+                                                ∏
+    All these ﬁelds are unramiﬁed outside 3D q∈T q. At the other primes the discriminant expo-
+nents are bounded in degree three by local ﬁniteness, proving the conductor bound. Finally, the
+factor 1/|B| cancels the number of summands in the absolute coeﬃcient estimate. This proves
+the lemma.
+
+Scope. The reﬂection argument is a character-count version of the dual ﬁeld calculation [A,
+Section 5.4]. The use of (1) for the trivial representation as well as for reﬂected ﬁelds is important
+here, since the moving prime has the additional weight λE (p).
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             7
+
+―― Page 8 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                  20 DECEMBER 2026
+
+
+
+6 Completing the ﬁrst-power estimate
+For p ∤ m, the weight of the index-m suborders satisfying the dual test in (2) depends only on
+m and the local algebras at T . In absolute value it is ≪Φ a(m). This follows by independently
+choosing the local orders and applying the ﬁxed tests there. The automorphism weight is 1 for
+an S3 ﬁeld and 1/3 for a cyclic cubic ﬁeld. The number of lists of local algebras is Oϵ,S ((f m)ϵ ),
+by the bounded number of étale cubic algebras at a prime. Apply Lemma 5.1 to each list.
+   The prime sum remaining after removing the factor |D|−s (f m)−2s in (2) has summands
+                                                           (          )
+                                     2s−3/2                   log p
+                                 p            λE (p)(log p)v              Tr ρ(Frobp ).
+                                                             log X
+
+Here p ⟨glyph 16⟩ P and p ∤ M Df m. By (1) and partial summation its absolute value is at most
+
+                                     ≪E,S,v,ε (1 + |t|)P 2σ−1 log3 (2P |D|f m).
+
+The excluded primes cost at most a constant times P 2σ−3/2 log(2M |D|f m). We used σ = <s =
+1 + ϵ and t = =s. These estimates are uniform in the ﬁelds involved.
+   The whole maximal-at-p part, before the factor X −s and the Mellin integration, is bounded
+by a constant times
+                                               ∑ h3 (D)a(m)(f m)ϵ/2
+                        (1 + |t|)P 2σ−1                                      log3 (2P |D|f m)
+                                              D,f,m
+                                                        |D|σ (f m)2σ
+                                        ≪ε (1 + |t|)P 1+2ϵ log3 (2P ).
+                                                                            ∑
+The D sum converges by the Davenport–Heilbronn mean |D|≤Y h3 (D) ≪ Y and the m sum
+by the elementary divisor bound. We have taken the auxiliary exponents in the local estimates
+suﬃciently small.
+   Combining this with the nonmaximal bound of Section 4, integrating against H(s) and dividing
+by X as in the proposition, we obtain a bound
+
+                                          ≪ X −1−ϵ (X 1−η )1+2ϵ log4 (2X)
+
+after summing dyadic intervals. Choose 0 < ϵ < η/2. This tends to zero, which completes the
+proof of Proposition 2.1.                                                                □
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                       8
+
+―― Page 9 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                20 DECEMBER 2026
+
+
+
+7 From orders to ﬁelds by positivity
+Fix the local conditions of Theorem B, initially requiring an inert prime. For now take a ﬁnite
+set S containing all speciﬁed primes, 2, 3 and the prime divisors of N , and impose maximality
+everywhere on S. In the fundamental-discriminant variant also exclude total ramiﬁcation at all
+of S. This exclusion characterizes fundamental discriminants when imposed everywhere. Indeed
+the standard representation is the induction of the cubic character over the quadratic resolvent.
+Its conductor equals the absolute fundamental discriminant times the norm of the character
+conductor. Ramiﬁcation of this character is equivalent to inertia containing a three-cycle, i.e. to
+total ramiﬁcation in the cubic ﬁeld. The cyclic case can be discarded by the O(X 1/2 ) count [BTT,
+Lemma 4.1].
+    For h and wX as in Section 2, write VX for the sum of h(| Disc F |/X) over S3 ﬁelds in the
+target family, with all required maximality and fundamental-discriminant conditions. By [BTT,
+Theorems 1.2 and 1.3],
+                                                {
+                                          ∏     (1 − p−2 )(1 − p−3 ) in the ordinary case,
+              lim VX /WX = uS =
+             X→∞
+                                          p∈S
+                                           /
+                                                (1 − p−2 )2          in the fundamental case.
+
+In particular uS → 1 on exhausting the primes. All target ﬁelds occur among the orders with the
+same weight.
+
+Explicit formula. Take the test function ϕ of Section 1 with ϕb supported on [−a, a] for a < 1/2.
+The usual explicit formula for the completed normalized twist, as in [Cho, Section 5], gives on G
+
+                                                    2     ∑        λE (p) log p
+                     b
+         ran (Fx ) ≤ ϕ(0) + OE,h,ϕ (1/L) −                             √                       b
+                                                                                Tr ρFx (Frobp )ϕ(log p/L)
+                                                    L p∤M N Disc F       p
+                                                                 x
+
+                       + BX (Fx ) + oS,E,h,ϕ (1),
+                       2     ∑        (λE (p)2 − 2) log p
+         BX (F ) = −                                                     b log p/L).
+                                                          Tr ρF (Frob2p )ϕ(2
+                       L p∤M N Disc F          p
+
+The error is uniform. Prime powers of exponent at least three contribute O(1/L) by absolute
+convergence, and the omitted bad primes cost o(1) as in Section 2. Nonnegativity of ϕ on the real
+line and GRH allow one to discard all noncentral zeros. The ﬁrst-power term averages to zero
+over the orders in the limit, by Proposition 2.1.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                     9
+
+―― Page 10 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                        20 DECEMBER 2026
+
+
+
+Prime squares. By the local bounds and the prime number theorem |BX (F )| ≤ Cϕ uniformly,
+with Cϕ independent of the enlarging set S. Its mean over the target S3 ﬁelds with weight h tends
+to ϕ(0)/2. To verify this, the contributing primes satisfy p ≤ X a . By [BTT, Theorem 1.3 and
+Table 1] and partial summation, the mean trace of ρF (Frob2p ), taken as zero on ramiﬁed ﬁelds, is
+                                              (                             )
+                                 1 + Oh,S,ϵ p−1 + X −1/6 + p2/3 X −1/3+ϵ
+
+for p ∈/ S. Indeed the unramiﬁed masses are proportional to 1/6, 1/2, 1/3 and the traces are
+2, 2, −1. The secondary local factors are bounded. The omission of cyclic cubics costs O(X −1/2 ).
+The error contributes o(1) to the mean for small enough ϵ. At the remaining main term, the
+Rankin–Selberg prime number theorem for the ﬁxed elliptic curve gives
+                                     ∑
+                                            (λE (p)2 − 2) log p = −y + oE (y).
+                                 p≤y, p∤N
+
+This uses the simple pole of L(s, E × E) in unitary normalization, also for CM. Partial summation
+                                    ∫ b
+now gives the claimed mean since 0∞ ϕ(t)    dt = ϕ(0)/2.
+
+Mean bound with an inert prime.                   Positivity permits the following comparison for the h-
+weighted mean over the target ﬁelds:
+                                                         b
+                                                         ϕ(0)  1     1 − uS
+                              lim sup AvF,h ran (F ) ≤        + + Cϕ        .
+                                 X                        uS   2       uS
+
+Here WX − VX bounds exactly the mass on which the crude estimate for the prime squares is used.
+Enlarge S ﬁrst. Next choose ϕ = |b|2 with bb real, even and smooth of integral one supported in
+                                                                                         b
+(−1/4, 1/4) and tending in L2 to twice the indicator of this interval. Plancherel gives ϕ(0)  → 2,
+proving the bound 5/2.
+    For sharp cutoﬀs, majorize 1[1/2,1] by such nonnegative smooth weights h of integral approach-
+ing 1/2. This gives the bound on each dyadic interval by positivity. For each ﬁxed tolerance the
+resulting bound holds for all suﬃciently large intervals. Sum the dyadic intervals and discard the
+bounded initial range. Cyclic ﬁelds, when allowed, contribute o(X) in total by their count and
+the individual OE (log(2| Disc F |)) rank bound from the explicit formula on G.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              10
+
+―― Page 11 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                                20 DECEMBER 2026
+
+
+
+8 Removing the inert prime and bounding high ranks
+Work on any family of Theorem B, with no inert condition needed. For an integer k ≥ 1 take
+ϕk (x) = ϕ∗ (x/(64k)) with a ﬁxed even nonnegative Schwartz function satisfying ϕ∗ (0) = 1 and
+ϕb∗ supported inside (−1, 1). In the explicit formula set Y = X 1/(32k) , L = 2 log X. Then
+                                                 ∑                           2λE (p) log p b
+           ran (F ) ≤ C0 k + UF ,         UF =         cp tF (p),   cp = −        √       ϕk (log p/L).
+                                                 p≤Y
+                                                                                L p
+
+Here tF (p) is the standard trace at unramiﬁed primes and zero at ramiﬁed primes or those in the
+ﬁxed list, including the bad primes. Use cp = 0 at bad primes. Take X suﬃciently large depending
+on k and the family. The absolute constant C0 absorbs the conductor and bounded prime-square
+                            ∑
+term, by kϕbk k∞ ≪ k and p≤Y (log p)/p ≪ log Y . Higher powers and omitted primes cost o(1)
+for each ﬁxed k.
+    For the 2kth moment, replace the tF (p) by independent variables with the local ﬁeld-counting
+laws. This costs o(1) in the normalized average. Indeed in each tuple of 2k primes the product of
+the distinct ones is at most Y 2k = X 1/16 . The error per tuple is
+
+                                          ≪k X −1/6 + X −1/3+ϵ+1/24
+
+by [BTT, Theorem 1.3], allowing dependence on the ﬁxed local tests. The secondary local factors
+are bounded and the ﬁnite number of repetitions aﬀects only the constant. The sum of the
+absolute coeﬃcient products is ≪k Y k = X 1/32 Ok (1). Thus the total error tends to zero.
+    The independent variables have mean zero by the unramiﬁed weights, and lie in [−1, 2]. Since
+∑ 2
+   cp ≪ k 2 (log Y )2 /L2 ≪ 1, Hoeﬀding’s inequality and integration of the tail give
+
+                                          lim sup AvF |UF |2k ≤ (C1 k)k
+                                          X→∞
+
+for an absolute C1 . For large ﬁxed R take k = bR/(2C0 )c and apply Markov’s inequality to obtain
+the asserted upper tail. In particular k = 1 gives a bounded second moment for ran (F ).
+    Finally partition by the ﬁrst inert prime in an inﬁnite sequence outside the ﬁxed list. The
+limiting mass of no occurrence among the ﬁrst j tends to zero with j, since each inert probability is
+bounded below and the ﬁnite lists have limiting independence. The contribution of this remaining
+set to the mean tends to zero by Cauchy–Schwarz. Apply Section 7 on each of the ﬁrst j pieces,
+then let j → ∞. This proves Theorem B.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                    11
+
+―― Page 12 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+9 Heegner points and an algebraic rank bound
+                                                                                          √
+Let D < −4 be a fundamental discriminant for which all primes of 2N split in K = Q( D).
+Write H for its Hilbert class ﬁeld and G0 = Gal(H/K). For a non-Galois cubic ﬁeld F with
+Disc F = D, the normal closure is cut out over K by a nontrivial unramiﬁed cubic character χ of
+G0 . In particular
+                                 L(E ⊗ ρF , s) = L(E/K, χ, s).
+The sign is −1. This follows from the classical Heegner hypothesis, or from the relative root
+number over F since the bad primes are unramiﬁed and Frobenius there has even permutation
+sign. At inﬁnity the complex cubic gives relative sign −1.
+    Suppose ran (F ) = 1. Let P ∈ E(H) be a conductor-one Heegner point under a modular
+parametrization based at inﬁnity. Gross–Zagier, for instance [CST, Theorem 1.1], gives eχ P 6= 0 in
+E(H)⊗C, with eχ the character idempotent. The coprimality, primitivity and splitting conditions
+hold by construction. The conjugate projection is nonzero too. For non-CM curves, [BD, Theorem
+2.2] gives multiplicity one by choosing a suﬃciently large auxiliary prime congruent to one modulo
+|G0 | at which the residual image is full. We give the needed nonreal-character argument including
+CM, to specify the precise image requirements.
+
+Auxiliary prime. Choose a suﬃciently large rational prime q ≡ 1 mod 3 prime to 6N D|G0 |,
+splitting also in the CM ﬁeld when present. Require that q avoid all component group orders over
+H at bad primes, and that both Heegner projections remain nonzero in E(H)/q. The latter holds
+away from ﬁnitely many primes by using the free part of E(H) and reducing the two nonzero
+projections over Q(µ3 ).
+    Put T = E[q], B = H(T ). The image of GH on T is the full rational image, since H/Q
+is unramiﬁed at N q and Q(T ) is unramiﬁed outside N q, hence the intersection is trivial. This
+image acts absolutely irreducibly with scalar endomorphisms and has H 1 (Gal(B/H), T ) = 0. For
+non-CM this follows from Serre’s open image theorem and the central scalar −1. For CM, good
+ordinary reduction at the split prime gives the diagonal action of inertia with characters 1 and
+the surjective cyclotomic character in the two CM lines. Conjugation interchanges the lines. This
+supplies the full diagonal subgroup and a swap, so the assertions follow again by the central scalar.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          12
+
+―― Page 13 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+Choosing a single auxiliary inert prime. Suppose the χ-space of E(H)/q has dimension at
+least two. Take two independent elements A = eχ P, A′ and their images cA, cA′ under complex
+conjugation. The latter belong to the distinct χ−1 -space. The four Kummer classes remain
+independent on restriction to B by the vanishing of H 1 just proved. Their simultaneous evaluation
+on GB surjects onto T 4 . Indeed its image is a submodule of four copies of a simple module with
+scalar endomorphisms, so any proper image would give a linear dependence. The common kernel
+cuts out a Galois extension over Q since the span of the four points is stable.
+    Choose g over B with evaluations a basis on A, A′ and zero on cA, cA′ . By Chebotarev choose
+a prime ℓ ∤ 6N Dq with a place in this Galois extension having arithmetic Frobenius cg. Thus ℓ is
+inert in K, the prime (ℓ) splits completely in H/K, and
+
+                                          ℓ + 1 ≡ aℓ (E) ≡ 0 mod q.
+
+At the selected place of H the Frobenius (cg)2 evaluates on A, A′ as the prescribed basis. Indeed
+the conjugate cgc evaluates to zero there by Kummer equivariance. Since the residue ﬁeld is Fℓ2
+and its Frobenius acts trivially on T , unramiﬁed Kummer theory identiﬁes E(Fℓ2 )/q with T by
+evaluation. Consequently                                            χ
+                                                       ⨁
+                                     (E(H)/q) −→ 
+                                               χ
+                                                             E(Hw )/q 
+                                                       w|ℓ
+
+is onto. Projection to one place identiﬁes the target with a two-dimensional space, since the
+places form a free transitive G0 -set. The localization of eχ−1 P is also nonzero. Indeed complex
+conjugation carries the Heegner point to a signed translate modulo torsion by the Atkin–Lehner
+involution [BD, Lemma 2.3], and q may be chosen prime to all torsion in E(H).
+
+A singular class. Let Hℓ be the ring class ﬁeld of conductor ℓ. The extension over H is cyclic
+of order ℓ + 1, unramiﬁed outside ℓ and totally ramiﬁed above ℓ. For a compatible point Pℓ we
+have
+                       TrHℓ /H Pℓ = aℓ P,     Pℓ ≡ Frℓ P at places over ℓ
+by the Heegner norm and reduction relations [BD, Proposition 3.2]. Here Frℓ acts by raising
+coordinates to their ℓth powers on the reduction.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        13
+
+―― Page 14 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+    For a generator σ of Gal(Hℓ /H) assign
+
+                                                      ℓ+1     aℓ
+                                          σ 7−→           Pℓ − P.
+                                                       q      q
+
+This value has trace zero. The resulting cyclic cocycle inﬂates to ν ∈ H 1 (H, E)[q], since its
+multiple by q is a coboundary by the group-ring identity
+
+                                                ∑
+                                                ℓ                    ∑
+                                                                     ℓ
+                                      (σ − 1)         iσ = ℓ + 1 −
+                                                       i
+                                                                           σi.
+                                                i=1                  i=0
+
+Away from ℓ the class is unramiﬁed and zero locally. Indeed the unramiﬁed cohomology for the
+connected part vanishes by Lang’s theorem and smooth lifting, while the bad component groups
+have order prime to q.
+   At the places above ℓ a local coboundary has zero reduction at σ by total ramiﬁcation. The
+reduction of our value is                    (               )
+                             W (P ),    W = (ℓ + 1)Frℓ − aℓ /q,
+where both scalar coeﬃcients are integers. On E(Fℓ2 ) this induces an isomorphism from the
+quotient by q to its q-torsion. On the q-primary subgroup decompose into the two eigenspaces of
+Frℓ with eigenvalues ±1. Their orders are the q-parts of ℓ + 1 ∓ aℓ , by the curve and its quadratic
+twist over Fℓ . Each is cyclic since both eigenlines in T are one-dimensional. The operator on
+each is multiplication, up to sign, by the corresponding order before taking its q-part, divided by
+q, as required. The prime-to-q subgroup maps to zero since qW annihilates the full group by the
+Frobenius polynomial.
+    These reductions commute with G0 because Hℓ /K is abelian. Thus eχ−1 ν is nonzero in the
+direct sum of the local groups above ℓ. By local Tate duality this component pairs perfectly with
+the χ-component of the direct sum of local points modulo q. Global reciprocity says it annihilates
+the image of all global points, since all other localizations vanish. This contradicts the surjectivity
+above.
+    It follows that the χ-space has dimension exactly one, also in characteristic zero, by the free
+Mordell–Weil lattice and the prime-to-q idempotent. This is the multiplicity of the standard
+representation in the points over the normal closure of F , by taking invariants under ker χ. A
+reﬂection ﬁxes one dimension in each standard copy and none in the sign representation. Therefore
+g(F ) = 1.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             14
+
+―― Page 15 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                    20 DECEMBER 2026
+
+
+
+10 The family and its lower proportion
+Within the family in Theorem A with fundamental negative D and 2N split in K, all ran (F ) are
+odd. By Theorem B the lower proportion with ran (F ) = 1 is at least 1/4, since all others have
+order at least three. Section 9 proves that each simple zero here gives exactly one new rank.
+    The complex signature has limiting mass 3/4. At every prime, excluding total ramiﬁcation
+replaces the ﬁnite local mass 1 + 1/p + 1/p2 by 1 + 1/p. At primes dividing 2N , we instead need
+the split quadratic resolvent, whose unramiﬁed cubic mass is 1/6 + 1/3 = 1/2. This gives the
+limiting proportion
+
+                        3∏     1 + 1/p     ∏      p       3ζ(3) ∏       p
+                                         2
+                                                        =                     .
+                        4 p 1 + 1/p + 1/p p|2N 2(p + 1)   4ζ(2) p|2N 2(p + 1)
+
+This calculation includes the dyadic condition. Multiplying by 1/4 proves Theorem A.             □
+
+A recent proposed input for G. Apply [Ch, Theorem 12.1] over Q to one degree-one elliptic
+cohomology factor with its ﬁnite-image twist. The non-CM degree list consists of the single integer
+one, and the CM case is allowed separately. Each standard representation for an S3 ﬁeld is induced
+from a cubic character over a quadratic ﬁeld, a single cyclic step from Q. Dirichlet characters
+already live over Q. Thus the theorem as stated includes G. The uniform dependence in (1) then
+comes from the usual explicit formula, independently of any constants in ﬁxed-character prime
+sum estimates in [Ch]. This implication does not verify that preprint or its inputs.
+
+What this leaves open. The Heegner argument gives a rank upper bound for a simple zero
+in the indicated sector only. Even on this sector the estimate 5/2 allows a substantial population
+of triple zeros. For all signatures and ﬁxed ﬁnite local conditions, the same mean bound shows
+that at least a quarter of the negative-relative-sign ﬁelds have analytic order one, provided this
+sign has positive density. We do not deduce the corresponding algebraic conclusion for general
+signatures.
+    On the analytic side the current prime bound stops where P reaches X. Enlarging Fourier
+support to a number greater than one would require control past P = X 2 and sign-dependent
+main terms. Even an upper bound on mean analytic rank near the parity minimum would still
+require a low-rank implication for the other local sectors.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                         15
+
+―― Page 16 of 16 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+Sources and comparisons
+        A V. Ahlquist, Averages of Artin characters and their relation to the Davenport–Heilbronn
+          theorem, October 2026 preprint. See Theorem 1.12, (4.2) and Section 5.4. The passage
+          to reﬂected cubic characters in a Shintani dual sum follows the approach of this paper.
+          Its theorem on Artin zeros does not directly treat the elliptic twists.
+
+      BD M. Bertolini and H. Darmon, Kolyvagin’s descent and Mordell–Weil groups over ring
+         class ﬁelds, J. Reine Angew. Math. 412 (1990), 63–74. See Sections 2–3. We use the
+         norm and congruence of Heegner points and give a single-prime argument for a nonreal
+         character.
+
+    BTT M. Bhargava, T. Taniguchi and F. Thorne, Improved error estimates for the Davenport–
+        Heilbronn theorems, Theorems 1.2, 1.3 and 2.4 and Table 1. The normalization of the
+        dual cubic lattice is that of this paper.
+
+       Ch W. Chen, Joint Frobenius distributions for elliptic curves over Q and the strong Tate
+          conjecture, Hexagon 2612.04694v2, Theorem 12.1. Unveriﬁed preprint.
+
+     Cho P. J. Cho, Analytic ranks of elliptic curves over number ﬁelds, Sections 2 and 5. The
+         explicit formula for Sd ﬁelds and the orthogonal prime-square term are prior work.
+
+    CST L. Cai, J. Shu and Y. Tian, Explicit Gross–Zagier and Waldspurger formulae, Algebra
+        Number Theory 8 (2014), 2523–2572, Theorem 1.1.
+
+        G P. Graham, Elliptic curves with rank zero and rank one over positive proportions of
+          cubic ﬁelds, December 2026 preprint. Section 5 combines Heegner points and [BD] for
+          special curves. This note uses GRH for a diﬀerent approach to a positive proportion.
+
+       IK H. Iwaniec and E. Kowalski, Analytic Number Theory, AMS Colloquium Publications
+          53, 2004, Chapter 5.
+
+    LOT R. J. Lemke Oliver and F. Thorne, Rank growth of elliptic curves in nonabelian exten-
+        sions, Int. Math. Res. Not. IMRN 2021, 18411–18441.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                       16

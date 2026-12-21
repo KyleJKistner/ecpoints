@@ -1,0 +1,396 @@
+Cubic_Points.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 9 ――
+
+RESEARCH DRAFT                                                            20 DECEMBER 2026
+
+
+No new points in nonabelian extensions
+with a quadratic subfield
+We count fields up to isomorphism by absolute discriminant. Write E (s) for the quadratic twist
+of an elliptic curve E/Q by the squareclass of s. Put Dih(A) = A⋊C2 with the involution acting
+by inversion. The following proposed result uses classical descent, a theorem on quadratic twists
+and class field theory. No distribution result from the earlier manuscript on abelian extensions
+is an input.
+
+Theorem 1. Let ϕ : E → E ′ be a rational isogeny of degree three. Assume
+
+                               Sel3 (E/Q) = 0,               b = 0.
+                                                     E ′ (Q)[ϕ]
+
+Then a positive lower proportion of all cubic fields L have nonabelian Galois closure M with
+
+                      Sel3 (E/M ) = 0,      E(J) = E(Q)      (Q ⊆ J ⊆ M ).                     (1)
+
+The same holds for a positive lower proportion of all S3 -Galois sextic fields M , ordered by their
+own discriminants.
+    More generally, fix a nontrivial finite abelian 3-group A of order n. There are ≫E,A X 1/n
+Galois extensions M/Q with group Dih(A), | disc M | ≤ X and (1). There are ≫E,A X 2/(n−1)
+fields L of degree n, | disc L| ≤ X, for which the Galois closure M has this group and satisfies
+(1).
+
+Corollary 2. For each rational 3-isogeny, a positive lower proportion of its quadratic twists,
+ordered by the absolute value of the squarefree parameter, satisfy the hypotheses of Theorem 1.
+For the curve y 2 + y = x3 + x2 + x at least one quarter of the twists do.
+
+Example. For the twist of this curve by −163 our lower bound in (1) exceeds 1.05% of all
+cubic fields. There is also a separate positive lower bound in the totally real cubic family.
+Scope. The base curve has rank zero. The lower bounds allow the majority of fields to remain
+undecided. For n > 3 we claim lower counts, without a density assertion. All constants can
+depend on the fixed curve and group.
+Prior work. Graham [G] already proposes a positive-proportion rank-zero theorem for certain
+twists of the conductor-19 curve in negative-discriminant cubic fields, with additional analytic
+and rank-one conclusions. We follow his approach of varying the quadratic resolvent with a
+fixed auxiliary conductor, as well as his dual descent and local argument for the conductor-19
+twists. We develop the algebraic argument separately, allowing many auxiliary primes, splitting
+constraints, both signatures in the example and larger groups. No priority claim is made.
+
+
+
+
+                                                 1
+
+―― Page 2 of 9 ――
+
+1. Selecting the quadratic subfield
+Let ω be the mod-three cyclotomic character. The characters of the kernels of ϕ and its dual
+are ψ and ωψ, respectively. Both are nontrivial under Theorem 1, since E(Q)/3E(Q) embeds
+into Sel3 (E/Q) and E(Q) is finitely generated. Denote the global Selmer ratio of ϕs on E (s) by
+                                          (                          )
+                                     ∏ # E ′(s) (Qv )/ϕs E (s) (Qv )
+                            c(ϕs ) =                                   .
+                                      v
+                                              #E (s) (Qv )[ϕs ]
+
+Lemma 3. There is a set of squareclasses defined by finitely many local conditions on which
+c(ϕs ) = 1. One may further require s to be a local square at any additional finite set of primes
+away from 2, 3 and the bad primes. In each such nonempty family the lower proportion of
+twists with trivial 3-Selmer group is at least 1/2.
+
+Proof. The existence of a ratio-one pattern over Q is proved in [BKLOS, §11, proof of Theorem
+2.6]. Its dependence on finitely many places is explained there in §9.1. At ℓ > 3 of good
+reduction, an unramified twist is good and a ramified twist has type I0∗ , so the ratio is always one
+by [BKLOS, Propositions 10.4 and 10.6]. Fix the pattern at infinity, 2, 3 and the bad primes.
+Extra local requirements at the indicated primes are compatible by weak approximation. Every
+nonempty open pattern of these squareclasses has positive density among signed squarefree
+integers by the squarefree sieve.
+   By [BKLOS, Theorem 2.1] the mean size of Selϕs (E (s) /Q) is two on this family. A nontrivial
+group has at least three elements. Thus at least half in lower proportion are trivial. Outside
+at most two twist classes neither kernel has nonzero rational points. Cassels’ formula [BKLOS,
+(9.2)] gives equality of the two isogeny Selmer sizes there. When both are one, the exact
+sequence for ϕbs ϕs = [3] gives Sel3 (E (s) /Q) = 0 by [BKLOS, Lemma 9.1].
+
+   This proves Corollary 2, using also the ratio-one density 1/2 for 19a3 in [BKLOS, §2, after
+Theorem 2.6]. The argument imposes no condition on the ratio of the original isogeny in
+Theorem 1.
+                 √
+   Write k = Q( s) and D = disc k. For a twist chosen as in the lemma with trivial Selmer
+group, restriction and corestriction give
+
+                          Sel3 (E/k) ≃ Sel3 (E/Q) ⊕ Sel3 (E (s) /Q) = 0.                         (2)
+
+Indeed, two is invertible on these groups, so the two eigenspaces descend by averaging, with
+the same statement for the local Kummer images. In particular E(k)[3] = 0. We may discard
+finitely many D. Since |D| ≤ 4|s| for the squarefree representative, the number of eligible
+quadratic fields with |D| ≤ Y is ≫ Y .
+
+
+
+
+                                                 2
+
+―― Page 3 of 9 ――
+
+2. Building the nonabelian extension
+Write e = exp A = 3a , r = dimF3 (A/3A), and take a finite set S of rational primes containing
+2, 3 and all primes of bad reduction. Choose m = r + 1 + #S distinct primes qi outside S with
+
+                                qi ≡ 1 (mod e),       ψ(Frobqi ) = −1.
+
+The unique quadratic subfield of Q(ζe ) corresponds to ω. Thus ψ ̸= 1, ω gives the required
+primes by Chebotarev. The diagonal characters of E[3] both take value −1 at these primes, so
+
+                                            E(Fqi )[3] = 0.                                  (3)
+          ∏
+Set b =       i qi and use Lemma 3 with the additional splitting of each qi in k.
+
+Lemma 4. For each such k there exists a finite Galois extension M/Q with Gal(M/k) ≃ A
+and Gal(M/Q) ≃ Dih(A). Only primes over b can ramify in M/k, and every prime over S
+splits completely there.
+
+Proof. Use the ordinary ray class group of k of modulus bOk . Its defining exact sequence is
+
+                           Ok× −→ (Ok /bOk )× −→ Clb (k) −→ Cl(k) −→ 1.
+
+Take the minus part of the 3-primary groups, using (1 − τ )/2 for the nontrivial automorphism
+τ of k/Q. This is exact on finite abelian groups after √ taking 3-parts. For the units take their
+finite image before this operation. Exclude k = Q( −3). The unit image costs at most one
+generator by Dirichlet’s unit theorem. At each split qi the two factors are exchanged, so the
+minus part contributes a cyclic group of order 3v3 (qi −1) ≥ e.
+   For a finite abelian 3-group B let ua (B) = dimF3 (3a−1 B)[3]. This counts the cyclic factors
+of order at least e. It is monotone under inclusion. On passing to a quotient by a subgroup
+generated by t elements it falls by at most t, since the kernel on the displayed vector space is
+contained in the 3-torsion of that subgroup. Hence the minus ray group has ua ≥ m − 1. Kill
+the images of the primes above S. In the minus quotient a conjugate pair has opposite images,
+and a fixed prime has zero image. This costs at most #S generators. The resulting group has
+at least r factors of order at least e, hence has a quotient A.
+   The quotient is equivariant for inversion. By class field theory its field M is Galois over Q
+with the stated ramification and splitting. A lift of τ has square in A fixed by inversion, hence
+square one. This proves the asserted group structure.
+
+
+
+
+                                                  3
+
+―― Page 4 of 9 ――
+
+3. Descent and counting
+Lemma 5. If (2) holds, the extension of Lemma 4 satisfies Sel3 (E/M ) = 0.
+
+Proof. Put G = Gal(M/k). A nonzero finite F3 [G]-module has a nonzero fixed vector by orbit
+counting. Applied to E(M )[3] this gives E(M )[3] = 0. Inflation–restriction now identifies
+H 1 (k, E[3]) with H 1 (M, E[3])G .
+   It remains to descend the Selmer conditions. For w | v, the local obstruction lies in the kernel
+of H 1 (kv , E) → H 1 (Mw , E) on classes killed by three, by the local Kummer sequence. This
+kernel is zero at split places. Elsewhere it is enough by local Tate duality that the norm onto
+E(kv ) be surjective. At an unramified place of good reduction this follows from the finite-field
+norm and the trace on the successive formal group quotients. The finite-field norm is surjective
+by Lang’s theorem and cyclic cohomology for the finite group of points, and the formal group
+argument uses completeness. At a prime over qi , good reduction and (3) make multiplication
+by three bijective on E(kv ), since the formal group is pro-qi and kv = Qqi . The norm contains
+the multiples by [Mw : kv ], a power of three. These cases exhaust the places since archimedean
+completions cannot extend in odd degree.
+   Consequently Sel3 (E/M )G = 0 by (2), so Sel3 (E/M ) = 0 by orbit counting. This is the local
+norm argument underlying [B], used here with explicit splitting at all problematic places.
+
+Points. The Kummer injection yields rank zero over M . Only finitely many torsion points
+of E have degree at most 2n, by Northcott and the bounded difference between naive and
+canonical heights. Each nonrational point P in E(M ) determines k: the normal closure of
+Q(P ) inside M contains k. Indeed a proper normal subgroup of Dih(A) is contained in A,
+since a reflection and its conjugates generate the whole group when squaring is bijective on A.
+Moreover A has index two and is the unique such subgroup. Removing finitely many k proves
+equality of points over all intermediate fields.
+                                 ′
+Discriminants. Let L = M ⟨τ ⟩ for a reflection τ ′ . Its normal closure is M . Write ∆J =
+| disc J|. By the conductor–discriminant formula for M/k,
+
+               ∆M ≤ |D|n b2(n−1) ,      ∆M = |D|∆2L ,       ∆L ≤ |D|(n−1)/2 bn−1 .             (4)
+
+For the middle equality, the regular character plus twice the trivial character equals the per-
+mutation character on GQ /Gk plus twice that on GQ /GL . This follows by counting fixed cosets
+at the identity, nonidentity rotations and reflections. Take Artin conductors.
+
+
+
+
+                                                4
+
+―― Page 5 of 9 ――
+
+4. A fixed example and numerical bounds
+Distinct k give distinct M and L. Applying the linear count after (2) to (4) proves the asserted
+lower counts. For n = 3 the totals are asymptotic to X/(3ζ(3)) for cubic fields and to C6 X 1/3
+for S3 -sextics, with C6 > 0 [DH, TT]. This proves Theorem 1.
+                                                            (−163)
+The curve. Let E0 be y 2 + y = x3 + x2 + x, and E = E0           . The tangent y = x has triple
+contact at (0, 0), which generates a rational order-three kernel. The quotient E0′ has equation
+
+                                  y 2 + y = x3 + x2 − 9x − 15.
+
+For example the quotient map uses X = x + 2/x + 1/x2 and Y + 1/2 = (y + 1/2)dX/dx.
+The discriminants are −19 and −193 , with c4 = −32, 448, respectively. The source has split
+multiplicative reduction at 19 since −c6 = −8 is a square modulo 19.
+  For a fundamental discriminant D prime to 3 · 19, consider t = −163D. The ratio c(ϕ0,t ) is
+one when
+                   D > 0, (D/19) = +1        or     D < 0, (D/19) = −1.                  (5)
+Here (·/ℓ) denotes the Legendre symbol. Indeed (−163/19) = −1. For a split multiplicative
+twist at 19 the local factor is 3 and for a nonsplit twist it is one, by [BKLOS, Proposition
+10.4]. The real factor is 1/3 for t > 0 and one for t < 0. At 3 the unramified twist has good
+reduction with separated kernel points over the maximal unramified extension, since (0, 0) and
+its negative reduce to distinct nonidentity points. The isogeny is therefore étale there, giving
+ratio one. Elsewhere a good unramified twist gives one. At a good prime other than 3 where
+the twist is ramified, both twisted kernel characters are ramified, so both invariant groups are
+                                                                 (t)
+zero. The local Euler characteristic and duality give H 1 (Qℓ , E0 [ϕ0,t ]) = 0, hence local ratio
+one. This also treats ℓ = 2.
+Base descent. √ Take D = 1 in the ratio calculation. Both kernel characters for E are nontrivial.
+Over K = Q( −163) the dual kernel becomes µ3 , so restriction embeds the dual Selmer group
+in the anti-invariant part of K × /K ×3 . At good primes away from 3 its valuations are zero
+modulo 3 by unramifiedness. Above 3, 19, 163 each place is fixed by conjugation, so anti-
+invariance
+      √    forces the same result. The class number of K is one by the Minkowski bound
+(2/π) 163 < 9, since 2, 3, 5, 7 are inert. Thus a representative is a cube times a unit, and
+±1 are cubes. The dual Selmer group vanishes and the ratio-one argument proves the base
+hypothesis.
+
+
+
+
+                                                5
+
+―― Page 6 of 9 ――
+
+5. Counting the example
+At 7 and 13 the quadratic character of −163 is negative. Both primes are one modulo three
+and hence satisfy (3). The only bad primes are 19 and 163. Over the quadratic fields in (5),
+the first remains of type I1 and at the second the curve has either good reduction or type I0∗
+because E0 is good there. Their geometric component groups have order prime to three. Thus
+no extra splitting conditions are needed at the bad primes in the ray construction. For an
+unramified extension of 3-power degree the local norm surjects on the connected part by the
+same Lang and formal group argument as in Lemma 5. On the components already rational
+over the base it suﬀices to multiply by the local degree, which is invertible there. This gives
+surjectivity on all points. The same unramified norm argument applies at 3 by good reduction.
+   For negative D as in (5), require 7 split and use only b = 7. Imaginary quadratic units
+cost no generator after excluding D = −3. For positive D require both 7 and 13 split and use
+b = 91 to allow for one unit generator. In either case take A = C3 . Among 0 < |D| ≤ Y the
+corresponding numbers of fundamental discriminants in these two families are asymptotic to
+α− Y, α+ Y with
+                                      3 3 19 7               13
+                               α− = 2          ,    α + = α− .
+                                     π 4 40 16               28
+Indeed the signed count for each sign is 3Y /π 2 to leading order. For an odd prime ℓ the
+local weights are ℓ/(ℓ + 1) for being unramified, split equally between the two signs. These
+multiply by the squarefree sieve, applied separately for the finitely many cases at two. The
+same partition at two makes |D| a fixed multiple of the height in [BKLOS]. We apply [BKLOS,
+Theorem 2.1] to the fixed isogeny ϕ = ϕ0,−163 with varying s = [D]. The ratio calculation (5)
+and the proof of Lemma 3 therefore retain at least half in lower proportion in each family. By
+(4), the lower fraction of all cubic fields in (1) is at least
+
+                                  3ζ(3) ( α−   α+ )
+                                             +      > 0.0017.
+                                    2     72   912
+
+For the S3 -sextics the lower bound is (α− /74/3 + α+ /914/3 )/(2C6 ). These are conservative
+asymptotic bounds.
+Limit of this argument. If ψ = 1, the base already has rational three-torsion. If ψ = ω,
+the dual kernel is rational. Neither case has primes as in (3) with q ≡ 1 mod 3. Taking q inert
+in the quadratic field does not fix this issue, since the two characters become trivial over Fq2 ,
+forcing a nonzero fixed vector.
+
+
+
+
+                                                6
+
+―― Page 7 of 9 ――
+
+6. Allowing ramification at three
+                                                            (−163)
+A further contribution uses the same fixed curve E = E0        . Now require 3 | D and impose
+(5) at 19 and infinity, with 19 ∤ D. We distinguish the ratio of a twist over Q3 from the norm
+on the fixed curve over the quadratic completion.
+Twist ratio. In the two equations of Section 4 complete the square using y + 1/2. For the
+twist by t = −163D multiply the three remaining coeﬀicients a2 , a4 , a6 by t, t2 , t3 respectively.
+Both models are integral at 3 and have discriminant valuation six, hence are minimal. The
+normalized isogeny still pulls the target differential back to the source differential since the
+two twisting changes of variables have identical scaling. Both curves have type I0∗ by [BKLOS,
+Proposition 10.6]. The Tamagawa numbers are prime to three, and the local ratio is a power
+of three. By [BKLOS, Theorem 10.5] it equals one. The other factors in (5) are unchanged.
+Lemma 3’s lower bound 1/2 thus applies also on each of these profiles, with the isogeny on E
+fixed and s = [D] varying.
+Descent at three. The reduction of E0 at three has six points. Direct counting, or the
+nonsquare
+       √ twist, gives #Ẽ(F3 ) = 2. Thus E is good ordinary and non-anomalous over k3 , since
+k = Q( D) is ramified at three with unchanged residue field. For a cyclic cubic local extension
+the obstruction kernel in Lemma 5 vanishes even in the ramified case by [B, Proposition 5.9].
+The split case is immediate. At 19 and 163 the unramified norm argument of Section 5 still
+applies.
+Ray groups. For D < 0 use modulus 3Ok . The local residue ring is F3 [ϵ]/ϵ2 with √ conjugation
+negating ϵ. Its unit group has a minus part of order three. Exclude k = Q( −3). Imagi-
+nary quadratic units cost no generator, so we obtain at least one cyclic cubic quotient with
+discriminant of the cubic subfield at most 9|D|.
+   For either sign, if k3 = Q3 (µ3 ) also use modulus 9Ok . Write p for the maximal ideal of
+O = Ok3 . The group (1 + p)/(1 + 9O) has order 27 and exponent three. Indeed µ3 maps onto
+(1 + p)/(1 + 3O) and cubing 1 + 3O  √ lands in 1 + 9O. The invariant part has order three by
+averaging, or by writing O = Z3 [ −3] and taking invariants modulo nine. The minus part
+therefore has dimension two. The minus ray group has rank at least two in the imaginary case
+and one in the real case, after allowing one unit generator. No additional splitting constraints
+are used here.
+
+
+
+
+                                                 7
+
+―― Page 8 of 9 ――
+
+7. Combined lower bound
+For D < 0 in the cyclotomic local case we obtain at least four distinct cubic fields of discriminant
+at most 81|D| in absolute value. Choose a modulus-three character, inflate it to modulus nine
+and extend it to an independent pair. Their span gives four lines over F3 . Different kernels give
+different normal closures, hence different cubic fields up to isomorphism. A field from modulus
+three is available also at modulus nine. Count one such field with cutoff 9|D| and three further
+fields with cutoff 81|D|. For D > 0 in the cyclotomic case count one field with cutoff 81|D|.
+    For clarity let
+                                                 3 19
+                                            γ= 2 .
+                                                π 40
+The local probability of ramification at three is 1/4. Either ramified quadratic completion
+has mass 1/8, by separating the nonzero residues of D/3 modulo three. The table lists the
+contributions before the factor 1/2 for vanishing Selmer group. The two rows for negative
+D ramified at three overlap in their quadratic fields, and use disjoint cubic fields as specified
+above. No other rows overlap.
+
+            Quadratic family subject to (5) Density coeﬀicient b Multiplicity
+            D < 0, 3 ∤ D, 7 split                  α−          7      1
+            D > 0, 3 ∤ D, 7, 13 split              α+          91     1
+            D < 0, 3 | D                           γ/4         3      1
+            D < 0, k3 = Q3 (µ3 )                   γ/8         9      3
+            D > 0, k3 = Q3 (µ3 )                   γ/8         9      1
+
+The modulus is bOk in each row. Formula (4) uses only the fact that each character conductor
+divides that modulus, so it applies also to 3 and 9. The resulting lower proportion among all
+cubic fields is
+                          (                           )
+                   3ζ(3) α−       α+       γ      4γ
+                               + 2+           +         = 0.0105866098 . . .
+                     2      49    91     4 · 9 8 · 81
+
+On each counted field the conclusion is equality of points over the whole normal closure, outside
+the finite exceptions described earlier. In the sextic ordering, replace 3ζ(3)/2 by 1/(2C6 ) and
+the denominators b2 arising from the conductor by b4/3 .
+Interpretation. A lower bound of 1.05% gives no estimate of the actual limiting frequency.
+The first two rows alone give the weaker 0.17% bound without any ramified ordinary norm
+calculation at three.
+
+
+
+
+                                                 8
+
+―― Page 9 of 9 ――
+
+References and proof status
+[BKLOS] M. Bhargava, Z. Klagsbrun, R. J. Lemke Oliver and A. Shnidman, Three-isogeny
+        Selmer groups and ranks of abelian varieties in quadratic twist families over a num-
+        ber field. arXiv:1709.09790. We use Theorem 2.1, Lemma 9.1, (9.2), the local ratio
+        calculations of §10 and the proof of Theorem 2.6 in §11.
+
+[B]       J. Brau, Selmer groups of elliptic curves in degree p extensions. arXiv:1401.3304. See
+          in particular the local conditions for good reduction.
+
+[DH]      H. Davenport and H. Heilbronn, On the density of discriminants of cubic fields
+          II, Proc. Roy. Soc. London Ser. A 322 (1971), 405–420. See also M. Bhargava, A.
+          Shankar and J. Tsimerman, arXiv:1005.0672, Theorem 1.
+
+[TT]      T. Taniguchi and F. Thorne, An error estimate for counting S3 -sextic number fields.
+          arXiv:1208.2170, (1.1), refining Belabas–Fouvry and Bhargava–Wood. We use only
+          the main term.
+
+[G]       P. Graham, Elliptic curves with rank zero and rank one over positive proportions
+          of cubic fields, Hexagon 2612.00556v1, 4 December 2026, especially pp. 2–3 and §4.
+          This is an AI-assisted preprint marked unreviewed. It is a source of the construction
+          and a priority comparison. Its claims are not hypotheses in the proofs here.
+
+Verification. This is an AI-assisted mathematical argument for specialist review. It has
+not been formalized or independently certified. In particular the reader should check the use
+of the minus ray quotient with splitting conditions, the local norms at the bad primes, the
+ramified calculation at three and the conversion from twist heights to discriminants. No BSD
+or Riemann hypothesis is assumed.
+
+
+
+
+                                               9

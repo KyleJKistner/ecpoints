@@ -1,0 +1,307 @@
+Cubic_Pencils.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 7 ――
+
+RESEARCH DRAFT                /    CUBIC FIELDS                                        20 DECEMBER 2026
+
+
+Multiple rank gains supplied by cubic pencils
+Counting ﬁelds when the points may be arbitrarily large
+
+    Fix E/Q, a smooth projective geometrically integral curve C/Q, and a degree-three map
+π : C → P1 . Suppose there are two morphisms C → E deﬁned over Q and independent modulo
+constant maps over Z. This is the geometric setup for producing two independent points by
+specialization. Count distinct cubic ﬁelds of absolute discriminant at most X obtained from a
+ﬁbre over a rational parameter t which is one closed point. Call this number Nπ (X). The points
+on E need not be small.
+
+Theorem A. Assume the ordinary abc conjecture over Q. Then
+
+                                             Nπ (X) ≪π,ϵ X 1/2+ϵ .
+
+In fact this holds for any degree-three map from a curve of genus at least two. No upper bound
+on the parameter height is imposed.
+
+Theorem B. Without abc the following two tests apply.
+   1. If some Galois element acts without ﬁxed points on the nonempty set of simple branch
+      values, Nπ (X) = o(X) without any height restriction.
+   2. If there are at least three totally ramiﬁed branch values, the count restricted to h(t) ≤
+      A log X is ≪π,A,ϵ X 1/2+ϵ for every ﬁxed A > 0. Here h is absolute logarithmic height.
+
+   The conclusions persist for a ﬁxed ﬁnite union of such families, with the corresponding as-
+sumptions. All constants may depend on the maps. They give no estimate for a union over a
+growing list of maps.
+
+
+
+
+Proposed arguments for review. The proof uses the specialization method of König and Legrand, keeping separate
+track of both inertia types in the cubic discriminant. The borderline case uses a family of diagonal cubics.
+
+―― Page 2 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+1 Branch values and ﬁeld discriminants
+Independence implies g(C) ≥ 2. A nonconstant map to E excludes genus zero. In genus one,
+the induced maps on the Jacobian lie in a group of rank at most one, since a nonzero map is an
+isogeny and End0Q (E) = Q. A map inducing zero on the Jacobian is constant. In the rest of the
+argument only the genus is used.
+    If the splitting ﬁeld of the generic ﬁbre has arithmetic group C3 , only cyclic ﬁelds occur. If it
+has arithmetic group S3 and geometric
+                                √        group C3 , the noncyclic specializations have ﬁxed quadratic
+                                                                                                 √
+resolvent. Both cases give Oπ ( X log(2X)). Indeed cyclic cubic characters have conductor ≪ X
+with at most O(2ω(f ) ) choices at each conductor f . For a ﬁxed quadratic resolvent, noncyclic cubic
+ﬁelds correspond to inverse pairs of cubic characters over the resolvent negated by√conjugation.
+Away from a ﬁxed set the conductor comes from a squarefree rational integer f ≪ X, with at
+most two nonzero local unit choices per prime by this symmetry. The ﬁxed primes and class group
+                                           ∑
+cost a bounded factor. Sum by 2ω(f ) ≤ d|f 1. Cyclic specializations may also be discarded in
+the other cases.
+    Suppose now that the geometric group is S3 . Let r count simple branch values and s totally
+ramiﬁed branch values over Q. Then
+
+                                 r + 2s = 2g(C) + 4 ≥ 8,    r ≥ 2 even.
+
+The ﬁrst identity is Riemann–Hurwitz. The sign cover is a geometrically connected double cover
+branched at the simple branch values, giving the second assertion.
+   For primitive coordinates t = [a : b] take squarefree homogeneous integral forms R(a, b), T (a, b)
+cutting out these reduced divisors, of degrees r, s, respectively. An empty divisor gives the constant
+one. Outside ﬁnitely many primes the two values are coprime and the following rules hold.
+   1. At p | R(a, b) inertia is a transposition exactly for odd valuation, and trivial otherwise.
+   2. At p | T (a, b) inertia is a three-cycle exactly if the valuation is nonzero modulo three, and
+      trivial otherwise.
+   3. There is no other ramiﬁcation.
+These are the tame specialization inertia rules [KL]. Locally, after unramiﬁed base change and
+away from the bad models, a branch parameter is a unit times the eth power of a uniformizer.
+Taking roots of the unit after unramiﬁed extension gives inertia order e/ gcd(e, v) at valuation v.
+The squarefree forms measure that valuation since the branch sections are separated. In particular
+if u, v are the two products of good primes with transposition and three-cycle inertia, respectively,
+then uv 2 ≤ | Disc F | ≤ X by tame discriminants.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             2
+
+―― Page 3 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                           20 DECEMBER 2026
+
+
+
+2 A local obstruction and a height bound
+For Theorem B(i), Chebotarev supplies a positive density of good primes where R has no projective
+root. A specialized ﬁeld cannot have simple ramiﬁcation there. The limiting proportion of cubic
+ﬁelds simply ramiﬁed at a ﬁxed such p is p/(p2 + p + 1), independently on any ﬁnite list [BTT].
+The product of the complementary proportions tends to zero since the sum of the reciprocals
+diverges. Taking the ﬁeld limit ﬁrst proves the assertion.
+   For Theorem A, assume abc over Q. Put H = max(|a|, |b|). For any η > 0 we have
+
+                       (r + s − 2 − η) log H ≤ log rad |R(a, b)T (a, b)| + Oπ,η (1).                  (1)
+
+Here rad n is the product of the distinct prime divisors. To recall the reduction, choose a Belyi
+function over Q on P1 sending the branch set into {0, 1, ∞}, with all its own branch values there.
+The elementary Belyi construction ﬁrst maps the Galois-stable set into the rationals by composing
+with polynomials vanishing at its nonrational points. At each step include the critical values, so
+the number of nonrational points decreases. Keep inﬁnity separate as a rational critical value.
+Scale the ﬁnite aﬃne rational set into [0, 1] and adjoin the endpoints. For any interior point
+i/(i + j) with i, j positive integers use the polynomial xi (1 − x)j normalized to one there. The
+image contains both endpoints and has fewer points. This proves the required assertion, after a
+change of coordinates avoiding inﬁnity initially.
+    For degree m the three ﬁbres together have m+2 distinct points by Riemann–Hurwitz. Outside
+our branch set they give a form of degree m + 2 − r − s. Apply abc to the Belyi value at t and
+its complement. The height is m log H + O(1) and the radical is supported on primes of RT , the
+extra form and a ﬁxed set. Bounding the extra form by O(H m+2−r−s ) and choosing the abc error
+small proves (1). Finitely many exceptional parameters cost O(1).
+    At a good prime of valuation j > 0 in R, use 1 ≤ j/2 + 12 12∤j . For T use 1 ≤ j/3 + 32 13∤j . Thus
+
+                     log rad |RT | ≤ (r/2 + s/3) log H + 21 log u + 23 log v + Oπ (1).
+
+Using uv 2 ≤ X gives
+                                      H r/2+2s/3−2−η ≪π,η X 1/2 v −1/3 .                              (2)
+The exponent before subtracting η is at least one. In particular log H ≪π log X, which is all we
+need for s ≥ 3.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                3
+
+―― Page 4 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                      20 DECEMBER 2026
+
+
+
+3 Counting with at most two total branch values
+If s = 0, then r ≥ 8. Equation (2) gives H ≪ X 1/4+ϵ/2 after decreasing η, so counting rational
+parameters proves Theorem A. We retain v in the other two cases.
+
+Counting values. For s = 1 or 2, a nonzero value T (a, b) for a given v is a cube times a signed
+cube-free integer w. Outside the ﬁxed bad primes, the primes of w are exactly those dividing v.
+In particular |w| ≥ v and the number of choices for w is Oπ (2ω(v) ). Thus if H ≤ B the number of
+values is
+                                      ≪π 2ω(v) B s/3 v −1/3 .
+A ﬁxed nonzero value of a linear form has Oπ (B) representations in this box. For a squarefree
+quadratic form there are Oπ,ϵ (B ϵ ) representations. In the split case use divisors of a ﬁxed multiple
+of the value. Otherwise, write the form as a ﬁxed rational multiple of the norm of an integral
+linear expression in a quadratic ﬁeld. The ideal count is bounded by the divisor function of the
+absolute norm. For each principal ideal the generators satisfying the box constraints in both
+embeddings diﬀer by one of Oπ (1 + log B) units, since the norm is a nonzero integer.
+
+One total branch value. Now r ≥ 6 and (2) permits B = CX 3/10+δ v −1/5 for arbitrarily small
+ﬁxed δ > 0. Since v ≤ |T | ≪ B, we have v ≪ X 1/4+δ . Counting the representations above gives
+                                                  ∑
+                                 ≪ X 2/5+O(δ)               v −3/5 ≪ X 1/2+O(δ) .
+                                                v≪X 1/4+δ
+
+Here and below we absorb 2ω(v) into Oδ (X δ ).
+
+Two total branch values. Here r ≥ 4 and we may take B = CX 3/8+δ v −1/4 . Counting the
+quadratic representations gives
+                                                  ∑
+                                  ≪ X 1/4+O(δ)          v −1/2 ≪ X 1/2+O(δ) .
+                                                    √
+                                                 v≤ X
+
+Choose δ suﬃciently small in terms of ϵ. The extra saving over counting every parameter in the
+largest box comes from the restriction on the cube-free part of T .
+
+
+
+
+Research draft · Subject to veriﬁcation                                                              4
+
+―― Page 5 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+4 Three or more total branch values
+We now prove Theorem B(ii) unconditionally. It completes Theorem A by (2). Work over a
+ﬁxed number ﬁeld k splitting the branch set and containing µ3 . Send three chosen total branch
+values to 0, 1, ∞ by a fractional linear transformation deﬁned over k. Write z for the transformed
+parameter. We have h(z) ≤ A log X + Oπ (1). Enlarge the ﬁxed ﬁnite set of bad primes to include
+those ramiﬁed in k, those of bad reduction of the transformation and those at which branch values
+meet.
+    Let v0 be the product of the good rational primes with some place of k above them where z or
+1 − z has valuation nonzero modulo three. At such a place the original parameter meets a chosen
+branch value with multiplicity prime to three. Thus v0 | v by specialization. Moreover z(1 − z)
+has valuation nonzero modulo three at each such place. At a pole the two valuations are equal,
+and elsewhere at most one is nonzero.
+
+                                                            ω(v )
+Fixed cube classes. For ﬁxed v0 there are Ok (Ck 0 ) possible pairs of classes α, β of z, 1 − z
+in k × /k ×3 . Indeed the permitted valuation vectors modulo three have this bound, and the kernel
+is bounded by the units modulo cubes and the three-torsion in the ideal class group. For each
+pair choose representatives. The solutions lie on
+
+                                          αx3 + βy 3 = 1,     z = αx3 .
+        √ √
+Over k( 3 α, 3 β) this gives the ﬁxed Fermat curve B with coordinates (U, V ) satisfying U 3 +V 3 = 1.
+Choose the ﬂex [0 : 1 : 1] as origin. The coordinates have heights Oπ,A (log X) since their cubes
+are z, 1 − z. Subtract any one solution in a nonempty class from all the others in the elliptic
+curve law. This injects the solutions into the points of the Jacobian J of the diagonal cubic over
+k. Under the identiﬁcation with B all the diﬀerences have canonical height Oπ,A (log X) by height
+comparison on B and the parallelogram identity.
+
+The ﬁeld of the diﬀerences. The action on B in this identiﬁcation is twisted by diagonal
+automorphisms (U, V ) 7→ (ζ i U, ζ j V ) for ζ a primitive cube root. On the diﬀerential dU/V 2
+the multiplier is ζ i+j . Translation cancels on diﬀerences. In characteristic zero the derivative
+determines an origin-preserving automorphism. Thus the action on the Jacobian factors faithfully
+through the character of αβ up to inversion. In particular J becomes B over
+                                                        √
+                                                 M = k( 3 αβ).
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             5
+
+―― Page 6 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                             20 DECEMBER 2026
+
+
+
+5 Packing the diﬀerences
+A nontorsion point of J(k), viewed on B, generates M over k. Indeed if M 6= k, a generator acts
+through a nontrivial origin-preserving automorphism. Its ﬁxed points form the ﬁnite kernel of a
+nonzero endomorphism. Each rational prime of v0 ramiﬁes at some place in M/k by the valuation
+calculation. Thus the absolute discriminant of M is at least v0 .
+
+Minimum. Every nontorsion point P of J(k) has
+                                          b B (P ) ≫ log(2v0 ).
+                                          h         k
+
+For detail, the coordinates of its image together with a ﬁxed generator of k generate M/Q. Some
+integral linear combination with coeﬃcients bounded in terms of [M : Q] ≤ 3[k : Q] is primitive, by
+avoiding the hyperplanes equating two conjugates. Its height is Ok (1 + hb B (P )). The discriminant
+of a primitive integral minimal polynomial (with the leading coeﬃcient allowed to diﬀer from one)
+is divisible by the ﬁeld discriminant and its logarithm is bounded by a constant times one plus the
+generator height in bounded degree. Alternatively use the standard generator height inequality
+[Si]. For bounded v0 , Northcott ﬁniteness on B gives the positive lower bound, and also bounds
+torsion uniformly.
+
+Rank. We have rank J(k) ≪k 1 + ω(v0 ) with ﬁxed bad primes understood. The endomorphism
+1 − ζ has constant kernel of order three. On B use the automorphism multiplying U by ζ and
+its three rational ﬁxed points. The twisting automorphisms preserve this kernel pointwise. Away
+from the ﬁxed primes and v0 the twist is unramiﬁed and has good reduction. Kummer theory
+embeds the quotient by 1 − ζ into the classes in k × /k ×3 unramiﬁed there. Their dimension is
+Ok (1 + ω(v0 )) by the same units and class group bound. On the free part the index is 3rank J(k)/2
+because (1 − ζ)2 is three times a unit.
+
+Counting. Disjoint balls of radius half the minimum length in the free lattice show that the
+number of solutions per pair is at most
+                                    (          √               )Ok (1+ω(v0 ))
+                                                     log X
+                             Ok (1) 1 + Cπ,A                                    = X o(1)
+                                                   log(2v0 )
+                                                                                 √
+uniformly. For growing v0 use ω(v0 ) = o(log(2v0 )) and boundedness of t log(1+C/ t) on 0 < t ≤ 1,
+with t = log(2v0 )/ log X. For bounded
+                                 √       v0 the loss is polylogarithmic. Including the class pairs
+costs X o(1) . Summing over v0 ≤ X proves the claim.                                            □
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                  6
+
+―― Page 7 of 7 ――
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                 20 DECEMBER 2026
+
+
+
+6 Scope and sources
+The count bounds all the ﬁelds supplied by the map, whether or not the specialized points remain
+independent. A cubic ﬁeld supporting two points can have many descriptions. There is no
+bounded collection of maps shown here to supply every such ﬁeld. In particular, even under abc
+one cannot sum this estimate over an uncontrolled collection of covers.
+    The three-branch argument applies to the parameter after a change of coordinates over a ﬁxed
+extension. Its uniformity comes from working on one ﬁxed elliptic curve after twisting. A rank
+bound alone would not control the number of short vectors with the required exponent. The
+discriminant of the ﬁeld generated by each nontorsion vector gives the minimum needed for this
+count.
+
+References
+  BTT M. Bhargava, T. Taniguchi and F. Thorne, Improved error estimates for the Davenport–
+      Heilbronn theorems, Theorem 1.3 and the table following it. Only ﬁxed local speciﬁca-
+      tions are required.
+    KL J. König and F. Legrand, Density results for specialization sets of Galois covers. See the
+       specialization inertia theorem and the use of abc for discriminant counts. We use the
+       degree-three permutation action for the discriminant of the cubic subﬁeld.
+      Si J. H. Silverman, Lower bounds for height functions, Duke Mathematical Journal 51 (1984),
+         395–403. Only the bounded-degree generator estimate is used.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                        7

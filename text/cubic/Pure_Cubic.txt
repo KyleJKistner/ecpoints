@@ -1,0 +1,926 @@
+Pure_Cubic.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 18 ――
+
+RESEARCH DRAFT                                                                 20 DECEMBER 2026
+
+
+Minimal Selmer growth in pure cubic fields
+A second application of switching conductor primes
+                                                                                        √
+    Fix an elliptic curve E/Q for which the action on E[3] is onto GL2 (F3 ). Let L = Q( 3 m) range
+over distinct pure cubic fields, with m > 1 a positive cube-free integer. Count each field once up
+to isomorphism, by absolute discriminant. Set
+
+                        s(J) = corankZ3 Sel3∞ (E/J),         ∆s = s(L) − s(Q),
+                    ∆r = rank E(L) − rank E(Q),           WL = w(E/L)/w(E/Q).
+
+Here w is the global root number. The parity theorem of T. and V. Dokchitser gives (−1)∆s = WL .
+The new question is how often there is any growth beyond the minimum that parity requires.
+
+Main theorem (Proposed, subject to verification). As the discriminant bound tends to infinity,
+
+                                             1 − WL
+                                        (                )
+                                      P ∆s =                 −→ 1.
+                                                2
+In particular 0 ≤ ∆r ≤ 1 on the same event. Outside a set of density zero, WL = +1 implies
+E(L) = E(Q). These conclusions also hold with uniform sampling of cube-free 1 < m ≤ X, which
+weights the fields differently.
+
+Example. For X1 (11), given by y 2 + y = x3 − x2 , the predicted 3∞ -Selmer corank is zero for
+almost every 11 ∤ m and one for almost every 11 | m. The two shares in discriminant order are
+11/13 and 2/13. In particular the first set gives a lower density of at least 11/13 of pure cubic
+fields over which no elliptic curve has a point of order eleven. In the second set, concluding actual
+rank one requires an additional argument, for instance finiteness of the 3-primary Tate–Shafarevich
+group.
+Proof status. This is a proposed proof relative to the finite-coefficient Selmer-complex construction
+in [S], §1 and Appendix A. The arithmetic needed for its use here is developed below. No main
+result of [S] about abelian field statistics is assumed. The new equivariant construction and the
+use of a single compatible presentation need independent specialist checking. The new theorem
+has not been formalized in Lean. No priority claim is made.
+Prepared with OpenAI Codex. References, the exact scope of the dependence on [S], and reproducible finite
+checks are given at the end.
+
+―― Page 2 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                         20 DECEMBER 2026
+
+
+
+1 Why the target changes
+Write K = Q(ζ) for ζ = ζ3 , F = KL, V = E[3], ϵ = det(V ), and O = Z3 [ζ]. Put π = ζ − ζ −1 , so
+π 2 = −3 and π ∗ = −π under complex conjugation. The closure F/Q has group S3 . A real choice
+of cube root gives the crossed character
+                         √
+                        g3m
+                         √
+                         3
+                              = ζ κm (g) , κm (gh) = κm (g) + ϵ(g)κm (h).
+                           m
+
+Over K the character becomes additive. Let Am /K be the twist of E ⊗Z Z[ζ] by ζ −κm , with the
+usual integral rank-two lattice construction. Set Ym = ResK/Q Am . Its Tate module is free of rank
+four over O and
+                                  G
+                       Tm = IndGQK T3 E ⊗ O(ζ −κm ) ,    Xm = Sel3∞ (Ym /Q)∨ .
+                                      (            )
+
+
+Use the dual action with conjugation if needed. Only elementary divisors over O will be used.
+
+Lemma 1.1. rankO Xm = ∆s and 0 ≤ ∆r ≤ ∆s .
+
+Proof. Over K the rational regular representation of the cyclic group of order three gives
+ResF/K E ∼ E × Am . Restriction of scalars respects Selmer groups by Shapiro and local Kum-
+mer theory. Isogenies preserve coranks, using a quasi-inverse up to an integer. Consequently
+2 rankO Xm = s(F ) − s(K). In the rational 3-adic dual Selmer representation over F , taking
+subgroup invariants recovers the corresponding coranks by restriction and corestriction. The
+trivial, sign and standard representations show that s(F ) − s(K) is twice the standard multiplicity,
+and ∆s is that multiplicity. The same decomposition holds for rationalized points. The Kummer
+sequence and semisimplicity bound their standard multiplicity by the Selmer multiplicity.
+
+    The induced representation has a semilinear involution C described below. Its two residual
+eigenspaces lead to a matrix with an alternating symmetry. For a split of size d = d+ + d− put
+D = diag(Id+ , −Id− ). The relevant compact additive group is
+                                                                      {(           )}
+                                                                         3A πB
+              HD = {M ∈ π Matd (O) : M † = −M, M = DM ∗ D} =                            ,        (1)
+                                                                         πB t 3H
+
+where A, H are alternating over Z3 and B is arbitrary over Z3 . Here ∗ acts entrywise and † also
+transposes. Thus DM is alternating. A Haar sample has rank 2⌊d/2⌋ almost surely. Indeed, pair
+up all but at most one index, using a nonzero allowable entry for each pair. The corresponding
+maximal minor is a nonzero polynomial in the free coordinates. Its zero locus has measure zero by
+induction and Fubini. This includes the empty minor.
+
+
+
+
+Research draft · Subject to verification                                                           2
+
+―― Page 3 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                                       20 DECEMBER 2026
+
+
+
+2 Local conditions and a common matrix
+Put S0 = {v : v | 3NE }. At q ∈ / S0 let wq = dim V Frq , using arithmetic Frobenius. Write A for
+primes dividing m outside S0 with wq > 0. Choose disjoint pairs of primes (qi0 , qi1 ) outside S0 ,
+split in K, with w = 0 at both. Call the primes with w = 0 silent. A baseline m0 contains (qi0 )ai
+with ai = 1 or 2, and no qi1 . Require
+
+                                    ui = (qi1 /qi0 )ai ∈ Q×3
+                                                          v      (v ∈ S0 ∪ A).                               (2)
+
+Use ψi = κui , with real roots. For bits ei set me = m0 uei i . At precision a = 2b take
+                                                                          ∏
+
+B = (O/π a )[C3k ] with generators gi and involution inverting each generator and conjugating the
+coefficients. For g ∈ GQ set
+                                        ∏ ψ (g)
+                     θ(g) = ζ κm0 (g)      i
+                                               gi   ,     Lg = diag(θ(g)−1 , θ(g)) Pg ρE (g),                (3)
+                                           i
+
+on two copies of T3 E ⊗ B, where Pg swaps them when ϵ(g) = −1, and ρE acts on both. The
+crossed identity makes (3) an action. Specializing gi = ζ ei gives Tme at this precision. Write
+
+                                 C(x, y) = (y ∗ , x∗ ),        J(x, y) = (x, −y).
+
+Then C commutes with Lg , CJ = −JC, and JLg = ϵ(g)Lg J. Use the sum [ , ] of the two Weil
+forms, linear in the first argument and conjugate-linear in the second. It takes values in B(1),
+is skew-Hermitian, and [Cx, Cy] = [x, y]∗ . The residual C-signs give V+ = V and V− = V ⊗ ϵ,
+orthogonal for the residual pairing. Each form is twice the Weil form.
+
+2.1 Integral local models
+At v ∈ S0 ∪ A, first use the baseline. Let Pv ⊂ H 1 (Qv , Tm0 ) be the 3-adic completion of Ym0 (Qv )
+via Kummer. It is saturated, contains all torsion, and has O-rank 21v=3 . Indeed the quotient
+embeds in the torsion-free Tate module of H 1 (Qv , Ym0 ), and the open local Lie subgroup gives the
+stated rank. The finite-level Kummer towers for π and 3 are cofinal. The involution C preserves
+Pv . Swapping the two induced integral lattices and conjugating Z[ζ] intertwines their descent
+actions already over Z, hence defines an automorphism of Ym0 .
+    Choose a basis of signs in Pv /πPv and lift each by the projector (1 ± C)/2. The resulting free
+cover over O is equivariant. Its kernel is free, contained in π times the cover, and has a basis of
+signs by the same argument. Place the resulting presentation Uv in degrees zero and one. Lift its
+generators to cocycles with those signs and its relations to primitives, again by projection.
+
+
+
+
+Research draft · Subject to verification                                                                      3
+
+―― Page 4 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                              20 DECEMBER 2026
+
+
+
+    Reduction modulo π n gives the full local H 0 and an injection on H 1 with image the finite
+Kummer group. In detail, H 0 (Qv , Tm0 ) = 0, and the two degree-zero groups identify with
+Pv [π n ] = H 1 (Qv , Tm0 )[π n ]. Saturation gives the degree-one injection and naturality for division by
+π n identifies its image. The cochain maps are split injections degreewise after finite base change,
+as seen first modulo π, where the source differential vanishes.
+    The two cups of positive classes with pairings [x, y] and [Jx, y] vanish in integral local H 2 ,
+the second with the extra coefficient ϵ. Restrict to a finite local splitting field for the two twists
+and the permutation action. Each integral coordinate of a Kummer class belongs to the Kummer
+group of E there. Local Tate duality kills the coordinate cups. For the first pairing, restriction is
+injective by corestriction and torsion-freeness of H 2 (Qv , O(1)). For the second, first restrict to the
+field killing ϵ, of degree at most two, where this same argument applies. This first restriction is
+injective because two is a unit. In particular both products vanish modulo π on the degree-one
+generators, also after scalar extension.
+    For (2) write ψi |v = dciv in F3 (ϵ), with dc(g) = (ϵ(g) − 1)c. Use civ = 0 in the split case. Write
+zv = i giciv and Av = diag(zv , zv−1 ). The action (3) there is Av Lbase A−1
+       ∏
+                                                                               v . Compose the positive
+map with Av . This is a C-equivariant isometry on the ambient coefficient modules, preserves
+both products and gives the correct local Kummer condition at every specialization. Indeed the
+diagonal map at a specialization is induced by an isomorphism of the integral twisting lattices.
+This correction matters when a local cube gives a nonzero coboundary.
+
+2.2 Residual widths
+At good unramified primes the condition is unramified by good reduction. At a good ramified
+rational prime q ̸= 3, inertia acts via diagonal primitive cube roots. Thus for T = Tm the invariants
+of (T ⊗ Q3 )/T under inertia are exactly its π-torsion. Full local invariants have dimension 2wq
+            Fr
+since dim V− q = wq . For determinant −1, eigenvalue 1 occurs precisely together with −1. This
+also proves acyclicity of the local residual complex at w = 0 by duality and Euler characteristic,
+hence acyclicity throughout finite deformations.
+    At q ∈ A, choose lifts z of a basis of the residual fixed space. The positive degree-one
+classes are represented by dz/π, from the connecting map on the divisible coefficient module.
+Evaluating at an inertia element with κm = 1 gives a common nonzero scalar times Jz modulo
+π. Hence this subspace is transverse to the unramified one. At every fixed place including 3
+the residual condition is self-annihilating. Indeed the positive cup vanishes and its dimension
+is 21v=3 + dim H 0 (Qv , V+ ⊕ V− ), half the local dimension by Euler characteristic and duality.
+Orthogonality and C-stability give the same property separately for each sign. If wq = 1 the
+transverse isotropic line in each split plane is unique, independent of the other primes in m.
+
+
+
+
+Research draft · Subject to verification                                                                 4
+
+―― Page 5 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                              20 DECEMBER 2026
+
+
+
+2.3 Exactly which presentation is needed
+Let d± be the two dimensions of the resulting residual global Selmer space. There are no global
+residual invariants. With the same choices at S0 ∪ A, the space and its basis of signs stay fixed
+through all the switches. In comparing residual conditions, the identification by π −1 of T /π with
+the π-torsion of (T ⊗Q3 )/T reverses the C-sign. We use signs on T /π throughout. To see the global
+identification, set Dm = Tm [1/3]/Tm . The finite Kummer condition is the preimage of the divisible
+one under H 1 (Qv , Dm [π n ]) → H 1 (Qv , Dm ) since both are kernels of the maps to H 1 (Qv , Ym ). We
+        G
+have DmQ = 0 by residual vanishing, so the global finite group equals Sel3∞ (Ym /Q)[π n ]. The total
+residual dimension is dimF3 Xm /πXm .
+
+Lemma 2.1 (Common model, using the construction of [S]). For any finite array as above there
+is one d by d matrix over B reducing to zero at the residue field, such that
+
+  M † = −M,           M = DM ∗ D,          coker M |gi =ζ ei ≃ Xme /π a Xme   as abstract O-modules. (4)
+
+Its degree-one coordinates lift the chosen basis. In a leading coefficient calculation one may forget
+unused silent positions.
+
+Proof. Use the fibre of [S], (A.1), over Q. Include S0 , all support primes and all alternatives.
+Infinity is implicit in every global support, and real Tate terms are acyclic. Use the maps from Uv
+at S0 ∪ A and zero positive terms elsewhere. Truncate only the local scalar targets at S0 ∪ A to
+degrees ≥ 2, with degree two taken modulo boundaries. As in the common presentation lemma
+of [S], the local scalar minimal model over Z/3b ends with a rank-one term in degree two. The
+local invariant gives a full copy of the ring as cokernel, forcing the incoming differential to vanish.
+Truncation keeps a free model and commutes with coefficient change. The cup formula (A.3) is a
+chain pairing by the integral vanishing above. For the homotopy interchanging the two factors,
+positive terms have output degree at most one, hence disappear. The normalized compact trace
+(A.2) may be taken by extending coefficients from Z/3b , thus respecting conjugation.
+    For clarity, the input used from [S], Appendix A, is the following finite-coefficient argument.
+The compact pairing against global cochains is perfect residually by Poitou–Tate, unchanged by
+the scalar projection in degree three. The local positives pair perfectly with the shifted local
+quotients by the H 0 comparison and self-annihilation in degree one. The two exact rows of the fibre
+then give residual perfectness. Global H 0 and its dual vanish. Only degrees one and two survive.
+Continuous cochain terms are free over the finite local ring, by flatness from finite partitions. Split
+off contractible pairs using lifts of residual bases for the complements of cycles and their images,
+completing by cohomology representatives. Nilpotence of the maximal ideal makes these bases
+over B. The splittings persist under coefficient change.
+    The additional equivariance is strict here because C acts on coefficients over Q. Choose signs
+in all residual splittings and project any lifts by (1 ± C)/2. The pairing after skew projection
+(A.4) is C-compatible and its degree-two against degree-one block is invertible residually, hence
+invertible over B. The dual basis in degree two therefore has exactly the same signs. The chain
+identity gives the first equation of (4), and equivariance gives the second.
+
+
+
+
+Research draft · Subject to verification                                                              5
+
+―― Page 6 of 18 ――
+
+PURE CUBIC FIELDS       /     SELMER GROWTH                                                  20 DECEMBER 2026
+
+
+
+    Under specialization, degree one is the finite Selmer group since there are no global residual
+invariants. The perfect chain pairing gives its dual in degree two, by composing with an additive
+character of O/π a nonzero on the socle. This proves (4). For an unused direction set its generator
+to one. After reducing π to zero the corresponding baseline factor also disappears from the global
+action. Both full and unramified representation complexes there are acyclic. The omission and
+inflation maps of [S], (A.5), give the comparison by the change-of-places triangle. On scalar
+complexes use preservation of the invariant-one class supported at 3. This gives the same trace
+in the homotopy category. Thus the residual comparisons in dual coordinates are the identity.
+In particular, if M ′ P = QM with P, Q reducing to the identity, a target matrix killed by the
+maximal ideal is attained in one model exactly when it is attained in the other.
+
+3 The extra symmetry in the prime switch
+Let j ≥ 1. At a finite set I of selected positions send π 7→ 0 and gi 7→ 1 + ti , with t2i = 0
+and t∗i = −ti . Send other generators to one. Work modulo terms of total degree j + 1. Write
+     ∏
+tU = i∈U ti . The goal is to arrange
+                             ∑
+                   M=                BU tU ,   BUt = (−1)j+1 BU ,        DBU D = (−1)j BU .                (5)
+                            |U |=j
+
+In particular all lower coefficients should vanish. Suppose the prefix I has been constructed and
+the next position is h. Over
+
+                   R = F3 [ti : i ∈ I]/(t2i , (ti : i ∈ I)j ),      R′ = R[ε]/(ε2 ),   ε = th ,
+                                                                             ∑
+the old differential is zero. It suffices to realize εB0 where B0 = |U |=j−1 BU ∪{h} tU . This target
+is killed by the maximal ideal of R′ . Terms without h are already fixed. This is why compatibility
+only at the residue field suffices.
+
+3.1 An auxiliary pairing with trivial values
+Use global support S ′ consisting of S0 , A and both primes in each previously selected pair, omitting
+the new pair. Take degree-one fibre cycles (xi , a′i , h′i ) lifting the chosen residual basis with Cxi = si xi
+where si = Dii . Here i indexes basis vectors. Their global cocycles have independent residual
+classes in global H 1 , by the local H 0 comparisons. Over R define {x, y} = [Jx, y]. Its values are
+in R(1) ⊗ ϵ = R with trivial action since ϵ2 = 1. It is skew-Hermitian, with {Cx, Cy} = −{x, y}∗ .
+    The cups {xi ∪ xs }(g, l) = {xi (g), Lg xs (l)} are locally exact by the second positive cup
+calculation, and by acyclicity at the earlier silent places. Localization in H 2 (GQ,S ′ , F3 ) is injective.
+Indeed the dual kernel consists of Kummer classes locally trivial at S ′ with valuations divisible by
+three outside S ′ . All valuations are then multiples of three, and −1 is a cube. Extend scalars to R.
+
+
+
+
+Research draft · Subject to verification                                                                     6
+
+―― Page 7 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                                      20 DECEMBER 2026
+
+
+
+    Choose primitives b = (bis ) with
+
+                  dbis = {xi ∪ xs },       bsi (g)∗ = bis (g) + {xi (g), xs (g)},   b = −Db∗ D.             (6)
+
+Indeed the differential of the last bracket in the middle identity is the transposed conjugate cup
+minus the original cup. Average the primitive with its corrected transpose, then use the projector
+H 7→ (H − DH ∗ D)/2. The correction already lies in this projected space, so the operations are
+compatible.
+    At a silent place choose the unique ui with xi = dui locally and form zis (g) = bis (g)−{ui , xs (g)}.
+It is an additive cocycle with z † = z and z = −Dz ∗ D by (6) and the local coboundary formula.
+At each earlier silent prime in S ′ kill its inertia reading by subtracting from b a matrix multiple
+of a global additive cubic Dirichlet character of that prime conductor. Such a character exists
+because every previously selected prime splits in K. Its reading on tame inertia can be normalized
+to one and it is unramified at the other primes. Each correcting matrix has both symmetries, so
+(6) persists.
+    For a future split silent prime with arithmetic Frobenius σ put
+
+                        ui = (Lσ − 1)−1 xi (σ),           Zis (σ) = bis (σ) − {ui , xs (σ)}.                (7)
+
+The inverse exists by reduction. The local identity extends from Frobenius to the full local group
+by unramifiedness. The corrected value is a class function over Q: conjugating by τ replaces ui by
+Lτ ui − xi (τ ). Substituting b(gl) = b(g) + b(l) − ({xi (g), Lg xs (l)})is cancels the correction terms,
+with trivial scalar action. This permits rational-prime sampling.
+
+3.2 Calculating the variation
+Write ψ = ψh and use ah for the exponent at position h. The changed action is (1 − εψ(g)J)Lg . For
+the convention ∂(x, a, h′ ) = (dx, da, res x − ιa − dh′ ) lift xi , a′i constantly. At the fixed places lift
+h′i by (1 + εchv J)h′i . Thus the global component of the connecting class is −ψ(g)JLg xi (l) and the
+local component is −chv J res xi . At silent places use the constant lift of ui , giving local component
+ψ(g)JLg ui . In the connecting product against xs , the global part is −ψ ∪ dbis = d(ψ ∪ bis ).
+Subtract the compact differential of (ψ ∪ bis , 0). At fixed places the result is
+
+                                  −chv dbis − (dchv ) ∪ bis = −d(chv ∪ bis ).
+
+Here the coefficient of ψ is F3 (1) and the coefficient of b is trivial. In the global product this
+identity uses JLg = ϵ(g)Lg J and the mod-three similitude ϵ(g).
+
+
+
+
+Research draft · Subject to verification                                                                     7
+
+―― Page 8 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                                20 DECEMBER 2026
+
+
+
+    At silent places the result is −ψ ∪ zis , zero in cohomology at the earlier positions because both
+factors are unramified. At the two marks the local invariant of κu ∪ y for unramified y of Frobenius
+value one equals −vq (u) in units of 1/3. This follows by graded commutativity from the unramified
+character first convention in Milne [M]. Consequently the traced block is ah (Z(σ1 ) − Z(σ0 )). It is
+already Hermitian. Formula (A.6) of [S] gives the coefficient of ε in dual coordinates as
+                                               (                   )t
+                                             ah Z(σ1 ) − Z(σ0 ) .                                     (8)
+
+For this calculation the old basis is transported by adjoining the two unramified local primitives
+and inflating. If a different basis agrees only residually, (8) is in the transported basis. The
+annihilator argument following (4) removes this distinction at the target in (5). A common reversal
+of trace sign would leave the attainable subspace unchanged.
+
+3.3 Reachability after conditioning
+Let M0 record ρE mod 3, the old ψi , all xi and bis . The crossed laws and (6) show that the tuple
+                                                                  2
+is a finite group quotient. Its order is at most 48 · 3|I| |R|4d+d , with a 3-group kernel over Q(E[3]).
+It is unramified outside S ′ . Put U0 = ker(ρE mod 3, (ψi )i∈I ) ⊂ GK . On GK denote the first
+                        (1)
+components of xi by xi . We claim
+                                 (1)
+                              (xi (u))i ,    u ∈ U0 ,      range over (V ⊗ R)d .                      (9)
+
+Their residual classes on GK are independent by Shapiro for the residual induced module. The
+                                             |I|
+quotient by U0 over K lies in SL2 (F3 ) × F3 and contains (−I, 0) by cubing a lift. The latter kills
+H 1 with coefficients V by the central element argument. Hence independence persists on U0 by
+inflation–restriction. The image there is additive and stable under the old action over K. Modulo
+the variable ideal it is all V d by simplicity and scalar endomorphisms of V over SL2 (F3 ). Inertia
+at one old mark for each i provides multiplication by 1 + ti after choosing the generator. The
+image is therefore an R-submodule, proving (9) by Nakayama.
+                                       (1)         (1)
+   For u, v ∈ U0 write Xi = xi (u), Yi = xi (v). The second coordinates are si Xi∗ , si Yi∗ . On the
+commutator uvu−1 v −1 all xi vanish, and the matrix of b-values is
+
+                              H − DH ∗ D,          His = −[Xi , Ys ]1 − [Xs , Yi ]∗1 ,               (10)
+
+where [ , ]1 is the single-copy Weil form. This is obtained by multiplying the four tuples with the
+law after (7).
+
+
+
+
+Research draft · Subject to verification                                                               8
+
+―― Page 9 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                              20 DECEMBER 2026
+
+
+
+     Using vectors supported on individual coordinates, (9) realizes every Hermitian matrix by sums
+of the H in (10). Diagonal entries use division by two. The projected sums realize every Hermitian
+matrix B with B = −DB ∗ D, again since two is invertible. In particular a−1           t
+                                                                                  h B0 is attainable by
+          ∗
+(5) and ti = −ti .
+     Multiplying the baseline Frobenius by these commutators leaves its linear and cocycle data
+unchanged and translates Z by the prescribed increment. All abelian readings stay fixed, even
+when the reading field meets M0 . Indeed the commutators can be taken in the absolute group.
+The baseline prime is outside S ′ . This proves feasibility for (8) at each step before the replacement
+prime is drawn. The two specializations of the enlarged square-free ring, one killing th and one
+killing degree j in the old variables, have kernels with zero intersection: a monomial in both would
+have degree at least j + 1. Each target survives residual-identity comparisons. Hence one enlarged
+matrix realizes the sum in (5). Throughout the induction keep the baseline local maps, their lifts
+and the residual basis fixed. The remaining issue is frequency.
+
+4 Sampling rational primes
+We first use support order n = rad(m) ≤ X. Thus n is square-free with weight 2ω(n) and each
+prime receives an independent exponent 1 or 2. We also treat the different order m ≤ X directly.
+Put T = log log X and η = 1/20. Let l = 2 in support order and l = 1 in radicand order. In the
+second case leave all squared factors outside the selected positions. In both orders,
+
+                                     P(r | n) ≪ 2ω(r) /r   (r square-free).                           (11)
+
+For support order use n≤Y µ2 (n)2ω(n) ∼ cY log Y and for radicand order the elementary count of
+                            ∑
+
+cube-free integers ∼ Y /ζ(3), with ζ(3) here denoting the Riemann zeta value. The first asymptotic
+follows by factoring the Dirichlet series as ζ(s)2 times an Euler product absolutely convergent for
+ℜs > 1/2 and using the divisor sum. The possible term m = 1 is harmless in every limit.
+    Select consecutive intervals with upper to lower endpoint ratio 1 + (log X)−2 contained between
+exp((log X)η ) and X 1/4 , omitting a last incomplete interval. For w = 1, 2 let nw count prime
+factors outside S0 of that width. Let k count selectable width-one factors in these intervals. Then
+                                              P
+                                (n1 , n2 , k)/T −
+                                                → l(20/48, 1/48, (1 − η)20/48).                       (12)
+
+In GL2 (F3 ) there are eight nonidentity unipotents and twelve elements with eigenvalues 1, −1.
+Only the identity has width two. There are also 15 split silent elements. For any one or two
+distinct primes in [T, X 1/T ] the joint divisibility probability is (1 + o(1))lω(r) /r uniformly for their
+product r. This follows by counting the remaining part at X/r, with a relative O(1/T ) loss for
+repeated primes, using (11). For radicand order the chance of any squared prime above T is
+O(1/T ). Fixed-field Chebotarev and partial summation now give the stated means up to o(T )
+and variances o(T 2 ) on that range by expanding second moments. The two omitted extremes
+contribute O(1 + log T ) in expectation. This argument also supplies ≍ T selectable split silent
+positions with probability tending to one.
+
+
+
+
+Research draft · Subject to verification                                                                 9
+
+―― Page 10 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                          20 DECEMBER 2026
+
+
+
+4.1 Conditioning without changing the distribution
+Discard collisions of any two support primes in one interval. By (11) their probability is
+O(T ((log X)−2 + exp(−(log X)η ))), summing the reciprocals of the other integers in the interval.
+Discard also ω(n) > T 2 , or an excess over the order bound when all selected primes are replaced by
+                                                                                                    2
+upper endpoints. The latter cost is o(1) by the summatory estimates at X and X/(1+(log X)−2 )T .
+The cuts use interval data, exponents and outside choices only. Given these data with the specified
+width or split-silent labels at selected positions, the primes are independent and uniform in their
+respective cells. The test for split silent is det = 1, w = 0.
+    For a set B consisting of fixed primes from S0 or the outside support, record the unit cube
+class of each selected prime at each v ∈ B. These are abelian readings. At v ̸= 3 they use a cubic
+Dirichlet character modulo v if v splits in K, and are trivial otherwise. At 3 use the cubic quotient
+of (Z/9)× . Record these vectors separately in each cell. Conditional independence persists. For
+switches sample two independent copies in each cell given the vector. The exponent is fixed for
+both and (2) follows with B = S0 ∪ A. A product of independent fair choices between these copies
+therefore recovers the original marginal on the retained data. We keep discarded outcomes at zero
+mass without renormalizing.
+
+4.2 Comparison with earlier work
+Dokchitser [D] gives infinitely many pure cubics of rank growth and analyzes the curve X1 (11).
+Pathak–Ray [PR] construct stable extensions with prescribed semidirect product under additional
+assumptions. Keliher–Park [KP] obtain a lower bound on the proportion with rank gain at most
+one for certain fixed quadratic resolvents in a fan ordering. Their disjointness condition excludes
+Q(ζ3 ) by the Weil pairing. Here the proposed advance is a density-one upper bound in that
+excluded family, together with parity and natural orders. It gives no result for unrestricted cubic
+fields, no effective error term and no general rank-one lower bound.
+
+4.3 Conditional prime selection
+Lemma 4.1 (Conditional estimates). Reveal selected primes successively, allowing the whole
+baseline to be revealed first in the two-copy experiment. Let P be the product of the outside and
+already revealed primes without multiplicities. For a fixed D0 , allow a Galois field M0 /Q of degree
+≤ D0 containing Q(E[3]) with 3-group kernel, ramified only above S0 and P . The field can depend
+on the history. Outside histories of total mass o(1) across all steps, the next Frobenius average of a
+class function on Gal(M0 /Q) of modulus at most one agrees up to o(T −2 ) with the uniform group
+average in the compositum with the abelian reading field, conditional on the cell label and readings.
+Count primes dividing P as zero. Any feasible conjugacy-invariant event in M0 has conditional
+probability at least 1/(2D0 ) for large X.
+
+
+
+
+Research draft · Subject to verification                                                          10
+
+―― Page 11 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                             20 DECEMBER 2026
+
+
+                                                                        √
+Proof. For square-free r outside S0 , (11) implies P(r | n0 n1 ) ≪ 2ω(r) 2ω(r) /r ≪ r−1/3 by summing
+Cauchy–Schwarz over uv = r for the two marginal supports. One copy satisfies the same bound.
+Put D∗ = 3D0 . For a field U of degree at most D∗ write rU for the product of ramified primes
+outside S0 . The local different bound gives | disc U | ≪D∗ ,E rUD∗ . Choose 0 < ϵ0 < 1/(12D∗ ).
+    The estimates of Lemke Oliver–Smith [LOS, Theorem 1.9] give at most Y ϵ0 +o(1) bad fields of
+degree at most D∗ and discriminant at most 2Y . Exclude histories in which some such ϵ0 -bad U
+with | disc U | ≥ exp((log X)η/3 ) has rU | P . At any time this implies rU | n0 n1 for the completed
+samples. The dyadic cost is O(Y ϵ0 −1/(3D∗ )+o(1) ) and sums to o(1). This bound never conditions a
+draw on future success.
+    Expand the vector indicator by characters. Each term uses just one cubic character, so the
+corresponding compositum with M0 has degree ≤ D∗ and discriminant ≪ X 2D∗ up to a fixed
+factor. Every quadratic subfield factors through GL2 (F3 ) since the kernel is a 3-group. Its only
+possible quadratic field is K, since SL2 (F3 ) is generated by elements of order three. Any exceptional
+real zero from this fixed field stays a fixed distance from one. For every contained bad subfield
+(log(3| disc U |))2 ≪ (log X)2η/3 = o(log H) at each interval endpoint H, which also exceeds every
+fixed power of log X. Thus [LOS, Theorem 6.7] applies. Differencing endpoints and dividing by
+the interval prime count gives absolute error O(exp(−c1 (log X)η/2 )). Here the ordinary prime
+number theorem with classical zero-free region gives the interval count ≍ H/((log X)2 log H). The
+cost of omitting primes dividing P is absorbed. All bounds are uniform for fixed D0 .
+    The Fourier coefficients of the reading indicator have absolute sum one. The error holds also
+before division by the joint cell mass, at least 1/(D0 3|B| ) by feasibility. The original prime witnesses
+feasibility on the fixed representation and reading fields, and its image lifts to the compositum.
+Since |B| ≤ T 2 + OE (1), division still gives o(T −2 ). After fixing readings, projection to M0 is
+uniform on a coset, then on its subset cut out by the label. This gives the probability bound. The
+same estimates give more than every fixed power of log X admissible primes in each such cell, so
+coincidences in a pair cost o(1) in total.
+
+
+
+
+Research draft · Subject to verification                                                              11
+
+―― Page 12 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                           20 DECEMBER 2026
+
+
+
+5 Controlling the size before switching
+Use one copy and select all k width-one positions. Put in B all of S0 and all unselected primes
+of positive width in the support. Those local cube classes of m are now fixed. At each selected
+position the transverse condition in each sign is unique. Start with unramified conditions at those
+positions and change one at a time, for both signs. For either sign write ri for the resulting
+dimension after i changes. Then
+
+                                     r0 ≤ OE (1) + n1 − k + 2n2 ≤ 2k/5
+
+with probability tending to one, using (12) and (η + 2/20)/(1 − η) < 2/5. The initial inequality
+follows by localizing at the other active places. The kernel lies in H 1 (GQ,S0 , V± ), of fixed finite
+dimension. This initial cut is measurable before any exposure.
+     For a single change at width one, Poitou–Tate makes the local image of the relaxed group its
+own orthogonal complement, an isotropic line in the split plane. Thus the jump is +1 exactly
+when the current Selmer space localizes to zero, and −1 otherwise. If ri ≥ 2, record just two
+independent cocycles of this sign. The field recording them together with the residual action has
+degree at most 48 · 34 and is unramified away from S0 , the outside support and earlier positions.
+Indeed unramified classes at the other good primes have cocycles zero on inertia.
+     On the kernel of ρE mod 3 their joint translations fill V±2 . This follows as for (9) using −I,
+acting by −1 in both signs, and simplicity. Taking commutators with a lift of −I multiplies these
+translations by −2 and fixes every abelian reading. Holding the linear action and all readings
+fixed, the two values in V± /(g − 1)V± are therefore uniform and independent. This quotient has
+dimension one for both split and inert width-one primes. Vanishing is conjugacy invariant. By
+Lemma 4.1 the conditional probability of an increase is at most 1/9 + o(T −2 ) ≤ 1/8 outside the
+discarded histories.
+     Let Gi enforce the initial cuts and survival through i exposures, killing a history before a draw
+if its support is exceptional. For the past information Fi this gives
+
+                                 E(2ri+1 1Gi+1 | Fi ) ≤ 1Gi (11/16)2ri + 4 .
+                                                          (               )
+
+
+Indeed at height at least two the factor is at most 2/8+7/16, and below two the next height is at most
+two. Conditional on initial data the final expectation is bounded by ((11/16)22/5 )k + 4/(1 − 11/16),
+uniformly bounded. The discarded histories have mass o(1). Thus both dimensions d± are tight.
+No independence of the two chains was used.
+
+
+
+
+Research draft · Subject to verification                                                           12
+
+―― Page 13 of 18 ――
+
+PURE CUBIC FIELDS       /    SELMER GROWTH                                               20 DECEMBER 2026
+
+
+
+6 From mixed coefficients to minimal growth
+Start again in the original family, now selecting a fixed number of split silent positions. Choose the
+first required positions in interval order. By (12) and the split silent count this succeeds outside
+mass o(1). All other choices are outside data. Condition on (2) through individual readings as in
+§4. Draw the baseline, then the alternatives. The sign dimensions and a residual basis are already
+fixed. In particular the positive conditions at all fixed places are the same modulo π because the
+gauges reduce to one.
+     Fix a dimension bound, a precision a = 2b and a target (5) requiring s positions. Use r trials
+for each successive position. The field in §3 depends only on previously successful positions and
+fixed local data, including the baseline. Its degree bound D0 depends on s, j, d and is independent
+of r. Failed trials introduce no generators. By (8)–(10) and Lemma 4.1, the cost of not finding the
+array is at most s(1 − 1/(2D0 ))r + o(1) by conditional iteration, with exceptional histories and
+coincidences included in o(1).
+
+6.1 Averaging a matrix character
+Put HD,j = HD ∩ π j Matd (O) for j ≥ 1. Reduction modulo π a gives exactly the space in (4) with
+the two symmetries and zero residue. Indeed the two commuting projections for these symmetries
+use only division by two. The graded piece at j consists of π j B∗ with B∗t = (−1)j+1 B∗ and
+DB∗ D = (−1)j B∗ .
+    For a nontrivial additive character λ of HD /HD,a choose the largest j < a on which it is
+nontrivial on HD,j , and a corresponding B∗ with nontrivial value there. Use (5) on a j by l′ array
+of positions, putting B∗ on each complete column and zero on every other j-set. Use one set
+of sampled pairs large enough for the finitely many characters at this precision and dimension
+bound. The arrays may overlap. Use a union bound for failure, and choose one model (4) for all
+pairs before tossing any bits. Forgetting unselected positions as in Lemma 2.1 ensures that every
+successful array works in this model.
+    Hold all outside bits fixed. Take two independent copies e0 , e1 of the bits in each row. Let ∆M
+be the alternating difference of the 2j matrix specializations formed by taking either copy of each
+row. Expanding in the group basis gives
+                                                  ′j
+                                                 l ∏
+                                                 ∑
+                                            j
+                            ∆M ≡ (ζ − 1) B∗             (e0ih − e1ih )   (mod π j+1 ).               (13)
+                                                h=1 i=1
+
+Each row contributes a factor ζ − 1, with linear coefficient the sum of the group exponents times
+the corresponding bit differences. The other factors reduce to one. The products of the exponents
+from distinct rows are exactly the square-free coefficients in (5). Note that (ζ − 1)/π is a unit, so
+the degree-j character still sees the chosen coefficient.
+    Applying Cauchy–Schwarz once per row, duplicating that row and moving the averages over
+the other rows outside the square, gives
+                                       j                          ′
+                            |Ee λ(M )|2 ≤ |Ee0 ,e1 λ(∆M )| = ρlλ ,        0 ≤ ρλ < 1.
+
+Here ρλ is the modulus of the one-column average in (13). The product is zero with probability
+1 − 2−j and takes each sign with probability 2−j−1 . The nontrivial phase is a cube root of unity,
+so ρλ = 1 − 3/2j+1 . Given the fixed bounds choose l′ large, then r large, then let X grow. Fourier
+inversion on the finite group gives the following approximation in total variation at this precision.
+
+Research draft · Subject to verification                                                              13
+
+―― Page 14 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                                20 DECEMBER 2026
+
+
+
+Keep the actual sign dimensions and sample MD independently from Haar measure on HD given
+that split. The laws of
+
+                        (d+ , d− , Xm /π a Xm )   and   (d+ , d− , coker(MD mod π a ))
+
+differ by o(1), with modules taken up to isomorphism. Indeed the bounds apply to retained mass
+without dividing by a possibly small dimension probability. The cokernel is independent of the
+choice of model and the switched integer has the original marginal. Finally let the dimension
+bound increase using tightness. No limiting law for the split is assumed.
+
+6.2 Passing to the corank
+First bound the dimensions using §5. At precision a count cyclic factors of length exactly a in
+the reduced cokernel. Every free factor of Xm contributes one. A Haar matrix from (1) has
+at most one free factor almost surely, and finitely many torsion factors of finite length. Thus
+its probability of two or more length-a factors tends to zero as a → ∞, uniformly on a fixed
+bounded set of dimensions. The finite-precision approximation, first with X → ∞ for fixed a,
+proves P(∆s ≥ 2) → 0. This argument requires no estimate for the number of large but finite
+torsion factors in the actual family.
+     By [DD, Theorem 1.10] with p = 3, n = 1, the 3-parity theorem applies to both L and Q. This
+gives the formula of the main theorem in both orders considered so far. If ∆s = 0, then ∆r = 0
+by Lemma 1.1. For a point P ∈ E(L) in such a field, 3P − TrL/Q P is torsion, since a multiple
+of P is rational. Torsion points of degree at most three form a finite set by Northcott. Modulo
+E(Q) there are consequently finitely many possible P : reduce the trace modulo 3E(Q) and use
+finiteness of the fibres of multiplication by three. A nonrational representative determines its cubic
+field. Thus only finitely many rank-stable cubic fields can introduce a new point.
+
+7 Field order and the numerical example
+Write m = ab2 with a, b coprime positive square-free integers. By [H] each field has exactly two
+representatives interchanged by a ↔ b. Its absolute discriminant is 3(ab)2 for a ≡ ±b mod 9 and
+27(ab)2 otherwise. The first case requires 3 ∤ ab and is equivalent to m ≡ ±1 mod 9 for such units.
+In particular a density-zero loss for support
+                                       √      order √
+                                                    remains a density-zero loss in discriminant order
+by bounding between the counts at X/27 and X/3.
+    For the exact frequencies, under support order each fixed prime ℓ divides ab with limiting
+probability 2/(ℓ + 2), independently at any fixed finite list, by removing the Euler factors in the
+count after (11). Conditional on 3 ∤ ab, the class of ab2 in (Z/9)× /{±1} tends to uniform even
+after fixing the presence and exponent of 11. For example, given the support, the average of a
+nontrivial character over independent exponents has modulus 2−t where t counts the other primes
+with nontrivial class. This tends to zero in probability by the same two-prime estimate as (12) and
+primes in progressions. Thus the first discriminant type has support probability (3/5)/3 = 1/5
+independently of 11 | ab. Changing the cutoffs preserves the 2/13 share for 11 | ab. Under cube-free
+radicand order the share is (11−1 + 11−2 )/(1 + 11−1 + 11−2 ) = 12/133.
+
+
+
+
+Research draft · Subject to verification                                                              14
+
+―― Page 15 of 18 ――
+
+PURE CUBIC FIELDS       /    SELMER GROWTH                                         20 DECEMBER 2026
+
+
+
+7.1 A test case with different outcomes
+Take E = X1 (11), the curve y 2 + y = x3 − x2 . Its discriminant is −11. The split multiplicative
+reduction at 11 gives a transvection on E[3] by Tate uniformization since the discriminant valuation
+is one. At 2 the polynomial x2 + 2x + 2 is irreducible mod 3. Conjugating the transvection gives
+another with distinct fixed line, so these generate SL2 (F3 ) by elementary matrices. The determinant
+is onto. The curve has good reduction elsewhere, E(Q) = Z/5 and s(Q) = 0 by the base descent
+in [D, Example 4]. The relative archimedean sign is −1 since a pure cubic has one real and one
+complex place. When 11 ∤ m, cubing is a bijection modulo 11 on units and the splitting type is
+(1, 2). The two multiplicative places give a relative sign of −1. When 11 | m, 11 is totally ramified
+and the relative sign is +1 there. By [DD] the full relative sign is +1 in the first case and −1 in
+the second. Hence the proposed limiting law in discriminant order is
+
+                   Condition Share s(L) typically Mordell–Weil rank typically
+                   11 ∤ m         11/13      0                      0
+                   11 | m         2/13       1                 at most one
+
+In fact the torsion stays Z/5 in every pure cubic. Both 2 and 5 have a residue-degree-one place,
+either by total ramification or the same splitting argument as for 11. The two residue groups have
+order five by direct counting, so good reduction on torsion prime to the residue characteristic
+at these two places suffices. All five rational points of X1 (11) are cusps [N]. The sign-positive
+conclusion therefore excludes a point of order eleven on any elliptic curve defined over such a
+field outside the exceptional set. In this stratum it also gives finiteness of Sha(E/L)[3∞ ] by the
+Kummer sequence and cofiniteness.
+    If Sha(E/L)[3∞ ] is finite for almost all fields of the second stratum, its predicted rank is one
+there. In that case there are infinitely many noncuspidal points with infinitely many distinct
+j-invariants, so the density admitting an elliptic curve with an eleven-torsion point would be
+exactly 2/13. The parity theorem alone does not supply this extra premise.
+
+7.2 Infinitely many exceptions, with predicted density zero
+Dokchitser [D, Example 4 and Lemma 5] proves that even with 11 ∤ m there are infinitely many
+fields of positive rank. His analysis over the closure F detects when either rank or 3-torsion in
+Sha appears. The two proposed results here give a statistical separation already over L. For each
+fixed integer b ≥ 1 they imply
+                         (                                             )
+                       P E(L) = E(Q), dimF3 Sha(E/L)[3] ≥ b | 11 ∤ m       −→ 1.
+
+Indeed the unconditional probability of dimension below b tends to zero by §8 and the conditioning
+event has positive limiting probability. Apply the main theorem inside this event. Restriction to
+F is injective on this 3-torsion, since [F : L] = 2. The assertion allows infinitely many exceptional
+fields and gives no practical cutoff for when they become rare.
+
+
+
+
+Research draft · Subject to verification                                                          15
+
+―― Page 16 of 18 ――
+
+PURE CUBIC FIELDS       /   SELMER GROWTH                                                  20 DECEMBER 2026
+
+
+
+8 A result independent of the matrix comparison
+The following consequence uses the local residual description, prime sampling and drift estimates.
+It avoids the common matrix, the mixed coefficients and the Haar approximation.
+
+Theorem 8.1 (Proposed Gaussian law). Under the same full-image hypothesis, let ZL be either
+dimF3 Sel3 (E/L) or dimF3 Sha(E/L)[3]. In absolute discriminant order, with T = log log X,
+
+                                           ZL − (11/12)T
+                                                √        =⇒ N (0, 1).
+                                                  T
+                                                                          √
+For cube-free radicands up to X one has (ZL − (11/24)T )/ T /2 ⇒ N (0, 1). Neither assertion
+needs finiteness of Sha or moment convergence for ZL .
+
+Proof. Write H = Gal(F/K) = ⟨σ⟩, let c be complex conjugation, and put U = Sel3 (E/F ). There
+is no 3-torsion over F since every nonzero vector in E[3] has orbit of size eight and [F : Q] = 6.
+Thus U = Sel3∞ (E/F )[3] and Sel3 (E/L) = U c=1 by restriction and corestriction since [F : L] = 2.
+    First compute (U H )c=1 . By inflation–restriction, H 1 (K, V ) → H 1 (F, V )H is an isomorphism.
+The preimage of U H is the Selmer group with local conditions enlarged from Kummer to the
+preimages of Kummer under restriction. The local quotients are
+
+                             Wv = ker H 1 (Kv , E)[3] →                   1 (F , E)[3] .
+                                           (                 ∏                        )
+                                                                  w|v H       w
+                                                                                    ⨁
+By Poitou–Tate comparison for two Selmer structures, the map to v Wv has kernel the fixed
+Sel3 (E/K) and cokernel contained in its dual by self-duality of the Kummer condition. All maps
+are c-equivariant and taking invariants is exact. This gives a bounded error even for nontrivial
+base Selmer group. Compare [B, Proposition 5.2] for zero base Selmer group.
+    Places over S0 contribute bounded dimensions. Elsewhere unramified extensions contribute
+zero by the unramified Kummer description. At q | m outside S0 the extension over Kv is totally
+ramified of degree three. Local Tate duality identifies Wv∨ with the quotient by local norms, since
+this quotient is killed by three. Reduction identifies it with E(kv )/3E(kv ). The norm induces
+multiplication by three on the residue group, and formal points are 3-divisible.
+    For split q the two summands are exchanged by c, so their invariants contribute wq . For inert q,
+c acts on the residue group by the nontrivial automorphism of Fq2 /Fq . Taking invariants modulo
+three gives E(Fq )/3E(Fq ), again of dimension wq , since two is invertible on the 3-primary part.
+Therefore                                        ∑
+                               dim(U H )c=1 =           wq + OE (1).
+                                                     q|m, q ∈S
+                                                            / 0
+
+
+
+
+Research draft · Subject to verification                                                                16
+
+―― Page 17 of 18 ――
+
+PURE CUBIC FIELDS       /     SELMER GROWTH                                                     20 DECEMBER 2026
+
+
+
+     Next dim U − dim U H = dim(σ − 1)U ≤ 2d. Indeed under Shapiro for R0 = ResF/K E, the
+morphism σ − 1 factors through the trace kernel J0 . This kernel is connected and its integral
+lattice is the augmentation ideal of Z[C3 ], isomorphic to Z[ζ] with one of the two inverse actions.
+These actions are isomorphic by conjugation, so J0 ≃ Am . By functoriality the image on elements
+killed by three factors through Sel3∞ (Am /K)[3], of dimension at most 2d since 3 = −π 2 . Here d is
+precisely the residual dimension of §2 by global Kummer comparison and Shapiro. This bound
+and Lemma 1.1 give, for either statistic,
+                                      ∑                                ∑
+                            ZL =                wq + OE (1 + d) =                wq + OP (1).
+                                   q|m, q ∈S
+                                          / 0                       q|m, q ∈S
+                                                                           / 0
+
+For the second statistic use the Kummer sequence and rank E(L) ≤ rank E(Q) + d. The last
+equality uses only §5, where OP (1) denotes tightness.
+                                                     1/3 ) and X exp(−T                 1/3
+                                                                         ) . By (11) and Mertens,
+   For completeness consider primes between exp(T√
+the expected omitted weight is O(T 1/3 + log T ) = o( T ). On this middle range, for any fixed h
+and any product r of at most h distinct such primes, the joint probability is
+
+                                            lω(r) (
+                                                    1 + Oh (exp(−T 1/3 )) .
+                                                                         )
+                                              r
+Indeed in support order the counting function at Y is cY log Y + O(Y ) by the same convolution,
+and log r/ log X ≤ h exp(−T 1/3 ). Removing repetitions costs Oh (exp(−T 1/3 )) relatively. For
+radicands use the cube-free count with O(Y 1/3 ) error and remove forbidden square factors of the
+cofactor. Thus each fixed centered moment through order h differs from the independent Bernoulli
+model with probabilities l/q by at most Oh (exp(−T 1/3 )(1 + T )h ) by expansion, even before scaling.
+                                                                          √
+    In the independent model the mean and variance are l(22/48)T + o( T ) and l(24/48)T + o(T )
+by effective fixed-field Chebotarev and partial summation. All cumulants of each fixed order at least
+three sum to Oh (T ) since the summands are bounded with nonzero probability O(1/q). Normalized
+moments therefore converge to the Gaussian ones, proving the limit by moment determinacy. For
+discriminant order repeat the calculation omitting the Euler factor at 3. Conditional on 3 ∤ n, for
+|f (n)| ≤ 1 the character estimate in §7 gives
+
+                            |E[f (n)(1I − 1/3) | 3 ∤ n]| ≤ (2/3)E[2−t | 3 ∤ n] = o(1),
+
+where I denotes the first type. When 3 | n only type II occurs and the reduced support has one
+third of the cutoff. Each cutoff changes log log X by O(1), and the tight error transfers by the
+comparison in §7. This proves the field version.
+
+
+
+
+Research draft · Subject to verification                                                                     17
+
+―― Page 18 of 18 ――
+
+PURE CUBIC FIELDS        /   SELMER GROWTH                                                  20 DECEMBER 2026
+
+
+
+9 Checks and open verification questions
+The accompanying script pure_check.py enumerates all 48 residual linear actions, checks the
+equality of the two widths, and computes the spans from (10) in signs (2, 2) for j = 1, . . . , 5. Their
+dimensions are 4, 2, 4, 2, 4. It also counts pure cubic fields at four discriminant bounds by two
+methods. These are finite algebra and counting checks only. They measure neither Selmer ranks
+nor the speed of the limiting law.
+The decisive checks for a referee
+      1. In (4), verify the integral local maps, trace and forgetful comparisons over the group algebra
+         and its nonflat specializations. The involution acts on induced coefficients at a nonsplit place,
+         without a choice of global conjugation preserving a local decomposition group.
+      2. Independently recover (8) for a mixed term of degree three with all lower terms zero. The
+         fixed-place correction and the trivial target of the auxiliary cup both enter this calculation.
+      3. Verify the bounded-degree sampling after the growing list of local cube conditions, including
+         when the current prime is inert. Check that a failure event has been charged in the original
+         sample.
+      4. Theorem 8.1 can be checked separately using the residual part of §2, the sampling and drift
+         arguments in §§4–5 and the change of ordering in §7. It does not require (8).
+
+References and dependencies
+[S]        Rank stability and Selmer groups in abelian extensions of the rationals, research draft of 20 December
+           2026. Included in the source bundle. Uses J. Nekovář, Selmer complexes, Astérisque 310 (2006),
+           especially the compact duality and change of support statements. See also [S], §1.4–1.5 for the
+           earlier switch argument.
+[DD]       T. Dokchitser and V. Dokchitser, Root numbers and parity of ranks of elliptic curves, Theorem
+           1.10 and p. 5.
+[D]        T. Dokchitser, Ranks of elliptic curves in cubic extensions, Example 4 and Lemma 5. See also
+           LMFDB 11.a3.
+[H]        R. Harron, The shapes of pure cubic fields, §2.
+[KP]       D. Keliher and S. W. Park, Rank growth of elliptic curves over S3 extensions with fixed quadratic
+           resolvents, Theorems 1.1–1.2.
+[PR]       S. Pathak and A. Ray, Rank stability of elliptic curves in certain non-abelian extensions, Theorem
+           3.9.
+[Sh]       B. Shaibat, Selmer groups at one auxiliary prime and growth in cyclic fields, preprint. A related
+           cup and commutator calculation for one prime and p ≥ 5.
+[LOS]      R. J. Lemke Oliver and A. Smith, Faithful Artin induction and the Chebotarev density theorem,
+           Theorems 1.9 and 6.7.
+[M]        J. S. Milne, Class Field Theory, III §1.
+[N]        F. Najman, Torsion of elliptic curves over cubic fields, proof of Theorem 3.
+[B]        J. Brau, Selmer groups of elliptic curves in degree p extensions, §5. For the comparison sequence
+           see also Mazur–Rubin, Finding large Selmer rank via an arithmetic theory of local constants, §1.
+
+
+
+
+Research draft · Subject to verification                                                                     18

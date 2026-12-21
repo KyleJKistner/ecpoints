@@ -1,0 +1,247 @@
+Integral_Descent.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 5 ――
+
+
+RESEARCH NOTE             /     ELLIPTIC CURVES                                      20 DECEMBER 2026
+
+
+Integral point groups over arbitrary ﬁnite extensions
+Simultaneous descent throughout a ﬁxed normal closure
+
+    Fix any number ﬁeld k, elliptic curve E/k and ﬁnite extension F/k. Let M/k be the normal
+closure, G = Gal(M/k) and χ a quadratic character of k, ordered by conductor norm. Identify
+the two-torsion of every quadratic twist with E[2].
+
+Theorem A. For a density-one set of χ, the following holds simultaneously for every k ⊆ J ⊆
+K ⊆ M . Put rχ (K/J) = rank E χ (K) − rank E χ (J). Then the natural map
+
+                                                      ∼
+                               E(K)[2]/E(J)[2] −−→ (E χ (K)/E χ (J))tors
+
+is an isomorphism. Thus as an abelian group the quotient is noncanonically
+
+                                      Zrχ (K/J) ⊕ E(K)[2]/E(J)[2].
+
+In particular equal ranks imply E χ (K) = E χ (J)+E(K)[2]. If the two-torsion is unchanged, equal
+ranks are equivalent to equality of points. For every H ≤ G the equality
+
+                              (E χ (M )/E(M )[2])H = E χ (M H )/E(M H )[2]
+
+holds inside the free quotient of the point group over M .
+
+Theorem B. Fix any prime p. For a density-one set of cyclic degree-p extensions L/k ordered
+by absolute discriminant, simultaneously for all k ⊆ J ⊆ M ,
+
+                                          TrJL/J E(JL) = pE(J).
+
+Thus every point is a sum of a point over J and a trace-zero point, with intersection E(J)[p]. For
+p = 2 the trace-zero points identify with E χ (J) where χ cuts out L.
+
+
+
+
+Proposed proofs for specialist review. No BSD, ﬁniteness, large-image, rank or solvability hypothesis. Section 4
+treats every extension of bounded degree for the original curve. The rank change remains a separate question.
+
+
+―― Page 2 of 5 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                     20 DECEMBER 2026
+
+
+
+1 Local detection and the ramiﬁcation sieve
+We record two ingredients shared by the proofs.
+
+Lemma 1.1. Let Γ be a ﬁnite group acting on a two-dimensional Fp -space V . If a cocycle c
+satisﬁes c(g) ∈ (g − 1)V for every g ∈ Γ, its cohomology class is zero.
+
+Proof. On the kernel of the action the cocycle vanishes identically, so it descends to a subgroup of
+GL2 (Fp ). A Sylow p-subgroup of this image is cyclic since the group order divides p(p − 1)2 (p + 1).
+On a generator the condition makes the cocycle a coboundary and hence it is one on the whole
+Sylow subgroup. Restriction is injective in degree one by corestriction, since the index is prime
+to p and cohomology here is killed by p.
+
+Lemma 1.2. Let J/k be ﬁnite, and let V be a positive-density Chebotarev set of ﬁnite primes
+v of J away from p with Nv ≡ 1 mod p. For almost every cyclic degree-p extension L/k by
+discriminant, there is a v ∈ V of local degree one over k at which JL/J is totally ramiﬁed. One
+can impose the assertion for any ﬁxed ﬁnite list of such sets over possibly diﬀerent J.
+
+Proof. The reciprocal norm sum over V diverges. Primes of relative residue degree at least two
+contribute a convergent sum, and only ﬁnitely many primes ramify in J/k. The remaining primes
+lie over a set U of primes u of k with divergent reciprocal norm sum, since the multiplicity is
+bounded and Nu = Nv. Their completions satisfy Jv = ku .
+    By Wood [W, Corollaries 1.7 and 1.9], for each ﬁnite subset of U the events that L/k ramiﬁes
+there are independent in the limit with probabilities
+                                              p−1
+                                                       .
+                                            Nu + p − 1
+
+Indeed among local homomorphisms to Cp there are p unramiﬁed ones and p(p−1) ramiﬁed ones of
+conductor exponent one, weighted by inverse conductor. Prime exponent has no special Grunwald–
+Wang obstruction. The global marking multiplicity is p − 1, and the relative discriminant is the
+conductor to that power, so the ordering agrees. The ﬁnite products of the complementary
+probabilities tend to zero as the list increases. Ramiﬁcation is total, and persists at the selected
+v because the completions agree. A ﬁnite union of exceptional sets still has density zero.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                             2
+
+
+―― Page 3 of 5 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                       20 DECEMBER 2026
+
+
+
+2 Proof of Theorem A
+Outside ﬁnitely many quadratic characters,
+
+                                          E χ (M )tors = E(M )[2].
+
+Indeed the corresponding untwisted torsion points are deﬁned over extensions of M of degree
+at most two, so there are only ﬁnitely many possibilities by Northcott and comparison with the
+canonical height. Any such point not killed by two can satisfy the sign rule σP = χ(σ)P for only
+one restriction χ|GM , with ﬁnitely many extensions to Gk .
+   Put M ′ = M (E[2]). For each J and every conjugacy class of ΓJ = Gal(M ′ /J) take the
+unramiﬁed primes of good reduction for E away from two having that Frobenius class. Apply
+Lemma 1.2 with p = 2 to all these sets. We can discard the ﬁnitely many quadratic ﬁelds L
+contained in M ′ . Fix a remaining character meeting every condition, and identify twisted points
+with anti-invariant points over M L using the same twisting isomorphism for all ﬁelds. Extend
+each element of ΓJ to M ′ L ﬁxing L.
+   Take P ∈ E χ (K) whose multiple by some nonzero integer belongs to E χ (J). For every g ∈ ΓJ ,
+the diﬀerence
+                                         c(g) = gP − P
+is torsion in E χ (M ), hence belongs to V = E[2]. This deﬁnes a cocycle on ΓJ . We claim it
+satisﬁes Lemma 1.1.
+    Choose one of the ramiﬁed primes v of JL/J from the sieve for the class of g. At a place above
+v in M ′ L the inertia group contains the involution of L/k ﬁxing M ′ because M ′ /J is unramiﬁed
+and JL/J totally ramiﬁed. The involution sends P to −P , so P is two-torsion on the reduction of
+E. Good reduction away from two identiﬁes the geometric two-torsion before and after reduction.
+Let T ∈ V be the unique lift of P .
+    The decomposition group contains a Frobenius lift g ′ ﬁxing L and projecting to the prescribed
+conjugacy class: multiply a lift by inertia if necessary. Therefore c(g ′ ) and (g ′ − 1)T have identical
+reduction. Both are two-torsion, so they agree. This proves the claim for a representative of each
+conjugacy class, which suﬃces since the condition is conjugation invariant for cocycles.
+    By Lemma 1.1, c(g) = (g − 1)T0 for some T0 ∈ V and every g. Thus P − T0 ∈ E χ (J), so
+also T0 ∈ E(K)[2]. This proves the asserted torsion identiﬁcation. Finite generation gives the
+decomposition. An invariant class modulo torsion has twice a representative ﬁxed by H, so the
+same proof gives the last assertion.                                                                   □
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                3
+
+
+―― Page 4 of 5 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                  20 DECEMBER 2026
+
+
+
+3 Proof of Theorem B
+Fix J. For each nonzero class in E(J)/pE(J) take a representative P and its nonzero Kummer
+class in H 1 (J, E[p]). There are ﬁnitely many by the Mordell–Weil theorem. Restriction to J(µp )
+is injective by corestriction. In a ﬁnite Galois quotient through which the action, the cocycle and
+the cyclotomic character factor, Lemma 1.1 applied to the subgroup over J(µp ) gives a γ with
+
+                                          cP (γ) ∈
+                                                 / (γ − 1)E[p].
+
+Chebotarev supplies a positive-density set of unramiﬁed good primes v of J away from p with
+Frobenius in its conjugacy class. At these primes Nv ≡ 1 mod p and P has nonzero image in
+E(κv )/pE(κv ), with κv the residue ﬁeld. Indeed the cocycle records the aﬃne action on the p-
+division points of P , which has no Frobenius ﬁxed point there. The division ﬁbre is ﬁnite étale
+over the local integers by good reduction away from p.
+    Apply Lemma 1.2 to all these sets and all J at once, omitting the ﬁnitely many L contained
+in M . At a totally ramiﬁed prime of JL/J the reduction of any trace of a point is p times
+the reduction of that point, deﬁned over the unchanged residue ﬁeld. Thus no nonzero class
+represented by the selected P can occur as a trace modulo pE(J). The reverse inclusion follows
+from tracing points over J. Subtracting a point of E(J) with the given trace proves the sum
+description, and its intersection is immediate.                                               □
+
+Consequence for the original curve
+For p = 2, use Theorem B over k and J, and Theorem A for J/k. For almost every quadratic
+L/k we obtain
+                         E(JL)             E χ (J)
+                                   ≃    χ
+                                                       ≃ Zrχ (J/k) ,
+                      E(J) + E(L)      E (k) + E(J)[2]
+where the ﬁnal choice of basis is noncanonical. To check the kernel, write a trace-zero point
+as a sum from E(J) and E(L) and decompose the second summand by Theorem B over k. The
+residual summand over J has trace zero, hence lies in E(J)[2]. Conversely every point on the right
+in the denominator maps to zero. This gives an independent quadratic proof of the saturation
+assertion in Section 6 of Primitive_Twists.pdf.
+
+Reference. [W] M. M. Wood, On the probabilities of local behaviors in abelian ﬁeld extensions,
+arXiv:0811.3774, Corollaries 1.7 and 1.9. We use independence only for a ﬁxed ﬁnite list before
+taking the limit. The two arguments here also use standard local good reduction, Chebotarev,
+Kummer theory and restriction–corestriction.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                          4
+
+
+―― Page 5 of 5 ――
+
+
+ARITHMETIC GEOMETRY          /   SELMER GROUPS                                              20 DECEMBER 2026
+
+
+
+4 Keeping the curve ﬁxed as well
+The following elementary observation separates the integral issue from the rank problem without
+varying the curve or passing to a density-one subset.
+
+Theorem 4.1. Fix E/k and d ≥ 1. There is a single ﬁnite Galois extension D/k such that for
+every extension K/k of degree at most d, inside a common algebraic closure, the inclusion gives
+                                                             ∼
+                              (E(K ∩ D)/E(k))tors −−→ (E(K)/E(k))tors .
+
+There is a ﬁnite list of nontrivial subﬁelds Bi /k of D such that
+
+            E(K) = E(k)          ⇐⇒       rank E(K) = rank E(k)          and   Bi ̸⊆ K for every i.
+
+The list may be empty. It can be constructed given generators of E(k).
+
+Proof. Choose two ﬁnite good places of k of distinct residue characteristics, with residue cardi-
+nalities q1 , q2 and reductions Ẽi . Put
+
+                                               ∏
+                                               2
+                                          N=         lcm1≤f ≤d2 #Ẽi (Fqf ).
+                                                                        i
+                                               i=1
+
+Every torsion point over an extension of degree at most d2 is killed by N . Indeed for each prime
+dividing its order one can use the good place of diﬀerent residue characteristic and inject the
+corresponding primary torsion under reduction. The residue degree is at most the ﬁeld degree.
+    If P ∈ E(K) represents a torsion class modulo E(k), then σP − P is torsion for every σ ∈ Gk .
+It is deﬁned over KσK, of degree at most d2 . Hence [N ]P ∈ E(k). Choose representatives R of
+E(k)/N E(k) and let D be generated by the coordinates of all points of the ﬁnite ﬁbres [N ]−1 (R).
+This is ﬁnite and Galois by ﬁnite generation, ﬁniteness of multiplication and invariance of the
+union of ﬁbres. Subtracting a k-point from P puts it in one of these ﬁbres. Thus P belongs to
+E(K ∩ D), proving surjectivity. Injectivity is immediate.
+    Take as Bi the ﬁelds of deﬁnition over k of the nonrational points in these ﬁbres with degree
+at most d. Each containment gives a new point. Conversely, if ranks are equal, every new point
+gives such a containment by the preceding argument.
+
+   In particular for ﬁxed E/k and bounded degree, only ﬁnitely many primitive ﬁelds can have
+equal ranks and unequal point groups: each must be one of the Bi . Arbitrary imprimitive ﬁelds
+may contain a listed ﬁeld inﬁnitely often. The theorem decides the integral obstruction in all
+degrees separately and leaves the rank change to be determined.
+
+
+
+
+Research draft · Subject to veriﬁcation                                                                   5

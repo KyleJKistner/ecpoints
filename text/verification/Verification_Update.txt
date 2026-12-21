@@ -1,0 +1,349 @@
+Verification_Update.pdf  |  Search copy
+PDF extraction can displace signs, exponents and fractions. Consult the typeset source for formulas.
+
+―― Page 1 of 7 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                          20 DECEMBER 2026
+
+
+
+Verifying the one-switch formula
+for Selmer presentations
+Companion to Rank stability and Selmer groups in abelian extensions of the rationals
+The draft studies rank growth of elliptic curves over Q in abelian p-extensions, for odd p. To vary
+a character, switch the choice of a prime in a marked pair while keeping the active local conditions
+fixed. Equation (6) connects that choice to an entire matrix, including its diagonal. A sign error,
+an unnoticed change of basis or a scalar trace chosen inconsistently could change the prescribed
+target.
+
+The checked statement
+Take a commutative star ring R, put E = R[ε]/(ε2 ) with ε∗ = −ε, and let m be a star-stable
+nilpotent ideal of E. In the application it is the maximal ideal. Take 2 invertible and M the matrix
+of a paired, normalized presentation over E. The chosen old fibre cycles lift its prescribed residual
+basis in cohomology. Let σ0 , σ1 denote the marked Frobenii. With the normalized primitive and
+scalar inputs on pages 3–4, set
+                                                    )t
+                                                            k ∈ R× ,    k ∗ = k.
+                                      (
+                               H = k Z(σ1 ) − Z(σ0 ) ,
+
+Switch.one_switch constructs the change V from the actual lifts and proves
+
+                              V ≡ 1 mod m,     V ∈ GLd (E),        V † M V = εH.
+
+Here V † = (V ∗ )t . If m εH = 0, then in the original bases M = εH. This is the case used in the
+induction in (5). There is a concrete failure of the last equality outside this range on page 5.
+
+What a reader can rely on
+The equalities are Lean theorems with explicit hypotheses. The project also constructs a paired
+model from algebraic cochain inputs, and proves a separate character-duality theorem for its
+specialization. In particular, the equality above is derived without assuming any entry of the
+connecting matrix. Applying these theorems to Galois cochains still requires arithmetic duality,
+local comparison, and the trace and inflation data described below.
+
+How to check the claim
+The source files use the namespace Selmer. Begin with Switch.one_switch and inspect
+Presentation.IsPresentation and EquationSix.Realization before reading the proof. Page
+5 gives tests for the signs and the basis issue. Page 6 treats the separate comparison between sets
+of places.
+
+
+
+
+Scope of this supplement Lemma 1.3, equations (5)–(6), and Appendix A. The density-one and distribution
+theorems remain proposed proofs on paper.
+
+
+Research supplement       /    Lean 4.19.0                                                       1 / 7
+
+―― Page 2 of 7 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                              20 DECEMBER 2026
+
+
+
+Constructing the paired model
+Lemma 1.3 / draft pp. 5–7 and Appendix A
+
+
+Inputs on the original complex
+Work over a commutative star ring B with nilpotent maximal ideal I, a compatible involution
+on the residue field, and 2 invertible. Take a complex C • from degree zero, projective in positive
+degrees. In degrees one and two give lifted residual decompositions
+
+                              C 1 ∼ dC 0 ⊕ h(B d ) ⊕ U,    C 2 ∼ dU ⊕ k(B d ) ⊕ W.
+
+Here ∼ means that the specified maps from sums of modules are isomorphisms after reduction. The
+chosen h, k reduce to cycles, the last complement maps injectively under the residual differential,
+and the residual complex is exact in degrees at least three.
+The two unprojected products P21 , P12 are sesquilinear with P21 (dx, y) = P12 (x, dy). The residual
+hypotheses include comparison with the fibre cups and cup-one homotopy, trace compatibility with
+star, vanishing against degree-zero boundaries, and the following radical condition. A degree-two
+cycle pairing to zero modulo I against all residual degree-one cycles is a boundary modulo I.
+
+From residual data to a square matrix
+Tail.retract_tail constructs a homotopy through the infinite tail. Simply deleting all terms
+above degree three would require the differential out of C 2 to surject onto C 3 . The proof factors it
+through the cycles there and splits the required maps. Reduction cancels the remaining contractible
+terms while preserving the specified lifts modulo I.
+Let D be the resulting differential. Write A, Q for the two raw pairing blocks in column convention.
+Then AD = D† Q. With t + t = 1, put L = t(A − Q† ). Cup-one symmetry identifies its reduction
+with that of A. The radical condition and the contraction imply residual invertibility. Nilpotence
+lifts the inverse. The new matrix is M = LD.
+Presentation.minimal_skew returns a contraction with this matrix, the original degree-one lifts
+modulo I, projected blocks 1, −1, M † = −M and M mod I = 0. For each commutative B-algebra
+S,
+                                  H 2 (S ⊗B C • ) ≃ coker(MS ).
+The proof tensors the homotopy identities. It requires no flatness of S.
+
+
+
+
+Arithmetic input In particular, equality of the two residual ranks and the radical condition must be established
+for the actual Selmer complex.
+
+
+Research supplement       /    Lean 4.19.0                                                               2 / 7
+
+―― Page 3 of 7 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                           20 DECEMBER 2026
+
+
+
+Choosing and recording the primitive
+Equations (5)–(6) / draft pp. 10–12
+
+
+The order of the constructions matters
+Start on the original global group, omitting the two new marks. Let L be the action on W , let
+χ be the scalar character of the skew-Hermitian bracket, and let xi be the global components of
+the basis cycles. At each old place write xi = pi + dui locally. A continuous primitive aij of the
+positive cup pi ∪ pj gives a primitive of the full local cup by the formula
+
+                                      aij (g) + [ui , xj (g)] − [pi (g), Lg uj ].
+
+The equality is a cochain calculation in Primitive.Cycles.Fibre. Given the local–global injectivity
+statement on continuous scalar H 2 , the closed global cup has a continuous primitive bij . Averaging
+yields
+                        dbij = xi ∪ xj ,     bji (g)∗ = bij (g) + [xi (g), xj (g)].
+
+Primitive.Cycles.finite_model records a finite action quotient G together with the xi , bij . For d
+                                                                  2
+classes it bounds the new quotient size by |G||W |d |R|d . The H 2 input was used before passing to
+this quotient. The argument needs no local–global injectivity theorem for a finite group.
+
+Simultaneous old-prime normalization
+At an old silent place v, xi = duiv and χ = 1 locally. The corrected value bij − [uiv , xj ] is additive
+on the local group. Supply one detecting inertia element at each such place and global scalar
+Kummer cocycles taking the identity matrix of values on those elements. They are star-fixed and
+transform by χ.
+OldPrimes.Kummer.simultaneous subtracts a linear combination of these cocycles. The coefficients
+are Hermitian. The correction kills the inertia restrictions at all old silent places at once. Uniqueness
+is relative to the specified Kummer family. A different global cup primitive may change the corrected
+Frobenius values.
+
+Which field determines the prime?
+Choose the primitive and normalize it before selecting the second prime. Apply the recording
+argument to the normalized tuple to obtain the old governing quotient. The auxiliary Kummer
+readings can then be imposed in the compositum. A prime-selection argument must use a degree
+bound appropriate to this stage.
+
+
+
+
+For the subsequent cochain calculation one may enlarge the quotient to record the new direction and auxiliary
+Kummer data. The later quotient need not satisfy the earlier sampling bound.
+
+
+Research supplement       /   Lean 4.19.0                                                             3 / 7
+
+―― Page 4 of 7 ――
+
+SELMER GROUPS         /     FORMAL VERIFICATION                                            20 DECEMBER 2026
+
+
+
+The sign and the local trace
+Compact support subtraction / (A.1), (A.3), (A.6) and equation (6)
+
+
+Computing the unprojected product
+Use the inverse twist 1 − εψ. For a constant lift the infinitesimal part of the global differential is
+−ψ(g)Lg xi (h). The negative local homotopy differential contributes +ψ(g)Lg uiv . With Zij (g) =
+bij (g) − [uiv , xj (g)] at a split local class, the compact calculation gives the cochain identity
+                                                                        (             )
+                          connecting productij − dc (ψ ∪ bij , 0) = 0, −(ψv ∪ Zij,v )v .
+
+Here one uses the normalized b of page 3. The same algebraic expression for Z works at fixed
+places, where ψv = 0.
+Trace.Scalar.truncationEquiv verifies preservation of H 3 when the active scalar factors in degree
+two are quotiented by boundaries and their lower degrees removed. Under an exact reciprocity
+kernel, a class of invariant one, global H 3 vanishing and an outgoing splitting, the project constructs
+a normalized chain trace unique up to homotopy. Inflation.Maps pulls it back along supplied
+cochain maps.
+
+Why only the two marks contribute
+At an old silent prime ψv is unramified. If y is an unramified additive character with y(F ) = 1,
+the cup ψv ∪ y has primitive −ψv (F )y 2 /2. At each new mark the old tuple is unramified, while ψ
+may ramify. Invertibility of Lσ − 1 supplies ui = (Lσ − 1)−1 xi (σ). The scalar reciprocity inputs
+evaluate ψv ∪ y to +k at q0 and −k at q1 . The preceding minus sign gives
+                                                     (                      )
+                                             Tij = k Zij (σ1 ) − Zij (σ0 ) .
+
+The two matrices Z are Hermitian. With ε∗ = −ε, projection therefore gives (Tij + Tji∗ )/2 = Tij in
+position (j, i).
+
+
+
+
+Local quotient Use the image in the finite global quotient times the unramified degree-p quotient, with inertia
+its image. Projection to the global group need not be injective. This retains y and gives actual generation by
+Frobenius modulo inertia.
+
+
+Research supplement        /   Lean 4.19.0                                                              4 / 7
+
+―― Page 5 of 7 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                               20 DECEMBER 2026
+
+
+
+What can change with the basis
+Basis transport / a proof and three tests
+Let ai be the constant cochain lifts and let i1 , p1 denote the inclusion and projection of the
+contraction. Define V ei = p1 (ai ). Agreement with the prescribed residual classes gives V ≡
+1 mod m, hence invertibility. If dai = εzi , the homotopy gives
+
+                                        ai = i1 (V ei ) + ds1 (ai ) + εs2 (zi ).
+
+In a product P21 (dai , aj ), replacing either lift by the corresponding i1 (V ei ) changes nothing.
+Boundary terms vanish by the chain identity. The remaining error terms carry two factors of ε.
+The unnormalized change of degree-one coordinates is D 7→ DV . The projected pairing block
+changes by L 7→ V † L, so M 7→ V † M V . When m εH = 0 we also have V † (εH)V = εH and
+can cancel V . In the induction let R = PT /tj . Each prescribed entry is a sum of degree-
+(j − 1) monomials. Thus tH = 0, which suffices since ε2 = 0. See Precision.monomials and
+Precision.killed.
+
+
+Three tests in Lean
+A nonzero diagonal. In a finite group model over F3 , the two Frobenii are vus and uvs, where
+u, v are horizontal generators of a Heisenberg group and s reverses their horizontal coordinates.
+The trace kills the full compact differential. Direct evaluation and the two-prime theorem both
+give −2 = 1 in F3 .
+The transpose. Over Q[u]/u2 with u∗ = −u, take a Hermitian target whose off-diagonal entries
+are 1 + u and 1 − u. The raw product in MatrixWitness distinguishes all three operations. Only
+ordinary transposition followed by Hermitian averaging recovers the target.
+The order bound. Over the same base with the extra signed parameter ε, take V = diag(1, 1 + u).
+The example in Precision verifies V ≡ 1 at u = ε = 0 and
+                                    (       )        (                 )      (    )
+                                † 0 1       0  1+u                              0 1
+                              V ε     V =ε                                 ̸= ε     .
+                                  1 0      1−u  0                               1 0
+
+
+
+
+These examples test different steps separately. The finite group example does not construct an elliptic curve or a
+pair of rational primes.
+
+
+Research supplement       /   Lean 4.19.0                                                                  5 / 7
+
+―― Page 6 of 7 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                          20 DECEMBER 2026
+
+
+
+Changing the set of places
+The two arrows in (A.5) / draft Appendix A
+Forgetting an unused silent prime changes both the representation complex and the scalar complex.
+The local terms on the representation side are acyclic in the intended application. On the scalar
+side one must allow nonzero local degree-one cohomology.
+
+The scalar comparison
+Let K be the old scalar complex and U • the additional unramified local complex. Write r for
+restriction. The enlarged intermediate complex has differential
+
+                                            (x, u) 7−→ (dx, rx − du).
+
+Assume H 2 (U ) = H 3 (U ) = 0 in the form of exactness on cochains. A degree-three cycle y in K
+lifts since ry is a local three-cycle. If an enlarged cycle (y, v) maps to a boundary y = dx, then
+rx − v is a local two-cycle. Writing it as du exhibits (x, u) as a primitive. Thus omission induces
+an isomorphism in degree three.
+Omission.Extra.on_cycles uses this isomorphism to compare the two pulled-back traces. It suffices
+that they kill boundaries and agree on a single lift of an invariant-one class, given a normalized
+H 3 (K) ≃ B. The proof also gives a trace homotopy when the outgoing differential admits the
+required splitting.
+
+The matrix comparison
+For each arrow between normalized contractions, assume the cochain maps commute with the
+differential in degree one, take degree-two cycles to cycles, align the degree-one basis modulo
+boundaries and I, and preserve the residual projected pairing on cycles. The target pairing
+must also annihilate boundaries there. Excision.Compatible.comparison projects the two maps to
+matrices P, Q and proves M ′ P = QM and P, Q ≡ 1 mod I when M mod I = 0.
+For a span L ← M → N , suppose only L ≡ 0 mod I j in addition to the two comparison
+identities with residual identities. The first gives M ≡ 0 mod I j by cancellation over the quotient.
+Omission.span then gives N ≡ L mod I j+1 .
+
+
+
+
+The statements do not construct the change-of-place maps on continuous Galois cochains. Their naturality for
+cups and the residual isometry still have to be checked for those specific maps.
+
+
+Research supplement       /   Lean 4.19.0                                                            6 / 7
+
+―― Page 7 of 7 ――
+
+SELMER GROUPS         /   FORMAL VERIFICATION                                           20 DECEMBER 2026
+
+
+
+What remains for a specialist
+Suggested order of review / the unformalized arithmetic
+
+
+1. Compare the actual Galois complexes
+For the chosen set of places, verify the positive local maps and their identification with the Kummer
+conditions at each specialization. Check termwise projectivity, the residual splitting and exactness,
+the ordinary cup-one identities and residual duality. The project formalizes the consequences of
+these inputs. It does not prove the local and global duality theorems used to supply them.
+
+2. Check the trace on cochains
+EquationSix.Realization requires (A.1) on constant lifts and (A.3) on arbitrary inflated pairs
+with zero positive component in degree two. For a fixed model choose the scalar trace on the old
+complex to be the actual reduction of the deformed trace. Equality on cohomology alone cannot
+supply this compatibility on noncycles. Check that the trace and inflation maps use the same
+active scalar projections. Verify the common prime-field reciprocity unit, with the markings and
+embeddings held fixed.
+
+3. Relate specializations and sets of places
+For a skew matrix over a finite star ring, Duality.perfect proves perfect character duality between
+kernel and cokernel given a character detecting nonzero ideals and the torsion bound on its target.
+Duality.specialization_map further needs extension of characters, π ∗ ∼ π and the equivariant
+identification of the specialized kernel with Selmer π a -torsion. This last comparison remains
+arithmetic.
+For comparison with the universal presentation, verify that (A.5) provides both maps with the
+hypotheses on page 6. The set of places in the local computation should include only the fixed
+places, the selected old primes and the two new marks. The new direction need not be locally zero
+at unused silent primes.
+
+4. From one step to density one
+The group-theoretic translation lemma requires joint surjectivity on an action kernel. Arithmetic
+realization, the prime-selection estimates, their conditioning, and the limiting argument are outside
+the one-switch theorem. Neither the density-one claim nor the integral distribution has been
+certified by this build.
+
+
+
+
+Reproduction See the archived Lean sources, the build and replay driver, and CHECKS.txt. The original draft
+is included unchanged. This note updates its Appendix B. Reviews were by AI agents. No human certification is
+implied.
+
+
+Research supplement       /   Lean 4.19.0                                                             7 / 7
