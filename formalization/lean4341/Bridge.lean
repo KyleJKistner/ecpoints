@@ -98,3 +98,8 @@ import Bridge.PrimeFixedDuality
 import Bridge.PrimeMarkedCoordinates
 import Bridge.ProcyclicInertiaGeneration
 import Bridge.ProcyclicSamplingKernel
+import Bridge.PowerLocalJump
+import Bridge.PowerRankBudget
+import Bridge.PrimeMarkedInvariant
+import Bridge.ProcyclicSamplingExposure
+import Bridge.ProcyclicSamplingRandomize

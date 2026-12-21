@@ -57,3 +57,21 @@ import Bridge.JointTest
 #print axioms ECPoints.Conductor.Primitive.subgroup
 #print axioms ECPoints.Conductor.Primitive.dimension_profile
 #print axioms ECPoints.Conductor.Primitive.realized_profile
+
+#check ECPoints.Conductor.HaarFinite.Tame.full_density
+#check ECPoints.Conductor.HaarFinite.Tame.miss_negligible
+#check ECPoints.Conductor.HaarFinite.Tame.Comparison.sieve
+#check ECPoints.Conductor.HaarFinite.ProfileFactors.present_pair
+#check ECPoints.Conductor.HaarFinite.SwitchPresentation.expanded
+#check ECPoints.Conductor.HaarFinite.elementaryArrays_of_switchMatrix
+#check ECPoints.Conductor.Primitive.WideApprox.bound
+#check ECPoints.Conductor.Primitive.tight_of_wide
+
+#print axioms ECPoints.Conductor.HaarFinite.Tame.full_density
+#print axioms ECPoints.Conductor.HaarFinite.Tame.miss_negligible
+#print axioms ECPoints.Conductor.HaarFinite.Tame.Comparison.sieve
+#print axioms ECPoints.Conductor.HaarFinite.ProfileFactors.present_pair
+#print axioms ECPoints.Conductor.HaarFinite.SwitchPresentation.expanded
+#print axioms ECPoints.Conductor.HaarFinite.elementaryArrays_of_switchMatrix
+#print axioms ECPoints.Conductor.Primitive.WideApprox.bound
+#print axioms ECPoints.Conductor.Primitive.tight_of_wide

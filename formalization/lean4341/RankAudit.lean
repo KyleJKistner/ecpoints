@@ -169,3 +169,29 @@ import Bridge.SignedTest
 #print axioms ECPoints.PowerLocal.stage_drop
 #print axioms ECPoints.Global.Prime.compact_plane
 #print axioms ECPoints.PowerLocal.test_image
+
+#check ECPoints.PowerLocal.initial_cut_of_counts
+#check ECPoints.PowerLocal.initial_screened
+#check ECPoints.PowerLocal.Schedule.decision_iff
+#check ECPoints.PowerLocal.Schedule.final_rank
+#check ECPoints.PowerLocal.Schedule.same_step
+#check ECPoints.PowerLocal.Replacement.frequently_realized
+#check ECPoints.PowerLocal.Replacement.Realized.onto
+#check ECPoints.PowerLocal.Replacement.Realized.active_eq
+#check ECPoints.PowerLocal.Replacement.Realized.local_eq
+#check ECPoints.PowerLocal.width_balance
+#check ECPoints.PowerLocal.WideCell.dominated
+#check ECPoints.PowerLocal.mixed_bound
+
+#print axioms ECPoints.PowerLocal.initial_cut_of_counts
+#print axioms ECPoints.PowerLocal.initial_screened
+#print axioms ECPoints.PowerLocal.Schedule.decision_iff
+#print axioms ECPoints.PowerLocal.Schedule.final_rank
+#print axioms ECPoints.PowerLocal.Schedule.same_step
+#print axioms ECPoints.PowerLocal.Replacement.frequently_realized
+#print axioms ECPoints.PowerLocal.Replacement.Realized.onto
+#print axioms ECPoints.PowerLocal.Replacement.Realized.active_eq
+#print axioms ECPoints.PowerLocal.Replacement.Realized.local_eq
+#print axioms ECPoints.PowerLocal.width_balance
+#print axioms ECPoints.PowerLocal.WideCell.dominated
+#print axioms ECPoints.PowerLocal.mixed_bound
