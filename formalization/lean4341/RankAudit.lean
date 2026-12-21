@@ -149,3 +149,23 @@ import Bridge.SignedTest
 #print axioms ECPoints.Global.NorthBridge.Higher.joint
 #print axioms ECPoints.Global.NorthBridge.Higher.geometric
 #print axioms ECPoints.Global.NorthBridge.Higher.every
+
+#check ECPoints.PowerLocal.profile_selmer
+#check ECPoints.PowerLocal.same_intrinsic
+#check ECPoints.PowerLocal.stage_end
+#check ECPoints.PowerLocal.initial_bound
+#check ECPoints.PowerLocal.initial_unmasked
+#check ECPoints.PowerLocal.history_eq
+#check ECPoints.PowerLocal.stage_drop
+#check ECPoints.Global.Prime.compact_plane
+#check ECPoints.PowerLocal.test_image
+
+#print axioms ECPoints.PowerLocal.profile_selmer
+#print axioms ECPoints.PowerLocal.same_intrinsic
+#print axioms ECPoints.PowerLocal.stage_end
+#print axioms ECPoints.PowerLocal.initial_bound
+#print axioms ECPoints.PowerLocal.initial_unmasked
+#print axioms ECPoints.PowerLocal.history_eq
+#print axioms ECPoints.PowerLocal.stage_drop
+#print axioms ECPoints.Global.Prime.compact_plane
+#print axioms ECPoints.PowerLocal.test_image

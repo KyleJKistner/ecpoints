@@ -1,6 +1,6 @@
 # Lean 4.34.1 · Joint arithmetic and probability checks
 
-This feature branch combines [the arithmetic bridge](https://github.com/KyleJKistner/ecpoints/tree/0b826c502475078212c701c550904eb2d9aa65c2/formalization/lean4341) with [Antigravity’s analytic branch](https://github.com/KyleJKistner/ecpoints/tree/2d368ad3ee4c561965066777364922f3d1b60c0a/formalization/lean4341). All 14 analytic modules have the original Git blob hashes.
+This feature branch combines [the arithmetic bridge](https://github.com/KyleJKistner/ecpoints/tree/de573821a5641ac80e7e4f97658b9691059705e9/formalization/lean4341) with [Antigravity’s analytic branch](https://github.com/KyleJKistner/ecpoints/tree/16174af2c5eb4bdb399e8f3467700ed005c62ad0/formalization/lean4341). All 16 analytic modules have the original Git blob hashes.
 
 ```sh
 python3 -B prepare.py --sha
@@ -10,11 +10,17 @@ lake env lean --trust=0 -DwarningAsError=true JointAudit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.JointTest
 ```
 
-The joint replay checks 1,174 modules and 32,928 distinct safe declarations, including 18,330 theorem entries. It skips 11 unsafe or partial helpers. Counts include the bridge.
+The joint replay checks 1,247 modules and 34,601 distinct safe declarations, including 19,186 theorem entries. It skips 14 unsafe or partial helpers. Counts include the bridge.
 
 * [Primitive.all_codes](Bridge/PowerMarkedPresentation.lean) gives one presentation at every precision for each marked character. [Primitive.simultaneous](Bridge/PowerCanonical.lean) supplies a common matrix for quiet variations.
 * [canonical_iff_realized](Bridge/HaarFiniteRealization.lean) compares the canonical action with all realizations carrying the prescribed inverse rotation. [Statement](Bridge/Statement.lean) also allows an arbitrary module action. Its universal law implies the realized version. No converse is claimed.
 * [realized_of_arithmetic](Bridge/HaarFiniteTarget.lean) is **conditional** on the conductor sieve, residual tightness, elementary mixed differences on retained samples and the cyclic signed moment bound. The full joint law and density theorem remain open.
+
+## Applying this integration
+
+* [simultaneous_supported](Bridge/HaarFiniteSupported.lean) permits Frobenius variation at unramified places outside the chosen support. [realized_profile](Bridge/PowerProfile.lean) identifies the residual dimension from the retained profile.
+* [tight_of_counts](Bridge/PowerTight.lean) gives a width-one route from stopped exposure counts to tightness. The required arithmetic partitions and frequency estimates are still hypotheses.
+* [The weighted conductor asymptotic](Bridge/ConductorDirichlet.lean) and [the tame counts](Bridge/HaarFiniteTame.lean) supply the counting model. [The surjectivity calculation](Bridge/HaarFiniteCounted.lean) retains the original sample denominator.
 
 ## Arithmetic bridge and individual tests
 
@@ -67,7 +73,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The default arithmetic replay checks 1,057 project modules with 29,660 distinct safe declarations and 17,028 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The default arithmetic replay checks 1,090 project modules with 30,203 distinct safe declarations and 17,305 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -132,7 +138,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,116 project modules with 31,680 distinct safe declarations and 17,468 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,165 project modules with 32,742 distinct safe declarations and 17,856 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -372,6 +378,14 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * With `--sha`, [Higher.every](Bridge/PowerEvery.lean) takes an elliptic curve over the rationals with irreducible residual representation, an odd prime, a locally constant character of p-power target and any finite list of locally constant directions vanishing at every non-quiet place. One integral skew-Hermitian matrix works for **all** specializations. The residual subspace stays fixed and its dimension gives the size of the matrix. Neither a surjectivity hypothesis nor independence of directions is required.
 * [marked_effective](Bridge/PowerLocalAll.lean) classifies the local condition for every active prime. [The rank comparison](Bridge/PowerLocalStep.lean) isolates the effect of changing one local condition.
 * [Realization.dualLinear](Bridge/ProcyclicPowerRealization.lean) transports the dual when the geometric comparison respects the action. [The identity comparison](Bridge/ProcyclicPowerSelf.lean) realizes this requirement. [An abstract example](Bridge/ProcyclicPowerAmbiguityRank.lean) gives two actions on the same finite group with different residual dimensions. This example does not exhibit a Selmer group with those actions.
+
+## Sampling and rank changes
+
+* [range_eq](Bridge/ProcyclicInertiaGeneration.lean) identifies the image of a locally constant abelian representation over the rationals with the subgroup generated by all finite inertia images.
+* [pair_count](Bridge/ProcyclicSamplingCount.lean) counts simultaneous localization zeros in each finite model of fixed width under abelian side conditions. [The recording field](Bridge/ProcyclicSamplingField.lean) has explicit degree and ramification bounds. These are group counts, with the prime approximation still to supply.
+* [The marked coordinates](Bridge/PrimeMarkedCoordinates.lean) account for the sign change between the two cup-product orders. [SwitchInput.reading](Bridge/NorthRead.lean) gives the mixed coefficient conditional on the smaller marked calculation.
+* [The exposure inequality](Bridge/PowerFrequencies.lean) takes two unconditional frequency bounds before exceptional histories are removed. [Screened.unconditional](Bridge/PowerScreen.lean) bounds the tail using the original sample denominator. Different initial histories may have different schedules.
+* With `--sha`, [profile_selmer](Bridge/PowerIntrinsicProfile.lean) recovers the global subgroup from the retained local data. [initial_bound](Bridge/PowerInitialCounts.lean) gives the initial rank cost by width and [stage_drop](Bridge/PowerStageDrop.lean) proves the width-one drop for nonzero localization.
 
 ## Remaining inputs
 

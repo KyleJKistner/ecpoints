@@ -33,3 +33,27 @@ import Bridge.JointTest
 #print axioms ECPoints.Conductor.HaarFinite.realized_of_universal
 #print axioms ECPoints.Conductor.HaarFinite.realized_slice
 #print axioms ECPoints.Conductor.HaarFinite.realized_of_arithmetic
+
+#check ECPoints.Conductor.exists_hasLogPowerAsymptotic_D_sum
+#check ECPoints.Conductor.HaarFinite.Fibres.Pattern.deficit
+#check ECPoints.Conductor.HaarFinite.simultaneous_supported
+#check ECPoints.Conductor.HaarFinite.marked_profile_eq_of_labels
+#check ECPoints.Conductor.HaarFinite.Tame.sample_card
+#check ECPoints.Conductor.HaarFinite.Subboxes.trialAt_of_adaptive
+#check ECPoints.Conductor.HaarFinite.prepared_of_block_models
+#check ECPoints.Conductor.Primitive.tight_of_counts
+#check ECPoints.Conductor.Primitive.subgroup
+#check ECPoints.Conductor.Primitive.dimension_profile
+#check ECPoints.Conductor.Primitive.realized_profile
+
+#print axioms ECPoints.Conductor.exists_hasLogPowerAsymptotic_D_sum
+#print axioms ECPoints.Conductor.HaarFinite.Fibres.Pattern.deficit
+#print axioms ECPoints.Conductor.HaarFinite.simultaneous_supported
+#print axioms ECPoints.Conductor.HaarFinite.marked_profile_eq_of_labels
+#print axioms ECPoints.Conductor.HaarFinite.Tame.sample_card
+#print axioms ECPoints.Conductor.HaarFinite.Subboxes.trialAt_of_adaptive
+#print axioms ECPoints.Conductor.HaarFinite.prepared_of_block_models
+#print axioms ECPoints.Conductor.Primitive.tight_of_counts
+#print axioms ECPoints.Conductor.Primitive.subgroup
+#print axioms ECPoints.Conductor.Primitive.dimension_profile
+#print axioms ECPoints.Conductor.Primitive.realized_profile

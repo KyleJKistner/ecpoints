@@ -1,11 +1,15 @@
 import Bridge.SignedTest
-import Bridge.ConductorEuler
-import Bridge.ConductorMarking
+import Bridge.ConductorDirichlet
 import Bridge.FirstTwist
 import Bridge.GeometricSlice
-import Bridge.HaarFiniteCoordinates
+import Bridge.HaarFiniteAdaptive
+import Bridge.HaarFiniteCounted
+import Bridge.HaarFiniteSupported
+import Bridge.HaarFiniteTame
 import Bridge.HaarFiniteTarget
-import Bridge.PowerMarkedPresentation
+import Bridge.HaarFiniteTrialSlots
+import Bridge.PowerProfile
+import Bridge.PowerTight
 
 /-!
 # Arithmetic and analytic comparisons

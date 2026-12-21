@@ -894,3 +894,43 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.RelativeVariety.Realization.dualLinear
 #print axioms ECPoints.Global.RelativeVariety.Model.self_canonical
 #print axioms ECPoints.Coef.Ambiguity.standard_dimensions
+
+#check ECPoints.InertiaGeneration.range_eq
+#check ECPoints.InertiaGeneration.surjective_iff
+#check ECPoints.Global.NorthBridge.SwitchInput.reading
+#check ECPoints.Global.Prime.Excision.Constants.restricted_duality
+#check ECPoints.Global.Prime.Excision.Marked.local_value
+#check ECPoints.Global.Prime.Excision.Marked.shifted_exponent
+#check ECPoints.Global.Prime.Excision.Marked.actual_eta
+#check ECPoints.PowerLocal.global_perp
+#check ECPoints.Curve.Sampling.commutator_values
+#check ECPoints.Curve.Sampling.pair_count
+#check ECPoints.Curve.Sampling.localization_test
+#check ECPoints.Curve.Sampling.pair_event_count
+#check ECPoints.Curve.Sampling.field_degree_le
+#check ECPoints.Curve.Sampling.field_unram
+#check ECPoints.Curve.Sampling.overLinear_power
+#check ECPoints.Drift.varying_tail
+#check ECPoints.Drift.Exposure.of_frequencies
+#check ECPoints.Drift.Screened.of_frequency_budget
+#check ECPoints.Drift.Screened.unconditional
+
+#print axioms ECPoints.InertiaGeneration.range_eq
+#print axioms ECPoints.InertiaGeneration.surjective_iff
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.reading
+#print axioms ECPoints.Global.Prime.Excision.Constants.restricted_duality
+#print axioms ECPoints.Global.Prime.Excision.Marked.local_value
+#print axioms ECPoints.Global.Prime.Excision.Marked.shifted_exponent
+#print axioms ECPoints.Global.Prime.Excision.Marked.actual_eta
+#print axioms ECPoints.PowerLocal.global_perp
+#print axioms ECPoints.Curve.Sampling.commutator_values
+#print axioms ECPoints.Curve.Sampling.pair_count
+#print axioms ECPoints.Curve.Sampling.localization_test
+#print axioms ECPoints.Curve.Sampling.pair_event_count
+#print axioms ECPoints.Curve.Sampling.field_degree_le
+#print axioms ECPoints.Curve.Sampling.field_unram
+#print axioms ECPoints.Curve.Sampling.overLinear_power
+#print axioms ECPoints.Drift.varying_tail
+#print axioms ECPoints.Drift.Exposure.of_frequencies
+#print axioms ECPoints.Drift.Screened.of_frequency_budget
+#print axioms ECPoints.Drift.Screened.unconditional
