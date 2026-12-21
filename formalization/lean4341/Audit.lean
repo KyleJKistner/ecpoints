@@ -670,3 +670,27 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.Arithmetic.scalar_exact
 #print axioms ECPoints.Global.Arithmetic.cohomology
 #print axioms ECPoints.Global.Roots.package
+
+#check ECPoints.Global.Prime.cohomology
+#check ECPoints.Global.Prime.trace_exists
+#check ECPoints.Global.Prime.integral_exact
+#check ECPoints.Global.NorthBridge.cover
+#check ECPoints.Global.NorthBridge.archiveEquiv
+#check ECPoints.Global.NorthBridge.append_quiet
+#check ECPoints.Global.NorthBridge.support_duality
+#check ECPoints.Global.NorthBridge.tateLevels_perfect
+#check ECPoints.Global.NorthBridge.tate_det
+#check ECPoints.Global.Prime.frame_cohomology
+#check ECPoints.Global.Prime.rational_family
+
+#print axioms ECPoints.Global.Prime.cohomology
+#print axioms ECPoints.Global.Prime.trace_exists
+#print axioms ECPoints.Global.Prime.integral_exact
+#print axioms ECPoints.Global.NorthBridge.cover
+#print axioms ECPoints.Global.NorthBridge.archiveEquiv
+#print axioms ECPoints.Global.NorthBridge.append_quiet
+#print axioms ECPoints.Global.NorthBridge.support_duality
+#print axioms ECPoints.Global.NorthBridge.tateLevels_perfect
+#print axioms ECPoints.Global.NorthBridge.tate_det
+#print axioms ECPoints.Global.Prime.frame_cohomology
+#print axioms ECPoints.Global.Prime.rational_family

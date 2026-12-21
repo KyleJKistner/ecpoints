@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 796 project modules with 21,724 distinct safe declarations and 13,701 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 828 project modules with 22,580 distinct safe declarations and 14,126 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 805 project modules with 21,790 distinct safe declarations and 13,757 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 837 project modules with 22,646 distinct safe declarations and 14,182 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -302,6 +302,13 @@ Import [CyclicHyperplane](Bridge/CyclicHyperplane.lean) and open `ECPoints.Globa
 At good q ≠ p for odd p, [TupleCharacter](Bridge/TupleCharacter.lean) identifies the unramified condition and the complementary ramified condition. The latter is the image of the character times a fixed vector. [TupleNorm](Bridge/TupleNorm.lean) identifies the ramified norm image with p times the local point group and computes its index.
 
 [TupleKummerImage](Bridge/TupleKummerImage.lean) proves the size and self-annihilation criterion in the archive’s continuous H¹ at each level m ≥ 1 of the order-p twist, at every finite q. The test uses a continuous root-of-unity-valued primitive. [TupleAnnihilator](Bridge/TupleAnnihilator.lean) uses successive changes of level. [TupleWeilFrame](Bridge/TupleWeilFrame.lean) constructs a finite-level frame over the archive’s cyclotomic coefficient ring for each positive m. [WeilFrame.self_dual](Bridge/TupleFrameKummer.lean) proves self-duality with the ring-valued form for every odd p and every finite q. A simultaneous choice across levels and the global comparisons still require work.
+
+## Arithmetic on the actual rational prime sites
+
+1. [PrimeTheorem](Bridge/PrimeTheorem.lean) puts compact duality on the restricted rational Galois group with the actual local groups. [ProcyclicNorth](Bridge/ProcyclicNorth.lean) realizes the projection from the absolute group, the discarded inertia groups and the retained local maps.
+2. [NorthSupport](Bridge/NorthSupport.lean) proves `NorthBridge.support_duality` for odd p and irreducible E[p]. Given any finite set and positive modulus, it supplies a finite enlargement containing p and all bad primes. Two new quiet primes are 1 modulo the given modulus. Their zero conditions preserve the untwisted Selmer group, which is identified with `(variety E).Sel ℚ p.val`.
+3. [PrimeCanonical](Bridge/PrimeCanonical.lean) normalizes the mixed trace at a chosen site and proves uniqueness for a fixed generator. [PrimeIntegral](Bridge/PrimeIntegral.lean) gives the exact local-to-global test at every positive p-power precision. Local invariants are bijective, and a tuple of local H² classes is global exactly when its sum of invariants vanishes.
+4. [ProcyclicWeil](Bridge/ProcyclicWeil.lean) descends the Tate data and Weil pairing and identifies the cyclotomic multiplier. [PrimeFamily](Bridge/PrimeFamily.lean) proves `Prime.rational_family`. Given a geometric frame with the indicated determinant, the diagrams and computed sites, positive rank at p, one zero site and a residual basis, it yields the archive’s [simultaneous presentation](../selmer/lean/Selmer/FrameFamily.lean#L43-L61). Compact duality, the normalized trace and the comparison of retained and discarded places are proved internally.
 
 ## Remaining inputs
 
