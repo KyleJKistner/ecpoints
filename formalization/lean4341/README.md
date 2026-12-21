@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 309 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 316 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 14,101 distinct safe declarations and 9,200 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 14,284 distinct safe declarations and 9,340 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,13 +114,26 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 509 project modules with 14,161 distinct safe declarations and 9,251 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 518 project modules with 14,344 distinct safe declarations and 9,391 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
 * [Shear](Bridge/Shear.lean) derives both elementary shears from an irreducible plane action and an order-p image element. `ResidualImage.image_dichotomy` also takes determinant surjectivity, a split involution in the chosen basis and odd characteristic.
 * [Leading](Bridge/Leading.lean) computes the divided cocycle on the actual integral representation in the cyclotomic model. Given residual identity at both elements, `Leading.effective_graph` identifies its evaluated image with the graph of the reduced label. `graph_average` pushes the uniform prime-power label law to uniform scalar graphs. Matching this evaluation model to local cohomology still requires arithmetic input.
 * [OneClass](Bridge/OneClass.lean) needs only a separate upper bound on the probability that each nonzero old class vanishes. It suffices to have probability at most `(1+4(q−1)/45)/q²` on each good history, where q is the residue field size. `localization` uses a two-dimensional isotropic relaxed image and permits arbitrary labels. [Survival](Bridge/Survival.lean) iterates on finite weighted histories. For initial height at most r and j ≥ r, the tail at n is at most the discarded mass plus `(13/2)·2^(−n)` times the starting mass. This is a bound on the tail. Computing the full transition law requires more input.
+
+## The geometric residual representation
+
+For a rational elliptic curve, odd p and irreducible E[p], [CurveImage](Bridge/CurveImage.lean) proves the image alternatives in a basis diagonalizing complex conjugation. `Curve.silent_abelian` finds a single element without nonzero fixed p-torsion that acts trivially on every abelian quotient. It uses the OpenAI diagonalization and cyclotomic determinant.
+
+[CurveJoint](Bridge/CurveJoint.lean) gives vanishing of the first cohomology of the joint image with an abelian quotient. For independent classes in the archive's continuous cohomology, `Curve.geometric_joint_values` realizes prescribed geometric p-torsion values using one group element acting trivially on E[p] and every abelian quotient. This proves the group-theoretic input to sampling.
+
+## Width-two transitions at arbitrary height
+
+1. [PairTests](Bridge/PairTests.lean) reduces the comparison to single vanishing and simultaneous vanishing for independent pairs. Uniform-model probabilities are q⁻² and q⁻⁴. [PairRank](Bridge/PairRank.lean) recovers the rank distribution by quadratic interpolation of the normalized kernel size. For any test bounded by 1 the error is at most `PairRank.cost q * ε`, independent of height.
+2. [Cells](Bridge/Cells.lean) transfers these bounds to the next height under the two local plane hypotheses and uniform label averaging.
+3. [Mixing](Bridge/Mixing.lean), [Weights](Bridge/Weights.lean) and [Stationary](Bridge/Stationary.lean) prove the contraction, parity weights and convergence rate of the archived walk.
+4. [Path](Bridge/Path.lean) proves `Path.residual_law` for finite histories. From height h with N total width, the error on any rational [0,1]-valued test is bounded by the sum of the step errors, the discarded probability and `(q^h+q+1)/((q²−1)q^N)`. The target has parity h+N. No dimension cutoff occurs.
 
 ## Remaining inputs
 

@@ -186,3 +186,37 @@ open ECPoints.Bridge
 #print axioms ECPoints.OneClass.localization
 #print axioms ECPoints.OneClass.stopped
 #print axioms ECPoints.OneClass.tail
+
+#check ECPoints.Curve.residual_dichotomy
+#check ECPoints.Curve.silent_abelian
+#check ECPoints.Curve.residual_commutator
+#check ECPoints.Curve.coprime_silent_iff
+#check ECPoints.Curve.residual_joint_fibre
+#check ECPoints.Curve.joint_h1_subsingleton
+#check ECPoints.Curve.joint_values
+#check ECPoints.Curve.geometric_joint_values
+#check ECPoints.PairRank.Tests.paired
+#check ECPoints.PairRank.transition
+#check ECPoints.Mixing.distance
+#check ECPoints.Mixing.equal_total
+#check ECPoints.Mixing.moment
+#check ECPoints.Mixing.convergence
+#check ECPoints.Path.paired_cell
+#check ECPoints.Path.residual_law
+
+#print axioms ECPoints.Curve.residual_dichotomy
+#print axioms ECPoints.Curve.silent_abelian
+#print axioms ECPoints.Curve.residual_commutator
+#print axioms ECPoints.Curve.coprime_silent_iff
+#print axioms ECPoints.Curve.residual_joint_fibre
+#print axioms ECPoints.Curve.joint_h1_subsingleton
+#print axioms ECPoints.Curve.joint_values
+#print axioms ECPoints.Curve.geometric_joint_values
+#print axioms ECPoints.PairRank.Tests.paired
+#print axioms ECPoints.PairRank.transition
+#print axioms ECPoints.Mixing.distance
+#print axioms ECPoints.Mixing.equal_total
+#print axioms ECPoints.Mixing.moment
+#print axioms ECPoints.Mixing.convergence
+#print axioms ECPoints.Path.paired_cell
+#print axioms ECPoints.Path.residual_law

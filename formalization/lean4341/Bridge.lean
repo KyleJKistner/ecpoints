@@ -18,3 +18,5 @@ import Bridge.Canonical
 import Bridge.Shear
 import Bridge.Leading
 import Bridge.Survival
+import Bridge.CurveJoint
+import Bridge.Cells
