@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 14,976 distinct safe declarations and 9,821 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 15,536 distinct safe declarations and 10,276 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 540 project modules with 15,036 distinct safe declarations and 9,872 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 559 project modules with 15,596 distinct safe declarations and 10,327 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -169,6 +169,22 @@ For reuse, [LocalCup](Bridge/LocalCup.lean) now accepts a `TateTarget`. `LocalCu
 
 [CurveRadical](Bridge/CurveRadical.lean), [CurveModes](Bridge/CurveModes.lean) and [CurveRelative](Bridge/CurveRelative.lean) add one rational radical for each Fourier mode. `Curve.Record.Mode.recording` uses the residual and class ramification conditions to bound degrees, support and discriminants. For odd p and bounded cyclotomic level, `Mode.exceptional` gives a uniform threshold for the quadratic gap from the individual inequalities β < 1.
 
+## Euler formula away from p
+
+For any rational elliptic curve, odd p and finite prime q ≠ p, [Curve.euler_away](Bridge/CurveEuler.lean) gives
+
+$$\dim H^1(\mathbf Q_q,E[p])=2\dim H^2(\mathbf Q_q,E[p]).$$
+
+[The comparison](Bridge/EulerTail.lean) identifies the archive’s continuous second cohomology with the one in the OpenAI local theory. [EulerRank](Bridge/EulerRank.lean) computes the dimension after dividing continuous cocycles by coboundaries. The [character calculation](Bridge/EulerLines.lean) uses the two characters on an open subgroup fixing the roots of unity. The [irreducible argument](Bridge/EulerReadings.lean) rules out nonzero restriction by the invariant character from absolute degree. [EulerPlane](Bridge/EulerPlane.lean) also handles reducible local representations by additivity. Running `prepare.py` upgrades the hash-verified prior `TwoUpper.lean` automatically and rejects edited copies.
+
+## Silent sampling at 3
+
+For full residual image let K be the cyclotomic field of level p^h and take p^k-th roots of a finite set B of rational primes, 1 ≤ k ≤ h. [RadicalFields](Bridge/RadicalFields.lean) proves the radical field and K(E[p]) intersect in K for p ≥ 5. At 3, [ThreeCriterion](Bridge/ThreeCriterion.lean) characterizes full image by the absence of a rational root of the 3-division polynomial and a noncube discriminant.
+
+For p = 3 the intersection is [K(∛Δ)](Bridge/CommonCubic.lean) of degree three over K precisely when B contains every prime whose discriminant exponent is nonzero modulo three. [Omitting one](Bridge/SilentSupport.lean) gives intersection K. In the cubic case [m independent silent draws](Bridge/SilentCurve.lean) from the finite group, m ≥ 1, give total variation distance 2/(3·5^m) from the uniform label law. Otherwise the distance is zero. When each independent input is within ε of the exact law, `silent_replacement` gives the upper bound 2/(3·5^m) + 5ε/4.
+
+[Example37](Bridge/SilentExample.lean) verifies the curve y² + y = x³ − x directly, including full image, Δ = 37 and distance 2/15 for one draw with 37 in B. The analytic estimate needed to sample actual primes is separate.
+
 ## Remaining inputs
 
-Normalize local coordinates compatibly with global reciprocity. The positive local conditions, Euler formulas, global compact pairing and the analytic conductor estimates still require arithmetic arguments. The joint Haar estimate and density-one rank bound remain open in this package.
+Normalize local coordinates compatibly with global reciprocity. The positive local conditions, the Euler formulas at p and globally, the global compact pairing and the analytic conductor estimates still require arithmetic arguments. The joint Haar estimate and density-one rank bound remain open in this package.

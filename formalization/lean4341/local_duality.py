@@ -8,6 +8,11 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "upstream/OAI/NumberTheory/Transcendence"
 NAMES = {"TwoKummer.lean", "TwoCup.lean", "TwoUpper.lean", "TwoDual.lean"}
 
+# Earlier generated output on lean4341/bridge, commit 612d5b0.
+PREVIOUS = {
+    "TwoUpper.lean": "1ea82861681095663eff581d3b59cd220ced7763e4b1ba5a8f776417d5cd7240",
+}
+
 
 def checked(path, expected):
     data = path.read_bytes()
@@ -30,15 +35,30 @@ def materialize_duality():
         subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
                         str(HERE / "LocalDuality.patch")], cwd=root, check=True)
         results = {name: checked(root / name, after) for _, after, _, name in rows}
+        pending = {}
         for _, after, _, name in rows:
             dst = HERE / "Bridge" / name
-            if dst.exists():
-                checked(dst, after)
-        for name, data in results.items():
-            dst = HERE / "Bridge" / name
+            if dst.is_symlink():
+                raise ValueError(f"Unexpected symbolic link at {dst}")
             if not dst.exists():
+                pending[name] = None
+            elif hashlib.sha256(dst.read_bytes()).hexdigest() != after:
+                prior = PREVIOUS.get(name)
+                checked(dst, prior)
+                pending[name] = prior
+        for name, prior in pending.items():
+            dst = HERE / "Bridge" / name
+            if prior is None:
                 with dst.open("xb") as out:
-                    out.write(data)
+                    out.write(results[name])
+            else:
+                with tempfile.TemporaryDirectory(dir=dst.parent) as stage:
+                    new = Path(stage) / name
+                    new.write_bytes(results[name])
+                    checked(dst, prior)
+                    new.replace(dst)
+        for _, after, _, name in rows:
+            checked(HERE / "Bridge" / name, after)
     print("Verified the four derived local duality modules")
 
 

@@ -314,3 +314,75 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.localLine
 #print axioms ECPoints.Curve.perfectAt
 #print axioms ECPoints.Curve.cross_at
+
+#check ECPoints.Local.Top.degree_char
+#check ECPoints.Local.Euler.simple_zero
+#check ECPoints.Local.Euler.line_zero
+#check ECPoints.Local.Euler.plane_zero
+#check ECPoints.Local.Euler.rank
+#check ECPoints.Local.Tail.comparison
+#check ECPoints.Curve.finite_second
+#check ECPoints.Curve.local_defect
+#check ECPoints.Curve.euler_away
+#check ECPoints.SilentThree.coset_silent
+#check ECPoints.SilentThree.exact_law
+#check ECPoints.SilentThree.discrepancy
+#check ECPoints.SilentThree.replacement
+#check ECPoints.Curve.Record.level_exact_odd
+#check ECPoints.Curve.Record.Kummer.common_degree
+#check ECPoints.Curve.Record.Kummer.common_eq_of_ge_five
+#check ECPoints.Curve.Record.Kummer.silent_draws
+#check ECPoints.Curve.Record.Kummer.silent_disjoint
+#check ECPoints.Curve.Record.Kummer.silent_cubic
+#check ECPoints.Curve.Record.Kummer.silent_replacement
+#check ECPoints.Curve.Record.Kummer.degree_discrepancy
+#check ECPoints.Curve.Record.Kummer.Resolvent.w_pow
+#check ECPoints.Curve.Record.Kummer.Resolvent.common_exact
+#check ECPoints.Curve.Record.Kummer.Resolvent.obstruction
+#check ECPoints.Curve.Record.Kummer.Resolvent.discriminant_discrepancy
+#check ECPoints.Curve.Record.Kummer.Resolvent.integral_supported
+#check ECPoints.Curve.Record.Kummer.Resolvent.law_invariant
+#check ECPoints.Curve.Record.Kummer.Resolvent.full_iff
+#check ECPoints.Curve.Record.Kummer.Resolvent.Example37.onto
+#check ECPoints.Curve.Record.Kummer.Resolvent.Example37.exact_common
+#check ECPoints.Curve.Record.Kummer.Resolvent.Example37.exact_tv
+#check ECPoints.Curve.Record.Kummer.Resolvent.Example37.one_step
+#check ECPoints.Curve.Record.Kummer.Resolvent.common_nontrivial_iff
+#check ECPoints.Curve.Record.Kummer.Resolvent.flat_if_omitted
+#check ECPoints.Curve.Record.Kummer.Resolvent.Example37.flat_without_37
+
+#print axioms ECPoints.Local.Top.degree_char
+#print axioms ECPoints.Local.Euler.simple_zero
+#print axioms ECPoints.Local.Euler.line_zero
+#print axioms ECPoints.Local.Euler.plane_zero
+#print axioms ECPoints.Local.Euler.rank
+#print axioms ECPoints.Local.Tail.comparison
+#print axioms ECPoints.Curve.finite_second
+#print axioms ECPoints.Curve.local_defect
+#print axioms ECPoints.Curve.euler_away
+#print axioms ECPoints.SilentThree.coset_silent
+#print axioms ECPoints.SilentThree.exact_law
+#print axioms ECPoints.SilentThree.discrepancy
+#print axioms ECPoints.SilentThree.replacement
+#print axioms ECPoints.Curve.Record.level_exact_odd
+#print axioms ECPoints.Curve.Record.Kummer.common_degree
+#print axioms ECPoints.Curve.Record.Kummer.common_eq_of_ge_five
+#print axioms ECPoints.Curve.Record.Kummer.silent_draws
+#print axioms ECPoints.Curve.Record.Kummer.silent_disjoint
+#print axioms ECPoints.Curve.Record.Kummer.silent_cubic
+#print axioms ECPoints.Curve.Record.Kummer.silent_replacement
+#print axioms ECPoints.Curve.Record.Kummer.degree_discrepancy
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.w_pow
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.common_exact
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.obstruction
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.discriminant_discrepancy
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.integral_supported
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.law_invariant
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.full_iff
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.Example37.onto
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.Example37.exact_common
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.Example37.exact_tv
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.Example37.one_step
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.common_nontrivial_iff
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.flat_if_omitted
+#print axioms ECPoints.Curve.Record.Kummer.Resolvent.Example37.flat_without_37

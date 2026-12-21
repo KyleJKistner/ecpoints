@@ -63,10 +63,11 @@ theorem choose_line (ρ : G →* Plane k) :
 
 /-- A fixed point for the affine cocycle action over a subgroup of
 prime-to-p index averages to a fixed point over the entire group. -/
-theorem average (ρ : G →* Plane k) (x : G → V)
+theorem average_module {W : Type*} [AddCommGroup W] [Module (ZMod p) W]
+    (ρ : G →* Module.End k W) (x : G → W)
     (coc : ∀ g h, x (g*h) = x g + ρ g (x h)) (H : Subgroup G) (hi : ¬ p ∣ H.index)
-    (z : V) (hz : ∀ g ∈ H, x g = ρ g z - z) :
-    ∃ v : V, ∀ g, x g = ρ g v - v := by
+    (z : W) (hz : ∀ g ∈ H, x g = ρ g z - z) :
+    ∃ v : W, ∀ g, x g = ρ g v - v := by
   have : H.FiniteIndex := Subgroup.finiteIndex_iff.mpr (fun h => hi (h ▸ dvd_zero _))
   let _ := Fintype.ofFinite (G ⧸ H)
   let M := (Fintype.card (G ⧸ H) : k)
@@ -75,7 +76,7 @@ theorem average (ρ : G →* Plane k) (x : G → V)
     exact mt (ZMod.natCast_eq_zero_iff _ _).mp hi
   let F (g : G) := ρ g z - x g
   have mul (g h : G) : F (g*h) = ρ g (F h) - x g := by
-    simp only [F,coc,map_mul,LinearEquiv.mul_apply,map_sub]
+    simp only [F,coc,map_mul,Module.End.mul_apply,map_sub]
     abel
   choose r hr using (QuotientGroup.mk_surjective (s := H))
   let Y (a : G ⧸ H) := F (r a)
@@ -103,6 +104,12 @@ theorem average (ρ : G →* Plane k) (x : G → V)
     rw [congrArg (ρ g S - ·) hs]
     abel
   rw [map_smul,← smul_sub,he,inv_smul_smul₀ hm]
+
+theorem average (ρ : G →* Plane k) (x : G → V)
+    (coc : ∀ g h, x (g*h) = x g + ρ g (x h)) (H : Subgroup G) (hi : ¬ p ∣ H.index)
+    (z : V) (hz : ∀ g ∈ H, x g = ρ g z - z) :
+    ∃ v : V, ∀ g, x g = ρ g v - v :=
+  average_module (linearAction ρ) x coc H hi z hz
 
 /-- An additive scalar function determined by another one on a group
 has to be a scalar multiple because k is the prime field. -/

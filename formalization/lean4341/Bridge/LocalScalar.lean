@@ -22,7 +22,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] {p : ℕ} [Fact p.Prime]
 local notation "k" => ZMod p
 
 omit [Group G] [Fact (Nat.Prime p)] in
-theorem lc_iff (a : G → G → k) :
+theorem lc_iff {M : Type} (a : G → G → M) :
     LC₂ (𝓝) a ↔ IsLocallyConstant (uncurry a) := by
   rw [IsLocallyConstant.iff_eventually_eq]
   constructor

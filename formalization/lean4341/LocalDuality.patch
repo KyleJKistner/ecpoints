@@ -655,9 +655,10 @@
 
 -public import OAI.NumberTheory.Transcendence.Modularity.Def.LocalShapiro
 -public import OAI.NumberTheory.Transcendence.Arith.LocalCoh.Cup
+-import OAI.NumberTheory.Transcendence.Arith.Local.Degree
 +public import Bridge.TwoCup
 +public import OAI.NumberTheory.Transcendence.Modularity.Def.LocalUpper
- import OAI.NumberTheory.Transcendence.Arith.Local.Degree
++public import OAI.NumberTheory.Transcendence.Arith.Local.Degree
  import Mathlib.Topology.Algebra.ClopenNhdofOne
 
 -/-!
@@ -800,7 +801,12 @@
 -
  lemma bound {x y : H b.T} (hne : x ≠ 0) : ∃ a : k, a • x = y := by
    obtain ⟨z,rfl⟩ := cls_surjective x
-@@ -305,12 +212,12 @@
+@@ -302,15 +209,16 @@
+ omit [IsTopologicalGroup G] in
+ include b in
+-lemma add_char : Nontrivial (Z 𝟙) := by
++lemma degree_char : ∃ z : Z 𝟙, z ≠ 0 ∧ ∀ g h, absDegree q₀ (b.σ g) =
++    absDegree q₀ (b.σ h) → z.val g = z.val h := by
    have := b.compact
    let q : Nat.Primes := ⟨p,Fact.out⟩
 -  let f (g : G) : ℚ_[p] := (ZHat.proj q (absDegree p (b.σ g)).toAdd : ℤ_[p])
@@ -816,7 +822,29 @@
 +    obtain ⟨g,hg⟩ := absDegree_surjective q₀ (ofAdd 1)
      have := b.σ.range.quotient_finite_of_isOpen b.op.isOpen_range
      obtain ⟨n,hn,-,t,ht⟩ := Subgroup.exists_pow_mem_of_index_ne_zero
-@@ -417,3 +324,3 @@
+@@ -331,7 +239,18 @@
+     rw [e,map_add,add_comm]
+     rfl
+-  exact ⟨⟨⟨z,hz⟩,0,fun e => one_ne_zero (α := k) (by
+-    have zx : z x = 0 := congrFun (congrArg Subtype.val e) x
+-    simp [z,ax] at zx)⟩⟩
++  refine ⟨⟨z,hz⟩,fun e => one_ne_zero (α := k) ?_,fun g h e => ?_⟩
++  · have zx : z x = 0 := congrFun (congrArg Subtype.val e) x
++    simp [z,ax] at zx
++  · change PadicInt.toZMod (a g) = PadicInt.toZMod (a h)
++    apply congrArg PadicInt.toZMod
++    apply Subtype.ext
++    change f g / f x = f h / f x
++    simp only [f,e]
++
++omit [IsTopologicalGroup G] in
++include b in
++lemma add_char : Nontrivial (Z 𝟙) := by
++  obtain ⟨z,hz,_⟩ := degree_char b
++  exact ⟨⟨z,0,hz⟩⟩
+
+ lemma H_line : Nonempty (k ≃ₗ[k] H b.T) := by
+@@ -417,3 +336,3 @@
  lemma both (lc : IsLocallyConstant μ) : Both μ := ⟨finiteZ b lc,finiteH b lc⟩
 
 -end OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP
