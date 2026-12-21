@@ -109,3 +109,7 @@ import Bridge.PowerResampleFibre
 import Bridge.PrimeMarkedRecord
 import Bridge.ProcyclicSamplingConditional
 import Bridge.ProcyclicSamplingGamma
+import Bridge.NorthPrefixRead
+import Bridge.PowerResampleLoss
+import Bridge.ProcyclicSamplingCorrelated
+import Bridge.ProcyclicSamplingSlice
