@@ -67,9 +67,27 @@ def main (args : List String) : IO Unit := do
   let base ← importModules deps {} 0
   for n in ours do
     if (base.getModuleIdx? n).isSome then throw (IO.userError "Unexpected local dependency")
-  for (n,_) in additions.toList do
-    if (base.toKernelEnv.find? n).isSome then throw (IO.userError s!"Already defined in base {n}")
-  let kernel ← Kernel.Environment.replay additions base.toKernelEnv
+  -- A generated theorem can also occur in a dependency. Lean's replay
+  -- accepts duplicate theorem signatures. Recheck each such proof under a
+  -- fresh name as well, and require the original base theorem to match.
+  let mut checked := additions
+  for (n,c) in additions.toList do
+    if let some b := base.toKernelEnv.find? n then
+      let .thmInfo t := c | throw (IO.userError s!"Non-theorem already in base {n}")
+      let .thmInfo u := b | throw (IO.userError s!"Non-theorem collision in base {n}")
+      unless t.levelParams == u.levelParams && t.type == u.type && t.all == u.all &&
+          t.value == u.value && t.all == [n] do
+        throw (IO.userError s!"Different theorem already in base {n}")
+      let fresh := `PortReplay ++ n
+      if checked.contains fresh || (base.toKernelEnv.find? fresh).isSome then
+        throw (IO.userError s!"Replay alias already defined {fresh}")
+      checked := checked.insert fresh (.thmInfo { t with name := fresh, all := [fresh] })
+      IO.println s!"Identical base theorem also replayed under a fresh name {n}"
+  let kernel ← Kernel.Environment.replay checked base.toKernelEnv
+  for (n,c) in checked.toList do
+    let some v := kernel.find? n | throw (IO.userError s!"Missing replay declaration {n}")
+    unless v.levelParams == c.levelParams && v.type == c.type do
+      throw (IO.userError s!"Changed replay signature {n}")
   for (n,c) in additions.toList do
     let some v := kernel.find? n | throw (IO.userError s!"Missing kernel declaration {n}")
     unless v.levelParams == c.levelParams && v.type == c.type do throw (IO.userError s!"Changed kernel signature {n}")

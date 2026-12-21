@@ -16,3 +16,23 @@ open ECPoints.Bridge
 #print axioms orbit
 #print axioms divisible
 #print axioms finite_torsion
+
+#check ECPoints.Tate.data
+#check ECPoints.Tate.residual_action
+#check ECPoints.Tate.levels
+#check ECPoints.Tate.perfect
+#check ECPoints.Tate.coordinates
+#check ECPoints.Tate.matrix
+#check ECPoints.Tate.integral
+#check ECPoints.Tate.determinant
+#check ECPoints.Tate.simultaneous
+
+#print axioms ECPoints.Tate.data
+#print axioms ECPoints.Tate.residual_action
+#print axioms ECPoints.Tate.levels
+#print axioms ECPoints.Tate.perfect
+#print axioms ECPoints.Tate.coordinates
+#print axioms ECPoints.Tate.matrix
+#print axioms ECPoints.Tate.integral
+#print axioms ECPoints.Tate.determinant
+#print axioms ECPoints.Tate.simultaneous

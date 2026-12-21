@@ -8,10 +8,11 @@ Run from this directory with Lean 4.34.1, Git and Python 3.
 python3 -B prepare.py
 lake exe cache get
 lake build +Bridge:olean
-lake env lean -DwarningAsError=true Audit.lean
+lake env lean --trust=0 -DwarningAsError=true Audit.lean
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 34 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Larger dependencies for the unconditional Sha result are outside this small target.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 94 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Larger dependencies for the unconditional Sha result are outside this small target.
 
 ## Original Selmer library
 
@@ -34,6 +35,17 @@ lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer
 - [Geometric](Bridge/Geometric.lean) packages the action on `A.Point (AlgebraicClosure K)`, locally constant orbits, divisibility and finite torsion for `A : SAV.AbVar k`. These are inputs to [TateData](../selmer/lean/Selmer/FrameTate.lean#L18-L27).
 - [PointCount](Bridge/PointCount.lean) gives the size of M/nM for finitely generated abelian M with the torsion correction. [LiftProfile](ECPoints/LiftProfile.lean) counts full-order directions.
 
+## Rational elliptic curves
+
+For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `import Bridge.Norm` and `open ECPoints.Tate`.
+
+| Name | Verified content |
+|---|---|
+| [data, residual_action](Bridge/Tate.lean) | The archived `TateData` on actual geometric points, with the Galois action on E[p]. Uses [OpenAI’s realization](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/XL/Reef/Tate.lean#L147-L162) and [p-adic coefficients](Bridge/Scalars.lean). |
+| [levels, perfect](Bridge/Weil.lean) | Compatible alternating forms at every p-power level with trivial radical and cyclotomic multiplier. |
+| [coordinates, matrix, integral, determinant](Bridge/Integral.lean) | One linear equivalence for the full tower. It recovers the OpenAI representation and determinant pairing. The action has cyclotomic determinant in any basis. |
+| [simultaneous](Bridge/Norm.lean) | Applies the original [norm_family](../selmer/lean/Selmer/FrameNormSigned.lean) to this curve. The tuple transport formula is unconditional given the displayed coefficient and character inputs. See [Presentations](../selmer/lean/Selmer/FramePresentations.lean) for the nested arithmetic conditions. |
+
 ## Remaining inputs
 
-The choice of two coordinates on geometric p-torsion and compatibility of the Weil pairings still require proofs. A scheme-theoretic `SAV.AbVar` and a Mathlib Weierstrass curve have distinct point types. The comparison between them, the joint Haar estimate and simultaneous stability remain open in this package.
+The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. The cyclotomic coefficient ring, local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. A scheme-theoretic `SAV.AbVar` and a Mathlib Weierstrass curve have distinct point types. The comparison between them, the joint Haar estimate and simultaneous stability remain open in this package.
