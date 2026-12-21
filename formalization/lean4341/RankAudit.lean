@@ -1,4 +1,4 @@
-import Bridge.Simultaneous
+import Bridge.Density
 
 #check SAV.cor10
 #check SAV.mordellWeil
@@ -31,3 +31,13 @@ import Bridge.Simultaneous
 #print axioms ECPoints.Curve.simultaneous
 #print axioms ECPoints.Curve.rank_le_iff
 #print axioms ECPoints.Curve.finite_witness
+
+#check ECPoints.Curve.outside
+#check ECPoints.Curve.outside_iff
+#check ECPoints.Curve.stability_error
+#check ECPoints.Curve.same_frequency
+
+#print axioms ECPoints.Curve.outside
+#print axioms ECPoints.Curve.outside_iff
+#print axioms ECPoints.Curve.stability_error
+#print axioms ECPoints.Curve.same_frequency

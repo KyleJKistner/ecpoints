@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 201 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 255 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,167 distinct safe declarations and 8,456 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,225 distinct safe declarations and 8,501 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -66,22 +66,30 @@ Use `import Bridge.SchemeTate` and `open ECPoints.Curve`. For any field k and `E
 
 The default build includes [SelmerCount](Bridge/SelmerCount.lean), [RankTest](Bridge/RankTest.lean), [Displacement](Bridge/Displacement.lean) and [Stability](Bridge/Stability.lean). It proves the Kummer count, the rank test under finite generation and finite Sha, and the deterministic descent in [stablepoints.tex](../selmer/paper/stablepoints.tex). With unchanged rank and torsion, new points modulo old points inject into additive characters of the Galois group valued in old points. This includes nonabelian groups.
 
-For the unconditional number-field results use the larger target. It adds 5,436 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
+For the unconditional number-field results use the larger target. It adds 5,407 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
 
 ```sh
 python3 -B prepare.py --sha
 lake exe cache get
-lake build +Bridge.Simultaneous:olean
+lake build +Bridge.Density:olean
 lake env lean --trust=0 -DwarningAsError=true RankAudit.lean
-lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge.Simultaneous
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge.Density
 ```
 
-Use `import Bridge.Simultaneous` and `open ECPoints.Curve`.
+Use `import Bridge.Density` and `open ECPoints.Curve`.
 
 * [corank_eq](Bridge/CurveRank.lean) equates the Selmer corank to the integral rank of the actual Weierstrass point group over every number field extension.
 * [rank_le_iff](Bridge/Simultaneous.lean) says that rank at most r is equivalent to finding a j ≥ 0 for which the ratio of the two successive finite Selmer sizes at q^(j+1) and q^j is strictly below q^(r+1). Here q is any prime. The level j can depend on the field.
 * [finite_witness](Bridge/Simultaneous.lean) applies when L/K is Galois with p-group and E(K)[p] = 0. Simultaneous stability over all intermediate fields is equivalent to unchanged torsion at the top and the above witness there with r = rank E(K). The [Stable](Bridge/Simultaneous.lean) conclusion includes surjectivity on points, equality of ranks and Selmer coranks at every prime, and finiteness of Sha. It does not assert equality of Sha groups.
 
+## Passing to a family
+
+For an elliptic curve over ℚ and a positive integer d, [finite_bound](Bridge/BoundedTorsion.lean) controls the torsion over every Galois extension of exponent dividing d. [outside](Bridge/Descent.lean) gives one finite list of cyclic degree-p fields to avoid. This list works for all finite Galois p-extensions of that exponent, including nonabelian groups. The [good reduction step](Bridge/GoodReduction.lean) uses the internal OpenAI lemma `Reef.link` via `import all` at the pinned revision.
+
+Assume the [ordinary irreducibility](Bridge/Residual.lean) of E[p]. By [outside_iff](Bridge/Descent.lean), away from this list, stability at every intermediate field is equivalent to unchanged top rank. For nonnegative weights, if the weight of extensions containing each fixed cyclic degree-p field tends to zero, [same_frequency](Bridge/Density.lean) gives equivalence of the two limits for every value c. A counting theorem is still needed to establish this hypothesis for a chosen family.
+
+The separate replay of `Bridge.Density` checks 7,041 safe project declarations with 4,626 theorem entries. It skips five unsafe helpers. The two replay scopes overlap.
+
 ## Remaining inputs
 
-The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. The joint Haar estimate and simultaneous stability remain open in this package.
+The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. The joint Haar estimate and density-one rank bound remain open in this package.

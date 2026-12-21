@@ -5,3 +5,7 @@ import Bridge.Twist
 import Bridge.SchemeTate
 import Bridge.Stability
 import Bridge.RankTest
+import Bridge.Residual
+import Bridge.TorsionFields
+import Bridge.PrimeSubfield
+import Bridge.Frequency

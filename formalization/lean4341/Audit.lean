@@ -88,3 +88,21 @@ open ECPoints.Bridge
 #print axioms ECPoints.Stability.intermediate
 #print axioms ECPoints.Stability.quotient_embedding
 #print axioms ECPoints.Stability.p_group_iff
+
+#check ECPoints.Curve.geometric_action
+#check ECPoints.Curve.no_rational_p_torsion
+#check ECPoints.Reduction.reduce_frob
+#check ECPoints.Reduction.finite_bound
+#check ECPoints.Reduction.exceptional_finite
+#check ECPoints.Reduction.old_iff_avoids
+#check ECPoints.PrimeSubfield.tests
+#check ECPoints.Frequency.transfer
+
+#print axioms ECPoints.Curve.geometric_action
+#print axioms ECPoints.Curve.no_rational_p_torsion
+#print axioms ECPoints.Reduction.reduce_frob
+#print axioms ECPoints.Reduction.finite_bound
+#print axioms ECPoints.Reduction.exceptional_finite
+#print axioms ECPoints.Reduction.old_iff_avoids
+#print axioms ECPoints.PrimeSubfield.tests
+#print axioms ECPoints.Frequency.transfer
