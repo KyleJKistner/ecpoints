@@ -103,3 +103,9 @@ import Bridge.PowerRankBudget
 import Bridge.PrimeMarkedInvariant
 import Bridge.ProcyclicSamplingExposure
 import Bridge.ProcyclicSamplingRandomize
+import Bridge.PowerLocalCyclicImage
+import Bridge.PowerLocalTameCyclFactor
+import Bridge.PowerResampleFibre
+import Bridge.PrimeMarkedRecord
+import Bridge.ProcyclicSamplingConditional
+import Bridge.ProcyclicSamplingGamma

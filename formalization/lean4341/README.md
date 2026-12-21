@@ -1,6 +1,6 @@
 # Lean 4.34.1 · Joint arithmetic and probability checks
 
-This feature branch combines [the arithmetic bridge](https://github.com/KyleJKistner/ecpoints/tree/64e952790a2573d9695accec84c43c5947e38608/formalization/lean4341) with [Antigravity’s analytic branch](https://github.com/KyleJKistner/ecpoints/tree/16174af2c5eb4bdb399e8f3467700ed005c62ad0/formalization/lean4341). All 16 analytic modules have the original Git blob hashes.
+This feature branch combines [the arithmetic bridge](https://github.com/KyleJKistner/ecpoints/tree/afd224ae083a036ee8c22a25f4bef520ca708992/formalization/lean4341) with [Antigravity’s analytic branch](https://github.com/KyleJKistner/ecpoints/tree/8b7df369ebf67691367ff386a5cbabefa34a5d36/formalization/lean4341). All 18 analytic modules have the original Git blob hashes.
 
 ```sh
 python3 -B prepare.py --sha
@@ -10,20 +10,22 @@ lake env lean --trust=0 -DwarningAsError=true JointAudit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.JointTest
 ```
 
-The joint replay checks 1,286 modules and 35,488 distinct safe declarations, including 19,614 theorem entries. It skips 14 unsafe or partial helpers. Counts include the bridge.
+The joint replay checks 1,348 modules and 37,019 distinct safe declarations, including 20,533 theorem entries. It skips 14 unsafe or partial helpers. Counts include the bridge.
 
 * [Primitive.all_codes](Bridge/PowerMarkedPresentation.lean) gives one presentation at every precision for each marked character. [Primitive.simultaneous](Bridge/PowerCanonical.lean) supplies a common matrix for quiet variations.
 * [canonical_iff_realized](Bridge/HaarFiniteRealization.lean) compares the canonical action with all realizations carrying the prescribed inverse rotation. [Statement](Bridge/Statement.lean) also allows an arbitrary module action. Its universal law implies the realized version. No converse is claimed.
-* [realized_of_arithmetic](Bridge/HaarFiniteTarget.lean) is **conditional** on the conductor sieve, residual tightness, elementary mixed differences on retained samples and the cyclic signed moment bound. The full joint law and density theorem remain open.
+* [realized_of_three](Bridge/HaarFiniteThree.lean) is **conditional** on residual tightness, elementary mixed differences and cyclic signed moments. The full joint law and density theorem remain open.
 
 ## Applying this integration
 
 * [simultaneous_supported](Bridge/HaarFiniteSupported.lean) permits Frobenius variation at unramified places outside the chosen support. [realized_profile](Bridge/PowerProfile.lean) identifies the residual dimension from the retained profile.
 * [tight_of_counts](Bridge/PowerTight.lean) gives a width-one route from stopped exposure counts to tightness. The required arithmetic partitions and frequency estimates are still hypotheses.
 * [The weighted conductor asymptotic](Bridge/ConductorDirichlet.lean) and [the tame counts](Bridge/HaarFiniteTame.lean) supply the counting model. [The surjectivity calculation](Bridge/HaarFiniteCounted.lean) retains the original sample denominator.
-* [The tame model](Bridge/HaarFiniteFull.lean) has asymptotically full mass on generating labels. [Comparison.sieve](Bridge/HaarFiniteMarked.lean) turns two finite injections and a Kronecker–Weber containment into the sieve for the actual sample.
+* [Marked Kronecker–Weber](Bridge/HaarFiniteKW.lean) and [the marked sieve](Bridge/HaarFiniteSieve.lean) hold for the finite nontrivial abelian p-groups in this theorem. The sieve no longer needs an external hypothesis.
 * [The switch expansion](Bridge/HaarFiniteExpansion.lean) gives the quotient matrix evaluated on every mask. Identifying the mixed coefficients with the required arithmetic tests remains necessary.
 * [The width-two bound](Bridge/PowerWideTight.lean) applies to mixtures of exposure histories, given the one-class test, the rank budget, a comparison on profiles and small discarded mass.
+* [The assigned-label bound](Bridge/PowerAssignedPlan.lean) derives the profile comparison on the actual marked sample from finite encodings. The table error is the sum of original missing mass, root-mean-square resampling costs and discarded histories.
+* [Marking invariance](Bridge/CyclicFibres.lean) and [the field sample](Bridge/CyclicFields.lean) identify the conductor average of every top-field statistic with its unmarked counterpart.
 
 ## Arithmetic bridge and individual tests
 
@@ -39,7 +41,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 652 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 657 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -76,7 +78,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The default arithmetic replay checks 1,106 project modules with 30,586 distinct safe declarations and 17,493 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The default arithmetic replay checks 1,129 project modules with 31,132 distinct safe declarations and 17,842 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -141,7 +143,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,197 project modules with 33,496 distinct safe declarations and 18,213 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,230 project modules with 34,354 distinct safe declarations and 18,687 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -395,6 +397,13 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * [The silent group calculation](Bridge/ProcyclicSamplingRandomize.lean) gives uniform Frobenius labels under the stated disjointness hypotheses. [The marked invariant](Bridge/PrimeMarkedInvariant.lean) checks the sign and carry in the local calculation.
 * With `--sha`, [frequently_realized](Bridge/PowerReplacement.lean) realizes every prescribed vector of final labels for a locally constant character. It preserves the active set and all inertia away from a new silent prime, for every odd p with irreducible residual action. This is an existence result. It does not count the realizations in conductor intervals.
 * [The local balance](Bridge/PowerWide.lean) and [one-class test](Bridge/PowerWideHistory.lean) give a [tail bound](Bridge/PowerWideLaw.lean) for mixtures of width-two exposure histories. Each block needs the one-class probability bound and an initial rank budget of `2^start ≤ 3^m`. With total weight at most one, the mass above or at n is at most the original discarded mass plus `(13/2)/2^n`.
+
+## Retained labels, moments and actual marked fields
+
+* [Conditional sampling](Bridge/ProcyclicSamplingConditional.lean) gives the product probabilities on good primes while holding the other readings fixed. [Width counts](Bridge/ProcyclicSamplingGamma.lean) compute the unconditional proportions in the finite group model. Actual prime estimates are separate inputs.
+* [Uniform replacement](Bridge/PowerResampleFibre.lean) preserves the original marginal on marked outcomes. In any row with N possible labels and root-mean-square error at most δ from a common weight, each event changes by at most Nδ/2 in original mass. The row bounds add even when the label sets differ.
+* [The marked field](Bridge/PrimeMarkedRecord.lean) supplies local invariants and residue tests from one finite recording field. [The tame factorization](Bridge/PowerLocalTameCyclFactor.lean) uses rational inertia away from p.
+* With `--sha`, [assigned labels](Bridge/PowerReplacementHistory.lean) produce the same final space as their global realization. [The exposure test](Bridge/PowerReplacementCondition.lean) uses only the visible local restrictions. [The block estimate](Bridge/PowerReplacementBlock.lean) converts a count window and the one-class tests into an unconditional tail bound.
 
 ## Remaining inputs
 

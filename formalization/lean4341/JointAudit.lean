@@ -75,3 +75,29 @@ import Bridge.JointTest
 #print axioms ECPoints.Conductor.HaarFinite.elementaryArrays_of_switchMatrix
 #print axioms ECPoints.Conductor.Primitive.WideApprox.bound
 #print axioms ECPoints.Conductor.Primitive.tight_of_wide
+
+#check ECPoints.Conductor.HaarFinite.Patching.marked_kw
+#check ECPoints.Conductor.HaarFinite.Tame.marked_sieve
+#check ECPoints.Conductor.HaarFinite.realized_of_three
+#check ECPoints.Conductor.HaarFinite.Tame.fullEmbedding
+#check ECPoints.Conductor.HaarFinite.JetTargets.read
+#check ECPoints.Resample.two_cuts
+#check ECPoints.PowerLocal.Replacement.Assignment.retained_dim
+#check ECPoints.Conductor.Primitive.SilentTable.probability
+#check ECPoints.Conductor.Primitive.AssignedPlan.tail
+#check ECPoints.Conductor.Primitive.tight_of_assigned
+#check ECPoints.Conductor.Fields.expect
+#check ECPoints.Conductor.Fields.mem_sample
+
+#print axioms ECPoints.Conductor.HaarFinite.Patching.marked_kw
+#print axioms ECPoints.Conductor.HaarFinite.Tame.marked_sieve
+#print axioms ECPoints.Conductor.HaarFinite.realized_of_three
+#print axioms ECPoints.Conductor.HaarFinite.Tame.fullEmbedding
+#print axioms ECPoints.Conductor.HaarFinite.JetTargets.read
+#print axioms ECPoints.Resample.two_cuts
+#print axioms ECPoints.PowerLocal.Replacement.Assignment.retained_dim
+#print axioms ECPoints.Conductor.Primitive.SilentTable.probability
+#print axioms ECPoints.Conductor.Primitive.AssignedPlan.tail
+#print axioms ECPoints.Conductor.Primitive.tight_of_assigned
+#print axioms ECPoints.Conductor.Fields.expect
+#print axioms ECPoints.Conductor.Fields.mem_sample
