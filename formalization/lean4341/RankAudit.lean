@@ -133,3 +133,19 @@ import Bridge.SignedTest
 #print axioms ECPoints.CyclicRank.primitive_of_geometric
 #print axioms ECPoints.CyclicRank.rank_growth
 #print axioms ECPoints.CyclicRank.rank_first
+
+#check ECPoints.Global.NorthBridge.First.primitive_family
+#check ECPoints.Global.NorthBridge.First.original_primitive
+#check ECPoints.Global.NorthBridge.Higher.tupleSel_zero
+#check ECPoints.Global.NorthBridge.Higher.tupleSel_small
+#check ECPoints.Global.NorthBridge.Higher.joint
+#check ECPoints.Global.NorthBridge.Higher.geometric
+#check ECPoints.Global.NorthBridge.Higher.every
+
+#print axioms ECPoints.Global.NorthBridge.First.primitive_family
+#print axioms ECPoints.Global.NorthBridge.First.original_primitive
+#print axioms ECPoints.Global.NorthBridge.Higher.tupleSel_zero
+#print axioms ECPoints.Global.NorthBridge.Higher.tupleSel_small
+#print axioms ECPoints.Global.NorthBridge.Higher.joint
+#print axioms ECPoints.Global.NorthBridge.Higher.geometric
+#print axioms ECPoints.Global.NorthBridge.Higher.every

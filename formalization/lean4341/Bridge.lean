@@ -84,3 +84,9 @@ import Bridge.PrimeExcisionEndpoint
 import Bridge.PrimeExcisionInflate
 import Bridge.ProcyclicPowerIndependent
 import Bridge.ProcyclicPowerIntegral
+import Bridge.PowerLocalStep
+import Bridge.PrimeExcisionJet
+import Bridge.PrimeFixedRestrict
+import Bridge.ProcyclicPowerAmbiguityRank
+import Bridge.ProcyclicPowerRealizeRaw
+import Bridge.ProcyclicPowerSelf

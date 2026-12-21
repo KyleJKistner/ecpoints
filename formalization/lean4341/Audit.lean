@@ -870,3 +870,27 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.RelativeVariety.Model.orderMap_injective
 #print axioms ECPoints.Global.NorthBridge.Higher.pair_at
 #print axioms ECPoints.Global.NorthBridge.Higher.family
+
+#check ECPoints.PowerLocal.marked_effective
+#check ECPoints.PowerLocal.Presentation.active_rank
+#check ECPoints.PowerLocal.Presentation.active_split
+#check ECPoints.PowerLocal.Presentation.ineffective_unchanged
+#check ECPoints.PowerLocal.Presentation.change_formula
+#check ECPoints.Global.Prime.Excision.jet_endpoint
+#check ECPoints.Global.Prime.Excision.Constants.restrict_short
+#check ECPoints.Global.RelativeVariety.Realization.ofMap
+#check ECPoints.Global.RelativeVariety.Realization.dualLinear
+#check ECPoints.Global.RelativeVariety.Model.self_canonical
+#check ECPoints.Coef.Ambiguity.standard_dimensions
+
+#print axioms ECPoints.PowerLocal.marked_effective
+#print axioms ECPoints.PowerLocal.Presentation.active_rank
+#print axioms ECPoints.PowerLocal.Presentation.active_split
+#print axioms ECPoints.PowerLocal.Presentation.ineffective_unchanged
+#print axioms ECPoints.PowerLocal.Presentation.change_formula
+#print axioms ECPoints.Global.Prime.Excision.jet_endpoint
+#print axioms ECPoints.Global.Prime.Excision.Constants.restrict_short
+#print axioms ECPoints.Global.RelativeVariety.Realization.ofMap
+#print axioms ECPoints.Global.RelativeVariety.Realization.dualLinear
+#print axioms ECPoints.Global.RelativeVariety.Model.self_canonical
+#print axioms ECPoints.Coef.Ambiguity.standard_dimensions

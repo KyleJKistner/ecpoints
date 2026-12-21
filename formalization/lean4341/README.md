@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 1,031 project modules with 29,059 distinct safe declarations and 16,720 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 1,057 project modules with 29,660 distinct safe declarations and 17,028 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,069 project modules with 29,570 distinct safe declarations and 16,983 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,116 project modules with 31,680 distinct safe declarations and 17,468 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -349,6 +349,12 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * [The integral cyclotomic action](Bridge/ProcyclicPowerIntegral.lean) is faithful. [The dual comparison](Bridge/ProcyclicPowerIndependent.lean) uses a geometric comparison compatible with the specified root.
 * With `--sha`, [rank_growth](Bridge/CyclicRankGrowth.lean) bounds the rank increment over the preceding subfield by the cyclotomic degree times a residual dimension. [rank_first](Bridge/CyclicFirstBound.lean) gives the degree-p case over the rationals.
 
+## One presentation for arbitrary quiet variations
+
+* With `--sha`, [Higher.every](Bridge/PowerEvery.lean) takes an elliptic curve over the rationals with irreducible residual representation, an odd prime, a locally constant character of p-power target and any finite list of locally constant directions vanishing at every non-quiet place. One integral skew-Hermitian matrix works for **all** specializations. The residual subspace stays fixed and its dimension gives the size of the matrix. Neither a surjectivity hypothesis nor independence of directions is required.
+* [marked_effective](Bridge/PowerLocalAll.lean) classifies the local condition for every active prime. [The rank comparison](Bridge/PowerLocalStep.lean) isolates the effect of changing one local condition.
+* [Realization.dualLinear](Bridge/ProcyclicPowerRealization.lean) transports the dual when the geometric comparison respects the action. [The identity comparison](Bridge/ProcyclicPowerSelf.lean) realizes this requirement. [An abstract example](Bridge/ProcyclicPowerAmbiguityRank.lean) gives two actions on the same finite group with different residual dimensions. This example does not exhibit a Selmer group with those actions.
+
 ## Remaining inputs
 
-The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires a compatible cyclotomic action in the statement, the higher-order arithmetic construction and the statistical and conductor estimates. The joint Haar approximation and density-one conclusion remain open in this package.
+The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires a compatible cyclotomic action in the statement, arithmetic control of the mixed differences and the statistical and conductor estimates. The joint Haar approximation and density-one conclusion remain open in this package.
