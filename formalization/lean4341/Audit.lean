@@ -1046,3 +1046,31 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.logarithmic_limit
 #print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.detection
 #print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.change_columns
+
+#check ECPoints.Global.NorthBridge.SwitchInput.Position.lift_iff
+#check ECPoints.Global.NorthBridge.SwitchInput.Position.fixed_lift_iff
+#check ECPoints.Global.NorthBridge.PrimeSwitch.OldLift.prescription
+#check ECPoints.Exclusion.hit_erase
+#check ECPoints.Exclusion.lower_top
+#check ECPoints.Resample.RankModel.cover_bound
+#check ECPoints.Resample.RankModel.excess_of_relative
+#check ECPoints.Conductor.prime_increment
+#check ECPoints.Global.Prime.Excision.History.transfer
+#check ECPoints.Global.Prime.Excision.History.κ_lc
+#check ECPoints.Global.Prime.Excision.History.κ_project
+#check ECPoints.Exclusion.card_window
+#check ECPoints.Resample.Cover.by_cover
+
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.lift_iff
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.fixed_lift_iff
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.OldLift.prescription
+#print axioms ECPoints.Exclusion.hit_erase
+#print axioms ECPoints.Exclusion.lower_top
+#print axioms ECPoints.Resample.RankModel.cover_bound
+#print axioms ECPoints.Resample.RankModel.excess_of_relative
+#print axioms ECPoints.Conductor.prime_increment
+#print axioms ECPoints.Global.Prime.Excision.History.transfer
+#print axioms ECPoints.Global.Prime.Excision.History.κ_lc
+#print axioms ECPoints.Global.Prime.Excision.History.κ_project
+#print axioms ECPoints.Exclusion.card_window
+#print axioms ECPoints.Resample.Cover.by_cover

@@ -1,4 +1,4 @@
-import Bridge.PowerReplacementLevel
+import Bridge.PowerReplacementRestricted
 
 /-!
 # The product bound using full-order split tests
@@ -6,7 +6,8 @@ import Bridge.PowerReplacementLevel
 The sites, their effective probabilities and the common completed
 support event are the same as in the projected array. Both the lower
 and the single-class upper split counts concern the original band at
-the full marking level.
+the full marking level. The restricted form only requests regularity
+for supported divisors of completed rows.
 -/
 
 noncomputable section
@@ -39,17 +40,26 @@ variable {U : Type*} {good : ℕ → Prop} (F : BadFields U good) (T : ℕ)
   (S : Finset Nat.Primes) (covers : ∀ q, bad E p q → q ∈ S)
   (detect : ∀ i, Split.Detects E p (L.h i) S (L.band i) F T)
 
-include odd hi covers detect in
-theorem stopped_pick (s : Finset (Fin m)) :
+section
+variable (B : ℕ) (ram : ∀ v, ramified v A.base.seed → v.val ∣ B)
+  (ok : L.Supported F T S B)
+
+include odd hi covers ram ok in
+theorem stopped_pick_on (s : Finset (Fin m)) :
     moment ((A.pick s).measure D) ((A.pick s).rank D)
       (F.exceptional ((A.pick s).strip D).prior T) ≤
     ((1/3)^s.card * 2^A.base.rank + 11/2) * (∑ q, (A.pick s).primeWeight q) := by
   rw [← (A.pick s).total_marked D]
-  exact ((A.pick s).strip D).stopped F T odd hi S covers (L.h ∘ atIndex s)
-    (L.band ∘ atIndex s) (fun i => L.reads (atIndex s i)) (fun i => detect (atIndex s i))
+  refine ((A.pick s).strip D).stopped_on F T odd hi S covers (L.h ∘ atIndex s)
+    (L.band ∘ atIndex s) (fun i => L.reads (atIndex s i)) ?_
+  intro i y safe
+  let q := ((A.pick s).unpack y).1
+  obtain ⟨r,hr⟩ := A.complete_pick s q B ram
+  have hd := ((A.pick s).prior_dvd i q).trans hr
+  exact ok (atIndex s i) r _ hd fun u hu large dvd => safe ⟨i,u,hu,large,dvd⟩
 
-include odd hi covers detect in
-theorem array_moment :
+include odd hi covers ram ok in
+theorem array_moment_on :
     moment A.joint (A.rawRank D) (fun x => A.rare F T (A.core x).1) ≤
       (A.reduction * 2^A.base.rank + 11/2) * (∑ q, A.primeWeight q) := by
   rw [A.sum_moment,← A.combine]
@@ -58,7 +68,7 @@ theorem array_moment :
   let R := F.exceptional ((A.pick s).strip D).prior T
   have hr : (fun x : A.On s => A.rawRank D x.val) = H ∘ A.chosen s :=
     funext (A.rank_on D s)
-  have b := mul_le_mul_of_nonneg_right (L.stopped_pick D F T odd hi S covers detect s)
+  have b := mul_le_mul_of_nonneg_right (L.stopped_pick_on D F T odd hi S covers B ram ok s)
     (Finset.sum_nonneg (s := Finset.univ) fun y _ => A.adjustment_nonneg s y)
   rw [mul_assoc,← A.conditioned_total s,A.conditioned_chance s] at b
   rw [hr]
@@ -68,11 +78,28 @@ theorem array_moment :
   rw [A.conditioned_moment D s H R]
   exact b
 
+end
+
+include odd hi covers detect in
+theorem stopped_pick (s : Finset (Fin m)) :
+    moment ((A.pick s).measure D) ((A.pick s).rank D)
+      (F.exceptional ((A.pick s).strip D).prior T) ≤
+    ((1/3)^s.card * 2^A.base.rank + 11/2) * (∑ q, (A.pick s).primeWeight q) :=
+  L.stopped_pick_on D F T odd hi S covers 0 (fun _ _ => dvd_zero _)
+    (L.of_detects F T S 0 detect) s
+
+include odd hi covers detect in
+theorem array_moment :
+    moment A.joint (A.rawRank D) (fun x => A.rare F T (A.core x).1) ≤
+      (A.reduction * 2^A.base.rank + 11/2) * (∑ q, A.primeWeight q) :=
+  L.array_moment_on D F T odd hi S covers 0 (fun _ _ => dvd_zero _)
+    (L.of_detects F T S 0 detect)
+
 variable (I : Finset Nat.Primes) (hI : I ⊆ A.base.kept) (B : ℕ)
   (ram : ∀ v, ramified v A.base.seed → v.val ∣ B)
 
-include odd hi covers detect ram in
-theorem profile_moment :
+include odd hi covers ram in
+theorem profile_moment_on (ok : L.Supported F T S B) :
     moment (A.law I) (A.profileRank D I) (fun x => A.screen B F T (A.read I x)) ≤
       (A.multiplier I + 11/2) * (∑ q, A.primeWeight q) := by
   have hn : 0 < (Fintype.card (Inputs p d I) : ℚ) := Nat.cast_pos.mpr Fintype.card_pos
@@ -83,7 +110,7 @@ theorem profile_moment :
     have le : ∀ x : A.Raw, (A.changeBase I z).rare F T (A.core x).1 → A.screen B F T (A.core x).1 :=
       fun x => A.screen_of_rare I B F T ram z (A.core x).1
     exact (moment_anti _ _ A.joint_nonneg le).trans
-      ((L.change I z).array_moment D F T odd hi S covers detect)
+      ((L.change I z).array_moment_on D F T odd hi S covers B ram ok)
   apply (Finset.sum_le_sum (s := Finset.univ) fun z _ => bound z).trans
   rw [← Finset.sum_mul,Finset.sum_add_distrib,← Finset.mul_sum,
     Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
@@ -91,6 +118,12 @@ theorem profile_moment :
   have h₂ := mul_le_mul_of_nonneg_right
     (add_le_add_left h₁ ((Fintype.card (Inputs p d I) : ℚ) * (11/2))) A.total_pos.le
   exact h₂.trans_eq (by unfold multiplier; ring)
+
+include odd hi covers detect ram in
+theorem profile_moment :
+    moment (A.law I) (A.profileRank D I) (fun x => A.screen B F T (A.read I x)) ≤
+      (A.multiplier I + 11/2) * (∑ q, A.primeWeight q) :=
+  L.profile_moment_on D F T odd hi S covers I B ram (L.of_detects F T S B detect)
 
 include odd hi covers detect ram hI in
 theorem marked_product (r : ℕ) :
@@ -108,3 +141,5 @@ end ECPoints.PowerLocal.Replacement
 #print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.array_moment
 #print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.profile_moment
 #print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.marked_product
+
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.profile_moment_on

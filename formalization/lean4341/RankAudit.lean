@@ -287,3 +287,25 @@ import Bridge.SignedTest
 #print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.fixed
 #print axioms ECPoints.PowerLocal.Replacement.ArrayData.rankModel_moment
 #print axioms ECPoints.PowerLocal.Replacement.ArrayData.rankModel_bound
+
+#check ECPoints.PowerLocal.Replacement.ArrayData.MarkLift.eligible_iff
+#check ECPoints.PowerLocal.Replacement.ArrayData.MarkLift.primeWeight_eq
+#check ECPoints.PowerLocal.Replacement.ArrayData.SiteMatch.core_eq
+#check ECPoints.PowerLocal.Replacement.ArrayData.SiteMatch.marked_eq
+
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.MarkLift.eligible_iff
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.MarkLift.primeWeight_eq
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.SiteMatch.core_eq
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.SiteMatch.marked_eq
+
+#check ECPoints.PowerLocal.Replacement.ArrayData.extend_primes
+#check ECPoints.PowerLocal.Replacement.ArrayData.complete_pick
+#check ECPoints.PowerLocal.Replacement.ArrayData.Levels.Supported
+#check ECPoints.PowerLocal.Replacement.ArrayData.Levels.profile_moment_on
+#check ECPoints.PowerLocal.Replacement.RankStratum.tests_of_detects
+
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.extend_primes
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.complete_pick
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.Supported
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.profile_moment_on
+#print axioms ECPoints.PowerLocal.Replacement.RankStratum.tests_of_detects

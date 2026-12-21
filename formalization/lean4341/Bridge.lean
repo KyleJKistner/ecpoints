@@ -120,3 +120,8 @@ import Bridge.NorthColumnSwitch
 import Bridge.PowerResampleBounded
 import Bridge.PowerResamplePlan
 import Bridge.ProcyclicHarmonicTelescoping
+import Bridge.NorthHistoryExist
+import Bridge.NorthHistoryTest
+import Bridge.PowerBadWild
+import Bridge.PowerResampleFrequency
+import Bridge.ProcyclicLogIncrement

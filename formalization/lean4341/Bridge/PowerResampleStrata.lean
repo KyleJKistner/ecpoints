@@ -7,7 +7,8 @@ import Bridge.PowerReplacementFullLevel
 Each stratum has its own list of intervals, initial assignment and
 set of old primes. A common screen controls exceptional fields. The
 split tests run at the full inertia order, even when the cyclic
-projection has smaller order.
+projection has smaller order. Only safe divisors of completions enter
+the estimate.
 -/
 
 noncomputable section
@@ -49,7 +50,11 @@ variable (b : RankStratum E p d)
 def model := b.A.rankModel b.D b.I b.B F T
 
 def tests : Prop :=
-  ∀ i, Split.Detects E p (b.full.h i) S (b.full.band i) F T
+  b.full.Supported F T S b.B
+
+theorem tests_of_detects
+    (ht : ∀ i, Split.Detects E p (b.full.h i) S (b.full.band i) F T) : b.tests F T S :=
+  b.full.of_detects F T S b.B ht
 
 def weight : ℚ := ∑ q, b.A.primeWeight q
 
@@ -62,7 +67,7 @@ theorem estimate (ht : b.tests F T S) :
     (b.model F T).moment 2 ≤ (b.A.multiplier b.I + 11/2) * b.weight := by
   unfold model
   rw [b.A.rankModel_moment b.D b.I b.B F T b.subset]
-  exact b.full.profile_moment b.D F T odd hi S covers ht b.I b.B b.ram
+  exact b.full.profile_moment_on b.D F T odd hi S covers b.I b.B b.ram ht
 
 include odd hi covers in
 theorem credit (ht : b.tests F T S) (hf : b.fits) :

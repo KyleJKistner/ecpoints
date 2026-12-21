@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 1,237 project modules with 32,822 distinct safe declarations and 18,651 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 1,281 project modules with 33,666 distinct safe declarations and 18,974 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,408 project modules with 37,425 distinct safe declarations and 20,283 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,455 project modules with 38,322 distinct safe declarations and 20,639 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -393,6 +393,12 @@ For a prime-degree field, [prime_dvd](Bridge/DiscPrime.lean) deduces a discrimin
 [A row bound](Bridge/PowerResampleBounded.lean) transfers estimates with varying sets of labels. With `--sha`, [RankStratum.budget](Bridge/PowerResampleStrata.lean) controls the weighted exponential moment across such strata from the local split counts and a deterministic size condition. [InertiaType.classify](Bridge/PowerReplacementOrder.lean) retains the full subgroup and its projection.
 
 The optional build also includes the [fixed-field harmonic prime sum](Bridge/ProcyclicHarmonicChebot.lean), [width constants](Bridge/ProcyclicHarmonicConstants.lean), and [PrimeSwitch.chosen_field](Bridge/NorthColumnField.lean) for prescribed finite readings. The harmonic estimate concerns primes in a fixed Galois extension. Uniform estimates as the recording field varies need further input.
+
+### Which histories require a prime estimate
+
+[Previous columns](Bridge/PrimeHistoryTransfer.lean) can be transported across diagrams with the same local images. [The vanishing test](Bridge/NorthHistoryExist.lean) keeps the earlier basis fixed as the later data vary. [The associated field](Bridge/PrimeHistoryField.lean) satisfies the ramification and roots-of-unity conditions recorded there.
+
+With `--sha`, [the supported split test](Bridge/PowerReplacementRestricted.lean) extends a partial row to a complete row of the same array. [The rank bound](Bridge/PowerResampleStrata.lean) therefore asks for split counts only at nonexceptional divisors of completed conductors. [Erasing the wild prime](Bridge/PowerBadWild.lean) adjusts the exceptional-field cutoff and preserves its divergence. Uniform prime estimates for the resulting fields remain hypotheses.
 
 ## Remaining inputs
 
