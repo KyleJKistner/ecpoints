@@ -8,6 +8,7 @@ import tempfile
 
 from port import materialize
 from audits import materialize_audits
+from local_duality import materialize_duality
 
 HERE = Path(__file__).resolve().parent
 PIN = "25d68c071b4859f800ddbe07a3d51f37830104d2"
@@ -97,6 +98,7 @@ def main():
                 p.parent.mkdir(parents=True, exist_ok=True)
                 with p.open("xb") as dst:
                     dst.write(data)
+    materialize_duality()
     print(f"Verified {len(entries)} files from openai/math at {PIN}")
 
 

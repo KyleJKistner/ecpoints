@@ -1,3 +1,7 @@
 /upstream/
 /port/
 /audit-port/
+/Bridge/TwoKummer.lean
+/Bridge/TwoCup.lean
+/Bridge/TwoUpper.lean
+/Bridge/TwoDual.lean

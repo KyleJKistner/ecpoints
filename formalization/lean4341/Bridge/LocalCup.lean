@@ -3,7 +3,7 @@ import OAI.NumberTheory.Transcendence.Modularity.Def.SieveUpgrade
 import Selmer.ArithDualLocal
 
 /-!
-# Local duality for a self-dual finite representation at the residual prime
+# Local duality for a self-dual finite representation
 
 Twist the sum of the Tate line and the representation by a cocycle.
 Nullity of every cup lifts every 1-cocycle through this extension.
@@ -20,8 +20,31 @@ open OAI.NumberTheory.Transcendence Arith Arith.LocalCoh Modularity.Def Modulari
 open scoped Topology
 
 variable {G : Type} [Group G] [TopologicalSpace G] {p : ℕ} [Fact p.Prime]
-  {V : Type} [AddCommGroup V] [Module (ZMod p) V]
-  (b : Base p G) {μ : Representation (ZMod p) G V}
+
+/-- The part of local duality in degree two needed for the splitting argument. -/
+structure TateTarget (p : ℕ) [Fact p.Prime] (G : Type) [Group G] [TopologicalSpace G] where
+  w : G →* (ZMod p)ˣ
+  lc_w : IsLocallyConstant w
+  dim : Nonempty (ZMod p ≃ₗ[ZMod p] H (line w))
+  hom : ∀ {M : Type} [AddCommGroup M] [Module (ZMod p) M] [Finite M]
+    {μ : Representation (ZMod p) G M}, IsLocallyConstant μ →
+      Function.Bijective (hm (ℓ := μ) (μ := line w))
+
+def ofBase [IsTopologicalGroup G] (v : Base p G) : TateTarget p G where
+  w := v.w
+  lc_w := v.lc_w
+  dim := H_line v
+  hom {_} _ _ _ {_} lc :=
+    ⟨inj_hom v SESUpgrade.assemblyStep lc,sur_hom v SESUpgrade.assemblyStep lc⟩
+
+instance [IsTopologicalGroup G] : Coe (Base p G) (TateTarget p G) := ⟨ofBase⟩
+
+abbrev TateTarget.T (c : TateTarget p G) := line c.w
+
+theorem TateTarget.lc_T (c : TateTarget p G) : IsLocallyConstant c.T := lc_line c.lc_w
+
+variable {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  (b : TateTarget p G) {μ : Representation (ZMod p) G V}
   (B : V ≃ₗ[ZMod p] Module.Dual (ZMod p) V)
   (sim : ∀ g x y, B (μ g x) (μ g y) = b.T g (B x y))
 local notation "k" => ZMod p
@@ -78,9 +101,9 @@ theorem radical (lc : IsLocallyConstant μ) (z : Z μ)
     obtain ⟨a,ha,he⟩ := null y
     exact (s.exact_zδ y).mpr (lift b B sim z y a ha he)
   obtain ⟨r,hr⟩ := LinearMap.exists_leftInverse_of_injective _ (LinearMap.ker_eq_bot.mpr hinj)
-  obtain ⟨f,rfl⟩ := sur_hom b SESUpgrade.assemblyStep s.lc r
+  obtain ⟨f,rfl⟩ := (b.hom s.lc).2 r
   have left : f.comp (incl b B sim z) = .id b.T := by
-    apply inj_hom b SESUpgrade.assemblyStep b.lc_T
+    apply (b.hom b.lc_T).1
     refine LinearMap.ext fun v => ?_
     rw [hm_comp,hm_id]
     exact DFunLike.congr_fun hr v
@@ -114,7 +137,7 @@ variable [StarRing (ZMod p)] [TrivialStar (ZMod p)]
   (scale : ∀ g x y, form.pair (μ g x) (μ g y) = χ g * form.pair x y)
 
 /-- Nondegeneracy for the archive's actual continuous local cup product.
-No scalar reciprocity or transfer hypothesis is used at p. -/
+No scalar reciprocity or transfer hypothesis is used. -/
 theorem injective (pair : ∀ x y, B x y = form.pair x y)
     (agree : ∀ g, χ g = (b.w g).val) :
     Function.Injective (localCup lc H scale) := by

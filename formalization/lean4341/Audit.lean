@@ -274,3 +274,43 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.atPLine
 #print axioms ECPoints.Curve.perfectAtP
 #print axioms ECPoints.Curve.cross_at_p
+
+#check ECPoints.Curve.Record.coprime_subfield
+#check ECPoints.Curve.Record.recording_quadratic
+#check ECPoints.Curve.Record.level_support
+#check ECPoints.Discriminant.support_bound
+#check ECPoints.Curve.Record.root_unram
+#check ECPoints.Curve.Record.Mode.sampling
+#check ECPoints.Curve.Record.Mode.exceptional
+#check ECPoints.Curve.Record.Mode.recording
+
+#print axioms ECPoints.Curve.Record.coprime_subfield
+#print axioms ECPoints.Curve.Record.recording_quadratic
+#print axioms ECPoints.Curve.Record.level_support
+#print axioms ECPoints.Discriminant.support_bound
+#print axioms ECPoints.Curve.Record.root_unram
+#print axioms ECPoints.Curve.Record.Mode.sampling
+#print axioms ECPoints.Curve.Record.Mode.exceptional
+#print axioms ECPoints.Curve.Record.Mode.recording
+
+#check ECPoints.Local.FieldBase.dim_Z
+#check ECPoints.Local.FieldBase.card_cup
+#check ECPoints.Local.Top.H_line
+#check ECPoints.Local.Top.sur_hom
+#check ECPoints.Curve.local_cycl_at
+#check ECPoints.Curve.cup_at
+#check ECPoints.Curve.finite_at
+#check ECPoints.Curve.localLine
+#check ECPoints.Curve.perfectAt
+#check ECPoints.Curve.cross_at
+
+#print axioms ECPoints.Local.FieldBase.dim_Z
+#print axioms ECPoints.Local.FieldBase.card_cup
+#print axioms ECPoints.Local.Top.H_line
+#print axioms ECPoints.Local.Top.sur_hom
+#print axioms ECPoints.Curve.local_cycl_at
+#print axioms ECPoints.Curve.cup_at
+#print axioms ECPoints.Curve.finite_at
+#print axioms ECPoints.Curve.localLine
+#print axioms ECPoints.Curve.perfectAt
+#print axioms ECPoints.Curve.cross_at

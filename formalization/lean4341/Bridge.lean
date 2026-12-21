@@ -23,3 +23,5 @@ import Bridge.Cells
 import Bridge.CurveTower
 import Bridge.LocalFields
 import Bridge.CurveLocal
+import Bridge.CurveRelative
+import Bridge.AllPlaces

@@ -17,7 +17,7 @@ open Selmer Primitive Boundary ScalarRealization
 open scoped Topology
 
 variable {G : Type} [Group G] [TopologicalSpace G] {p : ℕ} [Fact p.Prime]
-  (b : Base p G) {χ : G →* ZMod p} (C : Conditions χ (𝓝))
+  (b : TateTarget p G) {χ : G →* ZMod p} (C : Conditions χ (𝓝))
   (agree : ∀ g, χ g = (b.w g).val)
 local notation "k" => ZMod p
 
@@ -74,10 +74,8 @@ def comparison : C.H2 ≃ₗ[k] H b.T :=
       obtain ⟨z,rfl⟩ := (cycles₂ b agree).surjective u
       exact ⟨C.cls z,rfl⟩)
 
-variable [IsTopologicalGroup G]
-
 def coordinate : C.H2 ≃ₗ[k] k :=
-  (comparison b C agree).trans (H_line b).some.symm
+  (comparison b C agree).trans b.dim.some.symm
 
 end ECPoints.LocalCup
 #print axioms ECPoints.LocalCup.comparison

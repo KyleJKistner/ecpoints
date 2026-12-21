@@ -93,7 +93,7 @@ theorem scalar_conditions : Conditions (localScalar p q) (𝓝) where
 abbrev localPairing := localCup (local_lc E p q) (scalar_conditions p q) (volume_sim E p q b)
 
 theorem cup_at_p : Function.Injective (localPairing E p p b) :=
-  LocalCup.injective (localBase p) (duality p b) (local_lc E p p) (scalar_conditions p p)
+  LocalCup.injective (LocalCup.ofBase (localBase p)) (duality p b) (local_lc E p p) (scalar_conditions p p)
     (volume_sim E p p b) (fun _ _ => rfl) (at_p p)
 
 theorem finite_at_p : Finite (PlaceH1 (localRep E p p) (𝓝)) := by
@@ -106,41 +106,56 @@ theorem finite_at_p : Finite (PlaceH1 (localRep E p p) (𝓝)) := by
 
 open Selmer.ArithDual.Audit ContinuousFibre
 
-abbrev scalarAtP := (scalar_conditions p p).H2
-abbrev classesAtP := PlaceH1 (localRep E p p) (𝓝)
+abbrev scalarAt := (scalar_conditions p q).H2
+abbrev classesAt := PlaceH1 (localRep E p q) (𝓝)
+abbrev scalarAtP := scalarAt p p
+abbrev classesAtP := classesAt E p p
 
 /-- A coordinate on H². No global normalization is asserted. -/
 def atPLine : scalarAtP p ≃ₗ[k] k :=
-  LocalCup.coordinate (localBase p) (scalar_conditions p p) (at_p p)
+  LocalCup.coordinate (LocalCup.ofBase (localBase p)) (scalar_conditions p p) (at_p p)
 
 /-- Every injective normalization gives perfect duality. -/
-def perfectAtP (I : scalarAtP p →ₗ[k] k) (hi : Function.Injective I) :
-    classesAtP E p ≃ₗ[k] Module.Dual k (classesAtP E p) := by
-  letI := finite_at_p E p
-  let A := post I (localPairing E p p b)
+def perfectOf (fin : Finite (classesAt E p q)) (cup : Function.Injective (localPairing E p q b))
+    (I : scalarAt p q →ₗ[k] k) (hi : Function.Injective I) :
+    classesAt E p q ≃ₗ[k] Module.Dual k (classesAt E p q) := by
+  letI := fin
+  let A := post I (localPairing E p q b)
   have inj : Function.Injective A := by
     intro u v h
-    apply cup_at_p E p b
+    apply cup
     exact LinearMap.ext fun w => hi (LinearMap.congr_fun h w)
   exact LinearEquiv.ofBijective A ⟨inj,
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank Subspace.dual_finrank_eq.symm).mp inj⟩
 
 /-- The positive part can be arbitrary. No isotropy or dimension
 hypothesis on it is needed to construct the test columns. -/
-theorem cross_at_p (I : scalarAtP p →ₗ[k] k) (hi : Function.Injective I)
-    (P : Positive (localRep E p p) (𝓝))
+theorem crossOf (fin : Finite (classesAt E p q)) (cup : Function.Injective (localPairing E p q b))
+    (I : scalarAt p q →ₗ[k] k) (hi : Function.Injective I)
+    (P : Positive (localRep E p q) (𝓝))
     (d : Basis (Fin (finrank k (Pos P))) k (Pos P)) :
-    Cross (local_lc E p p) (scalar_conditions p p) (volume_sim E p p b) I P d := by
-  let := finite_at_p E p
-  let B := (perfectAtP E p b I hi).toLinearMap
+    Cross (local_lc E p q) (scalar_conditions p q) (volume_sim E p q b) I P d := by
+  let := fin
+  let B := (perfectOf E p q b fin cup I hi).toLinearMap
   have inj : Function.Injective (B.domRestrict (Pos P)) :=
-    fun _ _ e => Subtype.ext ((perfectAtP E p b I hi).injective e)
+    fun _ _ e => Subtype.ext ((perfectOf E p q b fin cup I hi).injective e)
   choose v hv using fun j => right_witness _ inj (d.coord j)
-  choose y hy using fun j => (placeBoundaries (localRep E p p) (𝓝)).mkQ_surjective (v j)
+  choose y hy using fun j => (placeBoundaries (localRep E p q) (𝓝)).mkQ_surjective (v j)
   refine ⟨y,fun i j => ?_⟩
   rw [hy]
   change (B.domRestrict (Pos P)).flip (v j) (d i) = _
   rw [hv,Basis.coord_apply,Basis.repr_self_apply]
+
+/-- Every injective normalization gives perfect duality. -/
+def perfectAtP (I : scalarAtP p →ₗ[k] k) (hi : Function.Injective I) :
+    classesAtP E p ≃ₗ[k] Module.Dual k (classesAtP E p) :=
+  perfectOf E p p b (finite_at_p E p) (cup_at_p E p b) I hi
+
+theorem cross_at_p (I : scalarAtP p →ₗ[k] k) (hi : Function.Injective I)
+    (P : Positive (localRep E p p) (𝓝))
+    (d : Basis (Fin (finrank k (Pos P))) k (Pos P)) :
+    Cross (local_lc E p p) (scalar_conditions p p) (volume_sim E p p b) I P d :=
+  crossOf E p p b (finite_at_p E p) (cup_at_p E p b) I hi P d
 
 end ECPoints.Curve
 
