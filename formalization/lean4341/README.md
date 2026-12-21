@@ -37,7 +37,7 @@ lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer
 
 ## Rational elliptic curves
 
-For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `import Bridge.Norm` and `open ECPoints.Tate`.
+For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `import Bridge.Twist` and `open ECPoints.Tate`.
 
 | Name | Verified content |
 |---|---|
@@ -45,7 +45,12 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [levels, perfect](Bridge/Weil.lean) | Compatible alternating forms at every p-power level with trivial radical and cyclotomic multiplier. |
 | [coordinates, matrix, integral, determinant](Bridge/Integral.lean) | One linear equivalence for the full tower. It recovers the OpenAI representation and determinant pairing. The action has cyclotomic determinant in any basis. |
 | [simultaneous](Bridge/Norm.lean) | Applies the original [norm_family](../selmer/lean/Selmer/FrameNormSigned.lean) to this curve. The tuple transport formula is unconditional given the displayed coefficient and character inputs. See [Presentations](../selmer/lean/Selmer/FramePresentations.lean) for the nested arithmetic conditions. |
+| [standard](Bridge/Model.lean) | `ECPoints.Coef.standard p k` constructs the coefficient ring at order p^(k+1). It [completes the cyclotomic integers](Bridge/Cyclotomic.lean) at ζ − 1, extends [conjugation](Bridge/Involution.lean), and proves the required [uniformizer and completeness properties](Bridge/Completion.lean). |
+| [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
+| [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
+
+For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,062 distinct safe declarations and 8,378 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## Remaining inputs
 
-The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. The cyclotomic coefficient ring, local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. A scheme-theoretic `SAV.AbVar` and a Mathlib Weierstrass curve have distinct point types. The comparison between them, the joint Haar estimate and simultaneous stability remain open in this package.
+The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. A scheme-theoretic `SAV.AbVar` and a Mathlib Weierstrass curve have distinct point types. The comparison between them, the joint Haar estimate and simultaneous stability remain open in this package.

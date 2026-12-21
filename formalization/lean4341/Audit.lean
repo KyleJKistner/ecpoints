@@ -36,3 +36,11 @@ open ECPoints.Bridge
 #print axioms ECPoints.Tate.integral
 #print axioms ECPoints.Tate.determinant
 #print axioms ECPoints.Tate.simultaneous
+
+#check ECPoints.Coef.standard
+#check ECPoints.Tate.unique_frame
+#check ECPoints.Tate.presentation
+
+#print axioms ECPoints.Coef.standard
+#print axioms ECPoints.Tate.unique_frame
+#print axioms ECPoints.Tate.presentation
