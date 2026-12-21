@@ -215,3 +215,21 @@ import Bridge.SignedTest
 #print axioms ECPoints.PowerLocal.Replacement.Experiment.check
 #print axioms ECPoints.PowerLocal.Replacement.Experiment.Checked.from_window
 #print axioms ECPoints.PowerLocal.Replacement.Experiment.Checked.tail_of_counts
+
+#check ECPoints.PowerLocal.Replacement.Experiment.CheckedOn.window
+#check ECPoints.PowerLocal.Replacement.Draw.known
+#check ECPoints.PowerLocal.Replacement.Experiment.recorded_tail
+#check ECPoints.PowerLocal.Replacement.Positions.balance
+#check ECPoints.PowerLocal.Replacement.Intervals.upper
+#check ECPoints.PowerLocal.Replacement.Batch.total
+#check ECPoints.PowerLocal.Replacement.Strip.block
+#check ECPoints.PowerLocal.Replacement.Strip.upper
+
+#print axioms ECPoints.PowerLocal.Replacement.Experiment.CheckedOn.window
+#print axioms ECPoints.PowerLocal.Replacement.Draw.known
+#print axioms ECPoints.PowerLocal.Replacement.Experiment.recorded_tail
+#print axioms ECPoints.PowerLocal.Replacement.Positions.balance
+#print axioms ECPoints.PowerLocal.Replacement.Intervals.upper
+#print axioms ECPoints.PowerLocal.Replacement.Batch.total
+#print axioms ECPoints.PowerLocal.Replacement.Strip.block
+#print axioms ECPoints.PowerLocal.Replacement.Strip.upper

@@ -101,3 +101,37 @@ import Bridge.JointTest
 #print axioms ECPoints.Conductor.Primitive.tight_of_assigned
 #print axioms ECPoints.Conductor.Fields.expect
 #print axioms ECPoints.Conductor.Fields.mem_sample
+
+#check ECPoints.Conductor.divProb_two_primes_central_range
+#check ECPoints.Conductor.HaarFinite.Tame.exact_conductor
+#check ECPoints.Conductor.HaarFinite.Tame.all_card
+#check ECPoints.Conductor.HaarFinite.Tame.nonsurjective_negligible
+#check ECPoints.Conductor.HaarFinite.Tame.transfer_uniformProb
+#check ECPoints.Conductor.HaarFinite.Tame.marked_density
+#check ECPoints.Conductor.HaarFinite.Tame.transfer_bounded
+#check ECPoints.Conductor.HaarFinite.Tame.marked_negligible
+#check ECPoints.Conductor.HaarFinite.Tame.label_pair_central
+#check ECPoints.Conductor.HaarFinite.jetPattern_of_frobenius
+#check ECPoints.Conductor.HaarFinite.integral_with_witness
+#check ECPoints.Conductor.HaarFinite.ProfileFactors.prepared_of_models
+#check ECPoints.Conductor.HaarFinite.stability_of_exposure
+#check ECPoints.Conductor.HaarFinite.exposure_slice
+#check ECPoints.Conductor.Fields.transfer
+#check ECPoints.Conductor.Fields.cyclic_of_smith
+
+#print axioms ECPoints.Conductor.divProb_two_primes_central_range
+#print axioms ECPoints.Conductor.HaarFinite.Tame.exact_conductor
+#print axioms ECPoints.Conductor.HaarFinite.Tame.all_card
+#print axioms ECPoints.Conductor.HaarFinite.Tame.nonsurjective_negligible
+#print axioms ECPoints.Conductor.HaarFinite.Tame.transfer_uniformProb
+#print axioms ECPoints.Conductor.HaarFinite.Tame.marked_density
+#print axioms ECPoints.Conductor.HaarFinite.Tame.transfer_bounded
+#print axioms ECPoints.Conductor.HaarFinite.Tame.marked_negligible
+#print axioms ECPoints.Conductor.HaarFinite.Tame.label_pair_central
+#print axioms ECPoints.Conductor.HaarFinite.jetPattern_of_frobenius
+#print axioms ECPoints.Conductor.HaarFinite.integral_with_witness
+#print axioms ECPoints.Conductor.HaarFinite.ProfileFactors.prepared_of_models
+#print axioms ECPoints.Conductor.HaarFinite.stability_of_exposure
+#print axioms ECPoints.Conductor.HaarFinite.exposure_slice
+#print axioms ECPoints.Conductor.Fields.transfer
+#print axioms ECPoints.Conductor.Fields.cyclic_of_smith

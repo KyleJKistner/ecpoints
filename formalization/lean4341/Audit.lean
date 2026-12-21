@@ -976,3 +976,23 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.Prime.Excision.Marked.FieldModel.Packet.invariants
 #print axioms ECPoints.PowerLocal.TameCycl.factor
 #print axioms ECPoints.PowerLocal.CyclicImage.kernel
+
+#check ECPoints.Global.Prime.Excision.packet
+#check ECPoints.Global.Prime.Excision.Marked.FieldModel.Packet.endpoint_frame
+#check ECPoints.Global.Prime.Excision.Prefix.Action.endpoint
+#check ECPoints.Global.NorthBridge.SwitchInput.prefix_read
+#check ECPoints.Curve.Sampling.Moments.weighted_tail
+#check ECPoints.Curve.Sampling.Moments.correlated_tail
+#check ECPoints.Curve.Sampling.conditional_hits
+#check ECPoints.Curve.Sampling.prime_to_p_bounds
+#check ECPoints.Resample.two_cuts
+
+#print axioms ECPoints.Global.Prime.Excision.packet
+#print axioms ECPoints.Global.Prime.Excision.Marked.FieldModel.Packet.endpoint_frame
+#print axioms ECPoints.Global.Prime.Excision.Prefix.Action.endpoint
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.prefix_read
+#print axioms ECPoints.Curve.Sampling.Moments.weighted_tail
+#print axioms ECPoints.Curve.Sampling.Moments.correlated_tail
+#print axioms ECPoints.Curve.Sampling.conditional_hits
+#print axioms ECPoints.Curve.Sampling.prime_to_p_bounds
+#print axioms ECPoints.Resample.two_cuts
