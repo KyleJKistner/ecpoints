@@ -166,3 +166,23 @@ open ECPoints.Bridge
 #print axioms ECPoints.Canonical.normalization
 #print axioms ECPoints.Canonical.scheme_normalization
 #print axioms ECPoints.Canonical.change_level
+
+#check ECPoints.ResidualImage.shears_of_order
+#check ECPoints.ResidualImage.image_dichotomy
+#check ECPoints.Leading.inverse_power
+#check ECPoints.Leading.value_iff
+#check ECPoints.Leading.effective_graph
+#check ECPoints.Leading.graph_average
+#check ECPoints.OneClass.localization
+#check ECPoints.OneClass.stopped
+#check ECPoints.OneClass.tail
+
+#print axioms ECPoints.ResidualImage.shears_of_order
+#print axioms ECPoints.ResidualImage.image_dichotomy
+#print axioms ECPoints.Leading.inverse_power
+#print axioms ECPoints.Leading.value_iff
+#print axioms ECPoints.Leading.effective_graph
+#print axioms ECPoints.Leading.graph_average
+#print axioms ECPoints.OneClass.localization
+#print axioms ECPoints.OneClass.stopped
+#print axioms ECPoints.OneClass.tail

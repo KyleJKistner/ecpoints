@@ -15,3 +15,6 @@ import Bridge.Ramification
 import Bridge.Saturation
 import Bridge.Power
 import Bridge.Canonical
+import Bridge.Shear
+import Bridge.Leading
+import Bridge.Survival
