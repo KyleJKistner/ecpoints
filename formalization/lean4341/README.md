@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 255 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 272 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,225 distinct safe declarations and 8,501 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,303 distinct safe declarations and 8,560 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -66,17 +66,17 @@ Use `import Bridge.SchemeTate` and `open ECPoints.Curve`. For any field k and `E
 
 The default build includes [SelmerCount](Bridge/SelmerCount.lean), [RankTest](Bridge/RankTest.lean), [Displacement](Bridge/Displacement.lean) and [Stability](Bridge/Stability.lean). It proves the Kummer count, the rank test under finite generation and finite Sha, and the deterministic descent in [stablepoints.tex](../selmer/paper/stablepoints.tex). With unchanged rank and torsion, new points modulo old points inject into additive characters of the Galois group valued in old points. This includes nonabelian groups.
 
-For the unconditional number-field results use the larger target. It adds 5,407 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
+For the unconditional number-field results use the larger target. It adds 5,400 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
 
 ```sh
 python3 -B prepare.py --sha
 lake exe cache get
-lake build +Bridge.Density:olean
+lake build +Bridge.InertiaTest:olean
 lake env lean --trust=0 -DwarningAsError=true RankAudit.lean
-lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge.Density
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge.InertiaTest
 ```
 
-Use `import Bridge.Density` and `open ECPoints.Curve`.
+Use `import Bridge.InertiaTest` and `open ECPoints.Curve`.
 
 * [corank_eq](Bridge/CurveRank.lean) equates the Selmer corank to the integral rank of the actual Weierstrass point group over every number field extension.
 * [rank_le_iff](Bridge/Simultaneous.lean) says that rank at most r is equivalent to finding a j ≥ 0 for which the ratio of the two successive finite Selmer sizes at q^(j+1) and q^j is strictly below q^(r+1). Here q is any prime. The level j can depend on the field.
@@ -88,7 +88,21 @@ For an elliptic curve over ℚ and a positive integer d, [finite_bound](Bridge/B
 
 Assume the [ordinary irreducibility](Bridge/Residual.lean) of E[p]. By [outside_iff](Bridge/Descent.lean), away from this list, stability at every intermediate field is equivalent to unchanged top rank. For nonnegative weights, if the weight of extensions containing each fixed cyclic degree-p field tends to zero, [same_frequency](Bridge/Density.lean) gives equivalence of the two limits for every value c. A counting theorem is still needed to establish this hypothesis for a chosen family.
 
-The separate replay of `Bridge.Density` checks 7,041 safe project declarations with 4,626 theorem entries. It skips five unsafe helpers. The two replay scopes overlap.
+## Removing the residual assumption from descent
+
+Use `import Bridge.InertiaTest`. All results here concern elliptic curves over ℚ. The implication from a rank bound to point stability does not require an irreducible residual representation.
+
+* [exact_obstructions](Bridge/DivisionFields.lean) gives a finite list T depending only on E and d > 0. For any Galois extension F in the chosen algebraic closure of exponent dividing d, E(ℚ) is saturated in E(F) exactly when F contains no field on T. Saturated means that if a nonzero integer multiple of a point is rational, the point itself is rational. The proof first excludes [new torsion](Bridge/TorsionFields.lean), then tests [division points](Bridge/Division.lean) modulo E(ℚ). It proves existence of T.
+* [throughout](Bridge/DivisionFields.lean) applies to a finite F avoiding T. For each intermediate J separately, unchanged rank over J is equivalent to `Stable E ℚ J` and to a finite Selmer witness over J. This remains true when the top rank grows. [uniform_iff](Bridge/DivisionFields.lean) gives the single test at F for simultaneous stability. Neither statement bounds the degree in terms of d.
+* [ramified_iff, generated_test](Bridge/InertiaTest.lean) give a different sufficient condition without a field list. For every rational prime p, take the images of inertia at all other good primes, with conjugates. These must [generate](Bridge/Ramification.lean) the Galois group. It suffices that each member of a generating set belongs to inertia at two distinct good primes. The primes may depend on the generator. This extends the division-point argument in [Mazur and Rubin, p. 25](https://arxiv.org/pdf/1503.04642#page=25).
+
+## Marked families
+
+Fix a finite group G and a finite generating set. Give each Galois field a marking and nonnegative weights. Suppose each generator occurs in inertia outside any fixed finite set with missing weight tending to zero. [saturation_error](Bridge/MarkedFamily.lean) gives vanishing weight of failures of saturation. [marked_frequency](Bridge/MarkedFamily.lean) identifies the limiting weights of unchanged rank and simultaneous stability. This uses [OpenAI’s inertia theorem](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/XL/Seed/Nest.lean#L206-L210).
+
+[conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
+
+The separate replay of `Bridge.InertiaTest` checks 7,144 safe project declarations with 4,708 theorem entries. It skips five unsafe helpers. The two replay scopes overlap.
 
 ## Remaining inputs
 

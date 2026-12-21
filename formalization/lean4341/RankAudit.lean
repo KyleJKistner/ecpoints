@@ -1,4 +1,4 @@
-import Bridge.Density
+import Bridge.InertiaTest
 
 #check SAV.cor10
 #check SAV.mordellWeil
@@ -41,3 +41,31 @@ import Bridge.Density
 #print axioms ECPoints.Curve.outside_iff
 #print axioms ECPoints.Curve.stability_error
 #print axioms ECPoints.Curve.same_frequency
+
+#check ECPoints.Curve.rank_to_points
+#check ECPoints.Curve.uniform_iff
+#check ECPoints.Curve.uniform_error
+#check ECPoints.Marked.frequent
+#check ECPoints.Curve.marked_frequency
+#check ECPoints.Curve.conductor_frequency
+#check ECPoints.Curve.ramified_iff
+#check ECPoints.Curve.generated_test
+#check ECPoints.Curve.two_prime_test
+
+#print axioms ECPoints.Curve.rank_to_points
+#print axioms ECPoints.Curve.uniform_iff
+#print axioms ECPoints.Curve.uniform_error
+#print axioms ECPoints.Marked.frequent
+#print axioms ECPoints.Curve.marked_frequency
+#print axioms ECPoints.Curve.conductor_frequency
+#print axioms ECPoints.Curve.ramified_iff
+#print axioms ECPoints.Curve.generated_test
+#print axioms ECPoints.Curve.two_prime_test
+
+#check ECPoints.Curve.exact_obstructions
+#check ECPoints.Curve.throughout
+#check ECPoints.Curve.saturation_error
+
+#print axioms ECPoints.Curve.exact_obstructions
+#print axioms ECPoints.Curve.throughout
+#print axioms ECPoints.Curve.saturation_error

@@ -47,14 +47,15 @@ abbrev geometric (A : WeierstrassCurve ℚ) := Pt (spread A QB)
 abbrev onPoints (A : WeierstrassCurve ℚ) (g : GQ) : AddMonoid.End (geometric A) :=
   Pt.act (g : QB →+* QB)
 
-theorem reduce_frob (h : Hosts E W) [(shoal W).IsElliptic] :
+theorem reduce_both (h : Hosts E W) [(shoal W).IsElliptic] :
     ∃ f : geometric E →+ Pt (isle W),
       (∀ g : geometric E, ∀ m : ℕ, ¬q.val ∣ m → m • g = 0 → f g = 0 → g = 0) ∧
-      ∀ P : geometric E, f (onPoints E (loc q (frob q)) P) =
-        Island.fr (shoal W) (kL q) (f P) := by
+      (∀ P : geometric E, f (onPoints E (loc q (frob q)) P) =
+        Island.fr (shoal W) (kL q) (f P)) ∧
+      ∀ g ∈ inertia q, ∀ P : geometric E, f (onPoints E (loc q g) P) = f P := by
   obtain ⟨i,hi,he⟩ := Reef.link h
   let c := sea W
-  refine ⟨c.reduce.comp i,?_,?_⟩
+  refine ⟨c.reduce.comp i,?_,?_,?_⟩
   · intro P m hq hm hz
     apply hi
     rw [map_zero]
@@ -68,5 +69,19 @@ theorem reduce_frob (h : Hosts E W) [(shoal W).IsElliptic] :
     rw [← he]
     exact (c.spec_reduce _).unique (spec_frob (c.spec_reduce (i P)))
 
+  · intro g hg P
+    change c.reduce (i (Pt.act _ P)) = _
+    rw [← he]
+    exact (c.spec_reduce _).unique (spec_inertia hg (c.spec_reduce (i P)))
+
+theorem reduce_frob (h : Hosts E W) [(shoal W).IsElliptic] :
+    ∃ f : geometric E →+ Pt (isle W),
+      (∀ g : geometric E, ∀ m : ℕ, ¬q.val ∣ m → m • g = 0 → f g = 0 → g = 0) ∧
+      ∀ P : geometric E, f (onPoints E (loc q (frob q)) P) =
+        Island.fr (shoal W) (kL q) (f P) := by
+  obtain ⟨f,hi,hf,_⟩ := reduce_both h
+  exact ⟨f,hi,hf⟩
+
 end ECPoints.Reduction
+#print axioms ECPoints.Reduction.reduce_both
 #print axioms ECPoints.Reduction.reduce_frob

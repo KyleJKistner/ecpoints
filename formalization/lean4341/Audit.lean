@@ -106,3 +106,39 @@ open ECPoints.Bridge
 #print axioms ECPoints.Reduction.old_iff_avoids
 #print axioms ECPoints.PrimeSubfield.tests
 #print axioms ECPoints.Frequency.transfer
+
+#check ECPoints.Reduction.reduce_both
+#check ECPoints.Division.representatives
+#check ECPoints.Division.exponent
+#check ECPoints.Marked.obstruction
+#check ECPoints.Marked.sparse
+#check ECPoints.Progression.large
+#check ECPoints.Conductor.delete
+#check ECPoints.Conductor.Sieve.limiting
+#check ECPoints.Conductor.Sieve.negligible
+#check ECPoints.Ramification.prime_step
+#check ECPoints.Ramification.descend
+#check ECPoints.Ramification.twice
+#check ECPoints.Ramification.onto
+
+#print axioms ECPoints.Reduction.reduce_both
+#print axioms ECPoints.Division.representatives
+#print axioms ECPoints.Division.exponent
+#print axioms ECPoints.Marked.obstruction
+#print axioms ECPoints.Marked.sparse
+#print axioms ECPoints.Progression.large
+#print axioms ECPoints.Conductor.delete
+#print axioms ECPoints.Conductor.Sieve.limiting
+#print axioms ECPoints.Conductor.Sieve.negligible
+#print axioms ECPoints.Ramification.prime_step
+#print axioms ECPoints.Ramification.descend
+#print axioms ECPoints.Ramification.twice
+#print axioms ECPoints.Ramification.onto
+
+#check ECPoints.Division.saturated_middle
+#check ECPoints.Division.saturated_intermediate
+#check ECPoints.Division.division_exponent
+
+#print axioms ECPoints.Division.saturated_middle
+#print axioms ECPoints.Division.saturated_intermediate
+#print axioms ECPoints.Division.division_exponent

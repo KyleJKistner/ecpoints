@@ -29,8 +29,9 @@ the dependencies of all the theorems, including private supporting lemmas. -/
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   unless args == ["Selmer"] || args == ["Bridge"] || args == ["Selmer", "Bridge"] ||
-      args == ["Bridge.Simultaneous"] || args == ["Bridge.Density"] do
-    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge, Bridge.Simultaneous or Bridge.Density")
+      args == ["Bridge.Simultaneous"] || args == ["Bridge.Density"] ||
+      args == ["Bridge.InertiaTest"] do
+    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge, Bridge.Simultaneous, Bridge.Density or Bridge.InertiaTest")
   let req : Array Import := args.toArray.map (fun n => { module := n.toName })
   let full ← importModules req {} 0
   let ours := full.header.moduleNames.filter (fun n =>
