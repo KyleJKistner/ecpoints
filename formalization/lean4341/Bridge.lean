@@ -56,3 +56,5 @@ import Bridge.NorthSupport
 import Bridge.PrimeFamily
 import Bridge.PrimeIntegral
 import Bridge.ProcyclicWeil
+import Bridge.NorthAny
+import Bridge.NorthSwitchFields

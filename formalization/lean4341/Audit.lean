@@ -694,3 +694,59 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.NorthBridge.tate_det
 #print axioms ECPoints.Global.Prime.frame_cohomology
 #print axioms ECPoints.Global.Prime.rational_family
+
+#check ECPoints.Global.Prime.lift_local
+#check ECPoints.Global.Prime.lift_global
+#check ECPoints.Global.Prime.generator_step
+#check ECPoints.Global.Prime.normalized_exact
+#check ECPoints.Global.Prime.normalized_compatible
+#check ECPoints.Global.Prime.present
+#check ECPoints.Global.Prime.selmer_finite
+#check ECPoints.Global.NorthBridge.Signed.chart_first
+#check ECPoints.Global.NorthBridge.signed_eq
+#check ECPoints.Global.NorthBridge.signed_archive
+#check ECPoints.Global.NorthBridge.Signed.quiet_no_fixed
+#check ECPoints.Global.NorthBridge.Signed.intrinsic_family
+
+#print axioms ECPoints.Global.Prime.lift_local
+#print axioms ECPoints.Global.Prime.lift_global
+#print axioms ECPoints.Global.Prime.generator_step
+#print axioms ECPoints.Global.Prime.normalized_exact
+#print axioms ECPoints.Global.Prime.normalized_compatible
+#print axioms ECPoints.Global.Prime.present
+#print axioms ECPoints.Global.Prime.selmer_finite
+#print axioms ECPoints.Global.NorthBridge.Signed.chart_first
+#print axioms ECPoints.Global.NorthBridge.signed_eq
+#print axioms ECPoints.Global.NorthBridge.signed_archive
+#print axioms ECPoints.Global.NorthBridge.Signed.quiet_no_fixed
+#print axioms ECPoints.Global.NorthBridge.Signed.intrinsic_family
+
+#check ECPoints.Global.NorthBridge.Signed.computedSites
+#check ECPoints.Global.NorthBridge.conditionsEquiv
+#check ECPoints.Global.NorthBridge.Signed.tupleSel_zero
+#check ECPoints.Global.NorthBridge.Signed.chart_test
+#check ECPoints.Global.NorthBridge.Signed.residualEquiv
+#check ECPoints.Global.NorthBridge.Pairs.joint
+#check ECPoints.Global.NorthBridge.Pairs.extension_injective
+#check ECPoints.Global.NorthBridge.Pairs.composite_degree
+#check ECPoints.Global.NorthBridge.SwitchInput.admissible
+#check ECPoints.Global.NorthBridge.SwitchInput.constant_residual
+#check ECPoints.Global.NorthBridge.SwitchInput.assemble
+#check ECPoints.Global.NorthBridge.SwitchInput.simultaneous
+#check ECPoints.Global.NorthBridge.SwitchInput.untwisted
+#check ECPoints.Global.NorthBridge.SwitchInput.absolute_family
+
+#print axioms ECPoints.Global.NorthBridge.Signed.computedSites
+#print axioms ECPoints.Global.NorthBridge.conditionsEquiv
+#print axioms ECPoints.Global.NorthBridge.Signed.tupleSel_zero
+#print axioms ECPoints.Global.NorthBridge.Signed.chart_test
+#print axioms ECPoints.Global.NorthBridge.Signed.residualEquiv
+#print axioms ECPoints.Global.NorthBridge.Pairs.joint
+#print axioms ECPoints.Global.NorthBridge.Pairs.extension_injective
+#print axioms ECPoints.Global.NorthBridge.Pairs.composite_degree
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.admissible
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.constant_residual
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.assemble
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.simultaneous
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.untwisted
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.absolute_family
