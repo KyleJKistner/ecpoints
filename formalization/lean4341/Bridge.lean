@@ -22,3 +22,4 @@ import Bridge.CurveJoint
 import Bridge.Cells
 import Bridge.CurveTower
 import Bridge.LocalFields
+import Bridge.CurveLocal

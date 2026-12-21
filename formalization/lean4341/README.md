@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 316 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 359 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 14,553 distinct safe declarations and 9,522 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 14,646 distinct safe declarations and 9,581 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -78,7 +78,7 @@ The frame is constructed before the site witnesses. The conclusions about simult
 
 The default build includes [SelmerCount](Bridge/SelmerCount.lean), [RankTest](Bridge/RankTest.lean), [Displacement](Bridge/Displacement.lean) and [Stability](Bridge/Stability.lean). It proves the Kummer count, the rank test under finite generation and finite Sha, and the deterministic descent in [stablepoints.tex](../selmer/paper/stablepoints.tex). With unchanged rank and torsion, new points modulo old points inject into additive characters of the Galois group valued in old points. This includes nonabelian groups.
 
-For the unconditional number-field results use the larger target. It adds 5,400 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
+For the unconditional number-field results use the larger target. It adds 5,394 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
 
 ```sh
 python3 -B prepare.py --sha
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 526 project modules with 14,613 distinct safe declarations and 9,573 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 529 project modules with 14,706 distinct safe declarations and 9,632 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -143,6 +143,13 @@ For a rational elliptic curve, odd p and irreducible E[p], [CurveImage](Bridge/C
 
 [Probe](Bridge/Probe.lean) and [Restriction](Bridge/Restriction.lean) detect each plane-valued cohomology class by a pair of additive characters. [LocalFields](Bridge/LocalFields.lean) realizes the two stabilizers over ℚ_q for the actual curve and proves a degree bound of (p²−1)(p−1) per field, including q=p. [ProbeColumns](Bridge/ProbeColumns.lean) converts separating scalar tests into columns for prescribed positive rows. [ProbeCup](Bridge/ProbeCup.lean) applies them to the existing local cup product. The arithmetic hypotheses are the scalar character tests and projection formula in `Frame.Columns`.
 
+## Local duality at the residual prime
+
+For every rational elliptic curve and every prime p, [CurveLocal](Bridge/CurveLocal.lean) proves `Curve.cup_at_p` and `Curve.finite_at_p` for the continuous cochains in the supplied archive. The form is the alternating determinant in any plane coordinates. `Curve.local_cycl` identifies the two cyclotomic characters.
+
+* [LocalCup](Bridge/LocalCup.lean) uses the [OpenAI top-degree duality theorem](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Modularity/Def/LocalDuality.lean#L182-L222). A class in the left radical gives a twist of the direct sum with the Tate line. Vanishing cups lift every 1-cocycle, so the inclusion is injective in degree two. The resulting retraction splits the twist and makes the class a coboundary.
+* [LocalScalar](Bridge/LocalScalar.lean) identifies both H² quotients on representatives. `Curve.atPLine` gives one coordinate. For every injective coordinate, `Curve.perfectAtP` gives a linear equivalence with the dual and `Curve.cross_at_p` gives the [requested columns](extensions/HalfLocal.lean) for any positive subspace.
+
 ## Remaining inputs
 
-Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. The joint Haar estimate and density-one rank bound remain open in this package.
+The local coordinate at p needs normalization for global reciprocity. Other places, the local site conditions, global duality and compact cup injectivity still require work. The joint Haar estimate and density-one rank bound remain open in this package.

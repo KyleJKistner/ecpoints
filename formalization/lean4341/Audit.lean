@@ -254,3 +254,23 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.Record.cyclotomic_intersection
 #print axioms ECPoints.Curve.Record.level_bound
 #print axioms ECPoints.Curve.Record.level_two
+
+#check ECPoints.LocalCup.radical
+#check ECPoints.LocalCup.injective
+#check ECPoints.LocalCup.comparison
+#check ECPoints.Curve.local_cycl
+#check ECPoints.Curve.cup_at_p
+#check ECPoints.Curve.finite_at_p
+#check ECPoints.Curve.atPLine
+#check ECPoints.Curve.perfectAtP
+#check ECPoints.Curve.cross_at_p
+
+#print axioms ECPoints.LocalCup.radical
+#print axioms ECPoints.LocalCup.injective
+#print axioms ECPoints.LocalCup.comparison
+#print axioms ECPoints.Curve.local_cycl
+#print axioms ECPoints.Curve.cup_at_p
+#print axioms ECPoints.Curve.finite_at_p
+#print axioms ECPoints.Curve.atPLine
+#print axioms ECPoints.Curve.perfectAtP
+#print axioms ECPoints.Curve.cross_at_p
