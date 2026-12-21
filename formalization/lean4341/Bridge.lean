@@ -65,3 +65,6 @@ import Bridge.ProcyclicAbsoluteReal
 import Bridge.ProcyclicAbsoluteRotation
 import Bridge.SignedDivision
 import Bridge.TupleTransfer
+import Bridge.NorthGeometric
+import Bridge.PowerPresentation
+import Bridge.ProcyclicSchemeCanonical

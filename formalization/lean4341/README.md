@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 477 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 652 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 911 project modules with 25,144 distinct safe declarations and 15,194 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 940 project modules with 25,871 distinct safe declarations and 15,536 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 929 project modules with 25,302 distinct safe declarations and 15,285 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 977 project modules with 26,528 distinct safe declarations and 15,886 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -329,6 +329,12 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * [PrimeSwitch.infinite](Bridge/NorthInfinite.lean) needs irreducible E[p] and **trivial rational p-Selmer group**. For any n ≥ 2 and d > 0 it gives infinitely many such fields with exactly n ramified primes, all good, away from p and 1 modulo d. A prescribed finite set splits completely. No ordering or density claim is needed here.
 * [CyclicRank.top_probability](Bridge/CyclicSAV.lean) reduces rank stability for a fixed finite abelian p-group to cyclic quotient tests. All probabilities use the **same** original finite sample of marked extensions. The tests do not assume independence, or replace the projected fields by uniformly drawn cyclic fields.
 
+## Geometric comparison and simultaneous integral presentations
+
+* [exists_geometric](Bridge/NorthGeometric.lean) gives a family of surjective degree-p characters with prescribed local restrictions and a common residual Selmer subgroup. One skew-Hermitian group-ring matrix presents all the geometric Selmer duals by specialization. [The integral lift](Bridge/NorthIntegral.lean) uses every finite precision and requires no coherence assumption on the choices.
+* [The geometric model](Bridge/ProcyclicSchemeModel.lean) realizes the twist by the image of the deck difference on a Weil restriction. [The Selmer comparison](Bridge/ProcyclicSchemeLimit.lean) transports the local Kummer conditions. [dual_unique](Bridge/ProcyclicSchemeCanonical.lean) identifies the cyclotomic module structure once the root acts by precomposition with inverse rotation.
+* [certified_top and certified_tendsto](Bridge/CyclicCertificate.lean) use one finite determinant certificate per primitive cyclic layer on the original sample. [The higher-power construction](Bridge/PowerPresentation.lean) requires a coherent frame. [The prime case](Bridge/RelativePrimeCertificate.lean) relates its tuple model to the signed presentation.
+
 ## Remaining inputs
 
-The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires the comparison with the Selmer group of the geometric twist, the higher-order arithmetic construction and the statistical and conductor estimates. The joint Haar approximation and density-one conclusion remain open in this package.
+The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires a compatible cyclotomic action in the statement, the higher-order arithmetic construction and the statistical and conductor estimates. The joint Haar approximation and density-one conclusion remain open in this package.

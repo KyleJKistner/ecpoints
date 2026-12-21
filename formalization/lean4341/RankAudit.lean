@@ -97,3 +97,23 @@ import Bridge.SignedTest
 #print axioms ECPoints.Global.NorthBridge.PrimeSwitch.field_test
 #print axioms ECPoints.Global.NorthBridge.PrimeSwitch.field_test_zero
 #print axioms ECPoints.Global.NorthBridge.PrimeSwitch.infinite
+
+#check ECPoints.RelativeTwist.primitive_action
+#check ECPoints.RelativeTwist.exponent
+#check ECPoints.RelativeTwist.det_nonzero
+#check ECPoints.RelativeTwist.Prime.matrices_iff
+#check ECPoints.RelativeTwist.Prime.presents_reindex
+#check ECPoints.CyclicRank.primitive_transfer
+#check ECPoints.CyclicRank.primitive_tendsto
+#check ECPoints.CyclicRank.certified_top
+#check ECPoints.CyclicRank.certified_tendsto
+
+#print axioms ECPoints.RelativeTwist.primitive_action
+#print axioms ECPoints.RelativeTwist.exponent
+#print axioms ECPoints.RelativeTwist.det_nonzero
+#print axioms ECPoints.RelativeTwist.Prime.matrices_iff
+#print axioms ECPoints.RelativeTwist.Prime.presents_reindex
+#print axioms ECPoints.CyclicRank.primitive_transfer
+#print axioms ECPoints.CyclicRank.primitive_tendsto
+#print axioms ECPoints.CyclicRank.certified_top
+#print axioms ECPoints.CyclicRank.certified_tendsto

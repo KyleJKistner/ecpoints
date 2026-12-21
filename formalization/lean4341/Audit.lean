@@ -782,3 +782,37 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.NorthBridge.PrimeSwitch.generates
 #print axioms ECPoints.Global.NorthBridge.PrimeSwitch.realize
 #print axioms ECPoints.Global.NorthBridge.certificates
+
+#check ECPoints.Global.Adic.coker_of_approximations
+#check ECPoints.Global.Adic.Approximates.present
+#check ECPoints.Global.Characters.integral_exponent
+#check ECPoints.Global.NorthBridge.Joint.integral
+#check ECPoints.Global.NorthBridge.integral_switches
+#check ECPoints.Global.CyclotomicVariety.exists_twist
+#check ECPoints.Global.CyclotomicVariety.Model.natural
+#check ECPoints.Global.CyclotomicVariety.Model.selmerEquiv
+#check ECPoints.Global.CyclotomicVariety.Model.selmerEquiv_mk
+#check ECPoints.Global.CyclotomicVariety.Model.selmerEquiv_rotation
+#check ECPoints.Global.CyclotomicVariety.Model.dual_root
+#check ECPoints.Global.CyclotomicVariety.Model.dual_unique
+#check ECPoints.Global.CyclotomicVariety.Model.padic
+#check ECPoints.Global.NorthBridge.geometric_switches
+#check ECPoints.Global.NorthBridge.exists_geometric
+#check ECPoints.Global.Prime.Power.present
+
+#print axioms ECPoints.Global.Adic.coker_of_approximations
+#print axioms ECPoints.Global.Adic.Approximates.present
+#print axioms ECPoints.Global.Characters.integral_exponent
+#print axioms ECPoints.Global.NorthBridge.Joint.integral
+#print axioms ECPoints.Global.NorthBridge.integral_switches
+#print axioms ECPoints.Global.CyclotomicVariety.exists_twist
+#print axioms ECPoints.Global.CyclotomicVariety.Model.natural
+#print axioms ECPoints.Global.CyclotomicVariety.Model.selmerEquiv
+#print axioms ECPoints.Global.CyclotomicVariety.Model.selmerEquiv_mk
+#print axioms ECPoints.Global.CyclotomicVariety.Model.selmerEquiv_rotation
+#print axioms ECPoints.Global.CyclotomicVariety.Model.dual_root
+#print axioms ECPoints.Global.CyclotomicVariety.Model.dual_unique
+#print axioms ECPoints.Global.CyclotomicVariety.Model.padic
+#print axioms ECPoints.Global.NorthBridge.geometric_switches
+#print axioms ECPoints.Global.NorthBridge.exists_geometric
+#print axioms ECPoints.Global.Prime.Power.present
