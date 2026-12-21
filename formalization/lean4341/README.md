@@ -1,6 +1,6 @@
 # Lean 4.34.1 · Joint arithmetic and probability checks
 
-This feature branch combines [the arithmetic bridge](https://github.com/KyleJKistner/ecpoints/tree/56efb5b43467f43118aba0f4eeed6ee7a25a5f49/formalization/lean4341) with [Antigravity’s analytic branch](https://github.com/KyleJKistner/ecpoints/tree/36c3d72938356c22265c70141e1ab504af1c540c/formalization/lean4341). All 21 analytic modules have the original Git blob hashes.
+This feature branch combines [the arithmetic bridge](https://github.com/KyleJKistner/ecpoints/tree/6cd21aefef4e097232519d21b4bfbb37323e2fb2/formalization/lean4341) with [Antigravity’s analytic branch](https://github.com/KyleJKistner/ecpoints/tree/95a1800fa1a7be20a458e5882c13ffbec33258e8/formalization/lean4341). All 22 analytic modules have the original Git blob hashes.
 
 ```sh
 python3 -B prepare.py --sha
@@ -10,12 +10,40 @@ lake env lean --trust=0 -DwarningAsError=true JointAudit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.JointTest
 ```
 
-The joint replay checks 1,548 modules and 40,448 distinct safe declarations, including 22,577 theorem entries. It skips 14 unsafe or partial helpers. Counts include the bridge.
+The joint replay checks 1,913 modules and 46,854 distinct safe declarations, including 25,457 theorem entries with generated helpers. These totals include the bridge. The kernel replay reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+<details>
+<summary>15 unsafe recursion helpers skipped by the replay</summary>
+
+* `Selmer.Translation.word._unsafe_rec`
+* `Selmer.ContinuousTail.argFilter._unsafe_rec`
+* `Selmer.ContinuousTail.reindex._unsafe_rec`
+* `Selmer.ContinuousTail.Args._unsafe_rec`
+* `Selmer.ContinuousTail.internal._unsafe_rec`
+* `_private.Selmer.ExcisionTraceProcyclic.0.Selmer.ExcisionTrace.Procyclic.partialSum._unsafe_rec`
+* `Selmer.Drift.factor._unsafe_rec`
+* `Selmer.Line.Poisson.Series.term._unsafe_rec`
+* `ECPoints.Conductor.listDirichletConv._unsafe_rec`
+* `ECPoints.Conductor.HaarFinite.rowDiff._unsafe_rec`
+* `ECPoints.Conductor.dirichletInv._unsafe_rec`
+* `ECPoints.Conductor.listCauchyConv._unsafe_rec`
+* `ECPoints.Conductor.listDirichletConvC._unsafe_rec`
+* `ECPoints.Conductor.listCauchyConvC._unsafe_rec`
+* `ECPoints.Curve.Sampling.Moments.Counts.Tilt.decay._unsafe_rec`
+
+</details>
 
 * [Primitive.all_codes](Bridge/PowerMarkedPresentation.lean) gives one presentation at every precision for each marked character. [Primitive.simultaneous](Bridge/PowerCanonical.lean) supplies a common matrix for quiet variations.
 * [canonical_iff_realized](Bridge/HaarFiniteRealization.lean) compares the canonical action with all realizations carrying the prescribed inverse rotation. [Statement](Bridge/Statement.lean) also allows an arbitrary module action. Its universal law implies the realized version. No converse is claimed.
 * [realized_of_three](Bridge/HaarFiniteThree.lean) is **conditional** on residual tightness, elementary mixed differences and cyclic signed moments. The full joint law and density theorem remain open.
 * [stability_of_exposure](Bridge/PowerExposureInputs.lean) gives simultaneous stability and the realized joint law from two arithmetic inputs, the exposure counts and the mixed switch tests. [realized_of_exposure](Bridge/CyclicDiscRank.lean) additionally accepts signed moments, the integer-exponent estimate from [Smith II, Theorem 1.1](https://arxiv.org/pdf/2207.05143#page=2), or bounds at arbitrarily large real exponents. None of these rank inputs is proved here.
+
+### Marked sampling and the proof boundary
+
+* [Simultaneous counts and sampling](Bridge/HaarFiniteGoodSample.lean) apply to the original marked characters with their actual conductor cutoff. The conclusion includes the two width counts, the three sampling cuts, the conditional product law and an occupied full-projection silent site. [The exceptional set](Bridge/PowerBadConductor.lean) handles the wild prime.
+* [The silent-site calculation](Bridge/PowerSiteArithmetic.lean) reduces a conditional reading to two cumulative prime estimates. [The prefix bound](Bridge/PowerReplacementCeiling.lean) keeps every tested conductor divisor within the sample cutoff. [The load bound](Bridge/PowerReplacementSilentPaid.lean) handles the coprime-image case on sufficiently accurate good draws. The prime estimates are still assumptions.
+* [The exposure tree](Bridge/ProcyclicTiltTreeLimit.lean) gives a tightness criterion with conditional total variation bounds. [Exposed support](Bridge/CommonHistoryExposed.lean) and [the packet test](Bridge/CommonHistoryMatrix.lean) identify which switch data are known at each stage. [A retained basis](Bridge/CommonHistoryLevel.lean) ties those tests to the geometric presentation.
+* [stability_of_marked](Bridge/PowerMarkedStability.lean) requires the residual tests and mixed switch estimates. [realized_of_marked](Bridge/PowerMarkedStability.lean) also requires a rank moment input for the cyclic average. These conclusions remain conditional.
 
 ## Applying this integration
 
@@ -86,7 +114,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The default arithmetic replay checks 1,214 project modules with 32,416 distinct safe declarations and 18,512 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The default arithmetic replay checks 1,281 project modules with 33,666 distinct safe declarations and 18,974 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -115,7 +143,7 @@ The frame is constructed before the site witnesses. The conclusions about simult
 
 The default build includes [SelmerCount](Bridge/SelmerCount.lean), [RankTest](Bridge/RankTest.lean), [Displacement](Bridge/Displacement.lean) and [Stability](Bridge/Stability.lean). It proves the Kummer count, the rank test under finite generation and finite Sha, and the deterministic descent in [stablepoints.tex](../selmer/paper/stablepoints.tex). With unchanged rank and torsion, new points modulo old points inject into additive characters of the Galois group valued in old points. This includes nonabelian groups.
 
-For the unconditional number-field results use the larger target. The joint version adds 5,391 sources from the same commit, including 31 for the logarithmic Chebotarev proof, through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
+For the unconditional number-field results use the larger target. It adds 5,391 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
 
 ```sh
 python3 -B prepare.py --sha
@@ -151,7 +179,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,349 project modules with 36,462 distinct safe declarations and 19,801 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,455 project modules with 38,322 distinct safe declarations and 20,639 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -424,6 +452,18 @@ In the optional rank build, [Strip.upper](Bridge/PowerReplacementStrip.lean) app
 For a prime-degree field, [prime_dvd](Bridge/DiscPrime.lean) deduces a discriminant factor from nontrivial inertia. [modulus_dvd](Bridge/DiscLower.lean) combines the tame factors and the wild bound at the degree prime. The [cyclotomic upper bound](Bridge/DiscBound.lean) supplies the opposite divisibility for subfields under its degree and conductor hypotheses.
 
 [Column readings](Bridge/NorthColumnRead.lean) prescribe mixed coefficients from a basis. [Initial rank cuts](Bridge/ProcyclicSamplingRankCut.lean) transfer the stated moment and frequency estimates. With `--sha`, [array_bound](Bridge/PowerReplacementArray.lean) controls the tail over a random subset of effective labels given the local interval estimates and the window for retained patterns.
+
+## Variable labels and harmonic counts
+
+[A row bound](Bridge/PowerResampleBounded.lean) transfers estimates with varying sets of labels. With `--sha`, [RankStratum.budget](Bridge/PowerResampleStrata.lean) controls the weighted exponential moment across such strata from the local split counts and a deterministic size condition. [InertiaType.classify](Bridge/PowerReplacementOrder.lean) retains the full subgroup and its projection.
+
+The optional build also includes the [fixed-field harmonic prime sum](Bridge/ProcyclicHarmonicChebot.lean), [width constants](Bridge/ProcyclicHarmonicConstants.lean), and [PrimeSwitch.chosen_field](Bridge/NorthColumnField.lean) for prescribed finite readings. The harmonic estimate concerns primes in a fixed Galois extension. Uniform estimates as the recording field varies need further input.
+
+### Which histories require a prime estimate
+
+[Previous columns](Bridge/PrimeHistoryTransfer.lean) can be transported across diagrams with the same local images. [The vanishing test](Bridge/NorthHistoryExist.lean) keeps the earlier basis fixed as the later data vary. [The associated field](Bridge/PrimeHistoryField.lean) satisfies the ramification and roots-of-unity conditions recorded there.
+
+With `--sha`, [the supported split test](Bridge/PowerReplacementRestricted.lean) extends a partial row to a complete row of the same array. [The rank bound](Bridge/PowerResampleStrata.lean) therefore asks for split counts only at nonexceptional divisors of completed conductors. [Erasing the wild prime](Bridge/PowerBadWild.lean) adjusts the exceptional-field cutoff and preserves its divergence. Uniform prime estimates for the resulting fields remain hypotheses.
 
 ## Remaining inputs
 

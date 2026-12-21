@@ -175,3 +175,117 @@ import Bridge.JointTest
 #print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.full_count
 #print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.selected_count
 #print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_full_count
+
+#check ECPoints.Conductor.fourier_denom_absorbs_exp_error
+#check ECPoints.Conductor.interval_higher_deg_and_support_errors_tendsto_zero
+#check ECPoints.Curve.Sampling.silent_site_from_endpoints
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_both_counts
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.rate_zero_pos
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_good_sample
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_site_sampling
+#check ECPoints.Conductor.HaarFinite.oldArrayTest_neg
+#check ECPoints.Conductor.HaarFinite.PairSchedule.array_directions
+#check ECPoints.Global.NorthBridge.PrimeSwitch.OldLift.prescription
+#check ECPoints.Global.Prime.Excision.History.unramified
+#check ECPoints.Global.Prime.Excision.History.contains_roots
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.site_small
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.site_excess
+#check ECPoints.Exclusion.marked_imp
+#check ECPoints.Exclusion.marked
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Projection.coordinates
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Projection.coordinates_read
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.tight
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.tight_quota
+#check ECPoints.Conductor.Primitive.tight_of_bands
+#check ECPoints.PowerLocal.Conditioning.unique_multiplicity
+#check ECPoints.PowerLocal.Conditioning.MultiplicityLE.sum_loss
+#check ECPoints.Conductor.Primitive.fixed_pivot
+#check ECPoints.Conductor.Primitive.silent_of_placed
+#check ECPoints.Conductor.Primitive.tests_of_placed
+#check ECPoints.Conductor.Primitive.tight_of_images
+#check ECPoints.Conductor.HaarFinite.stability_of_marked
+#check ECPoints.Conductor.HaarFinite.realized_of_marked
+
+#print axioms ECPoints.Conductor.fourier_denom_absorbs_exp_error
+#print axioms ECPoints.Conductor.interval_higher_deg_and_support_errors_tendsto_zero
+#print axioms ECPoints.Curve.Sampling.silent_site_from_endpoints
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_both_counts
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.rate_zero_pos
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_good_sample
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_site_sampling
+#print axioms ECPoints.Conductor.HaarFinite.oldArrayTest_neg
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.array_directions
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.OldLift.prescription
+#print axioms ECPoints.Global.Prime.Excision.History.unramified
+#print axioms ECPoints.Global.Prime.Excision.History.contains_roots
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.site_small
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.site_excess
+#print axioms ECPoints.Exclusion.marked_imp
+#print axioms ECPoints.Exclusion.marked
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Projection.coordinates
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Projection.coordinates_read
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.tight
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.tight_quota
+#print axioms ECPoints.Conductor.Primitive.tight_of_bands
+#print axioms ECPoints.PowerLocal.Conditioning.unique_multiplicity
+#print axioms ECPoints.PowerLocal.Conditioning.MultiplicityLE.sum_loss
+#print axioms ECPoints.Conductor.Primitive.fixed_pivot
+#print axioms ECPoints.Conductor.Primitive.silent_of_placed
+#print axioms ECPoints.Conductor.Primitive.tests_of_placed
+#print axioms ECPoints.Conductor.Primitive.tight_of_images
+#print axioms ECPoints.Conductor.HaarFinite.stability_of_marked
+#print axioms ECPoints.Conductor.HaarFinite.realized_of_marked
+
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.prior_bound
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.tests
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.mode_difference
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.site_of_primes
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.sum_product
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.site_of_pair
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Site.on_one_type
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Site.tight
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Tree.histories
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Tree.tight_of_tv
+#check ECPoints.Conductor.HaarFinite.PairSchedule.cut_classes
+#check ECPoints.Conductor.HaarFinite.ProfileFactors.original_support
+#check ECPoints.Conductor.HaarFinite.ProfileFactors.exposed_support
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.fully_placed
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.covered
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.cover_iff
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.cover
+#check ECPoints.PowerLocal.Replacement.ArrayData.Levels.marked_product
+#check ECPoints.PowerLocal.Replacement.ArrayData.Levels.profile_moment_on
+#check ECPoints.PowerLocal.Replacement.RankStratum.estimate
+#check ECPoints.PowerLocal.Replacement.RankStratum.budget
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.paid
+#check ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.eventually_fits
+#check ECPoints.Conductor.HaarFinite.PairSchedule.cut_iff
+#check ECPoints.Conductor.HaarFinite.PairSchedule.packet_iff
+#check ECPoints.Conductor.HaarFinite.SwitchSource.framed_level
+
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.prior_bound
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Live.tests
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.mode_difference
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.site_of_primes
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.sum_product
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.site_of_pair
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Site.on_one_type
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Site.tight
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Tree.histories
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Tree.tight_of_tv
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.cut_classes
+#print axioms ECPoints.Conductor.HaarFinite.ProfileFactors.original_support
+#print axioms ECPoints.Conductor.HaarFinite.ProfileFactors.exposed_support
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.fully_placed
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.covered
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.cover_iff
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.cover
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.marked_product
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.Levels.profile_moment_on
+#print axioms ECPoints.PowerLocal.Replacement.RankStratum.estimate
+#print axioms ECPoints.PowerLocal.Replacement.RankStratum.budget
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.paid
+#print axioms ECPoints.PowerLocal.Replacement.ConductorBands.SilentBand.Seed.eventually_fits
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.cut_iff
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.packet_iff
+#print axioms ECPoints.Conductor.HaarFinite.SwitchSource.framed_level
