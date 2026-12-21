@@ -36,3 +36,11 @@ import Bridge.KummerQuotient
 import Bridge.LevelComparison
 import Bridge.LocalTupleKummer
 import Bridge.TupleTheta
+import Bridge.AbsoluteScalar
+import Bridge.ArithmeticKummer
+import Bridge.ProcyclicDescent
+import Bridge.ProcyclicUnramified
+import Bridge.SylowPower
+import Bridge.TupleNorm
+import Bridge.TupleKummerImage
+import Bridge.ProcyclicGlobal

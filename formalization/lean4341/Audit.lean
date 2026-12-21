@@ -570,3 +570,39 @@ open ECPoints.Bridge
 #print axioms ECPoints.PadicChart.Twist.faithful
 #print axioms ECPoints.PadicChart.Twist.good
 #print axioms ECPoints.PadicChart.Twist.self_dual
+
+#check ECPoints.Global.absolute_scalar
+#check ECPoints.Global.Kummer.local_witness
+#check ECPoints.Global.Procyclic.Cycle.exists_primitive
+#check ECPoints.Global.Procyclic.scalar_descent_at_places
+#check ECPoints.Curve.local_cd
+#check ECPoints.Global.perfect_of_balance
+#check ECPoints.Global.SylowPower.cohomology
+#check ECPoints.PadicChart.Twist.Norm.norm_index
+#check ECPoints.PadicChart.Twist.Higher.root_annihilator
+#check ECPoints.PadicChart.Twist.Higher.self_dual
+
+#print axioms ECPoints.Global.absolute_scalar
+#print axioms ECPoints.Global.Kummer.local_witness
+#print axioms ECPoints.Global.Procyclic.Cycle.exists_primitive
+#print axioms ECPoints.Global.Procyclic.scalar_descent_at_places
+#print axioms ECPoints.Curve.local_cd
+#print axioms ECPoints.Global.perfect_of_balance
+#print axioms ECPoints.Global.SylowPower.cohomology
+#print axioms ECPoints.PadicChart.Twist.Norm.norm_index
+#print axioms ECPoints.PadicChart.Twist.Higher.root_annihilator
+#print axioms ECPoints.PadicChart.Twist.Higher.self_dual
+
+#check ECPoints.Global.Kummer.correct_pow
+#check ECPoints.Global.Kummer.correction_bot
+#check ECPoints.Global.Procyclic.localization_pow
+#check ECPoints.Global.Procyclic.localization_classNumber
+#check ECPoints.Global.Procyclic.injective_bot
+#check ECPoints.Global.Procyclic.localization_bot
+
+#print axioms ECPoints.Global.Kummer.correct_pow
+#print axioms ECPoints.Global.Kummer.correction_bot
+#print axioms ECPoints.Global.Procyclic.localization_pow
+#print axioms ECPoints.Global.Procyclic.localization_classNumber
+#print axioms ECPoints.Global.Procyclic.injective_bot
+#print axioms ECPoints.Global.Procyclic.localization_bot
