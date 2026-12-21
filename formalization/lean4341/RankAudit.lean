@@ -195,3 +195,23 @@ import Bridge.SignedTest
 #print axioms ECPoints.PowerLocal.width_balance
 #print axioms ECPoints.PowerLocal.WideCell.dominated
 #print axioms ECPoints.PowerLocal.mixed_bound
+
+#check ECPoints.PowerLocal.Replacement.Assignment.effective_iff_hit
+#check ECPoints.PowerLocal.Replacement.Assignment.final_eq
+#check ECPoints.PowerLocal.Replacement.Assignment.same_space
+#check ECPoints.PowerLocal.Replacement.Assignment.cut_of_counts
+#check ECPoints.PowerLocal.Replacement.Cell.wide
+#check ECPoints.PowerLocal.Replacement.Window.budget
+#check ECPoints.PowerLocal.Replacement.Experiment.check
+#check ECPoints.PowerLocal.Replacement.Experiment.Checked.from_window
+#check ECPoints.PowerLocal.Replacement.Experiment.Checked.tail_of_counts
+
+#print axioms ECPoints.PowerLocal.Replacement.Assignment.effective_iff_hit
+#print axioms ECPoints.PowerLocal.Replacement.Assignment.final_eq
+#print axioms ECPoints.PowerLocal.Replacement.Assignment.same_space
+#print axioms ECPoints.PowerLocal.Replacement.Assignment.cut_of_counts
+#print axioms ECPoints.PowerLocal.Replacement.Cell.wide
+#print axioms ECPoints.PowerLocal.Replacement.Window.budget
+#print axioms ECPoints.PowerLocal.Replacement.Experiment.check
+#print axioms ECPoints.PowerLocal.Replacement.Experiment.Checked.from_window
+#print axioms ECPoints.PowerLocal.Replacement.Experiment.Checked.tail_of_counts

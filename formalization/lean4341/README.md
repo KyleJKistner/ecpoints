@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 652 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 657 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 1,106 project modules with 30,586 distinct safe declarations and 17,493 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 1,129 project modules with 31,132 distinct safe declarations and 17,842 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,197 project modules with 33,496 distinct safe declarations and 18,213 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,230 project modules with 34,354 distinct safe declarations and 18,687 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -368,6 +368,13 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * [The silent group calculation](Bridge/ProcyclicSamplingRandomize.lean) gives uniform Frobenius labels under the stated disjointness hypotheses. [The marked invariant](Bridge/PrimeMarkedInvariant.lean) checks the sign and carry in the local calculation.
 * With `--sha`, [frequently_realized](Bridge/PowerReplacement.lean) realizes every prescribed vector of final labels for a locally constant character. It preserves the active set and all inertia away from a new silent prime, for every odd p with irreducible residual action. This is an existence result. It does not count the realizations in conductor intervals.
 * [The local balance](Bridge/PowerWide.lean) and [one-class test](Bridge/PowerWideHistory.lean) give a [tail bound](Bridge/PowerWideLaw.lean) for mixtures of width-two exposure histories. Each block needs the one-class probability bound and an initial rank budget of `2^start ≤ 3^m`. With total weight at most one, the mass above or at n is at most the original discarded mass plus `(13/2)/2^n`.
+
+## Retained labels, moments and actual marked fields
+
+* [Conditional sampling](Bridge/ProcyclicSamplingConditional.lean) gives the product probabilities on good primes while holding the other readings fixed. [Width counts](Bridge/ProcyclicSamplingGamma.lean) compute the unconditional proportions in the finite group model. Actual prime estimates are separate inputs.
+* [Uniform replacement](Bridge/PowerResampleFibre.lean) preserves the original marginal on marked outcomes. In any row with N possible labels and root-mean-square error at most δ from a common weight, each event changes by at most Nδ/2 in original mass. The row bounds add even when the label sets differ.
+* [The marked field](Bridge/PrimeMarkedRecord.lean) supplies local invariants and residue tests from one finite recording field. [The tame factorization](Bridge/PowerLocalTameCyclFactor.lean) uses rational inertia away from p.
+* With `--sha`, [assigned labels](Bridge/PowerReplacementHistory.lean) produce the same final space as their global realization. [The exposure test](Bridge/PowerReplacementCondition.lean) uses only the visible local restrictions. [The block estimate](Bridge/PowerReplacementBlock.lean) converts a count window and the one-class tests into an unconditional tail bound.
 
 ## Remaining inputs
 

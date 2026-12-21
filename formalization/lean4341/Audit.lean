@@ -952,3 +952,27 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.Sampling.silent_events
 #print axioms ECPoints.Curve.Sampling.silent_prime_to_p
 #print axioms ECPoints.Curve.Sampling.silent_five
+
+#check ECPoints.Resample.cut_rms
+#check ECPoints.Resample.marginal
+#check ECPoints.Resample.joint
+#check ECPoints.Curve.Sampling.common_good
+#check ECPoints.Curve.Sampling.held_profile
+#check ECPoints.Curve.Sampling.Gamma.full
+#check ECPoints.Curve.Sampling.Gamma.coprime
+#check ECPoints.Global.Prime.Excision.Marked.FieldModel.Packet.matching
+#check ECPoints.Global.Prime.Excision.Marked.FieldModel.Packet.invariants
+#check ECPoints.PowerLocal.TameCycl.factor
+#check ECPoints.PowerLocal.CyclicImage.kernel
+
+#print axioms ECPoints.Resample.cut_rms
+#print axioms ECPoints.Resample.marginal
+#print axioms ECPoints.Resample.joint
+#print axioms ECPoints.Curve.Sampling.common_good
+#print axioms ECPoints.Curve.Sampling.held_profile
+#print axioms ECPoints.Curve.Sampling.Gamma.full
+#print axioms ECPoints.Curve.Sampling.Gamma.coprime
+#print axioms ECPoints.Global.Prime.Excision.Marked.FieldModel.Packet.matching
+#print axioms ECPoints.Global.Prime.Excision.Marked.FieldModel.Packet.invariants
+#print axioms ECPoints.PowerLocal.TameCycl.factor
+#print axioms ECPoints.PowerLocal.CyclicImage.kernel
