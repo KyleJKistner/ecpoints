@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 94 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Larger dependencies for the unconditional Sha result are outside this small target.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 201 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Larger dependencies for the unconditional Sha result are outside this small target.
 
 ## Original Selmer library
 
@@ -49,8 +49,19 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,062 distinct safe declarations and 8,378 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,115 distinct safe declarations and 8,416 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+
+## One curve in both libraries
+
+Use `import Bridge.SchemeTate` and `open ECPoints.Curve`. For any field k and `E : WeierstrassCurve k` with `[E.IsElliptic]`, [variety](Bridge/Variety.lean) gives a `SAV.AbVar k`. It uses the [OpenAI scheme realization](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Modularity/EC/AV.lean#L68-L99).
+
+| Name | Verified content |
+|---|---|
+| [points](Bridge/Variety.lean) | `(variety E).Point K ≃+ Pt (E.map (algebraMap k K))` for every field extension. |
+| [points_map, points_act](Bridge/Points.lean) | The identification commutes with every field embedding over k and with the action of the absolute Galois group. |
+| [points_onto_iff, points_rank](Bridge/Points.lean) | Surjectivity of the point map and the integral rank transfer separately. |
+| [schemeData, schemeLevels, scheme_perfect](Bridge/SchemeTate.lean) | For k = ℚ the archived interfaces hold on the geometric point group used by SAV. This uses the same representation and forms as above. The identification respects Galois action and multiplication by p at each level. |
 
 ## Remaining inputs
 
-The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. A scheme-theoretic `SAV.AbVar` and a Mathlib Weierstrass curve have distinct point types. The comparison between them, the joint Haar estimate and simultaneous stability remain open in this package.
+The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. The joint Haar estimate and simultaneous stability remain open in this package.

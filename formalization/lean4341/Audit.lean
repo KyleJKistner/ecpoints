@@ -44,3 +44,29 @@ open ECPoints.Bridge
 #print axioms ECPoints.Coef.standard
 #print axioms ECPoints.Tate.unique_frame
 #print axioms ECPoints.Tate.presentation
+
+#check ECPoints.Curve.variety
+#check ECPoints.Curve.points
+#check ECPoints.Curve.points_map
+#check ECPoints.Curve.points_act
+#check ECPoints.Curve.points_onto_iff
+#check ECPoints.Curve.points_rank
+#check ECPoints.Curve.points_finrank
+#check ECPoints.Curve.schemeData
+#check ECPoints.Curve.compare_translate
+#check ECPoints.Curve.compare_descend
+#check ECPoints.Curve.schemeLevels
+#check ECPoints.Curve.scheme_perfect
+
+#print axioms ECPoints.Curve.variety
+#print axioms ECPoints.Curve.points
+#print axioms ECPoints.Curve.points_map
+#print axioms ECPoints.Curve.points_act
+#print axioms ECPoints.Curve.points_onto_iff
+#print axioms ECPoints.Curve.points_rank
+#print axioms ECPoints.Curve.points_finrank
+#print axioms ECPoints.Curve.schemeData
+#print axioms ECPoints.Curve.compare_translate
+#print axioms ECPoints.Curve.compare_descend
+#print axioms ECPoints.Curve.schemeLevels
+#print axioms ECPoints.Curve.scheme_perfect
