@@ -117,3 +117,7 @@ import Bridge.SignedTest
 #print axioms ECPoints.CyclicRank.primitive_tendsto
 #print axioms ECPoints.CyclicRank.certified_top
 #print axioms ECPoints.CyclicRank.certified_tendsto
+
+#check ECPoints.Global.Characters.finite_sav
+
+#print axioms ECPoints.Global.Characters.finite_sav

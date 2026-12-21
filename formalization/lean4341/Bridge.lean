@@ -68,3 +68,10 @@ import Bridge.TupleTransfer
 import Bridge.NorthGeometric
 import Bridge.PowerPresentation
 import Bridge.ProcyclicSchemeCanonical
+import Bridge.FirstPresentation
+import Bridge.PowerLocalClasses
+import Bridge.PowerPresent
+import Bridge.PrimeExcisionTrace
+import Bridge.ProcyclicPowerDual
+import Bridge.ProcyclicPowerInduced
+import Bridge.ProcyclicPowerResidues

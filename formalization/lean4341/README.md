@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 940 project modules with 25,871 distinct safe declarations and 15,536 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 993 project modules with 27,755 distinct safe declarations and 16,338 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 977 project modules with 26,528 distinct safe declarations and 15,886 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,025 project modules with 28,217 distinct safe declarations and 16,575 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -334,6 +334,13 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * [exists_geometric](Bridge/NorthGeometric.lean) gives a family of surjective degree-p characters with prescribed local restrictions and a common residual Selmer subgroup. One skew-Hermitian group-ring matrix presents all the geometric Selmer duals by specialization. [The integral lift](Bridge/NorthIntegral.lean) uses every finite precision and requires no coherence assumption on the choices.
 * [The geometric model](Bridge/ProcyclicSchemeModel.lean) realizes the twist by the image of the deck difference on a Weil restriction. [The Selmer comparison](Bridge/ProcyclicSchemeLimit.lean) transports the local Kummer conditions. [dual_unique](Bridge/ProcyclicSchemeCanonical.lean) identifies the cyclotomic module structure once the root acts by precomposition with inverse rotation.
 * [certified_top and certified_tendsto](Bridge/CyclicCertificate.lean) use one finite determinant certificate per primitive cyclic layer on the original sample. [The higher-power construction](Bridge/PowerPresentation.lean) requires a coherent frame. [The prime case](Bridge/RelativePrimeCertificate.lean) relates its tuple model to the signed presentation.
+
+## Arbitrary prime-power characters
+
+* [First.presented](Bridge/FirstPresentation.lean) specializes at zero to recover the original order-p label, including a trivial character. [Adic.dimension](Bridge/IntegralResidual.lean) reads the dimension modulo (π,p) from any minimal integral presentation.
+* [RelativeVariety.modelAll](Bridge/ProcyclicPowerInduced.lean) constructs an abelian variety even for a character of smaller image. [The point labels](Bridge/ProcyclicPowerResidues.lean) cover the trace-zero subgroup with the specified Galois action. [The comparison](Bridge/ProcyclicPowerSigns.lean) carries Selmer classes and rotation to the primitive tuples. [dual_unique](Bridge/ProcyclicPowerDual.lean) determines the action from inverse rotation at all orders.
+* [Characters.finite_sav](Bridge/SAVGeneration.lean) in the larger target gives finite generation of the dual for **any** cyclotomic scalar action. It requires neither irreducibility nor a nontrivial character.
+* [The width-one and width-two criteria](Bridge/PowerLocalClasses.lean) treat the positive local condition in explicit coordinates. [Higher.intrinsic_family](Bridge/PowerPresent.lean) reduces the higher arithmetic frame to local orthogonality at the chosen precision. [Excision.compare](Bridge/PrimeExcisionTrace.lean) compares scalar traces on nested supports.
 
 ## Remaining inputs
 

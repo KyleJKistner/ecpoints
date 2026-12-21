@@ -816,3 +816,35 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.NorthBridge.geometric_switches
 #print axioms ECPoints.Global.NorthBridge.exists_geometric
 #print axioms ECPoints.Global.Prime.Power.present
+
+#check ECPoints.Global.NorthBridge.First.presented
+#check ECPoints.Global.Adic.dimension
+#check ECPoints.Global.Characters.finite_module
+#check ECPoints.Global.Prime.Excision.compare
+#check ECPoints.PowerLocal.width_two_image
+#check ECPoints.PowerLocal.width_one_classes
+#check ECPoints.PowerLocal.positive_pairs
+#check ECPoints.PowerLocal.width_one_criterion
+#check ECPoints.PowerLocal.width_two_criterion
+#check ECPoints.Global.RelativeVariety.modelAll
+#check ECPoints.Global.RelativeVariety.Residues.geom_decoded
+#check ECPoints.Global.RelativeVariety.Model.selmerEquiv_rotation
+#check ECPoints.Global.RelativeVariety.Model.dualEquiv
+#check ECPoints.Global.RelativeVariety.Model.dual_unique
+#check ECPoints.Global.NorthBridge.Higher.intrinsic_family
+
+#print axioms ECPoints.Global.NorthBridge.First.presented
+#print axioms ECPoints.Global.Adic.dimension
+#print axioms ECPoints.Global.Characters.finite_module
+#print axioms ECPoints.Global.Prime.Excision.compare
+#print axioms ECPoints.PowerLocal.width_two_image
+#print axioms ECPoints.PowerLocal.width_one_classes
+#print axioms ECPoints.PowerLocal.positive_pairs
+#print axioms ECPoints.PowerLocal.width_one_criterion
+#print axioms ECPoints.PowerLocal.width_two_criterion
+#print axioms ECPoints.Global.RelativeVariety.modelAll
+#print axioms ECPoints.Global.RelativeVariety.Residues.geom_decoded
+#print axioms ECPoints.Global.RelativeVariety.Model.selmerEquiv_rotation
+#print axioms ECPoints.Global.RelativeVariety.Model.dualEquiv
+#print axioms ECPoints.Global.RelativeVariety.Model.dual_unique
+#print axioms ECPoints.Global.NorthBridge.Higher.intrinsic_family

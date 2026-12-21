@@ -2,6 +2,7 @@ import Bridge.NorthInfinite
 import Bridge.CyclicSAV
 import Bridge.CyclicCertificate
 import Bridge.RelativePrimeCertificate
+import Bridge.SAVGeneration
 
 /-!
 # Optional point and corank tests
