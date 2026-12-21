@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 15,971 distinct safe declarations and 10,563 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 16,345 distinct safe declarations and 10,810 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 576 project modules with 16,031 distinct safe declarations and 10,614 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 589 project modules with 16,405 distinct safe declarations and 10,861 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -198,6 +198,24 @@ These spaces use the continuous cochains of the archive. For the new case q = p,
 2. [KummerClasses](Bridge/KummerClasses.lean) turns OpenAI’s Kummer witnesses into an equivariant quotient of the local multiplicative group. [LocalLattice](Bridge/LocalLattice.lean) embeds an integer summand and a regular p-adic lattice with finite index, using a scaled normal basis and the p-adic exponential.
 3. [EquivariantIndex](Bridge/EquivariantIndex.lean) proves the finite-index correction, including p-torsion. [UnitDefect](Bridge/UnitDefect.lean) counts the three terms. [HomTrace](Bridge/HomTrace.lean) reverses the equivariant maps over the prime field.
 4. For an irreducible plane, an image of order divisible by p would contain SL₂. A [double commutator](Bridge/LocalQuaternion.lean) would act as −I. [LocalGrade](Bridge/LocalGrade.lean) excludes this using inertia and the norm filtration, including at 3. [LocalPrime](Bridge/LocalPrime.lean) finishes this case. [Additivity](Bridge/EulerPlane.lean) handles a reducible plane.
+
+## From local points to the positive condition
+
+For a rational elliptic curve E and finite primes p and q, [CurveKummer](Bridge/CurveKummer.lean) uses the actual points over ℚq and its algebraic closure. [KummerExact](Bridge/KummerExact.lean) identifies the kernel and image of the connecting map. [KummerRank](Bridge/KummerRank.lean) puts the image in the archive’s local H¹. For every p and q the quotient E(ℚq)/pE(ℚq) is finite. Its [positive cohomology](Bridge/KummerCondition.lean) is additively equivalent to this quotient.
+
+For odd p, `Curve.kummer_half_iff` proves exact half dimension is equivalent to the following point index.
+
+$$\#(E(\mathbf Q_q)/pE(\mathbf Q_q)) = p^{[q=p]} \#E(\mathbf Q_q)[p].$$
+
+The statement `Curve.condition_good_iff` reduces the archive’s goodness condition for this complex to vanishing of cup on its image. The point index and this vanishing are separate inputs at this revision.
+
+## Unramified classes and the recording field
+
+[UnramifiedPlace](Bridge/UnramifiedPlace.lean) computes the dimension of unramified H¹ as the dimension of invariants, including ramified actions. It uses the presentation by inertia invariants modulo Frobenius minus identity in [UnramifiedRank](Bridge/UnramifiedRank.lean). The result holds also for number field decomposition groups.
+
+For odd p ≠ q, [UnramifiedCurve](Bridge/UnramifiedCurve.lean) identifies this subspace with its own orthogonal complement. Any good positive image containing it therefore equals it. At q = p, the unramified image is one dimension short of half. Equality with the point condition requires a geometric comparison and is not asserted at arbitrary primes.
+
+At Frobenius acting trivially on E[p], [UnramifiedRecord](Bridge/UnramifiedRecord.lean) proves that localization rank agrees with the existing finite evaluation test on any subspace restricting to unramified classes. It also supplies the equivalence with unramifiedness of the recording field at good primes away from p.
 
 ## Remaining inputs
 

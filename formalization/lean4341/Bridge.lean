@@ -28,3 +28,5 @@ import Bridge.AllPlaces
 import Bridge.CurveEuler
 import Bridge.SilentSupport
 import Bridge.EulerAll
+import Bridge.UnramifiedRecord
+import Bridge.KummerCondition

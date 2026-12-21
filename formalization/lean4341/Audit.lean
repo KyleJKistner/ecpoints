@@ -442,3 +442,39 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.euler_at_p
 #print axioms ECPoints.Curve.euler_at
 #print axioms ECPoints.Curve.euler_fixed
+
+#check ECPoints.Local.Unramified.finrank_absolute
+#check ECPoints.Local.Unramified.finrank_numberField
+#check ECPoints.Curve.unramified_perp
+#check ECPoints.Curve.unramified_unique
+#check ECPoints.Curve.restrictAt_rank
+#check ECPoints.Curve.recording_unramified_iff
+#check ECPoints.Curve.localData
+#check ECPoints.Curve.kummerImage
+#check ECPoints.Curve.localFixed
+#check ECPoints.Curve.pointsEquiv
+#check ECPoints.Curve.kummer_principal
+#check ECPoints.Curve.finite_quot
+#check ECPoints.Curve.kummer_half_iff
+#check ECPoints.Curve.kummer_atPlace
+#check ECPoints.Curve.positivePoints
+#check ECPoints.Curve.kummer_dim
+#check ECPoints.Curve.condition_good_iff
+
+#print axioms ECPoints.Local.Unramified.finrank_absolute
+#print axioms ECPoints.Local.Unramified.finrank_numberField
+#print axioms ECPoints.Curve.unramified_perp
+#print axioms ECPoints.Curve.unramified_unique
+#print axioms ECPoints.Curve.restrictAt_rank
+#print axioms ECPoints.Curve.recording_unramified_iff
+#print axioms ECPoints.Curve.localData
+#print axioms ECPoints.Curve.kummerImage
+#print axioms ECPoints.Curve.localFixed
+#print axioms ECPoints.Curve.pointsEquiv
+#print axioms ECPoints.Curve.kummer_principal
+#print axioms ECPoints.Curve.finite_quot
+#print axioms ECPoints.Curve.kummer_half_iff
+#print axioms ECPoints.Curve.kummer_atPlace
+#print axioms ECPoints.Curve.positivePoints
+#print axioms ECPoints.Curve.kummer_dim
+#print axioms ECPoints.Curve.condition_good_iff
