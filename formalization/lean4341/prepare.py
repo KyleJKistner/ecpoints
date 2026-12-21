@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 from port import materialize
+from audits import materialize_audits
 
 HERE = Path(__file__).resolve().parent
 PIN = "25d68c071b4859f800ddbe07a3d51f37830104d2"
@@ -69,6 +70,7 @@ def main():
     parser.add_argument("--local", type=Path, help="Path to a checkout of openai/math")
     args = parser.parse_args()
     materialize()
+    materialize_audits()
     out = HERE/"upstream"
     entries = lock()
     missing = {}

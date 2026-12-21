@@ -1,4 +1,4 @@
-# Lean 4.34.1 · Selmer bridge
+# Lean 4.34.1 · Prime-power Selmer bridge
 
 [Coordination and ownership](https://github.com/KyleJKistner/ecpoints/issues/1) · [Target theorem](../selmer/paper/image-removal.tex#L3-L12) · [Archived 4.19 project](../selmer/lean)
 
@@ -13,6 +13,21 @@ lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge
 ```
 
 Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 94 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Larger dependencies for the unconditional Sha result are outside this small target.
+
+## Prime-power characters
+
+Use `import Bridge.Power` and `ECPoints.Tate.at_power` for a rational elliptic curve and order n = p^(a+1). The level must satisfy 0 < m ≤ φ(n)r. The theorem gives both the [point presentation](../selmer-audits/PowerNorm.lean) and its [finite-test form](extensions/PowerCertificate.lean) with the actual coefficient ring and Tate data.
+
+The frame is constructed before the site witnesses. The conclusions about simultaneous matrices still depend on those witnesses, duality, and the other hypotheses inside `ForFrame` or `CheckedFrame`. At prime-power order check m > p^a for injectivity of all character readings when there is at least one switch. For instance, at order 9 the readings of 0 and 3 coincide at m = 2 and m = 3.
+
+[Preparation](audits.py) applies [a separate patch](Extensions.patch) to 14 existing [audits](../selmer-audits), verifies the result in ignored `audit-port/`, and uses [11 further modules and their import root](extensions/). Run all 25 together with the bridge as follows.
+
+```sh
+lake build +Added:olean +Bridge:olean
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
+```
+
+The combined run checks 13,729 distinct safe declarations and 8,916 theorem entries, including generated helpers. It lists eight skipped unsafe helpers and accepts only the three standard axioms.
 
 ## Original Selmer library
 
@@ -49,7 +64,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,062 distinct safe declarations and 8,378 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The [prime-order branch at e6f5ceb](https://github.com/KyleJKistner/ecpoints/tree/e6f5ceb94841aab7e45fd05f03216aafec18833c/formalization/lean4341) can be used separately. Its combined Selmer and bridge replay checked 13,062 distinct safe declarations and 8,378 theorem entries.
 
 ## Remaining inputs
 

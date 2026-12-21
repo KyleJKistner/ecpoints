@@ -22,3 +22,13 @@ name = "Bridge"
 [[lean_lib]]
 name = "Selmer"
 srcDir = "port"
+
+[[lean_lib]]
+name = "Audits"
+srcDir = "audit-port"
+roots = ["FiniteCupAudit", "GramAudit", "LocalPower", "MarkedSwitch", "NormalizedSwitch", "PowerNorm", "PrimePowerSwitch", "PrimitiveCoefficient", "PrimitiveFrame", "PrimitiveInput", "PrimitiveQuotient", "PrimitiveTower", "SelmerAudit", "SwitchDifference"]
+
+[[lean_lib]]
+name = "Added"
+srcDir = "extensions"
+roots = ["Added", "ArithmeticTables", "CompactEquivalence", "FrameCertificate", "HalfLocal", "HyperbolicTests", "LocalProjection", "NormCertificate", "PowerCertificate", "ReducedTables", "TestConverse", "TestEuler"]

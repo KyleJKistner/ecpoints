@@ -44,3 +44,6 @@ open ECPoints.Bridge
 #print axioms ECPoints.Coef.standard
 #print axioms ECPoints.Tate.unique_frame
 #print axioms ECPoints.Tate.presentation
+
+#check ECPoints.Tate.at_power
+#print axioms ECPoints.Tate.at_power

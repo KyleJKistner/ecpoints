@@ -28,13 +28,44 @@ replay the safe, non-partial declarations in each new module. Also traverse
 the dependencies of all the theorems, including private supporting lemmas. -/
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  unless args == ["Selmer"] || args == ["Bridge"] || args == ["Selmer", "Bridge"] do
-    throw (IO.userError "Use Selmer, Bridge or Selmer Bridge")
+  unless args == ["Selmer"] || args == ["Bridge"] || args == ["Selmer", "Bridge"] ||
+      args == ["Added", "Bridge"] do
+    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge or Added Bridge")
   let req : Array Import := args.toArray.map (fun n => { module := n.toName })
   let full ← importModules req {} 0
+  let extra : Array Name := #[
+    `ArithmeticTables,
+    `CompactEquivalence,
+    `FiniteCupAudit,
+    `FrameCertificate,
+    `GramAudit,
+    `HalfLocal,
+    `HyperbolicTests,
+    `LocalPower,
+    `LocalProjection,
+    `MarkedSwitch,
+    `NormCertificate,
+    `NormalizedSwitch,
+    `PowerCertificate,
+    `PowerNorm,
+    `PrimePowerSwitch,
+    `PrimitiveCoefficient,
+    `PrimitiveFrame,
+    `PrimitiveInput,
+    `PrimitiveQuotient,
+    `PrimitiveTower,
+    `ReducedTables,
+    `SelmerAudit,
+    `SwitchDifference,
+    `TestConverse,
+    `TestEuler,
+    `Added]
   let ours := full.header.moduleNames.filter (fun n =>
-    (`Selmer).isPrefixOf n || (`Bridge).isPrefixOf n || (`ECPoints).isPrefixOf n)
-  if args.contains "Selmer" then
+    extra.contains n || (`Selmer).isPrefixOf n || (`Bridge).isPrefixOf n || (`ECPoints).isPrefixOf n)
+  if args.contains "Added" then
+    for n in extra do
+      unless ours.contains n do throw (IO.userError s!"Missing module {n}")
+  if args.contains "Selmer" || args.contains "Added" then
     unless (ours.filter ((`Selmer).isPrefixOf ·)).size == 434 do
       throw (IO.userError "Expected 433 Selmer modules plus the import root")
   for n in req do
