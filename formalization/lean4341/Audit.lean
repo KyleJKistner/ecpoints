@@ -934,3 +934,21 @@ open ECPoints.Bridge
 #print axioms ECPoints.Drift.Exposure.of_frequencies
 #print axioms ECPoints.Drift.Screened.of_frequency_budget
 #print axioms ECPoints.Drift.Screened.unconditional
+
+#check ECPoints.OneClass.tail_le
+#check ECPoints.PowerLocal.Presentation.effective_jump
+#check ECPoints.Drift.Observed.screened
+#check ECPoints.Global.Prime.Excision.Marked.Realization.invariants
+#check ECPoints.Curve.Sampling.two_class_exposure
+#check ECPoints.Curve.Sampling.silent_events
+#check ECPoints.Curve.Sampling.silent_prime_to_p
+#check ECPoints.Curve.Sampling.silent_five
+
+#print axioms ECPoints.OneClass.tail_le
+#print axioms ECPoints.PowerLocal.Presentation.effective_jump
+#print axioms ECPoints.Drift.Observed.screened
+#print axioms ECPoints.Global.Prime.Excision.Marked.Realization.invariants
+#print axioms ECPoints.Curve.Sampling.two_class_exposure
+#print axioms ECPoints.Curve.Sampling.silent_events
+#print axioms ECPoints.Curve.Sampling.silent_prime_to_p
+#print axioms ECPoints.Curve.Sampling.silent_five

@@ -5,6 +5,10 @@ import Bridge.RelativePrimeCertificate
 import Bridge.SAVGeneration
 import Bridge.CyclicFirstBound
 import Bridge.PowerIntegral
+import Bridge.PowerInitialBudget
+import Bridge.PowerLocalNext
+import Bridge.PowerReplacement
+import Bridge.PowerWideLaw
 import Bridge.PowerImageCurve
 import Bridge.PowerInitialCounts
 import Bridge.PowerStageDrop

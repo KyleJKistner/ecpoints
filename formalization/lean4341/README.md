@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 1,090 project modules with 30,203 distinct safe declarations and 17,305 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 1,106 project modules with 30,586 distinct safe declarations and 17,493 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,165 project modules with 32,742 distinct safe declarations and 17,856 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,197 project modules with 33,496 distinct safe declarations and 18,213 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -362,6 +362,12 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * [The marked coordinates](Bridge/PrimeMarkedCoordinates.lean) account for the sign change between the two cup-product orders. [SwitchInput.reading](Bridge/NorthRead.lean) gives the mixed coefficient conditional on the smaller marked calculation.
 * [The exposure inequality](Bridge/PowerFrequencies.lean) takes two unconditional frequency bounds before exceptional histories are removed. [Screened.unconditional](Bridge/PowerScreen.lean) bounds the tail using the original sample denominator. Different initial histories may have different schedules.
 * With `--sha`, [profile_selmer](Bridge/PowerIntrinsicProfile.lean) recovers the global subgroup from the retained local data. [initial_bound](Bridge/PowerInitialCounts.lean) gives the initial rank cost by width and [stage_drop](Bridge/PowerStageDrop.lean) proves the width-one drop for nonzero localization.
+
+## Silent labels and width-two rank control
+
+* [The silent group calculation](Bridge/ProcyclicSamplingRandomize.lean) gives uniform Frobenius labels under the stated disjointness hypotheses. [The marked invariant](Bridge/PrimeMarkedInvariant.lean) checks the sign and carry in the local calculation.
+* With `--sha`, [frequently_realized](Bridge/PowerReplacement.lean) realizes every prescribed vector of final labels for a locally constant character. It preserves the active set and all inertia away from a new silent prime, for every odd p with irreducible residual action. This is an existence result. It does not count the realizations in conductor intervals.
+* [The local balance](Bridge/PowerWide.lean) and [one-class test](Bridge/PowerWideHistory.lean) give a [tail bound](Bridge/PowerWideLaw.lean) for mixtures of width-two exposure histories. Each block needs the one-class probability bound and an initial rank budget of `2^start ≤ 3^m`. With total weight at most one, the mass above or at n is at most the original discarded mass plus `(13/2)/2^n`.
 
 ## Remaining inputs
 
