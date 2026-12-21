@@ -606,3 +606,35 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.Procyclic.localization_classNumber
 #print axioms ECPoints.Global.Procyclic.injective_bot
 #print axioms ECPoints.Global.Procyclic.localization_bot
+
+#check ECPoints.Global.Procyclic.relative_kernel
+#check ECPoints.Global.Procyclic.inflation_cycle
+#check ECPoints.Global.DegreeTest.exists_test
+#check ECPoints.Global.LocalCyclic.symbol_ker
+#check ECPoints.Global.Cyclic.prescribed_diagonal
+#check ECPoints.Global.Cyclic.invariant_symbol
+#check ECPoints.Global.Cyclic.absolute_exact
+#check ECPoints.Global.Cyclic.scalar_reciprocity
+#check ECPoints.Global.Cyclic.descent_iff
+#check ECPoints.Global.Detection.detected
+#check ECPoints.Global.Chase.image
+#check ECPoints.Global.SylowPower.enlarged
+#check ECPoints.Global.Support.cohomology
+#check ECPoints.PadicChart.Twist.Higher.weilFrame_exists
+#check ECPoints.PadicChart.Twist.Higher.WeilFrame.self_dual
+
+#print axioms ECPoints.Global.Procyclic.relative_kernel
+#print axioms ECPoints.Global.Procyclic.inflation_cycle
+#print axioms ECPoints.Global.DegreeTest.exists_test
+#print axioms ECPoints.Global.LocalCyclic.symbol_ker
+#print axioms ECPoints.Global.Cyclic.prescribed_diagonal
+#print axioms ECPoints.Global.Cyclic.invariant_symbol
+#print axioms ECPoints.Global.Cyclic.absolute_exact
+#print axioms ECPoints.Global.Cyclic.scalar_reciprocity
+#print axioms ECPoints.Global.Cyclic.descent_iff
+#print axioms ECPoints.Global.Detection.detected
+#print axioms ECPoints.Global.Chase.image
+#print axioms ECPoints.Global.SylowPower.enlarged
+#print axioms ECPoints.Global.Support.cohomology
+#print axioms ECPoints.PadicChart.Twist.Higher.weilFrame_exists
+#print axioms ECPoints.PadicChart.Twist.Higher.WeilFrame.self_dual

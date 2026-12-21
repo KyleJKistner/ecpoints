@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 463 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 476 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 675 project modules with 18,922 distinct safe declarations and 12,329 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 732 project modules with 20,546 distinct safe declarations and 13,057 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 684 project modules with 18,988 distinct safe declarations and 12,385 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 741 project modules with 20,612 distinct safe declarations and 13,113 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -267,14 +267,30 @@ The self-duality theorem is classical. See [Mazur and Rubin, Proposition A.7](ht
 2. [ProcyclicPowers](Bridge/ProcyclicPowers.lean) constructs an unramified primitive with prescribed Frobenius value. Subtract this from the global primitive at each omitted place. This difference is the local cocycle to which [Hilbert 90](Bridge/ArithmeticKummer.lean) applies.
 3. [KummerMatch](Bridge/KummerMatch.lean) and [IdeleMatch](Bridge/IdeleMatch.lean) realize all the inertia values up to multiplication by the clearing exponent. [KummerCorrection](Bridge/KummerCorrection.lean) divides by that exponent. [ProcyclicDescent](Bridge/ProcyclicDescent.lean) descends the corrected primitive to the required quotient.
 
-[LocalDimension](Bridge/LocalDimension.lean) proves the archive’s cohomological dimension bound locally. [GlobalDimension](Bridge/GlobalDimension.lean) reduces its global counterpart to explicit [scalar counts](Bridge/ScalarCounts.lean) on open subgroups. [SylowPower.cohomology](Bridge/SylowPower.lean) gives a conditional route to `ArithDual.Cohomology`. It includes the Euler and summand arguments. The count, sum, exactness and compact injectivity hypotheses still need proofs.
+[LocalDimension](Bridge/LocalDimension.lean) proves the archive’s cohomological dimension bound locally. [GlobalDimension](Bridge/GlobalDimension.lean) reduces its global counterpart to explicit [scalar counts](Bridge/ScalarCounts.lean) on open subgroups. [SylowPower.cohomology](Bridge/SylowPower.lean) gives a conditional route to `ArithDual.Cohomology`. It includes the Euler and summand arguments. The following results supply the scalar sum and advance the remaining inputs.
+
+## Scalar reciprocity and exactness
+
+Import [CyclicHyperplane](Bridge/CyclicHyperplane.lean) and open `ECPoints.Global.Cyclic`. Work over any number field K in the OpenAI model, at an odd prime p, with any finite set S of finite places.
+
+| Theorem | What Lean checks |
+|---|---|
+| [DegreeTest.exists_test](Bridge/CyclicTest.lean) | One cyclic character agrees with unramified degree modulo p at every embedding over S. It may ramify elsewhere. |
+| [invariant_symbol](Bridge/CyclicInvariant.lean) | The local H² coordinate takes the Kummer cup with unramified degree to ord modulo p. The coordinate is unique and uses arithmetic Frobenius with value +1. |
+| [absolute_exact](Bridge/CyclicHyperplane.lean) | Exactly one absolute Tate H² class supported in S realizes a given tuple if and only if the sum is zero. |
+| [scalar_reciprocity](Bridge/CyclicHyperplane.lean) | If S contains all primes above p, the archive’s restriction maps on the quotient unramified outside S admit injective coordinates whose sum vanishes. |
+| [descent_iff](Bridge/CyclicHyperplane.lean) | Surjectivity onto the hyperplane for this quotient is equivalent to lifting all supported absolute classes along inflation. This step remains open here. |
+
+[LocalCyclicQuotient](Bridge/LocalCyclicQuotient.lean) identifies the local norm kernel. [ProcyclicSupported](Bridge/ProcyclicSupported.lean) produces a single Kummer cup representative for a supported absolute class. [CyclicReciprocity](Bridge/CyclicReciprocity.lean) uses OpenAI’s matched characters and norm index bounds, and [CyclicProduct](Bridge/CyclicProduct.lean) proves both the diagonal sum and the converse prescription of valuations.
+
+[Detection.detected](Bridge/UnitDetection.lean) constructs a finite enlargement detecting a space of the required rank over fields containing the p-th roots of unity. [Support.cohomology](Bridge/SupportFinal.lean) passes compact injectivity through enlarged support conditionally on the indicated ordinary tests, counts, scalar exactness and local and representation data.
 
 ## Local twist conditions beyond the residual line
 
 At good q ≠ p for odd p, [TupleCharacter](Bridge/TupleCharacter.lean) identifies the unramified condition and the complementary ramified condition. The latter is the image of the character times a fixed vector. [TupleNorm](Bridge/TupleNorm.lean) identifies the ramified norm image with p times the local point group and computes its index.
 
-[TupleKummerImage](Bridge/TupleKummerImage.lean) proves the size and self-annihilation criterion in the archive’s continuous H¹ at each level m ≥ 1 of the order-p twist, at every finite q. The test uses a continuous root-of-unity-valued primitive. [TupleAnnihilator](Bridge/TupleAnnihilator.lean) uses successive changes of level. Identifying this test with the paper’s precise coefficient-ring-valued form is a further step.
+[TupleKummerImage](Bridge/TupleKummerImage.lean) proves the size and self-annihilation criterion in the archive’s continuous H¹ at each level m ≥ 1 of the order-p twist, at every finite q. The test uses a continuous root-of-unity-valued primitive. [TupleAnnihilator](Bridge/TupleAnnihilator.lean) uses successive changes of level. [TupleWeilFrame](Bridge/TupleWeilFrame.lean) constructs a finite-level frame over the archive’s cyclotomic coefficient ring for each positive m. [WeilFrame.self_dual](Bridge/TupleFrameKummer.lean) proves self-duality with the ring-valued form for every odd p and every finite q. A simultaneous choice across levels and the global comparisons still require work.
 
 ## Remaining inputs
 
-The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires global reciprocity with compatible coordinates, the remaining global duality inputs, the arithmetic comparisons at the required levels and the conductor estimates. The joint Haar approximation and density-one rank conclusion remain open in this package.
+The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires scalar exactness on the restricted group, the other global duality inputs, the arithmetic comparisons at the required levels and the conductor estimates. The joint Haar approximation and density-one rank conclusion remain open in this package.

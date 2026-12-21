@@ -8,8 +8,9 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "upstream/OAI/NumberTheory/Transcendence"
 NAMES = {"TwoKummer.lean", "TwoCup.lean", "TwoUpper.lean", "TwoDual.lean"}
 
-# Earlier generated output on lean4341/bridge, commit 612d5b0.
+# Earlier generated output on lean4341/bridge at 612d5b0 and 891ab26.
 PREVIOUS = {
+    "TwoCup.lean": "4c3d4818c31d28ef807a16893d321ba1077894cea760c223393dbad4b0374f4e",
     "TwoUpper.lean": "1ea82861681095663eff581d3b59cd220ced7763e4b1ba5a8f776417d5cd7240",
 }
 

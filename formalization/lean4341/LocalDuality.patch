@@ -405,7 +405,7 @@
 +end ECPoints.Local
 --- a/TwoCup.lean
 +++ b/TwoCup.lean
-@@ -1,77 +1,24 @@
+@@ -1,78 +1,25 @@
  module
 
 -public import OAI.NumberTheory.Transcendence.Arith.LocalCoh.Kummer
@@ -494,7 +494,9 @@
 -variable (b : Base p G)
 
  private lemma small_exp :
-@@ -82,8 +29,8 @@
+     ∃ f : b.K → b.Kˣ, ∃ r : ℝ, 0 < r ∧
+@@ -81,17 +28,17 @@
+       (∀ t > 0, f '' Metric.ball 0 t ∈ 𝓝 1) ∧
        (∀ x, ‖x‖ < r → ‖(f x).val‖ = 1) ∧
        (∀ g : b.K →+* b.K, Isometry g → ∀ x, ‖x‖ < r → g (f x) = f (g x)) := by
 -  obtain ⟨F,_,h,_⟩ := CFT.globalize (ι p) (H := b.σ.range) b.op.isOpen_range
@@ -506,30 +508,39 @@
 +  let l := (equivOfEq e).trans (completionEquiv F (ι ℓ)).symm
    have li : Isometry l := isometry_algHom l.toAlgHom
    have si : Isometry l.symm := by
-@@ -92,5 +39,5 @@
+     intro x y; rw [← li.edist_eq,l.apply_symm_apply,l.apply_symm_apply]
+   have n := li.norm_map_of_map_zero (map_zero l)
    have ns := si.norm_map_of_map_zero (map_zero l.symm)
    let u := Units.mapEquiv l.toMulEquiv
 -  let v := pPlace F (ι p)
 +  let v := pPlace F (ι ℓ)
    obtain ⟨f,r,hr,a,i,o,g⟩ := v.val.exists_small_equivariant_exp
    refine ⟨fun x => u.symm (f (l x)), r,hr, fun x y hx hy => ?_, ?_, ?_, ?_, ?_⟩
-@@ -134,6 +81,6 @@
+   · beta_reduce; erw [map_add,a _ _ ((n x).trans_lt hx) ((n y).trans_lt hy),map_mul]
+@@ -133,11 +80,11 @@
+   rfl
 
  /-- We represent norms by products of equivariant families. -/
 -private def IsNorm (v : (Qpbar p)ˣ) : Prop :=
 -  ∃ t : k → (Qpbar p)ˣ,
-+private def IsNorm (v : (Qpbar ℓ)ˣ) : Prop :=
++def IsNorm (v : (Qpbar ℓ)ˣ) : Prop :=
 +  ∃ t : k → (Qpbar ℓ)ˣ,
      (∀ g i, b.act g (t i) = t (i + y.val g)) ∧ (∏ i, t i) = v
 
-@@ -163,5 +110,5 @@
+-private lemma prod_iff
++lemma prod_iff
+     (s : k → G) (hs : ∀ i, y.val (s i) = i) (v) :
+     b.IsNorm y v ↔ ∃ x, (∀ g, y.val g = 0 → b.act g x = x) ∧
+       (∏ i, b.act (s i) x) = v := by
+@@ -162,16 +109,16 @@
+   let : NormedAlgebra b.K L.K :=
      { (inclusion hkl).toAlgebra with
        norm_smul_le := fun x y => le_of_eq (show ‖x.val * y.val‖ = _ from norm_mul ..) }
 -  have : IsScalarTower ℚ_[p] b.K L.K := .of_algebraMap_eq fun _ => rfl
 +  have : IsScalarTower ℚ_[ℓ] b.K L.K := .of_algebraMap_eq fun _ => rfl
    have hp : S.index = p := by
      unfold S
-@@ -169,8 +116,8 @@
+     rw [Subgroup.index_ker, MonoidHom.range_eq_top.mpr (surj_asHom y hy)]
      simp
    have r : finrank b.K L.K = p := by
 -    apply Nat.eq_of_mul_eq_mul_left (Module.finrank_pos (R := ℚ_[p]) (M := b.K))
@@ -541,7 +552,9 @@
 +    rw [Base.deg_sub,hp,mul_comm]
    have : FiniteDimensional b.K L.K :=
      .of_finrank_pos (by rw [r]; exact NeZero.pos _)
-@@ -211,6 +158,6 @@
+   have stay (g) (x : L.K) : b.σ g x ∈ L.K := by
+@@ -210,8 +157,8 @@
+       (by simpa using Nat.card_le_card_of_injective _ hi)
    have : IsGalois b.K L.K := IsGalois.of_card_aut_eq_finrank _ _ (cn.trans r.symm)
    have : IsCyclic Gal(L.K/b.K) := isCyclic_of_prime_card cn
 -  have := FiniteDimensional.proper ℚ_[p] b.K
@@ -550,7 +563,9 @@
 +  have := FiniteDimensional.proper ℚ_[ℓ] L.K
    let norm := Units.map (Algebra.norm b.K (S := L.K))
    refine ⟨norm.range, ?_, ?_⟩
-@@ -241,7 +188,7 @@
+   · obtain ⟨exp,t,ht,a,i,o,n,g⟩ := L.small_exp
+@@ -240,9 +187,9 @@
+     (hn : cup b.T z y = 0) :
      b.IsNorm y (α ^ p) := by
    obtain ⟨v,hv,av⟩ := (cup_zero ..).mp hn
 -  let u g := root p p (v g)
@@ -560,7 +575,9 @@
 +      b.act g (u j) * u g / u (g*j) = root ℓ p (y.val j • z.val g) := by
      dsimp only [u]
      rw [← av,b.act_root,← AddChar.map_add_eq_mul,sub_add_eq_add_sub,
-@@ -252,9 +199,9 @@
+       AddChar.map_sub_eq_div]
+@@ -251,11 +198,11 @@
+   let S := (asHom y).ker
    obtain ⟨d,hd⟩ := (b.sub S (op_ker y)).h90
      (x := fun g => u g)
 -    ((hv.comp (root p p)).comp_continuous continuous_subtype_val)
@@ -572,7 +589,9 @@
 +      b.act g (f j) * f g / f (g*j) = root ℓ p (y.val j • z.val g) := by
      rw [← a]
      dsimp [f]
-@@ -294,8 +241,8 @@
+     rw [map_mul,map_div,map_mul,MulAut.mul_apply]
+@@ -293,10 +240,10 @@
+         rel _ _ (by rw [asHom_add,hs,hs,hs]; rfl))
      rw [eq,mul_div_cancel_right]
 
 -private lemma roots_norm {t : k → (Qpbar p)ˣ} {α}
@@ -584,7 +603,18 @@
 +  choose u hu using fun i => (show ∃ x, x ^ p = t i from FieldBase.surj_pow (t i))
    let a := α / ∏ i, u i
    have ha : a ^ p = 1 := by simp only [a, div_pow,← Finset.prod_pow, hu,h,div_self']
-@@ -313,17 +260,17 @@
+   refine ⟨fun i => (if i = 0 then a else 1) * u i, fun i => ?_,?_⟩
+@@ -304,7 +251,7 @@
+   · simp only [Finset.prod_mul_distrib]
+     simp [a]
+
+-private lemma null_iff [IsTopologicalGroup G] (hy : y ≠ 0)
++lemma null_iff [IsTopologicalGroup G] (hy : y ≠ 0)
+     {z α} (h : b.Wit z α) :
+     cup b.T z y = 0 ↔ b.IsNorm y (α ^ p) := by
+   refine ⟨null_imp b y hy h,?_⟩
+@@ -312,19 +259,19 @@
+   obtain ⟨u,hu,eu⟩ := roots_norm eq
    have q (g i) : (b.act g (u i) / u (i + y.val g)) ^ p = 1 := by
      rw [div_pow, ← map_pow,hu,hu,ht,div_self']
 -  choose x hx using fun g i => exists_root p _ (q g i)
@@ -608,14 +638,18 @@
 +        ∏ i ∈ s, root ℓ p (x g i) := by
        induction s using Finset.induction_on with
        | empty => simp
-@@ -354,5 +301,5 @@
+       | @insert i s hi ih => rw [Finset.sum_insert hi, AddChar.map_add_eq_mul, ih, Finset.prod_insert hi]
+@@ -353,7 +300,7 @@
+   let f := MonoidHom.mk' a (fun x y => b.inj_inc (by rw [map_mul,ha,ha,ha]; exact mul_pow ..))
    have hf : Surjective f := by
      intro z
 -    obtain ⟨x,hx⟩ := surj_pow (b.inc z)
 +    obtain ⟨x,hx⟩ := FieldBase.surj_pow (p := p) (b.inc z)
      exact ⟨⟨x,z,hx.symm⟩, b.inj_inc ((ha _).trans hx)⟩
    let l := (cup b.T).flip y
-@@ -377,23 +324,11 @@
+   let i := AddMonoidHom.toMultiplicative l.rangeRestrict.toAddMonoidHom
+@@ -376,25 +323,13 @@
+   rw [e,LinearMap.range_zero,Nat.card_unique] at t
    exact (Fact.out : p.Prime).ne_one t.symm
 
 -end Base
@@ -643,7 +677,9 @@
 +  have card := @FieldBase.card_cup _ _ _ _ _ _ _ b _
    have : Nontrivial (Z (trivR k G)) := by
      rw [← h]
-@@ -427,3 +362,3 @@
+     exact Module.nontrivial_of_finrank_pos (R := k) (by rw [b.dim_Z]; omega)
+@@ -426,4 +361,4 @@
+     rwa [map_add,kill x hL,add_zero] at a
    · exact kill w e
 
 -end OAI.NumberTheory.Transcendence.Arith.LocalCoh

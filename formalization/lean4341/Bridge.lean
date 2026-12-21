@@ -44,3 +44,7 @@ import Bridge.SylowPower
 import Bridge.TupleNorm
 import Bridge.TupleKummerImage
 import Bridge.ProcyclicGlobal
+import Bridge.SupportFinal
+import Bridge.TupleFrameKummer
+import Bridge.CyclicHyperplane
+import Bridge.UnitDetection
