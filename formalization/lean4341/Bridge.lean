@@ -90,3 +90,11 @@ import Bridge.PrimeFixedRestrict
 import Bridge.ProcyclicPowerAmbiguityRank
 import Bridge.ProcyclicPowerRealizeRaw
 import Bridge.ProcyclicPowerSelf
+import Bridge.NorthRead
+import Bridge.PowerFrequencies
+import Bridge.PowerLocalPerp
+import Bridge.PowerLocalTrace
+import Bridge.PrimeFixedDuality
+import Bridge.PrimeMarkedCoordinates
+import Bridge.ProcyclicInertiaGeneration
+import Bridge.ProcyclicSamplingKernel
