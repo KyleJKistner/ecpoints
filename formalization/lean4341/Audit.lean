@@ -530,3 +530,43 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.kummer_special_order
 #print axioms ECPoints.Curve.kummer_special_positive
 #print axioms ECPoints.Curve.kummer_special_zero
+
+#check ECPoints.Curve.archiveH1
+#check ECPoints.Curve.archiveSelmer
+#check ECPoints.Curve.residual_card
+#check ECPoints.Curve.relaxed_finite
+#check ECPoints.Curve.residualSel_finite
+#check ECPoints.Count.sel_power
+#check ECPoints.Curve.sel_level_dvd
+#check ECPoints.Curve.selInf_torsion_finite
+#check ECPoints.Curve.archiveTorsion
+#check ECPoints.PadicChart.Twist.local_index
+#check ECPoints.PadicChart.Twist.localChart
+#check ECPoints.PadicChart.Twist.phi_index
+#check ECPoints.PadicChart.Twist.pointsEquiv
+#check ECPoints.PadicChart.Twist.half
+
+#print axioms ECPoints.Curve.archiveH1
+#print axioms ECPoints.Curve.archiveSelmer
+#print axioms ECPoints.Curve.residual_card
+#print axioms ECPoints.Curve.relaxed_finite
+#print axioms ECPoints.Curve.residualSel_finite
+#print axioms ECPoints.Count.sel_power
+#print axioms ECPoints.Curve.sel_level_dvd
+#print axioms ECPoints.Curve.selInf_torsion_finite
+#print axioms ECPoints.Curve.archiveTorsion
+#print axioms ECPoints.PadicChart.Twist.local_index
+#print axioms ECPoints.PadicChart.Twist.localChart
+#print axioms ECPoints.PadicChart.Twist.phi_index
+#print axioms ECPoints.PadicChart.Twist.pointsEquiv
+#print axioms ECPoints.PadicChart.Twist.half
+
+#check ECPoints.PadicChart.Twist.primitive
+#check ECPoints.PadicChart.Twist.faithful
+#check ECPoints.PadicChart.Twist.good
+#check ECPoints.PadicChart.Twist.self_dual
+
+#print axioms ECPoints.PadicChart.Twist.primitive
+#print axioms ECPoints.PadicChart.Twist.faithful
+#print axioms ECPoints.PadicChart.Twist.good
+#print axioms ECPoints.PadicChart.Twist.self_dual

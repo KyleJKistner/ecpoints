@@ -1,5 +1,6 @@
 import Bridge.Ramification
 import Bridge.MarkedFamily
+import Bridge.ResidualRank
 
 /-!
 # Single-field rank and point tests from marked ramification

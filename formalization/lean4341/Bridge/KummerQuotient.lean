@@ -101,15 +101,13 @@ end ReductionData
 
 variable {q} {W : WeierstrassCurve ℤ_[q]}
 
-theorem other_not_dvd (hne : q ≠ p) : ¬ q.val ∣ p.val := by
-  simpa using residue_characteristic p hne 1
-
 variable (h : Hosts E W) [(shoal W).IsElliptic] (hne : q ≠ p)
 
 /-- The geometric Kummer image computed by the quotient on the special fibre. -/
 def kummerReductionEquiv (h : Hosts E W) (hne : q ≠ p) :
     kummerSpace E p q ≃+ modPoints (Pt (shoal W)) p.val :=
-  (pointsEquiv E p q).symm.trans ((reductionData E h).modEquiv (other_not_dvd p hne))
+  (pointsEquiv E p q).symm.trans ((reductionData E h).modEquiv (n := p.val)
+    (by simpa using residue_characteristic p hne 1))
 
 theorem kummerReduction_mk (x : localPoints E q) :
     kummerReductionEquiv E p h hne (pointsEquiv E p q (QuotientAddGroup.mk x)) =
@@ -122,7 +120,7 @@ include h hne in
 theorem kummer_special_order :
     p.val ^ finrank k (kummerSpace E p q) = Nat.card (Pull p.val (0 : Pt (shoal W))) := by
   rw [← quotient_order]
-  exact (Nat.card_congr ((reductionData E h).modEquiv (other_not_dvd p hne)).toEquiv).trans
+  exact (Nat.card_congr ((pointsEquiv E p q).trans (kummerReductionEquiv E p h hne)).toEquiv).trans
     (Points.card_cokernel (nsmulAddMonoidHom (α := Pt (shoal W)) p.val))
 
 include h hne in

@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 16,810 distinct safe declarations and 11,130 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 17,332 distinct safe declarations and 11,488 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 609 project modules with 16,870 distinct safe declarations and 11,181 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 629 project modules with 17,398 distinct safe declarations and 11,544 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -237,6 +237,28 @@ The [good-reduction argument](Bridge/KummerReduction.lean) uses finite torsion a
 
 At a good model, [KummerQuotient](Bridge/KummerQuotient.lean) identifies reduction modulo any n prime to q with the corresponding quotient on the special fibre. In particular W is nonzero exactly when p divides the order of that finite point group, for p ≠ q.
 
+## Global Selmer comparison over ℚ
+
+Let E be any rational elliptic curve, p a prime, and S the archive’s residual space of classes satisfying the elliptic Kummer condition at every finite q. Its [definition](Bridge/ResidualSelmer.lean) uses the actual residual representation of E.
+
+* [ArchiveH1](Bridge/ArchiveH1.lean) compares continuous cycles and boundaries. [LocalLift](Bridge/LocalLift.lean) compares the two tests for local principality, including the choice of algebraic closure. At odd p the [real obstruction](Bridge/Archimedean.lean) vanishes. [RationalPlaces](Bridge/RationalPlaces.lean) matches the remaining completions.
+* For odd p, [`Curve.archiveSelmer`](Bridge/ResidualSelmer.lean) gives S ≃+ Selₚ(E/ℚ) as defined by OpenAI. [`Curve.archiveTorsion`](Bridge/LevelComparison.lean) identifies S with Selₚ∞(E/ℚ)[p] under irreducibility. The [kernel of the map at each level](Bridge/FiniteLevel.lean) explains why the torsion condition matters.
+* [SelmerHermite](Bridge/SelmerHermite.lean) proves finiteness of S, even at 2, by bounding the fields of all cocycles unramified outside any one finite set. For odd p and every n, [`Curve.sel_level_dvd`](Bridge/LevelDivisibility.lean) gives #Selₚⁿ(E/ℚ) ∣ p^(n dim S). These arguments require neither finite generation nor finiteness of Sha.
+* With `--sha`, [ResidualRank](Bridge/ResidualRank.lean) uses OpenAI’s Mordell–Weil theorem. For odd p, rank E(ℚ) ≤ dim S. The exact factor p^(dim S − rank) is #E(ℚ)[p] · #Sha(E/ℚ)[p]. At an irreducible p, equality holds precisely when Sha(E/ℚ)[p] is trivial. Use `import Bridge.InertiaTest`.
+
+## Cyclic twists at all finite places
+
+For a locally constant character with values in ℤ/p, let Y be the rational points of the twisted zero-sum tuples. Write π for rotation minus identity. These results include q = p, bad reduction and trivial characters.
+
+| Entry point | What Lean proves |
+|---|---|
+| [`PadicChart.Twist.localChart`](Bridge/LocalTupleChart.lean) | The archive’s local chart from a global character, including the [point lattice over finite extensions](Bridge/LocalExtensionPoints.lean). |
+| [`Twist.phi_index`](Bridge/LocalTupleKummer.lean) | #Y/πⁿY = p^(n [q=p]) · #Y[πⁿ], with both sides finite, for every n. |
+| [`Twist.pointsEquiv`, `Twist.dimension`](Bridge/LocalTupleKummer.lean) | Y/πY maps isomorphically to the twisted Kummer subspace. Its dimension is dim E(ℚq)[p] + [q=p]. |
+| [`Twist.half`, `Twist.self_dual`](Bridge/TupleTheta.lean) | At odd p this subspace equals its orthogonal complement in H¹(ℚq,E[p]) for every residual frame. [Half the ambient dimension](Bridge/LocalTupleKummer.lean) and vanishing of the restricted pairing are checked separately. |
+
+The self-duality theorem is classical. See [Mazur and Rubin, Proposition A.7](https://arxiv.org/pdf/math/0512085#page=21). Here [TupleMoment](Bridge/TupleMoment.lean) realizes the two input cocycles as first moments of tuples whose sums vanish. [TuplePairing](Bridge/TuplePairing.lean) weights each pair of indices by (i−j)², invariant under the simultaneous translation by χ. The two square terms vanish. This leaves −2 times the desired cup, with a continuous primitive supplied by the weighted product of theta comparisons. Dividing by −2 uses oddness.
+
 ## Remaining inputs
 
-Normalize local coordinates compatibly with global reciprocity. The conditions for ramified twists, the global Euler formula, the global compact pairing and the analytic conductor estimates still require arithmetic arguments. The joint Haar estimate and density-one rank bound remain open in this package.
+Normalize local coordinates compatibly with global reciprocity. The identification of ramified twist conditions with the prescribed local subspaces at good primes, the global Euler formula, the global compact pairing and the analytic conductor estimates still require arithmetic arguments. The joint Haar estimate and density-one rank bound remain open in this package.

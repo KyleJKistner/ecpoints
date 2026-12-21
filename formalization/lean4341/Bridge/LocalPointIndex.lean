@@ -1,4 +1,5 @@
 import Bridge.PadicChartIndex
+import OAI.NumberTheory.RankCircuits.XL.North.Prime
 import Bridge.WeierstrassCompact
 
 /-!
@@ -29,7 +30,7 @@ def chart {F : Type*} [NontriviallyNormedField F] [ProperSpace F] [CharZero F]
   strict := Origin.strict_subtraction E
   finite := Origin.finiteIndex
 
-local instance (q : Nat.Primes) : Fact q.val.Prime := ⟨q.property⟩
+open scoped OAI.NumberTheory.RankCircuits.XL
 
 theorem point_index_of_norm (q : Nat.Primes) (E : WeierstrassCurve ℚ_[q]) [E.IsElliptic]
     (n k : ℕ) (hn : n ≠ 0) (hk : ‖(n : ℚ_[q])‖ = ‖(q.val : ℚ_[q]) ^ k‖) :

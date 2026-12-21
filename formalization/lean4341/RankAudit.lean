@@ -69,3 +69,13 @@ import Bridge.InertiaTest
 #print axioms ECPoints.Curve.exact_obstructions
 #print axioms ECPoints.Curve.throughout
 #print axioms ECPoints.Curve.saturation_error
+
+#check ECPoints.Curve.rank_defect
+#check ECPoints.Curve.rank_le_residual
+#check ECPoints.Curve.rank_defect_irred
+#check ECPoints.Curve.sharp_iff
+
+#print axioms ECPoints.Curve.rank_defect
+#print axioms ECPoints.Curve.rank_le_residual
+#print axioms ECPoints.Curve.rank_defect_irred
+#print axioms ECPoints.Curve.sharp_iff

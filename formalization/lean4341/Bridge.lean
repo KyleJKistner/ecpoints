@@ -33,3 +33,6 @@ import Bridge.KummerCondition
 import Bridge.KummerIsotropic
 import Bridge.KummerPoints
 import Bridge.KummerQuotient
+import Bridge.LevelComparison
+import Bridge.LocalTupleKummer
+import Bridge.TupleTheta
