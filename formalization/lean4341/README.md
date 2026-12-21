@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 15,536 distinct safe declarations and 10,276 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 15,971 distinct safe declarations and 10,563 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 559 project modules with 15,596 distinct safe declarations and 10,327 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 576 project modules with 16,031 distinct safe declarations and 10,614 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -185,6 +185,20 @@ For p = 3 the intersection is [K(∛Δ)](Bridge/CommonCubic.lean) of degree thre
 
 [Example37](Bridge/SilentExample.lean) verifies the curve y² + y = x³ − x directly, including full image, Δ = 37 and distance 2/15 for one draw with 37 in B. The analytic estimate needed to sample actual primes is separate.
 
+## Euler formula at every finite prime
+
+In [EulerAll](Bridge/EulerAll.lean), `Curve.euler_at` and `Curve.euler_fixed` give, for every rational elliptic curve, odd prime p and finite prime q,
+
+$$\dim H^1(\mathbf Q_q,E[p])=2\bigl(\dim H^2(\mathbf Q_q,E[p])+[q=p]\bigr)
+=2\bigl(\dim E[p]^{G_{\mathbf Q_q}}+[q=p]\bigr).$$
+
+These spaces use the continuous cochains of the archive. For the new case q = p, the following are the reusable steps.
+
+1. [EulerHere](Bridge/EulerHere.lean) proves `Classes.coprime` in every finite dimension for residual image of order prime to p. [Transfer](Bridge/Transfer.lean) and [LocalRead](Bridge/LocalRead.lean) identify H¹ by restriction to the joint kernel of the action and the Tate line.
+2. [KummerClasses](Bridge/KummerClasses.lean) turns OpenAI’s Kummer witnesses into an equivariant quotient of the local multiplicative group. [LocalLattice](Bridge/LocalLattice.lean) embeds an integer summand and a regular p-adic lattice with finite index, using a scaled normal basis and the p-adic exponential.
+3. [EquivariantIndex](Bridge/EquivariantIndex.lean) proves the finite-index correction, including p-torsion. [UnitDefect](Bridge/UnitDefect.lean) counts the three terms. [HomTrace](Bridge/HomTrace.lean) reverses the equivariant maps over the prime field.
+4. For an irreducible plane, an image of order divisible by p would contain SL₂. A [double commutator](Bridge/LocalQuaternion.lean) would act as −I. [LocalGrade](Bridge/LocalGrade.lean) excludes this using inertia and the norm filtration, including at 3. [LocalPrime](Bridge/LocalPrime.lean) finishes this case. [Additivity](Bridge/EulerPlane.lean) handles a reducible plane.
+
 ## Remaining inputs
 
-Normalize local coordinates compatibly with global reciprocity. The positive local conditions, the Euler formulas at p and globally, the global compact pairing and the analytic conductor estimates still require arithmetic arguments. The joint Haar estimate and density-one rank bound remain open in this package.
+Normalize local coordinates compatibly with global reciprocity. The positive local conditions, the global Euler formula, the global compact pairing and the analytic conductor estimates still require arithmetic arguments. The joint Haar estimate and density-one rank bound remain open in this package.

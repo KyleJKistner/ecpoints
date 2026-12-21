@@ -386,3 +386,59 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.Record.Kummer.Resolvent.common_nontrivial_iff
 #print axioms ECPoints.Curve.Record.Kummer.Resolvent.flat_if_omitted
 #print axioms ECPoints.Curve.Record.Kummer.Resolvent.Example37.flat_without_37
+
+#check ECPoints.Local.Multiplicity.symmetry
+#check ECPoints.Local.Euler.extend
+#check ECPoints.Local.Euler.readings_ker
+#check ECPoints.Local.Euler.readings_onto
+#check ECPoints.Local.Euler.twists
+#check ECPoints.Local.Classes.onto
+#check ECPoints.Local.Classes.kernel
+#check ECPoints.Local.Classes.equivariant
+#check ECPoints.Local.Lattice.exists_lattice
+#check ECPoints.Lattice.card_EH_of_finiteIndex_mul
+#check ECPoints.Lattice.card_EH_of_finiteIndex
+#check ECPoints.Lattice.Regular.card_EH
+#check ECPoints.Local.Classes.unit_count
+#check ECPoints.Local.Classes.torsion_count
+#check ECPoints.Local.Euler.fixedDual
+#check ECPoints.Local.Euler.evalEquiv
+#check ECPoints.Local.Classes.dimension
+#check ECPoints.Local.Euler.prime_word
+#check ECPoints.Local.Euler.second_square
+#check ECPoints.Local.Euler.rank_two_prime_to_p
+#check ECPoints.Local.Classes.open_formula
+#check ECPoints.Local.Classes.coprime
+#check ECPoints.Local.Classes.plane
+#check ECPoints.Curve.defect_at_p
+#check ECPoints.Curve.euler_at_p
+#check ECPoints.Curve.euler_at
+#check ECPoints.Curve.euler_fixed
+
+#print axioms ECPoints.Local.Multiplicity.symmetry
+#print axioms ECPoints.Local.Euler.extend
+#print axioms ECPoints.Local.Euler.readings_ker
+#print axioms ECPoints.Local.Euler.readings_onto
+#print axioms ECPoints.Local.Euler.twists
+#print axioms ECPoints.Local.Classes.onto
+#print axioms ECPoints.Local.Classes.kernel
+#print axioms ECPoints.Local.Classes.equivariant
+#print axioms ECPoints.Local.Lattice.exists_lattice
+#print axioms ECPoints.Lattice.card_EH_of_finiteIndex_mul
+#print axioms ECPoints.Lattice.card_EH_of_finiteIndex
+#print axioms ECPoints.Lattice.Regular.card_EH
+#print axioms ECPoints.Local.Classes.unit_count
+#print axioms ECPoints.Local.Classes.torsion_count
+#print axioms ECPoints.Local.Euler.fixedDual
+#print axioms ECPoints.Local.Euler.evalEquiv
+#print axioms ECPoints.Local.Classes.dimension
+#print axioms ECPoints.Local.Euler.prime_word
+#print axioms ECPoints.Local.Euler.second_square
+#print axioms ECPoints.Local.Euler.rank_two_prime_to_p
+#print axioms ECPoints.Local.Classes.open_formula
+#print axioms ECPoints.Local.Classes.coprime
+#print axioms ECPoints.Local.Classes.plane
+#print axioms ECPoints.Curve.defect_at_p
+#print axioms ECPoints.Curve.euler_at_p
+#print axioms ECPoints.Curve.euler_at
+#print axioms ECPoints.Curve.euler_fixed
