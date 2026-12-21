@@ -257,7 +257,7 @@ theorem det_ker_le_range_of_order (simple : Coprime.SimplePlane (linearAction ρ
   rw [det_columns] at hd
   exact shear_generation ρ.range upper lower (acts_of_columns rfl rfl) hd
 
-private theorem finite_range : Finite ρ.range :=
+theorem finite_range : Finite ρ.range :=
   Finite.of_injective (fun x : ρ.range => (x.val : V → V))
     (fun _ _ h => Subtype.ext (LinearEquiv.ext (congrFun h)))
 

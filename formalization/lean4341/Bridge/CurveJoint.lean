@@ -179,7 +179,7 @@ theorem residual_h1_joint (hp : 3 ≤ p.val) (hi : (residual E p).IsIrreducible)
 section Continuous
 open Selmer.FibreSubgroup
 
-private theorem cycle_mul {G V : Type*} [Group G] [AddCommGroup V] [Module (ZMod p) V]
+theorem cycle_mul {G V : Type*} [Group G] [AddCommGroup V] [Module (ZMod p) V]
     (L : G →* Module.End (ZMod p) V) (N : G → Filter G)
     (x : cycles L N) (g h : G) : x.val (g*h) = x.val g + L g (x.val h) := by
   have he := congrFun (congrFun (show Bar.d1 L x.val = 0 from x.property.2) g) h

@@ -220,3 +220,37 @@ open ECPoints.Bridge
 #print axioms ECPoints.Mixing.convergence
 #print axioms ECPoints.Path.paired_cell
 #print axioms ECPoints.Path.residual_law
+
+#check ECPoints.Probe.detect
+#check ECPoints.Probe.Frame.sufficient
+#check ECPoints.Probe.Frame.witnesses
+#check ECPoints.Probe.Frame.cup_injective
+#check ECPoints.Probe.Frame.cross
+#check ECPoints.Curve.probe_fixes
+#check ECPoints.Curve.probe_fixing
+#check ECPoints.Curve.probe_finite
+#check ECPoints.Curve.two_local_fields
+#check ECPoints.Curve.Record.galois
+#check ECPoints.Curve.Record.counting_tests
+#check ECPoints.Curve.Record.identity_conj
+#check ECPoints.Curve.Record.torsionField_fix
+#check ECPoints.Curve.Record.cyclotomic_intersection
+#check ECPoints.Curve.Record.level_bound
+#check ECPoints.Curve.Record.level_two
+
+#print axioms ECPoints.Probe.detect
+#print axioms ECPoints.Probe.Frame.sufficient
+#print axioms ECPoints.Probe.Frame.witnesses
+#print axioms ECPoints.Probe.Frame.cup_injective
+#print axioms ECPoints.Probe.Frame.cross
+#print axioms ECPoints.Curve.probe_fixes
+#print axioms ECPoints.Curve.probe_fixing
+#print axioms ECPoints.Curve.probe_finite
+#print axioms ECPoints.Curve.two_local_fields
+#print axioms ECPoints.Curve.Record.galois
+#print axioms ECPoints.Curve.Record.counting_tests
+#print axioms ECPoints.Curve.Record.identity_conj
+#print axioms ECPoints.Curve.Record.torsionField_fix
+#print axioms ECPoints.Curve.Record.cyclotomic_intersection
+#print axioms ECPoints.Curve.Record.level_bound
+#print axioms ECPoints.Curve.Record.level_two

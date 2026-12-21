@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 14,284 distinct safe declarations and 9,340 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 14,553 distinct safe declarations and 9,522 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 518 project modules with 14,344 distinct safe declarations and 9,391 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 526 project modules with 14,613 distinct safe declarations and 9,573 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -134,6 +134,14 @@ For a rational elliptic curve, odd p and irreducible E[p], [CurveImage](Bridge/C
 2. [Cells](Bridge/Cells.lean) transfers these bounds to the next height under the two local plane hypotheses and uniform label averaging.
 3. [Mixing](Bridge/Mixing.lean), [Weights](Bridge/Weights.lean) and [Stationary](Bridge/Stationary.lean) prove the contraction, parity weights and convergence rate of the archived walk.
 4. [Path](Bridge/Path.lean) proves `Path.residual_law` for finite histories. From height h with N total width, the error on any rational [0,1]-valued test is bounded by the sum of the step errors, the discarded probability and `(q^h+q+1)/((q²−1)q^N)`. The target has parity h+N. No dimension cutoff occurs.
+
+## Recording fields
+
+[CurveRecord](Bridge/CurveRecord.lean) realizes the uniform pair tests on each attained fibre in the finite group model. [CurveField](Bridge/CurveField.lean) constructs the Galois extension of ℚ attached to locally constant data. [CurveTower](Bridge/CurveTower.lean) identifies the torsion and cyclotomic fields. For odd p, irreducible E[p] and p not dividing the residual image order, two independent continuous classes require degree exactly |Δ|p⁴ over each cyclotomic level. Here Δ is the mod-p determinant kernel. Prime equidistribution and ramification estimates remain separate inputs.
+
+## Local scalar tests
+
+[Probe](Bridge/Probe.lean) and [Restriction](Bridge/Restriction.lean) detect each plane-valued cohomology class by a pair of additive characters. [LocalFields](Bridge/LocalFields.lean) realizes the two stabilizers over ℚ_q for the actual curve and proves a degree bound of (p²−1)(p−1) per field, including q=p. [ProbeColumns](Bridge/ProbeColumns.lean) converts separating scalar tests into columns for prescribed positive rows. [ProbeCup](Bridge/ProbeCup.lean) applies them to the existing local cup product. The arithmetic hypotheses are the scalar character tests and projection formula in `Frame.Columns`.
 
 ## Remaining inputs
 
