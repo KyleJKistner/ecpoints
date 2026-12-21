@@ -1,4 +1,22 @@
-# Lean 4.34.1 · Integrated Selmer bridge
+# Lean 4.34.1 · Joint arithmetic and probability checks
+
+This feature branch combines [the arithmetic bridge](https://github.com/KyleJKistner/ecpoints/tree/0b826c502475078212c701c550904eb2d9aa65c2/formalization/lean4341) with [Antigravity’s analytic branch](https://github.com/KyleJKistner/ecpoints/tree/2d368ad3ee4c561965066777364922f3d1b60c0a/formalization/lean4341). All 14 analytic modules have the original Git blob hashes.
+
+```sh
+python3 -B prepare.py --sha
+lake exe cache get
+lake build +Added:olean +Bridge:olean +Bridge.JointTest:olean
+lake env lean --trust=0 -DwarningAsError=true JointAudit.lean
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.JointTest
+```
+
+The joint replay checks 1,174 modules and 32,928 distinct safe declarations, including 18,330 theorem entries. It skips 11 unsafe or partial helpers. Counts include the bridge.
+
+* [Primitive.all_codes](Bridge/PowerMarkedPresentation.lean) gives one presentation at every precision for each marked character. [Primitive.simultaneous](Bridge/PowerCanonical.lean) supplies a common matrix for quiet variations.
+* [canonical_iff_realized](Bridge/HaarFiniteRealization.lean) compares the canonical action with all realizations carrying the prescribed inverse rotation. [Statement](Bridge/Statement.lean) also allows an arbitrary module action. Its universal law implies the realized version. No converse is claimed.
+* [realized_of_arithmetic](Bridge/HaarFiniteTarget.lean) is **conditional** on the conductor sieve, residual tightness, elementary mixed differences on retained samples and the cyclic signed moment bound. The full joint law and density theorem remain open.
+
+## Arithmetic bridge and individual tests
 
 [Coordination and ownership](https://github.com/KyleJKistner/ecpoints/issues/1) · [Target theorem](../selmer/paper/image-removal.tex#L3-L12) · [Archived 4.19 project](../selmer/lean)
 
@@ -49,7 +67,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 1,057 project modules with 29,660 distinct safe declarations and 17,028 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The default arithmetic replay checks 1,057 project modules with 29,660 distinct safe declarations and 17,028 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 

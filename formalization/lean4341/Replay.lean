@@ -32,8 +32,9 @@ def main (args : List String) : IO Unit := do
       args == ["Bridge.Simultaneous"] || args == ["Bridge.Density"] ||
       args == ["Bridge.InertiaTest"] || args == ["Added", "Bridge"] ||
       args == ["Added", "Bridge", "Bridge.InertiaTest"] ||
-      args == ["Added", "Bridge", "Bridge.SignedTest"] do
-    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge, Bridge.Simultaneous, Bridge.Density, Bridge.InertiaTest, Added Bridge, Added Bridge Bridge.InertiaTest or Added Bridge Bridge.SignedTest")
+      args == ["Added", "Bridge", "Bridge.SignedTest"] ||
+      args == ["Added", "Bridge", "Bridge.JointTest"] do
+    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge, Bridge.Simultaneous, Bridge.Density, Bridge.InertiaTest, Added Bridge, Added Bridge Bridge.InertiaTest, Added Bridge Bridge.SignedTest or Added Bridge Bridge.JointTest")
   let req : Array Import := args.toArray.map (fun n => { module := n.toName })
   let full ← importModules req {} 0
   let extra : Array Name := #[
