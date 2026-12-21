@@ -1,0 +1,269 @@
+\input{style}
+\hypersetup{pdftitle={Quadratic twists over primitive fields}}
+\newcommand{\rkz}{\operatorname{rk}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Selcor}{\operatorname{corank}_{\Z_2}}
+\newcommand{\tw}{^{\chi}}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\Vt}{\mathcal V}
+\newcommand{\den}{\operatorname{dens}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad ARITHMETIC STATISTICS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Quadratic twists over primitive fields\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Relative Selmer corank in unbounded degrees, including nonsolvable closures\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix a number field $k$, an elliptic curve $E/k$ and a finite extension $F/k$. Vary the quadratic character $\chi$ of $k$ by the norm of its finite conductor. We twist over $k$ and then pass to $F$. Put
+\[
+ s_\chi(J)=\Selcor\Sel_{2^\infty}(E^\chi/J),\qquad
+ d_\chi=s_\chi(F)-s_\chi(k),\qquad
+ g_\chi=\rk E^\chi(F)-\rk E^\chi(k).
+\]
+The following proposed application of Smith's distribution theorem requires no finiteness assumption on Tate--Shafarevich groups.
+
+\renewcommand{\thetheorem}{A}
+\begin{theorem}\label{thm:main}
+Let $n=[F:k]\ge3$ be odd or satisfy $n\equiv4\bmod 8$. Suppose the normal closure $M/k$ acts as $S_n$ on the embeddings of $F$, the image on $E[2]$ is $S_3$, and $M$ and $k(E[2])$ are linearly disjoint over $k$. Then
+\[
+       0\le g_\chi\le d_\chi\le 1
+       \qquad\text{for a density-one set of }\chi .
+\]
+The same holds in any family cut out by prescribing finitely many local characters. The density $p_0$ of $d_\chi=0$ is given by a finite local formula in Section 5. Outside finitely many exceptions, $d_\chi=0$ implies $E^\chi(F)=E^\chi(k)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $n\equiv4\bmod8$ and $k$ has a real place, then $p_0=1/2$.
+\item If $n$ is odd and some odd finite place $v$ of multiplicative reduction has $F\otimes_k k_v\simeq k_v^{\,n-2}\times k_{v,2}$ with $k_{v,2}/k_v$ unramified quadratic, then $p_0$ and $1-p_0$ are each at least $1/(\Nm v+1)$.
+\end{enumerate}
+\end{theorem}
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+
+These proportions concern quadratic twists for a fixed extension. The curve need not have an isogeny of degree three or rank zero. The result applies to extensions without proper intermediate fields. Corank one still allows rank gain zero. Section 6 proves an integral statement for every $F/k$ and $E/k$. For almost all cyclic prime-degree fields $L/k$ in each fixed prime degree, $E(FL)/(E(F)+E(L))$ is torsion free. Section 7 combines the two results.
+
+\vfill
+\noindent{\footnotesize\color{muted}AI-assisted manuscript for specialist review. No formal verification or priority claim. The proofs depend on Smith's theorems for twistable modules.}
+\newpage
+\section{The trace kernel and an odd-degree polarization}
+
+Let $R=\Res_{F/k}E$ and $A=\ker(\Tr:R\to E)$. Geometrically $R$ is $E^n$, the map is addition and $A$ is connected. The diagonal and the inclusion give a $k$-isogeny $E\times A\to R$ with kernel isomorphic to $E[n]$. Twisting commutes with all these operations. Restriction of scalars identifies the Selmer groups of $R^\chi/k$ and $E^\chi/F$ by global and local Shapiro, since the Kummer maps correspond. An isogeny preserves Selmer corank, including when its degree is even, because a reverse isogeny gives multiplication by a nonzero integer in both compositions. Thus
+\[
+       d_\chi=\Selcor\Sel_{2^\infty}(A^\chi/k),\qquad
+       g_\chi=\rk A^\chi(k).
+\]
+The Kummer sequence gives $0\le g_\chi\le d_\chi$ for every $\chi$.
+
+Let $L=\ker(\Z_2^n\xrightarrow{\sum}\Z_2)$ and $u=\mathbf1-ne_1$, where $\mathbf1$ is the all-ones vector and $e_i$ are the standard basis vectors. We have
+\[
+   T_2 A = T_2 E\otimes L.
+\]
+The product principal polarization on $R$ descends from the factors and restricts to a polarization $\lambda_A$ on $A$. On Tate modules its pairing is the Weil pairing times the dot product on $L$. The Gram matrix in the basis $e_i-e_n$ for $i<n$ is identity plus the all-ones matrix, of determinant $n$. In particular $\lambda_A$ has odd degree when $n$ is odd. In this case put $B=A$.
+
+\subsection{The modification when the degree is four modulo eight}
+
+For $4\parallel n$ put $B=A/\operatorname{diag} E[2]$ with quotient $f:A\to B$. Under the rational identification induced by $f$, its Tate lattice is $T_2E\otimes L'$ where
+\[
+             L'=L+\Z_2 u/2 .
+\]
+Indeed the image of $u$ in $L/2L$ is the diagonal vector. The lattice $L'$ has index two over $L$ and is integral since $u\cdot L\subset n\Z_2$ and $u\cdot u=n(n-1)$. Its determinant is $n/4$, a two-adic unit.
+
+The rational morphism $\lambda_B=(f^\vee)^{-1}\lambda_A f^{-1}$ is then an odd-degree polarization over $k$. To justify integrality, $4\lambda_B$ is a morphism because $[2]$ factors through $f$. Unimodularity of the pairing on $T_2B$ means that $\lambda_B$ identifies this lattice with the full dual lattice, with the Tate twist. Thus $4\lambda_B$ kills $B[4]$ and factors through $[4]$. This proves integrality, and perfection at two gives odd degree. Positivity follows by pullback to $\lambda_A$ under the isogeny $f$ (the criterion for a polarization under a finite isogeny). The coranks and ranks above can equally be computed on $B^\chi$.
+\newpage
+\section{Checking the residual hypotheses}
+Set $V=E[2]$, $W=\ker(\F_2^n\xrightarrow{\sum}\F_2)$ and $N=B[2^\infty]$. The joint action factors through
+\[
+                 \Gamma=S_3\times S_n
+\]
+with full image by hypothesis. In the odd case $N[2]=V\otimes W$. When $4\parallel n$ let $D=W/\langle\mathbf1\rangle$. Reduction of the larger lattice gives
+\[
+            L'/2L'=D\oplus\F_2,\qquad
+            N[2]=V\otimes(D\oplus\F_2).
+\]
+Indeed the image of $L$ is $L/(2L+\Z_2 u)$, and $u/2$ supplies the complementary invariant vector because every translate differs by a vector in $(n/2)L\subseteq2L$.
+
+For odd $n$, $W$ is absolutely simple. A nonzero vector over the algebraic closure has two unequal coordinates, since constants do not lie in $W$ except for zero. Subtract a transposition to obtain a nonzero multiple of $e_i+e_j$, and conjugate to span $W$. For even $n\ge4$ the same argument, starting with a nonconstant representative and reducing modulo constants, proves absolute simplicity of $D$. As $V$ is absolutely simple for $\GL_2(\F_2)=S_3$, these exterior tensor products for $\Gamma$ are absolutely simple as well. One can see this directly from the full matrix algebras generated over the algebraic closure by each factor.
+
+The two summands for $4\parallel n$ are nonisomorphic. Consequently in both cases the only equivariant automorphism of $N[2]$ is the identity. For the two-summand case this uses that $\F_2^\times$ is trivial. In particular the condition on automorphisms commuting with the connecting maps in [S2, Definition 2.9] holds.
+
+\subsection{Universal classes}
+Take the normal subgroup $C_3\times1$ in $\Gamma$. It has order prime to two and no invariants on $V$, hence none on $N[2]$. Inflation--restriction gives $H^1(\Gamma,N[2])=0$. A universal Selmer class for any local profile restricts to zero on every closed cyclic subgroup of the absolute Galois group by [S2, Definition 2.10], since the quadratic twisting scalars are defined over $k$. In particular the class restricts trivially to the kernel of the surjection onto $\Gamma$, where a cocycle is a homomorphism. It thus inflates from the zero group above. This works even when $\Gamma$ acts nonfaithfully on the residual module, as may occur for $n=4$.
+
+\subsection{Alternating structure}
+We use the usual local Kummer conditions on $B^\chi$. By [S1, Examples 4.4 and 4.13] these are the required conditions and an odd-degree polarization gives alternating structure. The polarization from Section 1 suffices. In particular, no assumption about the evenness of the order of a finite Tate--Shafarevich group is an input.
+\newpage
+\section{The Tamagawa comparisons}
+We verify the direction of the inequalities in [S2, Definitions 2.4 and 2.7]. For $T\subseteq N[2]$ a Galois submodule, the local factors for primes outside the fixed set at which the character ramifies are
+\[
+      \frac{\#((N/T)[2])^{\langle\sigma\rangle}}
+           {\#N[2]^{\langle\sigma\rangle}},
+\]
+where $\sigma$ is Frobenius. To make every twist favored we prove each factor is at most one. To prove $N$ uncofavored we must also exhibit strict inequality for some group element for every nonzero proper $T$. At $T=0,N[2]$ both modules in the comparison are isomorphic. For odd $n$ there are no further cases.
+
+\begin{lemma}
+For $4\parallel n$ the two nonzero proper submodules $T$ give residual quotients $(N/T)[2]$ isomorphic to $V\otimes W$ and $V\otimes W^\vee$, respectively.
+\end{lemma}
+\begin{proof}
+The two choices correspond to the two direct summands in Section 2. For a divisible group with Tate lattice $\Lambda$, quotient by a submodule of $(\tfrac12\Lambda)/\Lambda$ replaces $\Lambda$ by the inverse image of that submodule in $\tfrac12\Lambda$. For $T=V\otimes D$, the image of $L$ in $L'/2L'$ gives larger lattice $T_2E\otimes(\tfrac12 L)$, since $L'\subseteq\tfrac12 L$. Its reduction is $V\otimes W$. For $T=V\otimes\F_2$, the lift $u/2$ gives $T_2E\otimes(L+\Z_2 u/4)$. The latter factor equals $L^\vee$ under the dot product. Indeed $u/n$ is in the dual and has order $4$ modulo $L$ over $\Z_2$, equal to the index by the Gram determinant. Here $n/4$ is a unit. Reduction gives the dual of $W$.
+\end{proof}
+
+For every $\sigma$, the exact sequence $0\to\F_2\to W\to D\to0$ gives
+\[
+   \dim(V\otimes W)^\sigma
+      \le \dim V^\sigma+\dim(V\otimes D)^\sigma
+      =\dim N[2]^\sigma .
+\]
+The fixed dimension is identical for a module and its dual, and $V$ is self-dual. Thus the same inequality holds for the second choice. To see strictness for both take $\sigma=(1,h)$ with $h$ an $n$-cycle. Then $W^h$ consists of constants. The alternating vector $(1,0,1,0,\ldots)$ belongs to $W$ since $n/2$ is even, and maps to a nonzero invariant in $D$. Hence the right side is strictly larger.
+
+All twists are therefore favored, so potential favorability holds with proportion one. Each proper nonzero submodule fails the equality required to be cofavored. This proves the remaining conditions of [S2, Case 2.13].
+\newpage
+\section{From Smith's distribution to actual points}
+
+Fix a finite set of places $\Sigma$ of $k$ containing infinity, the places above two, those of bad reduction of $E$ or $B$, and those ramifying in $M$. Enlarge it to include any additional local specifications. For one fixed profile $\alpha=(\chi_v)_{v\in\Sigma}$ all quadratic characters are admissible [S2, Definition 2.2]. Smith uses the norm of the squarefree ramification product outside $\Sigma$. On this profile, the conductor norm differs by a fixed factor since all primes outside $\Sigma$ are odd. Each profile has positive density by quadratic field counting [BSW, Theorem 2]. These profiles are realizable by weak approximation.
+
+Sections 1--3 verify the alternating case of [S2, Theorem 2.14] for $N=B[2^\infty]$. In particular, in each profile the entire nonincreasing sequence of Selmer ranks has limiting law, in total variation, given by the initial distribution and alternating transitions there. We need only its eventual value. Indeed $B^\chi(k)[2]=0$ by Section 2. Thus the finite-level ranks used in [S2, Notation 2.1] are
+\[
+       \dim_{\F_2}2^{j-1}\big(\Sel_{2^\infty}(B^\chi/k)[2^j]\big),
+       \qquad j\ge1,
+\]
+since passage from $H^1(k,B^\chi[2^j])$ identifies it with the $2^j$-torsion in $H^1(k,B^\chi[2^\infty])$. Their eventual value is the corank $d_\chi$, by the structure theorem for cofinitely generated groups. For every finite state $m\ge2$ the random alternating matrix has a positive probability of positive rank. The sequence is nonincreasing and therefore almost surely leaves each such state if it reaches it. Only $0$ and $1$ can be terminal states. This proves the density-one assertion, also for finitely many local conditions by partition.
+
+\subsection{No new torsion or division points}
+
+In fact, outside finitely many characters, $E^\chi(M)$ is torsion free. A torsion point would correspond to a torsion point $P$ of $E$ over an extension of $M$ of degree at most two with $\sigma P=\chi(\sigma)P$ for all $\sigma\in G_M$. Only finitely many such $P$ are possible by bounded degree, Northcott and the comparison of heights. A nonzero point of order two is impossible since $E(M)[2]=0$ by disjointness. For every remaining nonzero $P$ its sign rule uniquely determines $\chi|_{G_M}$, and there are only finitely many characters of $G_k$ extending this fixed character, by finiteness of $\Gal(M/k)$.
+
+If $g_\chi=0$, every point of $E^\chi(F)$ has a positive multiple in $E^\chi(k)$ by finite generation. Its differences from its $k$-conjugates are torsion in $E^\chi(M)$ and hence vanish outside the exceptional set. This proves the point equality in Theorem~\ref{thm:main}. If the $2$-primary Tate--Shafarevich group of $E^\chi/F$ is finite, then $g_\chi=d_\chi$ since the corank upstairs equals rank and restriction is injective after rationalizing. Without that assumption, $d_\chi=1$ need not yield a point.
+\newpage
+\section{An explicit parity formula}
+
+For a place $v$ of $k$ let $C_v$ denote its quadratic characters, including the trivial character. For $\alpha\in C_v$ put
+\[
+  \omega_v(\alpha)=(-1)^{h_v(\alpha)}\alpha(\Delta_E),\qquad
+  h_v(\alpha)=\dim_{\F_2}\big(E(k_v)/N E(k_v(\alpha))\big)
+\]
+with $h_v(1)=0$. Here $\Delta_E$ is the discriminant squareclass, $\alpha$ is viewed by local reciprocity, and $k_v(\alpha)$ denotes the corresponding quadratic extension for $\alpha\ne1$. Define $\omega_w$ in the same way over $F_w$. Put
+\[
+ R_v(\alpha)=\omega_v(\alpha)^{-1}\prod_{w\mid v}
+   \omega_w(\alpha|_{G_{F_w}}),\qquad
+ m_v(\alpha)=
+ \begin{cases}
+     (\Nm v)^{-\mathrm{condexp}(\alpha)}& v\text{ finite},\\
+     1& v\text{ infinite}.
+ \end{cases}
+\]
+The relative parity formula and resulting density are
+\[
+ \begin{split}
+   (-1)^{d_\chi}&=(-1)^{d_1}\prod_{v\in\Sigma} R_v(\chi_v),\\
+   p_0&=\frac12\left(1+(-1)^{d_1}
+     \prod_{v\in\Sigma}
+     \frac{\sum_{\alpha\in C_v}m_v(\alpha)R_v(\alpha)}
+          {\sum_{\alpha\in C_v}m_v(\alpha)}\right).
+ \end{split} \tag{1}
+\]
+Here $d_1$ denotes the untwisted corank difference. To compute its parity it suffices to compute the two ordinary $2$-Selmer dimensions, since there is no rational two-torsion over either field and the reduced $2$-primary Tate--Shafarevich group has even dimension on two-torsion by the Cassels--Tate pairing for elliptic curves.
+
+For the first formula, apply [KMR, Lemma 5.5 and Proposition 7.2] over both fields. One can enlarge the auxiliary sets in each to satisfy their conditions (6.1)--(6.2), since the local factors at odd good places are identically one by [KMR, Proposition 7.9, proof, Case 4]. The same parity comparison with $2^\infty$ corank holds for the twists. For the second formula, each fixed profile has density-one minimal corank by Section 4. The limiting weights of the profiles in the present ordering follow from [BSW, Theorem 2] in degree two. A quadratic algebra, split or a field, has two automorphisms, and its discriminant is the conductor of the character, giving the weights $m_v$. Independence for this finite set gives (1). We use the pointwise identity of [KMR], since its counting convention differs from the present one.
+
+At a real place, $\omega_v$ is $-1$ on the nontrivial sign [KMR, proof of Proposition 7.9, Case 1]. The number of real places above it is congruent to $n$ modulo two. Thus for even $n$ the real factor averages to zero. For the prime in (ii), the $n-2$ split factors cancel the base sign. Over the unramified quadratic completion the reduction is split multiplicative, and $\omega_w$ is $-1$ exactly on nontrivial characters [KMR, Case 2]. The restriction there is nontrivial exactly when $\alpha$ is ramified, of mass $1/(\Nm v+1)$. This gives (ii).
+\newpage
+\section{Actual points for a fixed curve and an arbitrary field}
+
+The next statement has no restriction on the fixed extension, on $E$, or on the prime. The varying field is cyclic of prime degree. It addresses the distinction between rational linear span and integral generation of points.
+
+\begin{theorem}\label{sat}
+Fix any finite extension $F/k$ of number fields, any elliptic curve $E/k$, and a prime $p$. Let $L/k$ run over cyclic degree-$p$ extensions ordered by absolute discriminant. For a density-one set of $L$,
+\[
+     E(FL)\big/\big(E(F)+E(L)\big)\quad\text{is torsion free}.
+\]
+In particular, outside a set of density zero, equality
+$E(FL)=E(F)+E(L)$ is equivalent to
+$\rk E(FL)=\rk E(F)+\rk E(L)-\rk E(k)$.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be the normal closure of $F/k$ and omit finitely many $L$ to ensure disjointness from $M$. Write $\tau$ for a generator of $\Gal(L/k)$, also acting trivially on $M$ in $ML$. We first record a ramification observation.
+
+\paragraph{Sieve.}
+For any positive-density Chebotarev set of places $v$ of $k$ away from $p$ with $\Nm v\equiv1\bmod p$, a density-one set of $L$ ramifies at some $v$ in that set. Indeed [W, Corollaries 1.7 and 1.9] give independence for each finite list, with ramification probability
+\[
+              \frac{p-1}{\Nm v+p-1}.
+\]
+The local homomorphisms to $C_p$ include $p$ unramified choices and $p(p-1)$ ramified choices of conductor exponent one, weighted by inverse conductor. The exceptional Grunwald--Wang phenomenon does not arise for prime exponent. Marking the group multiplies every global count by $p-1$. The discriminant equals the conductor to the power $p-1$ in relative ideals. The product of avoidance probabilities tends to zero by divergence of the sum of reciprocal norms.
+
+\paragraph{Descending differences.}
+By bounded degree and Northcott there is a common bound on torsion orders in all $E(ML)$. Use the sieve at good primes splitting in $M k(\mu_p)$ of residue characteristic larger than this bound. Fix a resulting ramified prime for $L$. If $P\in E(FL)$ has a nonzero multiple in $E(F)+E(L)$, set $Q=(1-\tau)P$. Then $\sigma Q-Q$ is torsion for every $\sigma\in\Gal(ML/L)$. At the chosen place upstairs, $\tau$ belongs to inertia, so $Q$ and $\sigma Q=(1-\tau)\sigma P$ both reduce to zero. Injectivity of reduction on prime-to-residue-characteristic torsion gives $Q\in E(L)$. Its trace is zero.
+\newpage
+\paragraph{A fixed finite set of classes.}
+Let $C=\ker(\Tr:\Res_{L/k}E\to E)$. The endomorphism $\pi=1-\tau$ of $C$ is an isogeny with kernel the diagonal $E[p]$. This follows on the $p$ geometric factors, where the only fixed tuples are constant and their sum vanishes exactly on $p$-torsion. View $Q$ as an element of $C(k)$. Its $\pi$-Kummer class $z$ belongs to $H^1(k,E[p])$. We claim all possible $z$ lie in a fixed finite set independent of $L$.
+
+Over $F$, regard $P$ as a point on the restriction of scalars. Choose $U\in E(\kbar)$ with $pU=\Tr_{FL/F} P$. Then $P-\operatorname{diag}U$ belongs to $C(\kbar)$ and maps to $Q$ under $\pi$. Its coboundary on $G_F$ is the diagonal of the coboundary of $-U$. Thus the image of $z$ in $H^1(k,E)$ restricts to zero over $F$. This kernel is finite, since it lies in the inflation of $H^1(\Gal(M/k),E(M))$, a finitely generated group killed by the group order. The kernel of $H^1(k,E[p])\to H^1(k,E)$ is also finite, by finite generation of $E(k)$.
+
+\paragraph{Eliminating each nonzero class.}
+Put $V_p=E[p]$. If $z\ne0$, its restriction to $k(\mu_p)$ is nonzero by corestriction. Choose a finite Galois quotient of $G_k$ through which the action, the cocycle and the cyclotomic character factor. In the subgroup over $k(\mu_p)$ some element $\gamma$ satisfies
+$z(\gamma)\notin(\gamma-1)V_p$.
+Indeed otherwise the cocycle vanishes on the kernel of the action and inflates from a subgroup of $\GL_2(\F_p)$. A Sylow $p$-subgroup there is cyclic of order at most $p$. The restriction to it vanishes by the assumed condition on every element, contradicting injectivity of restriction to a Sylow subgroup. Chebotarev now supplies a positive-density set of odd good primes away from $p$ where $\Nm v\equiv1\bmod p$ and the local class is unramified and nonzero.
+
+At any such $v$ ramified in $L$, a local $\pi$-Kummer class cannot be unramified and nonzero. To see this, choose a lift $R\in C(\overline{k_v})$ under $\pi$. Unramifiedness forces $R$ fixed by inertia since $E[p]$ is unramified. Inertia acts transitively on the $p$ factors and trivially on the residue field. Hence the reductions of all coordinates coincide and their common value is $p$-torsion by the trace equation. Subtract its unique diagonal $p$-torsion lift using good reduction. Every coordinate now reduces to zero, so the diagonal $p$-torsion coboundary reduces to zero and vanishes. This proves the assertion.
+
+Apply the sieve to each nonzero class in the finite set. Outside a density-zero set $z=0$, so $Q=(1-\tau)S$ with $S\in C(k)\subset E(L)$. Thus $P-S\in E(F)$. Finally $E(F)\cap E(L)=E(k)$ by disjointness. This proves the theorem.
+\end{proof}
+\newpage
+\section{A fixed-curve application to primitive fields}
+
+Specialize Theorem~\ref{sat} to $p=2$, $L=k(\sqrt s)$ of character $\chi$. The plus and minus decomposition on rationalized points gives
+\[
+     \rk\frac{E(FL)}{E(F)+E(L)}
+       =\rk E^\chi(F)-\rk E^\chi(k)=g_\chi .
+\]
+Under Theorem~\ref{thm:main}, for a density-one set of $L$ this quotient is therefore zero or infinite cyclic. It is zero on a set of lower density at least $p_0$. This is a statement about the \emph{original} curve $E$.
+
+For odd $n$ there is also a short direct proof of equality on the zero-corank profiles. If $E^\chi(F)=E^\chi(k)$ and $P\in E(FL)$, the point $Q=P-\tau P$ belongs to $E(L)$ and satisfies $\tau Q=-Q$. Put $R=\Tr_{FL/L}P$. Then
+\[
+             (1-\tau)R=nQ,\qquad (1-\tau)Q=2Q.
+\]
+As $n$ is odd, an integral linear combination $S$ of $R$ and $Q$ satisfies $(1-\tau)S=Q$. Thus $P-S\in E(F)$.
+
+\subsection{When a single calculation gives density one}
+
+Suppose $n$ is odd and for each bad or dyadic finite place $v$ of $E/k$ the local algebra has the form
+\[
+              F\otimes_k k_v \simeq k_v\times B_v\times B_v
+\]
+with $B_v$ any finite \'etale algebra. Every such place contributes $R_v=1$ in (1) by pairwise cancellation. Odd good places have constant factor one, including those ramifying in $F$. At a real place the number of real completions above it is odd, so the relative factor is also one. Therefore $d_\chi\equiv d_1\bmod2$ for every $\chi$. If $d_1$ is even, the conclusion is
+\[
+            E(FL)=E(F)+E(L)
+            \qquad\text{for a density-one set of quadratic } L/k.
+\]
+The evenness of $d_1$ can be tested by two finite $2$-Selmer computations. We do not assume that the local pairing condition by itself implies this evenness.
+
+\paragraph{Ordering.}
+Here the height is the discriminant of $L/k$ in norm, with $F$ fixed. The discriminant of $FL/k$ in norm agrees with its $n$th power up to a factor from the finitely many places above two or ramifying in $F$. Indeed, elsewhere an unramified algebra stays unramified under base change, and a ramified quadratic extension has discriminant exponent one on every unramified factor. Thus the density-one conclusions also persist when this same family is ordered by the discriminant of $FL$. This ordering claim concerns density-one events. Exact positive proportions can change with the local weights.
+\newpage
+\section{Rank bounds over every finite extension}
+
+Fix any $F/k$ and $E/k$, with no hypothesis on their degrees or Galois representations. For a prime $\ell$ let $\mathcal L_\ell(H)$ be the cyclic degree-$\ell$ extensions of $k$ of absolute discriminant at most $H$. For some $C,c>0$ depending on $F,E,k,\ell$ and for integers $1\le m<c\log\log\log H$ with $H$ sufficiently large,
+\[
+ \frac{1}{\#\mathcal L_\ell(H)}
+ \sum_{L\in\mathcal L_\ell(H)}\exp\!\big(m\,\rk E(FL)\big)
+      \le \exp(Cm^2).
+\]
+This is a direct consequence of [S2, Theorem 1.1] applied to $\Res_{F/k}E$. The algebra $F\otimes_k L$ is a product of fields with a factor isomorphic to $FL$, and the rank on the restriction of scalars is the sum over the factors. At $\ell=2$, outside finitely many $L\subseteq F$, we have
+\[
+        \rk E(FL)=\rk E(F)+\rk E^\chi(F)
+\]
+by the rational plus and minus decomposition. This ordering coincides with the conductor ordering up to a fixed factor in the bound. In particular all fixed positive moments of the rank of the descended twists over $F$ are bounded. Neither this bound nor Theorem~\ref{thm:main} asserts a uniform rate as $F$ varies.
+
+\paragraph{Limits of the lattice argument.}
+For $n\equiv2\bmod4$ with $n>2$, quotienting the trace lattice by the diagonal two-torsion already gives its dual at two. The cyclic fixed dimensions of a module and its dual agree, giving a proper cofavored submodule. When $8\mid n$, the index-two enlargement has nonunit determinant and its next enlargement by $u/4$ still reduces to $D\oplus\F_2$, since $(n/4)L\subseteq2L$. Thus the tested construction also fails the uncofavored condition there. These are limitations of the chosen application of Smith's theorem.
+
+\section*{Sources}
+\raggedright
+\begin{itemize}[leftmargin=4.4em]
+\item[\textbf{S1}] A. Smith, \emph{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families I}, \link{https://arxiv.org/abs/2207.05674}{arXiv:2207.05674}. See Examples 4.4 and 4.13.
+\item[\textbf{S2}] A. Smith, \emph{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}, \link{https://arxiv.org/abs/2207.05143}{arXiv:2207.05143}. See Theorems 1.1 and 2.14, Case 2.13 and the intervening definitions.
+\item[\textbf{KMR}] Z. Klagsbrun, B. Mazur and K. Rubin, \emph{Disparity in Selmer ranks of quadratic twists of elliptic curves}, \link{https://doi.org/10.4007/annals.2013.178.1.5}{Annals of Mathematics 178 (2013)}, 287--320.
+\item[\textbf{W}] M. M. Wood, \emph{On the probabilities of local behaviors in abelian field extensions}, \link{https://arxiv.org/abs/0811.3774}{arXiv:0811.3774}, Corollaries 1.7 and 1.9.
+\item[\textbf{BSW}] M. Bhargava, A. Shankar and X. Wang, \emph{Geometry-of-numbers methods over global fields I: Prehomogeneous vector spaces}, \link{https://arxiv.org/abs/1512.03035}{arXiv:1512.03035}, Theorem 2.
+\end{itemize}
+\end{document}

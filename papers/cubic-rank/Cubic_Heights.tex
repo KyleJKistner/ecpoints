@@ -1,0 +1,207 @@
+\input{style}
+\hypersetup{pdftitle={The first relative height in cubic fields}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HHt}{\widehat h}
+\newcommand{\SF}{S_{\mathrm{fld}}}
+\newcommand{\SLi}{S_{\mathrm{line}}}
+\newcommand{\hperp}{h_\perp}
+\newcommand{\Vv}{V}
+\newcommand{\field}{\mathcal F}
+\newcommand{\Ncdf}{\Phi}
+\newtheorem*{main}{Theorem A}
+\newtheorem*{nextthm}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} The first relative height in cubic fields\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Splitting statistics of fields and of plane sections\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix any elliptic curve $E/\Q$. Choose a cubic field $F$ uniformly from the isomorphism classes $\field(X)$ of absolute discriminant at most $X$. For $P\in E(F)$ set
+\[
+  \hperp(P)=\frac19\HHt([3]P-\Tr_{F/\Q}P),\qquad
+  \mu(F)=\min_{\hperp(P)>0}\hperp(P),
+\]
+with empty minimum $+\infty$. Here $\HHt(P)=\tfrac12 h(x(P))+O_E(1)$ is canonical height using absolute logarithmic heights. The orthogonal projection away from rational points has squared length $\hperp(P)$. Write $L=\log\log X$.
+
+\begin{main}
+For every fixed $-1/2<c<1/2$,
+\[
+ \boxed{\quad
+  \Prob_X\big(9\mu(F)\le \log X+cL\big)
+          \ll_{E,c}(\log X)^{-(1/2-c)^2/2+o(1)}.\quad}
+\]
+\end{main}
+\begin{nextthm}
+For every real $b$, writing $\Ncdf$ for the standard normal distribution function,
+\[
+ \limsup_{X\to\infty}\Prob_X\big(9\mu(F)\le\log X+L/2+b\sqrt L\big)
+                           \le \Ncdf(b).
+\]
+\end{nextthm}
+
+Thus almost all cubic fields have no new independent point up to the height $(\log X+L/2-\omega(X)\sqrt L)/9$ for any $\omega(X)\to\infty$. These are upper bounds on the proportion with a small point. The arguments do not bound the proportion with two independent points of unrestricted height.
+
+\paragraph{Why a logarithmic improvement is possible.}
+Counting all rational lines already handles a height cutoff $(\log X-\omega(X))/9$. The improvement at and above $(\log X)/9$ comes from a small but cumulative discrepancy. At a good prime $p$, the expected number of rational intersection points of a random line with $E$ has bias about $-a_p(E)/p$ relative to the mean number of linear factors of an unramified cubic field. The squared biases have divergent sum.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed proof for review. No parity conjecture or finiteness of Tate--Shafarevich groups is used. No priority or formal certification claim.}
+\newpage
+\section{From points to rational lines}
+
+The map $P\mapsto P-\tfrac13\Tr P$ in $E(F)\otimes\Q$ is orthogonal projection for the height pairing. Indeed Galois invariance gives $\langle\Tr P,R\rangle=3\langle P,R\rangle$ for every rational $R$. Multiplying the projected subgroup by three puts it in the free Mordell--Weil lattice, proving discreteness. Thus $\mu(F)$ is finite exactly when the rank increases.
+
+Choose once and for all representatives $T$ of $E(\Q)/3E(\Q)$, a finite group. A point $P$ of positive relative height may be translated by a rational point so that $\Tr P=T$ for one such representative, without changing $\hperp(P)$. Its three conjugates $P_1,P_2,P_3$ are distinct since the degree is prime. Their sum as an effective divisor belongs to $|2O+T|$ by the group law on $E$. This complete linear system embeds $E$ as a smooth plane cubic. In this embedding a unique rational line $\ell$ cuts out the divisor. Conversely a line whose section is one closed point of degree three determines its cubic field up to isomorphism.
+
+\begin{lemma}
+For each of these finitely many embeddings, in fixed homogeneous coordinates on the dual plane,
+\[
+                          h(\ell)=3\hperp(P)+O_E(1).
+\]
+\end{lemma}
+\begin{proof}
+Pick $U\in E(\overline\Q)$ with $[3]U=T$. Translating by $-U$ takes the system to $|3O|$ via a fixed projective change of coordinates. This affects logarithmic heights by $O_E(1)$. Let $A_i=P_i-U$. Each $\HHt(A_i)$ is $\hperp(P)$ because $[3]A_i=[3]P_i-T$ and the heights of these conjugates agree.
+
+On $E^2$ consider the map to $|3O|$ sending $(A,B)$ to the unordered divisor $A+B+(-A-B)$, where the last term denotes the group inverse of the sum. This is a morphism by the symmetric power description of the complete linear system. The hyperplane of divisors containing $O$ pulls back to
+\[
+            \{A=O\}+\{B=O\}+\{A+B=O\}
+\]
+with multiplicities one, as checked at generic points where the three entries are distinct. Functoriality and additivity of Weil heights now give the asserted equality at $(A_1,A_2)$ since the height of $(O)$ differs by a bounded amount from $\HHt$.
+\end{proof}
+
+Consequently a cutoff $9\hperp(P)\le\log X+u$ requires only primitive integer line vectors of maximum norm
+\[
+                       H=C_E X^{1/3}\exp(u/3)
+\]
+or less, for a sufficiently large fixed $C_E$. We will count in the entire integral box of side $2\lfloor H\rfloor+1$, which can only enlarge upper bounds.
+\newpage
+\section{Two local probability spaces}
+
+Omit a fixed finite set of primes containing $2,3$ and those where any of the finitely many plane models fails to have good smooth reduction with the chosen coordinates. Put
+\[
+ Y=\exp\big(\log X/L^2\big),\qquad w_p=a_p(E)/p,\qquad
+ V=\sum_{p\le Y}w_p^2=L+O_E(\log L).
+\]
+All prime sums omit the fixed set. To justify the estimate, the Rankin--Selberg $L$-function of the unitary modular form of $E$ against its contragredient has a simple pole at one [RS]. At good primes its logarithm has first coefficient $a_p^2/p$, with higher-power terms summably bounded at one by Hasse. Thus
+$\sum_p w_p^2 p^{-t}=\log(1/t)+O_E(1)$ as $t\downarrow0$. Taking $t=1/\log Y$ changes the sharp cutoff sum by $O(1)$, by $w_p^2\le 4/p$ and the Chebyshev bound for primes. Indeed below $Y$ use $1-p^{-t}\le t\log p$, and above $Y$ use partial summation. This includes CM curves.
+
+\paragraph{Cubic fields.}
+Let $U_p(F)$ be zero when $p$ ramifies, and otherwise the number of degree-one primes above $p$ minus one. Set
+\[
+                          \SF(F)=\sum_{p\le Y} w_p U_p(F).
+\]
+The independent comparison model uses the main-term local probabilities of [BTT, Theorem 1.3]. Splitting types $(111),(21),(3)$ have probabilities
+\[
+      \frac{p^2}{p^2+p+1}\left(\frac16,\frac12,\frac13\right),
+\]
+and the remaining probability gives $U_p=0$. Hence $w_p U_p$ has mean zero and variance $w_p^2(1+O(1/p))$.
+
+\paragraph{Lines.}
+For each plane model define $B_p(v)$ on a vector $v\in\F_p^3$. For a nonzero vector defining a transverse line with $N_p$ rational intersection points put $B_p(v)=w_p(N_p-1)$. For a zero vector or a nontransverse line put $B_p(v)=2|w_p|$. Set
+\[
+                      \SLi(v)=\sum_{p\le Y}B_p(v\bmod p).
+\]
+If the rational line represents a cubic field $F$ then $\SF(F)\le\SLi(v)$ for any integral vector representing it. At a transverse nonzero reduction the section is finite étale locally over $\Z_p$, so the local splitting is precisely that of its reduction. At all other reductions the chosen value majorizes any possible field contribution.
+
+The independent comparison model here takes uniform vectors modulo each prime. Conditional on a nonzero vector the line is uniform on the dual plane. A nontransverse line occurs with probability $O(1/p)$ since the discriminant is a nonzero form of bounded degree.
+\newpage
+\paragraph{Incidence calculation.}
+For a uniform projective line, let $N_p$ count distinct rational points even in the nontransverse case. Put $n_p=p+1-a_p(E)$. Counting incident points and ordered pairs gives
+\[
+ \E N_p=\frac{n_p(p+1)}{p^2+p+1},\qquad
+ \E N_p(N_p-1)=\frac{n_p(n_p-1)}{p^2+p+1}.
+\]
+It follows that the independent local variables satisfy
+\[
+   \E B_p=-w_p^2+O(|w_p|/p),\qquad
+   \operatorname{Var} B_p=w_p^2(1+O(p^{-1/2})).
+\]
+Here the exceptional rule changes the first two moments by at most $O(|w_p|/p)$ and $O(w_p^2/p)$, respectively. Denote the sum of the local line means by $m$. Then $m=-V+O_E(1)$, while the sum of local variances is $V+O_E(1)$ in both models.
+
+\section{A comparison for growing moments}
+
+Use the centered sums $S=\SF$ for fields and $S=\SLi-m$ for lines, with expectations over uniform fields in $\field(X)$ or over uniform integer vectors in the height box, respectively. Let $S^*$ denote the corresponding sum of independent locally centered variables. For $|u|\le 2L$ we have $H=X^{1/3+o(1)}$. Uniformly for integers $1\le j\le 5L$,
+\[
+                        \E S^j=\E (S^*)^j+O_E(X^{-1/10}).
+\]
+
+Indeed, expand both powers. A tuple of $j$ primes, with repetitions allowed, involves a squarefree product $q$ of its distinct primes, at most $Y^j=X^{o(1)}$. For fields, the joint law of the indicated splitting types has probabilities differing from the product main law by
+\[
+                 O_\epsilon(X^{-1/6}+X^{-1/3+\epsilon}q^{2/3})
+\]
+per specification, by [BTT, Theorem 1.3] after division by the total field count. The secondary probabilities are bounded by one by their normalized positive local description. One may replace a non-strict discriminant cutoff by a strict half-integer cutoff. Summing over the at most $5^j$ specifications costs $X^{o(1)}$. For the integral box, reduction modulo $q$ has total variation error $O(q/H)$ from uniformity by counting representatives in each coordinate. The uniform model factors by the Chinese remainder theorem. The bounded local factors cost at most $O(1)^j$ in either calculation. There are at most $Y^j$ tuples, proving the estimate with room to spare.
+\newpage
+\section{Tails, the critical window and the regulator}
+
+For either model and bounded real $t$, Taylor expansion and $\sum_p |w_p|^3<\infty$ give
+\[
+                     \log \E\exp(tS^*)=t^2 V/2+O_E(1).
+\]
+The error is uniform for $|t|\le2$ since each local centered variable is $O(|w_p|)$. For any fixed $\delta>0$ and $\delta\le t\le 3/2$, take $k=\lfloor t^2 V/2\rfloor$. The moment comparison and the nonnegative even terms of the hyperbolic cosine give
+\[
+ \Prob(|S|\ge tV)
+ \le \frac{(2k)!\,t^{-2k}\exp(t^2 V/2+O_E(1))+O_E(X^{-1/10})}{(tV)^{2k}}
+ \ll_{E,\delta}\exp(-t^2V/2+O(\log V))
+\]
+by Stirling's formula. In addition $\SF/\sqrt L$ converges in law to a standard Gaussian. Indeed the independent centered field model satisfies the central limit theorem by bounded summands and divergent total variance. Its normalized moments converge as well by the exponential bound at $t=\pm 1/\sqrt V$ giving uniform exponential integrability. The comparison transfers each fixed moment and the Gaussian law is moment determinate.
+
+\paragraph{Proof of Theorem A.}
+Put $\theta=1/2-c>0$ and $u=cL$. Fields with $\SF<-\theta L$ have probability at most $\exp(-\theta^2 L/2+O_{E,c}(\log L))$. Any remaining field counted by the theorem requires a line with $\SLi\ge-\theta L$. Under the line law this costs at most
+$\exp(-(1-\theta)^2 L/2+O_{E,c}(\log L))$
+since $m=-L+O_E(\log L)$. Each successful line represents at most one field. There are $O_E(Xe^u)$ vectors across all the boxes, and $\#\field(X)\asymp X$. Therefore the second contribution has the same upper bound as the first by $c-(1-\theta)^2/2=-\theta^2/2$.
+
+\paragraph{Proof of Theorem B.}
+Now take $u=L/2+b\sqrt L$ and fix $\eta>0$. Fields with $\SF\le(b+\eta)\sqrt L$ have limiting probability $\Ncdf(b+\eta)$. For all other fields the line statistic must exceed $(b+\eta)\sqrt L$. Its centered threshold is $V+(b+\eta)\sqrt L+O_E(1)$. The tail bound after multiplying by $O_E(e^u)$ is
+\[
+                  \ll_{E,b,\eta}\exp(-\eta\sqrt L+O(\log L))=o(1).
+\]
+Letting $\eta$ decrease to zero proves the result.
+\newpage
+\paragraph{Consequences for pairs of points.}
+For any two points $P,Q$ independent modulo $E(\Q)$ and torsion, let $G_\perp(P,Q)$ be their two-by-two height pairing matrix after orthogonal projection. Then
+\[
+                    \det G_\perp(P,Q)\ \ge\ \tfrac34 \mu(F)^2 .
+\]
+Indeed choose a shortest nonzero vector in the plane lattice generated by their projections, extend it to a basis, and subtract a suitable integer multiple of the first vector from the second. The absolute inner product is now at most half the squared length of the first. Both squared lengths are at least the first squared length, itself at least $\mu(F)$. The determinant is unchanged.
+
+Consequently, for any fixed $\epsilon\in(0,1/2)$, outside a set of
+$O_{E,\epsilon}(X(\log X)^{-\epsilon^2/2+o(1)})$ cubic fields, \emph{every} such pair satisfies
+\[
+             \det G_\perp(P,Q)>
+              \frac{\big(\log X+(1/2-\epsilon)\log\log X\big)^2}{108}.
+\]
+There is no upper bound on the larger height in this assertion. In particular a pair with arbitrarily large individual heights but a small determinant is covered.
+
+\paragraph{An estimate with no height cutoff.}
+Define $R(F)$ to be the infimum of $\sqrt{\det G_\perp(P,Q)}$ over independent pairs as above, with empty infimum $+\infty$. For every fixed $0<\lambda<1$ one has
+\[
+ \E_X e^{-6\sqrt3\,\lambda R(F)}
+ \ \le\ \E_X e^{-9\lambda\mu(F)}
+ \ \ll_{E,\lambda}\ X^{-\lambda}(\log X)^{-\lambda(1-\lambda)/2+o(1)}.
+\]
+To see this, put $W=9\mu(F)-\log X$. The bound of Theorem A is uniform for $c$ in compact subintervals of $(-1/2,1/2)$ by the proof. In the identity
+\[
+ \E_X e^{-\lambda W}=\lambda L\int_{-\infty}^{\infty}
+         e^{-\lambda cL}\Prob_X(W\le cL)\,dc
+\]
+apply that estimate on $[-1/2+(1-\lambda)/4,\,1/2-\lambda/4]$. The minimum of $\lambda c+(1/2-c)^2/2$ there is $\lambda(1-\lambda)/2$. To the left use $\Prob_X(W\le cL)\ll_E e^{cL}$ from counting nonzero vectors in the line boxes. To the right use one. Both tails then give strictly smaller orders. This proves the displayed bound.
+\newpage
+\paragraph{What remains.}
+This proves a density-zero assertion for a class of potential witnesses of rank growth by two. Removing the determinant threshold would require additional input. A high-rank lattice may have very long shortest vectors. The argument here distinguishes the local statistics of bounded-height lines from those of discriminant-ordered fields, and provides no upper bound on the least height or regulator in the rank-gain family.
+
+\paragraph{Why fixed weights cannot finish the problem.}
+As $\lambda\downarrow0$ the first expectation tends to the proportion of cubic fields with rank gain at least two for each fixed $X$. The estimate is for fixed $\lambda$. This distinction matters even in an abstract toy example where $R(F)$ takes the finite value $(\log X)^2$ everywhere. For every fixed $\lambda>0$ its exponential average would decay faster than the bound, despite being supported entirely on finite values. Thus the weighted conclusion requires additional information at a scale that sees very large determinants.
+
+\paragraph{Finite checks.}
+The companion script \texttt{check\_lines.py} verifies both finite-plane incidence moments and the tangent-line description for the reductions of $y^2=x^3-x$ and $y^2=x^3-x+1$ at good primes between 5 and 101. The first example has complex multiplication. The script is a check of the local counting formulas only.
+
+\paragraph{Sources.}
+\begin{itemize}[leftmargin=4.1em,itemsep=5pt]
+\item[\textbf{BTT}] M. Bhargava, T. Taniguchi and F. Thorne, \link{https://arxiv.org/abs/2107.12819}{Improved error estimates for the Davenport--Heilbronn theorems}, Theorem 1.3 and the table following it. The local specification error is needed only for a product of primes of size $X^{o(1)}$.
+\item[\textbf{RS}] H. Jacquet, I. I. Piatetski-Shapiro and J. A. Shalika, \link{https://www.math.columbia.edu/~hj/Rankin\%20Selberg\%20convolutions.pdf}{Rankin--Selberg convolutions}, American Journal of Mathematics 105 (1983), 367--464. We use the simple pole for a unitary cuspidal representation against its dual, together with the modularity theorem for elliptic curves over $\Q$.
+\item[\textbf{H}] M. Hindry and J. H. Silverman, \emph{Diophantine Geometry, An Introduction}, Graduate Texts in Mathematics 201, Springer, 2000, Part B. We use basic functoriality of Weil heights and comparison with the canonical height.
+\end{itemize}
+\end{document}

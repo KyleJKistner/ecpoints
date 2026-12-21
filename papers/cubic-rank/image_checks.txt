@@ -1,0 +1,11 @@
+Subgroups of GL2(F3): 55
+Ignored image without a reflection, order 8
+Ignored image without a reflection, order 8
+Ignored image without a reflection, order 8
+|G|= 8, reflections= 4, other active= 0, copies=3, gamma=0.033037006
+|G|=16, reflections= 4, other active= 0, copies=3, gamma=0.016518503
+|G|=48, reflections=12, other active= 8, copies=1, gamma=0.110864172
+M=-3/7, lower bound=3/56, 5.357143%
+M=-2/13, lower bound=33/416, 7.932692%
+M=-10/133, lower bound=369/4256, 8.670113%
+Upper endpoint invariants and both sharp parity constants checked.

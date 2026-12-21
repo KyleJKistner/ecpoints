@@ -1,0 +1,457 @@
+\input{preamble}
+\newcommand{\lean}[1]{{\small\ttfamily\color{accent}#1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\frakm}{\mathfrak m}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\markline}[1]{\noindent{\color{muted}\sffamily\small #1}\par}
+\newcommand{\sect}[1]{\clearpage\section*{#1}}
+\newcommand{\tagline}[1]{\vfill{\color{accent}\hrule height .5pt}\vspace{5pt}
+\noindent{\small\sffamily\color{muted}#1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{empty}
+\begin{document}
+
+\newcommand{\wt}{\mathsf w}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\li}{\operatorname{Li}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ch}{\mathcal A}
+\newcommand{\scale}[1]{S_{#1}(T)}
+\newcommand{\cost}{L(T)}
+\newcommand{\cond}{\mathcal W}
+\noindent{\sffamily\bfseries\LARGE\color{ink} Conditional prime selection\\[4pt]
+in abelian extensions\par}
+\vspace{6pt}
+{\color{accent}\hrule height 1.1pt}
+\vspace{4pt}
+\markline{Companion to Lemmas 1.4 and 5.3 of \emph{Rank stability and Selmer groups in abelian extensions of the rationals}}
+
+A marked prime has to satisfy a prescribed list of local values. After
+seeing one copy of the prime we may choose a new test field and sample
+a second copy with the same list. Does the second Frobenius still have
+the predicted distribution when the list grows with the conductor?
+The issue is that a very small probability appears in the denominator.
+
+\subsection*{The result}
+Fix the odd prime $p$, a bound $Q$ for the scalar order $q=p^k$, and
+a bound $D$ for the degree of the test field over the cyclotomic base.
+Set $T=\lceil\log\log X\rceil$. In the setting of the two lemmas,
+away from histories of total probability $o(1)$, the following holds
+uniformly for all feasible width and evaluation conditions with
+$|B|\le T^2+O(1)$. Let $\widehat P$ be the empirical law on the conjugacy
+classes of the test group, counting an omitted prime in the denominator
+only. Let $P$ be the corresponding conditional group law. Then
+\[
+ \boxed{\quad T^2\sum_{x\in\ch}|\widehat P(x)-P(x)|=o(1).\quad}
+\]
+Every possible class event has empirical probability at least $1/(2D)$
+for large $X$. The number of admissible marks exceeds any fixed power
+of $\log X$. The same conclusions hold with a lower bound on the
+\emph{mass of the condition} in place of the length bound, as on page 7.
+
+\subsection*{What Lean checks}
+\lean{Marked.conditional\_prime\_law} starts with counts for individual
+conjugacy classes at two endpoints, in groups of order at most $Dq$.
+It proves the displayed conclusion in rational epsilon form. A signed
+counting identity over $\Z/q\Z$ replaces complex Fourier inversion.
+Separate theorems control exceptional histories, repetitions and
+adaptive trials. The arithmetic realization and the external analytic
+estimates on pages 5--6 remain mathematical inputs.
+
+\subsection*{Independent verification}
+A fresh GPT-6.3 reviewer rebuilt and replayed the 17 modules used by
+the final theorem. The full project separately passed a clean build
+and kernel replay for all 53 source modules plus the root import.
+
+\tagline{The conditional estimate is one part of the proposed rank stability argument.
+The full theorem for elliptic curves has not been formalized.}
+
+\sect{Which prime is being sampled?}
+Fix $F=\Q(\zeta_{p^h})$, $1\le k\le h$, and $q=p^k$. For the cyclic
+case take $h=k=1$, independently of the number of selected positions.
+Outside the fixed bad primes, a rational prime $t\equiv1\bmod p^h$
+admits $\varphi(p^h)$ markings of the specified inertia type. They
+are the degree-one primes $\mathfrak t$ of $F$ over $t$. With compatible
+roots of unity the local value $a_b$ at a rational prime $b\ne t$
+is characterized by
+\[
+             \zeta_q^{a_b}\equiv b^{(t-1)/q}\pmod{\mathfrak t}.
+\]
+This is the action of arithmetic Frobenius on $b^{1/q}$, since
+raising the root to the $t$th power multiplies it by $b^{(t-1)/q}$.
+The test uses a mark, so counting once per rational prime would
+generally give the wrong law on the local values.
+
+\subsection*{The two probability spaces}
+Write $M/F$ for the chosen Galois test field, $U=\Gal(M/F)$ and
+$R=\Z/q\Z$. For the prescribed set $B$ let
+\[
+ G=\Gal\big(M(b^{1/q}:b\in B)/F\big),\quad
+ \rho:G\longrightarrow U,\qquad \kappa:G\longrightarrow R^B.
+\]
+The class label is $c(g)=[\rho(g)]\in\ch=\Cl(U)$.
+The width cut is a predicate $W$ on $\ch$. Fix $a\in R^B$ and put
+\[
+ \cond=\{g:\kappa(g)=a,\ W(c(g))\},\qquad w=|\cond|/|G|>0 .
+\]
+For a uniform $g$ in $\cond$, the law of $c(g)$ is $P$.
+
+Let $Y$ contain the marked degree-one primes in the interval after
+the fixed exclusions and before the two cuts. Write $g_y$ for a
+Frobenius representative. At primes over the already exposed support,
+use any lift of the data in the smaller torsion and radical field, where
+the marked prime is unramified. A lift exists by restriction. Mark
+these primes inactive. The set $Y_\cond=\{y:g_y\in\cond\}$ includes
+inactive marks. Precisely,
+\[
+ \widehat P(x)=
+ \frac{\#\{y\in Y_\cond:y\text{ active},\ c(g_y)=x\}}{|Y_\cond|}.
+\]
+All conditions use only the class and the abelian readings. At an
+inactive mark only the width and the readings matter.
+
+\subsection*{A check with dependent readings}
+In the finite test in \lean{finite\_check.py}, take
+$G=\SL_2(\F_3)\times\Z/9$ and let $t$ be the quotient by the
+quaternion subgroup of order eight in the first factor. Use
+$\kappa(x,z)=(z,3t(x),2z+3t(x))$. Only 27 of the 729 vectors occur.
+The script checks 162 feasible combinations of a vector and a nonempty
+width cut. Scoring one mark zero in the numerator leaves a
+detectable deficit of $1/|Y_\cond|$ in its cell.
+
+\tagline{\lean{Marked.cell\_mean} and \lean{Marked.to\_raw} check the sampling convention.
+The marking and Frobenius identifications are used on paper.}
+
+\sect{One scalar detects a whole vector}
+For $u,v\in R^B$, put $u\cdot v=\sum_b u_bv_b$ and $t_0=p^{k-1}\in R$.
+The following identity uses only integers.
+\[
+ \sum_{u\in R^B}
+ \big(\one_{u\cdot v=0}-\one_{u\cdot v=t_0}\big)
+       = q^{|B|}\one_{v=0}.                                      \tag{1}
+\]
+For $v=0$ every summand is one. Otherwise pick a nonzero coordinate
+$v_b=p^j z$ with $j<k$ and $z$ a unit. A vector supported there with
+entry $p^{k-1-j}z^{-1}$ has dot product $t_0$. Translation by this
+vector bijects the zero fibre with the $t_0$ fibre. This also explains
+why $1$ would be a wrong replacement for $t_0$. Over $\Z/9\Z$ and
+$v=(3)$ the image is $\{0,3,6\}$. Each value has three preimages,
+and there are none over $1$. The argument includes $B=\varnothing$.
+
+\subsection*{What the analytic estimate has to see}
+Apply (1) to $v=\kappa(g)-a$. For fixed $u$ the signed summand times
+$\one_{W(c(g))} f(c(g))$ depends only on the class in $U$ and the scalar
+$u\cdot\kappa(g)$. Choose integer representatives for $u_b$ and set
+\[
+ \alpha_u=\prod_b(b^{1/q})^{u_b},\qquad
+ M_u=M(\alpha_u),\qquad G_u=\Gal(M_u/F).
+\]
+Then $\alpha_u^q=\prod_b b^{u_b}$ and
+$g(\alpha_u)/\alpha_u=\zeta_q^{u\cdot\kappa(g)}$.
+The fixed roots of unity make the scalar a homomorphism.
+The pair consisting of restriction to $M$ and this scalar embeds
+$G_u$ into $U\times R$. In particular $|G_u|\le Dq$.
+
+A pair consisting of a \emph{class} in $U$ and a scalar is either
+absent or a single class of $G_u$. Indeed a conjugator in $U$ lifts
+by surjectivity, preserves the scalar and thus gives the specified
+element by injectivity of the pair. Restriction from $G$ to $G_u$
+preserves uniform measure. This argument works when the radical
+already lies in $M$.
+
+\subsection*{Why the joint distribution matters}
+In the preceding example the 729 scalar probes give quotient
+orders 24, 72 and 216 with multiplicities 81, 162 and 486.
+The scalar can already be determined by the first factor or can
+introduce another factor of three or nine. Treating the scalar as
+uniform on $R$ independently of the first factor fails on the first two
+groups of probes. The calculation above uses the actual class sizes
+in each quotient.
+
+\tagline{\lean{Probe.orthogonality}, \lean{Kummer.Radicals.descend} and
+\lean{ClassCounts.bounded\_counts} separate the counting identity,
+the group action and the use of the small quotient.}
+
+\sect{The finite error budget}
+Let $n=\pi_F(H_1)-\pi_F(H_0)>0$. At each endpoint assume a
+count for every class $C$ of every $G_u$ with
+\[
+ \left|\pi_C(H_i)-\pi_F(H_i)\frac{|C|}{|G_u|}\right|\le R_i.
+\]
+In each class the endpoint difference equals the active count plus
+between zero and $Z$ extra primes. Suppose that $Y$ has at most
+$Z$ inactive marks. Restoring any subset of them changes the
+difference from the raw count to a number in $[-Z,Z]$. Thus the same
+budget works for both the numerator and the denominator. Put
+\[
+          e=\frac{R_1+R_0+Z}{n},\qquad E=|\ch|\,q\, e .
+\]
+For any class function $|f|\le1$, let $x$ be its active sum over
+$Y_\cond$ divided by $n$ and put $y=|Y_\cond|/n$. Let
+$v=|G|^{-1}\sum_{g\in\cond} f(c(g))$. Each scalar test costs at most
+$E$ by summing over pairs. Averaging (1) costs no further factor.
+Hence $|x-v|\le E$ and $|y-w|\le E$.
+
+\subsection*{The cost of division}
+When $E<w$, we have $y>0$ and $|x|\le y$. The identity
+\[
+ w(x/y-v/w)=(x-v)+(w-y)x/y
+\]
+gives an error at most $2E/w$. Apply this inequality with
+$f(x)=\operatorname{sgn}(\widehat P(x)-P(x))$, taking either sign
+at zero. This single rational test gives
+\[
+           \sum_x|\widehat P(x)-P(x)|\le 2E/w.                   \tag{2}
+\]
+The triangle inequality now covers every complex test of modulus
+at most one. No factor of one half is used for the subprobability law.
+
+\subsection*{A sharper threshold for positive events}
+Given $\kappa=a$, the restriction to $U$ is uniform on a coset of
+$\rho(\ker\kappa)$. Cutting by width leaves a uniform subset of at most
+$D$ elements. Every possible event therefore has group probability
+at least $1/D$. Its joint mass and $w$ are each at least
+$1/(Dq^{|B|})$ by counting in the compositum. If $3E\le1/(Dq^{|B|})$,
+the numerator retains at least $2/3$ of its ideal value and the
+denominator is at most $4/3$ of its ideal value. This gives $1/(2D)$.
+
+\tagline{\lean{Selection.Model.from\_endpoints}, \lean{Discrepancy.all\_labels}\\
+and \lean{Selection.Model.positive\_from\_endpoints} give the absolute and relative estimates.}
+
+\sect{One exceptional set for every exposure}
+Let $m_0,m_1$ be the two completed outside-$pN$ conductors. They
+may share almost all their primes. The argument below needs only the
+marginal divisor bound
+\[
+ \Prob(s\mid m_i)\le C\, W_0^{\omega(s)}/s
+\]
+for square-free $s$ prime to $pN$, with fixed $C,W_0$. On retained
+data this is a bound for the original mixture. Discarded outcomes
+have zero mass. The bound is never invoked after fixing rare values.
+
+If $s\mid m_0m_1$, allocate each prime of $s$ to one copy in which it
+occurs. Bounding an intersection by the geometric mean of the two
+masses gives
+\[
+ \Prob(s\mid m_0m_1)
+ \le \sum_{uv=s}\sqrt{\Prob(u\mid m_0)\Prob(v\mid m_1)}
+ \le C(2\sqrt{W_0})^{\omega(s)} s^{-1/2}\ll s^{-1/3}.
+\]
+The last inequality absorbs primes below $(4W_0)^3$ into a constant.
+One copy is covered by taking the two conductors equal.
+
+\subsection*{A quantitative bound}
+Take $D_*=DQ\max_F[F:\Q]$. For a bad Galois extension $V/F$ of
+relative degree at most $DQ$ let $s_V$ be the product of rational
+primes outside $pN$ under its ramification. Then
+$\Delta_V\le C_0 s_V^{D_*}$. Primes larger than $D_*$ are tame
+and the different exponents at smaller primes are bounded in fixed
+degree. The cyclotomic base is ramified only at $p$.
+
+Fix $0<\epsilon<1/(12D_*)$. By Lemke Oliver--Smith, Definition 1.8
+and Theorem 1.9, the cumulative count of such $\epsilon$-bad fields
+below $Y$ is $O(Y^{1/(12D_*)})$. At any stage the revealed support
+divides $m_0m_1$. Thus a bad field encountered at \emph{any} stage with
+$\Delta_V\in[Y,2Y)$ costs in total
+\[
+             O\big(Y^{1/(12D_*)-1/(3D_*)}\big)=O(Y^{-1/(4D_*)}).
+\]
+Summing above $Y_0$ gives $O(Y_0^{-1/(4D_*)})$, including the finite
+choice of bases. This bound is independent of the number of trials.
+
+\tagline{\lean{Support.BadFields.exceptional\_power} uses bands of ratio $2^{12D_*}$.\\ \lean{Boxes.exceptional} applies it to the retained mixture.}
+
+\sect{Applying the two analytic theorems}
+Write $L_X=\log X$. Take $\eta=1/20$ in Lemma 5.3 and $\eta=1$
+in Lemma 1.4. With $H$ the lower endpoint, the interval ratio is
+$1+L_X^{-a_0}$ for $a_0=2$ and $1$ respectively, and
+$\log H\gg L_X^\eta$. Set $Y_0=\exp(L_X^{\eta/3})$.
+
+\subsection*{Checking Lemke Oliver--Smith, Theorem 6.7}
+Each field $M_u$ has degree at most $DQ$ over $F$. Its absolute
+discriminant is $\ll X^{2D_*}$ by the same local bound, since the
+ramification support outside $pN$ divides the completed product.
+Both endpoints exceed every fixed power of $\log\Delta_{M_u}$.
+The bad extensions in the theorem are those \emph{contained} in $M_u$.
+They are supported on the primes already available to the test.
+Off the exceptional histories of page 5 each satisfies
+\[
+        (\log(3\Delta_V))^2\ll L_X^{2\eta/3}=o(\log H).
+\]
+The extra real-zero condition in Definition 6.3 concerns quadratic
+extensions. The image on $E[p]$ over $F$ is $\SL_2(\Fp)$ by the
+full-image hypothesis and the cyclotomic intersection. Its elementary
+generators have odd order, and the kernel in $G_u$ is a $p$-group.
+This precludes a quadratic quotient, including at $p=3$. Thus for
+either endpoint $t$ and every class $C$ of $G_u$ the error from
+$\pi_F(t)|C|/|G_u|$ is at most
+$(t/\log t)\exp(-c\sqrt{\log t})$ with uniform $c>0$.
+
+\subsection*{Counting the whole interval}
+For the fixed base use
+$\pi_F(t)=\li(t)+O_F(t e^{-c_F\sqrt{\log t}})$, obtained for example
+from Thorner--Zaman (1.2) on $F/F$. A fixed exceptional zero
+$\beta<1$ contributes $O_F(t^\beta)$, absorbed here. Subtraction
+gives $n\asymp H/(L_X^{a_0}\log H)$. Higher residue degrees cost
+$O_F(\sqrt H)$ and the primes over $pN$ and the exposed product
+cost $O_F(\log X)$. These bounds cover both uses of $Z$ on page 4.
+After division, $e\ll\exp(-c' L_X^{\eta/2})$ for a smaller $c'>0$.
+
+\tagline{\href{https://arxiv.org/pdf/2405.08383}{Lemke Oliver and Smith, arXiv:2405.08383},
+Definitions 1.8 and 6.3, Theorems 1.9 and 6.7.
+\href{https://arxiv.org/pdf/1803.02823}{Thorner and Zaman, arXiv:1803.02823}, equation (1.2).
+These analytic theorems are external to Lean.}
+
+\sect{When the list of readings can grow}
+By (2) a sufficient criterion is $T^2 E/w\to0$. In the manuscript
+$w\ge1/(Dq^{|B|})$, so the loss from division is $\exp(O(T^2))$.
+One can instead use the actual joint mass $w$. With the same uniform
+analytic estimates, any fixed $\delta\in(0,c')$ permits
+\[
+        \log(1/w)\le(c'-\delta)(\log X)^{\eta/2}.                 \tag{3}
+\]
+Indeed $E\le DQe$ and $T^2e^{-\delta(\log X)^{\eta/2}}\to0$.
+Also $|Y_\cond|\ge n(w-E)$, which beats any power of $\log X$.
+For example it suffices that
+$\log|\im\kappa|+\log D$ satisfy (3), because conditional on any
+possible vector at least a $1/D$ fraction of the coset survives a
+feasible width cut. The ramification and discriminant budgets must
+still hold. This relaxation concerns sampling alone.
+
+\subsection*{The precise version in Lean}
+The checked proof uses rational bounds. Choose positive integers $m,d$
+with $m>2\log 2/\eta$ and $d\log 2>3$. Write
+\[
+ \scale m=2^{\,2^{\lfloor T/m\rfloor}},\qquad \cost=2^{dT+c}.
+\]
+Then $\log\scale m=o((\log X)^{\eta/2})$. For large $X$ we have
+$H\ge(\scale m)^4$, and the logarithmic integral increment exceeds
+$H/\cost$ with room to round both main terms to rationals. Take
+$I.\mathrm{hi}, I.\mathrm{lo}$ to be actual base counts. The two
+base remainders and both class remainders are at most $H/\scale m$,
+and $Z^2\le H(\cost)^2$. These are the inputs of \lean{Increments}.
+For a nonintegral endpoint one may use an integer height scale
+comparable with $H$ throughout. The lemma \lean{Base.grows} proves
+the positivity required to construct the interval.
+
+Under these inputs the checked law allows either
+$|B|\le T^2+b_0$ or
+\[
+                        \scale m\, w\ge\scale r
+\]
+for fixed positive integer $r$. Take $r>m$ to allow small masses.
+For example $|G|^2\le\scale m$ suffices with $r=2m$ for large $T$.
+For any $\varepsilon>0$, $K\ge0$ rational and integer $\ell\ge0$,
+one cutoff gives $T^2\|\widehat P-P\|_1<\varepsilon$ and
+$|Y_\cond|>K2^{\ell T}$ for every such model.
+
+\tagline{The logarithmic comparisons and (3) are on paper. The two explicit
+rational alternatives are in \lean{PrimeLaw.lean}.}
+
+\sect{From one step to an adaptive search}
+Discard collisions in the selected intervals and enforce the conductor
+cut with their upper endpoints. Once outside choices, occupied
+intervals and required types are fixed, every allowed tuple of
+marks has the same weight. This is the product description from
+Sections 1.3 and 5.3 of the manuscript. Conditioning on a separate
+vector in each position restricts each factor separately. Conditioning
+on a constraint coupling positions would require a new argument.
+
+\subsection*{Revealing the first copy}
+Draw two independent tuples with replacement given the vector
+labels. Reveal the whole first copy, then reveal positions of the
+second. If a history $A$ specifies the labels and depends only on the
+baseline and the past, at an unrevealed position we have
+\[
+ \Prob(A\ \text{and success})=\Prob(A)\,\widehat P(\text{target}).
+\]
+The target, test field and lifts can depend on that history. In Lean,
+\lean{Marked.endpoint\_of\_history} uses a bijection between the
+unrevealed cell and $Y_\cond$, with pointwise identification of the
+active success event. The identity holds even for zero-mass histories.
+
+\subsection*{Paying for exceptions only once}
+In $s$ blocks of $b$ trials, search for one required hit in each block,
+stopping at its first success. At each live history the conditional
+probability of success is at least $1/(2D)$. On a newly exceptional
+history stop and charge the common discard set. A repeated prime
+can be charged on its draw. The total mass of discard or failure on
+the target set is at most
+\[
+      \Prob(\text{discard})+s\left(1-\frac{1}{2D}\right)^b .
+\]
+This follows by contraction of the pending mass for each block.
+It never requires the law conditional on future success. With at
+most $J$ markings above one rational prime and at least $n_0$ marks
+per qualifying cell, the extra repeat cost across $k_0$ positions
+is at most $k_0J/n_0$. For $k_0=O(T^2)$ the abundance bound suffices.
+
+\subsection*{The cyclic width cut}
+For widths $\{0,1\}$ a lift of $-I$ fixing the readings translates
+every nonsilent matrix to a silent one. In odd characteristic a
+determinant-one matrix with eigenvalue $1$ cannot also have eigenvalue
+$-1$. Translation is injective, so the conditional silent probability
+is at least $1/2-o(1)$. This uses a separate symmetry of the action.
+
+\tagline{\lean{Relative.failure}, \lean{Repeats.retained} and \lean{GroupLaw.silent\_probability}
+address the three distinct estimates.}
+
+\sect{What to check in the source}
+The new development adds 22 modules to the earlier 31. In namespace
+\lean{Selmer}, start with \lean{Marked.conditional\_prime\_law} in
+\lean{PrimeLaw.lean}. The cutoff precedes the quantifiers over
+the finite models, so the bound applies uniformly as the history
+changes. In particular, the proof never asks for pre-existing
+estimates conditional on a vector.
+
+\subsection*{Reading the hypotheses}
+\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.33\linewidth}p{.64\linewidth}@{}}
+\toprule
+\textbf{Source object} & \textbf{What a number theorist supplies}\\
+\midrule
+\lean{Selection.Model} & The actual restriction maps, the class
+quotient, the uniform degree bound and a feasible condition.\\
+\lean{ClassCounts.Scalar} & The restriction onto the one-radical
+field and its two readings. See \lean{Kummer.lean} for the
+group action calculation.\\
+\lean{ClassCounts.Endpoints} & The two integer counts for a small
+class, their absolute errors and the number of extra primes
+relative to the active marks.\\
+\lean{Increments} & The base main-term increment and the rational
+majorants on page 7.\\
+\lean{Support.BadFields} & Discriminant versus ramified support and
+a cumulative upper bound for bad fields, used separately on page 5.\\
+\lean{Boxes.completed} & A mixture of retained boxes with the
+original marginal divisor bound. The theorem transfers the bound
+to the two completed copies.\\
+\lean{Relative.failure} & A search with past-measurable decisions,
+valid tests and a discard set covering interruptions.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\subsection*{Scope of the review}
+Independent AI referees examined the manuscript, the formal
+translation and the final class-count theorem in separate fresh
+contexts. The manuscript now specifies the quantitative prime ideal
+estimate and distinguishes the limiting transition from its finite
+approximation. The review summaries and prompts are in
+\lean{Prime\_Reviews.md}. No human referee has certified these claims.
+
+The next arithmetic checks are the conductor-to-product identification,
+the realization of the small fields and endpoint estimates, and the
+instantiation of the actual adaptive searches. The cochain comparison
+in the earlier supplement is a separate issue. The full density
+theorem still requires these arithmetic arguments.
+
+\tagline{Reproduction instructions and the transcript are in \lean{lean/README.md}
+and \lean{lean/CHECKS.txt}. The replay audits local declarations using the Lean kernel.}
+\end{document}

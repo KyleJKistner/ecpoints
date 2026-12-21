@@ -1,0 +1,166 @@
+\input{style}
+\hypersetup{pdftitle={Stable cyclic steps at odd primes including three}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE \quad / \quad STABLE EXTENSIONS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Stable cyclic steps at odd primes\\[3pt] including three\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} Auxiliary ramification with no new local Selmer classes\par}
+\vspace{9pt}\hrule\vspace{12pt}
+
+Let $K$ be a number field, $p$ an odd prime and $E/K$ an elliptic curve of any rank. Let $\rho$ be the action on $V=E[p]$. Write $D(L/K)=\Nm_{K/\Q}\mathfrak d_{L/K}$. No endomorphism or finiteness conjecture is assumed.
+
+\newtheorem*{mainodd}{Theorem}
+\begin{mainodd}
+Suppose $\rho(G_K)$ contains $\SL_2(\F_p)$. Fix finitely many places of $K$ to split completely, a finite extension $H/K$ to avoid and a finite list of rational primes to exclude from ramification. Put
+\[
+ h=[K(\mu_p):K],\qquad
+ \delta=\frac1h\left(1-\frac{p}{p^2-1}\right),\qquad
+ \kappa=(p-1)\delta.
+\]
+There are
+\[
+ \gg X^{1/(p-1)}(\log X)^{\kappa-1}
+\]
+cyclic extensions $L/K$ of degree $p$, counted once up to $K$-isomorphism, satisfying the prescribed splitting and exclusions, with
+\[
+    D(L/K)\le X,\qquad [LH:H]=p,\qquad E(L)=E(K).
+\]
+Each can be required to ramify at a prime $\mathfrak q$ of absolute residue degree one, of norm $\gg X^{3/(4(p-1))}$, with no other ramification in $L/K$ over the same rational prime. This rational prime is unramified in the normal closure of $H/\Q$. With $\Nm\mathfrak q\asymp X^{1/(p-1)}$ one obtains $\gg X^{1/(p-1)}/\log X$ extensions. All constants may depend on the fixed data.
+\end{mainodd}
+
+For example, over $\Q$ at $p=3$ with full image this gives $\gg X^{1/2}(\log X)^{-3/8}$ stable cyclic cubics. This is a lower count, insufficient to deduce a positive proportion among cyclic cubics or among all cubic fields. One such field suffices as a fixed earlier step in a tower.
+
+\vfill
+\noindent{\footnotesize\color{muted}AI-assisted research draft for specialist review. The argument adapts Mazur--Rubin [MR]. No priority or formal verification claim is made.}
+\newpage
+\section{The selection of ramified primes}
+The method, the critical and silent primes, and the logarithmic exponent come from [MR, \S\S9 and 11]. Their hypothesis (H.5) excludes a cyclic quotient of order $p$ over $K(\mu_p)$. At $p=3$, $\SL_2(\F_3)$ has a normal quaternion subgroup with quotient $C_3$. We therefore select critical primes without prescribing their action on radicals of units. A separate argument, using $-I$, lets us meet the unit constraints afterwards. We only need degree $p$.
+
+Choose a finite set $S$ containing the prescribed places, all places above excluded rational primes, the archimedean places, the places over $p$ and all places of bad reduction. Enlarge it so its finite primes generate $\Cl(K)$. For $v\notin S$, write
+\[
+ U_v=H^1_{\ur}(K_v,V)=V/(\Fr_v-1)V.
+\]
+This is the ordinary local Kummer image. Indeed $E$ has good reduction and multiplication by $p$ is invertible on the formal group. Unramified division follows by lifting from the algebraic closure of the residue field, and both spaces have dimension $\dim V^{\Fr_v}$. Call a prime \emph{critical} if its Frobenius on $V$ is nontrivial unipotent and \emph{silent} if the Frobenius has determinant one and no eigenvalue one. The corresponding dimensions of $U_v$ are one and zero. The Weil pairing implies $\Nm v\equiv1\bmod p$ in either case.
+
+\begin{lemma}
+There is a finite set $T$ of critical primes outside $S$ such that
+\[
+ \Sel_p(E/K)\longrightarrow \bigoplus_{v\in T}U_v
+\]
+is an isomorphism.
+\end{lemma}
+\begin{proof}
+If no nonzero classes remain, stop. Otherwise let $c$ be a cocycle for a nonzero class vanishing at previously selected primes. Its restriction to $G_{K(V)}$ is a surjective homomorphism to $V$. Indeed $H^1(\rho(G_K),V)=0$, since the central element $-I$ acts as the identity on group cohomology by inner action and also as $-1$ on coefficients. Inflation--restriction gives nonvanishing and irreducibility gives surjectivity.
+
+Choose $g\in G_K$ acting by a nontrivial unipotent $u$. Multiplying on the left by an element of $G_{K(V)}$ makes $c(g)$ nonzero modulo $(u-1)V$. This condition is invariant under conjugating $g$ and transporting the quotient. Apply Chebotarev to the finite joint image of $(c,\rho)$ in $V\rtimes\GL(V)$. A fresh prime in this conjugacy class lowers the dimension of the kernel by exactly one. Iteration gives the isomorphism.
+\end{proof}
+
+\paragraph{Relaxing local conditions.}
+A class of $H^1(K,V)$ satisfying ordinary Kummer conditions off $T$ automatically satisfies them at $T$. Pair it with every ordinary Selmer class via the Weil pairing and sum local invariants. Terms off $T$ vanish by local Kummer self-duality and the total is zero by reciprocity. By the lemma its localizations at $T$ annihilate $\bigoplus U_v$, which is its own annihilator by local Tate duality.
+\newpage
+\section{Solving the unit constraints}
+
+Let $B=\OO_{K,S}^{\times}/(\OO_{K,S}^{\times})^p$. The natural map into $K^\times/K^{\times p}$ is injective by valuations outside $S$. The group $B$ is finite by the $S$-unit theorem.
+
+\begin{lemma}\label{detector}
+There is a finite set $T_0$ of silent primes outside $S\cup T$ such that
+\[
+ B\longrightarrow \prod_{v\in T_0}\OO_v^\times/(\OO_v^\times)^p
+\]
+is injective. Here $\OO_v$ is the local ring of integers.
+\end{lemma}
+\begin{proof}
+Take a nonzero class represented by $b$. It remains nonzero over $K(\mu_p)$ by the degree, which divides $p-1$. Choose $g\in G_{K(\mu_p)}$ moving a $p$th root of $b$. If $\rho(g)$ has eigenvalue one, both eigenvalues equal one, since it has determinant one. Take $a\in G_K$ lifting $-I$. It fixes $\mu_p$, so $a^p$ fixes the $p$th root of $b$, whereas $\rho(a^p)=-I$. Replacing $g$ by $a^p g$ in this case preserves its action on that root and makes both eigenvalues $-1$.
+
+Chebotarev applied to $K(V,\sqrt[p]{b})/K$ gives a silent prime outside any specified finite list at which the class is nonzero. Indeed Frobenius fixes $\mu_p$ and moves every $p$th root of $b$. This holds for its conjugates, and $b$ is a unit at the chosen prime. Repeat for every nonzero element of $B$.
+\end{proof}
+
+Fix any nonempty finite set $R$ of silent primes outside $S\cup T\cup T_0$. At each prime of $R\cup T$ independently prescribe a nonzero homomorphism from the units to the additive group $\F_p$. There are $p-1$ choices per prime because the residue multiplicative group is cyclic of order divisible by $p$ and the higher units are pro-$\ell$ for $\ell\ne p$. By dualizing Lemma~\ref{detector} we can choose unit characters on $T_0$ so the sum is zero on $B$. Elsewhere outside $S$ use zero on units, and on $S$ impose the zero character on each full local group.
+
+This gives a continuous idèle class character. Indeed the idèles are the product of $K^\times$ with
+\[
+ \prod_{v\in S} K_v^\times \times \prod_{v\notin S}\OO_v^\times
+\]
+since the primes of $S$ generate the class group. The intersection is the diagonal group of $S$-units, on which the local sum vanishes. By global class field theory the resulting cyclic degree-$p$ extension splits at $S$, ramifies at every prime of $T\cup R$, and has additional ramification only in $T_0$. Every ramified prime is tame and totally ramified. With $R$ fixed, distinct prescriptions give distinct characters, and each field corresponds to exactly $p-1$ nonzero scalar multiples of a character.
+
+\paragraph{Scope of the correction.}
+The silent primes in $T_0$ may be reused for every choice of $R$. Their local conditions give no global obstruction in the argument below. This replaces the need to keep all the critical primes split in a Kummer extension of the $S$-units.
+\newpage
+\section{Why these extensions add no rank}
+
+Here we give the prime-degree calculation directly. It is the trace-zero version of [MR, Lemma 7.3, Proposition 7.8, Proposition 8.8 and the proof of Proposition 9.17(ii)]. Write $A$ for the kernel of the trace $\Res_{L/K}E\to E$. Geometrically its points are tuples $(P_i)_{i\bmod p}$ with $\sum_iP_i=0$. Choose a cyclic numbering for which a generator $\sigma$ of $\Gal(L/K)$ acts by $(\sigma P)_i=P_{i+1}$. This permutation commutes with the Galois descent action. The endomorphism $\lambda=1-\sigma$ of $A$ has finite kernel the diagonal copy of $V$ and is an isogeny. Thus
+\[
+         A(K)/\lambda A(K)\hookrightarrow H^1(K,V).
+\]
+
+For $P\in A(K)$ solve $\lambda Q=P$ over an algebraic closure. Explicitly,
+\[
+  Q_{i+1}=Q_i-P_i,\qquad pQ_0=\sum_{j=0}^{p-2}(p-1-j)P_j .
+\]
+The second equation enforces $\sum_iQ_i=0$. The cocycle $gQ-Q$ is diagonal. Let $c$ be its class.
+
+\paragraph{Split and unramified places.}
+At a split place there is no permutation in the local Galois action. Reading the zeroth coordinate shows that $c$ is the ordinary Kummer image of the displayed weighted sum in $E(K_v)$. This includes all $v\in S$. At an unramified place outside $S$ the $P_i$ are defined over an unramified extension. We can divide the weighted sum by $p$ over the maximal unramified extension by good reduction, since $p$ is a unit. Inertia fixes all the $Q_i$, so $\loc_v c\in U_v$.
+
+\paragraph{Totally ramified places.}
+At every ramified $v$ put $w\mid v$ in $L$. All $P_i$ are defined over $L_w$ and have the same reduction $\overline P$ because they are conjugate and the extension is totally ramified. Thus $p\overline P=0$ and the weighted sum reduces to $[p(p-1)/2]\overline P=0$, using oddness. Choose $Q_0$ in the formal group over $L_w$ by invertibility of $p$ there. All $Q_i$ are then defined over $L_w$, so $c$ restricts to zero over $L_w$. Restriction on $U_v$ is injective, since the residue fields coincide and $V$ is unramified. At a silent place the entire local $H^1$ vanishes by local duality and the Euler characteristic formula away from $p$, since $V$ is self-dual with Tate twist and has no invariants.
+
+Hence $c$ is ordinary off $T$, and therefore ordinary everywhere by Section 1. At $T$ it is both unramified and zero after restriction, so vanishes locally. The isomorphism of Section 1 forces $c=0$. Thus $\lambda$ is surjective on $A(K)$. If $A(K)$ had positive rank, its rationalization would be a nonzero vector space over $\Q(\zeta_p)$ since $\sum_i\sigma^i=0$ on $A$. The absolute determinant of $\lambda$ would be a positive power of $p$, contradicting surjectivity on the free quotient. Consequently $\rk E(L)=\rk E(K)$, as trace has image containing $pE(K)$.
+\newpage
+\section{Counting and the marked prime}
+
+There are only finitely many rank-stable extensions of degree $p$ that add a point. Indeed $pP-\Tr_{L/K}P$ is torsion when the ranks agree. Its bounded degree gives finitely many possible values by Northcott and comparison of heights. Subtracting an element of $E(K)$ from $P$ lets us choose the trace from a fixed finite set of representatives modulo $pE(K)$. Multiplication by $p$ has finite fibres, so there are only finitely many possible representatives $P$. Each non-base point generates $L$ by primality of the degree. We may delete these finitely many fields.
+
+Let $\mathcal P$ be the silent primes outside $S\cup T\cup T_0$, excluding also the rational primes ramified in the normal closure of $H/\Q$ and the residue characteristics in $S\cup T\cup T_0$. Their Chebotarev density is $\delta$. Indeed the determinant image has size $h$ and its kernel is $\SL_2(\F_p)$. Exactly $p^2$ elements of this kernel have eigenvalue one, namely the identity and $p-1$ nontrivial unipotents per fixed line, among $p(p^2-1)$ elements.
+
+Put $C=\prod_{v\in T\cup T_0}\Nm v$ and $Y=X^{1/(p-1)}/C$. For each squarefree ideal $\mathfrak a$ supported on $\mathcal P$ with $\Nm\mathfrak a\le Y^{1/4}$ choose a prime $\mathfrak q$ of absolute degree one in $\mathcal P$ with
+\[
+             Y/(2\Nm\mathfrak a)<\Nm\mathfrak q\le Y/\Nm\mathfrak a .
+\]
+Chebotarev supplies $\gg Y/(\Nm\mathfrak a\log Y)$ choices uniformly for large $Y$, since the lower cutoff tends to infinity and primes of higher residue degree contribute $O_K(\sqrt z)$ up to norm $z$. Use $R$ equal to the support of $\mathfrak a\mathfrak q$. Tame total ramification gives $D(L/K)\le(C\Nm(\mathfrak a\mathfrak q))^{p-1}\le X$. Only $\mathfrak q$ ramifies above its rational prime, by the size gap and the exclusions. This also ensures $[LH:H]=p$ since $H$ cannot contain $L$ and $L/K$ is cyclic of prime degree.
+
+The ramified primes outside $T\cup T_0$ recover $\mathfrak a$ and $\mathfrak q$ by size, so different pairs count disjoint fields. For each pair Section 2 gives at least $(p-1)^{\omega(\mathfrak a)}$ fields, where $\omega$ counts prime ideal factors. Taking just $\mathfrak a=1$ yields the stated bound with the larger marked prime. For the full result we need
+\[
+  \sum_{\substack{\mathfrak a\ {\rm squarefree},\ \Nm\mathfrak a\le Y^{1/4}\\
+                   \operatorname{supp}(\mathfrak a)\subset\mathcal P}}
+         \frac{(p-1)^{\omega(\mathfrak a)}}{\Nm\mathfrak a}
+      \gg (\log Y)^\kappa .
+\]
+\newpage
+\section{The logarithmic factor}
+
+Restrict to primes of norm at most $z=Y^\eta$ for a small fixed $\eta>0$. Before the restriction $\Nm\mathfrak a\le Y^{1/4}$, the sum of these positive weights is
+\[
+       W(z)=\prod_{\substack{v\in\mathcal P\\\Nm v\le z}}
+                   \left(1+\frac{p-1}{\Nm v}\right)
+              \asymp (\log z)^\kappa .
+\]
+This follows from Mertens' theorem for Chebotarev sets [AKK] by taking logarithms and using convergence of the sum of inverse norm squares. After normalizing by $W(z)$ the primes occur independently, giving
+\[
+   \mathbf E\,\log\Nm\mathfrak a
+      =\sum_{\substack{v\in\mathcal P\\\Nm v\le z}}
+                \frac{(p-1)\log\Nm v}{\Nm v+p-1}
+      \ll_{K,p}\log z
+\]
+by the prime ideal theorem and partial summation. Choose $\eta$ small enough that this is at most $(\log Y)/8$ for large $Y$. Markov's inequality leaves at least half the weight on $\Nm\mathfrak a\le Y^{1/4}$. This proves the required lower bound. Multiplication by $Y/\log Y$ completes the proof. \hfill$\square$
+
+\paragraph{Use over an earlier field.}
+Suppose $K/k$ is any fixed extension with normal closure group $G$ acting on $d=[K:k]$ embeddings. The normal closure of each constructed $L/k$ has group $C_p^d\rtimes G$ in the induced imprimitive action. Indeed the block stabilizer acts through the regular $C_p$ on each fibre after identifying the embeddings by transport from a fixed fibre. This embeds the group in the indicated wreath product. At the prime below $\mathfrak q$ in $k$ the action on the block system has trivial inertia, and precisely one block ramifies since $\mathfrak q$ has relative residue degree one and no companion ramified place. Tame inertia gives a $p$-cycle supported on that block. Conjugation supplies every factor of $C_p^d$, and the projection to $G$ is surjective.
+
+\paragraph{References and limitations.}
+[MR] B. Mazur and K. Rubin, with an appendix by M. Larsen, \link{https://arxiv.org/abs/1503.04642}{Diophantine stability}, especially Proposition 9.17, Theorem 11.2, Example 11.3 and Lemmas 11.4--11.5. The construction here uses their approach and reproduces their exponent in the large-image setting. The unit adjustment explains why the displayed (H.5) in that paper is unnecessary for this prime-degree argument.
+
+\smallskip
+\noindent [AKK] S. Arango-Pi\~neros, D. Keliher and C. Keyes, \link{https://arxiv.org/abs/2103.14747}{Mertens' theorem for Chebotarev sets}, Theorem A.
+
+\smallskip
+\noindent The extra ramification condition controls the permutation group. It does not prove point stability over the entire normal closure of an iterated tower.
+\end{document}

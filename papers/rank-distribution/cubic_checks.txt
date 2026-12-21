@@ -1,0 +1,7 @@
+Degree-three isogeny substitution and both discriminants verified.
+E over F_3 has 2 points.
+E over F_5 has 9 points.
+E over F_13 has 10 points.
+Critical 7 and splitting data at 3, 13 and 19 verified for m=8.
+Discriminant -24 reduced forms [(1, 0, 6), (2, 0, 3)]
+Section 12 coefficient 0.000089400518

@@ -1,0 +1,253 @@
+\input{style}
+\hypersetup{pdftitle={Higher rank gains in fields of every degree}}
+\newcommand{\gain}{\Delta_E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\G}{\mathcal G}
+\newtheorem*{main}{Theorem A}
+\newtheorem*{second}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE\quad / \quad RANK DISTRIBUTIONS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Higher rank gains in fields of every degree\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} The contribution of subfields and a construction in primitive fields\par}
+\vspace{9pt}\hrule\vspace{10pt}
+Let $E/k$ be any elliptic curve over any number field. Write $\gain(K/k)=\rk E(K)-\rk E(k)$, $D_K=|\Disc(K/\Q)|$ and $\Omega(d)$ for the number of prime factors with multiplicity. Count fields once up to isomorphism over their base, with constants allowed to depend on the fixed data.
+
+\begin{main}
+In every degree $d\ge2$ there exist infinitely many $K/k$ with $\gain(K/k)\ge 2\Omega(d)$. In particular for every $d\ge2$,
+\[
+ \boxed{\quad
+  \#\{L/k:[L:k]=2d,\ D_L\le X,\ \gain(L/k)\ge 2\Omega(d)\}
+          \gg X .\quad}
+\]
+The latter fields can all be required to have the same subfield of degree $d$ over $k$. For $k=\Q$ the lower bound gives a positive fraction of \emph{all} quartics when $d=2$. It does so in any degree $2d$ with an $O(X)$ upper bound on the entire field count. 
+\end{main}
+A law supported on gains zero and one is therefore impossible for unrestricted quartic fields. The same mechanism works even if higher gains become rare among extensions of the penultimate field.
+\begin{second}
+For any fixed $E/\Q$ and every odd $d\ge3$,
+\[
+ \#\{K/\Q:[K:\Q]=d,\ D_K\le X,\ \Gal(K^{\rm nor}/\Q)=S_d,\
+                   \gain(K/\Q)\ge 2\}
+      \gg \frac{X^{1/(d+3)}}{(\log X)^2}.
+\]
+More generally, for $r\ge2$, put $g_r=1+3(r-1)2^{r-2}$. For odd $d\ge2g_r$ one may replace the gain threshold by $r$ and the exponent by $1/(d+g_r-1)$.
+\end{second}
+The fields in Theorem B have no proper intermediate fields. This count does not give a positive proportion in odd degree. Theorem A uses inherited points, whereas Theorem B constructs independent points in the field itself.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed arguments for specialist review. Neither theorem uses parity, BSD or finiteness of Tate--Shafarevich groups. Sections 7--8 give a separate conditional strengthening. No formal verification or claim of priority.}
+\newpage
+\section{From maps of curves to independent points}
+
+Let $C/k$ be a smooth projective geometrically integral curve, let $\pi:C\to\PP^1$ have degree $e$, and let $\phi_1,\ldots,\phi_r:C\to E$ be morphisms. Assume that no nonzero integral linear combination of these maps is constant. We record the height argument to ensure independence after specialization, including modulo the points already defined over $k$.
+
+The function
+\[
+                     (n_i)\longmapsto \deg\left(\sum_i n_i\phi_i\right)
+\]
+is a quadratic form, with degree zero for a constant map. This follows from the theorem of the square in its parallelogram form for the symmetric degree-one line bundle $\cO_E([0])$, pulled back to $C$. It is nonnegative on rational vectors by scaling, hence on real vectors by continuity. Its rational matrix cannot be singular, since then its kernel would have a nonzero integral vector. Thus it is positive definite.
+
+Take a Weil height $h_C$ for a divisor of degree one on $C$ over $\overline k$. For every fixed morphism $\phi:C\to E$, as $h_C(P)\to\infty$,
+\[
+           \widehat h_E(\phi(P))=\big(\deg\phi+o(1)\big)h_C(P).
+\]
+This follows from functoriality of heights and the height comparison on a curve, since a divisor of degree zero contributes $o(h_C)$. Indeed for any positive rational $\epsilon$ one can bound that divisor above and below in heights using ampleness of a divisor of degree $\epsilon$ plus or minus the degree-zero divisor. The comparison with canonical height costs $O(1)$.
+
+Apply this to $\phi_i$ and $\phi_i+\phi_j$. The canonical height pairing matrix divided by $h_C(P)$ tends entrywise to the positive definite matrix above. The same conclusion with the matrix scaled by $e^2$ holds if $\phi_i$ is replaced by $[e]\phi_i-T_i$ for fixed $T_i\in E(k)$.
+
+Now take $t\in\PP^1(k)$ with fibre an unramified single closed point of degree $e$, and let $P$ be one geometric point above it, with $K=k(P)$. The trace of $\phi_i(P)$ is a fixed $T_i\in E(k)$ independent of $t$. Indeed summing over each fibre defines a rational map $\PP^1\to E$ over $k$. It extends everywhere by properness and is constant by Riemann--Hurwitz. The points $[e]\phi_i(P)-T_i$ have trace zero. For all $t$ of sufficiently large height they are independent, as $h_C(P)\to\infty$ with $h(t)$, and the trace-zero subspace of $E(K)\otimes\Q$ intersects $E(k)\otimes\Q$ trivially. Thus $\gain(K/k)\ge r$.
+
+Hilbert irreducibility supplies such fibres, with $K$ linearly disjoint from any fixed finite extension. This version follows by applying irreducibility to the composite with a fixed finite Galois constant extension, using geometric integrality. One may also restrict $t$ to prescribed nonempty open sets at finitely many places by Hilbert irreducibility with weak approximation [H]. Repeated avoidance gives infinitely many distinct $K$.
+\newpage
+\section{A quadratic step for every curve}
+
+Write $E:y^2=f(x)=x^3+Ax+B$. We give one argument covering $j=0,1728$ as well. Let $t$ be an indeterminate and define
+\[
+ v=\frac{f'(t)^2}{4f(t)}-2t,\qquad
+ s=-1+\frac{f'(t)(t-v)}{2f(t)},\qquad
+ m=\frac{s^2 f'(t)}{f'(v)}.
+\]
+The double of $(t,y)$ has coordinates $(v,sy)$, hence $f(v)=s^2 f(t)$. Intersect the plane cubic $f(Z)=s^2 f(X)$ with the tangent $Z=v+m(X-t)$. Its residual intersection gives
+\[
+ h=-3\frac{v m^2-s^2t}{m^3-s^2}, \qquad T=t+h,\qquad U=v+mh,\qquad
+                 f(U)=s^2 f(T).
+\]
+Indeed substitution gives $(X-t)^2(3(vm^2-s^2t)+(m^3-s^2)(X-t))=0$.
+
+At any root $c$ of $f$ put $z=t-c$ and $b=f'(c)\ne0$. Directly,
+\[
+ v\sim b/(4z), \qquad s\sim-b/(8z^2),\qquad m\sim b/(12z^2).
+\]
+In particular $m^3-s^2$ is nonzero as a function. The leading terms give $h\sim-9z$,
+\[
+ T=c-8z+O(z^2),\qquad U\sim-b/(2z).
+\]
+Thus $f(T)$ has a simple zero at each $c$ and the normalization of $w^2=f(T)$ gives a geometrically integral double cover of the $t$-line. Its two maps to $E$ are
+\[
+                      P=(T,w),\qquad Q=(U,sw).
+\]
+They are independent modulo constant maps. Otherwise the ratio of the pulled-back invariant differentials $U'/(sT')$ is constant. Its limit at $c$ is $1/2$, so $P-[2]Q$ would have zero differential and hence be constant in characteristic zero. Yet at each of the three branch points just found its value is $(c,0)$, since $U$ has a pole there. These three values are distinct.
+
+Section 1 therefore gives infinitely many quadratic extensions with gain at least two. Equivalently the twist by $f(T(t))$ has rank at least two over $k$ for the selected $t$, as both points are anti-invariant. Moreover, at any place where $f$ has a root, including every real place, every local squareclass can be prescribed. Indeed $f(T(t))$ is a local coordinate at that root, and every squareclass contains elements arbitrarily close to zero. At other places one may fix any attained squareclass at a regular parameter where this function is finite and nonzero. These prescriptions are simultaneous for any finite list.
+\newpage
+\section{Covers of every other degree}
+
+\paragraph{Two independent maps.}
+Choose $u\in k^\times$ such that the nonzero roots of $f(x)$ and $f_u(x)=x^3+Au^4x+Bu^6$ are disjoint. This excludes only finitely many $u$, since the second set of roots is obtained by scaling the first by $u^2$. Normalize the projective curve with function field
+\[
+              k(x,y,z),\qquad y^2=f(x), \quad z^2=f_u(x).
+\]
+The radicals are independent even over $\overline k(x)$ by valuations at the distinct nonzero roots. Above each branch point of $x$ the ramification index is two over $\overline k$, since inertia is cyclic and has exponent two. There are at most seven branch points including infinity. Thus $2g-2\le -8+14=6$. The two maps
+\[
+                      (x,y), \qquad (x/u^2,z/u^3)
+\]
+to $E$ are independent modulo constants. Changing just the sign of one radical in a constant relation and subtracting would make twice its corresponding multiple constant.
+
+Above infinity are two $k$-rational points $P,Q$, distinguished by the residue $z/y=\mp1$, since $f_u/f$ is a square in $k((1/x))$ with constant term one. Both have $x$-pole order two and $y,z$-pole order three. The function $w=y-z$ has pole order three at $P$ and vanishes to order at least one at $Q$. Indeed $(y-z)(y+z)=f-f_u$ has pole order at most two there. The following functions therefore have the stated degrees, with no other poles.
+\[
+\begin{array}{c|ccccc}
+e&3&4&5&6&7\\ \hline
+\pi&w&x&w+x&y&xw+x\\
+\text{pole orders at }(P,Q)&(3,0)&(2,2)&(3,2)&(3,3)&(5,2)
+\end{array}
+\]
+For degree $e\ge8$ take the exact pole divisor $(e-2)P+2Q$. In fact every divisor of degree at least $2g$ is base point free by Riemann--Roch, and one can avoid two proper linear subspaces over the infinite field $k$. This constructs all required covers. At any real place one may arrange that the specialized field has a real embedding above that place: the curve has a smooth real point, so nearby unramified real points give an open interval of parameters.
+
+\paragraph{More maps.}
+With $r$ scalings having pairwise disjoint nonzero root sets, the analogous cover has degree $2^r$, at most $3r+1$ branch points of index two and genus at most $g_r$. The independent sign changes give $r$ independent maps. The same completion at infinity gives $2^{r-1}$ distinct rational points there. For $e\ge2g_r$ use the pole divisor $(e-2)P+2Q$ for any two of them. This also proves the higher threshold assertion on maps needed in Theorem B.
+\newpage
+\section{From one field to a linear lower count}
+
+\paragraph{Proof of Theorem A.}
+Factor $d$ into primes with repetitions. Starting at $k$, at each step apply Sections 1--3 over the current number field with $E$ base changed to it. This gives at least two additional independent points at each step, so that in the final $K$,
+\[
+                       \gain(K/k)\ \ge\ 2\Omega(d).
+\]
+At the final step take infinitely many choices, and then forget the tower. A bounded-degree field admits only boundedly many embeddings of a fixed penultimate field. Thus infinitely many $k$-isomorphism classes occur.
+
+Fix one such $K$. By the quadratic field count over $K$ [BSW, Theorem 2], there are $\asymp_K X$ quadratic $L/K$ with $D_L\le X$. Indeed $D_L=D_K^2\Nm_{K/\Q}\mathfrak d_{L/K}$. When forgetting the $K$-structure the multiplicity is at most $[K:k]$, by counting embeddings. Every one of these fields contains the earlier points. This proves the linear lower count. The quartic assertion follows from the unrestricted upper count of Bhargava [B]. \hfill$\square$
+
+\paragraph{Optimizing the inherited rank.}
+One can replace $2\Omega(d)$ by the additive function
+\[
+          b(d)=\sum_{p^j\parallel d}j\,b_p,\qquad
+          b_p=\max\big(\{2\}\cup\{r\ge 2:2g_r\le p\}\big).
+\]
+In particular large prime factors can contribute more than two. A second formulation does not require a chosen construction. If $K/k$ is \emph{any} fixed field of degree $d$ with gain $h$, the same linear lower bound in degree $2d$ applies at threshold $h$. Thus for any $d$ with a linear upper count in degree $2d$, an unbounded set of gains in degree $d$ would force positive lower density above every fixed threshold in degree $2d$. This implication does not assert such unboundedness.
+
+\paragraph{Why the denominator matters.}
+A linear lower bound is insufficient for a positive proportion against $O_\epsilon(X^{1+\epsilon})$ for every $\epsilon>0$. For sextics a recent counting claim of Bhargava and Lemke Oliver [BL], if accepted, supplies the stronger upper bound required here. The construction itself is independent of that input. Over $\Q$ the examples below describe the lower counts, with no assertion of exact gains.
+\[
+\begin{array}{c|rrrrrrr}
+ [L:\Q]&4&6&8&10&12&16&24\\ \hline
+ \text{threshold }2\Omega([L:\Q]/2)&2&2&4&2&4&6&6
+\end{array}
+\]
+\newpage
+\section{Two ramified primes and primitive fields}
+
+We prove Theorem B. Fix the degree-$d$ map $\pi$ of Section 3 over $\Q$ and let $g$ be the genus of its source. Infinity is a branch value. Riemann--Hurwitz gives at least one other branch value $\beta$. Pick a ramified point above $\beta$ and one above infinity, and a finite Galois extension of $\Q$ defining these points and their images.
+
+\paragraph{Parameter choice.}
+For a large real $H$ take distinct primes $p,q$ in $[H,2H]$, split completely in the chosen extension, avoiding a fixed finite set to be specified. There are $\gg H^2/(\log H)^2$ ordered pairs by Chebotarev. At each $q$ fix one embedding of the chosen field into $\Q_q$. Take an integer $a$ so that
+\[
+          p\nmid a,\qquad \ord_q(a-p\beta)=1,
+              \qquad CH\le a\le(C+10)H .
+\]
+Here $C$ is a fixed large positive constant. Among three consecutive candidates in the progression $a\equiv p\beta\bmod q$ in this interval at most one is divisible by $p$ and at most one gives valuation greater than one. Put $t=a/p$. Its reciprocal has valuation one at $p$, and $t-\beta$ has valuation one at $q$. A fixed parameter comes from boundedly many pairs: the reduced denominator determines $p$, and $q$ divides the nonzero norm of a fixed integral multiple of $a-p\beta$, of size at most a fixed power of $H$. We may take $C$ so large that the interval of possible $t$ avoids all finite real branch values.
+
+\paragraph{Irreducibility and ramification.}
+The exceptions to irreducibility of the fibre are in a thin set. Such a set contains $O(H)$ rational parameters of height $O(H)$ [H, Proposition 3.4.2]. Indeed on each auxiliary cover of degree at least two, a rational source curve gives this bound by height functoriality, a genus-one curve gives only a power of $\log H$ by the height lattice, and higher genus gives finitely many rational points. The same thin-set bound allows us to require that the specialized Galois group is the full arithmetic monodromy group, by applying irreducibility to the Galois closure.
+
+After excluding finitely many primes, both selected ramified points have smooth reduction with distinct branch sections separated, and the local expression in a uniformizer $z$ is
+\[
+                \pi-\beta=z^e U(z), \qquad U(0)\text{ a unit},
+\]
+or the same expression for $1/\pi$ at infinity. Here $e$ is the ramification index and we exclude primes dividing $e$. At a split prime this holds over its local integers by spreading out the fixed data. A specialization of valuation one has a branch of ramification index $e$: the power series $z^e U(z)-c$ with $\ord(c)=1$ is a unit times a degree-$e$ Eisenstein polynomial by Weierstrass preparation. Thus both primes ramify in the specialized field.
+\newpage
+\section{Discriminants, Galois groups and the parity input}
+
+\paragraph{Multiplicity and discriminant.}
+The map $\pi$ is finite flat of degree $d$. The discriminant of the trace pairing on $\pi_*\cO_C$ is a section of $(\det\pi_*\cO_C)^{-2}$ on $\PP^1$, of degree
+\[
+                           M=2g-2+2d
+\]
+by Euler characteristics. On choosing a trivialization as $\cO(M)$ this gives a nonzero homogeneous polynomial $\mathcal D$ of degree $M$ with rational coefficients. Clear denominators. Outside finitely many primes the finite flat model, its trace pairing and this identification all spread out. Pulling back by the primitive pair $(a,p)$ gives an order locally at every such prime, so the field discriminant divides $\mathcal D(a,p)$ away from the excluded primes. The latter primes cost bounded factors because there are finitely many degree-$d$ local étale algebras at each fixed prime. Thus $D_K\ll H^M$.
+
+Conversely each such field has only boundedly many ramified primes of norm at least $H$, so can come from only boundedly many of the chosen pairs. The thin exceptions and the finitely many height exceptions of Section 1 cost $O(H)$ pairs. Taking $H$ a small fixed multiple of $X^{1/M}$ proves the asserted lower bounds since $g\le g_r$.
+
+\paragraph{Symmetric groups.}
+For odd $d\ge5$, geometric inertia at infinity acts as disjoint cycles of lengths $d-2$ and two. Since the lengths are coprime, the group contains the two cycles separately. The action is transitive and primitive: a block containing one of the last two letters is invariant under the $(d-2)$-cycle fixing it, so a proper block has at most two letters. A block of size two is impossible in odd degree. The conjugate transpositions form a graph whose components are blocks. This graph is connected, and its edge transpositions generate $S_d$. For $d=3$ the map has a single triple pole at a real point. Sufficiently large real parameters have one real preimage and two nonreal ones, by the local form at that pole and compactness away from it. Thus complex conjugation is a transposition, giving $S_3$ by irreducibility. This proves Theorem B. \hfill$\square$
+
+\paragraph{Extra input used below.}
+For the rest of the note assume rank parity, meaning $(-1)^{\rk E(J)}=w(E/J)$ for the curves, twists and fields in use. This follows from the relevant finiteness assertions in [DD, Theorem 1.2]. We take it as an additional hypothesis. For variations in quadratic twists over a number field we will use that changing just one real sign, with the finite bad and dyadic local data fixed, reverses rank parity. We give the details next.
+\newpage
+\section{An exponential contribution from multiquadratic fields}
+\label{sec:parity}
+
+Let $k$ have a real place. Assume rank parity as above. For any $a\ge1$ there exist multiquadratic fields $J/k$ of degree $2^a$ with
+\[
+ \boxed{\qquad\gain(J/k)\ \ge\ 2a+
+ \begin{cases}
+     2^a-1,& w(E/k)=-1,\\
+     2^{a-1},&w(E/k)=+1.
+ \end{cases}\qquad}                                           \tag{1}
+\]
+This uses only Section 2 for the construction of the generators. We first explain the parity dependence. For each local quadratic character $\alpha$ put
+\[
+        c_v(\alpha)=\frac{w(E^\alpha/k_v)}{w(E/k_v)}\,\alpha(-1).
+\]
+At odd good finite places this is one by the local root number of a quadratic twist of an unramified two-dimensional representation with unitary determinant one. Equivalently, this follows from [DD, Theorem 1.5] and the good-reduction norm calculation. At a real place the two values are $1,-1$ since both real local root numbers are $-1$. For a global twist $\chi$ one has
+\[
+                   w(E^\chi/k)=w(E/k)\prod_v c_v(\chi_v)
+\]
+by reciprocity. Thus a finite profile at infinity, dyadic and bad primes suffices, and changing just one real sign reverses the answer.
+
+Use Section 2 to choose a common attainable profile at all finite places in this list. At infinity choose signs giving $w(E^\chi/k)=-1$. With this single profile, choose $a$ independent characters $\chi_i$ giving rank at least two, avoiding the compositum of the previously chosen quadratic fields at each stage. By parity each has rank at least three. Every product of an odd number of the characters has the same profile, so its twist has rank at least one. Products of an even number have trivial profile, so each nonempty such product contributes at least one when $w(E/k)=-1$.
+
+Indeed, for $J$ the compositum and $I$ ranging over nonempty subsets,
+\[
+                 \gain(J/k)=\sum_I \rk E^{\prod_{i\in I}\chi_i}(k)
+\]
+by the rational character decomposition of $E(J)\otimes\Q$. Counting the indicated subsets and the additional two per singleton gives (1). The construction is related to Costa and Lozano-Robledo [CL]. The extra contribution here uses simultaneous rank at least two and control of the sign for each generator.
+\newpage
+\section{Conditional tails in the original field ordering}
+
+Fix $d=2^a m$ with $m$ odd. Continue to assume parity and a real place on $k$. Define
+\[
+        T(d)=b(m)+
+        \begin{cases}
+          0,& a=0,\\
+          2a+2^a-1,& a\ge1,\ w(E/k)=-1,\\
+          2a+2^{a-1},& a\ge1,\ w(E/k)=+1 .
+        \end{cases}
+\]
+Then $\gg X$ fields $L/k$ of degree $2d$ and $D_L\le X$ have gain at least $T(d)$. For $a\ge1$ start with (1), then use the odd prime steps of Section 4. For $a=0$ use only the latter steps. In both cases retain the resulting degree-$d$ field $K$ and vary its quadratic extensions.
+
+\paragraph{A further point.}
+The threshold increases to $T(d)+1$ if $a=0$ or $j(E)$ is nonintegral. For $a=0$, $K$ has a real place. For nonintegral $j$, $K$ has a place of potentially multiplicative reduction. Either place allows both global root numbers for twists over $K$. For a real place this was proved in Section 7. At a potentially multiplicative place let $\eta$ be the quadratic or trivial character giving split multiplicative reduction. The local special-representation formula is
+\[
+ w(E^\alpha/K_v)=(\alpha\eta)(-1)(-1)^{[\alpha\eta=1]} .
+\]
+Thus the local factor $c_v$ takes both signs also in this case. To see the formula, an unramified character gives the usual split or nonsplit sign, and a ramified character gives zero inertia invariants and a pair of local character factors with product $(\alpha\eta)(-1)$ [DD, \S3]. A finite local twist profile forcing global sign $-1$ therefore exists. It occurs in $\gg_K X$ quadratic extensions $L/K$ by [BSW]. Parity gives $\gain(L/K)\ge1$ for each.
+
+\paragraph{Further use of local control.}
+The companion \texttt{Local\_Twists.pdf} gives a stronger local construction for the quadratic step. In particular, over $\Q$ it gives a threshold of four for all curves in degree four under parity. Also, if $w(E/k)=-1$, prescribe the trivial local squareclass at all bad, dyadic and archimedean places for every generator in (1) using that construction. Then $J$ retains a real place, which survives the subsequent odd extension, and the argument above gives $T(d)+1$ regardless of $j$. The preceding results, including (1), do not require the companion's arbitrary finite local prescriptions.
+\newpage
+\section*{Sources and scope}
+\begin{itemize}[leftmargin=4.5em,itemsep=8pt]
+\item[{\bfseries H}] J.-P. Serre, \emph{Topics in Galois Theory}, Chapter 3. We use Hilbert irreducibility with weak approximation and the thin-set estimate for $\PP^1(\Q)$ in Proposition 3.4.2.
+\item[{\bfseries M}] J.-F. Mestre, \link{https://arxiv.org/abs/alg-geom/9206007}{Rang de courbes elliptiques d'invariant donné}. See also K. Rubin and A. Silverberg, \link{https://arxiv.org/abs/math/0010056}{Rank frequencies for quadratic twists of elliptic curves}. These are precedents for two independent points on twists. The calculation in Section 2 treats all $j$ directly.
+\item[{\bfseries LT}] R. J. Lemke Oliver and F. Thorne, \link{https://lemkeoliver.github.io/papers/21-RankGrowth.pdf}{Rank growth of elliptic curves in nonabelian extensions}, Theorem 1.1 and its discussion. Those quantitative lower bounds for $S_d$ fields obtain a second rank under a parity hypothesis. Here a second point is obtained directly, with different exponents.
+\item[{\bfseries DZ}] R. Dvornicich and U. Zannier, \emph{Fields containing values of algebraic functions}, Ann. Scuola Norm. Sup. Pisa, 21 (1994), 421--443. See also Y. Bilu and J. Gillibert, \link{https://arxiv.org/abs/1606.02341}{Counting Number Fields in Fibers}. Sections 5--6 use two marked primes and rational parameters, with a separate field discriminant estimate.
+\item[{\bfseries BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2. The use in this note is in relative degree two only, with fixed base.
+\item[{\bfseries B}] M. Bhargava, \link{https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p10.pdf}{The density of discriminants of quartic rings and fields}.
+\item[{\bfseries BL}] M. Bhargava and R. Lemke Oliver, \link{https://hexagonmath.org/pdf/2612.02746}{The density of discriminants of sextic rings and fields}, Corollary 51. We treat the recent unrestricted counting result as a separate assumption.
+\item[{\bfseries DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}, Theorems 1.2 and 1.5.
+\item[{\bfseries CL}] D. T. Costa and Á. Lozano-Robledo, \link{https://arxiv.org/abs/2610.31925}{Elliptic curve rank growth in multi-quadratic extensions}, preprint. Compare the use of twists having points and prescribed signs.
+\end{itemize}
+\noindent These are lower bounds on the number of fields with gain at least a threshold. No asymptotic proportion at an individual rank or density of high-rank primitive extensions is claimed. In particular the subfield mechanism of Section 4 does not answer the corresponding primitive-field question.
+\end{document}

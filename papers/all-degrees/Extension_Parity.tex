@@ -1,0 +1,264 @@
+\input{style}
+\hypersetup{pdftitle={Rank parity in every degree and simultaneous growth of all twists}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rd}{\Delta r}
+\newcommand{\sd}{\Delta s}
+\newtheorem*{result}{Theorem A}
+\newtheorem*{other}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad ARITHMETIC STATISTICS\hfill 20 DECEMBER 2026}
+\vspace{15pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Rank parity in every degree\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Fields where every quadratic twist gains a point\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+For an elliptic curve $E/k$, a finite extension $F/k$ and a quadratic character $\chi$ of $k$, including the trivial one, write
+\[
+ \rd_\chi(F)=\rk E^\chi(F)-\rk E^\chi(k).
+\]
+Define $\sd_\chi(F)$ by replacing rank with the $2^\infty$-Selmer corank. Throughout, \textbf{(Fin)} denotes the finiteness of Tate--Shafarevich groups over number fields claimed in the December 19 preprint [O]. We isolate this recent input. It has not been independently certified here.
+
+\begin{result}[Fixed extension]
+Let $F/k$ be \emph{any} finite extension and $E/k$ any elliptic curve. The parity of $\sd_\chi(F)$ is a function only of $\chi$ at the archimedean and dyadic places and the primes of bad reduction of $E/k$. A finite formula gives its joint distribution for any finite list of fields. If $k$ has a real place and $[F:k]$ is even, exactly half in limiting proportion have odd gain. Under (Fin) these statements hold for $\rd_\chi(F)$, so at least half the twists gain rank in that case. Characters are ordered by conductor norm.
+\end{result}
+
+\begin{other}[Fixed curve, varying primitive fields]
+Assume (Fin). Fix $E/\Q$ and \emph{any odd} $n\ge3$. For each $b=0,1$ there are
+\[
+ \gg_{E,n} X^{1/2+1/(n-1)}
+\]
+pairwise nonisomorphic degree-$n$ fields $F$ of absolute discriminant $\le X$, with normal closure group $S_n$, such that
+\[
+                  \rd_\chi(F)\equiv b\bmod 2
+               \quad\text{for every quadratic character of }\Q .
+\]
+For $n=3,5$ the count can be strengthened to $\gg X$. When $b=1$ every twist, including $E$ itself, gains an independent point in the same field. If the image on $E[2]$ is $S_3$, we can further require that $\rd_\chi(F)=b$ for a density-one set of twists for each such $F$. For $b=0$ these twists have $E^\chi(F)=E^\chi(\Q)$ outside a density-zero set.
+\end{other}
+\noindent\textbf{Without (Fin).} For nonintegral $j$ and mod-two image $S_3$, Theorem~\ref{totreal} gives stable fields with nonsolvable closures in every degree $2^a d$ with $a\ge1$ and odd $d\ge5$, for almost every twist at each fixed degree.
+
+\noindent\textbf{Exact example.} For $y^2-y=x^3-x^2$, under (Fin) the share of fields where every rational quadratic twist gains rank is $369/1064$ among cubic fields and $149213/844324$ among quintic fields. See Sections 5--6.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed deductions for specialist review. No formal verification or priority claim. The twist distribution results use the companion \texttt{Primitive\_Twists.pdf}. We make no interchange of the field and twist limits.}
+\newpage
+\section{The joint formula for arbitrary extensions}
+
+Fix $E/k$ and write $S$ for the archimedean, dyadic and bad places of $k$. For a local quadratic character $\alpha$ at $v$ put
+\[
+  \omega_v(\alpha)=(-1)^{h_v(\alpha)}\alpha(\Delta_E),
+  \qquad h_v(\alpha)=\dim_{\F_2}\big(E(k_v)/N E(k_v(\alpha))\big).
+\]
+Here $\Delta_E$ is a discriminant of $E$, the evaluation uses local reciprocity, $k_v(\alpha)$ is the quadratic extension for nontrivial $\alpha$, and $h_v(1)=0$. Use the same notation at $w$ in an extension $F$. Put
+\[
+ R_{F,v}(\alpha)=\omega_v(\alpha)^{-1}\prod_{w\mid v}
+ \omega_w(\alpha|_{G_{F_w}}).
+\]
+Restriction of characters corresponds to composition with the local norm. The pointwise formula of Klagsbrun--Mazur--Rubin [KMR, Proposition 7.2 and Lemma 5.5] over both fields gives
+\begin{equation}
+   (-1)^{\sd_\chi(F)}
+      =(-1)^{\sd_1(F)}\prod_{v\in S} R_{F,v}(\chi_v).        \label{joint}
+\end{equation}
+Indeed the change in ordinary two-Selmer dimension has the same parity as the change in corank. Two-torsion is fixed by quadratic twisting, and the reduced two-primary part of $\Sha$ has even dimension on two-torsion by the Cassels--Tate pairing for elliptic curves. The auxiliary sets in [KMR] may be enlarged to meet their hypotheses. At every odd prime of good reduction all $\omega$ factors are one by [KMR, Proposition 7.9], including after any base change, so those extra places disappear. This explains why no finite primes depending on the ramification of $F/k$ have to be added to $S$.
+
+For a finite list $F_i/k$ let $Z_i=(-1)^{\sd_\chi(F_i)}$. For any subset $I$ the limiting moment is
+\[
+ \lim\mathbf E\prod_{i\in I} Z_i=
+ (-1)^{\sum_{i\in I}\sd_1(F_i)}
+ \prod_{v\in S}
+ \frac{\sum_\alpha m_v(\alpha)\prod_{i\in I}R_{F_i,v}(\alpha)}
+      {\sum_\alpha m_v(\alpha)} .
+\]
+The sum runs over all local quadratic characters, with $m_v(\alpha)=(\Nm v)^{-\mathrm{condexp}(\alpha)}$ at finite places and $1$ at infinity. This follows from [BSW, Theorem 2] for quadratic fields. All local algebras have two automorphisms, and the discriminant is the character conductor. Expand $\prod_i((1+z_i Z_i)/2)$ for prescribed signs $z_i$ to recover joint probabilities.
+
+At a real place changing the character changes $\omega_v$ by $-1$. Among the places above it the number of real factors has parity $[F:k]$. Hence changing just this sign reverses every even-degree gain parity and leaves every odd-degree one unchanged. The two real signs have equal weight. Under (Fin) the Kummer sequence identifies rank with corank, proving Theorem A.
+\newpage
+\section{A field that works for every twist}
+
+Let $n=2m+1$. Require at the finite places of $S$ that
+\begin{equation}
+ F\otimes_k k_v\simeq k_v\times B_v\times B_v,\qquad \dim_{k_v}B_v=m,       \label{pair}
+\end{equation}
+with $B_v$ a product of separable field extensions. Complete splitting is one option. The two copies contribute identical factors in \eqref{joint} and hence cancel. The single copy cancels the denominator. At real places the ratio is one by oddness. Thus the relative Selmer parity is unchanged for \emph{every} twist, without a finiteness assumption.
+
+\paragraph{Determining the common sign.}
+By [DD, Theorem 1.2] under (Fin) the rank parity of $E$ over a number field $J$ equals its root number since (Fin) holds also over $J(E[2])$. Hence
+\[
+        (-1)^{\rd_\chi(F)}=(-1)^{\rd_1(F)}=w(E/F)/w(E/k).
+\]
+The finite factors in \eqref{pair} cancel again. All remaining finite places are good for the untwisted curve and stay good. Each archimedean completion contributes $-1$. For $k=\Q$ and $i$ complex pairs this gives
+\begin{equation}
+             (-1)^{\rd_\chi(F)}=(-1)^{n-i-1}=(-1)^i. \label{common}
+\end{equation}
+We used the root-number comparison only for the untwisted curve. There are no extra splitting conditions at primes dividing the twist parameter.
+Choose $i=0$ for even parity and $i=1$ for odd parity. Section 3 counts fields with either signature. For primitive $S_n$ fields any point outside $E^\chi(\Q)$ generates $F$ since a point stabilizer is maximal. In the odd parity case the rank gain over the normal closure is at least $n-1$. Indeed the rational permutation module on the embeddings is the sum of a trivial line and the irreducible standard representation. By Frobenius reciprocity the multiplicity of the latter in rationalized points over the closure equals $\rd_\chi(F)$.
+
+\paragraph{Simultaneous curves.}
+One can require \eqref{pair} at the union of the bad primes for a finite list of curves, together with two. Every rational twist of each of those curves will have the same gain parity in a single chosen field. The twists here are all defined over the base.
+
+\paragraph{Even degrees.}
+For even $n$, universal odd gain is impossible over $\Q$ under (Fin), by Theorem A. For \emph{one fixed curve} of any rank, both parities in degree $n\ge3$ still occur with the lower count of Theorem B. Impose complete splitting at all finite bad primes. The finite quotient of root numbers is then fixed, and changing the number of complex pairs by one reverses the sign.
+\newpage
+\section{Counting fields with specified completions}
+
+We detail the deduction from Bhargava--Shankar--Wang [SF, \S7], in order to keep the real signature and the small primes under control. For fixed $n\ge3$, prescribe a signature and at finitely many primes prescribe degree-$n$ \'etale algebras. We claim $\gg X^{(n+1)/(2n-2)}$ different $S_n$ fields of discriminant at most $X$ in absolute value. For $3\le n\le5$ the stronger linear count follows directly from [BSW, Theorem 2].
+
+Use integral binary forms $f=\sum_{j=0}^n a_j x^{n-j}y^j$ in a dilate $H\mathcal B$ of a small closed box of positive volume. Choose the box so that $a_0$ is bounded away from zero before dilation, all roots of $f(x,1)$ are distinct with the desired signature and the absolute discriminant before dilation lies between a positive constant and one. Set $H=X^{1/(2n-2)}$. At each prescribed prime choose a monic separable local polynomial for the algebra, with integral coefficients. A product of repeated isomorphic factors of the algebra may be realized by distinct integral translates of a primitive generator. A fixed sufficiently small congruence neighborhood preserves the algebra and the valuation of the discriminant. At three further large primes impose squarefree reductions with cycle types $(n)$, $(n-1,1)$ and $(2,1^{n-2})$. Transitivity, a cycle of length $n-1$ and a transposition force $S_n$ by double transitivity.
+
+By the squarefree sieve of [SF, Theorem 7.1 and proof], $\gg H^{n+1}$ such forms have discriminant squarefree away from these fixed primes. For clarity, use the ordinary finite congruence count in the box and bound the large-prime tail by that in a containing centered box. The tail is $o(H^{n+1})$ as the prime cutoff tends to infinity after taking the limit superior in $H$, by the same sieve. At all remaining primes the product of local densities is positive. The fixed congruences are imposed before the sieve, which omits these primes. This allows bounded nonmaximality there.
+
+\paragraph{Bounding multiplicity without a shape restriction.}
+Let $\theta$ be a root. The associated order has basis $1$ and
+\[
+     z_j=a_0\theta^j+a_1\theta^{j-1}+\cdots+a_{j-1}\theta,\qquad 1\le j<n .
+\]
+Its discriminant is that of $f$ by the binary form order construction [SF]. Hence its index in $\OO_F$ is bounded. Modulo the constant line in Minkowski space the $z_j$ form a basis with singular values between $cH$ and $CH$ by compactness and the Vandermonde determinant. Thus the projected lattice $\OO_F/\Z$ has shortest length $\gg H$, since its index over this sublattice is bounded. There are only $O(1)$ choices for the ordered projected vectors by packing.
+\newpage
+\section{Distinctness and the twist conclusion}
+
+If two forms give the same projected vectors in the same field, write $z'_1=z_1+t$, $z'_2=z_2+s$ with $t,s\in\Z$. The identities
+\[
+   z_1^2=a_0z_2-a_1z_1,\qquad
+   \Tr z_1=-a_1
+\]
+and their primed analogues imply $a'_0=a_0$ and $a'_1=a_1-2t$ by comparing the coefficients of $z_2,z_1$ in the first identity. The trace gives $a'_1=a_1-nt$. Since $n\ge3$, $t=0$, so $\theta'=\theta$ and both forms coincide by their leading coefficients. This proves bounded multiplicity, hence the claimed count. This version of the argument permits an arbitrary open signature condition.
+
+\paragraph{Disjointness.}
+When $E[2]$ has image $S_3$, we may impose one more local condition for Theorem B. Choose a large prime splitting in $\Q(E[2])$ and require unramified transposition type in $F$. A nontrivial intersection of the two normal closures would give a common nontrivial quotient of $S_3$ and $S_n$, hence a common quadratic subfield, since every nontrivial quotient of $S_3$ has a quotient of order two. This is impossible because the unique quadratic subfield of the $S_n$ closure is inert at that prime. For any such fixed $F$ the companion \texttt{Primitive\_Twists.pdf}, Theorem A, gives $\sd_\chi(F)\in\{0,1\}$ with density one. Together with (Fin) and \eqref{common} this proves the last claims of Theorem B.
+For $b=0$ and $L/\Q$ the quadratic field of $\chi$, there is a fixed-curve consequence for density one of $L$,
+\[
+                     E(FL)=E(F)+E(L).
+\]
+Indeed for $P\in E(FL)$ the difference $Q=P-\tau P$ for the quadratic involution $\tau$ over $F$ corresponds to a point of $E^\chi(F)=E^\chi(\Q)$ and hence belongs to $E(L)$. Now $R=\Tr_{FL/L}P$ satisfies $(1-\tau)R=nQ$, whereas $(1-\tau)Q=2Q$. Since $n$ is odd, some integral combination $S$ of $R,Q$ satisfies $(1-\tau)S=Q$. Thus $P-S\in E(F)$. For $b=1$ the rank of the quotient by this sum is at least one for every quadratic $L$ and equals one in density one, by the rational plus and minus decomposition.
+
+\newpage
+\section{When does every twist gain rank?}
+
+Suppose $E/\Q$ is semistable, $n\ge3$ odd and $F$ an $S_n$ field. Let $i$ denote its number of complex pairs. At each multiplicative prime $q$, write $A_q=F\otimes\Q_q=\prod_j J_j$ and make a list of integers
+\[
+         c_0=\#\{j\}-1,\qquad
+         c_D=\#\{j:D\text{ embeds over }\Q_q\text{ in }J_j\}
+\]
+for every quadratic field $D/\Q_q$. Count factors with multiplicity. If all these numbers have the same parity, call that bit $b_q$. Otherwise leave $b_q$ undefined.
+
+\begin{theorem}\label{criterion}
+Assume (Fin). Suppose the image on $E[2]$ is $S_3$ and the normal closure of $F$ is disjoint from $\Q(E[2])$. Then every rational quadratic twist gains rank over $F$ if and only if all $b_q$ are defined and
+\[
+                         i+\sum_{q\mid N_E} b_q\equiv1\bmod2 .
+\]
+When this holds the gain is one in density one. If the criterion fails, a positive proportion of twists have equality of point groups.
+\end{theorem}
+\begin{proof}
+At a good prime $E^\chi$ acquires good reduction over an abelian extension. By [Law, Theorem 2] the local root number after base change to $J$ equals its original value to the power $[J:\Q_q]$. Hence the product over $F$ cancels the base factor, also at two.
+
+At a multiplicative prime let $\eta$ be the unramified character of order dividing two making $E^\eta$ split multiplicative. Write $\beta=\eta\chi_q$ and $\beta_j=\beta|_{G_{J_j}}$. The local root number over $J_j$ is
+\[
+                 \beta_j(-1)(-1)^{[\beta_j=1]} .
+\]
+For unramified characters the sign distinguishes split and nonsplit reduction. For ramified characters the special representation has zero inertia invariants and the two character factors have root-number product $\beta_j(-1)$ by local duality of epsilon factors. This is Rohrlich's potentially multiplicative formula as used in [DD, \S3]. Local reciprocity gives $\prod_j\beta_j(-1)=\beta(-1)^n$. Thus the relative sign is
+\[
+            (-1)^{\,\#\{j:\beta_j=1\}-[\beta=1]} .
+\]
+Trivial $\beta$ gives $c_0$ in the exponent. Nontrivial $\beta$ gives $c_D$ for its quadratic field. The choices vary independently with positive densities by quadratic field counting. Together with the archimedean sign $(-1)^i$ this gives the criterion for universal odd parity. An even-parity profile would give rank gain zero and equality of point groups for almost every twist in that profile by the companion Theorem A and (Fin). This proves necessity as well as sufficiency.
+\end{proof}
+\newpage
+\section{Exact densities in degrees three and five}
+
+Consider $E:y^2-y=x^3-x^2$. Its discriminant is $-11$ and $c_4=16$, so its only bad prime is 11, of multiplicative reduction. The cubic $4x^3-4x^2+1$ defining the nonzero two-torsion has no rational root and has nonsquare discriminant. Hence $E[2]$ has image $S_3$.
+
+In degrees three and five the $S_n$ fields have density one [DH, B5]. Among these, disjointness as in Theorem~\ref{criterion} has density one: at arbitrarily many large primes splitting in $\Q(E[2])$ require the absence of transposition type to bound the exceptional set. For any finite list the limiting probabilities multiply by [BSW], and each forbidden type has probability bounded below for fixed $n$. Thus the exceptional upper density is zero. Signature and finite local data are independent in the limit.
+
+\paragraph{The mass convention.}
+A local algebra $A$ receives mass $|\Disc(A)|_q/\#\Aut(A)$ with normalized $q$-adic absolute value. The mass for single fields of degree $j$ is $M_j=\sum_{f\mid j}q^{f-j}/f$. Indeed group by maximal unramified subextension of degree $f$, apply the totally ramified mass formula over that field and divide by $f$ to forget the labeling [M]. Repeated identical factors cost an extra factorial. The archimedean weights are proportional to $1/((n-2i)!\,2^i i!)$.
+
+\paragraph{Cubics.}
+A single cubic field and three linear factors give bit zero. A quadratic and a linear factor give a variable sign. Hence universal growth requires one complex pair and has density
+\[
+        \frac34\frac{M_3+1/6}{1+q^{-1}+q^{-2}}
+              \bigg|_{q=11}=\boxed{\frac{369}{1064}} .
+\]
+
+\paragraph{Quintics.}
+Put $t=1/q$ with $q=11$. For bit zero the possible degree partitions are $5$, $3+1+1$, $1^5$ and $2+2+1$ with identical quadratic factors. The bit-zero mass is
+\[
+  P=M_5+M_3/2+1/120+(1+2t^2)/8
+    =1/2+3t^2/4+t^4.
+\]
+The last summand before simplification uses one unramified and two ramified quadratic fields. Bit one is possible for $4+1$ if the quartic field contains all three quadratic fields, hence is their unique biquadratic compositum. Its mass is $B=t^2/4$ by conductor--discriminant. All other cases give a variable sign. With total mass $1+t+2t^2+2t^3+t^4$, odd and even archimedean weights $5/13$ and $8/13$ give density
+\[
+            \frac{5P+8B}{13(1+t+2t^2+2t^3+t^4)}
+             =\boxed{\frac{149213}{844324}} .
+\]
+Both boxed densities of \emph{actual} universal rank growth use (Fin).
+
+\paragraph{Explicit fields.}
+Take a root of $x^3-x-3$ or $x^5-3x-1$. Both polynomials are irreducible modulo $11$, and their discriminants are $-239$ and $-59083$. They have one and three real roots respectively. Thus $11$ gives a single unramified local field and there is one complex pair. The sign calculation alone gives growth on every twist under (Fin). Both groups are symmetric since a transitive group of prime degree containing a transposition contains the symmetric group: the graph of its conjugate transpositions is connected by primitivity.
+\newpage
+\section{An unconditional application to nonsolvable extensions}
+
+Here we can discard (Fin) entirely. This is a consequence of the two-parity theorem over totally real fields and the odd-degree Smith argument in the companion paper.
+
+\begin{theorem}\label{totreal}
+Let $E/\Q$ have nonintegral $j$ and image $S_3$ on $E[2]$. Fix any odd $d\ge3$. There are $\gg X^{1/2+1/(d-1)}$ totally real $S_d$ fields $F$ of degree $d$ and absolute discriminant at most $X$ such that
+\[
+                 E^\chi(F)=E^\chi(\Q)
+             \quad\text{for a density-one set of rational quadratic twists}.
+\]
+The count is $\gg X$ for $d=3,5$. For each fixed $a\ge1$, a density-one set of twists $E^\chi$ each has $\gg_{\chi,E,d,a} X$ stable fields of degree $2^a d$ and discriminant at most $X$, whose closure group starts with $S_d$ and adjoins $a$ full quadratic wreath products. For $d\ge5$ these groups are nonsolvable.
+\end{theorem}
+\begin{proof}
+In Sections 2--4 take $i=0$, require complete splitting at the dyadic and bad primes, and enforce disjointness from $\Q(E[2])$. For both $J=\Q$ and $J=F$, [DD, Theorem 1.7] gives $(-1)^{s_1(J)}=w(E/J)$, with $s$ denoting two-primary Selmer corank. Indeed the fields are totally real and $j$ remains nonintegral. The relative root number is $+1$. By \eqref{joint}, $\sd_\chi(F)$ is even for every twist. Theorem A of \texttt{Primitive\_Twists.pdf} shows it is zero for a density-one set of twists and yields the actual point equality.
+
+For the second assertion fix one such $F$. For any twist in this density-one set, the curve over $F$ still has image $S_3$ on two-torsion by disjointness, and its $j$ is unchanged. Apply Sections 3--5 of \texttt{All\_Degrees.pdf} starting from this $F$ over $\Q$, using only quadratic steps. At the first step take the avoided field to be $\Q(E[2])$ and the initial normal closure to be the closure of $F$. The disjointness, group and counting arguments there use no restriction on the initial permutation group. A fixed prefix and a varying quadratic last step give the linear lower bound. The final field has exactly the original rational points on the twist.
+\end{proof}
+\paragraph{Quantifiers.}
+For any fixed finite list of these $F$ one can intersect the corresponding density-one sets of twists. There is no countable intersection argument. In particular the first assertion alone gives no lower count for one prescribed twist. The second fixes a twist before counting the final fields. It gives no stability assertion over their Galois closures.
+\newpage
+\section{Separating the unconditional and conditional counts}
+
+For a semistable $E/\Q$ with a multiplicative prime and mod-two image $S_3$, take $n=3$ or $5$. At each multiplicative prime $q$ use the probabilities $A_q,B_q$ of bits zero and one in Section 5, relative to the full local mass. A missing bit accounts for the rest. Set
+\[
+         C=\prod_{q\mid N_E}(A_q+B_q),\qquad
+         D=\prod_{q\mid N_E}(A_q-B_q).
+\]
+These are finite products including the dyadic place if it is bad. For odd $q$ the calculations in Section 6 apply with $11$ replaced by $q$. At two the original bit test and local mass definition apply with \emph{all} quadratic extensions of $\Q_2$.
+
+\paragraph{No finiteness input.}
+The relative two-primary corank parity varies across twists for a fraction $1-C$ of all fields. Indeed for $J=\Q,F$,
+\[
+ (-1)^{s_\chi(J)-s_1(J)}
+       =w(E^\chi/J)w(E/J)
+\]
+by [DD, Corollary 1.6] over the quadratic extension of $J$ cut out by $\chi$, using the isogeny decomposition of the restriction of scalars and induction of root numbers. If the restriction of $\chi$ is trivial both sides are one. Thus the parity varies exactly when the root sign varies, even if its initial label is unknown. Section 5 computes that variation. In the varying case there is a positive proportion of twists with even relative corank, and almost every twist in that set gives equality of point groups by the companion theorem, outside the density-zero exceptional fields of Section 6.
+
+For totally real $F$ with constant sign, [DD, Theorem 1.7] determines the initial parity as well, since a semistable curve with multiplicative reduction has nonintegral $j$. The finite profiles with all bits defined and even bit sum have total probability $(C+D)/2$. The totally real signature has probability $r_3=1/4$ or $r_5=1/26$. Thus the \emph{lower} density of fields for which a positive proportion of twists have equality of point groups is at least
+\[
+                 1-C+r_n(C+D)/2 .
+\]
+For the conductor-$11$ curve this is $695/1064$ in degree three and $944277/1688648$ in degree five. The totally real term alone gives density-one equality in the inner twist limit.
+
+\paragraph{With (Fin).}
+The fraction of all fields where \emph{every} twist gains rank is exactly $(C-e_n D)/2$, where $e_3=-1/2$ and $e_5=3/13$ are the expectations of $(-1)^i$. This follows by independence of the signs in the local mass formula. The complement has a positive proportion of stable twists, up to density zero in the outer field count.
+\newpage
+
+\section{Interpreting the two limits}
+
+The two fractions in Section 6 count a property of a field. A single field must work for all twists. To see why the distinction matters, take a complex cubic in which $11$ has degrees $1+2$. By choosing the local twisting character one can make the gain parity even. A positive proportion of the twists then have no new point for the disjoint fields of the theorem. The same field can add points on many other twists.
+
+There is a second conclusion that does not require (Fin). For $E/\Q$ with image $S_3$ on $E[2]$ and any \emph{fixed} disjoint $S_n$ field of odd degree, the companion Theorem A bounds $\sd_\chi(F)$ by one in density one. Combining this with \eqref{joint} gives its distribution from finitely many local conditions and the untwisted parity. If the latter is not computed, the two possible labels must not be identified. The use of (Fin) in this paper determines the label by root numbers and turns corank one into rank one.
+
+\section*{Sources and dependence}
+\begin{itemize}[leftmargin=4em,itemsep=5pt]
+\item[\textbf{KMR}] Z. Klagsbrun, B. Mazur and K. Rubin, \link{https://arxiv.org/abs/1111.2321}{Disparity in Selmer ranks of quadratic twists of elliptic curves}. See Lemma 5.5 and Propositions 7.2 and 7.9. We use the pointwise identity with a separate count by conductor.
+\item[\textbf{DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}, Theorems 1.2 and 1.7 and Corollary 1.6.
+\item[\textbf{Law}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0802.4027}{Elliptic curves with all quadratic twists of positive rank}, Theorem 2. This is an important precedent for universal twist statements. Here we study the relative rank over odd-degree fields and twists from the base.
+\item[\textbf{O}] OpenAI, \link{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, December 19, 2026. We take its general finiteness assertion as hypothesis (Fin).
+\item[\textbf{BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2.
+\item[\textbf{SF}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/2207.05592}{Squarefree values of polynomial discriminants II}, Theorems 3 and 7.1. Section 3 above supplies the bounded-multiplicity argument with signatures.
+\item[\textbf{M}] M. Bhargava, \link{https://doi.org/10.1093/imrn/rnm052}{Mass formulae for extensions of local fields, and conjectures on the density of number field discriminants}.
+\item[\textbf{DH}] H. Davenport and H. Heilbronn, On the density of discriminants of cubic fields II, Proc.\ Roy.\ Soc.\ London Ser.\ A 322 (1971), 405--420.
+\item[\textbf{B5}] M. Bhargava, \link{https://arxiv.org/abs/1005.5578}{The density of discriminants of quintic rings and fields}.
+\end{itemize}
+\noindent The density-one input for the converse in Section 5 is the odd-degree part of the companion \texttt{Primitive\_Twists.pdf}, applying A. Smith, \link{https://arxiv.org/abs/2207.05143}{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}, Theorem 2.14. Neither the lattice modification in even degree nor any earlier conjectural matrix calculation is used here.
+\end{document}

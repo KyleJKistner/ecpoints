@@ -1,0 +1,211 @@
+\subsection{Sampling large primes with prescribed local values}
+\label{sec:sample-full}
+
+We will use two choices of allowed widths,
+$J=\{0\}$ for the switches and $J=\{0,1\}$ when we want the
+width itself to vary. In the latter case we select positions before
+distinguishing width zero from width one. All probabilities below
+may be taken with the character factors at $S_0$ fixed.
+
+\paragraph{Selecting the positions.}
+Fix $k\ge1$ and $0<\delta<1/3$. Use consecutive intervals
+$(H,(1+1/\log X)H]$ starting at $X^\delta$ and ending before
+$X^{1/3}$, omitting the last incomplete interval. Select the first
+$k$ intervals containing a prime divisor of $m$ with $w_q\in J$,
+in increasing order. The probability of having too few intervals
+can be made arbitrarily small in the limit $X\to\infty$ by
+taking $\delta$ sufficiently small for this $k$.
+
+Indeed for any square-free $a$ the conductor count gives
+\begin{equation}\label{eq:divisor-full}
+ \Prob(a\mid m)\le w(a)W(X/(ca))/W(X/c)\ll w(a)/a.
+\end{equation}
+For a product $a$ of one or two distinct eligible primes in this
+range the probability is $(1+o(1))w(a)/a$, uniformly. The remaining
+summation length is at least $X^{1/3}/c$, and removing multiples
+of either prime costs a relative $O(X^{-\delta})$ by the same
+bound. Thus for fixed $\delta$ the number of eligible divisors
+has mean and variance both tending to
+\[
+ \gamma_J\log(1/(3\delta)),\qquad
+ \gamma_J=
+ \frac{\#\{g\in\operatorname{SL}_2(\Fp):
+                 \dim\ker(g-1)\in J\}}{|\operatorname{SL}_2(\Fp)|}>0
+\]
+by fixed-field Chebotarev and partial summation. Chebyshev's
+inequality proves the claim for divisors. The probability of any
+interval containing two distinct conductor primes is $o(1)$.
+Indeed, for each prime in the range the sum of reciprocals of
+other integers in its interval is $O(1/\log X+X^{-\delta})$,
+and the sum of reciprocal primes in the range is $O_\delta(1)$.
+Apply \eqref{eq:divisor-full} to the pairs.
+
+Discard these collisions and the cases of insufficient positions.
+Also discard if replacing the $k$ selected primes by their upper
+endpoints would violate $cm\le X$. This last loss is $o(1)$ by
+$W(Y)\sim c_0Y$, since then $cm>X/(1+1/\log X)^k$.
+We may further impose $\omega(m)\le (\log\log X)^2$ at cost
+$o(1)$ by \eqref{eq:divisor-full} and Markov's inequality.
+All these cuts depend only on the selected intervals, the
+requirement $w_q\in J$, and the marked factors outside the
+selected positions. Given these data, the selected marked primes
+are independent, each uniform in its interval subject to the
+width requirement.
+
+\paragraph{Conditioning and copying.}
+Let $B$ be any set of rational primes dividing $pN$ or the
+outside conductor, specified by the data just fixed. In particular
+for silent switches we can take $B=A'$. For each position record
+the vector
+\[
+ a(\mathfrak q)=(\eta(\mathrm{Fr}_v))_{v\in B}\in\Fp^B.
+\]
+Conditioning on the individual vectors preserves independence
+and gives the uniform law in each resulting set. In the switch
+construction take two independent samples in each such set,
+with replacement. Write $m_0,m_1$ for the two complete conductors
+away from $S_0$, using the same outside factors, and $q_i^e$
+for the prime in position $i$ of copy $e$. Each complete copy,
+or any choice of one sample per position made independently of
+the samples given the conditioning data, has the original law
+restricted to the retained data. Here and below we count discarded
+outcomes as zero mass, without renormalizing. For $J=\{0,1\}$
+one sample per position suffices.
+
+Let $K_B=K(v^{1/p}:v\in B)$. Write
+$\kappa_B:\Gal(K_B/K)\to\Fp^B$ for the Kummer coordinates
+using $\zeta_p$. This map is an isomorphism. Valuations above
+each $v$ separately give independence, since even at $p$ the
+ramification index in $K/\Q$ is prime to $p$. In the marking
+convention above, $a(\mathfrak q)=\kappa_B(\mathrm{Fr}_{\mathfrak q})$.
+
+\begin{lemma}[Conditional Frobenius sampling]\label{lem:sample-full}
+Fix a degree bound $D$. Reveal positions successively, with the
+outside data and evaluation vectors already fixed. In the two-copy
+case one may reveal the whole baseline $m_0$ with its markings
+first, then reveal the second copy successively. Take $P$ to
+be the product of outside primes and all primes revealed so far,
+ignoring multiplicities. For a single copy do not include the
+current or later positions in $P$.
+
+Except on histories of total probability $o(1)$ as $X\to\infty$
+for fixed $k,\delta,D$, the following holds uniformly at the next
+position. Let $M/K$ be any Galois extension of degree at most $D$
+containing $K(E[p])$, with $\Gal(M/K(E[p]))$ a $p$-group,
+unramified outside the primes over $pNP$. For a class function
+$f$ on $\Gal(M/K)$ of modulus at most one the conditional mean
+of $f(\mathrm{Fr}_{\mathfrak q})$ agrees up to $o(1)$ with
+\begin{equation}\label{eq:groupmean-full}
+ \E\left[f(g|_M)\ \middle|\ w(g)\in J,\ \kappa_B(g)=a\right],
+ \qquad g\text{ uniform in }\Gal(MK_B/K).
+\end{equation}
+Here $w(g)=\dim\ker(g-1\mid V)$, $a$ is the prescribed vector,
+and maps on subfields are inflated. At primes above $P$ define the sampled function
+to be zero, including when Frobenius is undefined. The total cost
+of these omissions is $o(1)$. Every conjugacy-invariant
+event on $\Gal(M/K)$ possible under these conditions has
+conditional probability at least $1/(2D)$ for large $X$.
+For $J=\{0,1\}$ the conditional probability of width zero
+is at least $1/2-o(1)$ for every $a$.
+\end{lemma}
+
+\begin{proof}
+First we bound the probability of encountering any exceptional
+field, including those that ramify at primes from both copies.
+Each marginal satisfies \eqref{eq:divisor-full}, so for square-free
+$r$ prime to $pN$,
+\begin{align*}
+ \Prob(r\mid m_0m_1)
+ &\le\sum_{uv=r}\sqrt{\Prob(u\mid m_0)\Prob(v\mid m_1)}\\
+ &\ll 2^{\omega(r)}\sqrt{w(r)/r}\ll_p r^{-1/3}.
+\end{align*}
+The same bound holds for a single copy. For an extension $U/K$
+of degree at most $pD$ let $r_U$ be the product of rational primes
+outside $pN$ under its ramification. With $D_*=pD[K:\Q]$ its
+absolute discriminant satisfies
+\[
+                    \Delta_U\ll_{D,p,N} r_U^{D_*}.
+\]
+Indeed all primes larger than $D_*$ are tame and have discriminant
+exponent at most $D_*$, and the finitely many remaining primes
+have bounded exponents in bounded degree by the local different
+bound.
+
+Take $0<\eps<1/(12D_*)$. By
+\href{https://arxiv.org/pdf/2405.08383}{LOS, Definition~1.8
+and Theorem~1.9}, at most $Y^{\eps+o(1)}$ extensions of $K$
+of degree at most $pD$ and absolute discriminant at most $Y$
+are $\eps$-bad. Call a history exceptional if some such bad
+field $U$ with $\Delta_U\ge\exp((\log X)^{1/3})$ has $r_U\mid P$.
+This is a condition on the history alone. Its occurrence at
+\emph{any} stage implies $r_U\mid m_0m_1$ for the completed
+samples. Summing the preceding probability bound over dyadic
+discriminant intervals $[Y,2Y)$ costs at most
+$O(Y^{\eps-1/(3D_*)+o(1)})$ per interval. Thus exceptional
+histories have total probability $o(1)$. We use this estimate
+on the original sampling space, without conditioning future
+samples on avoidance of exceptional fields.
+
+For $u\in\Fp^B$ set
+\[
+       M_u=M\Big(\big(\prod_{v\in B}v^{u_v}\big)^{1/p}\Big)
+\]
+using any integral representatives. These Galois extensions of
+$K$ have degree at most $pD$, with $\Delta_{M_u}\ll X^{2D_*}$
+since $P\le X^2$. Their groups have a normal $p$-subgroup with
+quotient $\operatorname{SL}_2(\Fp)$. They have no quadratic
+quotient since $p$ is odd and the latter group is generated by
+elementary matrices of order $p$. Outside the exceptional
+histories, every $\eps$-bad subextension $U/K$ has
+$\log\Delta_U<(\log X)^{1/3}$. Thus the hypotheses of
+\href{https://arxiv.org/pdf/2405.08383}{LOS, Definition~6.3
+and Theorem~6.7} hold at both interval endpoints. Indeed $H$
+exceeds every fixed power of $\log\Delta_{M_u}$,
+$\log H\gg_\delta\log X$ dominates $(\log(3\Delta_U))^2$,
+and the exceptional real zero condition is vacuous.
+
+Consequently the average of any class function of modulus at
+most one for $M_u/K$ over degree-one primes of $K$ in the
+interval equals its group mean up to
+$O(\exp(-c_1\sqrt{\log X}))$ for some $c_1>0$ uniform in
+the history, $M$ and $u$. To see this, subtract the endpoint
+estimates, sum over at most $pD$ classes, and divide by the
+interval count $\asymp H/(\log X\log H)$. Here we difference
+$\pi_K(t)=\operatorname{Li}(t)+O_K(t e^{-c_K\sqrt{\log t}})$
+for fixed $K$ by
+\href{https://arxiv.org/pdf/1803.02823}{Thorner--Zaman (1.2)}
+applied to $K/K$, absorbing any fixed real zero. Primes of higher
+residue degree cost $O_K(\sqrt H)$ and those over $pNP$ cost
+$O_K(\log X)$, both absorbed in the error.
+
+To impose the local values expand their indicator as
+\[
+ p^{-|B|}\sum_{u\in\Fp^B}
+  \exp\big(2\pi\mathrm i\,u\cdot(\kappa_B(g)-a)/p\big).
+\]
+Each term multiplied by $f(g|_M)\mathbf1_{w(g)\in J}$ factors
+through $M_u$. Thus the same absolute error holds for the joint
+average and for its denominator, since the Fourier coefficients
+have absolute sum one. The group means can all be taken in
+$\Gal(MK_B/K)$ by surjectivity onto each quotient.
+
+The denominator in this group is at least $p^{-|B|}/2$.
+Indeed the evaluations alone have mass $p^{-|B|}$. The central
+element $-I$ belongs to the commutator subgroup of
+$\operatorname{SL}_2(\Fp)$, since its abelianization is generated
+by elements of order $p$. A lift in the commutator subgroup of
+$\Gal(MK_B/K)$ fixes all Kummer coordinates under translation.
+Of $g$ and its translate at least one is silent, as a matrix
+of determinant one cannot have both $1$ and $-1$ as eigenvalues.
+This proves the denominator bound and the width-zero assertion
+even when the torsion and Kummer fields intersect. As
+$|B|\le(\log\log X)^2+O(1)$, division preserves an $o(1)$
+error, proving \eqref{eq:groupmean-full}. Given $a$, the group
+projects uniformly to a coset in $\Gal(M/K)$ with at most $D$
+elements. Restricting to $J$ gives a uniform subset thereof,
+which proves the stated positive lower bound. The denominator
+bound also shows that the number of admissible marked primes
+tends uniformly to infinity faster than any power of $\log X$.
+In particular a repeated rational prime within a pair has
+probability $o(1)$, and such pairs may be discarded.
+\end{proof}

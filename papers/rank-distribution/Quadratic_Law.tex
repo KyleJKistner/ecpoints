@@ -1,0 +1,152 @@
+\input{style}
+\hypersetup{pdftitle={The rank law over all quadratic fields}}
+\newcommand{\ggain}{g_E}
+\newcommand{\sCor}{s_2}
+\newcommand{\loc}{\mathrm{loc}}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{jointthm}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE \quad / \quad RANK DISTRIBUTION\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} The rank law over all quadratic fields\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Arbitrary rational curves, local conditions and simultaneous gains\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix an elliptic curve $E/\Q$ of any rank. Choose a quadratic field $L/\Q$ uniformly from the isomorphism classes with $|\Disc L|\le X$. Set
+\[
+     \ggain(L)=\rk E(L)-\rk E(\Q).
+\]
+Write $\chi_L$ for its quadratic character. For a rational elliptic curve $A$, write $\sCor(A)$ for its $2^\infty$-Selmer corank over $\Q$ and $w(A)$ for its global root number.
+
+\paragraph{Input for rank one.}
+Use the following statement only where marked \textbf{(C)}: for rational elliptic curves of $\sCor=1$ the Mordell--Weil rank is one. This is part of the low-corank converse announced in [O]. We have not audited that preprint. Finiteness of the two-primary part of $\Sha$ for these curves would also suffice.
+
+\begin{mainthm}
+For every $E/\Q$, with no restriction on torsion, isogenies or reduction, the proportion of fields with $\ggain(L)\ge2$ tends to zero and the lower limiting proportion with $\ggain(L)=0$ is at least $1/2$. Under \textbf{(C)},
+\[
+\boxed{\qquad
+ \lim_{X\to\infty}\Prob_X(\ggain(L)=j)
+   =\begin{cases}1/2& j=0,1,\\ 0&j\ge2.\end{cases}
+ \qquad}
+\]
+Under \textbf{(C)} the mean gain tends to $1/2$, the variance tends to $1/4$, and for every fixed real $t$ the mean of $\exp(t\ggain)$ tends to $(1+e^t)/2$. Without \textbf{(C)}, the limiting upper mean gain is at most $1/2$. The same conclusions hold after prescribing any finite collection of finite local quadratic characters.
+\end{mainthm}
+
+For all but finitely many quadratic fields, zero gain is equivalent to $E(L)=E(\Q)$. Indeed, if the ranks agree, $2P-\Tr P$ is torsion for any $P\in E(L)$. Bounded degree gives finitely many possibilities by Northcott. Translating $P$ by a rational point puts its trace in a finite list modulo $2E(\Q)$. Multiplication by two has finite fibres, and any new point generates its quadratic field.
+
+\vfill
+\noindent{\footnotesize\color{muted}Deductions from existing results, prepared for specialist review. The half-density input for Selmer coranks is due to Smith. No priority or formal certification claim is made.}
+\newpage
+\section{The finite local law}
+
+Fix elliptic curves $E_1,\ldots,E_h$ over $\Q$, and let $S$ contain infinity, two, the bad primes of every curve and any places with prescribed local conditions. At $v\in S$ let $\alpha_v$ run through all quadratic characters of $\Q_v^\times$, including the trivial character. Write $a_v(\alpha_v)$ for the local conductor exponent at a finite prime. Define
+\[
+ m_v(\alpha_v)=
+ \begin{cases}
+  v^{-a_v(\alpha_v)}&v<\infty,\\
+  1&v=\infty,
+ \end{cases}
+ \qquad
+ \nu_v(\alpha_v)=\frac{m_v(\alpha_v)}{\sum_{\beta}m_v(\beta)} .
+\]
+Here a finite place $v$ is identified with its underlying rational prime. For a profile $\alpha=(\alpha_v)_{v\in S}$ put
+\[
+ \nu(\alpha)=\prod_{v\in S}\nu_v(\alpha_v),\qquad
+ W_i(\alpha)=\prod_{v\in S} w_v(E_i^{\alpha_v})\,\alpha_v(-1),
+ \qquad b_i(\alpha)=\frac{1-W_i(\alpha)}{2}.
+\]
+All the curves use the same profile.
+
+\begin{jointthm}
+Without \textbf{(C)}, for almost all $L$ in each fixed profile,
+\[
+ 0\le g_{E_i}(L)\le \sCor(E_i^{\chi_L})=b_i(\alpha)
+             \qquad (1\le i\le h).
+\]
+Under \textbf{(C)} we have $g_{E_i}(L)=b_i(\alpha)$ on the same density-one set. Thus the limiting law of the gain vector assigns to any $j\in\{0,1\}^h$ mass
+\[
+                 \sum_{\alpha:\,b(\alpha)=j}\nu(\alpha).
+\]
+For a nonempty union of prescribed profiles, restrict and normalize the weights on that union. The formula includes conditions at infinity.
+\end{jointthm}
+
+\paragraph{The profile weights.}
+By [BSW, Theorem 2] for quadratic fields, the local choices are independent in the limit. A local quadratic algebra has two automorphisms, also in the split case. Its discriminant is the character conductor. The weights above follow, and each fixed profile has a positive multiple of $X$ fields asymptotically. In particular the two choices at infinity have equal weight, independently of the finite places.
+
+\paragraph{The signs.}
+At a prime outside $S$ the local root number of a twisted curve is $\chi_{L,v}(-1)$. This is one for unramified twists. For a ramified character the good reduction representation is unramified, with determinant positive on Frobenius. The two twisted factors give the square of the normalized quadratic Gauss sum, equal to $\chi_{L,v}(-1)$. Equivalently use [DD, Theorem 1.5] and the good-prime computation in [KMR, proof of Proposition 7.9]. The global character is trivial on $-1$, giving $w(E_i^{\chi_L})=W_i(\alpha)$. At infinity the elliptic local sign is always $-1$, so the two real profiles at any fixed finite profile have complementary bits for every curve.
+\newpage
+\section{Proofs of the degree-two laws}
+
+The two eigenspaces of $\Gal(L/\Q)$ on $E_i(L)\otimes\Q$ give
+\[
+  g_{E_i}(L)=\rk E_i^{\chi_L}(\Q)\le\sCor(E_i^{\chi_L}).
+\]
+By Smith [S, Theorem 1.1], for each $i$ only $o(X)$ nonzero integers $d$ with $|d|\le X$ have $\sCor(E_i^{(d)})\ge2$. Indeed the two coranks zero and one exhaust the limiting mass. That theorem uses \emph{all} nonzero integers. Each field of discriminant at most $X$ gives a unique signed squarefree $d$ with $|d|\le X$. Thus the exceptional count remains $o(X)$ even after taking a union over the finitely many curves. This is a transfer of an exceptional-set bound. The exact proportions are computed separately in the field ordering.
+
+By two-parity over $\Q$ [S, (1.2)], $(-1)^{\sCor(E_i^{\chi_L})}=w(E_i^{\chi_L})$. On the complement of the exceptional set the corank is exactly the corresponding bit. Corank zero forces rank zero, and \textbf{(C)} supplies rank one at corank one. The positive profile sizes prove Theorem B. Pairing the two real profiles proves the probability statements of Theorem A. In particular the half-density assertion allows finite local restrictions but need not persist after prescribing the real sign.
+
+\paragraph{Exceptional fields and large ranks.}
+Using [M, Theorem 1.1] with the abelian variety $\prod_i E_i$ and prime two gives, for every fixed positive integer $m$,
+\[
+     \limsup_{X\to\infty}\E_X\exp\!\left(m\sum_i g_{E_i}(L)\right)<\infty.
+\]
+The allowed range of $m$ eventually contains each such integer. The bound remains finite upon conditioning on any fixed positive-density union of profiles, by division by its proportion. For a function $f$ of the gains bounded in absolute value by $C\exp(t\sum_i g_{E_i})$, use an integer $m>2|t|$ and Cauchy--Schwarz. The expectation of $|f|$ on any exceptional set of probability $o(1)$ tends to zero. This proves the moment statements of Theorem A, including the upper mean bound without \textbf{(C)}. It also proves convergence of joint exponential moments under \textbf{(C)}.
+
+\paragraph{Relation to the analytic literature.}
+Diaconu [D, Sections 5--6] treats simultaneous nonvanishing, sign patterns and local specifications under analytic density hypotheses, and notes the analogous simultaneous Selmer argument. The present calculation uses only the Mordell--Weil conclusion of the converse in [O]. We need no assertion about analytic rank or its mean for the moment argument.
+\newpage
+\section{A fixed multiquadratic base}
+
+The joint formula also computes a distribution with higher rank gains. Fix a multiquadratic field $M/\Q$ of degree $m$, and write $\Psi$ for its group of quadratic characters, including the trivial character. Count once each $K=ML$ with $[K:M]=2$, $L/\Q$ quadratic, by $|\Disc K|\le X$. Take $S$ as before for the $m$ curves $E^\psi$ and include all primes ramifying in $M$. Set
+\[
+ B(\alpha)=\sum_{\psi\in\Psi} b_{E^\psi}(\alpha),\qquad
+ u(\alpha)=\prod_{\substack{v\in S\\v<\infty}}
+       v^{-\frac1m\sum_{\psi\in\Psi}a_v(\alpha_v\psi_v)} .
+\]
+Under \textbf{(C)} the limiting proportion with $\rk E(K)-\rk E(M)=j$ is
+\[
+                   \frac{\sum_{\alpha:\, B(\alpha)=j}u(\alpha)}
+                        {\sum_{\alpha}u(\alpha)} .
+\]
+The same transfer of exponential moments holds. The law is symmetric about $m/2$ since changing the real character replaces $B$ by $m-B$ and leaves $u$ fixed.
+
+\begin{proof}
+By character decomposition, the rank gain in this family equals $\sum_{\psi\in\Psi}\rk E^{\psi\chi_L}(\Q)$. The conductor--discriminant formula now yields
+\[
+ |\Disc K|=|\Disc M|\prod_{\psi\in\Psi}\mathrm{cond}(\chi_L\psi)
+          =|\Disc M|\cdot |\Disc L|^m C(\alpha),
+\]
+where
+\[
+ C(\alpha)=\prod_{\substack{v\in S\\v<\infty}}
+ v^{\sum_\psi a_v(\alpha_v\psi_v)-m a_v(\alpha_v)} .
+\]
+Thus on a fixed profile the cutoff for $|\Disc L|$ is a constant times $X^{1/m}$. The weights are proportional to $\nu(\alpha)C(\alpha)^{-1/m}$, hence to $u(\alpha)$. Each $K$ occurs for exactly $m$ choices of $L$, since the associated characters are the coset $\chi_L\Psi$. The sum of ranks and the sum of bits are both invariant under this change of representative. The finite profile limits in Theorem B therefore apply.
+\end{proof}
+
+\paragraph{Two examples.}
+For $E:y^2-y=x^3-x^2$ the only bad prime is $11$. Both $-7$ and $97$ are squares locally at two and eleven. For $M=\Q(\sqrt{-7})$ the nontrivial character changes only the real sign among these three places. Thus the two bits are complementary and the gain is one in density one under \textbf{(C)}. For $M=\Q(\sqrt{97})$ the bits coincide and the limiting gains are zero and two with probability $1/2$ each. These examples concern biquadratic fields containing the specified $M$. The unrestricted quartic family has a different counting problem.
+\newpage
+\section{What changes in larger degree}
+
+For a fixed list of curves the same small exceptional set argument works because each twist character is tested for only finitely many curves and the ordering changes by fixed factors on finitely many profiles. With both quadratic generators free even the biquadratic problem has a different weighting. For instance, write a labeled biquadratic field with odd ramification product $abc$ in the form
+\[
+                 \Q(\sqrt{ab},\sqrt{ac})
+\]
+with $a,b,c$ positive pairwise coprime odd squarefree integers, in this illustration restricting to totally real fields with odd square classes. Away from two the discriminant is $(abc)^2$, by the three quadratic characters. For fixed first square class $d=ab>1$, the choice of $a$ among divisors of $d$ already has $2^{\omega(d)}$ possibilities, before requiring independence of the two generators. Taking $c>1$ coprime to $d$ ensures independence. Here $\omega(d)$ counts distinct prime divisors. Hence replacing that marginal by the ordinary unweighted law would require a new argument. For general nonabelian closures the rational permutation representation can also have constituents of dimension greater than one, beyond the character calculation.
+
+\section*{References and input status}
+\begin{itemize}[leftmargin=4.2em,itemsep=7pt]
+\item[\textbf{S}] A. Smith, \link{https://arxiv.org/abs/2503.17619}{The Birch and Swinnerton-Dyer conjecture implies Goldfeld's conjecture}, Theorem 1.1, equation (1.2) and Corollary 1.3. The theorem about two-primary coranks applies to every $E/\Q$.
+\item[\textbf{M}] A. Smith, \link{https://arxiv.org/abs/2207.05143}{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}, Theorem 1.1, used for the moment bound.
+\item[\textbf{O}] OpenAI, \link{https://github.com/openai/math/tree/main/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026}{Goldfeld's analytic density conjecture and the 2-converse for elliptic curves}, October 7, 2026. Only its asserted rank-one converse enters, explicitly isolated as \textbf{(C)}.
+\item[\textbf{D}] A. Diaconu, \link{https://arxiv.org/abs/2612.09182}{Goldfeld's conjecture implies simultaneous non-vanishing}, especially Sections 5.3--5.4 and 6.4.
+\item[\textbf{BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2.
+\item[\textbf{DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}, Theorem 1.5.
+\item[\textbf{KMR}] Z. Klagsbrun, B. Mazur and K. Rubin, \link{https://arxiv.org/abs/1111.2321}{Disparity in Selmer ranks of quadratic twists of elliptic curves}, especially Proposition 7.9.
+\end{itemize}
+\end{document}

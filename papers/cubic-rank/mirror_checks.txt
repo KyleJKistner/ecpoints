@@ -1,0 +1,6 @@
+Unit Kummer image, represented by eighth powers modulo nine: [(1, 0), (1, 3), (1, 6)]
+The three prescribed rational primes are excluded locally.
+Rational lower estimates for stability and small gain: 29449/7359897600 29449/3097600
+Case with anti-invariant unit difference (1, 3) has 9 unit classes
+Case with anti-invariant unit difference (1, 6) has 9 unit classes
+Rational lower estimate for complex stability: 29449/1936000

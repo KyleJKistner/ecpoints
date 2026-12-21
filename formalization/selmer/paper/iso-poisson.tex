@@ -1,0 +1,86 @@
+\subsection{A Poisson law in the nonsplit case}
+\label{sec:iso-poisson}
+
+Put $\mathcal L=(\chi|_{G_v})_{v\mid pN}$. In this subsection
+$\mathcal L$ denotes the tuple of characters, distinguished from
+the spaces $\mathcal L_v$ on the submodule line.
+Let $R_{C,j}$ count conductor primes $q\nmid pN$ of inertia $C$ in the marked $G$-extension
+and width $j\in\{1,2\}$ for $k_C>0$, and $R^+_{C,j}$ the
+effective ones. Write $\gamma_1=(p-1)/|\Delta|$ and
+$\gamma_2=1/|\Delta|$. Put
+\[
+    \xi=\gamma_1\sum_{k=1}^a N_k p^{k-a}.
+\]
+
+\begin{corollary}\label{cor:isogeny-poisson}
+In the setting of Theorem~\ref{thm:isogeny-growth} the following
+sampling rule has total variation error $o(1)$ for
+$(\mathcal L,(R_{C,j},R^+_{C,j})_{C,j},d_\chi)$.
+\begin{enumerate}[leftmargin=2em]
+\item Draw $\mathcal L_*$ by applying $\ell$ to the full $G$-valued profile in
+Lemma~\ref{lem:fixed-profile}. Independently draw
+$R_{C,j,*}\sim\operatorname{Pois}(\gamma_j T)$ independently
+over the indicated pairs.
+\item Thin these samples independently, retaining each occurrence
+with probability $p^{k_C-a}$ to get $R^+_{C,j,*}$.
+\item Sum the retained width-one counts and add
+$c_\chi+2\epsilon_\chi$ calculated from $\mathcal L_*$ by
+\eqref{eq:isogeny-exact}. Return zero if the result is negative.
+\end{enumerate}
+In particular, writing $Z\sim\operatorname{Pois}(\xi T)$
+independently of $\mathcal L_*$, we have
+\[
+ \big\|\operatorname{Law}(\mathcal L,d_\chi)
+          -\operatorname{Law}(\mathcal L_*,Z)\big\|_{\rm TV}=o(1).
+\]
+Consequently $(d_\chi-\xi T)/\sqrt{\xi T}$ tends in law to
+$\mathcal N(0,1)$.
+\end{corollary}
+
+
+\begin{proof}
+The counts $R_{C,j}$ are sums over disjoint types of
+Lemma~\ref{lem:fixed-profile}. Their weights are $\gamma_j$,
+since among elements fixing $K_{h_C}$ the image on $V$ is
+uniform in $\Delta$ by $K_{h_C}\cap\Q(E[p])=K_1$.
+This proves the first step.
+
+For the second step use the designated width-one position
+of full projected order in the proof above. Retain also
+the projected evaluations at all finite places of $S_0$.
+These evaluations need not themselves be independent of the
+width test. Over
+\[
+   K_{h_{C_0}}(E[p],v^{1/p^a}:v\mid pN)
+\]
+the Kummer coordinates of the other good active primes still
+give the full product, by inertia at each such prime. The
+displayed base is unramified at each of them and adjoining
+the other radicals preserves this property there. Thus in the
+group average the projected good-prime evaluations are uniform
+and independent of the entire vector at $pN$, even with width
+one prescribed. The absolute Fourier error summed over
+$p^{a(T^2+O_{E,p}(1))}$ vectors still tends to zero as in
+Lemma~\ref{lem:irr-randomize}. We divide only by the width
+probability. Replacing the group marginal at $pN$ by the actual
+one costs at most the same error again, by contraction of total
+variation. All statements here are averaged over the retained
+histories.
+
+The designated position contributes one to its known width
+count and is effective with probability one. Every other
+position now uses the indicated independent Bernoulli test,
+and $\mathcal L$ is preserved because the other marked factors
+are fixed during this comparison. Forgetting the identity of
+the designated prime leaves exactly the stated thinning kernel.
+This proves the second step jointly with the first. Equation
+\eqref{eq:isogeny-exact} proves the third by contraction.
+The retained width-one sum is Poisson of mean $\xi T$, by
+independent thinning. Conditional on the sampled profile the
+correction is a bounded integer. Translating the Poisson law by
+that integer costs $O_{E,p,G}(T^{-1/2})$ in total variation by
+the largest atom bound. The probability of using the convention
+at negative values tends to zero. This proves the last two
+assertions.
+\end{proof}
+

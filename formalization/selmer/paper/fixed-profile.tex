@@ -1,0 +1,174 @@
+\subsection{Good-prime counts and the full local characters}
+\label{sec:fixed-profile}
+
+Let $E/\Q$ be any elliptic curve of conductor $N$, let $p$ be odd
+and keep $G$, $p^n$, $T$, $Y$ and $Z$ from Section~\ref{sec:fixed}.
+Here $\Delta_n$ is the actual torsion image in \eqref{eq:fixedtypes}.
+Use all marked $G$-extensions of conductor at most $X$, with equal
+weights, including those ramified at $p$. Write $\chi:G_\Q\to G$
+for the marked quotient, in additive notation, and put
+\[
+ \Sigma_0=\{v:v\mid pN\},\qquad
+ \Lambda=(\chi|_{G_v})_{v\in\Sigma_0}.
+\]
+The restrictions are independent of the choices of decomposition
+groups since $G$ is abelian.
+
+For each $v\in\Sigma_0$ allow all continuous homomorphisms
+$\alpha_v:\Z_v^\times\to G$, including zero.
+Regard their sum $\alpha$ as a global character
+via the cyclotomic quotient $\prod_\ell\Z_\ell^\times$, with all
+other components zero. Write $c(\alpha)=\prod_v c_v(\alpha_v)$
+for its conductor. The zero component has conductor $1$. For
+$v\ne p$ a nonzero component factors through $\F_v^\times$ and
+has conductor $v$. At $p$ a component of image order $p^a>1$
+has conductor $p^{a+1}$ by the logarithm on $1+p\Zp$.
+Thus there are only finitely many choices.
+
+Independently of $Z$, draw $\alpha_*$ with probabilities
+\[
+ w(\alpha)=\frac{c(\alpha)^{-1}}{\sum_{\alpha'}c(\alpha')^{-1}} .
+\]
+For $v\in\Sigma_0$ take independent unramified characters
+$u_v:G_v\to G$ with uniform values in $G$ on arithmetic Frobenius,
+independent also of $(Z,\alpha_*)$. Set
+$\Lambda_*=(\alpha_*|_{G_v}+u_v)_{v\in\Sigma_0}$.
+The restriction here includes the contributions from all components
+of $\alpha_*$.
+
+\begin{lemma}\label{lem:fixed-profile}
+Without any of (H1)--(H3) one has
+\[
+ d_{\rm TV}\big(\operatorname{Law}(Y,\Lambda),
+                  \operatorname{Law}(Z,\Lambda_*)\big)
+       \ll_{E,p,G} T^{-1/2}.
+\]
+The mean, covariance and missing-type bounds of
+Lemma~\ref{lem:fixedcount} hold in this family, including its
+fixed-field refinements. For some $\eta>0$ and every fixed
+polynomial $P$ in the counts, uniformly for $|f|\le1$ on the
+local profiles,
+\[
+ \E[P(Y)f(\Lambda)]
+    =\E[P(Y)]\,\E[f(\Lambda_*)]+O_P((\log X)^{-\eta}).
+\]
+In particular $\operatorname{Cov}(Y_t,f(\Lambda))\ll
+(\log X)^{-\eta}$ after decreasing $\eta$ if necessary.
+\end{lemma}
+
+\begin{proof}
+First fix the actual components $\alpha$ on $\Sigma_0$.
+By Kronecker--Weber the remaining conductor $m$ is square-free,
+prime to $pN$ and at most $X/c(\alpha)$. In \eqref{eq:fixedgk}
+set the Euler factors $1+f_z(v)/v$ to $1$ for $v\in\Sigma_0$,
+and denote the resulting coefficient by $c_{\rm out}(z)$.
+The counting argument there needs only the cyclotomic determinant,
+which holds by the Weil pairing for every $E$. In particular
+$s(\mathbf1)=\tau=|\mathcal C|$. Replacing $X$ by $X/c(\alpha)$
+multiplies the main term by $1/c(\alpha)$ up to relative error
+$O(1/\log X)$ in the logarithmic factor, uniformly on the fixed
+polydisc. The same proper subgroup bound removes nonsurjections,
+since a map into a proper subgroup must have every outside
+component in that subgroup. Dividing by the total surjective
+count gives, for some $\delta_0>0$ and $|z_t|\le 1+\delta_0$,
+\begin{equation}\label{eq:fixed-profile-pgf}
+ \E[\mathbf1_{\alpha=\alpha'}z^Y]
+ = w(\alpha')\frac{c_{\rm out}(z)}{c_{\rm out}(\mathbf1)}
+     \exp\!\left(T\sum_t\lambda_t(z_t-1)\right)
+     +O((\log X)^{-1/2}).
+\end{equation}
+The argument applies also with refined Frobenius classes, retaining
+the unweighted choices at any further omitted primes. Summation
+over $\alpha'$ and the proof of Lemma~\ref{lem:fixedcount} now
+give the assertions for $Y$, including the Poisson approximation.
+
+Condition on the data $\mathcal B=(\alpha,m,(C_q)_{q\mid m})$,
+where $C_q$ is the image of the component at $q$. These data
+determine $Y$ and whether the images generate $G$. Thus even
+under surjectivity the maps $\beta_q:\F_q^\times\to C_q$ are
+independent uniform surjections. Their total unramified contribution
+at $\Sigma_0$, evaluated on arithmetic Frobenius, is
+\[
+ U=\sum_{q\mid m}(\beta_q(v\bmod q))_{v\in\Sigma_0}\in G^{\Sigma_0}.
+\]
+We prove that the conditional law of $U$ is uniform up to an error
+of mean total variation $O((\log X)^{-\kappa})$ for some $\kappa>0$.
+
+Fix a nontrivial complex character $\theta=(\theta_v)_v$ of
+$G^{\Sigma_0}$. Choose $g\in G$ such that some $\theta_v(g)\ne1$,
+write $C=\langle g\rangle$ of order $p^h$, and let $p^r$ be the
+largest order of a $\theta_v(g)$. Write
+$\theta_v(g)=\exp(2\pi\mathrm i\,t_v/p^r)$ with $0\le t_v<p^r$.
+Some $t_v$ is prime to $p$. Put
+\[
+ a=\prod_{v\in\Sigma_0} v^{t_v},\qquad K_h=\Q(\mu_{p^h}).
+\]
+Then $a$ is not a $p$th power in $K_h$. Indeed a valuation at a
+$v$ with $p\nmid t_v$ forces ramification index divisible by $p$
+in $\Q(a^{1/p})$ for the positive real root. This field has
+degree $p$ and is real, hence is not Galois since the other roots
+are nonreal. It cannot be contained in the abelian field $K_h$,
+which already contains $\mu_p$. This also treats $v=p$.
+
+There is consequently a positive-density Frobenius set of primes
+$q\nmid pN$ splitting in $K_h$ for which $a$ is not a $p$th power
+modulo $q$. Indeed take nonidentity action over $K_h$ on
+$K_h(a^{1/p})$, where Frobenius then fixes no root. In the
+compositum with $\Q(E[p^n])$ take any one conjugacy class above
+this set. Its determinant is $1$ modulo $p^h$, so the refined
+type with inertia $C$ has weight $\lambda'>0$. No disjointness
+of the two fields is needed.
+
+For a prime of this type choose a generator $b_q$ of $\F_q^\times$
+and write $a\bmod q=b_q^{d_q}$. Then $p\nmid d_q$, and
+$\beta_q(b_q)=u g$ with $u$ uniform in $(\Z/p^h\Z)^\times$.
+Writing each $v\bmod q$ as a power of $b_q$ gives
+$\prod_v\theta_v(\beta_q(v))=\exp(2\pi\mathrm i\,u d_q/p^r)$.
+Thus the corresponding factor in $\E[\theta(U)\mid\mathcal B]$ is
+\[
+ \frac1{\varphi(p^h)}
+ \sum_{u\in(\Z/p^h\Z)^\times}\exp(2\pi\mathrm i\,u d_q/p^r)
+ =\begin{cases}
+   -1/(p-1)&r=1,\\
+   0&r>1 .
+  \end{cases}
+\]
+This follows by reducing to units modulo $p^r$ and subtracting
+the sum over multiples of $p$ from the complete sum.
+All other factors have modulus at most one. If $Y'$ counts this
+refined type, the modulus of the product is at most
+$\xi^{Y'}$, where $\xi=1/(p-1)<1$. Setting this coordinate to
+$\xi$ and all others to $1$ in the refined version of
+\eqref{eq:fixed-profile-pgf} gives
+\[
+ \E\,\xi^{Y'}\ll
+    (\log X)^{-\lambda'(1-\xi)}+(\log X)^{-1/2}.
+\]
+Fourier inversion and summation over the finitely many nontrivial
+$\theta$ prove the conditional estimate in mean.
+
+Finally put $\bar f(\alpha)=\E[f((\alpha|_{G_v}+u_v)_v)]$,
+averaging over the independent unramified characters. The conditional
+estimate bounds $\E|\E[f(\Lambda)\mid\mathcal B]-\bar f(\alpha)|$
+by $O((\log X)^{-\kappa})$, and the absolute difference is at
+most two. For $|z_t|\le1+\delta$ with $(1+\delta)^2\le1+\delta_0$,
+Cauchy--Schwarz and \eqref{eq:fixed-profile-pgf} therefore give
+\[
+ \left|\E[z^Y(f(\Lambda)-\bar f(\alpha))]\right|
+ \ll (\log X)^{(-\kappa+\tau((1+\delta)^2-1))/2}.
+\]
+Take $\delta>0$ small enough that the exponent is negative.
+Summing \eqref{eq:fixed-profile-pgf} against $\bar f$ and also
+against $1$ yields on this polydisc, for some $\eta>0$,
+\[
+ \E[z^Y f(\Lambda)]
+    =\E[z^Y]\,\E[f(\Lambda_*)]+O((\log X)^{-\eta}).
+\]
+Cauchy's estimates at $\mathbf1$ give the polynomial assertion
+via factorial moments. At the origin they bound the sum of the
+absolute Taylor coefficients of the error by $O((\log X)^{-\eta})$
+by a geometric series. Taking $f$ to be each of the finitely
+many profile indicators gives the same total variation bound for
+replacing $\Lambda$ by an independent $\Lambda_*$ while retaining
+$Y$. The Poisson approximation for $Y$ completes the proof.
+\end{proof}

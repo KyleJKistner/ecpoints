@@ -1,0 +1,339 @@
+\input{style}
+\hypersetup{pdftitle={A cubic Selmer comparison for every rational elliptic curve}}
+\newcommand{\cl}{\mathrm{Cl}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Fthree}{\F_3}
+\newcommand{\GQ}{G_{\Q}}
+\newcommand{\SelF}{s_F}
+\newcommand{\SelD}{t_D}
+\newcommand{\HHu}{H^1_{\ur}}
+\newcommand{\loc}{\mathrm{loc}}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{mainb}{Theorem B}
+\newtheorem*{mainc}{Theorem C}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad ARITHMETIC STATISTICS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} A cubic Selmer comparison for every rational elliptic curve\par}
+\vspace{4pt}
+\noindent{\sffamily\large\color{muted} Two-sided control by the varying quadratic resolvent\par}
+\vspace{9pt}\hrule\vspace{11pt}
+
+Fix $E/\Q$. Let $\FF(X)$ consist of \emph{all} cubic number fields up to isomorphism, $|\Disc F|\le X$. For each $F$ write $\Disc F=D f^2$ with $D$ the fundamental discriminant of its quadratic resolvent, or $D=1$ in the cyclic case, and $f\ge1$. Put
+\[
+       s_F=\dim_{\Fthree}\Sel_3(E/F),\qquad
+       t_D=\dim_{\Fthree}\Sel_3(E^{(D)}/\Q).
+\]
+Here $E^{(D)}$ is the quadratic twist and $\omega$ counts distinct prime factors.
+\begin{mainthm}
+For \emph{every} $E$ and $F$ as above, there is a bound
+\[
+              \boxed{\quad |s_F-t_D|\le C_E+6\omega(f) .\quad}
+\]
+Section 3 gives an exact identification under additional local and base Selmer conditions. The error $s_F-t_D$ has uniformly bounded exponential moments of every fixed order in the entire cubic family.
+\end{mainthm}
+
+Let $\DD(Y)$ be the fundamental discriminants of absolute value at most $Y$, including $1$. Write $h_3(D)=\#\cl(\Q(\sqrt D))[3]$. We separate the recent quadratic class group estimate [P]
+\[
+              \sum_{D\in\DD(Y)} h_3(D)^2\ll Y                   \tag{Q3}
+\]
+as an input, with $h_3(1)=1$.
+
+\begin{mainb}
+Assume \textup{(Q3)}. For any fixed $E$ the following are equivalent:
+\begin{enumerate}[leftmargin=2em,label=(\roman*)]
+\item $\sum_{F\in\FF(X)}3^{a s_F}\ll_E X$ for some $a>0$.
+\item $\sum_{D\in\DD(Y)}3^{b t_D}\ll_E Y$ for some $b>0$.
+\end{enumerate}
+In \textup{(ii)} $\Rightarrow$ \textup{(i)} one may take $a=b/2$. The reverse implication does not require \textup{(Q3)}. Tightness of the two families of dimensions is also equivalent under \textup{(Q3)}.
+\end{mainb}
+\paragraph{Beyond cubics.}
+A supplement treats $S_4$ quartics for every $E$, giving an equivalence of moments with a weighted average over cubic resolvents.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed arguments for review. These are statements about the full finite three-Selmer groups. They give upper bounds on ranks. They do not identify rank with three-Selmer dimension or assume finiteness of Tate--Shafarevich groups.}
+\newpage
+\section{The rank consequence and the cubic filtration}
+
+\begin{mainc}
+Assume \textup{(Q3)}. If $E/\Q$ admits a rational three-isogeny, then
+\[
+      \sum_{F\in\FF(X)}\sqrt{\#\Sel_3(E/F)}\ll_E X ,
+  \qquad
+      \Prob_{\FF(X)}\big(\rk E(F)-\rk E(\Q)\ge r\big)\ll_E 3^{-r/2}.
+\]
+There is no restriction on the initial rank, the initial Selmer groups or the quadratic resolvents. For irreducible $E[3]$, the same result follows from one further first-moment bound on a specified family of quadratic extensions of a fixed field of degree two or four, described in Sections 7--8. Section 9 gives positive proportions at small Selmer dimensions under additional base conditions, independently of (Q3).
+\end{mainc}
+
+The rank inequality follows from the Kummer injection and Markov's inequality since $\#\FF(X)\asymp X$ by Davenport--Heilbronn [DH]. A positive-density subfamily inherits such a bound. No particular size is asserted for the implied constant.
+
+\paragraph{Modules.}
+Write $W=E[3]$, $\Omega$ for the three embeddings of $F$, and $V=W\otimes\chi_D$, where $\chi_D$ is the permutation sign. The discriminant description follows by the quadratic sign character and the conductor--discriminant formula, as detailed in Section 4. Let
+\[
+  P=W\otimes\Fthree[\Omega],\qquad A=\ker(P\xrightarrow{\mathrm{sum}} W).
+\]
+The constants lie in the augmentation kernel because $3=0$ in $\Fthree$. A transposition acts by minus one on the one-dimensional quotient of the scalar augmentation kernel by the constants. Consequently there are exact sequences
+\[
+ 0\to W\to A\to V\to 0,\qquad 0\to A\to P\to W\to0.       \tag{1}
+\]
+The first quotient is identified up to choosing a nonzero scalar. Shapiro identifies $H^1(\Q,P)$ with $H^1(F,W)$ and matches the local cohomologies place by place. Transport ordinary local Kummer conditions on $E/F$ via this identification.
+
+\paragraph{Primes outside the exceptional set.}
+Let $S$ contain infinity, two, three and the primes of bad reduction. Let $T=S\cup\{p:p\mid f\}$. Outside $T$, inertia acts on $P$ through a group of order at most two. Indeed away from $2,3$ ramification is tame and an inertia three-cycle has discriminant exponent two and trivial sign. Good reduction gives the unramified local condition over each completion of $F$. Under Shapiro this is the unramified condition on $P$ even at a transposition: restricting to inertia and applying the double-coset formula gives the restrictions to the inertia groups of the completions, with possible conjugate copies.
+\newpage
+\section{Proof of the pointwise comparison}
+
+For a finite module $U$ let $R_T(U)\subseteq H^1(\Q,U)$ be the classes unramified outside $T$ with no conditions in $T$. For either sequence of (1), at any $p\notin T$ the sequence of inertia invariants is exact by the prime-to-three image of inertia. Consequently the map on local unramified $H^1$ to the last term is onto, by taking Frobenius coinvariants. Moreover the map on $H^1(I_p,-)$ from the first to the middle term is injective, by the same invariants property. Thus a global class in $R_T$ mapping to zero lifts from $R_T$ of the first term.
+
+For $V$, at any $p\notin T$ where $\chi_D$ ramifies, the entire $H^1(\Q_p,V)$ vanishes: the invariants of $V$ and of its Tate dual vanish, and $p\ne3$. Elsewhere outside $T$ the twist has good reduction. Thus $R_T(V)$ imposes the ordinary conditions outside $T$. Likewise for $W$. At each $p\mid f$ outside $S$ these modules are unramified and the cost of relaxing the local condition is at most two by local duality and the Euler characteristic formula. The finitely many possible twists at $S$ cost $O_E(1)$. Consequently
+\[
+ s_F\le\dim R_T(P)\le2\dim R_T(W)+\dim R_T(V)
+              \le t_D+6\omega(f)+O_E(1).
+\]
+
+\paragraph{Lifting in the other direction.}
+Start in $\Sel_3(E^{(D)}/\Q)$ and require zero localization on $T$. This costs at most $2\omega(f)+O_E(1)$ dimensions, since for $p\mid f$ outside $S$ the Kummer image has dimension at most two. At all places a remaining class $z$ lifts locally through $A\to V$, with unramified lifts outside $T$ and zero lifts in $T$. Its obstruction in $H^2(\Q,W)$ thus lies in the everywhere locally trivial kernel. By global duality [PT] this kernel is dual to the everywhere locally trivial kernel in $H^1(\Q,W)$, since $W$ is Tate self-dual. Its dimension is at most $\dim\Sel_3(E/\Q)$. Discard at most this many dimensions and choose global lifts linearly on the resulting subspace.
+
+A global lift need not yet satisfy the prescribed local conditions. Its differences from chosen local lifts come from a tuple in the restricted product of $H^1(\Q_v,W)$, by local exactness. Choose the local lifts and the tuple linearly on a basis, with the differences zero almost everywhere. To correct this tuple by a global class we need only match it modulo the unramified conditions outside $T$ and exactly at $T$.
+\newpage
+\section{Duality and exact identification}
+
+By Poitou--Tate [PT] the cokernel of this matching map is dual to a subgroup of $R_T(W)$, of dimension at most $2\omega(f)+O_E(1)$. Indeed the annihilator of the diagonal global classes in the local restricted product is the dual global image. The unramified conditions are self-annihilating outside $T$, whereas zero at $T$ has full annihilator. The local conditions form an open subgroup, so the quotient is discrete. This proves the stated dimension bound.
+
+Discard at most this further codimension. Subtracting the global corrections now gives lifts in $H^1(\Q,A)$ zero at $T$ and unramified elsewhere. Their images in $H^1(\Q,P)$ satisfy the Selmer conditions and lose at most $\dim H^0(\Q,W)\le2$ dimensions by (1). This proves $s_F\ge t_D-4\omega(f)-O_E(1)$, more than needed.
+
+\begin{proposition}\label{exact}
+Suppose $\Sel_3(E/\Q)=0$. Assume at every finite $v\in S$ the cubic algebra is a product of at least two factors. At each $p\mid f$ outside $S$, assume $\chi_D$ is locally trivial and $\operatorname{Fr}_p$ on $W$ has no eigenvalue one. Then, up to the scalar choice in (1),
+\[
+                     \Sel_3(E/F)\simeq \Sel_3(E^{(D)}/\Q).
+\]
+\end{proposition}
+\begin{proof}
+At primes in $S$ the permutation action has order at most two. The sequences (1) split there through maps on the scalar permutation factor. Kummer conditions respect these maps. Indeed after restriction to the local splitting extension one just has the componentwise Kummer conditions and scalar linear maps, and restriction and trace identify the descended conditions since the degree is prime to three. At infinity the cohomology is zero. At a prime $p\mid f$ outside $S$, $W$ and $V$ have zero local $H^1$ by the hypotheses and local duality. Hence so do $A$ and $P$ by (1).
+
+Take the induced split Kummer conditions on $A$ at $S$, and the unramified conditions elsewhere. At each place the maps on local degree-one cohomology in (1) carry these conditions into each other, the last local conditions lift, and the preimage in the first term of the middle condition is the first condition. Outside $T$ this follows from the inertia argument of Section 2.
+
+\newpage
+For the first sequence of (1), lift each Selmer class for $V$ just as above, this time matching modulo ordinary Kummer conditions for $W$ at \emph{every} place. Both obstructions vanish since the dual Selmer group is $\Sel_3(E/\Q)=0$. The map from the Selmer group for $A$ to that for $V$ is injective by the preimage property and the same vanishing. For the second sequence the image in the last Selmer group is zero. All Selmer classes for $P$ thus lift to $A$ with its local conditions and the kernel is zero since $E(\Q)[3]=0$ by finite generation and the base Selmer hypothesis. \end{proof}
+
+\section{Resolvent multiplicities and conductors}
+
+For noncyclic $F$ let $M$ be its Galois closure, $K=\Q(\sqrt D)$ the quadratic resolvent, and $\theta$ either cubic character cutting out $M/K$. The Artin representation on the rational permutation module modulo constants is $\Ind_{K}^{\Q}\theta$. Its conductor is $|\Disc F|$ by the conductor--discriminant formula. Induction gives
+\[
+                  |\Disc F|=|D|\Nm_{K/\Q}\mathfrak f(\theta).
+\]
+The conductor ideal is conjugation invariant since conjugation inverts $\theta$. Its norm is a square because the discriminant of the integral cubic algebra has squareclass $D$ and is a discriminant of a quadratic order. More explicitly the sign character is the one cut out by the square root of the discriminant, and this discriminant is zero or one modulo four, giving the integral formula $D f^2$. Thus at ramified rational primes the conductor exponents are even, and at split primes the exponents are the same on both factors. In particular $\mathfrak f(\theta)=f\OO_K$.
+
+There are at most
+\[
+                O\big(9^{\omega(f)}h_3(D)\big)                  \tag{2}
+\]
+such fields for fixed $D,f$. Indeed the order-dividing-three characters of the ray class group of conductor dividing $f\OO_K$ are bounded in number by $h_3(D)$ times the number of order-dividing-three characters of the residue unit group. At most two places lie over any rational prime. Away from three each contributes at most three choices, and at three the number is absolutely bounded by the local unit structure in degree at most two. Characters over $K$ determine the normal closure and its conjugate cubic subfields give one isomorphism class. When $F$ is cyclic the conductor--discriminant formula gives $\Disc F=f^2$, and the same elementary character count over $\Q$ proves (2) with $D=1$.
+\newpage
+\section{Summation and the converse transfer}
+
+By Davenport--Heilbronn, $\sum_{D\in\DD(Y)} h_3(D)\ll Y$. Thus for every fixed $B\ge1$, (2) gives
+\[
+          \sum_{F\in\FF(X)}B^{\omega(f)}
+              \ll X\sum_{f\ge1}\frac{(9B)^{\omega(f)}}{f^2}\ll_B X.
+\]
+The series converges by its Euler product. This finishes Theorem A. Under (Q3), (ii) of Theorem B and Cauchy--Schwarz give
+\[
+ \sum_{D\in\DD(Y)}h_3(D)3^{b t_D/2}\ll_E Y .
+\]
+Taking $Y=X/f^2$ in (2) and using Theorem A proves (i) with $a=b/2$. If instead the $t_D$ are merely tight, discard the uniformly small contribution from $f$ above a fixed cutoff using the convergent series. For each remaining $f$ use Cauchy--Schwarz with the indicator of a large $t_D$ in place of $3^{b t_D/2}$. This gives tightness of $s_F$.
+
+\paragraph{Producing a cubic over a given quadratic field.}
+For $D\ne1,-3$ choose two distinct primes $q_i\equiv1\bmod 3$ splitting in $K=\Q(\sqrt D)$. With modulus $m=q_1q_2$, the minus part for conjugation of the residue unit group modulo $m\OO_K$, reduced modulo cubes, has dimension two, one per split pair. The global units contribute dimension at most one since the rank is at most one and there are no cube roots of unity of order three. Consequently the minus part of the ray class group has order divisible by three. To see this without assuming injectivity after reduction modulo cubes, use the exact injection of the residue units \emph{modulo the image of global units} into the ray class group, and take minus parts on primary components before extracting the order-three quotient. A nonzero anti-invariant character of order three therefore exists. It gives an $S_3$-closure and a cubic field $F$ with $f\mid m$ by the conductor formula. In particular
+\[
+                s_F\ge t_D-O_E(1),\qquad |\Disc F|\le |D|\,m^2.     \tag{3}
+\]
+Fields selected for different $D$ are necessarily distinct.
+
+For the tightness converse, take a long but fixed list of primes $q\equiv1\bmod3$. The split events are independent in the limit over $D$ by counting quadratic fields with fixed local conditions [BSW]. Their probabilities $q/(2q+2)$ are bounded below. Thus the proportion lacking two split primes tends to zero as the list increases, after the field-counting limit. For each fixed list (3) transfers tightness of $s_F$ to the remaining twists, since $m^2$ is bounded independently of $D$.
+\newpage
+\section{Quantitative reverse comparison}
+
+We show that (i) gives (ii) without (Q3). First $t_D\le c_E\log_3(2Y)$ for $|D|\le Y$, with $c_E\ge1$. Over $\Q(E[3],\sqrt D)$ the torsion module is constant, the degree is bounded and the discriminant is $\ll_E(2Y)^{O_E(1)}$ by the compositum discriminant bound. Restriction has bounded kernel by inflation--restriction, and the restricted Selmer classes are unramified away from the fixed primes above $S$ and those dividing $D$. By class field theory they are pairs of order-dividing-three characters with at most $O_E(1+\omega(|D|))$ local dimensions on units. The class group has polynomial order in $2Y$ by Minkowski and the divisor bound in bounded degree. This proves the logarithmic estimate.
+
+Fix $Q\ge Q_0$ large and let $\mathcal P$ consist of primes in $[Q,2Q]$ congruent to one modulo three. Put $m_0=\#\mathcal P\gg Q/\log Q$ by the prime number theorem in arithmetic progressions. The number of $D$ of absolute value at most $Y$ with fewer than two split primes from this interval is
+\[
+                       \ll Y/m_0 + Q^2.                         \tag{4}
+\]
+Indeed those divisible by at least $m_0/4$ primes in the list number $O(Y/Q)$ by summing over divisors $q\in\mathcal P$. For all remaining exceptions the sum of Legendre symbols $\sum_{q\in\mathcal P}(D/q)$ has absolute value at least $m_0/2$ for $m_0$ large. Its second moment over \emph{all} nonzero integers $|D|\le Y$ is $O(m_0Y+m_0^2 Q^2)$. On the off-diagonal a full period of length $qq'$ sums to zero and the remainder has size $O(Q^2)$. This proves (4).
+
+For a threshold $t\ge1$ take $Q=Q_0\,3^{\delta t}$ with
+$0<\delta<\min(a/8,1/(4c_E))$. If $t>c_E\log_3(2Y)$ the tail is empty. Otherwise the exceptional fraction in (4) is $\ll_E 3^{-\delta t/2}$, since $Q^2/Y\ll_E 3^{(2\delta-1/c_E)t}$. The two excluded discriminants $1,-3$ also cost $O(1/Y)$. For all other $D$ with $t_D\ge t$, choose the cubic field of (3) with $|\Disc F|\le 16YQ^4$. By (i) and (3) their number is
+\[
+                         \ll_E YQ^4 3^{-at}.
+\]
+Together these estimates give a uniform exponential tail for $t_D$ over $\DD(Y)$. Summing the tails against a sufficiently small positive exponential proves (ii) and Theorem B. \hfill$\square$
+\newpage
+\section{Reduction to one family of small class groups}
+
+Write $H(U)=R_S(U)$, and set $h(B)=\#\cl(B)[3]$ for any number field $B$. We use $D'$ for the fundamental discriminant of the squareclass $-3D$. This involution satisfies $|D'|\ll |D|$.
+
+\paragraph{Quadratic characters and unramified cohomology.}
+For a fixed number field $B$ and quadratic character $\psi$ on $G_B$, possibly trivial, let $L/B$ be the corresponding field, allowing $L=B$. The cohomology of $\Fthree(\psi)$ unramified outside the places of $B$ over $S$ has size
+\[
+                            \asymp_{B,S}h(L).                      \tag{5}
+\]
+Indeed restriction identifies it with the $\psi$-part of additive characters of $G_L$ unramified outside those places. The degree is prime to three, so restriction detects the unramified condition even at quadratic ramification. Everywhere unramified characters have size $h(L)$ by class field theory and the extra unit restrictions cost a bounded factor, since the local degrees and the number of places above $S$ are bounded. For $L\ne B$ the plus part has bounded size by restriction from the fixed field $B$, including ramification at $S$. This proves (5).
+
+\paragraph{A rational three-isogeny.}
+When $W$ is reducible, its factors have quadratic characters $\psi_1,\psi_2$ (allowing trivial). Write $D_i$ for the discriminant of $\psi_i\chi_D$ with $1$ allowed. Then
+\[
+                     3^{t_D}\ll_E h_3(D_1)h_3(D_2).
+\]
+Indeed $3^{t_D}\asymp_E\#H(V)$ by the local argument in Section 2. The filtration on $V$ gives an upper bound by the product of the cohomology sizes of its factors as in Section 2, since outside $S$ inertia has image of order at most two. Apply (5) over $\Q$. Each map $D\mapsto D_i$ is injective with $|D_i|\ll_E|D|$. Cauchy--Schwarz and (Q3) give $\sum_{D\in\DD(Y)}3^{t_D}\ll_E Y$. This proves Theorem C in the isogeny case by Theorem B with $b=1$.
+
+\paragraph{An irreducible residual representation.}
+Suppose now $W$ irreducible. Choose any one-dimensional subspace $\ell\subset W^\vee$, the ordinary linear dual. Let $B$ be the fixed field of its stabilizer. The orbit size is two or four: the four lines have no singleton orbit. The character of $G_B$ on $\ell$ cuts out $B(\sqrt c)$ for some fixed $c\in B^\times$.
+\newpage
+\section{A two-sided class group estimate}
+
+For every $D$, set $L_D=B(\sqrt{cD})$, allowing $L_D=B$. We claim
+\[
+              \boxed{\quad 3^{t_D}\ll_E h(L_D)\ll_E 3^{t_D+t_{D'}} .\quad}    \tag{6}
+\]
+Let $U$ be the space of functions $u:W^\vee\smallsetminus\{0\}\to\Fthree$ satisfying $u(-x)=-u(x)$, with its induced Galois action. The subspace $U_\ell$ supported on lines in the orbit of $\ell$ is the induction of the given character of $G_B$ (its inverse is itself). This is a direct summand by support. Thus
+\[
+       \#H(U_\ell\otimes\chi_D)\asymp_E h(L_D)
+\]
+by Shapiro, the restriction-to-inertia argument of Section 1 and (5).
+
+Evaluation embeds $W$ into $U$ by $w\mapsto (x\mapsto x(w))$. Projection to $U_\ell$ is nonzero, hence injective by irreducibility. Tensoring with $\chi_D$ and going to degree-one cohomology costs at most the bounded size of the degree-zero quotient term. This proves the first inequality of (6).
+
+Equip $U$ with the perfect invariant pairing
+\[
+  (u,v)=\sum_{\text{lines }j} u(x_j)v(x_j),\qquad x_j\in j\smallsetminus\{0\}.
+\]
+The choice of signs has no effect. Evaluation makes $W$ totally isotropic, because in any coordinates the vectors $(1,0),(0,1),(1,1),(1,-1)$ have sum of outer products zero modulo three. Since $\dim U=4$, the quotient $U/W$ is $W^\vee$. The Weil pairing identifies $W^\vee$ with $W$ twisted by the mod-three cyclotomic character, which corresponds to $\Q(\sqrt{-3})$. The filtration of $U\otimes\chi_D$ therefore has factors $V$ and $E^{(D')}[3]$. Outside $S$ inertia has order at most two on the module, so Section 2 gives
+\[
+ \#H(U_\ell\otimes\chi_D)
+ \le \#H(U\otimes\chi_D)
+ \le \#H(V)\,\#H(E^{(D')}[3])
+ \ll_E 3^{t_D+t_{D'}}.
+\]
+This proves (6).
+
+In particular $\sum_{D\in\DD(Y)}h(L_D)\ll_E Y$ would suffice for the remaining assertion of Theorem C. More generally the existence of a bounded positive moment of $h(L_D)$ is equivalent to condition (ii) of Theorem B by (6) and Cauchy--Schwarz. A general average over \emph{all} quadratic extensions of $B$ does not supply this estimate: only the rational parameter $D$ varies.
+\newpage
+\section{Positive proportions at small dimensions}
+
+Write $s_0=\dim\Sel_3(E/\Q)$. This transfer does not need (Q3).
+\begin{theorem}
+Suppose $E/\Q$ admits a rational three-isogeny and both characters on the composition factors of $E[3]$ are nontrivial.
+\begin{enumerate}[leftmargin=2em,label=(\roman*)]
+\item If $s_0=0$, each of $s_F=0$ and $s_F=1$ occurs on a positive lower proportion of all cubic fields. The former forces rank zero. If $\Sha(E/F)[3^\infty]$ is finite throughout the family, the latter forces rank one.
+\item If $s_0=\rk E(\Q)=1$, a positive lower proportion of all cubic fields have $s_F=2$ and three-primary Selmer corank two. Under the same finiteness assumption these fields have rank gain exactly one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We transfer any positive lower proportion of discriminants $D$ to cubic fields satisfying the local hypotheses in Proposition~\ref{exact}. The two characters are $\psi$ and $\psi\omega_3$ with $\omega_3$ the cyclotomic character. The hypothesis gives $\psi\ne1,\omega_3$. By Chebotarev there are infinitely many $q\notin S$ with $q\equiv1\bmod3$ and $\psi(q)=-1$. Then $W$ has no Frobenius eigenvalue one. Choose a long fixed list of these primes. By [BSW] a proportion as close to one as desired of all quadratic discriminants have at least $2+\#S$ split primes from the list. We can therefore keep a positive lower proportion of the prescribed discriminants, omitting $1,-3$.
+
+For each such $D$, apply Section 5 to a modulus supported on $2+\#S$ of these split primes, each to exponent one. In the minus part the residue units modulo cubes have dimension $2+\#S$ with at most one dimension lost to global units. The three-primary minus ray class group thus requires at least $1+\#S$ generators by the injection argument there, since a subgroup of a finite abelian three-group needs at most as many generators as that group. Kill the classes of places above finite primes in $S$. Conjugate primes give opposite images and a fixed prime gives zero in the minus part. We lose at most $\#S$ generators and still get a nonzero anti-invariant cubic character. Thus $M/K$ splits at these places, so each cubic algebra in $S$ has a linear factor. Every prime divisor of $f$ belongs to the fixed list and splits in $K$. The fields are distinct as $D$ varies and $|\Disc F|\ll |D|$, with the constant depending on the list.
+\newpage
+
+By [BKLOS, Theorem 2.6(i) and the proofs of Theorems 2.5--2.6] each of $t_D=0$ and $t_D=1$ occurs on a positive lower proportion of quadratic twists. For zero, the ratio-one family has positive density, the average three-Selmer dimension there is at most one and the dimensions are even outside finitely many twists. These conclusions pass from squarefree parameters to fundamental discriminants by the factor at most four between their absolute values. Thus if $s_0=0$, Proposition~\ref{exact} gives the two assertions on $s_F$.
+
+In these local configurations the upper-bound argument gives
+\[
+                         s_F\le 2s_0+t_D
+\]
+even without $s_0=0$. Indeed the first term in each sequence (1) has the preimage local condition used in Proposition~\ref{exact}, so neither upper-bound step requires relaxing any prime. Moreover
+\[
+                     w(E/F)=w(E/\Q)w(E/K)=w(E^{(D)}/\Q).
+\]
+For the first equality the local cubic algebra equals $\Q_v\times(K\otimes\Q_v)$ at all bad and infinite places, and good reduction persists elsewhere. For the second, use the global induction formula for quadratic base change. By [DD, Theorem 1.8] the three-primary Selmer coranks on the two sides have the same parity. These agree in parity with the respective three-Selmer dimensions since neither curve has rational three-torsion in the relevant field outside finitely many $D$, and the finite reduced three-primary Tate--Shafarevich group has square order by the Cassels--Tate pairing. Indeed neither nontrivial quadratic character can become trivial over a cubic field.
+
+Thus when $s_0=\rk E(\Q)=1$, use $t_D=0$. The corank over $F$ is even, at least one by the base rank and at most $s_F\le2$. It equals two and so does $s_F$. Finally in both cases finiteness of the indicated three-primary group makes the corank equal to rank.
+\end{proof}
+
+\noindent\textbf{Scope.} The rank-zero argument is related to the auxiliary-prime construction in the earlier \emph{Cubic Points} note. Here the local comparison also treats $t_D=1$ and the case of a base point of infinite order. Graham's December 2026 preprint \link{https://hexagonmath.org/pdf/2612.00556v1}{Elliptic curves with rank zero and rank one over positive proportions of cubic fields} is a precedent for the use of varying resolvents and proposes stronger analytic and rank conclusions in its specific family without the above finiteness input.
+
+\begin{itemize}[leftmargin=4.8em,itemsep=4pt]
+\item[\textbf{BKLOS}] M. Bhargava, Z. Klagsbrun, R. Lemke Oliver and A. Shnidman, \link{https://arxiv.org/abs/1709.09790}{Three-isogeny Selmer groups and ranks of abelian varieties in quadratic twist families over a number field}.
+\item[\textbf{DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}.
+\end{itemize}
+\newpage
+\section{What transfers to rank}
+
+For every fixed $E/\Q$, Theorem A gives a bounded correction to finite Selmer dimension in exponential mean, measured against the induced distribution of resolvents. The distribution of the resolvent in the cubic count is weighted by multiplicities and is not asserted to agree with uniform ordering by $|D|$. Section 5 uses a second moment exactly where this distinction matters.
+
+If (ii) of Theorem B holds and (Q3) is accepted, then any candidate limiting law for the rank gain over cubic fields has exponentially small upper tails. All polynomial moments of the gains are uniformly integrable. Thus convergence of the individual rank frequencies implies convergence of every fixed polynomial moment by truncation. For Theorem C the constant in the exponential is explicit, but a large implied prefactor could still admit a substantial proportion of gains at least two.
+
+The comparison cannot simply be carried over from finite Selmer groups to Mordell--Weil groups. The characteristic-three filtration (1) relies on the constants lying inside the augmentation kernel. Over $\Q_3$ the permutation representation is instead a direct sum of the constants and the two-dimensional standard representation in the $S_3$ case. The quadratic sign representation is absent. Even an exact first-level identification as in Proposition~\ref{exact} leaves the two Tate--Shafarevich contributions undetermined.
+
+\section*{References and dependencies}
+\begin{itemize}[leftmargin=4em,itemsep=7pt]
+\item[{\bfseries P}] C. Pagano, \link{https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/second_moment_3_torsion.pdf}{The second moment of the 3-torsion in class groups of quadratic fields is bounded}, December 2026. See also M. Bhargava, \link{https://hexagonmath.org/pdf/2612.03646v1}{The average number of 3-torsion elements in the class groups of cubic fields}, December 2026, which uses the same bound for quadratic fields. We have not independently audited these recent preprints. The only recent input for the moment bounds is (Q3).
+\item[{\bfseries PT}] K. \v{C}esnavi\v{c}ius, \link{https://arxiv.org/abs/1410.2621}{Poitou--Tate without restrictions on the order}, introduction, sequence $(\star)$ with all places allowed. We use classical Poitou--Tate duality and local Tate duality, in particular the self-annihilation of elliptic curve Kummer conditions.
+\item[{\bfseries DH}] H. Davenport and H. Heilbronn, On the density of discriminants of cubic fields II, Proc. Roy. Soc. London Ser. A 322 (1971), 405--420. We use the cubic counts and quadratic three-torsion first moment, also treated in \link{https://arxiv.org/abs/2107.12819}{Bhargava--Taniguchi--Thorne}.
+\item[{\bfseries BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2, applied to quadratic fields.
+\end{itemize}
+\noindent All claims are offered for verification. No novelty claim or machine certification of these arguments is made.
+\newpage
+\section*{Supplement.\quad A quartic comparison with its exact weight}
+
+Let $F$ be an $S_4$ quartic field and $K$ its $S_3$ cubic resolvent. Write $D_J=|\Disc J|$, $u_J=\dim_{\F_2}\Sel_2(E/J)$ and $h_2(J)=\#\cl(J)[2]$. Count fields once up to isomorphism. Fix any $E/\Q$.
+
+\begin{proposition}
+Write $D_F=D_K f^2$ as below. Then
+\[
+                  |u_F-u_K|\ll_E 1+\omega(f).
+\]
+For each fixed $a>0$ the following bounds are equivalent:
+\[
+ \sum_{\substack{F\text{ of group }S_4\\D_F\le X}}2^{a u_F}\ll_{E,a}X,
+ \qquad
+ \sum_{\substack{K\text{ of group }S_3\\D_K\le X}}h_2(K)2^{a u_K}\ll_{E,a}X.     \tag{7}
+\]
+If $E$ admits a rational two-isogeny, (7) holds for some $a>0$ precisely when $\sum_{K}h_2(K)^{1+\delta}\ll_\delta X$ for some $\delta>0$ over these cubic fields.
+\end{proposition}
+
+\paragraph{The permutation modules.}
+On the four letters put $A_0=\ker(\F_2^4\to\F_2)$ for coordinate sum, and $D_0=A_0/\langle\mathbf1\rangle$. Its three nonzero elements are the partitions into two pairs. Thus it is isomorphic to the augmentation module on the three embeddings of $K$, by sending each partition to the sum of the other two basis vectors. Put $W=E[2]$. We have two sequences as in (1), with $A=W\otimes A_0$, $P=W\otimes\F_2^4$, $V=W\otimes D_0$. The cubic module is $W\oplus V$ since three is odd. On $H^1(\Q,V)$ take unramified conditions outside $S$ and no conditions in $S$. The resulting dimension differs from $u_K$ by $O_E(1)$ by Shapiro and the fixed summand, since local cohomology has uniformly bounded dimension at $S$.
+
+At $p\notin S$, inertia is cyclic and tame. For a transposition the dimensions of invariants on $\F_2^4,A_0,D_0$ are $3,2,1$, respectively, by the two fixed letters and the induced transposition on partitions. The two short exact sequences are thus exact on inertia invariants even though the order is two. For inertia of order three this follows by averaging. The remaining nontrivial possibilities are a double transposition or a four-cycle. In each case the discriminant exponent of $F$ exceeds that of $K$ by two by the orbit counts, so $p\mid f$.
+\newpage
+Consequently the proof in Sections 2--3 applies with these new modules and $T=S\cup\{p:p\mid f\}$. Use relaxed dimensions off $T$ for the upper bound. In the lower bound start in the indicated group for $V$ with zero conditions imposed at $T$. Lift locally into $A$ unramified outside $T$ and zero in $T$. The global obstruction lies in the fixed locally trivial kernel in $H^2(\Q,W)$, and the matching obstruction has dimension bounded by $\dim R_T(W)\ll_E 1+\omega(f)$. In degree one at infinity ordinary local cohomology agrees with Tate cohomology. At each place lost to $T$ the local dimensions for all modules are bounded by local duality and Euler characteristic, uniformly using bounded local degrees at the fixed primes. The passage from $A$ to $P$ again costs at most two kernel dimensions. This proves the pointwise estimate.
+
+\paragraph{Counting over each resolvent.}
+The quartics over a fixed non-Galois cubic $K$ correspond to nonzero classes in
+\[
+                     \ker\big(K^\times/K^{\times2}
+                          \xrightarrow{\Nm}\Q^\times/\Q^{\times2}\big).
+\]
+Indeed Shapiro identifies the kernel with $H^1(\Q,D_0)$, as norm is the sum map on the degree-three permutation module. A cocycle gives a lift of the fixed $S_3$ representation to $D_0\rtimes S_3=S_4$ acting on the four vectors by affine transformations. The kernel of projection to $S_3$ in this image is either all of $D_0$ or zero by simplicity. In the latter case the class inflates from $H^1(S_3,D_0)=0$ by the normal subgroup of order three with no invariants. The nonzero classes therefore give full image. Conjugacy of lifts projecting to the fixed representation is precisely conjugacy by translations, since $S_3$ has trivial center. These are the coboundary identifications. Conversely every such quartic gives a lift after identifying its resolvent with $K$.
+
+If $L=K(\sqrt x)$ corresponds to the class, the induced representation of its quadratic character is the standard three-dimensional representation of $S_4$. To see this, write the lift as a signed permutation of three coordinates with product of signs one. This is the induced character representation by the cocycle description of Shapiro applied to the inclusion $D_0\subset\F_2^3$. The four vectors with entries $\pm1$ and product one are permuted as the affine plane and span the three-dimensional space with sole relation that their sum is zero. By Artin conductor induction
+\[
+                   D_F=D_K\Nm_{K/\Q}\mathfrak d_{L/K}.
+\]
+The two discriminants have the same squareclass, since their signs as permutation characters agree. The ratio is a positive integer and hence an integer square.
+\newpage
+\paragraph{Upper and lower multiplicities.}
+For fixed $K,f$ all such $L/K$ are unramified outside the primes over $2f$ and infinity. Valuation parities at the primes over $2f$ have at most $2^{3(1+\omega(f))}$ choices. The kernel of all finite valuation parities has size $2^{r_1+r_2}h_2(K)$ by the unit theorem and the ideal-class exact sequence, where $(r_1,r_2)$ is the signature of $K$. Thus the quartic count at fixed $K,f$ is $\ll 8^{\omega(f)} h_2(K)$.
+
+Conversely on that same kernel of finite parities the norm has image contained in $\{\pm1\}$ modulo squares and hits both signs by $-1$. There are therefore
+\[
+                     2^{r_1+r_2-1}h_2(K)-1\ \ge\ h_2(K)
+\]
+nonzero norm-kernel classes there since $r_1+r_2\ge2$. Their quadratic extensions have no odd ramification. Their relative discriminant norms are bounded by an absolute constant: at dyadic places remove even valuations from a representative to make it a local unit, so the discriminant divides $(4)$ locally. Thus $f^2\le 4^3$ for these classes.
+
+\paragraph{Completing the comparison.}
+The pointwise estimate gives $2^{a u_F}\ll_{E,a}C_{E,a}^{\omega(f)}2^{a u_K}$. Use the upper multiplicity and the second bound in (7) at $X/f^2$. Convergence of $\sum_f (8C_{E,a})^{\omega(f)}/f^2$ proves the first bound. For the reverse direction use the lower multiplicity with $D_F\le64X$ and the reverse pointwise inequality with bounded $f$. This proves (7).
+
+Finally, when $E$ admits a rational two-isogeny the module $W$ has a filtration by two trivial factors. Over every cubic $K$ we have
+\[
+                         h_2(K)\ll_E 2^{u_K}\ll_E h_2(K)^2 .
+\]
+For the lower bound take everywhere unramified quadratic characters of the ordinary class group, imposing triviality above $S$ at bounded cost. Their images under the submodule inclusion are Selmer classes and the global kernel costs at most one dimension. For the upper bound relax at $S$ and use the filtration, exact on inertia invariants away from $S$ by good reduction. For each trivial factor the characters unramified outside $S$ have size $\ll_E h_2(K)$ by class field theory and bounded local degrees. Substituting these inequalities in (7), reducing the exponent if necessary, proves the final assertion. \hfill$\square$
+
+\noindent This comparison isolates a \emph{weighted} cubic average. The ordinary first moment of $h_2(K)$ does not give the required higher moment. No change of field ordering is made.
+\end{document}

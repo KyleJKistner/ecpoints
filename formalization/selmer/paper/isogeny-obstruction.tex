@@ -1,0 +1,283 @@
+\section{Rational isogenies and the residual distribution}
+\label{sec:isogeny-obstruction}
+
+Let $p$ be odd. Use the conductor family and a fixed projection $\ell$ of
+Section~\ref{sec:abelian-full}. Replace (H1) by a nonsplit sequence
+\[
+   0\longrightarrow L\xrightarrow{i}V=E[p]\xrightarrow{j}M
+        \longrightarrow0,\qquad \dim L=\dim M=1 .
+\]
+The Weil pairing identifies $M$ with $L^\vee(1)$. Write
+$\Gamma$ for the image on $V$ and $\Delta=\ker(\det|_\Gamma)$.
+Let $n_j$ count effective primes of width $j$ outside $S_0$, as in
+Lemma~\ref{lem:abelian-effective}.
+
+\begin{theorem}\label{thm:isogeny-growth}
+For every twist one has $d_\chi\ge n_1-O_{E,p}(1)$. In the full
+conductor family,
+\[
+ \frac{d_\chi}{\log\log X}\ \longrightarrow\
+ \frac{p-1}{|\Delta|}\sum_{k=1}^a N_k p^{k-a}>0
+ \qquad\text{in probability}.
+\]
+In fact $d_\chi-n_1$ is given with probability $1-o(1)$ by the
+bounded local correction in \eqref{eq:isogeny-exact} below.
+\end{theorem}
+
+The dimension here counts generators of the twisted Selmer dual.
+Its growth allows arbitrarily many finite summands and gives no
+lower bound on Mordell--Weil rank. The split sum of two characters
+has no width-one good conductor primes and is outside this theorem.
+
+\subsection{The two local conditions on the lines}
+
+Let $W_v\subset H^1(\Q_v,V)$ be the residual Kummer condition of
+the twist, including at $pN$. The local self-annihilation
+argument in Section~\ref{sec:general-full} is independent of
+global irreducibility. Put
+\[
+ \mathcal L_v=i_*^{-1}W_v,\qquad \mathcal M_v=j_*W_v,
+\]
+and write $S_L,S_V,S_M$ for the corresponding global Selmer spaces.
+The first and third structures are dual by adjointness and
+$W_v^\perp=W_v$. Write $h^0(B)=\dim H^0(\Q,B)$ and use $h_v^0$
+for the local version. Define
+\[
+ c_\chi=-2h^0(M)+
+       \sum_{v\in S_0}\big(\dim\mathcal L_v-h_v^0(L)\big),
+ \qquad S_0=\{\infty\}\cup\{v:v\mid pN\}.
+\]
+
+At any good prime $q\ne p$ with unramified condition $W_q$,
+both line conditions are unramified. Indeed inertia acts trivially
+on $V$, and taking Frobenius coinvariants is right exact. At an
+effective prime of width one, Frobenius is nontrivial unipotent
+with fixed line $L$. Both characters are locally trivial.
+The kernel of $i_*$ on local $H^1$ is the unramified line, since
+$L=(\mathrm{Fr}_q-1)V$ and the map on inertia cohomology is
+injective. The image is a ramified isotropic line, necessarily the
+unique isotropic line transverse to the unramified one. Hence
+\[
+     \mathcal L_q=H^1(\Q_q,L),\qquad \mathcal M_q=0 .
+\]
+At an effective prime of width two, evaluation on a Frobenius and
+a tame inertia generator identifies $W_q$ with a scalar graph
+$\{(bv,v):v\in V\}$ for some $b\in\Fp$. Indeed, if the inertia
+order is $p^k$ and $s=p^{a-k}$, the untwisted Frobenius is the
+identity modulo $p$ and $v_\pi(p)\ge 2s$. Thus in the connecting
+cocycles $dz/\pi^s\bmod\pi$ of
+Lemma~\ref{lem:abelian-effective} only the scalar twist contributes,
+with nonzero inertia coefficient. Both line conditions have
+dimension one. At a ramified good prime of width zero both local
+line cohomology groups vanish, since $q\equiv1\bmod p$ and neither
+character is trivial there.
+
+Consequently the good-prime contribution to the
+\href{https://doi.org/10.1017/S0305004124000197}{Greenberg--Wiles
+formula, as in Paterson, Theorem 4.2}, is exactly $n_1$. This gives
+\[
+ \dim S_L-\dim S_M=h^0(L)-h^0(M)+n_1+
+       \sum_{v\in S_0}(\dim\mathcal L_v-h_v^0(L)).
+\]
+By nonsplitting, $V^{G_\Q}=L^{G_\Q}$, and the kernel of
+$S_L\to S_V$ has dimension $h^0(M)$. The image is the kernel
+of $S_V\to S_M$ by the definition of $\mathcal L_v$.
+The inverse image of the infinite Selmer condition gives
+\[
+ 0\longrightarrow D_\chi^{G_\Q}/\pi D_\chi^{G_\Q}
+ \longrightarrow S_V\longrightarrow
+ \Sel_{p^\infty}(A_\chi/\Q)[\pi]\longrightarrow0 .
+\]
+The first term has dimension $h^0(L)$ since the invariant group
+is finite with $\pi$-torsion $V^{G_\Q}$. In particular
+\begin{equation}\label{eq:isogeny-identity}
+ d_\chi=n_1+c_\chi+\dim S_M+\dim\im(S_V\to S_M).
+\end{equation}
+This proves the deterministic lower bound.
+
+\subsection{Counting and testing the quotient line}
+
+Nonsplitting forces $p\mid|\Gamma|$ by semisimplicity in order
+prime to $p$. Thus $\Gamma$ contains the full upper unipotent group
+$U$ in a basis starting with $L$. Complex conjugation has opposite
+diagonal entries, so it acts on $U$ by inversion. It follows that
+$[\Gamma,\Gamma]=U$ and $\Gamma/U$ has order prime to $p$.
+The Weil determinant now gives $K_h\cap\Q(E[p])=K_1$ for all $h$.
+In $\Delta$ the width-one elements are $U\setminus\{1\}$ and the
+identity alone has width two. Formula~\eqref{eq:abelian-counts}
+therefore holds with $\gamma_1=(p-1)/|\Delta|$ and
+$\gamma_2=1/|\Delta|$ by the same fixed-field count.
+
+Lemma~\ref{lem:abelian-sample} applies at positive-density widths.
+Indeed every quadratic subextension in a Fourier term over $K_h$
+lies in the fixed field $K_h(E[p])$, since the kernel over that
+field is a $p$-group. The finitely many possible exceptional real
+zeros thus have a fixed positive gap from one, sufficient for
+\href{https://arxiv.org/pdf/2405.08383}{LOS, Theorem 6.7} for large
+interval endpoints. All degree, support and absolute error estimates
+in the proof of the lemma are unchanged.
+
+There need be no silent primes. Instead designate the first
+width-one position of a fixed type $C_0$ with $k_{C_0}=a$ in the
+intervals. It exists with probability $1-o(1)$ and is automatically
+effective. Omit its prime $q_0$ from subsequent tests. Conditional
+on the interval data and the other marked factors, vary the entire marked prime, including its rational
+prime, to randomize the Frobenius values at $B=A\setminus\{q_0\}$.
+All $r\in B$ are unramified in $K_{h_{C_0}}(E[p])$. Inertia at $r$
+supplies the full radical coordinate on $r^{1/p^a}$ and fixes all
+other coordinates and this torsion field. Thus the group average
+is a product of uniform laws even after imposing width one at
+$q_0$. Summing the absolute Fourier error $O(\exp(-c_2(\log X)^{\eta/2}))$
+from the proof of the sampling lemma over at
+most $p^{aT^2}$ vectors and dividing by the positive width
+probability costs $o(1)$ in total variation. No values at $pN$
+are retained in this step.
+
+We may therefore analyze the effective sets away from $q_0$ by
+assigning independent bits of probabilities $p^{k-a}$ to the
+positions of projected order $p^k$ and positive width before
+drawing their primes. The conditional variance bound by the
+number of positions and \eqref{eq:abelian-counts} give, with
+$\beta=|\Delta|^{-1}\sum_{k=1}^a N_kp^{k-a}$,
+\[
+ (n_1,n_2,m)/T\ \longrightarrow\
+     \beta\big(p-1,1,(1-\eta)(p-1)\big)
+     \qquad\text{in probability},
+\]
+where $m$ counts effective width-one positions in the intervals
+other than the designated one. These counts and the tests below
+use only the other primes and the bits. One can resample $q_0$
+independently with its original conditional law for the support
+estimate, ignoring its new evaluations.
+
+Let $Z\subset H^1(\Q,M)$ be zero if $M$ is nontrivial as a
+character. Otherwise let $Z$ be the line of the degree-$p$
+subfield of $K_2=\Q(\zeta_{p^2})$. We claim $S_M\subset Z$ with
+probability $1-o(1)$. Start with the relaxed space $R_0$ of classes
+unramified outside $S_0$ and all effective width-two primes.
+Localizing on inertia at those primes gives
+\[
+    \dim R_0\le \dim H^1(G_{\Q,S_0},M)+n_2.
+\]
+Fix the bits and all positions except the $m$ tests. This fixes
+$R_0$. Reveal the $m$ primes in interval order, imposing zero
+localization on $R_{i-1}$ at the next prime to obtain $R_i$.
+In the original family $S_M\subset R_m$ regardless of the
+unrecorded data at $pN$.
+
+For any $x\in R_{i-1}\setminus Z$ the conditional probability of
+zero localization is at most $p^{-1}+o(T^{-2})$ off exceptional
+histories. To prove this, adjoin the values of a representing
+cocycle to $K_h(E[p])$ for the current $h$. This adds degree at
+most $p$ and ramifies only over the known support and $pN$.
+At width one the action on $M$ is trivial, so vanishing of the
+Frobenius value is conjugacy invariant. A nonzero restriction to
+$G_{K_h(E[p])}$ supplies every translation in $M$. Otherwise the
+class inflates from $\Gal(K_h(E[p])/\Q)$, whose normal Sylow
+$p$-subgroup is $U\times\Gal(K_h/K_1)$ by the intersection above.
+Restriction to that subgroup is injective on $H^1$ by the
+prime-to-$p$ index and gives equivariant homomorphisms. If the
+restriction vanishes on $U$, it factors through the central
+cyclotomic factor and gives a class in $Z$. In every other
+inflated case it is nonzero on every width-one Frobenius over
+$K_h$. The sampling lemma proves the bound.
+
+Let $G_i$ denote survival of the support tests through step $i$,
+testing only known support before each draw. Conditional on the
+initial data, linearity of expectation and iteration give
+\[
+  \E\big[\#(R_m\setminus Z)\mathbf1_{G_m}\mid\mathcal F_0\big]
+  \le p^{\dim R_0}\big(p^{-1}+o(T^{-2})\big)^m .
+\]
+Here $\mathcal F_0$ denotes the initially fixed data. The sampling
+estimate is uniform over the single-class fields at each history.
+Since $(1-\eta)(p-1)>1$, we may require $m-n_2$ to exceed a fixed
+positive multiple of $T$ at cost $o(1)$. The bound then tends to
+zero. The exceptional histories cost $o(1)$, proving the claim
+after transfer to the original family. More precisely,
+the event $R_m\subseteq Z$ is measurable using only the
+remaining marked primes and effectiveness bits. Transfer this
+event first, then use $S_M\subseteq R_m$ in the original law.
+
+\subsection{The bounded correction}
+
+Put $h_*=\min\{h_C:k_C>0\}$. Define $\epsilon_\chi=1$ exactly
+when $M$ is trivial, $h_*\ge2$ and the line $Z$ satisfies
+$\mathcal M_v$ at every $v\in S_0$. Set it to zero otherwise.
+Then, with probability $1-o(1)$,
+\begin{equation}\label{eq:isogeny-exact}
+                     d_\chi=n_1+c_\chi+2\epsilon_\chi .
+\end{equation}
+Indeed for $h_*\ge2$ every projected conductor prime outside $S_0$
+splits in $K_2$, so $Z$ satisfies all the good-prime conditions.
+For $h_*=1$ there are with high probability effective width-one
+primes of such a type with $q\not\equiv1\bmod p^2$. This follows
+by refining the fixed-field count with $K_2$, using
+$K_2\cap\Q(E[p])=K_1$, and retaining the independent bits above.
+One such prime excludes the cyclotomic line. Hence $\dim S_M$
+equals $\epsilon_\chi$ with high probability.
+
+It remains to see that when $S_M=Z\ne0$ its generator $x$ lifts
+to $S_V$. Here $L=\mu_p$. The obstruction in $H^2(\Q,\mu_p)$
+is locally zero by the definition of $\mathcal M_v$, hence zero
+by the Brauer local-global theorem. Take a global lift $y$ and
+choose $c_v\in H^1(\Q_v,L)$ with $y_v+i_*c_v\in W_v$. The classes
+of $c_v$ modulo $\mathcal L_v$ have finite support. Expanding
+the self-pairing of $y_v+i_*c_v$, summing over all places and
+using global reciprocity for $y$ gives
+$2\sum_v\langle c_v,x_v\rangle_v=0$. Here the pairing on $V$ is
+symmetric on $H^1$ and $i_*H^1(\Q_v,L)$ is isotropic. Since $p$
+is odd and $x$ spans the dual Selmer space, Poitou--Tate gives
+a global $c$ representing these local cosets. Then $y+i_*c$ is
+the required lift. This proves \eqref{eq:isogeny-exact} by
+\eqref{eq:isogeny-identity}, completing the proof of
+Theorem~\ref{thm:isogeny-growth}. As in
+Section~\ref{sec:abelian-full}, imposing surjectivity costs $o(1)$.
+
+\subsection{Failure of the joint Haar assertion}
+
+\begin{corollary}\label{cor:isogeny-no-haar}
+If in addition $\Delta=U$, the total variation distance in
+the proposed extension of Theorem~\ref{thm:abelian-full} to this image has lower limit at least
+$(p-2)/(p(p-1))$.
+\end{corollary}
+\begin{proof}
+Every ramified good prime of $\chi$ has positive width. Thus
+$\mathcal A_\chi$ determines $\chi$, since two such characters
+agreeing on inertia at all finite places have everywhere
+unramified difference over $\Q$. In particular $\X_\chi$ is a
+function of $\mathcal A_\chi$. With probability tending to one
+$d=d_\chi$ is positive. For Haar $H\in\mathcal H_d$ the reduction
+of $H/\pi$ is uniform symmetric, since the off-diagonal entries
+are free and $\zeta-\zeta^{-1}$ has valuation one and is skew
+under conjugation. Its invertibility is equivalent to
+$\pi\coker H=0$. A uniform symmetric matrix of size $d$ has
+expected number of nonzero kernel vectors $(p^d-1)p^{-d}$,
+by a change of basis for each vector. Hence invertibility has
+probability at least $1-1/(p-1)$. Singularity has probability at
+least $(1-1/(p-1))/p$ by requiring the leading block of size
+$d-1$ to be invertible and choosing the last diagonal entry.
+The empty block is invertible. Thus either value of the actual
+indicator of $\pi\X_\chi=0$ has conditional disagreement
+probability at least the stated constant under the Haar model.
+Testing agreement with the function of $\mathcal A_\chi$ gives
+the lower bound.
+\end{proof}
+
+\paragraph{Example.}
+Take $p=3$ and $E:y^2=x^3+1$. The point $(0,1)$ has order three,
+and the division polynomial is $3x(x^3+4)$. At the three nonzero
+roots one has $y^2=-3$. Thus
+$\Q(E[3])=\Q(\zeta_3,\sqrt[3]{4})$, of degree six. The rational
+line and the order-three subgroup of the image give a nonsplit
+sequence with $\Delta=U$. For cyclic cubic fields
+$d_\chi/\log\log X\to 2/3$ in probability, and the joint Haar
+distance has lower limit at least $1/6$. This counterexample uses
+the retained local data. It leaves the marginal integral law and
+rank stability for this curve undecided.
+
+\input{iso-poisson}
+
+\input{second-layer}
+
+\input{split-case}

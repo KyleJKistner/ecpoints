@@ -1,0 +1,4 @@
+Image order 48 determinant kernel 24 counts at widths 0, 1, 2 (15, 8, 1)
+Image order 16 determinant kernel 8 counts at widths 0, 1, 2 (7, 0, 1)
+Image order 6 determinant kernel 3 counts at widths 0, 1, 2 (0, 2, 1)
+Split chain states checked with exact fractions 2310

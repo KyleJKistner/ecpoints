@@ -1,0 +1,260 @@
+\input{style}
+\hypersetup{pdftitle={Elliptic curves with stable fields in every degree}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\D}{\mathrm D}
+\newcommand{\w}{\mathbf w}
+\newcommand{\T}{\mathcal T}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\cy}{\mathrm{cyc}}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{maincor}{Corollary B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad POINTS OVER NUMBER FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Elliptic curves with stable fields in every degree\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} Arbitrary base rank and a density-one set of curves\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix a number field $k$. A field $F/k$ is \emph{stable} for $E/k$ if $E(F)=E(k)$, including torsion and divisibility. For $n\ge 2$ let $\T_n(X)$ be the set of $k$-isomorphism classes of fields $F/k$ of degree $n$ with absolute discriminant $\D_F\le X$ admitting a tower
+\[
+       k=K_0\subset K_1\subset\cdots\subset K_r=F,
+       \qquad K_i/K_{i-1}\text{ cyclic of prime degree } p_i.
+\]
+All orders of the prime factors are included. Count the final field once, regardless of how many towers it admits. Write $\T_n^\st(X)$ for the stable members.
+
+\begin{mainthm}[Proposed]
+For the fixed $k$, a density-one set of elliptic curves $E/\Q$, ordered by naive height, has the following property \emph{simultaneously for every $n\ge 2$}. Write $p$ for the least prime factor of $n$ and $a=(p-1)/[k(\mu_p):k]$. Then
+\[
+ \boxed{\quad
+   \#\T_n^\st(X)\gg
+   \begin{cases}
+      X,& p=2,\\
+      X^{1/(p-1)}(\log X)^{a(1-p/(p^2-1))-1},&p>2,
+   \end{cases}
+   \qquad
+   \#\T_n(X)\ll X^{1/(p-1)}(\log X)^{a-1}.
+ \quad}
+\]
+For $k\ne\Q$ this also holds for a density-one set of models over $k$ in the coefficient ordering of Section 2. Constants may depend on $E,k,n$. The lower bounds hold even when every real place splits and the normal closure has the full iterated wreath product of cyclic groups, disjoint over $k$ from any prescribed finite extension. In that case the constants may also depend on the prescribed extension.
+\end{mainthm}
+
+For $k=\Q$, $a=1$. The stable fraction in even degree is bounded below by a positive constant. In odd degree we get $\gg(\log X)^{-p/(p^2-1)}$. These are statements for fixed $n$ as $X$ tends to infinity. In particular they produce infinitely many stable fields of every degree. The tower condition restricts the denominator, especially in prime degree, where it selects cyclic fields.
+
+\paragraph{Two examples over $\Q$.}
+In degree ten we get $\gg X$ stable fields with nonabelian normal closure of order $160$. In degree six we get $\gg X$ with closure of order $24$. A separate recent counting preprint would make the latter a positive fraction of all sextics.
+
+\vfill
+\noindent{\footnotesize\color{muted}AI-assisted argument for specialist review. The odd-prime input is the companion research draft \texttt{OddStep.pdf}. No priority or formal certification claim is made. The argument requires neither BSD nor finiteness of $\Sha$.}
+\newpage
+\section{Hypotheses, quantifiers and consequences}
+
+\begin{maincor}
+For $k=\Q$ and curves as in Theorem A, a positive lower proportion of \emph{all quartic fields} are stable. Assuming the sextic counting result of Bhargava--Lemke Oliver [BL, Corollary 51], a positive lower proportion of \emph{all sextic fields} are stable.
+\end{maincor}
+\begin{proof}
+The stable numerator is $\gg X$ in both cases. The total number of quartic fields is $O(X)$ by [B]. For sextic fields we use just the upper bound $O(X)$ from [BL]. The lower counts are independent of [BL]. In degree six the constructed fields contain a cyclic cubic subfield, and their normal closures have order $2^3\cdot3=24$.
+\end{proof}
+
+\paragraph{Precise curve conditions.}
+For the actual construction, $E$ may be any elliptic curve over $k$. For the list $\w=(p_1,\ldots,p_r)$ of steps we require
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item $\rho_{E,\ell}(G_k)\supseteq\SL_2(\F_\ell)$ for every prime $\ell$ occurring in $\w$, where $G_k$ is the absolute Galois group and $\rho_{E,\ell}$ acts on $E[\ell]$,
+\item if two occurs, $j(E)$ is nonintegral at some finite place.
+\end{enumerate}
+In particular the image at two, when required, is $S_3$. The construction uses no hypothesis on $E(k)$ or the initial Selmer groups. Section 2 checks the density-one assertion for rational curves after base change to the fixed $k$.
+
+\paragraph{Order of the steps.}
+The existence result holds for every ordering $\w$, including repetitions. To obtain the quantitative lower bound in Theorem A choose $p_r=p$. For a different last prime $q$ the construction gives the corresponding lower bound with $q$ in the place of $p$ and with $[K_{r-1}(\mu_q):K_{r-1}]$ in the cyclotomic factor. A fixed successful prefix suffices for the lower bound. The denominator allows every prefix to vary.
+
+\paragraph{Galois groups.}
+Put $d_i=\prod_{j\le i} p_j$ and $d_0=1$. Start with $G_0=1$ and set
+\[
+       G_i=C_{p_i}^{\,d_{i-1}}\rtimes G_{i-1}
+\]
+in its action on $d_{i-1}$ blocks of size $p_i$, with $G_{i-1}$ permuting the blocks. For $r\ge2$ this group at the final step is nonabelian. We obtain $E(J)=E(k)$ for every $J$ inside the final $F$. We do not deduce stability over the full normal closure. Nor does the theorem concern every prescribed finite extension or arbitrary primitive fields of fixed degree.
+\newpage
+\section{Why the curve conditions hold in density one}
+
+Use the unique short integral model $y^2=x^3+Ax+B$ with no prime simultaneously satisfying $q^4\mid A$ and $q^6\mid B$. Order by
+\[
+                    H(E)=\max(|A|^3,|B|^2).
+\]
+Duke [D] proves that a density-one set of these curves has surjective mod-$\ell$ image over $\Q$ for \emph{all} primes $\ell$ simultaneously. See also [J, (2)]. This suffices for curves originally over $\Q$.
+
+\paragraph{Two primes of simple multiplicative reduction.}
+Let $k^{\rm nor}$ be the normal closure of $k/\Q$. We may additionally insist on at least two primes $q>3$ unramified in $k^{\rm nor}$ with
+\[
+             q\nmid A,\qquad \ord_q(4A^3+27B^2)=1.
+\]
+Indeed modulo $q$ the singular locus in the coefficient plane with $A\ne0$ is parametrized by $A=-3t^2$, $B=2t^3$, $t\in\F_q^\times$. The ratio $B/A$ recovers $t$, and the gradient is nonzero at each of these points. Exactly $q$ out of $q^2$ lifts per point are still zero modulo $q^2$. Thus among all integral pairs in the height box the limiting probability of this event at $q$ is $(q-1)^2/q^3$. Events at any finite list of primes are independent by the Chinese remainder theorem. Divide the admissible primes into two disjoint sets each having divergent reciprocal sum. The probability of missing every prime in a finite subset of either set tends to zero as that subset exhausts the set.
+
+The resulting exceptional set has density zero already among all pairs. The normalized pairs with nonzero discriminant have positive density there, by the ordinary sieve with local factors $1-q^{-10}$, or the height count [J, (3)]. This proves the assertion for the normalized curves. The condition at $q$ makes the model minimal with $c_4$ a unit and discriminant valuation one, hence of type $I_1$.
+
+\paragraph{Base change.}
+Fix any prime $\ell$, choosing one of these two $q$ different from $\ell$. Inertia at $q$ contains a transvection on $E[\ell]$. Indeed over an unramified extension giving split multiplicative reduction, the Tate parameter has valuation one. The $\ell$th roots of unity are unramified, whereas an $\ell$th root of this parameter generates a totally ramified extension after adjoining them. The inertia action is therefore nontrivial unipotent, including when $\ell=2$.
+
+Inertia belongs to $G_{k^{\rm nor}}$, whose mod-$\ell$ image is normal in the full $\GL_2(\F_\ell)$ by surjectivity over $\Q$. Conjugates of the transvection generate $\SL_2(\F_\ell)$, as they include upper and lower elementary matrices. The image over $k$ contains this subgroup. Multiplicative reduction persists over $k$. Both primes were chosen before varying $\ell$, so the conclusion holds simultaneously at every prime.
+
+\paragraph{Curves defined directly over $k\ne\Q$.}
+Take all pairs $(A,B)\in\OO_k^2$ of nonzero discriminant in expanding balls for any fixed norm on $\OO_k^2\otimes_{\Z}\mathbb R$. This ordering counts models. By D. Zywina, \link{https://arxiv.org/abs/0809.3482}{Elliptic curves with maximal Galois action on their torsion points}, Theorem 1.2, the adelic image contains $\SL_2(\widehat{\Z})$ for a density-one set of pairs, giving every required residual image. The preceding congruence argument applies to prime ideals of $k$ away from six with $q$ replaced by residue cardinality, using lattice equidistribution in fixed residue classes and divergence of the sum of reciprocal prime ideal norms. Thus almost every pair also gives nonintegral $j$ at some place. This proves the additional model assertion.
+\newpage
+\section{Quadratic extensions with no new points}
+
+Let $K$ be a fixed number field and $E/K$ have mod-two image $S_3$ and a finite place $v_*$ with $\ord_{v_*}j(E)<0$. Write $\delta(L/K)=\Nm_{K/\Q}\mathfrak d_{L/K}$.
+
+\begin{lemma}\label{quad}
+There are $\gg_{E,K}Y$ quadratic extensions $L/K$ of $\delta(L/K)\le Y$ with $E(L)=E(K)$ and every real place split. One may impose splitting at any fixed finite list of finite places other than $v_*$, with the constant allowed to depend on the list.
+\end{lemma}
+
+\begin{proof}
+Write $\chi$ for a quadratic character, $E^\chi$ for the twist and $r(\chi)=\dim_{\F_2}\Sel_2(E^\chi/K)$. There is no rational two-torsion. Take a finite set $S$ containing all places of bad reduction, those above two, the archimedean places and any extra specified primes, enlarged as in [KMR, \S6]. By [KMR, Proposition 7.2] one has
+\[
+       (-1)^{r(\chi)-r(1)}=\prod_{v\in S}\omega_v(\chi_v).
+\]
+Each $\omega_v$ is $+1$ on the trivial character. At $v_*$ there is a quadratic character giving $-1$. In the split multiplicative case any nontrivial character works by Case 2 in the proof of [KMR, Proposition 7.9]. Otherwise $E$ is potentially multiplicative, and the character making the twist split multiplicative gives $-1$ by [KMR, Lemma 7.8 and Case 3]. Choose trivial local characters everywhere in $S$ except possibly $v_*$. Use either the trivial or the indicated character at $v_*$ to ensure even $r(\chi)$. The profile is attainable by weak approximation.
+
+Apply [S, Theorem 2.14, Example 3.3] over $K$, with this fixed local profile. The module $E[2]$ is irreducible, so every twist is favored. The fixed-point rank is $r(\chi)$ since $E[2](K)=0$. The parity map in [S, (2.4)] is the sign on $S_3$, written additively, and our parity is even. Thus the limiting fraction with $r(\chi)=0$ is
+\[
+          \lim_{j\to\infty}P_{\rm Alt}(0\mid 2j)
+          =\prod_{i\ge1}(1-2^{1-2i})>0 .
+\]
+Indeed zero at the first level forces all later ranks zero. The height in [S, Definition 2.2] is the norm of the product of ramified primes outside $S$, which differs from $\delta(L/K)$ by a fixed factor since the local data in $S$ are fixed. The profile contains $\gg Y$ fields by [BSW, Theorem 2]. The order used in the parity paper plays no role here.
+
+For these characters the twist has rank zero. Thus $E(L)$ has the same rank as $E(K)$ by the two eigenspaces. The passage to equality of point sets follows from the next observation, discarding finitely many fields.
+\end{proof}
+\newpage
+\section{A single cycle in one block}
+
+\paragraph{Equal ranks and points.}
+For a fixed prime degree $q$, only finitely many extensions $L/K$ of degree $q$ have equal ranks and new points. For $P\in E(L)$ write $T=\Tr_{L/K}P\in E(K)$. Then $qP-T$ is torsion, since a positive multiple of $P$ belongs to $E(K)$ and its trace is $q$ times that multiple. There are only finitely many torsion possibilities by bounded degree and Northcott's theorem. Replacing $P$ by $P-R$ for $R\in E(K)$ we can arrange $T$ in a fixed finite list of representatives modulo $qE(K)$. The fibres of $[q]$ are finite, and any such point outside $E(K)$ generates $L$.
+
+\paragraph{An induction step.}
+Fix a finite Galois extension $B/k$ we wish to avoid. Suppose the current $K/k$ has normal closure $N$ disjoint from $B$ over $k$. The Galois group of $N/k$ acts on the $d=[K:k]$ embeddings of $K$. For a cyclic extension $L/K$ of prime degree $q$, its normal closure $N'/k$ has group contained in
+\[
+                     C_q^{\,d}\rtimes\Gal(N/k)
+\]
+and projecting onto $\Gal(N/k)$. Indeed, choose one lift of each embedding to $L$ and label the other lifts by precomposition by $\Gal(L/K)$. The Galois action commutes with this right action, hence acts by translations within the chosen block labels.
+
+Suppose a rational prime $s\ne q$ is unramified in the normal closure of $NB/\Q$, and among all primes of $K$ over $s$ exactly one ramifies in $L/K$, of absolute residue degree one. An inertia generator acts on embeddings above the associated prime of $k$ by a single $q$-cycle. Indeed the selected place of $K$ has local degree one over $k$ before the step, so contributes just one block. Other blocks have trivial inertia. This element belongs to the kernel of the projection to $\Gal(N/k)$ and fixes $B$. Conjugation moves its support through all blocks. Consequently
+\[
+        \Gal(N'/N)=C_q^{\,d},\qquad
+        N'\cap B\subseteq N\cap B=k .
+\]
+For the intersection, the single-block inertia and its conjugates fix $N'\cap B$ by normality of $B/k$. They generate the displayed kernel. This proves both the group and disjointness assertions.
+
+\paragraph{Supplying the prime in degree two.}
+For fixed $K/k,B$, almost every quadratic extension has such a prime. Take the rational primes $s>2$ splitting completely in the normal closure of $NB/\Q$. Their reciprocal sum diverges by Chebotarev. At one designated place of $K$ over $s$ require ramification and at all others require no ramification. By [BSW, Theorem 2] this has limiting probability
+$(s+1)^{-1}(s/(s+1))^{[K:\Q]-1}$, and the conditions are independent for each finite list of $s$. The product of the complementary probabilities tends to zero. This exceptional set is $o(Y)$ over fixed $K$, so Lemma~\ref{quad} still gives $\gg Y$ choices.
+\newpage
+\section{Stable fields in any order of prime steps}
+
+\paragraph{Input at odd primes.}
+Use the theorem of the companion draft [O] over the current field $K$. For an odd prime $q$ with $\rho_{E,q}(G_K)\supseteq\SL_2(\F_q)$ and any finite extension $H/K$, put
+\[
+       h=[K(\mu_q):K],\qquad
+       \kappa=\frac{q-1}{h}\left(1-\frac{q}{q^2-1}\right).
+\]
+The result supplies
+\[
+         \gg Y^{1/(q-1)}(\log Y)^{\kappa-1}
+\]
+cyclic extensions $L/K$ of degree $q$ with $\delta(L/K)\le Y$, $E(L)=E(K)$, and a ramified prime of absolute residue degree one. Its rational prime is unramified in the normal closure of $H/\Q$ and has no other prime of $K$ ramified in $L/K$. We can exclude $q$ itself. Take $H=NB$ in Section 4. Real places split because the degree is odd. The proof of [O] uses the local method of Mazur--Rubin. Its extension to $q=3$ requires separate treatment of the unit conditions.
+
+\paragraph{Keeping the residual images.}
+Fix the sequence $\w$. Enlarge the original $B$ to contain $k(E[m])$, where $m$ is the product of the distinct primes appearing in $\w$, and take the Galois closure over $k$. At every stage disjointness of $N$ from $B$ ensures
+$\rho_{E,\ell}(G_K)=\rho_{E,\ell}(G_k)$ for each required $\ell$. Nonintegrality of $j$ persists under extension. Thus Section 3 or the odd-prime theorem continues to apply in the next field. The argument starts at $K=k$. This also permits arbitrarily many jointly linearly disjoint normal closures by avoiding the compositum of all the previous ones at each repetition.
+
+\paragraph{Passing to the final count.}
+Choose any one successful field at every step before the last. For final prime $q$ put $Y=X/\D_K^q$, as $\D_L=\D_K^q\delta(L/K)$. The lower count over this fixed penultimate $K$ transfers to $k$-isomorphism classes with multiplicity at most $n$, since each final field admits at most $n$ embeddings of $K$ over $k$. All points are unchanged by induction. No uniform lower estimate in the earlier fields is needed.
+
+When $q=p$ is the least prime factor of $n$, we have
+\[
+             [K(\mu_p):K]=[k(\mu_p):k].
+\]
+In fact $[K:k]$ has no prime factor less than $p$, whereas $[k(\mu_p):k]$ divides $p-1$. Thus $K$ and $k(\mu_p)$ are linearly disjoint over $k$. This proves the lower bounds of Theorem A, taking real places split throughout. In particular the construction gives stable fields with arbitrarily large degree for the same fixed curve, with no uniformity claimed as the degree varies.
+\newpage
+\section{Counting the entire tower family}
+
+\begin{lemma}\label{count}
+Fix $d$ and a prime $q$. Uniformly in $[K:\Q]\le d$, $Y\ge1$, the number of cyclic degree-$q$ extensions of $K$ with $\delta(L/K)\le Y$ is
+\[
+ \ll_{d,q,\eps}
+     \D_K^{1/2+\eps}Y^{1/(q-1)}
+     (1+\log Y)^{b-1},
+   \qquad b=\frac{q-1}{[K(\mu_q):K]} .
+\]
+\end{lemma}
+\begin{proof}
+Put $M=K(\mu_q)$ and $h=[M:K]$. The conductor--discriminant formula bounds the norm of the conductor by $Z=Y^{1/(q-1)}$. At the archimedean places and the places over $q$ there are boundedly many choices of order-dividing-$q$ characters on the local units, by the local unit structure in bounded degree. Elsewhere the ramified part of the conductor is squarefree. A ramified prime $v\nmid q$ must have $\Nm v\equiv1\bmod q$, and then there are $q-1$ choices of nontrivial inertia character. For each specified set of inertia characters there are at most $\#\Cl(K)[q]$ possible global characters by taking quotients of two solutions with the same restrictions. The class number is $\ll_{d,\eps}\D_K^{1/2+\eps}$ by Minkowski's bound and the divisor bound for ideal coefficients.
+
+Every such tame prime splits completely in $M/K$. Its $q-1=bh$ choices can be encoded by one of the $h$ primes of $M$ above it and a label from $1$ to $b$. Multiplying those primes separately for each label gives an injection of the tame data into ordered $b$-tuples of integral ideals of $M$ with product norm at most $Z$. The selected prime of $M$ has norm exactly $\Nm v$. For $q=2$ this is the one-label construction over $M=K$.
+
+For any number field $M$ of bounded degree,
+\[
+             \#\{\mathfrak a\subseteq\OO_M:0<\Nm\mathfrak a\le U\}
+             \ll_\eps \D_M^\eps U \qquad (U\ge1).
+\]
+For completeness, if $U\le \D_M^2$ use the ideal coefficient bound by the degree-fold divisor function and absorb powers of $\log(2U)$ in $\D_M^\eps$. For larger $U$ majorize the indicator by $e\exp(-\Nm\mathfrak a/U)$ and move the Mellin integral of $\Gamma(s)\zeta_M(s)U^s$ from $2$ to $1/2$. The pole contributes $O_\eps(\D_M^\eps U)$ and the line $O_\eps(\D_M^{1/4+\eps}U^{1/2})$ by the usual convexity bound and exponential decay of $\Gamma$. The residue bound follows by applying the same convexity estimate to $(s-1)\zeta_M(s)$ near one. All estimates are uniform in bounded degree by the functional equation and $\zeta_M(1+\eta)\le\zeta(1+\eta)^{[M:\Q]}$.
+
+Dyadic decomposition of the first $b-1$ ideal norms and the linear estimate on the last give $\ll_{d,q,\eps} \D_M^{b\eps} Z(1+\log Z)^{b-1}$ tuples. The relative field discriminant of $M/K$ divides the discriminant of the order generated by a primitive $q$th root of unity. The latter divides the cyclotomic polynomial discriminant over $\OO_K$, by factoring the polynomial into its minimal factor and the remaining monic factor. Consequently $\D_M\ll_{d,q}\D_K^{q-1}$. Shrink the auxiliary $\eps$ to obtain the lemma.
+\end{proof}
+\newpage
+\section{The union over all orders}
+We prove the upper bound of Theorem A by induction on the number of prime factors counted with multiplicity. The single-step result follows from Lemma~\ref{count}. For a fixed ordering of the factors let $q$ be the last prime and put $\alpha=1/(p-1)$ with $p$ the least prime factor of $n$. The penultimate fields $K$ have counting function
+\[
+                O_{k,n}\big(U^\alpha(1+\log U)^{n}\big)
+\]
+for $\D_K\le U$, by induction since every remaining prime is at least $p$. Use Lemma~\ref{count} with $Y=X/\D_K^q$, skipping $Y<1$. If $q=p$ then $b=a$ as in Section 5. If $q>p$, the smaller power $1/(q-1)<\alpha$ absorbs every fixed logarithmic power. Thus each $K$ contributes at most
+\[
+            \ll_{k,n,\eps} X^\alpha(1+\log X)^{a-1}
+                     \D_K^{-q\alpha+1/2+\eps}.
+\]
+Since $(q-1)\alpha\ge1$, the sum converges by dyadic subdivision for $\eps<1/2$. Summing over the finitely many orders and allowing repetitions in this upper bound proves the claim.
+
+\paragraph{The remaining gap in odd degree.}
+For $k=\Q$ the lower count for odd $n$ loses a factor $(\log X)^{p/(p^2-1)}$ against the upper bound. The corresponding loss comes from restricting the freely variable ramified primes in the last cyclic step. It does not establish a positive fraction. For even $n$ the final step can be quadratic, where the fixed-profile Selmer distribution gives a positive fraction. For either parity, interpreting a lower count as a fraction of \emph{all} fields still requires a suitable unrestricted upper count. For prime $n>2$ this argument concerns only cyclic extensions.
+
+\paragraph{Examples over $\Q$.}
+\begin{center}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+Degree & Step order & Stable lower count & Closure group order\\
+\midrule
+$5$ & $5$ & $\gg X^{1/4}(\log X)^{-5/24}$ & $5$\\
+$6$ & $3,2$ & $\gg X$ & $24$\\
+$9$ & $3,3$ & $\gg X^{1/2}(\log X)^{-3/8}$ & $81$\\
+$10$ & $5,2$ & $\gg X$ & $160$\\
+$15$ & $5,3$ & $\gg X^{1/2}(\log X)^{-3/8}$ & $1\,215$\\
+$30$ & $5,3,2$ & $\gg X$ & $39\,813\,120$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses $G_i$ from Section 1. For each row a single qualifying curve may be fixed, and its initial rank can be positive. The final fields need not be Galois over $\Q$.
+\newpage
+\section*{Sources and verification}
+
+\begin{itemize}[leftmargin=5em,itemsep=9pt]
+\item[{\bfseries O}] \emph{Stable cyclic steps at odd primes including three}, companion draft \texttt{OddStep.pdf}. This is a proposed extension of the Mazur--Rubin method. Theorem A relies on it for every odd prime in the sequence. See B. Mazur and K. Rubin, \link{https://arxiv.org/abs/1503.04642}{Diophantine stability}, especially \S\S9 and 11, for the underlying method and earlier quantitative estimates.
+
+\item[{\bfseries D}] W. Duke, \link{https://www.math.ucla.edu/~wdduke/preprints/elliptic1.pdf}{Elliptic curves with no exceptional primes}, C. R. Acad. Sci. Paris, Ser. I 325 (1997), 813--818.
+
+\item[{\bfseries J}] N. Jones, \link{https://arxiv.org/abs/math/0611096}{Almost all elliptic curves are Serre curves}, Trans. Amer. Math. Soc. 362 (2010), 1547--1570. See (2)--(3) for the height normalization and Duke's theorem. The stronger adelic assertion of Theorem 4 is unnecessary here.
+
+\item[{\bfseries KMR}] Z. Klagsbrun, B. Mazur and K. Rubin, \link{https://arxiv.org/abs/1111.2321}{Disparity in Selmer ranks of quadratic twists of elliptic curves}, Ann. of Math. 178 (2013), 287--320. See Proposition 7.2, Lemma 7.8 and the proof of Proposition 7.9. We use the fieldwise parity identity.
+
+\item[{\bfseries S}] A. Smith, \link{https://arxiv.org/abs/2207.05143}{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}. See Definition 2.2, Theorem 2.14 and Example 3.3 for the number-field result. The version just over $\Q$ would be insufficient.
+
+\item[{\bfseries BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I: Prehomogeneous vector spaces}, Theorem 2, used in degree two with finite local specifications.
+
+\item[{\bfseries B}] M. Bhargava, \link{https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p10.pdf}{The density of discriminants of quartic rings and fields}, Ann. of Math. 162 (2005), 1031--1063, Theorems 1 and 4.
+
+\item[{\bfseries BL}] M. Bhargava and R. Lemke Oliver, \link{https://hexagonmath.org/pdf/2612.02746}{The density of discriminants of sextic rings and fields}, preprint dated 13 December 2026, Corollary 51. We treat this very recent result as a separate assumption for the unrestricted sextic denominator.
+\end{itemize}
+
+\paragraph{Review priorities.}
+Check the odd-prime step at three, the applicability of the quadratic twist law at each new base, and the placement of the cyclotomic factor in the sum over unmarked fields. The argument establishes existence and lower counts. It supplies neither a formula for the limiting proportion in general nor a bound uniform in the degree.
+\end{document}

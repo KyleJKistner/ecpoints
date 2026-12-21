@@ -1,0 +1,355 @@
+\subsection{Two invariant lines}\label{sec:split-case}
+
+We now replace the nonsplit hypothesis by
+$V=L\oplus M$ with $M=L^\vee(1)$. Keep $p$ odd and fix a
+projection in the full conductor family of
+Section~\ref{sec:abelian-full}. The two characters are distinct
+by complex conjugation. If one is trivial, take it to be $L$.
+Write $\Sigma=\{v:v\mid pN\}$, $H=\bigoplus_{v\in\Sigma}
+H^1(\Q_v,L)$ and identify the corresponding space for $M$ with
+$H^\vee$ by local duality. Put
+\[
+ t=\sum_{v\in S_0}h_v^0(L)-h^0(L)+h^0(M)\ge0,\qquad
+ g_j=\prod_{i=1}^j(1-p^{-i}),\quad g_0=1 .
+\]
+
+\begin{theorem}\label{thm:split-tight}
+In the split case the generator counts $d_\chi$ are tight.
+More precisely, they can be coupled to a nonnegative integer $R$
+with fixed distribution
+\begin{equation}\label{eq:split-marginal}
+       \Prob(R=r)\ \propto\ \frac{p^{-r(r+t)}}{g_r g_{r+t}}
+       \qquad(r\ge0)
+\end{equation}
+so that $|d_\chi-2R|\le t+\dim H+h^0(V)+2$ with probability
+$1-o(1)$. In particular, as $D\to\infty$, both the lower and
+upper limits in $X$ of $\Prob(d_\chi\ge D)$ are
+$p^{-D^2/4+O_{E,p}(D)}$.
+\end{theorem}
+
+We give a more precise distribution below, including the full
+residual law when $|\Delta|>1$ or $E(\Q)[p]\ne0$.
+Here $\Gamma$ is the image on $V$ and $\Delta$ its determinant-one
+subgroup. We do not deduce an integral Haar law from tightness.
+
+\paragraph{The prime used to supply independent labels.}
+The diagonal group $\Gamma$ has order prime to $p$, so that
+$K_h\cap\Q(E[p])=K_1$. A good conductor prime has width two
+exactly for the identity in $\Delta$ and width zero otherwise.
+Thus \eqref{eq:abelian-counts} holds with
+$\gamma_2=1/|\Delta|$ and $\gamma_1=0$.
+Lemma~\ref{lem:abelian-sample} applies at the positive-density
+widths by the fixed quadratic subfield argument of
+Section~\ref{sec:irreducible}.
+
+Use the interval cuts of Section~\ref{sec:abelian-full}. Take the
+first position of a fixed type $C_0$ with $k_{C_0}=a$, requiring
+width zero if $|\Delta|>1$ and width two otherwise. This costs
+$o(1)$ in discarded mass. Write $q_0$ for its prime. In the
+auxiliary Selmer spaces impose the unramified condition at $q_0$.
+For $|\Delta|=1$ this omits one effective prime.
+
+Keep the interval data and all other marked factors. At the
+places in $\Sigma$ and the good active primes other than $q_0$
+the Frobenius labels of $\chi$ can be replaced jointly by
+independent uniform elements of $\Z/p^a\Z$ with total variation
+error $o(1)$. Indeed the proof of Lemma~\ref{lem:irr-randomize}
+uses only the full radical group over $K_{h_{C_0}}$, its
+disjointness from the torsion field by coprime degrees and the
+positive probability of the prescribed width. The set of
+evaluation primes is known without $q_0$. This comparison
+forgets the entire marked prime at that position. For support
+estimates one may independently resample it with its original
+conditional law, ignoring the new evaluations.
+
+In the replacement law first reveal the local characters
+$\mathcal L$ at $\Sigma$ and the effectiveness bits. Each
+active position of projected order $p^k$ outside the designated
+position has an independent bit of probability $p^{k-a}$.
+Keep the primes and remaining labels outside the intervals,
+and all unselected factors. Select the $m$ effective positions
+in the intervals other than the designated one. If $m_{\rm out}$
+counts the effective positions outside, then
+\[
+ \frac1T(m,m_{\rm out})\ \longrightarrow\
+ (1-\eta,\eta)\,\gamma_2\sum_{k=1}^a N_kp^{k-a}
+ \quad\text{in probability}
+\]
+by the counts and the conditional variance bound as in
+Section~\ref{sec:irreducible}. All the data
+$\mathcal D=(\mathcal L,(b_k,b_k^+)_{1\le k\le a})$ of
+Section~\ref{sec:irr-residual} are known, counting the designated
+prime if active. Reveal the selected primes in interval order
+and their remaining labels immediately after each prime.
+In the coordinates there, the new condition on each line is
+the same graph $\{(bv,v)\}$, with $b$ uniform in $\Fp$
+independently of the prime, its marking and the past.
+
+\paragraph{The two line spaces.}
+Use the prescribed conditions at the fixed good primes and
+unramified conditions at all unexposed primes. For $B=L,M$
+write $P_B\subset Q_B$ for the global spaces with respectively
+zero and unrestricted localization at $\Sigma$. The good-prime
+conditions split and are dual on the lines. Poitou--Tate
+therefore identifies the two boundary images
+$\widetilde Y=\im(Q_L\to H)$ and
+$\im(Q_M\to H^\vee)=\widetilde Y^\perp$.
+With $r=\dim P_L$, the Greenberg--Wiles formula gives
+\begin{equation}\label{eq:split-dual}
+    \dim Q_M=r+t,\qquad
+    \dim P_M=r+t-\dim H+\dim\widetilde Y .
+\end{equation}
+Indeed every good-prime condition has dimension $h_v^0(L)$
+on $L$. For a subspace $J\subset H$ define
+\[
+ f(r,J)=2r+t-\dim H+\dim J+
+   \dim\big((J\oplus J^\perp)\cap W_\Sigma\big)-h^0(V),
+ \qquad W_\Sigma=\bigoplus_{v\in\Sigma}W_v(\mathcal L_v).
+\]
+Here $W_v(\mathcal L_v)$ is the actual residual Kummer condition
+for the local character. The global dimension with these
+conditions is $f(r,\widetilde Y)+h^0(V)$, by taking the inverse
+image of $W_\Sigma$. For the actual twist the passage to
+$d_\chi$ subtracts $h^0(V)$, since
+$D_\chi^{G_\Q}$ is finite with $\pi$-torsion $V^{G_\Q}$.
+Restoring the effective condition at $q_0$, if necessary,
+changes the dimension by at most two by comparison with the
+strict condition there. In particular at the end
+\begin{equation}\label{eq:split-compare}
+ |d_\chi-f(r,\widetilde Y)|\le 2\mathbf1_{|\Delta|=1}
+\end{equation}
+in the original law. The quantity $f$ differs from $2r$ by
+at most $t+\dim H+h^0(V)$ since $\dim W_\Sigma=\dim H$.
+
+\paragraph{The possible cyclotomic class.}
+Let $Z=0$ unless $L$ is trivial and
+$h_*=\min_{k_C>0}h_C\ge2$. In this exceptional case identify
+$L$ with $\Fp$ and take $Z$ to be the line of the degree-$p$
+subfield of $K_2$. Then $Z\subset Q_L$ throughout, since
+all effective primes split in $K_2$, and localization at $p$
+is injective on $Z$. Denote its boundary image by $Z_\Sigma$.
+If $L$ is trivial and $h_*=1$, we may require an effective
+prime outside the intervals with $q\not\equiv1\bmod p^2$ at
+cost $o(1)$. Indeed $\Delta=1$ in this case. Refine the counts
+for a type with $h_C=1$, $k_C>0$ by $K_2$ and use the independent
+bits. Such a prime excludes the cyclotomic line from $Q_L$
+throughout by transversality.
+
+For any next type $h$, restriction of $Q_L$ and $Q_M$ to
+$G_{K_h(E[p])}$ has kernels exactly $Z$ and $0$, respectively.
+In fact the joint group on $K_h$ and $V$ is abelian with cyclic
+Sylow $p$-subgroup $\Gal(K_h/K_1)$. Restriction of its first
+cohomology to this subgroup is injective by the prime-to-$p$
+index. The equivariant homomorphisms vanish for a nontrivial
+character, and for the trivial character give at most the
+cyclotomic line just considered.
+
+Consequently the values on this Galois kernel of any fixed
+number of independent classes on each side, taken modulo $Z$
+on the first side, fill the product of their lines.
+The image is a $\Gamma$-submodule and the two characters are
+distinct, so a proper image would give a vanishing linear
+combination on one side. At width two the group model thus
+gives independent uniform localization functionals on
+$Q_L/Z,Q_M$. For bounded dimensions the field recording these
+values over $K_h$ has degree at most
+$|\Delta|p^{\dim(Q_L/Z)+\dim Q_M}$ and the required ramification
+support. Lemma~\ref{lem:abelian-sample} with empty evaluation set
+gives error $o(T^{-2})$ off exceptional histories for the
+kernels of the functionals. These tests are conjugacy invariant,
+since conjugation scales each functional. The same reasoning
+applies to bounded sublists in unbounded dimensions.
+
+\paragraph{The one-dimensional chain.}
+At a selected prime write $a_0,b_0$ for the ranks of the old
+unramified localizations of $P_L,Q_M$, respectively.
+The local image obtained by relaxing $P_L$ at this prime has
+dimension $1+a_0-b_0$. Indeed its annihilator is the relaxed
+image on the dual side, and the two images meet the respective
+unramified lines in dimensions $a_0,b_0$. Thus its projection
+modulo the unramified line has dimension $1-b_0$. In particular,
+when both ranks are one both relaxed images are unramified
+lines, and $r$ drops by one. If only one rank is one, the
+other relaxed image is zero and its opposite is the full
+plane, so $r$ stays fixed. When both ranks are zero the images
+are transverse lines and $r$ rises by one exactly when the
+uniform graph equals the first line. Thus the limiting
+probabilities of a drop and a rise are
+\begin{equation}\label{eq:split-chain}
+       (1-p^{-r})(1-p^{-r-t}),\qquad p^{-2r-t-1}.
+\end{equation}
+
+For $r\ge3$ test just three classes in each of $P_L,Q_M$.
+The probability of a drop is at least
+$1-2p^{-3}-o(T^{-2})>7/8$. Otherwise the change is at most
+one. The conditional multiplier of $2^r$ is therefore at most
+$11/16$ in this range, and the next value is at most $8$
+for $r<3$. Initially $r_0\le\dim H^1(G_{\Q,S_0},L)+m_{\rm out}$
+by restriction to inertia. We may require $r_0\le m/4$
+at cost $o(1)$ since $\eta=1/20$. Testing known support before
+each draw and giving failed histories zero weight as in
+\eqref{eq:irr-drift}, we obtain for every initially specified
+$j\le m$
+\[
+ \E[2^{r_j}\mathbf1_{G_j}\mid\mathcal F_0]
+       \le (11/16)^j 2^{r_0}+128/5 .
+\]
+Here $G_j$ denotes survival through the $j$th draw.
+For fixed $k$ this gives tightness at $m-k$ as $m\to\infty$
+in probability. The chain \eqref{eq:split-chain} is irreducible
+and aperiodic with summable detailed balance weights
+\eqref{eq:split-marginal}. Start its last $k$ steps on $r\le B$,
+choosing $B$ large and then $k$ large for mixing from this
+finite set. All dimensions are bounded in terms of $B,k,E,p$
+during these steps. Enlarging the fixed degree bound in the
+support test and telescoping the conditional errors costs
+$o(1)$ as in Section~\ref{sec:irr-residual}. This proves
+convergence in total variation to \eqref{eq:split-marginal},
+jointly with the unchanged $\mathcal D$ independently of $R$.
+Transfer back to the original law and use \eqref{eq:split-compare}
+to get the asserted coupling. The tail follows by summing
+\eqref{eq:split-marginal} above $(D+O_{E,p}(1))/2$.
+Surjectivity costs $o(1)$ throughout.
+
+\paragraph{Keeping the boundary at the bad primes.}
+Put $H'=H/Z_\Sigma$, write $n'=\dim H'$ and let
+$Y=\widetilde Y/Z_\Sigma\subset H'$, $y=\dim Y$.
+Consider pairs $(r,Y)$ with $r\ge0$ and
+$s=r+t-n'+y\ge0$. Here $s=\dim P_M$ by
+\eqref{eq:split-dual}. Give each individual subspace at rank
+$r$ the weight
+\begin{equation}\label{eq:split-pair}
+       w(r,Y)=\frac{p^{-(r+t)(r+y)}}{g_r g_s}.
+\end{equation}
+
+\begin{theorem}\label{thm:split-residual}
+Keep $\mathcal D$ with its original law. Assign arbitrary
+auxiliary values on discarded histories. All comparisons are
+joint in the retained data, hence averaged over those data. Independently draw
+$(r,Y)$ with probabilities proportional to
+\eqref{eq:split-pair}, and let $J$ be the inverse image of $Y$
+in $H$. Then $(\mathcal D,r,J)$ approximates the corresponding
+data of the auxiliary spaces at the end of the exposures in
+total variation to $o(1)$. When $|\Delta|>1$ the output $f(r,J)$
+gives the law of $d_\chi$ jointly with $\mathcal D$ to the same
+accuracy.
+
+If $E(\Q)[p]\ne0$, identify $L=\Fp$ and let $x\in H$ be
+$\mathcal L$ reduced modulo $p$. Draw a uniform linear functional
+$\lambda$ on $\Fp^r\oplus Y$ independently given this pair.
+Let $J_0$ be the inverse image in $H$ of the projection of
+$\ker\lambda$ onto $Y$. Put
+\[
+       J'=J_0+\langle x\rangle,\qquad
+       r'=r+\dim J+1-\rk\lambda-\dim J'.
+\]
+Then $f(r',J')$ gives the law of $d_\chi$ jointly with
+$\mathcal D$ to total variation error $o(1)$.
+\end{theorem}
+
+\begin{proof}
+In the group model let $\ell_L,\ell_M$ be the independent
+uniform localization functionals on $Q_L/Z,Q_M$. Denote their
+ranks on the strict spaces by $a,b$ and on the full spaces
+by $A,B$. When $a=0$, $\ell_L$ descends to $Y$, and when $b=0$,
+$\ell_M$ descends to $Y^\perp\subset(H')^\vee$. The new boundary
+contains $Y$ unless $(a,A)=(0,1)$, in which case it contains
+the hyperplane cut out by the descended functional. This follows
+by retaining the classes with zero localization. The dual
+statement holds for $Y^\perp$. The rule for the change of $r$
+uses $(a,B)$ as above, and the rule for $s$ uses $(b,A)$.
+Also $\Delta y=\Delta s-\Delta r$ by \eqref{eq:split-dual}.
+
+For a specified hyperplane $Y_-\subset Y$ or a specified
+one-dimensional enlargement $Y_+\supset Y$, the transitions
+changing $r$ or $y$ have the following probabilities.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+New state & Required ranks & Probability\\
+\midrule
+$(r-1,Y)$ & $a=b=1$ & $(1-p^{-r})(1-p^{-s})$\\
+$(r+1,Y)$ & $A=B=0$ & $p^{-(r+s+n'+1)}$\\
+$(r,Y_-)$ & $a=0,\ A=b=1$ & $(p-1)p^{-r-y}(1-p^{-s})$\\
+$(r-1,Y_+)$ & $b=0,\ B=a=1$ & $(p-1)p^{-s-n'+y}(1-p^{-r})$\\
+$(r+1,Y_-)$ & $a=B=0,\ A=1$ & $(p-1)p^{-(r+s+n'+1)}$\\
+$(r,Y_+)$ & $b=A=0,\ B=1$ & $(p-1)p^{-(r+s+n'+1)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, to contract to $Y_-$ with $r$ fixed, the first
+functional must vanish on $P_L$ and induce one of $p-1$
+nonzero forms cutting out $Y_-$, while the second is nonzero
+on $P_M$. In each row with an increase of $r$ or $s$ the
+probability includes a factor $1/p$ for matching the graph.
+When $A=B=0$ the boundary cannot change, so the two increases
+are simultaneous.
+
+The remaining possible move has $a=b=0$, $A=B=1$.
+The descended forms determine a hyperplane $Y_-$ in $Y$
+and an enlargement $Y_+$ of $Y$. The new boundary is uniform
+among the $p$ intermediate spaces other than $Y$.
+Indeed relax $Q_L$ at the new prime. Its local image is the
+full plane since $A=1$ and $b=0$. Take a class $z$ with
+coordinates $(0,1)$ there and an old class $u$ with coordinates
+$(1,0)$. In $H'$ the boundary of $z$ lies in $Y_+\setminus Y$,
+since pairing it against the old $Q_M$ gives a nonzero multiple
+of $\ell_M$ by global reciprocity. The boundary of $u$ generates
+$Y/Y_-$. The new boundary is spanned by $Y_-$ and the image
+of $z+c u$ for the uniform graph scalar $c$. Each such move
+has the same probability as its reverse since its intersection
+and sum specify the same two spaces and each specified pair of
+descended kernels has probability $(p-1)^2p^{-(r+s+n')}$.
+
+The table gives detailed balance for \eqref{eq:split-pair}.
+The ratios of forward to reverse probabilities for the first,
+third and fourth rows are, respectively,
+\[
+ p^{r+s+n'-1}(1-p^{-r})(1-p^{-s}),\quad
+ p^{s+n'-y}(1-p^{-s}),\quad p^{r+y}(1-p^{-r}).
+\]
+These equal the new weight divided by the old one.
+The weights are summable. The chain is irreducible since one
+can increase $r$ at fixed $Y$, contract by any hyperplane
+while $s>0$, and at $Y=0$ connect all admissible ranks.
+It has a holding probability when both functionals vanish.
+The same last-$k$-step argument used for
+\eqref{eq:split-chain} therefore proves the joint approximation
+for the pair. The kernels of the functionals suffice for the
+table and the uniform exchange just proved. The case
+$|\Delta|>1$ now follows from \eqref{eq:split-compare}.
+
+Finally suppose $L$ is trivial, so $\Delta=1$. Return to the
+original law with all labels away from $q_0$ retained as in the
+first comparison. Conditional on these data the test at $q_0$
+prescribes the radical vector of its marking at the other
+active primes and $\Sigma$. Its old unramified localization on
+$Q_L/Z$ is nevertheless uniform up to $o(1)$ in averaged total
+variation. To see this, truncate to bounded $r$ by the preceding
+result and apply Lemma~\ref{lem:abelian-sample} to the field of
+a basis of $Q_L/Z$, using $h=h_{C_0}$. The field of the values
+over $K_h(E[p])=K_h$ has full elementary abelian group by the
+restriction calculation. Conjugation over $\Q$ acts trivially
+on this group because the classes are additive characters.
+On the Galois group of the radical extension over $K_h$,
+conjugation acts by the cyclotomic character modulo $p^a$.
+The two groups have no common nonzero equivariant quotient,
+as complex conjugation acts by opposite signs. This proves the
+uniformity even with the prescribed vector. The support test
+uses the original conductor and only the other primes. The
+identified functional is distributed as $\lambda$ after choosing the basis and a
+splitting using only the retained data, before observing the
+designated prime. The splitting is of $Q_L/Z\to Y$ with kernel $P_L$.
+
+The global class $\bar\chi=\chi\bmod p$ belongs to the
+restored $Q_L$. At every effective good prime its two coordinates
+satisfy the scalar graph, and at an ineffective prime its inertia
+is zero since $k<a$. At $q_0$ its inertia is nonzero. Thus the
+restored $Q_L$ is the direct sum of the old classes with zero
+localization at $q_0$ and $\langle\bar\chi\rangle$, by subtracting
+a multiple of $\bar\chi$ to kill the inertia there. Its boundary
+and strict dimension are precisely $J'$ and $r'$ in the
+statement. Equation~\eqref{eq:split-dual} gives the other
+strict dimension. This proves the formula for the actual twist
+without any independence assumption on its graph at $q_0$.
+\end{proof}

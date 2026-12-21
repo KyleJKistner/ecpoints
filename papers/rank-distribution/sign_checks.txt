@@ -1,0 +1,2 @@
+Degree 3, real factor -1/2, finite factor -10/133, odd sign probability 64/133
+Degree 5, real factor 3/13, finite factor -21/16237, odd sign probability 105572/211081

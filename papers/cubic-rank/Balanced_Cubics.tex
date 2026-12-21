@@ -1,0 +1,218 @@
+\input{style}
+\hypersetup{pdftitle={Cubic stability without an initial rank bound}}
+\newcommand{\ph}{\widehat\phi}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\Fz}{\F_3}
+\newcommand{\av}{\operatorname{Avg}}
+\newtheorem*{central}{Theorem A}
+\newtheorem*{oriented}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Cubic stability without an initial rank bound\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Prescribing local cubic characters on both sides of an isogeny\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Let $E/\Q$ be a fixed elliptic curve. Count all cubic number fields $F$ up to isomorphism with $|\Disc F|\le X$. Put $s(J)=\corank_{\Z_3}\Sel_{3^\infty}(E/J)$ and $g(F)=\rk E(F)-\rk E(\Q)$.
+
+\begin{central}
+Suppose $E$ admits a rational isogeny $\phi:E\to E'$ of degree three, with
+\[
+ E(\Q)[3]=E'(\Q)[3]=0,
+\]
+and neither endpoint admits a rational cyclic isogeny of degree nine. Then
+\begin{enumerate}[label=(\roman*)]
+\item A positive lower proportion of all cubic fields are totally real and have $E(F)=E(\Q)$ and $s(F)=s(\Q)$.
+\item A positive lower proportion are complex and have $s(F)=s(\Q)+1$ and $0\le g(F)\le1$. On this family rank parity implies $g(F)=1$.
+\end{enumerate}
+Both families can be required to have $S_3$ closure and to split completely at any fixed finite list of finite primes.
+\end{central}
+
+The two density assertions use no BSD, finiteness, parity conjecture or restriction on the size of the initial Selmer groups. In particular $\limsup_X\Prob_X(g(F)\ge2)<1$ for these curves. This does not show that the limit is zero.
+
+\begin{oriented}
+More generally, the same conclusions hold if neither isogeny kernel has rational points other than the identity, $E[3]$ is nonsplit as a Galois module, and in the indicated direction
+\[
+ a:=\dim_{\Fz}\Sel_\phi(E/\Q)\ \le\
+ b:=\dim_{\Fz}\Sel_{\ph}(E'/\Q).
+\]
+\end{oriented}
+
+The change from \texttt{Cubic\_Stability.pdf} is the use of $a$ additional primes at which all the three-torsion is rational locally. The two Selmer conditions there can be replaced simultaneously by the same ramified line. The operation kills a dimension on each side over the base, with no cost to the first moment over varying resolvents.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed proof for specialist review. No formal certification or claim of priority.}
+\newpage
+\section{The two isogeny conditions}
+
+Write $\omega$ for the cyclotomic character modulo three, $\psi$ for the character on $U=E[\phi]$ and $\eta=\omega\psi$ for the character on $W=E'[\ph]$. Both are nontrivial. Let
+\[
+                   0\to U\to V=E[3]\to W\to0
+\]
+be the isogeny sequence, with the quotient map induced by $\phi$. Its factors are Tate dual. At each place we begin with mutually annihilating Kummer conditions for $\phi,\ph$ in the local $H^1$ groups of $U,W$. Call a pair of Selmer conditions dual if their local subspaces are mutual annihilators. At good primes away from three the ordinary conditions are the unramified subspaces by good reduction.
+
+\paragraph{Choosing the isogeny.}
+Under Theorem A the module $V$ is nonsplit. Otherwise an independent rational subgroup $C\subset E[3]$ would give a cyclic nine-isogeny on $E'$ by composing $\ph$ with the quotient of $E$ by $C$. Indeed the kernel of the composite has order nine and cannot be all of $E'[3]$ since $\ph(E'[3])=U\ne C$. The same argument applies to $E'[3]$. Reversing the isogeny if necessary achieves $a\le b$. Isogeny preserves rank and Selmer corank over all the fields in question. The passage from no rank gain to equality of point groups outside finitely many cubic fields is shown at the end. Thus it suffices to prove Theorem B.
+
+\paragraph{Controlling local readings.}
+Let $S$ contain $2,3$, all bad primes, the prescribed finite primes and all primes ramified in the two characters. We will use good primes outside $S$ with trivial Frobenius on $U,W$, hence $q\equiv1\bmod3$. At each, local cohomology on either line has dimension two, and the unramified condition has dimension one. Fix local identifications with $\Fz$ on both lines. Under these identifications the pairing is a nonzero multiple of the alternating cup product on $H^1(\Q_q,\Fz)$, since $\mu_3$ is locally trivial. Every line is therefore its own annihilator across the two copies.
+
+The following consequences of duality will be used repeatedly. Suppose the global $W$ group for the current conditions has nonzero reading at a fresh prime $q$ of this type. Relaxing the $U$ condition there to full local cohomology adds no classes. Indeed by global reciprocity any relaxed class pairs trivially at $q$ with all those readings and thus lies in the ordinary condition. Imposing zero on $W$ loses one dimension. If both readings are nonzero, neither group can increase on relaxation at that prime. Replacing both ordinary conditions by the same transverse line therefore cuts both dimensions by exactly one.
+\newpage
+\section{Killing the two base groups}
+
+\paragraph{First choose $b-a$ primes.}
+Put $J=\Q(U,W)$, so $[J:\Q]$ divides four. The nonsplit extension restricts to a nonzero additive character on $G_J$ by restriction and corestriction. If the current $W$ group is nonzero, any nonzero member also restricts to a nonzero additive character on $G_J$. The union of the two proper kernels cannot exhaust $G_J$. Chebotarev on the joint finite quotient supplies a fresh prime $q$ split in $J$ with nonidentity unipotent Frobenius on $V$ and nonzero reading on $W$. Both properties are invariant under conjugating the chosen Frobenius. Relax $U$ and impose zero on $W$ there, as in Section 1. Repeat $b-a$ times, obtaining a set $T$ and two modified groups of dimension $a$ each.
+
+\paragraph{Next choose $a$ primes.}
+We can force simultaneous nonzero readings at a fresh prime split completely in $L=\Q(V)$ whenever both current groups are nonzero. To justify this, write $G=\Gal(L/\Q)$ and $N=\Gal(L/J)$, a cyclic group of order three. Conjugation on $N$ is by $\psi\eta^{-1}=\omega$. For $B$ either $U$ or $W$, restriction gives an injection
+\[
+ H^1(G,B)\hookrightarrow H^1(N,B)^{G/N}
+       =\Hom(N,B)^{G/N}=0.
+\]
+The last vanishing uses that neither character equals $\omega$, since the other one is nontrivial. Thus a nonzero global class in each current group restricts nontrivially to $G_L$. Apply the two-kernel argument again and use Chebotarev, now prescribing identity Frobenius on $V$.
+
+At each such prime $q$ choose a ramified line $\ell_q$ in $H^1(\Q_q,\Fz)$, for example the line of characters trivial on the uniformizer $q$. Replace both conditions by $\ell_q$. The last paragraph of Section 1 cuts both dimensions by one. After $a$ steps we obtain a set $I$ disjoint from $S\cup T$ and
+\[
+          H^\star(\Q,U)=H^\star(\Q,W)=0.
+\]
+Here $\star$ denotes the ordinary conditions except for the changes on $T$ and $I$.
+
+\paragraph{Auxiliary primes.}
+There are infinitely many primes $l\equiv1\bmod3$ with $\psi(l)=-1$, since $\psi\notin\{1,\omega\}$. Frobenius has both eigenvalues $-1$ on $V$ there. Choose one such $l_0$ and a disjoint finite set $R$ of such primes, all outside $S\cup T\cup I$. The size of $R$ will be set later.
+\newpage
+\section{First moments with prescribed lines}
+
+Take quadratic fields $K=\Q(\sqrt D)$ of fixed sign, ordered by absolute fundamental discriminant, split at all primes in $S\cup T\cup I\cup R\cup\{l_0\}$. Write $\chi_D$ for the quadratic character. This is a family of positive density among discriminants. Discard any finitely many exceptional twists for which a character below is trivial. Since two splits, the fundamental discriminants are squarefree. Denote the two twisted ordinary isogeny Selmer dimensions by $a_D,b_D$. Put
+\[
+                e=\begin{cases}0&D>0,\\-\psi(c)&D<0,\end{cases}
+\]
+where $c$ is complex conjugation. Then $b_D-a_D=b-a+e$ by the isogeny ratio formula [BK]. Indeed the local ratios are unchanged at $S$, are one at each other finite prime, and at infinity the local kernel size switches between one and three on a negative twist. At good primes away from three where the twist character ramifies, both characters are ramified and both local $H^1$ groups vanish by the Euler characteristic and local duality. Thus the assertion on the finite ratios includes these places.
+
+Write $a_D^\star,b_D^\star$ for the dimensions after the same modifications on $T,I$ using $U\otimes\chi_D,W\otimes\chi_D$. Global duality in the Greenberg--Wiles dimension formula gives
+\[
+                 b_D^\star-a_D^\star=b_D-a_D-\#T=e.
+\]
+This follows by subtracting the formula for dual structures before and after the changes. Only dimensions of local conditions matter, so the lines at $I$ have no effect on the difference.
+
+\begin{lemma}\label{moment}
+For every fixed auxiliary set $R$ above, the mean over this profile satisfies
+\[
+                     \lim_{Y\to\infty}\av_{|D|\le Y}
+                                  (3^{b_D^\star}-1)=3^e .
+\]
+\end{lemma}
+\begin{proof}
+Before modification the mean of $3^{b_D}-1$ is $3^{b-a+e}$ by [BK, Theorem 2.1], applied to the dual isogeny. The changes at $T$ multiply this by $3^{-\#T}$, and those at $I$ multiply it by one. We justify the factors, including the conductors of the ramified lines.
+
+For a fixed quadratic or trivial character $\delta$ unramified away from $S$, consider $H^1(\Q,\Fz(\delta\chi_D))$. Prescribe fixed local subspaces at $S$ and finitely many additional split primes, and impose unramifiedness elsewhere. This includes the $W$ conditions with $\delta=\eta$. A pair of opposite nonzero classes corresponds to one non-Galois cubic field, via the affine action on three letters with linear part $\delta\chi_D$.
+\newpage
+Indeed restriction to the kernel of the nontrivial linear character is a nonzero homomorphism by inflation--restriction, giving image $S_3$. Translation is coboundary equivalence and the other relabeling acts by negation. Conversely the sign of the cubic field recovers $\chi_D$ since $\delta$ is fixed. The same relabeling description for local algebras, even intransitive ones, makes each local subspace a test on cubic algebras.
+
+Outside the fixed exceptional primes the unramified condition says precisely that inertia fixes a letter, by translating it to zero. Hence only unramified or simply ramified algebras are allowed. The local discriminant exponent there is the exponent of $D$, since $2,3\in S$. Partition by finitely many algebras at the exceptional primes. On each piece the cubic discriminant in absolute value is a fixed multiple of $|D|$, with the sign determined at infinity. These specifications are acceptable for [BSW, Theorem 2], since all unramified and simply ramified algebras are allowed outside a finite set. The omitted fixed discriminants cost only finitely many fields.
+
+At $q\in T\cup I$ the multiplier is locally trivial. With ordinary unramified conditions the allowed cubic masses are $1/6$ for the split algebra and $1/3$ for the unramified cubic field. Requiring zero leaves just $1/6$, giving a ratio $1/3$. For the line $\ell_q$ the two nonzero characters give the same totally ramified cyclic cubic extension with discriminant exponent two. Its local mass is $1/(3q^2)$. For this piece the cubic discriminant cutoff increases by a factor $q^2$ when counting by $|D|$, since $D$ is a unit there. Thus the effective sum for a ramified line is
+\[
+                   \frac16+q^2\frac1{3q^2}=\frac12.
+\]
+The quadratic denominator is unchanged and the adjustments multiply independently. This proves the lemma.
+\end{proof}
+
+\paragraph{Two consequences.}
+If $e=0$, the upper proportion with $b_D^\star\ge1$ is at most $1/2$. If $e=-1$, it is at most $1/6$. If $e=1$, then $b_D^\star\ge1$ always, so the proportion with $b_D^\star\ge2$ is at most $(3-2)/(8-2)=1/6$. Thus on at least half in lower proportion on either sign profile,
+\[
+                       a_D^\star+b_D^\star=|e|.
+\]
+We also use the counting argument for general $\delta$ above. It shows that the mean number of nonzero classes is finite and unchanged on requiring a fresh good prime $l$ to split in $K$. Indeed local cubic mass $1+1/l$ becomes $1/2$ for either prescribed unramified sign, matching the quadratic probability $l/(2l+2)$. If $\delta(l)=1$, adding zero localization multiplies this mean by $1/3$.
+\newpage
+\section{Prescribing the full ramified characters}
+
+Set $S'=S\cup I$ and let $\tau$ be the nonidentity automorphism of $K/\Q$. Consider
+\[
+  B(K)=\{x\in K^\times/K^{\times3}:\ord_v(x)\equiv0\bmod 3
+                           \text{ at finite }v\nmid S'\}^{-},
+\]
+where the minus part is for $\tau$. Restriction and Kummer theory identify this with the group in Section 3 for $\delta=\omega$, unrestricted at $S'$ and unramified elsewhere. Indeed quadratic restriction detects unramifiedness by injectivity on inertia cohomology for index dividing two, and the Kummer condition away from three is the valuation condition. At each $l\in R$ choose one place $v_l$ above it. Requiring zero there is zero localization over $\Q_l$ because $l$ splits.
+
+By the final paragraph of Section 3 the limiting mean number of nonzero elements of $B(K)$ vanishing at these places is $C3^{-\#R}$ with $C$ independent of $R$. Choose $R$ large enough for this to be less than $1/4$ for each sign. Thus a positive lower proportion of either profile satisfies both $a_D^\star+b_D^\star=|e|$ and injectivity of
+\[
+                   B(K)\longrightarrow\bigoplus_{l\in R}
+                                  K_{v_l}^\times/K_{v_l}^{\times3}.
+\]
+All profiles now involve only fixed primes.
+
+\paragraph{Constructing the cubic character.}
+Let $J_K$ be the idèles and $\mathcal U$ the open subgroup of the full local groups at infinity and above $S'$, and local units elsewhere. Prescribe zero on the full groups above $S$ and at infinity. At each $q\in I$ prescribe on the full group at one place a nonzero character in $\ell_q$ by local reciprocity, and at the other the negative transported by $\tau$. At each prime in $T\cup\{l_0\}$ prescribe opposite nonzero unit characters on the two sides. Elsewhere put zero on units except above $R$.
+
+Complete the prescription by opposite unit characters above $R$ to annihilate $B(K)$. Indeed the displayed injective map lands in the unit quotients by the valuation conditions. A functional on its image extends linearly to the sum of those quotients. On minus classes opposite characters contribute twice the selected reading, and two is invertible. The total anti-invariant prescription automatically kills the plus classes. Evaluation on any representative with valuation divisible by three outside $S'$ is well-defined by removing cubes of uniformizers at those places.
+
+Consequently the prescription kills $\mathcal U\cap K^\times J_K^3$. If $u=xj^3$ lies there, $x$ has the necessary valuations away from $S'$. Extend the functional linearly to $J_K/(K^\times J_K^3)$ and project by $(1-\tau)/2$ to retain anti-invariance. It is continuous by its continuous restriction to the open subgroup.
+\newpage
+\section{Descent and counting}
+
+The auxiliary prime $l_0$ ensures a nontrivial character. Class field theory gives a cyclic cubic $M/K$ with $M/\Q$ Galois of group $S_3$, since conjugation acts by inversion. The extension splits over $S$, ramifies over $T,I,l_0$, and can ramify otherwise only over $R$. At $I$ we prescribed the whole local character up to sign, including its unramified component. Let $F$ be a cubic subfield.
+
+For $\sigma$ generating $\Gal(M/K)$ set
+\[
+           A=\ker(\Tr:\Res_{M/K}E\to E),\qquad \lambda=1-\sigma.
+\]
+The kernel of $\lambda$ on $A$ is the diagonal $V$. We claim that the local conditions for $\Sel_\lambda(A/K)$ project into the modified $W$ conditions and have preimages contained in the modified $U$ conditions over $K$.
+
+Away from $T,I$ it suffices to obtain the ordinary $[3]$ condition on $E$. Indeed the projection into $W$ then lands in the dual isogeny condition by $\ph\phi=[3]$, and the preimage in $H^1(K_v,U)$ is the $\phi$ condition by mapping both into $H^1(K_v,E)$. At a split place one can solve $\lambda Z=P$ for a trace-zero tuple by
+\[
+        3Z_0=2P_0+P_1,\qquad Z_1=Z_0-P_0,\qquad Z_2=Z_1-P_1
+\]
+in compatible numbering. The diagonal cocycle is an ordinary Kummer class. At a good unramified place away from three the lift exists over an unramified extension, so the class is ordinary.
+
+At a ramified place $v$ with unique $w$ over it, the conjugates $P_i$ reduce to the same point by total ramification. Thus $2P_0+P_1$ reduces to zero and division by three is possible in the formal group over $M_w$. The class restricts to zero there. Inflation--restriction puts it in the image of
+\[
+           H^1(\Gal(M_w/K_v),V^{\mathrm{Frob}_v}),
+\]
+since the extension is totally ramified at a good prime away from three. This is zero over $R,l_0$. Over $T$ the invariant line is $U$, so the projection to $W$ is zero and the condition on $U$ was relaxed. Over $I$ the module is trivial locally. The image consists of $V\otimes\ell_q$ under $H^1(K_v,V)=V\otimes H^1(\Q_q,\Fz)$. Its projection and preimage are the prescribed lines for $W$ and $U$. This proves the claim.
+
+By exactness, the dimension of $\Sel_\lambda(A/K)$ is bounded by the sum of the two modified dimensions over $K$. Restriction and quadratic eigenspaces split those modified groups into their base and twisted groups. For ordinary conditions this follows from restriction and corestriction on Kummer images. At the modified places use the identical conditions on the two split factors, which respect diagonal and anti-diagonal readings.
+\newpage
+\section{Rank, corank and scope}
+
+The base dimensions vanish and therefore
+\[
+        \dim\Sel_\lambda(A/K)\le a_D^\star+b_D^\star=|e|.
+\]
+The standard representation has multiplicity $g(F)$ in $E(M)\otimes\Q$. This follows by taking invariants under a reflection. Its copies are exactly the trace kernel over $K$ after rationalization, and $1-\sigma$ has determinant three on each. Applying this index calculation to the torsion-free quotient and then Kummer theory gives
+\[
+                g(F)\le\dim A(K)/\lambda A(K)\le |e|.
+\]
+
+For corank, the rational $S_3$ permutation relation gives
+\[
+  \Res_{M/\Q}E\times E^2\sim\Res_{K/\Q}E\times(\Res_{F/\Q}E)^2 .
+\]
+Indeed the regular representation plus two trivial representations equals the permutation module of $K$ plus two copies of that of $F$. Clear denominators in the intertwining maps and use the integer matrices on the factors. Also $\Res_{M/K}E\sim E_K\times A$. Isogeny invariance and Shapiro thus give
+\[
+         \corank_{\Z_3}\Sel_{3^\infty}(A/K)=2(s(F)-s(\Q)).
+\]
+The Pontryagin dual is finitely generated over $\Z_3[\zeta_3]$ of rank $s(F)-s(\Q)$, since $1+\sigma+\sigma^2=0$ on $A$. Its reduction modulo the uniformizer $1-\zeta_3$ has dimension at least this rank. Dually, the $\lambda$-torsion of $\Sel_{3^\infty}(A/K)$ has at least that dimension and is a quotient of $\Sel_\lambda(A/K)$. For the surjection lift by the exact sequence on $A[3^\infty]$ for $\lambda$ and test local triviality in $H^1(K_v,A)$. This proves the same upper bound for corank increase.
+
+By [DD, Theorem 1.8] the relative three-primary parity agrees with the relative root number since the three-isogeny persists. The bad primes split completely, good reduction persists, and the archimedean quotient is $+1$ for a real cubic and $-1$ for a complex cubic. Thus the corank gain equals $|e|$. The same holds for the actual gain if rank parity is assumed.
+
+The conductor--discriminant formula gives $|\Disc F|=|D|f^2$ with $f$ dividing the fixed product of the primes of $T,I,R,\{l_0\}$, since the extra ramification is tame of order three. Each $D$ gives a distinct cubic field. This yields the positive lower proportions among all cubic fields by [BSW]. Finally, when the ranks agree, $3P-\Tr P$ is torsion for $P\in E(F)$, with finitely many possibilities by Northcott. Translating by $E(\Q)$ puts $\Tr P$ in finitely many representatives modulo $3E(\Q)$. The finite fibres of multiplication by three leave only finitely many possible points and any nonrational one generates its cubic field. This finishes the proof. \hfill$\square$
+\newpage
+\section*{What the argument does and does not control}
+
+The vanishing over the base is achieved using two types of primes. Relaxing at nonidentity unipotent primes balances the dimensions. Prescribing a full local cubic extension at identity primes then kills both groups without disturbing the balance. This second operation is what permits arbitrarily large initial dimensions under Theorem B. The use of a full local character is essential. Merely prescribing ramification leaves several different lines possible at a prime of $I$.
+
+The imposed primes can be numerous and large. The resulting positive proportions depend on the curve and the prescribed splitting conditions. Nothing in this count controls the complement of these families. In particular it provides no proof that almost every cubic field adds at most one rank. Curves with irreducible three-torsion have no pair of one-dimensional characters to which the cubic mass calculation applies. The result should be compared with \texttt{Cubic\_Stability.pdf}, whose Heegner-point construction gives the stronger statement about actual rank one gain, without parity, for a more restricted family.
+
+\section*{References}
+
+\begin{itemize}[leftmargin=4em,itemsep=7pt]
+\item[\textbf{BK}] M. Bhargava, Z. Klagsbrun, R. J. Lemke Oliver and A. Shnidman, \link{https://arxiv.org/abs/1709.09790}{Three-isogeny Selmer groups and ranks of abelian varieties in quadratic twist families over a number field}, Theorem 2.1 and equation (9.2).
+\item[\textbf{BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2, applied in degrees two and three. For the total count see also H. Davenport and H. Heilbronn, On the density of discriminants of cubic fields II, Proc.\ Roy.\ Soc.\ London Ser.\ A 322 (1971), 405--420.
+\item[\textbf{DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}, Theorem 1.8.
+\item[\textbf{MR}] B. Mazur and K. Rubin, \link{https://arxiv.org/abs/1503.04642}{Diophantine stability}, for the trace-kernel method and local conditions at selected primes.
+\item[\textbf{G}] P. Graham, \link{https://hexagonmath.org/pdf/2612.00556v1}{Elliptic curves with rank zero and rank one over positive proportions of cubic fields}, December 2026 preprint. A precedent for varying quadratic resolvents in a special rank-zero family. No part of that preprint is assumed here.
+\end{itemize}
+\end{document}

@@ -1,0 +1,179 @@
+\input{style}
+\hypersetup{pdftitle={Projective Selmer classes as fields}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Selr}{\Sel^{\rel}}
+\newtheorem*{thmA}{Theorem A}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH APPENDIX \quad / \quad RANK DISTRIBUTION\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Projective Selmer classes as fields\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} An affine action, local weights and a single-prime test\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix an elliptic curve $E/\Q$ and an integer $n$. Take $\Q\subseteq K\subset F$ with $[F:\Q]\le n$, $m=[F:K]\ge2$ and relative normal closure group $S_m$ on the $K$-embeddings of $F$. Write $D_J=|\Disc J|$ and $g(J)=\rk E(J)-\rk E(\Q)$. The gain to test is
+\[
+                         r=g(F)-g(K).
+\]
+Take any sufficiently large prime $p>n$ depending on $E,n$ and put $q=p^a$, $a\ge1$. We allow ramification of $F$ at $p$. Define
+\[
+ \Selr_q(F/K)=\ker\big(\Sel_q(E/F)\xrightarrow{\mathrm{cor}}\Sel_q(E/K)\big),
+ \quad
+ Z_q(F/K)=
+ \frac{\#\{c\in\Selr_q(F/K):\ord(c)=q\}}{\varphi(q)} .
+\]
+Here $\ord$ means additive order. Thus $Z_p=(\#\Selr_p-1)/(p-1)$.
+
+\begin{thmA}
+If $r\ge2$, then $Z_q(F/K)\ge q+q/p$. For $E$ without complex multiplication there is an injection from these $Z_q$ projective classes to $K$-isomorphism classes of fields $H$ with
+\[
+ \boxed{\quad [H:K]=m q^2,\quad
+     D_F^{q^2}\le D_H\le C(E,n,q)\,D_F^{q^2}.\quad}
+\]
+The unique intermediate field in $H/K$ of degree $m$ over $K$ is a copy of $F$. Thus images for different $K$-isomorphism classes of $F$ are disjoint. The group and inertia conditions on the image are described below.
+\end{thmA}
+
+The first assertion works for curves with complex multiplication as well. Section 6 treats their field multiplicities under a disjointness hypothesis. For each fixed $K$ one may hold $p$ fixed, bound the mean of $Z_{p^a}$ as the fields $F$ grow in discriminant and only then send $a$ to infinity. A sufficient estimate is $o(p^a)$ for the resulting upper means along an unbounded sequence of exponents.
+
+\vfill
+\noindent{\footnotesize\color{muted}Proposed reduction for specialist review. The required counting estimate is open here. No assertion about the average number of fields is deduced from a local mass product.}
+\newpage
+\section{Trace splitting and projective classes}
+
+Write $R=\Z/q\Z$, $V=E[q]$, $I=\Hom_K(F,\overline K)$, and let
+\[
+      W=\{(x_i)_{i\in I}\in V^I:\sum_i x_i=0\}.
+\]
+The Galois action on $V^I$ is the simultaneous action on coordinates and on the labels $I$. Since $m$ is a unit in $R$, this module is the direct sum of $W$ and the diagonal copy of $V$. Let $\Gamma$ be the joint image of $G_K$ in $S_m\times\GL(V)$. No independence of the two projections is assumed.
+
+Global and local Shapiro identify $H^1(K,V^I)$ with $H^1(F,V)$ and the analogous local group at $v$ with $\bigoplus_{w\mid v}H^1(F_w,V)$. The diagonal and sum maps induce restriction and corestriction. Kummer images are compatible with these maps by functoriality and trace, and their composite is multiplication by $m$. The local Kummer subgroup in $H^1(K_v,V^I)$ therefore splits into the diagonal local Kummer image and a subgroup $\mathcal L_v$ in $H^1(K_v,W)$. Applying the same argument globally gives
+\[
+     \Selr_q(F/K)=
+     \{c\in H^1(K,W): c_v\in\mathcal L_v\text{ for all }v\}.
+\]
+
+
+\paragraph{Counting classes of exact order.}
+The Mordell--Weil part of $\Sel_q(E/F)$ is $E(F)/qE(F)$. In the $p$-adic completion of the finitely generated group $E(F)$, the endomorphism $m^{-1}\operatorname{res}\Tr_{F/K}$ projects onto the base summand. The complementary summand has free $\Z_p$-rank $r$. Reducing modulo $q$ shows that $\Selr_q(F/K)$ contains a copy of $R^r$. For $r\ge2$, even a copy of $R^2$ has $q^2-(q/p)^2$ elements of order $q$. The units $R^\times$ act freely on all classes of that order. Dividing by $\varphi(q)$ gives the first assertion of Theorem A.
+
+\paragraph{Affine lifts.}
+Write $\pi:G_K\to\Gamma$ for the fixed quotient. Each cocycle $c:G_K\to W$ gives a homomorphism $g\mapsto(c(g),\pi(g))$ to $W\rtimes\Gamma$. Translation conjugacy is precisely the coboundary ambiguity, and the units act by scaling translations. Thus $Z_q$ counts local-condition-preserving lifts whose cohomology class has exact order $q$, modulo these two actions. No surjectivity assumption has yet been used.
+\newpage
+\section{The local subgroups and their weights}
+
+For each $v$ define $Z^1_v$ to be all cocycles on $G_{K_v}$ whose class is in $\mathcal L_v$. This local count includes the zero class and makes no order or surjectivity requirement. The normalized weight is
+\[
+           \frac{\#Z^1_v}{\#W}=\frac{\#\mathcal L_v}{\#H^0(K_v,W)} .
+\]
+Indeed each class has precisely $\#W/\#H^0(K_v,W)$ cocycles.
+
+\paragraph{Finite places away from $p$.}
+Choose $p$ outside the set of bad primes of $E/\Q$ and not dividing the orders of any geometric component groups at bad places after local extensions of degree at most $n$. This excludes finitely many primes by local finiteness in bounded degree. Over any resulting local field $J$ of residue characteristic different from $p$, the Kummer subgroup equals $H^1_{\ur}(J,V)$. To see inclusion, over the maximal unramified extension multiplication by $q$ is surjective on the points reducing into the identity component. Use divisibility on the connected special fibre over the algebraic closure and invertibility on the formal group. Our component-group condition extends this to all points. Both subgroups have order $\#V^{G_J}$: for the Kummer group use the open pro-residue-characteristic subgroup, and for the unramified group use Frobenius coinvariants on $V^{I_J}$. Here $I_J$ is inertia.
+
+Under local Shapiro, restriction to inertia is the direct sum over the inertia orbits on $I$ of restrictions to the corresponding inertia subgroups by the Mackey decomposition. Each orbit for a completion $F_w$ gives its inertia restriction up to conjugacy. Thus
+\[
+            \mathcal L_v=H^1_{\ur}(K_v,W),
+            \qquad \#Z^1_v/\#W=1.
+\]
+In particular the lift on inertia is conjugate by a translation to the original linear action. This does not force $F/K$ to be unramified.
+
+\paragraph{Places dividing $p$.}
+For $J=K_v$ or $F_w$ above $p$ the Kummer subgroup has order $q^{[J:\Q_p]}\#V^{G_J}$, by an open subgroup isomorphic to $\Z_p^{[J:\Q_p]}$. Equivalently one can use the flat Kummer sequence for the good reduction model over $\OO_J$, since torsors under that abelian scheme are trivial by Lang's theorem and Hensel lifting. Take these conditions \emph{after} local Shapiro, then project to $W$. No assertion that $W$ extends to a finite flat group scheme over $\OO_{K_v}$ is needed. Dividing the product upstairs by the diagonal factor gives
+\[
+                      \#Z^1_v/\#W=q^{(m-1)[K_v:\Q_p]}.
+\]
+\newpage
+\section{The global image for non-CM curves}
+
+\paragraph{Archimedean factors.}
+At infinity $H^1(K_v,W)=0$, since $p$ is odd. Each real or complex field factor of $F\otimes_K K_v$ contributes $q$ or $q^2$ respectively to the order of the invariants on $V^I$. At a real place this follows from the two complex conjugation eigenspaces of rank one on $V$. Dividing by the contribution from $K_v$ gives
+\[
+                    \#Z^1_v/\#W=q^{-(m-1)[K_v:\mathbb R]}.
+\]
+Consequently the product of the local weights at \emph{all} places equals one.
+
+\paragraph{Large image.}
+Assume now that $E$ has no complex multiplication. By Serre's open image theorem [S] we may take $p$ so large that $\rho_q(G_\Q)=\GL_2(R)$ simultaneously for all $a\ge1$. Let $M$ be the absolute normal closure of $F$. Then $\rho_q(G_M)$ is normal in $\GL_2(R)$ and the quotient has order dividing $[M:\Q]$, hence prime to $p$ since $p>n$. The elementary transvections of $p$-power order generate $\SL_2(R)$ by elimination over a local ring. Hence
+\[
+                     1\times\SL_2(R)\subseteq\Gamma .
+\]
+The central element $(1,-1)$ acts by $-1$ on $W$, so $H^1(\Gamma,W)=0$. Indeed its inner action on cohomology is trivial while its action on coefficients is negation, and two is invertible.
+
+\paragraph{The module.}
+The algebra generated by $\SL_2(R)$ on $V$ contains the matrix units, by subtracting the identity from elementary transvections and multiplying. Write $U=\ker(R^I\to R)$ for the sum-zero module. Thus the commutant on $W=V\otimes U$ of $1\times\SL_2(R)$ consists of $1\otimes T$. For this to commute with $\Gamma$, $T$ must commute with $S_m$. Extend $T$ by zero on constants in $R^I$. Such an equivariant matrix has constant diagonal entries and constant off-diagonal entries. Its restriction to $U$ is scalar. We have proved $\End_\Gamma(W)=R$.
+
+Moreover $W/pW$ is simple: the matrix units force every submodule to be the tensor product of $V/pV$ with an $S_m$-submodule of $U/pU$. A nonzero vector of the latter has two unequal coordinates, since $p\nmid m$. Subtracting its transposition and taking translates generates every coordinate difference. This proves simplicity.
+\newpage
+\section{Recovering each projective class from a field}
+
+Put $B=\overline K^{\ker\pi}$. Restriction to $G_B$ injects $H^1(K,W)$ into $\Hom(G_B,W)^\Gamma$ by inflation--restriction and the preceding vanishing. For a class of order $q$, the image of the restricted homomorphism is not contained in $pW$, since it has exponent $q$. Its image modulo $p$ is nonzero and $\Gamma$-stable, hence all of $W/pW$. Nakayama's lemma implies that the image is $W$. Thus the affine lift is surjective onto $W\rtimes\Gamma$.
+
+If two such lifts have the same kernel, the restrictions to $G_B$ are surjections to $W$ with the same kernel. They differ by an automorphism of $W$ commuting with $\Gamma$, hence by a unit scalar. The restriction injection proves equality of the two projective classes. Additive automorphisms are $R$-linear since $R=\Z/q\Z$.
+
+\paragraph{The permutation field.}
+Use the action on $I\times V$ given by
+\[
+       (w,\sigma,h)\cdot(i,x)=(\sigma i,hx+w_{\sigma i}).
+\]
+It is faithful and transitive, since $\Gamma$ projects onto $S_m$ and each coordinate projection of $W$ onto $V$ is surjective. The associated point stabilizer determines a field $H/K$ of degree $m q^2$. Changes of cocycle by coboundaries and unit scaling conjugate the permutation representation, so the field up to $K$-isomorphism depends only on the projective class. Its normal closure is the fixed field of the lift kernel, by faithfulness. Isomorphic fields have the same normal closure inside $\overline K$, so the preceding paragraph gives injectivity for fixed $F$.
+
+The field of the stabilizer of the block is a copy of $F$. Every subgroup of index $m$ containing a point stabilizer contains $W$, since its coset action has degree $m<p$ and $W$ is a $p$-group. The projection of the point stabilizer is the full stabilizer of the relevant block in $\Gamma$. Thus there is exactly one such subgroup of index $m$, proving uniqueness and the disjointness assertion of Theorem A.
+
+\paragraph{Discriminants.}
+Away from $p$ and the bad primes of $E$, the linear torsion action is unramified. Inertia acts, after translation conjugacy, by permuting blocks without moving the second coordinate. Its stabilizer of any block fixes that block pointwise. Hence $H/F$ is unramified there. At the remaining finitely many rational primes all local degrees over $\Q$ are bounded by $nq^2$, giving finitely many local possibilities and a bounded norm of the relative discriminant. The identity $D_H=D_F^{q^2}\Nm_{F/\Q}(\mathfrak d_{H/F})$ proves Theorem A. \hfill$\square$
+\newpage
+\section{The size of the missing estimate}
+
+Fix $K$ and $m$ and let $\E_X,\Prob_X$ refer to a family of $K$-isomorphism classes as above ordered by $D_F\le X$. For any eligible $q=p^a$ put $b_q=q+q/p$. The first part of Theorem A gives
+\[
+ \Prob_X(r\ge2)\ \le\
+ \frac{\E_X\min\{Z_q,b_q\}}{b_q}
+ \ \le\ \frac{\E_X Z_q}{b_q}.
+\]
+Thus a sufficient condition for density zero is
+\[
+             \liminf_{q\to\infty}
+              \frac{1}{q}\limsup_{X\to\infty}\E_X\min\{Z_q,b_q\}=0.
+\]
+One can take primes tending to infinity or powers of one fixed prime. This makes no exchange of limits. For prime $q=p$ the truncated count is exactly
+$\mathbf1_{s\ge1}+p\mathbf1_{s\ge2}$ with $s=\dim_{\F_p}\Selr_p(F/K)$. The untruncated estimate is stronger but can be attacked by counting the fields of Theorem A.
+
+\paragraph{The exponent in a field count.}
+Suppose for illustration that $\Gamma=S_m\times\GL(V)$. In the action of Section 4 the subgroup fixing the torsion quotient is $W\rtimes S_m$. Its smallest nonidentity permutation index (degree minus number of cycles) is $q^2$. A nontrivial block permutation moves at least two whole blocks. A pure translation has at least two nonzero components and therefore has index at least $2q^2(1-1/p)>q^2$. A transposition of two blocks with zero translation attains $q^2$.
+
+Even a bound of order $Y^{1/q^2+\eps}$ for this fixed-quotient counting problem would give only $O_{E,K,m,q,\eps}(X^{1+\eps})$ after changing $\eps$ and using the discriminant comparison. For a family of size asymptotic to $cX$, a linear bound with uncontrolled constants as $q$ grows would still be insufficient. The local weight calculation does not provide such control. It counts local cocycles including coboundaries and ignores the global condition of exact order. The abelian-kernel counting results in [A] concern a fixed Galois action. Here the action on $W$ varies with the field $F$.
+
+\paragraph{References.}
+[S] J.-P. Serre, \emph{Propriétés galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ 15 (1972), 259--331. See also D. Zywina, \link{https://arxiv.org/abs/2206.14959}{Explicit open images for elliptic curves over $\Q$}.
+
+\smallskip
+\noindent [A] B. Alberts, \link{https://arxiv.org/abs/1907.06289}{Statistics of the first Galois cohomology group: a refinement of Malle's conjecture}. For related work on the role of the kernel in inductive counts see B. Alberts, R. Lemke Oliver, J. Wang and M. M. Wood, \link{https://doi.org/10.1515/crelle-2025-0074}{Inductive methods for counting number fields}.
+\newpage
+\section{Multiplicity with complex multiplication}
+
+Suppose $E/\Q$ has complex multiplication by an order in an imaginary quadratic field $C$. Choose $p$ sufficiently large as before, inert in $C$ and away from the order conductor. Let $R'=\OO_C/q\OO_C$. Write $N/K$ for the normal closure of $F/K$. For the field interpretation in this section suppose that
+\[
+                   N\cap KC=K .
+\]
+This holds automatically when $C\subseteq K$. The projective criterion and local weights of Sections 1--2 require no such condition.
+
+\begin{proposition}
+In this setting each image field $H$ in Section 4 represents exactly one projective class when $C\not\subseteq K$, and exactly $q+q/p$ projective classes when $C\subseteq K$. Its degree, discriminant bounds and unique subfield of degree $m$ over $K$ are unchanged.
+\end{proposition}
+\begin{proof}
+The module $V$ is free of rank one over $R'$ by CM theory. The Galois action is semilinear through the action on $C$, since endomorphisms act on invariant differentials through an embedding of the CM order. Over $C$ the torsion image has index at most six in $(R')^\times$ by [LR, Theorem 1.1]. Indeed over $\Q$ the image has index at most six in the Cartan normalizer of order $2\#(R')^\times$, and restriction to $C$ costs at most a factor of two. Over $MC$, with $M$ the absolute normal closure as in Section 3, the index in $(R')^\times$ is at most $6n!$. These elements fix the labels $I$.
+
+For $p>6n!+1$ this subgroup contains a scalar $u\in R^\times$ with $u-1$ a unit, since its intersection with $R^\times$ has index at most $6n!$ there. This proves $H^1(\Gamma,W)=0$ by the central-element argument. The subgroup also contains an element reducing outside $\F_p$ since $p+1>6n!$. Such an element generates $R'$ as an $R$-algebra, by reduction and Nakayama.
+
+It follows that $\Gamma$-submodules modulo $p$ are $\F_{p^2}$-linear, and commuting endomorphisms are $R'$-linear. The image of $G_{KC}$ on $I$ is all of $S_m$ by disjointness. Dividing each such action by its scalar on $V$ recovers every pure permutation on $W$. The coordinate-difference and centralizer arguments of Section 3 over $R'$ give simplicity modulo $p$ and force commuting endomorphisms to be scalar in $R'$. If $C\not\subseteq K$, semilinearity forces those scalars to lie in $R$.
+
+The proof of Section 4 now applies with the computed commutant. When $C\subseteq K$, every unit of $R'$ preserves the Kummer subgroups since all CM endomorphisms are defined over $K$ and the order surjects onto $R'$. Such scaling conjugates the permutation actions. The unit action is free on order-$q$ classes by surjectivity upon restriction to $G_B$. Thus each fibre has size $\#(R')^\times/\#R^\times=q+q/p$.
+\end{proof}
+\noindent [LR] Á. Lozano-Robledo, \link{https://arxiv.org/abs/1809.02584}{Galois representations attached to elliptic curves with complex multiplication}.
+\end{document}

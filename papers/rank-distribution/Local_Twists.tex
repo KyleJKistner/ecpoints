@@ -1,0 +1,169 @@
+\input{style}
+\hypersetup{pdftitle={Quadratic twists with two independent points and prescribed local classes}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\kk}{\overline k}
+\newtheorem*{mainresult}{Theorem A}
+\newtheorem*{conseq}{Corollary B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad ELLIPTIC CURVES\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Quadratic twists with two independent points\\[4pt] and prescribed local classes\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} A construction over number fields and its effect on quartic rank gains\par}
+\vspace{9pt}\hrule\vspace{12pt}
+
+Let $k$ be any number field and $E/k$ any elliptic curve. In a short Weierstrass model write $E:y^2=f(x)=x^3+ax+b$, and $E^d:dy^2=f(x)$ for the quadratic twist of squareclass $d$. Fix a finite set $S$ of places of $k$, possibly including archimedean places. For every $v\in S$ choose any $d_v\in k_v^\times/k_v^{\times 2}$.
+
+\begin{mainresult}
+There exist $c,\delta>0$ depending on the fixed data such that, for all sufficiently large $X$, at least
+\[
+                          c X^\delta/\log X
+\]
+distinct quadratic extensions $L=k(\sqrt d)$ with absolute discriminant at most $X$ satisfy
+\[
+         d\in d_v \text{ locally at each }v\in S,\qquad
+         \rk E(L)-\rk E(k)=\rk E^d(k)\ge 2.
+\]
+In fact one can find a nonconstant squarefree polynomial $g\in k[z]$ such that $E^{g(z)}$ has two independent points over $k(z)$ and the specified local conditions hold in a nonempty open set of parameters at every $v\in S$.
+\end{mainresult}
+
+\begin{conseq}
+For every $E/\Q$ a positive lower proportion of \emph{all} quartic fields $F$, counted once in order of absolute discriminant, satisfy
+\[
+                            \rk E(F)-\rk E(\Q)\ge2.
+\]
+Assuming the rank parity conjecture for elliptic curves over number fields, the same holds with $4$ replacing $2$. The higher threshold holds unconditionally for the gain in $2^\infty$-Selmer corank.
+\end{conseq}
+
+The construction includes $j=0,1728$. It uses an elliptic pencil to impose local conditions and then returns to a rational parameter. No lower bound uniform in the local specifications is asserted. The proportion statement concerns fields containing an intermediate quadratic field.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed argument for specialist review. No priority or formal verification claim. Theorem A and the first part of Corollary B need no finiteness or parity conjecture.}
+\newpage
+\section{A moving point on a family of plane cubics}
+
+Consider the plane cubic $C_s$ with affine equation
+\[
+                         f(Y)=s^2 f(X).
+\]
+For $s\ne0$ its points at infinity are smooth. An affine singularity would require $s^2$ to be a ratio of two critical values of $f$. These values are nonzero because $f$ is separable. There are at most two distinct critical values, so the possible ratios are $1$ and at most one reciprocal pair.
+
+For a point $(t,y)$ of $E$ with variable $t$, write $[n](t,y)=(u_n(t),s_n(t)y)$ for $n=2$ or $4$. Both functions are rational over $k$. Indeed
+\[
+ u_2=\frac{f'(t)^2}{4f(t)}-2t,\qquad s_2=-1+\frac{f'(t)(t-u_2)}{2f(t)},
+ \qquad u_4=u_2(u_2),\qquad s_4=s_2(u_2)s_2.
+\]
+The expansions at infinity are
+\[
+                 u_n=t/n^2+O(t^{-1}),\qquad s_n=n^{-3}+O(t^{-2}).
+\]
+Each $s_n$ is nonconstant: $s_2$ has a double pole at every root of $f$, where $u_2$ has a pole and $s_2(u_2)$ tends to $1/8$. Choose $n$ so that $C_{1/n^3}$ is smooth. The two tested squared parameters $1/64$ and $1/4096$ are distinct and are not reciprocal, so at least one works. Put $u=u_n$ and $s=s_n$.
+
+\begin{lemma}
+Over $k(t)$ the cubic $C_{s(t)}$ contains the point $P=(t,u(t))$, and the degree-zero line bundle
+\[
+             D=\mathcal O_{C_{s(t)}}(1)(-3P)
+\]
+has infinite order in its Jacobian. In the group law with origin $P$, the third intersection of the tangent at $P$ represents $D$.
+\end{lemma}
+\begin{proof}
+The point equation is $f(u)=s^2 f(t)$, and the tangent cuts out $2P+Q$ with $Q-P$ representing $D$. At $z=1/t=0$ the cubic is smooth and, modulo $z^2$, its equation is constant because $s=1/n^3+O(z^2)$. The section
+\[
+             P=(1:zu(1/z):z)=(1:1/n^2:z)\pmod {z^2}
+\]
+has a nonzero tangent vector on this constant first-order family. The map $R\mapsto\mathcal O(1)(-3R)$ on a smooth genus-one curve is, over an algebraic closure, translation composed with multiplication by $-3$ after choosing an origin. Its differential is invertible. Consequently $D$ has nonzero tangent vector as well. If $[m]D=0$ generically for any $m\ge1$, this equality of sections of the relative Jacobian extends across $z=0$ by separatedness. But $[m]$ has invertible differential in characteristic zero, a contradiction.
+\end{proof}
+\newpage
+\section{One cubic with infinitely many suitable parameters}
+
+For each $v\in S$ choose $t$ near infinity in $k_v$ with $f(t)$ in class $d_v$. This is possible because $f(t)/t^3\to1$, the squares are open and every squareclass contains elements of arbitrarily large absolute value. These conditions persist in open neighborhoods. We choose one $t_0\in k$ satisfying them, with $s_0=s(t_0)\ne0$, all functions defined, $C=C_{s_0}$ smooth and $D_0=D(t_0)$ of infinite order.
+
+Here are details ensuring the last requirement. Outside a finite set of places the model of the smooth cubic and section at $t=\infty$ in Section 1 has good reduction. At two such finite places outside $S$ of distinct residue characteristics require $1/t$ sufficiently close to zero that the same smooth reductions and origins are obtained. Any torsion point on the specialized Jacobian has order dividing the product $N$ of the two residue group orders, by injectivity of prime-to-residue-characteristic torsion under good reduction. By Section 1 the locus $[N]D=0$ on the smooth base is finite. Weak approximation allows us to avoid it and all other finitely many excluded parameters.
+
+With $P_0=P(t_0)$ as origin, take the points
+\[
+                         R_m=P_0+mD_0\quad(m\in\Z)
+\]
+of $C$. Infinitely many of these lie arbitrarily close to $P_0$ at the places in $S$. Indeed in the compact group $\prod_{v\in S}\Pic^0(C)(k_v)$, differences of distinct large multiples approaching the same limit approach zero. One can choose the index differences tending to infinity. In particular infinitely many distinct $R_m$ are affine and have $f(X(R_m))$ nonzero in all required classes.
+
+\paragraph{Two maps.}
+Let $H$ be the smooth projective curve obtained by adjoining $w^2=f(X)$ to $k(C)$. It is geometrically connected: at any pair $(r_i,r_j)$ of roots of $f$ the function $f(X)$ vanishes simply since $f'(r_j)\ne0$. The maps
+\[
+                 A=(X,w),\qquad B=(Y,s_0 w)
+\]
+from $H$ to $E$ extend across poles by properness. Their pullbacks of $dx/(2y)$ are linearly independent over $\kk$. Otherwise $dY$ would be a constant multiple of $dX$, forcing $Y-cX$ to be constant in characteristic zero. A smooth plane cubic cannot be contained in a line. Hence no nonzero integer combination of $A,B$ is constant. The next lemma allows us to choose one of the above $m$ for which these two maps specialize to independent points.
+
+\newpage
+\section{Independence and a rational parameter}
+
+\begin{lemma}\label{ht}
+Let $H/k$ be a smooth projective geometrically connected curve, and $A,B:H\to E$ morphisms with no nonzero integer combination constant. For points $Z\in H(\kk)$ of sufficiently large height, the points $A(Z),B(Z)$ are independent modulo torsion.
+\end{lemma}
+\begin{proof}
+Write $h$ for a height attached to a positive-degree divisor on $H$, divided by its degree, and $\widehat h$ for the canonical height on $E$ attached to the origin. For any morphism $U:H\to E$,
+\[
+                    \lim_{h(Z)\to\infty}\frac{\widehat h(U(Z))}{h(Z)}=\deg U ,
+\]
+assigning degree zero to a constant map. Indeed by functoriality the numerator differs by a bounded function from a height for $U^*(O)$ when $U$ is nonconstant. Adding or subtracting a rational multiple $\varepsilon>0$ of the normalized positive-degree divisor to the degree-zero difference gives the comparison: both $\varepsilon h\pm(\widehat h\circ U-(\deg U)h)$ are bounded below since positive-degree rational divisors are ample.
+
+The normalized height pairing matrix of $A(Z),B(Z)$ therefore tends to a positive semidefinite matrix with rational entries, by applying the limit to $A,B,A+B$. Its value on each nonzero integer pair $(i,j)$ is $\deg(iA+jB)>0$. A singular rational matrix has a nonzero integral kernel vector, so the limit is positive definite. The specialized pairing is then positive definite for sufficiently large height.
+\end{proof}
+
+Above the infinitely many distinct $R_m$ of Section 2 the points of $H$ have bounded degree and unbounded height by Northcott. Fix one $m$ satisfying the required local conditions and giving independent points by Lemma~\ref{ht}. Keep this $m$ fixed and vary $t$ again. The section $P+mD$ on the smooth family is rational over $k(t)$ and is affine near $t_0$. Denote its coordinates by $X_m,Y_m$, and put $G(t)=f(X_m(t))$. We have $f(Y_m)=s(t)^2G$ and $G(t_0)\ne0$.
+
+The function $G$ is not a square over $\kk(t)$. Otherwise $(X_m,\sqrt G)$ and $(Y_m,s\sqrt G)$ would both be maps $\PP^1\to E$, hence constant, forcing $s$ constant. On the smooth curve $w^2=G(t)$ these two maps have no constant nonzero integer combination: such a constant would be killed by two since the deck involution negates both maps, contradicting independence at $t_0$. Lemma~\ref{ht} again gives independence at every sufficiently large-height specialization. The twist $G(t)y^2=f(x)$ has the corresponding points $(X_m,1),(Y_m,s)$, and $G(t)$ retains all its local classes in a neighborhood of $t_0$.
+\newpage
+\section{Distinct fields and a lower count}
+
+Write $e=[k:\Q]$. Substitute $t=t_0+M/z$, with $M$ a positive rational integer sufficiently divisible at the finite places of $S$. For all sufficiently large positive integers $z$ congruent to $1$ modulo $B$, the product of the distinct rational primes below these places, the parameter lies in all neighborhoods just specified. Take $B=1$ if there are no such primes. At finite places $z$ is a unit and at infinity $M/z$ tends to zero. The height of $t$ tends to infinity. Removing a rational function square over $k$ and clearing denominators by a square gives
+\[
+                      G(t_0+M/z)=g(z)R(z)^2,
+       \qquad g\in\OO_k[z]\text{ squarefree},\quad R\in k(z)^\times .
+\]
+Its degree $b_0=\deg g$ is positive by geometric nonsquareness. This proves the claimed polynomial assertion, since changing by a square gives isomorphic twists.
+
+Take rational primes $p\in[Y,2Y]$ splitting completely in a fixed finite Galois extension of $\Q$ containing $k$ and all roots of $g$, omitting primes dividing $2B$, its leading coefficient or discriminant. There are $\gg Y/\log Y$ choices by Chebotarev. Choose $\mathfrak p\mid p$ in $k$, so $k_\mathfrak p=\Q_p$. The reduction of $g$ has a simple root modulo $\mathfrak p$. Choose $z$ with this residue, $z\equiv1\bmod B$ and $p\le z\le (2B+2)p$ so that $\ord_\mathfrak p g(z)=1$. Indeed a first representative in $[p,(B+1)p)$ and its translate by $Bp$ cannot both be roots modulo $\mathfrak p^2$.
+
+The field $L=k(\sqrt{g(z)})$ is quadratic and ramifies above $p$. Its absolute discriminant satisfies
+\[
+       |\Disc L|\ \le\ |\Disc k|^2\,|\Nm_{k/\Q}(4g(z))|
+                     \ll_{k,g,B}Y^{e b_0}
+\]
+by the discriminant of the order generated by $\sqrt{g(z)}$. A given field can occur for only boundedly many marked primes $p\ge Y$, since their product divides its absolute discriminant. The lower count follows by taking $Y$ a sufficiently small constant times $X^{1/(e b_0)}$. Finally the two eigenspaces for the involution on $E(L)\otimes\Q$ give $\rk E(L)=\rk E(k)+\rk E^{g(z)}(k)$. This proves Theorem A. \hfill$\square$
+
+\paragraph{Size of the exponent.}
+The integer $m$ was selected after a local approximation and a specialization, so $b_0$ may be very large. The argument gives no useful universal numerical exponent and no positive proportion among quadratic fields.
+
+\newpage
+\section{An application to all quartic fields}
+
+First choose any quadratic $K/\Q$ provided by Theorem A. The number of quadratic extensions $F/K$ of absolute discriminant at most $X$ is $\gg_K X$, even with finitely many prescribed local specifications [BSW, Theorem 2]. Here $|\Disc F|=|\Disc K|^2 \Nm_{K/\Q}\mathfrak d_{F/K}$ and $K$ is fixed. Any one underlying quartic field accounts for at most two $K$-isomorphism classes, by counting embeddings of $K$. Every $F$ contains the rank gain of $K$. Since the number of all quartic fields is $O(X)$ by [B], the unconditional assertion follows.
+
+\paragraph{Raising the threshold to four.}
+Assume $(-1)^{\rk E(J)}=w(E/J)$ for the fields in use. Require every finite prime of bad reduction and the prime two to split completely in $K$. Choose the signature of $K$ using the sign over $\Q$ as follows.
+\begin{center}
+\begin{tabular}{@{}clclc@{}}
+\toprule
+$w(E/\Q)$ & $K$ & $w(E/K)$ & Signature $(r_1,r_2)$ of $F$ & $w(E/F)$\\
+\midrule
+$+1$ & imaginary quadratic & $-1$ & $(0,2)$ & $+1$\\
+$-1$ & real quadratic & $+1$ & $(2,1)$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both choices of $K$ are available by Theorem A, with gain at least two. Next require the same finite primes to split completely in $F$, and in the second row require exactly one of the two real places to become complex. All finite root numbers multiply to $+1$ over either field, since the bad factors occur an even number of times and good reduction persists. Each archimedean place contributes $-1$ [DD]. Thus the gain in $K$ is odd and at least three. The gain from $K$ to $F$ is odd and at least one. The same counting argument proves the second assertion of Corollary B. \hfill$\square$
+
+\paragraph{Unconditional Selmer statement.}
+For the same fields, let $s(J)$ denote the $2^\infty$-Selmer corank of $E/J$. Over $\Q$ one has $(-1)^{s(\Q)}=w(E/\Q)$ by T. and V. Dokchitser, \link{https://arxiv.org/abs/math/0610290}{On the Birch--Swinnerton-Dyer quotients modulo squares}, Theorem 1.4. Over both $K$ and $F$ the same result holds by [DD, Corollary 1.6], applied to the two successive quadratic extensions. At each step the difference of Selmer coranks is at least the rank gain: the restriction of scalars is isogenous to the product of the original curve and its quadratic twist, so the corank difference equals the Selmer corank of that twist by Shapiro and the rank difference equals its rank. The two odd increments are therefore at least three and one. In particular $s(F)-s(\Q)\ge4$.
+
+\section*{Sources and scope}
+The unprescribed rank-two construction has precedents in J.-F. Mestre, \link{https://arxiv.org/abs/alg-geom/9206007}{Rang de courbes elliptiques d'invariant donné}, and K. Rubin and A. Silverberg, \link{https://arxiv.org/abs/math/0010056}{Rank frequencies for quadratic twists of elliptic curves}. We use a separate proof to control local classes, including when $j=0,1728$. We make no claim that this is the first such result.
+
+\smallskip
+\noindent [BSW] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2.
+\quad [B] M. Bhargava, \link{https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p10.pdf}{The density of discriminants of quartic rings and fields}.
+\quad [DD] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}. Theorem 1.2 supplies the parity input under the relevant finiteness hypotheses.
+\end{document}
+

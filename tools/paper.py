@@ -32,7 +32,7 @@ def main():
     with (ROOT / "catalog.csv").open(encoding="utf-8", newline="") as f:
         papers = {
             Path(r["original_name"]).stem: r
-            for r in csv.DictReader(f) if r["coverage"] == "extracted_text"
+            for r in csv.DictReader(f) if r["pages"]
         }
     if args.list or args.find is not None:
         if args.paper:

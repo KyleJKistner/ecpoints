@@ -1,0 +1,227 @@
+\input{style}
+\hypersetup{pdftitle={Stable cubic fields in families of quadratic twists}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ph}{\widehat{\phi}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\RR}{\mathbb R}
+\newtheorem*{main}{Theorem A}
+\newtheorem*{aux}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Stable cubic fields in families\\[3pt] of quadratic twists\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Combining two local choices with first moments of isogeny Selmer groups\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix an elliptic curve $E/\Q$ with a rational two-isogeny $\phi:E\to E'$. Write $E^d$ for the twist by a nonzero squarefree integer $d$. Let $\rho_d(X)$ be the proportion of \emph{all} cubic fields $F/\Q$, up to isomorphism and of absolute discriminant at most $X$, for which
+\[
+                         E^d(F)=E^d(\Q).
+\]
+We call this stability. Let $\overline\rho_d=\limsup_{X\to\infty}\rho_d(X)$.
+
+\begin{main}
+For every rational two-isogeny, put $\theta=1/2$ if the two curves have the same two-division field or if some rationally isogenous curve has full rational two-torsion. Otherwise put $\theta=1/4$. Then
+\[
+           \#\{0<|d|\le Y:\ d\text{ squarefree},\ \overline\rho_d=0\}\ll_E\frac{Y}{(\log Y)^\theta}.
+\]
+Moreover, there are thresholds $\delta(Y)>0$ and $X_0(Y)$ such that for all $X\ge X_0(Y)$,
+\[
+           \#\{0<|d|\le Y:\ d\text{ squarefree},\ \rho_d(X)<\delta(Y)\}\ll_E\frac{Y}{(\log Y)^\theta},
+\]
+uniformly in those $X$.
+\end{main}
+
+These are upper densities for individual twists. We do not deduce a positive \emph{lower} density for any one specified twist. Sections 3 and 7 give lower bounds for the combined stability counts of suitable finite families. The argument uses no conjecture on ranks, parity or the Tate--Shafarevich group.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed proof for specialist review. The local first moment is the one in the earlier project note \texttt{Cubic\_Average.pdf}. Its proof is included here for convenience.}
+\newpage
+\section{One marked class}
+
+We work with $S_3$ cubic fields. Cyclic cubics have zero density by the conductor formula and class field theory. Fix a finite set $S$ containing infinity, two and the bad primes. Prescribe a local cubic algebra $A_v$ at each $v\in S$. Define
+\[
+ H_v=\ker\big(A_v^\times/A_v^{\times2}\xrightarrow{\Nm}\Q_v^\times/\Q_v^{\times2}\big),
+ \quad h_v=2^{\#\{\text{field factors of }A_v\}-1}.
+\]
+Use the same convention elsewhere with $A_v=F\otimes\Q_v$. Diagonal and norm split the squareclasses since three is odd. Write $W_v\subset H_v$ for the norm-zero part of the local Kummer image of $E'(A_v)/\phi E(A_v)$ using $E[\phi]\simeq\mu_2$. The dual isogeny gives $W'_v$. They are orthogonal complements by local duality and the orthogonal diagonal splitting. Outside $S$ both conditions are unramified, of size $h_v$. For arbitrary $\Aut A_v$-invariant subsets $B_v\subset H_v$ at $S$, let $N_B(F)$ count nonzero norm-zero squareclasses of $F$ unramified away from $S$ with all readings in $B_v$.
+\begin{lemma}\label{mass}
+On this fixed profile the mean of $N_B(F)$ tends to $\prod_{v\in S}\#B_v/h_v$.
+\end{lemma}
+\begin{proof}
+The augmentation module $M$ of the cubic permutation representation over $\F_2$ is a direct summand. The classes are elements of $H^1(\Q,M)$ by Shapiro. The affine group $M\rtimes S_3$ is $S_4$ on the four vectors. Nonzero classes give surjective lifts of the cubic action, since the image of its kernel is a submodule of the simple module $M$ and $H^1(S_3,M)=0$ by restriction to the normal order-three group. Translation conjugacy gives exactly coboundary equivalence. No further relabeling remains since the centralizer of $S_3$ in itself is trivial. Thus we count quartic $S_4$ fields with the stated cubic resolvent.
+
+Locally, relabeling the resolvent quotients the classes by $\Aut A_v$. The automorphism group of a lift maps onto the stabilizer of its class, with kernel the invariant translations of size $h_v$. Thus its summed local mass over $B_v$ is $\#B_v/(h_v\#\Aut A_v)$. Away from $S$ the unramified class condition means inertia fixes a letter. Translating this letter to zero shows that the cubic and quartic discriminants agree there, by the permutation conductors on all ramification groups. This permits every unramified or simply ramified algebra, an acceptable specification. The unramified class count $h_v$ cancels the extra factor in the mass. Apply Bhargava--Shankar--Wang [BSW, Theorem 4] in degrees three and four with discriminant away from $S$. The cutoff is the same after dividing $X$ by the fixed cubic discriminant at $S$. All remaining factors outside $S$ and both global constants cancel, giving the formula.
+\end{proof}
+\newpage
+\section{The relative Selmer groups}
+
+Put $R$ equal to the kernel of corestriction on the $\phi$-Selmer group of $E/F$, and similarly $R'$ for $\ph$ on $E'/F$. These are exactly the global norm kernels with the indicated local conditions. This follows from Shapiro and the functoriality of local Kummer maps under restriction and norm. For a local field $L$ put
+\[
+ c_L(\phi)=\frac{\#(E'(L)/\phi E(L))}{2}.
+\]
+Then
+\[
+ \frac{\#W_v}{h_v}=\frac{\prod_{L\mid A_v}c_L(\phi)}{c_{\Q_v}(\phi)},
+ \qquad t=\dim R-\dim R'=\sum_{v\in S}\log_2(\#W_v/h_v).
+\]
+The first identity follows by splitting off the diagonal local Kummer image. The second is the isogeny Selmer ratio formula over $F$ divided by that over $\Q$, since the kernel and the dual kernel both have two rational points. Equivalently use the Greenberg--Wiles formula for the self-dual module $M$ with local conditions $W_v,W'_v$. Global invariant terms cancel. The local denominator is $\#H^0(\Q_v,M)=h_v$. In particular replacing one local condition by a subspace of codimension $j$, and its dual by the orthogonal complement, decreases the dimension difference by $j$.
+
+Call a profile balanced if $t=0$. On this profile the limiting means of $\#R-1$ and $\#R'-1$ are both one by Lemma~\ref{mass}. This alone allows both groups to have dimension one on every field.
+
+\paragraph{From trivial groups to stable cubic fields.}
+If $R=0$ on a balanced profile then $R'=0$ as well. The exact sequence for $[2]=\ph\phi$ on relative Selmer groups forces the relative two-Selmer group to vanish. Indeed the initial correction $E'(F)[\ph]/\phi E(F)[2]$ already comes from $\Q$, as the remaining two-torsion is defined over at most a quadratic extension. Taking the relative direct summand is exact by the corestriction splitting. The Kummer injection on points modulo two now gives equality of ranks since two-torsion has not increased.
+
+For every fixed elliptic curve, equality of ranks in cubic fields implies equality of point groups outside finitely many fields. For $P\in E(F)$ the point $3P-\Tr P$ is torsion and has only finitely many possibilities by bounded degree. Translating by rational points also restricts $\Tr P$ to a fixed finite set modulo $3E(\Q)$. Finite fibres of $[3]$ leave only finitely many possible representatives. Any nonrational representative generates its cubic field. This argument also transfers stability proportions between isogenous curves, whose ranks agree over every field.
+\newpage
+\section{Changing two local conditions}
+
+Fix a profile including distinct odd primes $p,q$ at each of which $A_v$ is the product of $\Q_v$ with its unramified quadratic extension. Then $H_p,H_q$ are planes over $\F_2$ and $h_p=h_q=2$. Consider four fixed isogenies with common $W_v$ off $p,q$. Suppose the four profiles are balanced, and at $p,q$ respectively their conditions use all four combinations of two distinct lines in each plane.
+
+\begin{aux}
+On a lower proportion of at least $1/6$ of the cubic fields within this profile, one or more of the four source curves is stable. Hence the sum of the four stability proportions among all cubic fields has lower limit at least one sixth of the profile's positive density.
+\end{aux}
+
+\begin{proof}
+Let $k$ be the dimension of the group imposing zero at both selected primes and keeping the other $W_v$, and $k'$ the analogous dimension for the dual. Let $U\subset H_p\oplus H_q$ be the image of the group with both conditions removed, using the original $W_v$ elsewhere. The relative dimension formula applied with these two relaxed conditions gives
+\[
+                    \dim U=2-k+k'.
+\]
+By the single-class count, the averages satisfy
+\[
+                 \mathbf E(2^k-1),\ \mathbf E(2^{k'}-1)\longrightarrow1/4.
+\]
+Write $a_i=\dim(U\cap H_i)$ for $i=p,q$, viewing each plane as a coordinate summand. Test for a nonzero reading at one prime and the zero reading at the other. There are three choices for the nonzero reading and $2^k$ preimages of any reading in $U$. Thus Lemma~\ref{mass} gives
+\[
+           \mathbf E\left[2^k\left((2^{a_p}-1)+(2^{a_q}-1)\right)\right]
+                 \longrightarrow 6/4 .
+\]
+
+If $k=k'=0$ and $U$ is not a coordinate plane, one of the four choices of a line in each plane meets $U$ trivially in their direct sum. Indeed use the two given lines at each place as a basis. A matrix with two rows spanning $U$ has two independent columns, one from each block. Otherwise, as each block is nonzero, all columns would be proportional. Choose the two unselected coordinate lines, one from each block. These give the required zero intersection and thus $R=0$ for that curve.
+\newpage
+If $k=k'=0$ and $U$ is a coordinate plane, the expression in square brackets is three. If $k=0<k'$ then $\dim U\ge3$, so both $a_i\ge1$ and the expression is at least two. Write $s=\Prob(k>0)$, $u=\Prob(k=0<k')$, and $x$ for the proportion with $k=k'=0$ and $U$ not a coordinate plane. Therefore
+\[
+          3(1-x-s-u)+2u\le 6/4+o(1),\qquad
+          x\ge 1/2-s-u/3-o(1).
+\]
+Each of $s,u$ is at most $1/4+o(1)$, so $\liminf x\ge1/6$. Apply the stability implication of Section 2 to the four fixed curves.
+\end{proof}
+
+\section{Realizing the four choices by twists}
+
+Take a common model $y^2=x^3+a x^2+b x$ with kernel $(0,0)$ and quotient coefficients $-2a,a^2-4b$. Outside a fixed finite set of primes containing two, the coefficients are integral and both discriminants are units. At such an odd prime $v$, giving the local cubic algebra the shape in Section 3 identifies $H_v$ with $L^\times/L^{\times2}$ by projection to the unramified quadratic factor $L$. The first coordinate is the norm of the second. Under this identification $W_v$ equals the ordinary local isogeny condition over $L$, since norm respects the Kummer image.
+
+For unramified twists this is the unramified line. For ramified twists it is a different, common line. In fact over $L$ both untwisted curves have full two-torsion. Inertia acts through the ramified quadratic character on the two-power torsion of the twists, so their local two-primary torsion has order four. The local isogeny condition has order two, since the odd-residue-characteristic formal groups contribute nothing to the ratio and both two-primary groups have the same size. The usual Kummer map is the $x$-coordinate away from the origin and kernel point, by the divisor of $x$ or the isogeny formula. A non-kernel two-torsion point of the twisted target has coordinate $d\alpha$ with $\alpha$ an untwisted unit root. Its valuation is odd. All rational local units become squares in $L$, so this line is independent of the ramified twist chosen.
+
+Consequently four twists realizing the four divisibility patterns at $p,q$ give the two independent choices. At every other odd prime where data differ we may prescribe a single cubic field. The norm kernel on squareclasses is then zero, as both squareclass groups have dimension two and norm splits. The relative local ratio there is one. This includes primes of bad reduction. At good primes outside the finite profile the local conditions are always unramified.
+\newpage
+\section{Obtaining balance}
+
+Use totally real cubic fields and prescribe the unramified cubic at two. Group the twist labels $d$ according to sign and squareclass in $\Q_2^\times$. Each such group fixes the local conditions at these two places. The real contribution to $t$ is $2\log_2 c_\RR(\phi^d)$, either $0$ or $-2$. The dyadic contribution is $0$ or $2$. Indeed $h_2=1$ and the norm kernel of squareclasses is a plane by the usual dyadic dimension formula. It has no invariants under the cyclic group of order three, by restriction and norm. It is therefore irreducible and its invariant Kummer subspace is zero or the whole plane.
+
+Let $\chi,\chi'$ be the quadratic or trivial characters permuting the two remaining nonzero two-torsion points of the source and target. They are unchanged by twisting. If both are nontrivial and distinct, there are two sets of odd good primes $\ell$, each of density $1/4$, with exactly one of $\chi(\ell),\chi'(\ell)$ equal to $1$. For $\ell\mid d$ in one of these sets, prescribe the split cubic algebra there. As in Section 4, inertia forces the local two-primary subgroup of either twist to equal the two-torsion. Thus
+\[
+       c_{\Q_\ell}(\phi^d)
+             =\frac{\# E'[2](\Q_\ell)}{\# E[2](\Q_\ell)} .
+\]
+The split cubic contributes twice the logarithm to base two of this ratio, giving $+2$ or $-2$ as desired. If needed to balance the two previous contributions, fix such a prime dividing all labels in the group and further fix the local squareclass there. We call this the additional prime. The treatment of labels without it is in Section 6.
+
+\paragraph{When the source has full rational two-torsion.}
+Start with a curve with full two-torsion in the isogeny class, twisted with the given sign. Select the kernel at the smallest real root. Then $c_\RR=1$. Indeed after translation the roots are $0,a,b$ where $0<a<b$, the target has two real components and the kernel meets both components of the source. The image is the identity component. Thus we may need only a contribution of $-2$. If the target lacks full rational two-torsion we can obtain this at an additional prime as above, from a set of density $1/2$.
+
+If the target still has full rational two-torsion, repeat from it. This must terminate. The nonzero roots of the quotient before translating are $-(\sqrt b\pm\sqrt a)^2$. Thus if $x=a/b\in(0,1)$, a rational next step requires $x$ a square, and the new ratio is
+\[
+                x'=\frac{4\sqrt x}{(1+\sqrt x)^2}.
+\]
+The denominator of $x'$ in lowest terms is at most four times that of $x$, by writing $x=m^2/n^2$ in lowest terms. But $1-x'\le(1-x)^2$, impossible indefinitely for rationals with only exponential denominator growth. This construction depends on the sign, since positive twists simply scale the roots.
+\newpage
+\paragraph{Equal nontrivial characters.}
+In the remaining case $b$ and $a^2-4b$ in the model of Section 4 represent the same squareclass. Both are positive, since $b<0$ would imply $a^2-4b>0$. Both curves have two real components. The marked root zero is the smallest for one sign, giving $c_\RR=1$, and the largest for the other, giving $c_\RR=1/2$. In the latter case the kernel lies in the identity component and the image meets both components. For each dyadic squareclass, choose the sign giving balance. The selected labels have density half among signed squarefree labels, by equidistribution of the odd parts of squarefree integers in the four odd residue classes modulo eight (or by elementary squarefree inclusion--exclusion).
+
+\section{How many twists can be exceptional?}
+
+Call a collection of labels admissible when the preceding choices fix an isogeny, sign, dyadic squareclass and, if needed, the additional prime and its squareclass, with the resulting local exponents summing to zero. Fix a finite set $S_0$ of primes containing two, the additional prime if used and the finitely many primes excluded in Section 4. Additional refinements by divisibility at these primes are allowed.
+
+\begin{lemma}\label{cube}
+Within an admissible collection with fixed divisibilities at $S_0$, four twists exhibiting all four divisibility patterns at two primes outside $S_0$ satisfy
+\[
+                          \liminf_X\sum_{i=1}^4\rho_{d_i}(X)>0.
+\]
+\end{lemma}
+\begin{proof}
+Use the profile of Sections 4--5. At all other odd primes in $S_0$ and in the support of the four labels impose a single cubic field, except at the additional prime which must be split. All four sets of local conditions now coincide off the two chosen primes. The profile has positive density by [BSW]. Apply Theorem B and invariance of the proportions under isogeny up to a vanishing error.
+\end{proof}
+
+The labels with $\overline\rho_d=0$ in this collection therefore cannot exhibit all four patterns on any two primes. A family of binary vectors of length $n$ with this property has size at most $n+1$. Indeed project away the last bit. At most one projected vector can have both extensions, since two such vectors differing in some other bit would exhibit four patterns. Induct on $n$.
+
+For $|d|\le Y$ the divisibility vectors outside $S_0$ specify the labels uniquely, since the sign and the other divisibilities are fixed. Thus at most $1+\pi(Y)$ labels in this collection have $\overline\rho_d=0$.
+\newpage
+\paragraph{Removing the additional-prime restriction.}
+If an additional prime is needed, take it to be the smallest required prime $\ell\le\sqrt Y$ dividing the label. For each fixed $\ell$ refine by the local squareclass there (two possibilities) and divisibilities at the fixed exceptional primes. There are $O_E(1)$ groups for each $\ell$. Since every label in such a group is divisible by $\ell$, its other primes are at most $Y/\ell$. The binary-vector bound therefore gives at most
+\[
+  \ll_E\sum_{\ell\le\sqrt Y}(1+\pi(Y/\ell))
+             \ll_E \frac{Y\log\log Y}{\log Y}
+\]
+exceptional labels in these groups, by Chebyshev and the sum of prime reciprocals.
+
+Here is an elementary bound on the missed labels. Let $f(n)$ indicate positive squarefree integers avoiding all primes $\ell\le\sqrt Y$ in the required set. Its density of prohibited primes before truncation is $\eta=1/4$ or $1/2$ in the two cases of Section 5. These sets are unions of reduced residue classes up to finitely many exceptions. By Mertens' theorem in arithmetic progressions,
+\[
+ \sum_{m\le Y}\frac{f(m)}m
+   \le\prod_{p\le Y}(1+f(p)/p)\ll_E(\log Y)^{1-\eta}.
+\]
+Expanding $\log n$ over prime divisors and applying Chebyshev gives
+\[
+ \sum_{n\le Y}f(n)\log n
+   \le\sum_{m\le Y}f(m)\sum_{p\le Y/m}\log p
+   \ll Y\sum_{m\le Y}\frac{f(m)}m .
+\]
+The terms with $n>\sqrt Y$ each have logarithm at least $(\log Y)/2$. Hence the number missed, allowing both signs, is $O_E(Y/(\log Y)^\eta)$. If an isogenous curve with full two-torsion is available, use that construction throughout. In the equal nontrivial case this argument covers the balanced half. Section 7 treats the other half.
+
+\paragraph{The simultaneous version.}
+For each fixed $Y$ only finitely many quadruples occur. Take $\delta(Y)>0$ smaller than one eighth of every positive lower bound in Lemma~\ref{cube} applied here, or any positive value if the list is empty. For all sufficiently large $X$, no such quadruple can consist of four labels with $\rho_d(X)<\delta(Y)$. The identical binary-vector and sieve bounds therefore apply. This proves the stated estimates on these groups. \hfill$\square$
+
+\newpage
+\section{The remaining signs for equal division fields}
+
+Assume $\chi=\chi'$ nontrivial, with the contributions to $t$ from infinity and two summing to $2$ or $-2$. Reverse the isogeny if needed to give $-2$. Fix a sign and dyadic group. Choose $m=96$ distinct odd primes outside the fixed exclusions, inert in the common quadratic field. Suppose $m+1$ fixed labels have affinely independent divisibility vectors at these primes in $\F_2^m$. Keep the real and dyadic conditions of Section 5. Require the cubic to be split at all $m$ primes and a single field at every remaining odd bad prime of any of the twists. This is a positive-density profile.
+
+\paragraph{The local conditions.}
+At a selected prime $v$, each rational local two-torsion group has order two. Both isogeny Kummer conditions over $\Q_v$ are the unramified line, for every twist in the list. For unramified twists use good reduction. For ramified ones use the argument of Section 4 on inertia, so each isogeny condition has order two. The marked two-torsion point on the opposite curve maps to the squareclass of its linear coefficient, a nonsquare unit up to a square, by the usual isogeny Kummer formula. This represents the unramified line. Consequently all twists have the same $R,R'$, with $t=-2$. At each selected prime the relative reading of $R'$ lies in the plane
+\[
+             D_v=\ker(\F_2^3\xrightarrow{\ \sum\ }\F_2)
+\]
+by identifying the unramified line with $\F_2$ in each of the three factors.
+
+For the ordinary two-Selmer condition the two-torsion module $V=E[2]$ is unchanged by twisting. Over $\Q_v$, $H^1(\Q_v,V)$ has dimension two by local duality and Euler characteristic. Each ordinary Kummer line projects isomorphically to the unramified dual-isogeny line under $V\to E'[\ph]$. Indeed, the projection of the class of the marked point is its nonzero dual-isogeny class above. In the unramified case the ordinary line is unramified. In the ramified case the ordinary line is ramified, since a half of the marked point has order four and cannot be fixed by inertia. These are the only two lines projecting isomorphically. Under the local Tate pairing from the Weil pairing each is its own annihilator, and their nonzero elements pair to $1$ in $\F_2$. Thus for two twists the relative local pairing is zero for equal bits and for different bits is the dot product of the projected readings on $D_v$. This dot product is alternating and nondegenerate.
+\newpage
+\paragraph{Finding a surjective reading.}
+The first moments give $\mathbf E(\#R-1)\to1/4$ and $\mathbf E(\#R'-1)\to4$. For $0\ne z\in R'$ let $N_z$ count the selected primes with zero reading. Lemma~\ref{mass} scales the second mean by $1/4$ for imposing zero at a specified prime and by $1/16$ for two distinct primes. Thus
+\[
+          \mathbf E\sum_{0\ne z\in R'}(N_z-m/4)^2
+                       \longrightarrow 4m(1/4)(3/4)=3m/4 .
+\]
+When $R=0$, $\dim R'=2$. If then no reading $R'\to D_v$ is injective, the three nonzero classes have $\sum_z N_z\ge m$. Cauchy--Schwarz bounds their sum of squared deviations below by $m^2/48$. Therefore on a lower fraction at least $3/4-36/m=3/8$ of the profile we have $R=0$ and at least one reading is an isomorphism.
+
+\paragraph{Lifts and parity.}
+For each twist the image of the ordinary two-Selmer group in the dual-isogeny Selmer group has even codimension, over either $\Q$ or $F$. Here is the standard argument. The latter Selmer group maps onto $\Sha(E')[\ph]$ with point kernel (twist and field suppressed). The image of ordinary descent includes that point kernel and is exactly the preimage of $\phi\Sha(E)[2]$. This follows from functoriality of Kummer sequences and the fact that a lift of a class killed by $\ph$ is killed by two. By the isogeny annihilator property [F, Theorem 3.1] the latter image in $\Sha$ is the radical of the alternating Cassels--Tate form on $\Sha(E')[\ph]$, proving even codimension. Subtract the base codimension using the direct summand splitting. Thus when $R=0$ and $\dim R'=2$ the relative ordinary group injects into $R'$ with image either zero or all of it.
+
+\paragraph{Reciprocity.}
+Suppose every twist surjects. Fix any two projected classes $x,y\in R'$. For each label take a relative lift of $x$ and pair it with a relative lift of $y$ on the first label. Both lie in the same $H^1(F,V)$ since twisting preserves $V$ and its pairing. The sum of the local invariants is zero. Away from the selected primes the local pairings vanish. Indeed the ordinary conditions agree at two, infinity and all common good odd primes. At other odd primes with a single cubic factor the relative $H^1$ vanishes, by the filtration of $V\otimes M$ with successive factors $M$ and Section 4's vanishing of $H^1(\Q_v,M)$.
+\newpage
+Write $b_j\in\F_2^m$ for the divisibility vector of label $j$, indexed from $0$. Reciprocity and the local computation give
+\[
+        \sum_{v}(b_j-b_0)_v\,
+                  \big(\loc_v x\cdot\loc_v y\big)=0
+                      \qquad (1\le j\le m),
+\]
+summing over the selected primes. Affine independence forces every individual pairing to vanish for all $x,y$. This contradicts the existence of an isomorphic reading, since the dot product on $D_v$ is nondegenerate. Thus one relative ordinary group is zero. Section 2 proves that the sum of the $m+1$ stability fractions has positive lower limit. No hypothesis on the finiteness of $\Sha$ entered the argument.
+
+\paragraph{Counting the exceptions.}
+Take all eligible inert primes up to $Y$. For the labels with $\overline\rho_d=0$ the associated binary vectors on these primes have affine span of dimension less than $m$. Otherwise take $m+1$ affinely independent vectors and project onto $m$ coordinates preserving independence by choosing pivot columns. The preceding result rules this out. Thus at most $2^{m-1}$ patterns occur. For a fixed pattern, divide each $|d|$ by the product of the indicated inert prime factors. The resulting integers are distinct within the chosen sign and avoid all eligible inert primes up to $Y$. By the elementary sieve of Section 6 with $\eta=1/2$, there are $O_E(Y/\sqrt{\log Y})$ of them. The bound remains of this order after summing over the bounded number of patterns.
+
+For a fixed $Y$ there are only finitely many families used here. Decrease $\delta(Y)$ further so that $(m+1)\delta(Y)$ is less than half of each of their positive lower bounds. Increase $X_0(Y)$ as needed. The same affine-span argument works for labels with $\rho_d(X)<\delta(Y)$ at each $X\ge X_0(Y)$. This completes Theorem A. \hfill$\square$
+
+\paragraph{Scope and sources.}
+No bound uniform in $Y$ is claimed for $\delta(Y)$. The frequency of gains of two or more for a general fixed elliptic curve remains open. [BSW] is M. Bhargava, A. Shankar and X. Wang, \emph{Geometry-of-numbers methods over global fields I}, \link{https://arxiv.org/abs/1512.03035}{arXiv:1512.03035}, Theorems 2 and 4. Section 2 uses Poitou--Tate duality. The binary-vector argument is the dimension-one case of Sauer--Shelah. [F] is T. Fisher, \link{https://www.dpmms.cam.ac.uk/~taf1000/papers/higherdesc.pdf}{Higher descents on an elliptic curve with a rational two-torsion point}, Theorem 3.1. The accompanying finite check verifies only the linear algebra of Section 3.
+\end{document}

@@ -1,0 +1,591 @@
+\section{The joint law of the fixed parts}\label{sec:fixed}
+
+Let $E/\Q$ have conductor $N$ and let $p$ be odd. Assume that the
+image on $E[p]$ is $\GL_2(\Fp)$, that $E$ has good reduction at
+$p$, and that $E(\Q_v)[p]=0$ for $v\mid N$. Ordinarity and
+non-anomalous reduction at $p$ are unnecessary in this section.
+Fix a nontrivial finite abelian $p$-group $G$ of exponent $p^n$.
+Give equal weight to marked tame $G$-extensions $F/\Q$ of conductor
+at most $X$, with no restriction at the bad primes. A marking
+identifies $\Gal(F/\Q)$ with $G$. Write $T=\log\log X$ and
+\[
+ L_H=F^H,\qquad \Gamma_H=G/H,\qquad p^{e_H}=\exp\Gamma_H,\qquad
+ \X_L=\Sel_{p^\infty}(E/L)^\vee .
+\]
+Here $H$ runs over all subgroups of $G$ and $\vee$ denotes Pontryagin
+duality. We study the integral modules
+\[
+ A_H=(\X_{L_H})_{\Gamma_H}
+     =\big(\Sel_{p^\infty}(E/L_H)^{\Gamma_H}\big)^\vee .
+\]
+For $H\le J$ the arrow $A_H\to A_J$ is dual to restriction, and the
+reverse arrow is dual to corestriction. Our law includes both arrows
+and the identification $A_G=\X_\Q$. It describes a quotient of each
+Selmer module and leaves its nontrivial rational isotypic parts
+undetermined.
+
+Write $R_j=\Z/p^j\Z$ for $j\ge0$, with $R_0=0$. Set
+$S_j=\Sel_{p^j}(E/\Q)$ for $j\ge1$, $d=\dim_{\Fp}S_1$, and fix
+\begin{equation}\label{eq:fixedbase}
+ \X_\Q \simeq \Zp^\rho\oplus\bigoplus_{i=\rho+1}^{d}R_{a_i}
+       =\coker D_0,\qquad
+ D_0=\operatorname{diag}(0_\rho,p^{a_{\rho+1}},\ldots,p^{a_d}),
+ \quad a_i\ge1 .
+\end{equation}
+The identification of $d$ with the generator number follows from
+$E(\Q)[p]=0$. No finiteness of $\Sha$ is assumed.
+
+\subsection{The probability model}
+
+Let $\mathcal C$ be the set of nontrivial cyclic subgroups of $G$.
+For $C\in\mathcal C$ put
+\[
+ h_C=\log_p|C|,\qquad k_C(H)=\log_p |CH/H| .
+\]
+Let $\Delta_n=\Gal(\Q(E[p^n])/\Q)$, viewed in $\GL_2(R_n)$.
+Use the finite index set of pairs $(C,K)$ with $K$ a conjugacy
+class in $\Delta_n$ satisfying $\det K\equiv1\bmod p^{h_C}$.
+For $\sigma\in K$ put
+\begin{equation}\label{eq:fixedtypes}
+ \lambda_{C,K}=\frac{\varphi(|C|)|K|}{|\Delta_n|},\qquad
+ V_{C,K}=\ker(\sigma-1:E[p^{h_C}]\longrightarrow E[p^{h_C}]).
+\end{equation}
+Only the abelian group type of $V_{C,K}$ is used. The determinant is
+cyclotomic by the Weil pairing, hence $\sum_K\lambda_{C,K}=1$ for
+each $C$. No hypothesis on the full image at level $p^n$ is needed.
+
+Take independent Poisson variables $Z_{C,K}$ of means
+$\lambda_{C,K}T$ and form
+\[
+ B(C)=\bigoplus_K V_{C,K}^{\,\oplus Z_{C,K}},\qquad
+ B_H=\bigoplus_{C\in\mathcal C} B(C)/p^{k_C(H)}B(C).
+\]
+When possible, choose decompositions
+$B(C)=R_{h_C}^{d}\oplus B'(C)$ for every $C$. Use
+$\iota_C:\Zp^d\to B(C)$ for reduction into the displayed first
+summand and let $\iota_H$ be the map with components $\iota_C$
+followed by projection to $B_H$. Define
+\begin{equation}\label{eq:fixedmodel}
+ \mathcal A_H=
+ \frac{\Zp^d\oplus B_H}{\{(D_0v,\iota_H v):v\in\Zp^d\}} .
+\end{equation}
+For $H\le J$ use the natural projection to $\mathcal A_J$ and, in the
+opposite direction, multiplication of any lift by $[J:H]$.
+This is well-defined since $p^{k_C(H)-k_C(J)}$ divides $[J:H]$.
+Changing the decompositions gives isomorphic diagrams by changing
+coordinates separately in each $B(C)$. If a decomposition is impossible,
+use the constant diagram $\X_\Q$ with identity projections and reverse
+arrows $[J:H]$. This convention costs $O((\log X)^{-\eta})$ for some
+$\eta>0$, since $K=\{1\}$ contributes two copies of $R_{h_C}$ with
+positive intensity for every $C$.
+
+\begin{theorem}[Integral law of the fixed parts]\label{thm:fixedtv}
+The total variation distance between the laws on isomorphism classes of
+diagrams $(A_H)_{H\le G}$ and $(\mathcal A_H)_{H\le G}$ is
+$O_{E,p,G}(T^{-1/2})$. More precisely, replace the random $B(C)$ by
+\begin{equation}\label{eq:fixedactual}
+ B_F(C)=\bigoplus_{\substack{\ell\nmid pN\\ I_\ell(F)=C}}
+ E(\F_\ell)/p^{h_C}E(\F_\ell),
+\end{equation}
+where $I_\ell(F)$ denotes the marked inertia subgroup. Then with
+probability $1-O_{E,p,G}((\log X)^{-\eta})$ for some $\eta>0$, the
+decompositions exist and \eqref{eq:fixedmodel} gives the actual
+diagram. On this event the individual group $A_H$ for $H<G$ is
+obtained from $B_H$ by replacing $d$ copies of $R_{e_H}$ by
+\[
+             \Zp^\rho\oplus\bigoplus_{i=\rho+1}^d R_{e_H+a_i}.
+\]
+\end{theorem}
+
+For a finitely generated $\Zp$-module $B$ put
+$w_j(B)=\dim_{\Fp}(p^{j-1}B/p^jB)$ for $j\ge1$. Thus $w_j$ counts
+summands of length at least $j$, counting a free summand at every
+level. For $H<G$ and $1\le j\le e_H$ put
+\[
+ b_{H,j}(C,K)=\mathbf1_{j\le k_C(H)}w_j(V_{C,K}),\qquad
+ m=\sum_{C,K}\lambda_{C,K} b(C,K),\qquad
+ \Sigma=\sum_{C,K}\lambda_{C,K} b(C,K)b(C,K)^t ,
+\]
+where $b(C,K)$ is the column with entries $b_{H,j}(C,K)$.
+
+\begin{corollary}[Joint fluctuations]\label{cor:fixedclt}
+For $W=(w_j(A_H))_{H<G,\,1\le j\le e_H}$ one has
+\[
+ \E W=Tm+O(1),\qquad \operatorname{Cov}(W)=T\Sigma+O(1),\qquad
+ \frac{W-Tm}{\sqrt T}\ \Longrightarrow\ \mathcal N(0,\Sigma).
+\]
+The normal law may be singular. With the probability in the second
+assertion of Theorem~\ref{thm:fixedtv}, all remaining widths satisfy
+$w_{e_H+j}(A_H)=w_j(\X_\Q)$ for $j\ge1$.
+In particular, write
+\[
+ g_H=\dim_{\Fp}\Sel_p(E/L_H)^{\Gamma_H}=w_1(A_H),
+\qquad
+ \mathcal C_H=\{C\in\mathcal C:C\not\subseteq H\},
+\]
+\[
+ N_H=\#\mathcal C_H,\qquad N_{HJ}=\#(\mathcal C_H\cap\mathcal C_J).
+\]
+Then the joint centering vector and covariance matrix for the
+$g_H$ are, to bounded error,
+\[
+  (\mu_p N_H T)_H,\qquad (\nu_p N_{HJ}T)_{H,J},\qquad
+  \mu_p=\frac{p^2+1}{p(p^2-1)},\qquad
+  \nu_p=\frac{p^2+3}{p(p^2-1)} .
+\]
+Thus every nontrivial layer escapes each bounded generator number
+in probability. The full tuple of integral Selmer modules cannot
+converge in total variation to any fixed law on finitely generated
+modules.
+\end{corollary}
+
+\paragraph{Relation to earlier work.}
+\href{https://arxiv.org/abs/1401.3304}{Brau} studies the fixed
+$p$-Selmer group in degree $p$.
+\href{https://doi.org/10.1017/S0305004124000197}{Paterson, Lemmas
+4.7--4.11}, gives the residual comparison with the sum of local norm
+indices for general Galois extensions. The local expression and the
+normal limit have a precedent for quadratic twists over a fixed
+quadratic field in
+\href{https://doi.org/10.1112/jlms.12533}{Morgan--Paterson}.
+\href{https://hexagonmath.org/pdf/2612.00109v2}{Graham} obtains a sum
+of Frobenius fixed modules for invariant $\Sha$ in cyclic $p$-power
+extensions under hypotheses including analytic rank zero at the base
+and finite Mordell--Weil group upstairs. The comparison here is with
+invariant Selmer groups, even in positive rank. Our additional step
+is to put the integral relations for every quotient in a common
+form, using only finitely many detection conditions. On the counting
+side, see \href{https://doi.org/10.1112/mtk.70119}{Tavernier} for
+Frobenian conditions on conductors and
+\href{https://arxiv.org/abs/2606.07480}{J.~B.~Miller} for an
+Erd\H os--Kac theorem on ramification in abelian fields. We keep
+track of both the inertia subgroup and the torsion Frobenius at
+each ramified good prime.
+
+\subsection{Local conditions and integral comparison}
+
+Fix a field $F$ and abbreviate $B(C)=B_F(C)$. For each vector
+$k=(k_C)_{C\in\mathcal C}$ with $0\le k_C\le h_C$, write
+\[
+ B(k)=\bigoplus_C B(C)/p^{k_C}B(C).
+\]
+Let $k_v=k_C$ at a good prime $v=\ell\ne p$ of inertia $C\ne1$
+and $k_v=0$ elsewhere. Define $P_j(k)\subset H^1(\Q,E[p^j])$
+by requiring the image in $H^1(\Q_v,E)$ to be killed by $p^{k_v}$
+at each $v$. Define $P_\infty(k)$ by the same test on
+$H^1(\Q,E[p^\infty])$ and put $A(k)=P_\infty(k)^\vee$.
+Since $E(\Q)[p]=0$, inclusion of coefficients identifies
+$P_j(k)=P_\infty(k)[p^j]$. Thus $P_j(k)^\vee=A(k)/p^j A(k)$.
+In particular $P_j(0)=S_j$ and $A(0)=\X_\Q$.
+
+\begin{lemma}\label{lem:fixedlocal}
+For $k=k(H)=(k_C(H))_C$, restriction identifies
+$P_j(k)$ with $\Sel_{p^j}(E/L_H)^{\Gamma_H}$ and $A(k)$ with
+$A_H$. These identifications turn dual restrictions into the
+projections for decreasing $k$. For arbitrary $k$ there are natural
+exact sequences
+\begin{align}
+ 0\longrightarrow S_j^-(k)\longrightarrow S_j
+ &\xrightarrow{\mathrm{loc}} B(k)/p^j B(k)
+ \longrightarrow A(k)/p^j A(k)\longrightarrow \X_\Q/p^j\X_\Q
+ \longrightarrow0,\label{eq:fixedfinite}\\
+ \varprojlim_j S_j &\xrightarrow{\mathrm{loc}} B(k)
+ \longrightarrow A(k)\longrightarrow\X_\Q\longrightarrow0 .
+ \label{eq:fixedintegral}
+\end{align}
+Here $S_j^-(k)$ is the kernel of localization followed by reduction
+modulo $p^{k_v}$ on the local Kummer groups. The left term in
+\eqref{eq:fixedintegral} is free of rank $\rho$.
+\end{lemma}
+
+\begin{proof}
+As $L_H/\Q$ is a Galois $p$-extension, $E(L_H)[p]=0$.
+Indeed any nonzero such module has a nonzero $\Gamma_H$-fixed
+vector. Inflation--restriction therefore identifies global
+$H^1(\Q,E[p^j])$ with $H^1(L_H,E[p^j])^{\Gamma_H}$.
+The same argument applies at infinite level globally.
+
+At a place $v$, write $K_{v,j}$ for the image of
+$E(\Q_v)/p^jE(\Q_v)$ under the Kummer map. Local Tate duality and
+the Weil pairing make it its own orthogonal complement. The
+orthogonal complement of the preimage of the Kummer group at a
+place $w$ of $L_H$ over $v$ is the corestriction of that group,
+since restriction and corestriction are adjoint for the perfect
+local pairings. Kummer functoriality identifies this corestriction
+with the image of the local norm. The conditions for all $w\mid v$
+coincide by Galois symmetry.
+
+At good $\ell\ne p$, reduction identifies the Kummer group with
+$E(\F_\ell)/p^j E(\F_\ell)$, since multiplication by $p$ is
+invertible on the formal group. Norm on the reduction is the
+residue field norm times the ramification index $p^{k_\ell}$.
+The residue norm from degree $f$ is onto. Indeed for Frobenius
+$\Phi$, the endomorphism $1+\Phi+\cdots+\Phi^{f-1}$ is an isogeny
+since its product with $\Phi-1$ is $\Phi^f-1$. Any geometric
+preimage of a rational point under that isogeny is fixed by
+$\Phi^f$. At $p$ the extension is unramified by tameness. The
+norm is onto on reduction by the same argument, and on the
+successive formal group quotients it is the surjective residue
+field trace. Completeness gives surjectivity on the formal group.
+At $v\mid N$ the group $K_{v,j}$ vanishes by the local torsion
+assumption, since $v\nmid p$ and an open pro-$v$ subgroup has
+finite index. The real place contributes nothing for odd $p$.
+
+Consequently the norm image is $p^{k_v}K_{v,j}$ everywhere, with
+orthogonal complement precisely the inverse image of
+$H^1(\Q_v,E)[p^{k_v}]$ under the local map to $H^1(\Q_v,E)$.
+This proves the field identifications, including compatibility
+with restriction by transitivity. For general $k$ the same
+orthogonality assertion holds by definition of $P_j(k)$.
+
+Apply the comparison sequence of Poitou--Tate to the nested local
+conditions $p^{k_v}K_{v,j}\subseteq K_{v,j}$, with dual conditions
+in the reverse order. See
+\href{https://doi.org/10.1090/memo/0799}{Mazur--Rubin,
+\emph{Kolyvagin systems}, Theorem 2.3.4}. The sum of local quotients
+is $B(k)/p^j B(k)$, and the dual global terms are $P_j(k)^\vee$
+and $S_j^\vee$. This gives \eqref{eq:fixedfinite}, where the last
+surjection is dual to inclusion. Explicitly the map out of the
+local quotients evaluates a local representative against the
+localizations of a class in $P_j(k)$, summing the Tate pairings.
+It thus respects projection to smaller $k$. It also respects the
+transition from $j+1$ to $j$ given by multiplication by $p$ on
+coefficients on the left, reduction on points in the middle and
+the dual of coefficient inclusion on the right. These coefficient
+maps are adjoint by compatibility of the Weil pairings.
+
+All groups at finite level are finite, so inverse limit preserves
+exactness. The transition on the $S_j=\Sel_{p^\infty}(E/\Q)[p^j]$
+is multiplication by $p$. Their limit is the Tate module of the
+divisible part, free of rank $\rho$ by \eqref{eq:fixedbase}.
+This proves \eqref{eq:fixedintegral}.
+\end{proof}
+
+Write $\ell_p$ for $\Zp$-length. Taking lengths and cancelling
+$\ell_p(S_j)=\ell_p(\X_\Q/p^j\X_\Q)$ yields
+\begin{equation}\label{eq:fixedlength}
+ \ell_p(A(k)/p^j A(k))
+   =\ell_p(B(k)/p^j B(k))+\ell_p(S_j^-(k)).
+\end{equation}
+In particular $w_j(A(k))-w_j(B(k))$ is bounded in absolute value
+by $2jd$ for every field. The group $A(k)$ is finitely generated
+by \eqref{eq:fixedintegral}.
+
+\subsection{Simultaneous detection and the diagram}
+
+Let $\mathcal D$ be the event that for every $C\in\mathcal C$
+localization induces an injection
+\[
+      S_{h_C}\ \longrightarrow\ B(C)
+\]
+using exactly the primes in \eqref{eq:fixedactual} for that $C$.
+There are finitely many conditions, independently of $X$.
+
+\begin{lemma}\label{lem:fixeddiag}
+On $\mathcal D$ the actual diagram is isomorphic to
+\eqref{eq:fixedmodel} with $B(C)=B_F(C)$, including both arrows.
+The individual replacement rule of Theorem~\ref{thm:fixedtv} holds.
+\end{lemma}
+\begin{proof}
+Set $h=(h_C)_C$ and $B=B(h)$. Lift the chosen generators in
+\eqref{eq:fixedbase} to $A(h)$, giving a map $s:\Zp^d\to A(h)$.
+Write $b:B\to A(h)$ for the map in \eqref{eq:fixedintegral}.
+For each $i>\rho$ choose $Ue_i\in B$ with
+$b(Ue_i)=-s(D_0e_i)$, where $e_i$ is a standard vector.
+For $i\le\rho$ let the $Ue_i$ be the images in $B$ of a basis of
+$\varprojlim S_j$. This defines a map $U:\Zp^d\to B$. For every
+$k$ write $U_k$ for its projection to $B(k)$. The maps $s,b$ and
+their projections give
+\begin{equation}\label{eq:fixedpresent}
+ A(k)\simeq
+ (\Zp^d\oplus B(k))\big/\{(D_0v,U_kv):v\in\Zp^d\} .
+\end{equation}
+Indeed they generate by \eqref{eq:fixedintegral}. Any relation has
+first component in $D_0\Zp^d$. Subtract the corresponding relations
+for $i>\rho$. The remainder is a relation in $B(k)$, generated by
+the projected columns for $i\le\rho$ by that same exact sequence.
+This proves the claim for every $k$ with all projections at once.
+
+Now take $k$ supported on one $C$, with $k_C=h_C=u$, so that
+$B(k)=B(C)$. This auxiliary comparison need not come from a
+subfield. The event $\mathcal D$ says $S_u^-(k)=0$, hence
+\eqref{eq:fixedlength} at $j=u$ gives
+$\ell_p(A(k)/p^u A(k))=\ell_p(B(C))$. Reducing
+\eqref{eq:fixedpresent} modulo $p^u$ shows that
+\[
+     (D_0,U_k):R_u^d\longrightarrow R_u^d\oplus B(C)
+\]
+has image of length $ud$ and is injective. Since $D_0$ is zero
+modulo $p$, it kills $p^{u-1}R_u^d$. Thus $U_k$ is injective there.
+In a decomposition $B(C)=R_u^b\oplus B_{<u}$ with
+$p^{u-1}B_{<u}=0$, the projection of $U_k$ to $R_u^b$ has rank $d$
+modulo $p$. Row operations over $R_u$ put this projection into the
+first $d$ coordinates as the identity, and subtracting the map
+from these coordinates to $B_{<u}$ clears the remaining components.
+This normalizes $U_k$ to $\iota_C$. These changes for different $C$
+are independent and descend to all the quotients by $p^{k_C}$.
+
+This gives \eqref{eq:fixedmodel} with the required projections.
+For $H\le J$, corestriction followed by restriction on the fixed
+part over $L_H$ is $[J:H]$ times the identity. Dualizing and using
+surjectivity of the projection gives the stated reverse arrow.
+Finally for $H<G$ choose $C$ with $k_C(H)=e_H$, by lifting an
+element of maximal order of $\Gamma_H$. Its first $d$ coordinates
+in $B_H$ allow us to subtract the diagonal maps into the other
+summands by reduction. The remaining relation on coordinate $i$
+is $(D_{0,ii},1)$ in $\Zp\oplus R_{e_H}$. Eliminating the latter
+generator leaves $\Zp/(p^{e_H}D_{0,ii})$, as asserted.
+\end{proof}
+
+\begin{lemma}\label{lem:fixeddetect}
+For any $1\le u\le n$ and nonzero $x\in S_u$, a positive-density
+Frobenius set of good primes splits completely in $\Q(E[p^n])$
+and has nonzero localization of $x$ in $E(\F_\ell)/p^u E(\F_\ell)$.
+\end{lemma}
+\begin{proof}
+The group $\Delta_n$ contains $-1$. Indeed lift the scalar $-1$
+modulo $p$ and raise the lift to an odd $p$-power killing its
+square in the congruence kernel. The result is an involution
+reducing to $-1$, necessarily $-1$ since its difference from $1$
+is invertible. For a cocycle $c$ on $\Delta_n$ with values in
+$E[p^u]$, comparing $c((-1)g)$ with $c(g(-1))$ shows that $-2c$
+is a coboundary. Thus $H^1(\Delta_n,E[p^u])=0$.
+By inflation--restriction a cocycle representing $x$ restricts to
+a nonzero homomorphism on the absolute Galois group of $\Q(E[p^n])$.
+Take a finite Galois quotient recording both the action on $E[p^n]$
+and the cocycle, using their semidirect product. In this quotient
+choose a conjugacy class acting trivially on $E[p^n]$ and having
+nonzero cocycle value. Nonvanishing is preserved by conjugacy here.
+Chebotarev gives positive density. At a good prime $\ell\ne p$
+unramified in the quotient the nonzero value on Frobenius cannot
+be a coboundary, since Frobenius acts trivially. This proves the
+claim by the Kummer identification.
+\end{proof}
+
+\subsection{Counting the ramified primes}
+
+We give a quantitative counting argument because convergence of
+the divisibility indicators for fixed finite lists of primes would
+not by itself give total variation for the growing counts.
+
+\begin{lemma}\label{lem:fixedcount}
+Let $Y_{C,K}$ count the good ramified primes of $F$ with inertia
+$C$ and torsion Frobenius class $K$ as in \eqref{eq:fixedtypes}.
+Writing $t=(C,K)$, the joint law of $Y$ has total variation
+distance $O(T^{-1/2})$ from the independent Poisson law of $Z$.
+Moreover
+\[
+ \E Y_t=\lambda_t T+O(1),\qquad
+ \operatorname{Cov}(Y_t,Y_{t'})=\mathbf1_{t=t'}\lambda_t T+O(1).
+\]
+The same assertions hold in any fixed finite Galois extension
+containing $\Q(E[p^n])$, using its group in place of $\Delta_n$,
+the determinant through restriction and omitting any fixed finite
+set including the additional ramified primes. In either case the
+probability of missing any specified type $t$ is
+$O((\log X)^{-\eta})$ for some $\eta>0$.
+\end{lemma}
+
+\begin{proof}
+By Kronecker--Weber, first count all homomorphisms to $G$,
+without requiring surjectivity. Tameness excludes ramification
+at $p$, and at $\ell\ne p$ a homomorphism factors on local units
+through $\F_\ell^\times$. Its conductor is the square-free product
+of the primes with nonzero image. At such a prime there are
+$\varphi(|C|)$ choices with image $C$ if $|C|\mid\ell-1$.
+Surjective homomorphisms correspond bijectively to marked fields.
+The odd order of $G$ makes the infinite place immaterial.
+
+Use a variable $z_t$ for each type. Put $f_z(1)=1$ and define a
+multiplicative function supported on square-free integers by
+\[
+ f_z(\ell)=\sum_{C:\,|C|\mid\ell-1}\varphi(|C|)z_{C,K_\ell}
+\]
+at the primes being counted, where the sum runs over $\mathcal C$.
+Use $f_z(p)=0$ and replace all the variables by $1$ at any other
+omitted prime, retaining its possible conductor contribution.
+Thus $\sum_{a\le X}f_z(a)$ enumerates the homomorphisms with
+weight $z^Y$. Write
+\[
+    s(z)=\sum_t\lambda_t z_t,\qquad \tau=s(\mathbf1)=|\mathcal C|.
+\]
+For each fixed $A>0$, the prime number theorem for Frobenius
+classes in a fixed finite Galois extension gives, uniformly for
+$|z_t|\le1+\delta$,
+\[
+ \sum_{\ell\le x}f_z(\ell)\log\ell=s(z)x+O_A(x/(\log x)^A).
+\]
+Indeed the determinant of arithmetic Frobenius is $\ell$ modulo
+$p^n$, and there are only finitely many classes. Here $\delta>0$
+is fixed with $\delta\tau<1/2$. Choose a fixed integer $q$ above
+$(1+\delta)|G|$. Then $|f_z|$ is bounded by the $q$-fold divisor
+function. Apply
+\href{https://arxiv.org/pdf/1710.01389}{Granville--Koukoulopoulos,
+Theorem 1, equation (1.5)} with a nonintegral $A>2q+3$. Its uniform
+dependence on $q,A$ and the prime sum bound gives
+\begin{equation}\label{eq:fixedgk}
+\begin{aligned}
+ \sum_{a\le X} f_z(a)
+   &=X(\log X)^{s(z)-1} c(z)+O\big(X(\log X)^{\Re s(z)-2}\big),\\
+ c(z)&=\frac{1}{\Gamma(s(z))}
+ \prod_\ell\left(1+\frac{f_z(\ell)}{\ell}\right)(1-1/\ell)^{s(z)} .
+\end{aligned}
+\end{equation}
+The higher coefficients of the cited expansion are bounded
+uniformly here. Indeed, for the Dirichlet series divided by
+$\zeta(s)^{s(z)}$, separate finitely many small prime factors.
+In the logarithm of the tail the first-order term is
+$\sum_\ell(f_z(\ell)-s(z))\ell^{-s}$. At $s=1$ it and any fixed
+number of derivatives converge uniformly by partial summation
+with the prime estimate above. The higher prime powers converge
+absolutely with these derivatives. This also proves holomorphy
+of $c$ in the variables on a neighborhood of the closed polydisc,
+using the same argument on a slightly larger one. In particular
+$c(\mathbf1)>0$. Formula \eqref{eq:fixedgk} uses the entire
+reciprocal gamma function, including at nonpositive integers.
+
+Replacing $G$ by a proper subgroup loses at least one nontrivial
+cyclic subgroup. Thus non-surjective maps contribute
+$O(X(\log X)^{\tau-2+\delta\tau})$ uniformly on this polydisc,
+by the positive bound at $|z_t|=1+\delta$ for each subgroup.
+The trivial group contributes one map. At $\mathbf1$ the
+non-surjective proportion is $O(1/\log X)$. Dividing by the
+surjective count in \eqref{eq:fixedgk} gives the probability
+generating function for marked fields
+\begin{equation}\label{eq:fixedpgf}
+ \E z^Y
+   =D(z)\exp\left(T\sum_t\lambda_t(z_t-1)\right)
+       +O((\log X)^{-1/2}),\qquad D(z)=c(z)/c(\mathbf1).
+\end{equation}
+The same proof works for the stated refinement of Frobenius
+classes. Setting just $z_t=0$ and the rest to $1$ bounds the
+probability of missing $t$ by
+$O((\log X)^{-\min(\lambda_t,1/2)})$. Differentiating at $\mathbf1$
+gives the stated moments, with the error and its derivatives
+controlled by Cauchy's estimate. Terms of size $T$ multiplying
+the error in the means are $o(1)$ in the covariance calculation.
+
+For the stronger distance assertion write $D(z)=\sum_a d_a z^a$
+in multi-index notation. Cauchy's estimate gives
+$\sum_a |d_a|(1+\sum_t a_t)<\infty$ and the signed sum is $1$.
+It also bounds the sum of absolute Taylor coefficients of the
+error in \eqref{eq:fixedpgf} by $O((\log X)^{-1/2})$.
+The exponential is the generating function of $Z$. Translating
+one Poisson coordinate of mean $\lambda_t T$ by $1$ changes its
+law by total variation equal to the largest atom, by unimodality.
+This is $O(T^{-1/2})$ by Stirling's formula, uniformly over the
+fixed finite index set. Thus the signed convolution by $(d_a)$
+changes the law by at most
+$O(T^{-1/2}\sum_a|d_a|\sum_t a_t)$ in half the $\ell^1$ norm,
+by telescoping translations. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixedtv}]
+For each $C$ and each nonzero $x\in S_{h_C}$ use the detecting
+class from Lemma~\ref{lem:fixeddetect}. Its determinant is $1$
+modulo $p^n$, so the inertia condition $I_\ell(F)=C$ is permitted
+on that class. The refined version of Lemma~\ref{lem:fixedcount}
+shows that one misses such a prime with probability
+$O((\log X)^{-\eta})$. A finite union bound proves the assertion
+for $\mathcal D$ with a common $\eta>0$.
+
+At good $\ell\ne p$, the finite group
+$E(\F_\ell)/p^{h_C}E(\F_\ell)$ has the same type as
+$E(\F_\ell)[p^{h_C}]$, which by good reduction is $V_{C,K_\ell}$.
+An isomorphism of these groups induces isomorphisms of all their
+quotients by powers of $p$ at once. Consequently on $\mathcal D$
+the diagram is determined by $Y$ by Lemma~\ref{lem:fixeddiag}.
+Applying the same construction to $Z$ cannot increase total
+variation. The two errors are $O(T^{-1/2})$ in total.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fixedclt}]
+With probability $1-O((\log X)^{-\eta})$ the vector $W$ equals
+$\sum_t b(t)Y_t$ by the replacement rule. The Poisson
+approximation and the ordinary joint central limit theorem for
+independent Poisson variables therefore give the displayed normal
+limit. For the moment assertions we also use \eqref{eq:fixedlength}.
+It bounds the difference between these vectors by a constant
+even on the exceptional set. Its second moment is therefore
+$O((\log X)^{-\eta})$, and its covariance with a coordinate of the
+sum is $O(\sqrt{T(\log X)^{-\eta}})$ by Cauchy--Schwarz and
+Lemma~\ref{lem:fixedcount}. This proves the two moment estimates.
+
+For a fixed $C$, the probability weights $\lambda_{C,K}$ correspond
+to a uniform element of $\Delta_n$ conditional on determinant $1$
+modulo $p^{h_C}$. Its image modulo $p$ is uniform on
+$\operatorname{SL}_2(\Fp)$. Indeed the determinant kernel modulo
+$p^{h_C}$ contains the commutator subgroup, whose residual image
+is the commutator subgroup of $\GL_2(\Fp)$. This equals
+$\operatorname{SL}_2(\Fp)$ for odd $p$, since each elementary
+unipotent is a commutator with a diagonal matrix of entries
+$1,-1$. The determinant condition gives the opposite containment.
+
+Among the $p(p^2-1)$ matrices in $\operatorname{SL}_2(\Fp)$ one
+has fixed dimension $2$ and $p^2-1$ have fixed dimension $1$.
+Indeed each nonidentity unipotent has a unique fixed line and
+there are $p-1$ such unipotents per line. The first and second
+moments of this dimension are $\mu_p$ and $\nu_p$. In each
+coordinate $g_H$ the contributing subgroups are exactly the
+$C\not\subseteq H$, giving the claimed means and covariances.
+The equality $g_H=w_1(A_H)$ follows from the global torsion
+vanishing in Lemma~\ref{lem:fixedlocal}. Equivalently $g_H$ is
+the minimal number of generators of $\X_{L_H}$ over $\Zp[\Gamma_H]$
+by Nakayama's lemma, since the radical is generated by $p$ and the
+augmentation ideal. Its divergence in probability excludes a
+fixed limiting law by pushing forward to the nonnegative integers.
+\end{proof}
+
+\subsection{Allowing ramification at \texorpdfstring{$p$}{p}}
+
+\begin{corollary}\label{cor:fixedwild}
+Suppose also that $E$ has ordinary reduction at $p$ and
+$p\nmid\#E(\F_p)$. Theorem~\ref{thm:fixedtv} and
+Corollary~\ref{cor:fixedclt} hold without the tameness restriction,
+with exactly the same model and constants.
+\end{corollary}
+\begin{proof}
+We check the local assertion of Lemma~\ref{lem:fixedlocal} at $p$
+for an arbitrary finite Galois $p$-extension $M/\Qp$. Write the
+ordinary connected--\'etale sequence on geometric points as
+\[
+ 0\longrightarrow V_j^+\longrightarrow E[p^j]
+       \longrightarrow V_j^-\longrightarrow0.
+\]
+The quotient is the unramified group of geometric $p^j$-torsion
+points of the reduction, free of rank one over $R_j$, and
+$(V_j^+)^\vee(1)\simeq V_j^-$ by the Weil pairing. For
+$K=\Qp,M$ we have $H^0(K,V_j^-)=0$, since the residue degree is a
+$p$-power and Frobenius on $V_1^-$ has eigenvalue different from
+$1$. Also $E(\Qp)[p]=0$ by reduction and the formal logarithm on
+$p\Zp$ for odd $p$, so $E(M)[p]=0$ by the $p$-group argument.
+
+For either $K$ the Kummer subgroup equals
+\[
+ \ker\big(H^1(K,E[p^j])\longrightarrow H^1(K,V_j^-)\big).
+\]
+Indeed every class of points modulo $p^j$ has a representative
+reducing to zero, by good reduction and the prime-to-$p$ order
+of the reduced group over the residue field. A geometric
+$p^j$-division point of that representative can be taken to
+reduce to zero by subtracting a lift in $E[p^j]$ of its reduction.
+The Kummer cocycle therefore takes values in $V_j^+$. Conversely,
+$H^1(K,V_j^+)$ injects, and $H^0(K,V_j^+)$ and $H^2(K,V_j^+)$
+vanish by the preceding observations and local duality.
+The local Euler characteristic formula gives order
+$p^{j[K:\Qp]}$ for $H^1(K,V_j^+)$, exactly the Kummer order since
+$E(K)$ has no $p$-torsion and has an open subgroup isomorphic to
+$\Zp^{[K:\Qp]}$. This proves equality. Restriction on $H^1(\Qp,V_j^-)$
+to $M$ is injective by inflation--restriction, proving the required
+pullback assertion for the Kummer conditions. Thus $k_p=0$ still
+works throughout.
+
+For counting, each homomorphism $\Zp^\times\to G$ factors through
+$(\Z/p^{n+1}\Z)^\times$ by the logarithm on $1+p\Zp$. For each of
+these finitely many choices with conductor $c$, perform the count
+away from $p$ at $X/c$. In \eqref{eq:fixedgk} this multiplies the
+leading term by $1/c$ up to the stated error, uniformly in $z$.
+Summing gives a positive constant independent of $z$ which cancels
+in \eqref{eq:fixedpgf}. The proper subgroup bounds apply unchanged.
+This proves the result.
+\end{proof}

@@ -1,0 +1,26 @@
+Example curve    Delta = -11 c4 = 16 j = -4096/11
+2-torsion cubic  4*x**3 - 4*x**2 + 1  irreducible, discriminant -176
+Example field    x**3 - x - 3  irreducible mod 11, disc = -239 real roots = 1
+Example field    x**5 - 3*x - 1  irreducible mod 11, disc = -59083 real roots = 3
+Degree 3  local masses at 11  + 123/242  - 0  mixed 13/22  total 133/121
+  Archimedean weights 1/4 3/4
+  Conditional universal growth fraction 369/1064 (34.680451%)
+  Unconditional lower bound for positive share of stable twists 695/1064 (65.319549%)
+  Unconditional lower bound for density one of stable twists 123/1064
+Degree 5  local masses at 11  + 29649/58564  - 1/484  mixed 1599/2662  total 16237/14641
+  Archimedean weights 1/26 5/13 15/26
+  Conditional universal growth fraction 149213/844324 (17.672481%)
+  Unconditional lower bound for positive share of stable twists 944277/1688648 (55.919114%)
+  Unconditional lower bound for density one of stable twists 29649/1688648
+p = 3  SL2 size 24  eigenvalue 1 count 9  silent fraction 5/8
+p = 5  SL2 size 120  eigenvalue 1 count 25  silent fraction 19/24
+p = 7  SL2 size 336  eigenvalue 1 count 49  silent fraction 41/48
+p = 11  SL2 size 1320  eigenvalue 1 count 121  silent fraction 109/120
+p = 13  SL2 size 2184  eigenvalue 1 count 169  silent fraction 155/168
+Step degrees [5]  degree 5  wreath order 5
+Step degrees [3, 2]  degree 6  wreath order 24
+Step degrees [3, 3]  degree 9  wreath order 81
+Step degrees [5, 2]  degree 10  wreath order 160
+Step degrees [5, 3]  degree 15  wreath order 1215
+Step degrees [5, 3, 2]  degree 30  wreath order 39813120
+All finite checks passed.

@@ -1,0 +1,106 @@
+\subsection{Removing the reduction hypotheses for the cyclic twist}
+\label{sec:general-full}
+
+\begin{theorem}\label{thm:H1-full}
+Theorem~\ref{thm:allcyclic}, including its joint assertion, holds
+under (H1) alone for any odd $p$. The places dividing $pN$
+may have arbitrary reduction.
+\end{theorem}
+
+\begin{proof}
+We give the local replacement explicitly. All switches are
+trivial on the decomposition groups at the finite places of
+$S_0$. Therefore we can use a positive complex depending on the
+entire local character there. Let $v\mid pN$, $J=\Q_v$,
+$T=T_\chi$, $D=D_\chi$, $B_v=A_\chi(J)$, and put
+\[
+           P_v=\varprojlim_n B_v/p^nB_v
+                         \subseteq H^1(J,T)
+\]
+via local Kummer theory. This is a finitely generated
+$\OO$-module of rank $e_v=\mathbf1_{v=p}$. Indeed $B_v$
+has an open subgroup isomorphic to $\Z_v^{p-1}$ of finite
+index. Its $p$-primary torsion is finite, so $H^0(J,T)=0$.
+The quotient $H^1(J,T)/P_v$ is torsion-free over $\OO$ by
+the inverse limit of the local Kummer sequences, since it
+embeds in $T_pH^1(J,A_\chi)$, which is $\Zp$-torsion-free.
+Here the finite local $H^0$ at each finite level ensures the
+inverse limit comparison for continuous cohomology, and the
+Kummer kernels in the limit system have surjective transition
+maps. In particular $P_v$ contains all torsion and is saturated.
+
+Write $P_v\simeq\OO^{e_v}\oplus\bigoplus_{i=1}^{u_v}\OO/\pi^{s_i}$.
+Use in degrees zero and one the free presentation
+\[
+ U_v=\left[\OO^{u_v}\longrightarrow\OO^{e_v+u_v}\right],
+   \qquad f_i\longmapsto \pi^{s_i}e_{e_v+i}.
+\]
+Map the degree-one basis to integral cocycles $y_j$ for the
+generators of $P_v$ and $f_i$ to a primitive of
+$\pi^{s_i}y_{e_v+i}$. Make these choices once for each local
+character. For each $m\ge1$ reduction modulo $\pi^m$ gives
+an isomorphism on $H^0$ because $P_v[\pi^m]=H^1(J,T)[\pi^m]$.
+It induces an injection on $H^1$ by saturation and the
+multiplication-by-$\pi^m$ sequence. In particular at $m=1$
+the two maps on cochains are injective, since the positive
+differential reduces to zero. Lifting over a finite coefficient
+ring gives split injections degree by degree.
+
+The image in degree one is the finite Kummer group
+$B_v/\pi^m B_v$ for the isogeny $\pi^m$. Indeed
+$\pi=\zeta_p-1$ acts on $A_\chi$ over $\Q$, and $\pi^{p-1}$
+is $p$ times a cyclotomic unit. The two towers are cofinal and
+under $T/\pi^m\simeq D[\pi^m]$ integral Kummer classes reduce
+to those for $\pi^m$. More explicitly, for $p^n=\alpha\pi^m$
+the transition from $A_\chi[p^n]$ to $A_\chi[\pi^m]$ is
+multiplication by $\alpha$, carrying a $p^n$-division point
+to a $\pi^m$-division point. The kernel of the map from
+$H^1(J,D[\pi^m])$ to $H^1(J,A_\chi)$ is exactly this Kummer
+group. As the same map factors through $H^1(J,D)$, its kernel
+is also the preimage of the infinite Kummer condition.
+
+For the pairing take a finite extension $J'/J$ killing the
+local character. The restriction of $P_v$ then has each coordinate
+in the integral Kummer subgroup for $E/J'$ in a $\Z$-basis of
+the cyclotomic lattice. Local Tate duality for $E$ and its
+principal polarization makes two such coordinates orthogonal
+under the Weil cup pairing at every $p^n$, hence integrally.
+Consequently the cup of any two classes of $P_v$ under our
+sesquilinear pairing vanishes on restriction to $J'$, since it
+is an $\OO$-linear combination of these coordinate cups.
+Restriction on $H^2(J,\OO(1))$ is injective, as corestriction
+after restriction multiplies by $[J':J]$ and the group is
+torsion-free. Thus the integral cups vanish over $J$ itself.
+This avoids any requirement of a polarization of degree prime
+to $p$ on the twist.
+
+Reduction now gives an isotropic subspace of dimension
+$u_v+e_v$ in $H^1(J,V)$. Its ambient dimension is $2u_v+2e_v$
+by local duality and the local Euler characteristic, since
+$\dim H^0(J,V)=u_v$ by the degree-zero comparison above.
+We have therefore obtained precisely the local comparisons
+used in Lemma~\ref{lem:matrix-full}. At every $v\mid pN$ make
+the same scalar truncation $\tau_{\ge2}$ as at active places.
+The preceding integral vanishing kills products of two positive
+terms after projection. The cup homotopy on positive terms is
+again concentrated below degree two. At $p$ the truncation
+still preserves the full degree-two invariant, hence preserves
+the normalizing class of the global trace. All these maps are
+fixed through switching by \eqref{eq:localmatch-full}. In the
+calculation of \eqref{eq:difference-full} the $v\mid pN$
+contributions still vanish because $\psi_h|_{G_v}=0$.
+The residual space now depends on the local data at all of
+$A'$, which were fixed throughout the sampling.
+
+For Lemma~\ref{lem:tight-full}, take at $v\mid pN$ the images of
+$A_\chi(\Q_v)\otimes\Qp/\Zp$ in $H^1(\Q_v,D_\chi)$.
+These are divisible and stable under the cyclotomic action.
+They depend only on the local character, as required by
+\href{https://arxiv.org/abs/2207.05143}{Smith II, Notation 2.1
+and Theorem 2.6}. The preceding Kummer comparison gives the
+same interpretation of the fixed-point Selmer group. All other
+conditions for that bound use (H1) alone. Every step after the
+local comparisons, including the full conductor count and the
+paired sampling, now applies without change. This proves the
+theorem.
+\end{proof}

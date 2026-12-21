@@ -1,0 +1,186 @@
+\input{style}
+\hypersetup{pdftitle={Detecting two cubic rank gains by local points on finite lifts}}
+\newcommand{\RE}{\mathrm{rel}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\vv}{\mathbf V}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE \quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Detecting two cubic rank gains by local points on finite lifts\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} An exact three-valued splitting statistic and the remaining average\par}
+\vspace{9pt}\hrule\vspace{9pt}
+
+Fix any elliptic curve $E/\Q$ and count all cubic fields $F$ by absolute discriminant. Write $r=\rk E(F)-\rk E(\Q)$. Fix one sufficiently large prime $p$, inert in the CM field if $E$ has complex multiplication. Omit a density-zero set specified in Section 1. Write $S_a$ for the kernel of corestriction on $\Sel_{p^a}(E/F)$ and let
+\[
+      I_a=\im\big(S_a\xrightarrow{[p^{a-1}]} S_1\big),
+             \qquad d_a=\dim_{\F_p} I_a .
+\]
+For each line in $I_a$ construct a field $H$ containing $F$, as in Section 2. Every $H$ has degree $3p^2$, independent of the depth $a$. The family shrinks as the depth grows.
+
+\begin{thmA}
+Consider primes $\ell\ne p$ of good reduction which split completely in $F$ and have Frobenius on $E[p]$ conjugate to complex conjugation in the torsion image. The relative density $\delta_a(F)$ of these primes at which at least one such $H$ has a degree-one place is
+\[
+ \boxed{\quad
+     \delta_a(F)=
+        \begin{cases}
+            0 & d_a=0,\\
+            (3p-2)/p^2 & d_a=1,\\
+            1 & d_a\ge2 .
+        \end{cases}\quad}
+\]
+In the last case every prime in the test has such a place. If $r\ge2$, this happens at every depth. Conversely, assuming finiteness of the relative $p$-primary Tate--Shafarevich group, coverage at every depth implies $r\ge2$.
+\end{thmA}
+
+The test makes no assumption on the $p$-adic regulator. An alternative with one marked place above $p$ uses just a single local restriction and allows a regulator error. Both are reductions. No vanishing of the average over cubic fields is claimed.
+
+\vfill
+\noindent{\footnotesize\color{muted}Research draft for specialist review. Section 3 states the precise effect of the order of limits. Section 4 gives the one-place version.}
+\newpage
+\section{The fields retained and the depth filtration}
+
+\paragraph{Discarded families.}
+Retain the non-Galois cubic fields whose normal closure $M$ has trivial intersection with $T=\Q(E[p])$. Cyclic cubics are negligible. Their conductors are at most $\sqrt{X}$ by the conductor--discriminant formula, with $O_\epsilon(n^\epsilon)$ cubic characters of each conductor $n$ by the Chinese remainder theorem. The non-Galois count grows linearly by [BSW]. If $T\cap M\ne\Q$, then $T$ contains the quadratic resolvent of $F$, since every nontrivial quotient of $S_3$ has a quotient of order two. For each fixed quadratic resolvent, a rational prime splitting completely in its field must have even sign on the three embeddings of $F$, whenever unramified in $F$. But at each such prime $\ell$, the unramified cubic algebra with Frobenius a transposition has probability
+\[
+                     \frac{1/2}{1+\ell^{-1}+\ell^{-2}}
+\]
+under the cubic local counting theorem [BSW]. These conditions at finitely many primes are asymptotically independent. Taking successively larger finite lists proves density zero. The finite list of quadratic subfields of $T$ is fixed for the given $p$.
+
+\paragraph{No $p$-torsion.}
+We choose $p$ large enough that no field of degree at most three contains a nonzero $p$-torsion point, possible by Northcott's theorem and the bounded difference between canonical and naive heights. At all levels corestriction followed by the appropriate diagonal splitting uses that $3$ is invertible. The relative Kummer sequences therefore yield
+\[
+        0\longrightarrow(\Q_p/\Z_p)^r\longrightarrow
+           S_\infty\longrightarrow B\longrightarrow0 ,
+\]
+where $S_\infty$ and $B$ are the kernels of corestriction on $\Sel_{p^\infty}$ and $\Sha[p^\infty]$, respectively. The sequence splits as abstract groups by divisibility. Also $S_a=S_\infty[p^a]$ compatibly with multiplication. Indeed the cohomology sequence for $[p^a]$ on $E[p^\infty]$ gives the global identification on $H^1$ since global $p$-torsion vanishes, and the local Selmer conditions at both levels are kernels of the map to local $H^1$ with coefficients in $E$.
+
+Write $B\simeq(\Q_p/\Z_p)^b\oplus\bigoplus_i\Z/p^{n_i}\Z$, with $n_1\ge n_2\ge\cdots$ padded by zeros, by cofiniteness of the Selmer group. Then
+\[
+           d_a=r+b+\#\{i:n_i\ge a\}.
+\]
+In particular $I_a$ is decreasing and stabilizes at dimension $r+b$. Its lines are precisely the mod-$p$ lines with lifts of order $p^a$ in $S_a$. The effect of the finite summands is specified in Section 3.
+\newpage
+\section{Affine fields and the prime test}
+
+Let $V=E[p]$, $\Gamma=S_3\times\Gal(T/\Q)$ and
+\[
+             W=\{(v_1,v_2,v_3)\in V^3:\ \sum v_i=0\}.
+\]
+The group acts by permutation and simultaneous linear action. Since $p>3$, the constant vectors are complementary to $W$. By Shapiro, this gives $S_1\subset H^1(\Q,W)$ with local Kummer conditions obtained from the three embeddings. Let $\pi:G_\Q\to\Gamma$ be the joint action, surjective by disjointness.
+
+\paragraph{Image.}
+For non-CM curves the torsion image is $\GL_2(\F_p)$ at large $p$ by Serre [S]. For CM curves at an inert prime the image over the CM field has index at most six in the nonsplit Cartan $\F_{p^2}^\times$ for sufficiently large $p$ [LR]. In the latter case $p$ is prime to the order conductor, and the action over $\Q$ also contains a semilinear element inducing the nontrivial automorphism of $\F_{p^2}$. In both cases the algebra generated on $V$ is the full matrix algebra. For CM it contains multiplication by $\F_{p^2}$ since the Cartan subgroup in the image has order greater than $p-1$, and multiplication maps and their compositions with conjugation span all endomorphisms. The image in either case contains a central scalar distinct from one, since the intersection in the CM case with $\F_p^\times$ has index at most six.
+
+Thus $H^1(\Gamma,W)=0$ by the central scalar, whose action on cohomology is both scalar and trivial. Also $W$ is simple and $\End_\Gamma W=\F_p$. Indeed the matrix units on $V$ reduce the question to the sum-zero module on three letters, which is simple by subtracting a transposition from a vector with two distinct coordinates. Its commuting endomorphisms are scalars, as seen by extending by zero on the constants and using the two orbits on ordered pairs.
+
+\paragraph{Construction.}
+For $0\ne c\in I_a$ choose a representative cocycle $z$. The restriction to $\ker\pi$ is nonzero by inflation--restriction, hence onto $W$ by simplicity. The lift $g\mapsto(z(g),\pi(g))$ is therefore onto $W\rtimes\Gamma$. Use the faithful transitive action
+\[
+        (v,\sigma,h)(i,x)=(\sigma i,hx+v_{\sigma i})
+            \quad\text{on}\quad \{1,2,3\}\times V.
+\]
+A point stabilizer gives the field $H$, containing a copy of $F$ from the stabilizer of the block. Changing the representative or scaling $c$ conjugates the action. Different lines give different fields up to isomorphism, since isomorphic fields have the same normal closure, so the surjections on $\ker\pi$ have the same kernel and differ by an invertible commuting endomorphism. Injectivity of restriction then gives the same line.
+\newpage
+\paragraph{Proof of Theorem A.}
+Let $h$ be the image of complex conjugation on $V$. It has eigenvalues $1,-1$ by the Weil pairing and oddness of $p$. The primes in the test have positive density by Chebotarev applied to $(1,h)$ in $\Gamma$. At every such prime the class $c$ is unramified by good reduction and the local Kummer condition away from $p$. The lifted action is unramified as well, since inertia acts trivially in the linear quotient and the cocycle restricts to zero. Use a Frobenius representative with linear part $(1,h)$.
+
+The action on the $i$th block has a fixed point if and only if the $i$th component of $z(\mathrm{Frob}_\ell)$ vanishes in $V/(h-1)V$. This is a one-dimensional space. Thus a degree-one place exists if and only if the image in
+\[
+         W/(h-1)W\simeq
+         \{(x_1,x_2,x_3)\in\F_p^3:\ x_1+x_2+x_3=0\}
+\]
+has at least one zero coordinate. The union of the three coordinate kernels has size $3p-2$ by inclusion--exclusion. For $d_a=1$ there is one projective class. Its lift is surjective, so conditional Chebotarev gives exactly the ratio $(3p-2)/p^2$. Indeed in the coset above $(1,h)$ the translation is uniform, and the event is conjugacy invariant, with identical counts for every conjugate of $(1,h)$.
+
+For $d_a\ge2$, at each test prime the map from $I_a$ to any one specified coordinate of that quotient is linear with target dimension one. Its kernel contains a nonzero class. The field may depend on the prime. For $d_a=0$ no field exists. The depth formula of Section 1 proves the remaining assertions. \hfill$\square$
+
+\section{An exact average and its unproved bound}
+
+Write $c_p=(3p-2)/p^2$. Define
+\[
+                 U_a(F)=\frac{\delta_a(F)(\delta_a(F)-c_p)}{1-c_p}.
+\]
+Then $U_a=\mathbf 1_{d_a\ge2}$. In particular the averaging involves a bounded statistic even when the number of global projective classes is very large. For the uniform average over retained fields of absolute discriminant at most $X$,
+\[
+       \Prob_X(r\ge2)\le \E_X U_a \quad\text{for every }a .
+\]
+Under $b=0$ for all retained fields the exact overcount is
+\[
+ \E_X U_a-\Prob_X(r\ge2)
+  = \Prob_X(r=0,\ n_2\ge a)+\Prob_X(r=1,\ n_1\ge a).
+\]
+\newpage
+\paragraph{Why a single exponent matters.}
+The two exponents $n_1,n_2$ coincide. Indeed the Cassels--Tate pairing on the finite quotient modulo the divisible part is perfect alternating for elliptic curves [CT]. Its relative part is a direct orthogonal summand by adjointness of restriction and corestriction, since the composition is multiplication by three on the base. A finite abelian $p$-group with a perfect alternating pairing splits in equal-exponent pairs, by splitting off two maximal-order elements with primitive pairing and iterating. Thus under $b=0$ the exact error above reduces to
+\[
+                  \Prob_X(r\le1,\ \exp B\ge p^a).
+\]
+Here the exponent of the trivial group is one. Consequently
+\[
+       \limsup_{X\to\infty}\lim_{a\to\infty}\E_X U_a
+                       =\limsup_{X\to\infty}\Prob_X(r\ge2)
+                  \qquad (b=0).
+\]
+The reversed order $\lim_{a\to\infty}\limsup_{X\to\infty}\E_X U_a=0$ is sufficient unconditionally. Under $b=0$ it is equivalent to the desired conclusion \emph{and} tightness of the relative $p$-primary exponents on the fields with $r\le1$, measured against the whole family. Pointwise finiteness gives no uniformity in $F$.
+
+\paragraph{A finite upper test with no interchange of prime limits.}
+For any fixed finite nonempty set of test primes for a given $F$, the indicator that every one is covered bounds $U_a(F)$ from above. One may also choose the first $k$ admissible primes of each field. A vanishing upper average of this stronger test suffices. Chebotarev was used for each fixed $F,a$ only and supplies no such upper bound as the family varies.
+
+\section{One marked place instead of an auxiliary prime set}
+
+Here let $p$ split completely in $F$ and be nonanomalous for $E$, meaning $p\nmid\#E(\F_p)$ at good reduction. Such $p$ may be chosen from a fixed infinite list before varying $F$. Outside the CM case take large primes splitting in $\Q(E[2])$. Then $\#E(\F_p)$ is even and less than $2p$ by Hasse. In the CM case take large inert primes, which have trace zero by the semilinear action on a Tate module. Mark one of the three places $w\mid p$.
+
+\begin{thmB}
+If $r\ge2$, then for every $a\ge1$ there is a class of exact order $p^a$ in $S_a$ with localization zero at $w$. Under $b=0$, existence at all depths for this one mark implies $r\ge2$.
+\end{thmB}
+\newpage
+\begin{proof}
+The local Kummer group at $w$ has the form $\Z/p^a\Z$, since $E(\Q_p)$ has pro-$p$ completion $\Z_p$ by the formal logarithm and nonanomalous reduction. The relative Mordell--Weil group modulo $p^a$ contains a free rank-two summand when $r\ge2$. Any homomorphism from that summand to the cyclic local group has a primitive kernel vector by elementary divisors. This proves the forward direction.
+
+Conversely the marked subgroup at level $a$ equals $D[p^a]$, where
+\[
+            D=\ker\big(S_\infty\longrightarrow
+                             E(\Q_p)\otimes\Q_p/\Z_p\big)
+\]
+uses localization at $w$. This identification follows by the same Kummer argument as in Section 1 since $E(\Q_p)[p]=0$. When $r=0$ and $b=0$ the group $D$ is finite. When $r=1$ and $b=0$, choose a non-torsion point in the integral trace kernel. Its localization has infinite order by the embedding into $E(\Q_p)$, so a nonzero multiple in the formal group has nonzero $p$-adic logarithm. On the relative divisible Mordell--Weil summand $\Q_p/\Z_p$ the induced map is therefore multiplication by a nonzero $p$-adic integer after choosing bases. It has finite kernel. The quotient contribution from $B$ is also finite. Hence $D$ cannot have elements of unbounded order.
+\end{proof}
+
+\paragraph{Cost and scope.}
+For $q=p^a$, local relative Kummer classes at the split prime form triples $(x,y,-x-y)$ over $\Z/q\Z$. The mark $x=0$ keeps precisely the fraction $1/q$. In the affine construction with $E[q]$ in place of $E[p]$, vanishing at the mark says that the local action has a fixed point in that block, by the coboundary criterion. This local factor alone gives no bound on the frequency of global lifts. At finite depth one must also contend with possible high local divisibility of a generator when $r=1$. Theorem A avoids that regulator issue.
+
+The cubic splitting condition at each such $p$ has limiting probability $(1/6)/(1+p^{-1}+p^{-2})$ by [BSW], independently on each finite list. Thus density zero of the exceptional rank event in each of these split families would suffice for the entire cubic family. The complementary upper density after $k$ primes tends to zero with $k$.
+
+\newpage
+\section{Recovering higher thresholds from several primes}
+
+There is a version for every rank threshold that uses the same degree-$3p^2$ fields. Fix $F$ and $a$ and independently choose $k$ primes from the set of Theorem A, uniformly up to a common bound tending to infinity. Mark one of the three places of $F$ over each prime uniformly. Repetitions of primes are negligible. For $k=0$ impose no local conditions. Require that \emph{one and the same} field $H$ from a line of $I_a$ have a degree-one place above every marked place. For $k=0$ the event just requires that an $H$ exist.
+
+\begin{proposition}
+Putting $d=d_a$, the limiting probability of this event is
+\[
+              \begin{cases}
+                 1-\displaystyle\prod_{i=0}^{d-1}(1-p^{i-k}) & d\le k,\\
+                 1 & d>k .
+              \end{cases}
+\]
+Consequently the least $k$ for which the probability is strictly less than one is $d_a$. At stabilized depth and under $b=0$ this least $k$ is the rank gain.
+\end{proposition}
+\begin{proof}
+Fix a basis of $I_a$. The joint lift onto $W^d\rtimes\Gamma$ is surjective. In fact its image on $\ker\pi$ is a submodule of the semisimple module $W^d$. If proper, some nonzero equivariant map $W^d\to W$ would kill that image, by simplicity of $W$. Since $\End_\Gamma W=\F_p$, such a map is a nonzero scalar linear combination of the coordinates. Injectivity of restriction would contradict independence of the basis.
+
+By the conditional Chebotarev argument, each uniformly marked place gives a uniform linear functional on $I_a$ after choosing the identification $V/(h-1)V\simeq\F_p$. More precisely, one may uniformly conjugate the Frobenius elements in their conjugacy classes, then arrange the linear part to be $(1,h)$ by a change of basis depending on the linear part only. The translations are uniform on $W^d$. Uniform marking is invariant under permutations of the labels, and a change of the one-dimensional identification does not change the kernel. Thus the law of the kernel is the law obtained from a uniform functional. Independence of the prime choices gives independent functionals in the limit.
+
+The event occurs exactly when the $k$ functionals have nonzero joint kernel. For $d\le k$ the probability of an injective map is obtained by taking the $d$ columns of a random $k$-by-$d$ matrix successively outside the span of their predecessors. For $d>k$ injectivity is impossible. The last claim follows from Section 1.
+\end{proof}
+
+\paragraph{References.}
+[BSW] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2.
+[S] J.-P. Serre, \emph{Propriétés galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ 15 (1972).
+[LR] Á. Lozano-Robledo, \link{https://arxiv.org/abs/1809.02584}{Galois representations attached to elliptic curves with complex multiplication}, Theorem 1.1.
+[CT] J.\ S. Milne, \emph{Arithmetic Duality Theorems}, 2nd ed., Chapter I, \S6, and the usual functoriality of the Cassels--Tate pairing.
+\end{document}

@@ -1,0 +1,2 @@
+a = -1 b = 0 matched both local moments and all tangent lines for 24 good primes
+a = -1 b = 1 matched both local moments and all tangent lines for 23 good primes

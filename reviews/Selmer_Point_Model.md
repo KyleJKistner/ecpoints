@@ -2,7 +2,7 @@
 
 **Lean verification supplement · 20 December 2026**
 
-> Repository note. Paths below refer to the original source package. Links to unavailable files appear as paths. The [verification guide](../VERIFICATION.md#reading-the-replay-record) distinguishes the reported replay from the checks in this repository.
+> Repository note. The [original supplement with working source links](../formalization/selmer/Selmer_Point_Model.md) is now available. Paths below are relative to that package. The [verification guide](../VERIFICATION.md#reading-the-replay-record) distinguishes the reported replay from the checks in this repository.
 
 The main advance is the removal of an all-level comparison hypothesis. The earlier `signed_family` theorem needed two compatible sequences of points and a matrix identity for their translates at every level. In `Selmer.SwitchRing.Frame.Arithmetic.norm_family`, Lean constructs the sequences on the subgroup of tuples with sum zero and proves those identities. The same frame is used in the local hypotheses and in the matrix conclusion.
 

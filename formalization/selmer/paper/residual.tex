@@ -1,0 +1,172 @@
+\section{The residual rank and ramification}\label{sec:residual}
+We return to (H1)--(H3). This is important for the parity
+formula, which uses fixed residual conditions at $pN$.
+Put $b=\sum_{v\in A}w_v$, $d_0=\dim_{\Fp}\Sel_p(E/\Q)$ and
+$r=d_\chi$. We use the transition of the
+\href{https://arxiv.org/abs/1303.6507}{Klagsbrun--Mazur--Rubin
+Markov model} with odd $p$ and in conductor order. Compare
+\href{https://arxiv.org/abs/2607.01126}{Keliher--Park} on residual
+twist ranks in prime cyclic families. Here the exceptional-field
+estimate avoids an extended Riemann hypothesis.
+
+Let $\nu_e$ be the law on $r\ge0$ of parity $e$ with weights
+proportional to $p^r/\prod_{i=1}^r(p^i-1)$. With $T=\log\log X$, take
+\[
+ b_*=U_1+2U_2,\qquad U_1\sim\operatorname{Pois}(T/p),\quad
+ U_2\sim\operatorname{Pois}(T/(p(p^2-1)))
+\]
+independently, then $r_*\sim\nu_{(b_*+d_0)\bmod2}$ and finally
+$U$ Haar in $\mathcal H_{r_*}$ conditionally on $r_*$.
+
+\begin{theorem}\label{thm:jointprime}
+In the full family of Theorem~\ref{thm:allcyclic},
+\[
+ \big\|\operatorname{Law}(b,r,\X_\chi)-
+     \operatorname{Law}(b_*,r_*,\coker U)\big\|_{\rm TV}
+                  \longrightarrow 0 .
+\]
+For discriminant bound $Y$ take $X=Y^{1/(p-1)}$.
+\end{theorem}
+
+\subsection{A local change of condition}
+At each active prime the old unramified space $U_v$
+and the condition $W_v$ of Section~\ref{sec:local-full}
+are transverse maximal isotropics of dimension $w=w_v$. When
+$w=1$ there is only one other isotropic line in a split
+orthogonal plane. Thus $W_v$ is independent of the marking
+and unramified part of the local twist. At width two keep
+the full local character fixed. At $p$ the residual condition
+is the original ordinary one and at primes of $N$ the residual
+cohomology vanishes.
+
+Replace the old conditions one place at a time. Poitou--Tate
+identifies the image $Y$ of the relaxed space at that place with
+its orthogonal complement in $U_v\oplus W_v$, since all other
+conditions are self-dual. The two ranks are the strict rank plus
+$\dim(Y\cap U_v)$ and $\dim(Y\cap W_v)$ respectively. For
+$P=\operatorname{pr}_{W_v}Y$ we have $Y\cap U_v=P^\perp$.
+Lifting from $P$ to $Y$ and projecting to $U_v/(Y\cap U_v)=P^*$
+defines an alternating form by isotropy and oddness of $p$.
+Its radical is $Y\cap W_v$, so its rank is even. Thus each
+change contributes $w$ modulo two and
+\begin{equation}\label{eq:paritynew}
+                           r\equiv b+d_0\pmod2 .
+\end{equation}
+At width one the rank goes up by one precisely when the old
+global space localizes to zero, and down by one otherwise.
+Indeed $Y$ must be one of the two coordinate lines. No
+character realizing the intermediate structures is needed.
+
+\subsection{A sequence of tests}
+Use Lemma~\ref{lem:sample-full} with $J=\{0,1\}$ and with $B$
+just the outside width-two primes. The outside data and evaluation
+vectors determine all conditions there. Give all $k$ selected
+positions the unramified condition initially, and call the resulting
+rank $r_0$. Reveal the positions in order. At width zero do nothing.
+At width one make the change above. At the end the rank is $r$.
+
+For clarity, $K_B$ is disjoint from $K(E[p])$ over $K$ in this
+application. Inertia above each $v\in B$ is trivial on $E[p]$
+and gives that Kummer coordinate independently. Thus in the model
+of \eqref{eq:groupmean-full} the probability of width one is
+\[
+ \beta=\frac{p^2-1}{p(p^2-1)-1}\in(0,1)
+\]
+for every evaluation vector. Indeed in $\mathrm{SL}_2(\Fp)$
+there are $p^2$ elements of trace two, by counting
+$bc=-a^2$ with diagonal $1+a,1-a$. Only the identity has width
+two. Conditional on the outside data and all evaluation vectors,
+the width bits are independent, each with parameter
+$\beta+o(1)$ outside exceptional histories. For this statement
+alone one can apply the lemma with just $M=K(E[p])$ before
+any positions are revealed. The errors here and below are
+in total probability, without conditioning on good future outcomes.
+
+Suppose the current dimension is $h$. Choose cocycles for
+a basis of the intermediate space. They are unramified outside
+$S_0$, the outside conductor and the positions already used.
+The quotient recording the action on $V$ and the values of
+these cocycles has order at most $|\GL_2(\Fp)|p^{2h}$.
+Over $\Q(E[p])$ the joint translations are all of $V^h$,
+by simplicity, scalar endomorphisms and the central $-I$
+argument of Section~\ref{sec:mix-full}. These translations
+can be made while preserving all the Kummer coordinates.
+Indeed commute their lifts with a lift of $-I$ over $K$.
+On the translation kernel this multiplies their values by
+$-2$, and the commutators fix $K_B$.
+
+At a width-one Frobenius $g$, the test for localization to
+zero is that all values vanish in $V/(g-1)V$. This test is
+conjugacy invariant and the quotient has dimension one.
+It has group probability $p^{-h}$ even after fixing the linear
+action and evaluations. Lemma~\ref{lem:sample-full} therefore
+gives, at bounded $h$, the limiting width-one transition
+\begin{equation}\label{eq:kmr}
+ P(h,h+1)=p^{-h},\qquad P(h,h-1)=1-p^{-h}
+\end{equation}
+with finite-$X$ error $o(1)$ off exceptional histories and no
+downward step at zero. Testing just $m$
+independent classes, $m\le h$, gives an upper bound
+$p^{-m}+o(1)$ on the probability of going up, with degree
+bound depending on $m$ alone. Conditioning on width one
+divides the estimate by $\beta+o(1)$. Future widths
+are independent of the current sample given the initial data.
+Thus for fixed $k$, on $r_0\le Ck$ with $C$ fixed, we can
+draw the widths and apply \eqref{eq:kmr} once per width-one
+position. Indeed a telescoping comparison of transition kernels
+costs at most the sum of their errors averaged over actual
+prefixes, and $h\le (C+1)k$. This comparison keeps the outside
+data and all prescribed evaluation vectors.
+
+\paragraph{Control of the starting point.}
+For any $\epsilon>0$ use the event that all $k$ positions have
+width zero. Given the initial data this has probability at least
+$c^k$ up to exceptional mass $o(1)$, where $c=(1-\beta)/2$.
+On this event $r=r_0$. Thus, for each fixed integer $g>0$,
+\[
+ \Prob(r_0>\epsilon k,\ \text{retained})
+ \ \le\ c^{-k}p^{-g\epsilon k}\E p^{gr}+o(1).
+\]
+The expectation uses the original family, so
+Lemma~\ref{lem:tight-full} applies. Choose $g$ with
+$c^{-1}p^{-g\epsilon}<1$. The initial rank is at most
+$\epsilon k$ except on a set of arbitrarily small limiting mass
+when $k$ is large. At least $\beta k/2$ positions have width one
+with the same qualification, by the binomial estimate.
+
+\paragraph{Mixing with fixed parity.}
+The weights $a_i=p^i/\prod_{j=1}^i(p^j-1)$ are summable and
+satisfy $a_i p^{-i}=a_{i+1}(1-p^{-i-1})$. The normalized
+stationary law therefore assigns equal mass to the two parities.
+The two-step chain on either parity is irreducible, aperiodic
+and positive recurrent. Its law from any fixed start converges
+in total variation to the corresponding $\nu_e$ by the usual
+countable-state Markov convergence theorem. From an arbitrary
+start $h$, the expected time to hit zero is at most
+$h/(1-2/p)$ by summing the negative drift up to the hitting
+time truncated at any finite horizon. For $h\le\epsilon k$
+and at least $\beta k/2$ steps, failure to hit zero in the
+first half has probability $O_p(\epsilon)$ by Markov's inequality.
+After a hit use convergence from zero, uniformly over the
+remaining lengths with the correct parity. The error thus
+tends to zero by letting $\epsilon$ decrease. In these estimates
+one first chooses $\epsilon$, then $k$ large, then $\delta$
+small to retain the necessary positions, and finally takes
+$X$ large with those parameters fixed.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:jointprime}]
+The outside data and widths determine $b$. By
+\eqref{eq:paritynew} the preceding comparison replaces $r$
+in the pair $(b,r)$ by a sample from $\nu_{(b+d_0)\bmod 2}$
+with total variation error $o(1)$. The estimate of
+Theorem~\ref{thm:allcyclic} keeps $b$ because all its switches
+are silent. It remains to replace $b$. Lemma~\ref{lem:fixedcount} with the counting argument of
+Corollary~\ref{cor:fixedwild}, applied
+to $G=C_p$, gives the required Poisson approximation in total
+variation. For clarity the prime means are the proportions of
+nonidentity trace-two elements and of the identity respectively
+in $\mathrm{SL}_2(\Fp)$, since the $p-1$ markings cancel the
+progression density. The finitely many factors at $pN$ only
+change the conductor bound by fixed multipliers. Applying a
+probability kernel cannot increase total variation.
+\end{proof}

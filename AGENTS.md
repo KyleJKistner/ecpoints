@@ -2,6 +2,10 @@
 
 Start with [Results](RESULTS.md) to find the precise hypotheses of an individual claim. Read the [synthesis](SYNTHESIS.md) for deductions that depend on several drafts. The [inventory](INVENTORY.md) maps the original filenames to searchable copies.
 
+## Where the working sources live
+
+Start with the [formalization](formalization/selmer/README.md), [cubic fields](papers/cubic-rank/README.md), [rank distribution](papers/rank-distribution/README.md) or [arbitrary degrees](papers/all-degrees/README.md). These directories preserve the submitted layouts. The [catalog](catalog.csv) distinguishes standalone originals, archive paths and text copies. For equations and theorem numbers prefer the typeset paper and TeX. The Selmer package calls its **79-page revision** [Cyclic_Stability.pdf](formalization/selmer/paper/Cyclic_Stability.pdf). That revision corresponds to [Selmer Dichotomy](text/selmer/Selmer_Dichotomy.txt). The [49-page Cyclic Stability](text/selmer/Cyclic_Stability.txt) is earlier.
+
 ## What can be used directly?
 
 [OpenAI’s family 386](VERIFICATION.md#external-theorems-in-family-386) supplies weak BSD over the rationals and a separate finiteness theorem for the Tate–Shafarevich group (Sha) over every number field. The latter identifies the corank of the infinite Selmer group with the rank. A finite Selmer dimension can still count torsion and finite Sha. Equal ranks can hide new torsion or new divisions of old points.
@@ -15,7 +19,7 @@ Treat the project’s original theorems as drafts. When reporting a result, iden
 - **Cubic stability.** [Cubic Stability](text/distribution/Cubic_Stability.txt) begins with a rank-one curve. Check the descent bound and trace construction on the same fields before counting those that preserve every point or reach rank two.
 - **Point stability and Sha.** [Relative BSD §8](text/bsd/Relative_BSD.txt) addresses prescribed primary groups in selected extensions. For frequencies, distinguish the restricted [Selmer Law](text/selmer/Selmer_Law.txt) from the later [Selmer Dichotomy, Theorem 7.1](text/selmer/Selmer_Dichotomy.txt) in conductor order. Check that one normalized matrix serves every specialization before the binary choices are drawn.
 - **Nonabelian extensions.** Use the [dossier guide](RESULTS.md#how-far-does-the-nonabelian-argument-go) for corrected arguments and repeated sections. Check the weighted prime comparison in Part IV. The claim covering every subfield requires an additional group condition beyond the count.
-- **Formalization.** The [point model](reviews/Selmer_Point_Model.md) supersedes the [arithmetic progress report](reviews/Selmer_Arithmetic_Progress.md) for the matrix inputs and replay totals. It records 433 modules plus the import root. For `norm_family`, check the site witnesses for the constructed frame and the two injectivity conditions. The actual twist, local comparisons, global duality and uniform estimates still need arithmetic justification.
+- **Formalization.** The [point model](formalization/selmer/Selmer_Point_Model.md) supersedes the [arithmetic progress report](reviews/Selmer_Arithmetic_Progress.md) for the matrix inputs and replay totals. It records 433 modules plus the import root. For [norm_family](formalization/selmer/lean/Selmer/FrameNormSigned.lean), check the site witnesses for the constructed frame and the two injectivity conditions. The actual twist, local comparisons, global duality and uniform estimates still need arithmetic justification.
 
 ## Find evidence
 
@@ -29,4 +33,4 @@ From the repository root, run
 python3 -B -m unittest discover -s checks -v
 ```
 
-The [verification guide](VERIFICATION.md#independent-finite-calculations) lists what each check assumes. These tests cover finite computations only. The [source archive list](INVENTORY.md#source-packages-and-media) identifies missing originals, including `Selmer_Point_Model.zip` and `Selmer_Lean.bundle` for the latest Lean work, `Rank_Distribution_Source.zip` for the distribution work and `Cubic_Rank_Source.zip` for the newest cubic papers. Page markers in the text copies locate passages. Check uncertain formulas against typeset originals when available because extraction can lose symbols and superscripts.
+The [verification guide](VERIFICATION.md#checking-the-restored-packages) separates the source integrity checks, archived transcripts, nine paper calculations, Selmer audit and Lean build. Run `python3 tools/verify_sources.py` on an unmodified checkout to compare it with the originals. Use `python3 tools/check_papers.py` with SymPy for the paper calculations. Neither command proves the distribution results.

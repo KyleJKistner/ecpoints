@@ -1,0 +1,4 @@
+inactive example mass 1/27 L1 1/34359738368 finite bound 63/17179869184
+729 vectors and probes. 162 feasible width and vector cells.
+Small quotient orders and multiplicities {24: 81, 72: 162, 216: 486}
+All exact checks passed.

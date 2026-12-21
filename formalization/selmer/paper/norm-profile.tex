@@ -1,0 +1,98 @@
+\subsection{The integral distribution for the remaining images}
+\label{sec:irr-law}
+
+Return to $G=C_p$ and keep $\lambda,\delta$ and $\widetilde b$
+from Section~\ref{sec:law-H1}. There is a lattice effect because
+every active prime contributes two.
+
+\begin{theorem}\label{thm:irr-law}
+Suppose $V$ is irreducible and $p\nmid|\Gamma|$. In the refined
+model of Theorem~\ref{thm:law-H1} replace the sample for $b$ by
+\[
+          b_*=2Z,\qquad Z\sim\operatorname{Pois}(T/|\Delta|),
+          \qquad T=\log\log X.
+\]
+Use the same independent local profile $\lambda_*$ as there, and put
+$\widetilde b_*=2Z+\delta(\lambda_*)$. The joint approximation
+of that theorem holds for this model, including the entire discrete
+$\Zp[C_p]$-module $S$. In particular
+\[
+ \frac{h_F-2T/|\Delta|}{2\sqrt{T/|\Delta|}}
+      \ \Longrightarrow\ \mathcal N(0,1).
+\]
+For the marginal law of $S$ one may replace $\delta(\lambda_*)$
+by its residue in $\{0,1\}$ modulo two.
+\end{theorem}
+
+\begin{proof}
+For a cyclic character every good ramified active prime is
+effective. Its width is two. The number of such primes is within
+$o(1)$ in total variation of $Z$ by Lemma~\ref{lem:fixedcount}.
+Indeed the type of the identity in $\Gamma$ has weight
+$(p-1)/|\Gamma|=1/|\Delta|$, and the counting proof uses only
+the finite Galois group and the cyclotomic determinant.
+The finitely many choices of the conductor factor $\alpha$ on
+$\Sigma$ have the same weights proportional to $1/c(\alpha)$.
+The Fourier argument of Section~\ref{sec:law-H1} gives independence
+of the limiting local profile from the outside conductor in mean
+total variation.
+
+The norm calculation and parity proof of
+Section~\ref{sec:law-H1} use only irreducibility and
+$\End_\Gamma V=\Fp$ in this case. In particular
+$r\equiv d_0+\delta(\lambda)\pmod 2$. For detection at level one,
+apply Lemma~\ref{lem:irr-values} to each nonzero base class.
+A Frobenius with trivial linear action and nonzero value exists
+in the recording field. Its conjugacy class has positive density
+and the refined count of Lemma~\ref{lem:fixedcount} shows that
+the good ramified primes detect the class with probability $1-o(1)$.
+A union over the fixed finite set of classes proves simultaneous
+detection. This gives both $\dim S[p]^{C_p}=\widetilde b$ and
+injectivity of $i+j$ with probability $1-o(1)$.
+
+Here $\mathcal D$ in Theorem~\ref{thm:irr-residual} determines
+$b=2b_1$ and $\lambda=\mathcal L$. The parity of
+$d^\circ(\mathcal L)$ agrees with that of $r$, since each
+effective step has even width. Thus Theorem~\ref{thm:irr-residual}
+replaces $r$ by a sample from
+$\nu_{(d_0+\delta(\lambda))\bmod 2}$ jointly with $b$ and $\lambda$.
+Apply Theorem~\ref{thm:irreducible} in the original family to
+adjoin the conditional Haar cokernel. Here $b,\lambda$ are
+functions of $\mathcal A_\chi$, and $r$ is the number of
+generators on both sides. The group reconstruction of
+Section~\ref{sec:assembly} now applies with
+$\widetilde b$. The event $\widetilde b_*<d_0+\widetilde r_*$
+has probability $o(1)$. Upon removing divisible subgroups the
+resulting log order is
+\[
+      h_\Q+\widetilde b_*-\rho+\sum_i\ell_i
+\]
+outside that event. The terms other than $2Z$ are tight. This
+proves the displayed normal limit. Finally a bounded even
+translation of $2Z$ costs $O_{E,p}(T^{-1/2})$ in total variation
+by the largest atom bound, applied conditionally on $\lambda_*$.
+The parity kernel is unchanged. No such bound holds for an odd
+translation of $2Z$, since the two supports are disjoint.
+\end{proof}
+
+\paragraph{A cyclic cubic example outside the original hypotheses.}
+Take $E\colon y^2=x^3-x$ and $p=3$. The automorphism
+$(x,y)\mapsto(-x,\mathrm i y)$ acts on $E[3]$ by an operator
+$I$ with $I^2=-1$. Since $t^2+1$ is irreducible over $\mathbf F_3$,
+its centralizer in $\GL_2(\mathbf F_3)$ is $\mathbf F_9^\times$
+of order eight. Every Galois element conjugates $I$ to $I$ or
+$-I$, so the image has order at most sixteen.
+Counting points at $5$ gives $\#E(\mathbf F_5)=8$. Frobenius
+there has polynomial $t^2-t-1$ modulo three. This is irreducible
+and its roots have fourth power $-1$, so the element has order
+eight. It commutes with $I$ since $5$ splits in $\Q(\mathrm i)$.
+Complex conjugation takes $I$ to $-I$, giving the other coset.
+Thus $|\Gamma|=16$ and $|\Delta|=8$. Irreducibility follows
+already from the Frobenius polynomial.
+The curve has good supersingular reduction at three
+($\#E(\mathbf F_3)=4$).
+Here the proposed order law has centre $\tfrac14\log\log X$
+and variance scale $\tfrac12\log\log X$. For a surjective
+mod-three image the centre is instead $\tfrac5{12}\log\log X$.
+Both families are ordered by conductor.
+

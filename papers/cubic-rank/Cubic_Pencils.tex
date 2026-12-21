@@ -1,0 +1,165 @@
+\input{style}
+\hypersetup{pdftitle={Multiple rank gains supplied by cubic pencils}}
+\newtheorem*{main}{Theorem A}
+\newtheorem*{aux}{Theorem B}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Multiple rank gains supplied by cubic pencils\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Counting fields when the points may be arbitrarily large\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix $E/\Q$, a smooth projective geometrically integral curve $C/\Q$, and a degree-three map $\pi:C\to\PP^1$. Suppose there are two morphisms $C\to E$ defined over $\Q$ and independent modulo constant maps over $\Z$. This is the geometric setup for producing two independent points by specialization. Count distinct cubic fields of absolute discriminant at most $X$ obtained from a fibre over a rational parameter $t$ which is one closed point. Call this number $N_\pi(X)$. The points on $E$ need not be small.
+
+\begin{main}
+Assume the ordinary $abc$ conjecture over $\Q$. Then
+\[
+                   N_\pi(X)\ll_{\pi,\epsilon} X^{1/2+\epsilon}.
+\]
+In fact this holds for any degree-three map from a curve of genus at least two. No upper bound on the parameter height is imposed.
+\end{main}
+
+\begin{aux}
+Without $abc$ the following two tests apply.
+\begin{enumerate}
+\item If some Galois element acts without fixed points on the nonempty set of simple branch values, $N_\pi(X)=o(X)$ without any height restriction.
+\item If there are at least three totally ramified branch values, the count restricted to $h(t)\le A\log X$ is $\ll_{\pi,A,\epsilon}X^{1/2+\epsilon}$ for every fixed $A>0$. Here $h$ is absolute logarithmic height.
+\end{enumerate}
+\end{aux}
+
+The conclusions persist for a fixed finite union of such families, with the corresponding assumptions. All constants may depend on the maps. They give no estimate for a union over a growing list of maps.
+
+\vfill
+\noindent{\footnotesize\color{muted}Proposed arguments for review. The proof uses the specialization method of K\"onig and Legrand, keeping separate track of both inertia types in the cubic discriminant. The borderline case uses a family of diagonal cubics.}
+\newpage
+\section{Branch values and field discriminants}
+
+Independence implies $g(C)\ge2$. A nonconstant map to $E$ excludes genus zero. In genus one, the induced maps on the Jacobian lie in a group of rank at most one, since a nonzero map is an isogeny and $\End_\Q^0(E)=\Q$. A map inducing zero on the Jacobian is constant. In the rest of the argument only the genus is used.
+
+If the splitting field of the generic fibre has arithmetic group $C_3$, only cyclic fields occur. If it has arithmetic group $S_3$ and geometric group $C_3$, the noncyclic specializations have fixed quadratic resolvent. Both cases give $O_\pi(\sqrt X\log(2X))$. Indeed cyclic cubic characters have conductor $\ll\sqrt X$ with at most $O(2^{\omega(f)})$ choices at each conductor $f$. For a fixed quadratic resolvent, noncyclic cubic fields correspond to inverse pairs of cubic characters over the resolvent negated by conjugation. Away from a fixed set the conductor comes from a squarefree rational integer $f\ll\sqrt X$, with at most two nonzero local unit choices per prime by this symmetry. The fixed primes and class group cost a bounded factor. Sum by $2^{\omega(f)}\le \sum_{d\mid f}1$. Cyclic specializations may also be discarded in the other cases.
+
+Suppose now that the geometric group is $S_3$. Let $r$ count simple branch values and $s$ totally ramified branch values over $\overline\Q$. Then
+\[
+                    r+2s=2g(C)+4\ge8,\qquad r\ge2\text{ even}.
+\]
+The first identity is Riemann--Hurwitz. The sign cover is a geometrically connected double cover branched at the simple branch values, giving the second assertion.
+
+For primitive coordinates $t=[a:b]$ take squarefree homogeneous integral forms $R(a,b),T(a,b)$ cutting out these reduced divisors, of degrees $r,s$, respectively. An empty divisor gives the constant one. Outside finitely many primes the two values are coprime and the following rules hold.
+\begin{enumerate}
+\item At $p\mid R(a,b)$ inertia is a transposition exactly for odd valuation, and trivial otherwise.
+\item At $p\mid T(a,b)$ inertia is a three-cycle exactly if the valuation is nonzero modulo three, and trivial otherwise.
+\item There is no other ramification.
+\end{enumerate}
+These are the tame specialization inertia rules [KL]. Locally, after unramified base change and away from the bad models, a branch parameter is a unit times the $e$th power of a uniformizer. Taking roots of the unit after unramified extension gives inertia order $e/\gcd(e,v)$ at valuation $v$. The squarefree forms measure that valuation since the branch sections are separated. In particular if $u,v$ are the two products of good primes with transposition and three-cycle inertia, respectively, then $uv^2\le |\Disc F|\le X$ by tame discriminants.
+\newpage
+\section{A local obstruction and a height bound}
+
+For Theorem B(i), Chebotarev supplies a positive density of good primes where $R$ has no projective root. A specialized field cannot have simple ramification there. The limiting proportion of cubic fields simply ramified at a fixed such $p$ is $p/(p^2+p+1)$, independently on any finite list [BTT]. The product of the complementary proportions tends to zero since the sum of the reciprocals diverges. Taking the field limit first proves the assertion.
+
+For Theorem A, assume $abc$ over $\Q$. Put $H=\max(|a|,|b|)$. For any $\eta>0$ we have
+\begin{equation}
+ (r+s-2-\eta)\log H\le\log\rad|R(a,b)T(a,b)|+O_{\pi,\eta}(1).
+ \label{radical}
+\end{equation}
+Here $\rad n$ is the product of the distinct prime divisors. To recall the reduction, choose a Belyi function over $\Q$ on $\PP^1$ sending the branch set into $\{0,1,\infty\}$, with all its own branch values there. The elementary Belyi construction first maps the Galois-stable set into the rationals by composing with polynomials vanishing at its nonrational points. At each step include the critical values, so the number of nonrational points decreases. Keep infinity separate as a rational critical value. Scale the finite affine rational set into $[0,1]$ and adjoin the endpoints. For any interior point $i/(i+j)$ with $i,j$ positive integers use the polynomial $x^i(1-x)^j$ normalized to one there. The image contains both endpoints and has fewer points. This proves the required assertion, after a change of coordinates avoiding infinity initially.
+
+For degree $m$ the three fibres together have $m+2$ distinct points by Riemann--Hurwitz. Outside our branch set they give a form of degree $m+2-r-s$. Apply $abc$ to the Belyi value at $t$ and its complement. The height is $m\log H+O(1)$ and the radical is supported on primes of $RT$, the extra form and a fixed set. Bounding the extra form by $O(H^{m+2-r-s})$ and choosing the $abc$ error small proves \eqref{radical}. Finitely many exceptional parameters cost $O(1)$.
+
+At a good prime of valuation $j>0$ in $R$, use $1\le j/2+\tfrac12{\bf1}_{2\nmid j}$. For $T$ use $1\le j/3+\tfrac23{\bf1}_{3\nmid j}$. Thus
+\[
+ \log\rad|RT|\le (r/2+s/3)\log H+\tfrac12\log u+\tfrac23\log v+O_\pi(1).
+\]
+Using $uv^2\le X$ gives
+\begin{equation}
+ H^{\,r/2+2s/3-2-\eta}\ll_{\pi,\eta} X^{1/2}v^{-1/3}.
+ \label{heightp}
+\end{equation}
+The exponent before subtracting $\eta$ is at least one. In particular $\log H\ll_\pi\log X$, which is all we need for $s\ge3$.
+\newpage
+\section{Counting with at most two total branch values}
+
+If $s=0$, then $r\ge8$. Equation \eqref{heightp} gives $H\ll X^{1/4+\epsilon/2}$ after decreasing $\eta$, so counting rational parameters proves Theorem A. We retain $v$ in the other two cases.
+
+\paragraph{Counting values.}
+For $s=1$ or $2$, a nonzero value $T(a,b)$ for a given $v$ is a cube times a signed cube-free integer $w$. Outside the fixed bad primes, the primes of $w$ are exactly those dividing $v$. In particular $|w|\ge v$ and the number of choices for $w$ is $O_\pi(2^{\omega(v)})$. Thus if $H\le B$ the number of values is
+\[
+                 \ll_\pi 2^{\omega(v)} B^{s/3}v^{-1/3}.
+\]
+A fixed nonzero value of a linear form has $O_\pi(B)$ representations in this box. For a squarefree quadratic form there are $O_{\pi,\epsilon}(B^\epsilon)$ representations. In the split case use divisors of a fixed multiple of the value. Otherwise, write the form as a fixed rational multiple of the norm of an integral linear expression in a quadratic field. The ideal count is bounded by the divisor function of the absolute norm. For each principal ideal the generators satisfying the box constraints in both embeddings differ by one of $O_\pi(1+\log B)$ units, since the norm is a nonzero integer.
+
+\paragraph{One total branch value.}
+Now $r\ge6$ and \eqref{heightp} permits $B=C X^{3/10+\delta}v^{-1/5}$ for arbitrarily small fixed $\delta>0$. Since $v\le|T|\ll B$, we have $v\ll X^{1/4+\delta}$. Counting the representations above gives
+\[
+ \ll X^{2/5+O(\delta)}
+       \sum_{v\ll X^{1/4+\delta}}v^{-3/5}
+       \ll X^{1/2+O(\delta)} .
+\]
+Here and below we absorb $2^{\omega(v)}$ into $O_\delta(X^\delta)$.
+
+\paragraph{Two total branch values.}
+Here $r\ge4$ and we may take $B=C X^{3/8+\delta}v^{-1/4}$. Counting the quadratic representations gives
+\[
+ \ll X^{1/4+O(\delta)}\sum_{v\le\sqrt X}v^{-1/2}
+       \ll X^{1/2+O(\delta)} .
+\]
+Choose $\delta$ sufficiently small in terms of $\epsilon$. The extra saving over counting every parameter in the largest box comes from the restriction on the cube-free part of $T$.
+\newpage
+\section{Three or more total branch values}
+
+We now prove Theorem B(ii) unconditionally. It completes Theorem A by \eqref{heightp}. Work over a fixed number field $k$ splitting the branch set and containing $\mu_3$. Send three chosen total branch values to $0,1,\infty$ by a fractional linear transformation defined over $k$. Write $z$ for the transformed parameter. We have $h(z)\le A\log X+O_\pi(1)$. Enlarge the fixed finite set of bad primes to include those ramified in $k$, those of bad reduction of the transformation and those at which branch values meet.
+
+Let $v_0$ be the product of the good rational primes with some place of $k$ above them where $z$ or $1-z$ has valuation nonzero modulo three. At such a place the original parameter meets a chosen branch value with multiplicity prime to three. Thus $v_0\mid v$ by specialization. Moreover $z(1-z)$ has valuation nonzero modulo three at each such place. At a pole the two valuations are equal, and elsewhere at most one is nonzero.
+
+\paragraph{Fixed cube classes.}
+For fixed $v_0$ there are $O_k(C_k^{\omega(v_0)})$ possible pairs of classes $\alpha,\beta$ of $z,1-z$ in $k^\times/k^{\times3}$. Indeed the permitted valuation vectors modulo three have this bound, and the kernel is bounded by the units modulo cubes and the three-torsion in the ideal class group. For each pair choose representatives. The solutions lie on
+\[
+                   \alpha x^3+\beta y^3=1,\qquad z=\alpha x^3.
+\]
+Over $k(\sqrt[3]{\alpha},\sqrt[3]{\beta})$ this gives the fixed Fermat curve $B$ with coordinates $(U,V)$ satisfying $U^3+V^3=1$. Choose the flex $[0:1:1]$ as origin. The coordinates have heights $O_{\pi,A}(\log X)$ since their cubes are $z,1-z$. Subtract any one solution in a nonempty class from all the others in the elliptic curve law. This injects the solutions into the points of the Jacobian $J$ of the diagonal cubic over $k$. Under the identification with $B$ all the differences have canonical height $O_{\pi,A}(\log X)$ by height comparison on $B$ and the parallelogram identity.
+
+\paragraph{The field of the differences.}
+The action on $B$ in this identification is twisted by diagonal automorphisms $(U,V)\mapsto(\zeta^i U,\zeta^j V)$ for $\zeta$ a primitive cube root. On the differential $dU/V^2$ the multiplier is $\zeta^{i+j}$. Translation cancels on differences. In characteristic zero the derivative determines an origin-preserving automorphism. Thus the action on the Jacobian factors faithfully through the character of $\alpha\beta$ up to inversion. In particular $J$ becomes $B$ over
+\[
+                       M=k(\sqrt[3]{\alpha\beta}).
+\]
+\newpage
+\section{Packing the differences}
+
+A nontorsion point of $J(k)$, viewed on $B$, generates $M$ over $k$. Indeed if $M\ne k$, a generator acts through a nontrivial origin-preserving automorphism. Its fixed points form the finite kernel of a nonzero endomorphism. Each rational prime of $v_0$ ramifies at some place in $M/k$ by the valuation calculation. Thus the absolute discriminant of $M$ is at least $v_0$.
+
+\paragraph{Minimum.}
+Every nontorsion point $P$ of $J(k)$ has
+\[
+                      \widehat h_B(P)\gg_k\log(2v_0).
+\]
+For detail, the coordinates of its image together with a fixed generator of $k$ generate $M/\Q$. Some integral linear combination with coefficients bounded in terms of $[M:\Q]\le3[k:\Q]$ is primitive, by avoiding the hyperplanes equating two conjugates. Its height is $O_k(1+\widehat h_B(P))$. The discriminant of a primitive integral minimal polynomial (with the leading coefficient allowed to differ from one) is divisible by the field discriminant and its logarithm is bounded by a constant times one plus the generator height in bounded degree. Alternatively use the standard generator height inequality [Si]. For bounded $v_0$, Northcott finiteness on $B$ gives the positive lower bound, and also bounds torsion uniformly.
+
+\paragraph{Rank.}
+We have $\rk J(k)\ll_k 1+\omega(v_0)$ with fixed bad primes understood. The endomorphism $1-\zeta$ has constant kernel of order three. On $B$ use the automorphism multiplying $U$ by $\zeta$ and its three rational fixed points. The twisting automorphisms preserve this kernel pointwise. Away from the fixed primes and $v_0$ the twist is unramified and has good reduction. Kummer theory embeds the quotient by $1-\zeta$ into the classes in $k^\times/k^{\times3}$ unramified there. Their dimension is $O_k(1+\omega(v_0))$ by the same units and class group bound. On the free part the index is $3^{\rk J(k)/2}$ because $(1-\zeta)^2$ is three times a unit.
+
+\paragraph{Counting.}
+Disjoint balls of radius half the minimum length in the free lattice show that the number of solutions per pair is at most
+\[
+          O_k(1)\left(1+C_{\pi,A}\sqrt{\frac{\log X}{\log(2v_0)}}\right)^{O_k(1+\omega(v_0))}
+                          =X^{o(1)}
+\]
+uniformly. For growing $v_0$ use $\omega(v_0)=o(\log(2v_0))$ and boundedness of $t\log(1+C/\sqrt t)$ on $0<t\le1$, with $t=\log(2v_0)/\log X$. For bounded $v_0$ the loss is polylogarithmic. Including the class pairs costs $X^{o(1)}$. Summing over $v_0\le\sqrt X$ proves the claim. \hfill$\square$
+\newpage
+\section{Scope and sources}
+
+The count bounds all the fields supplied by the map, whether or not the specialized points remain independent. A cubic field supporting two points can have many descriptions. There is no bounded collection of maps shown here to supply every such field. In particular, even under $abc$ one cannot sum this estimate over an uncontrolled collection of covers.
+
+The three-branch argument applies to the parameter after a change of coordinates over a fixed extension. Its uniformity comes from working on one fixed elliptic curve after twisting. A rank bound alone would not control the number of short vectors with the required exponent. The discriminant of the field generated by each nontorsion vector gives the minimum needed for this count.
+
+\subsection*{References}
+\begin{itemize}[leftmargin=3.7em]
+\item[\textbf{BTT}] M. Bhargava, T. Taniguchi and F. Thorne, \link{https://arxiv.org/abs/2107.12819}{Improved error estimates for the Davenport--Heilbronn theorems}, Theorem 1.3 and the table following it. Only fixed local specifications are required.
+\item[\textbf{KL}] J. K\"onig and F. Legrand, \link{https://arxiv.org/abs/1904.05051}{Density results for specialization sets of Galois covers}. See the specialization inertia theorem and the use of $abc$ for discriminant counts. We use the degree-three permutation action for the discriminant of the cubic subfield.
+\item[\textbf{Si}] J. H. Silverman, \emph{Lower bounds for height functions}, Duke Mathematical Journal 51 (1984), 395--403. Only the bounded-degree generator estimate is used.
+\end{itemize}
+\end{document}

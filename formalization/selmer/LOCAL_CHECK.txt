@@ -1,0 +1,4 @@
+Mark 0 has edge invariant (1, 0) in F5[t]/t^2
+Mark 1 has edge invariant (4, 0) in F5[t]/t^2
+Matrix in dual bases (((0, 0), (0, 4)), ((0, 1), (0, 0)))
+Passed all 625 basis changes on the socle and a countertest off it.

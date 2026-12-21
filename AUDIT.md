@@ -1,6 +1,6 @@
 # Audit of the same-degree rank argument
 
-The [synthesis](SYNTHESIS.md) predicts several exact Mordell–Weil groups in a single family. This audit isolates the inputs needed for that conclusion. It checks the inference from the manuscripts. It does not certify those manuscripts. In particular, the source packages were unavailable and the original Lean projects and scripts were not run.
+The [synthesis](SYNTHESIS.md) predicts several exact Mordell–Weil groups in a single family. This audit isolates the inputs needed for that conclusion. It checks the inference from the manuscripts. It does not certify those manuscripts. This argument was initially audited from the text copies. The [source checks](VERIFICATION.md#checking-the-restored-packages) now cover the restored packages, including the numerical examples from All Degrees. The exact-rank construction still needs proof review.
 
 ## What the deduction actually requires
 

@@ -24,7 +24,7 @@ The [same-degree rank argument](SYNTHESIS.md) and the abelian distribution law d
 
 ### Independent finite calculations
 
-Run `python3 -B -m unittest discover -s checks -v` from the repository root. These are new checks for the synthesis. No original program from a ZIP was executed.
+Run `python3 -B -m unittest discover -s checks -v` from the repository root. These are new checks for the synthesis. The [original programs](#checking-the-restored-packages) have a separate check.
 
 - [Base curve](checks/test_base_curve.py) reconstructs the two 38-column systems in Primitive BSD, Proposition 9.1. Each has rank 37 modulo 101 and a nonzero integral kernel vector. Together those facts fix the matrix rank over $\mathbf Q$. The code evaluates the first character sums by continued fractions, including $J_0=-2$, and confirms the analytic tail bound $531/5120<1/8$. The checks assume the analytic and modular-symbol identities. This calculation makes no assertion about the Mordell–Weil rank.
 - [Synthesis examples](checks/test_synthesis.py) test the character counts in the rank table, the two division cubics, the signed-discriminant counterexample, and the conversion of local masses into probabilities. They take the local masses and signs as inputs.
@@ -45,7 +45,7 @@ The common-matrix argument has two different timing requirements. The sequence i
 
 For $T=\lceil\log\log X\rceil$, a list of up to $T^2+O(1)$ prescribed evaluations can have very small probability. Absolute error before conditioning is insufficient. The prime-selection argument seeks a conditional $\ell^1$ error of $o(T^{-2})$ and probability at least $1/(2D)$ for each feasible class event, outside histories of total mass $o(1)$, for fixed degree bound $D$. The reduction needs uniform estimates for conjugacy-class counts. Its older reference to Lemma 5.3 corresponds to Lemma 6.3 in the revised manuscript.
 
-This guide describes evidence in the project records. The original source packages remain unavailable for a fresh build or replay here.
+The [current Selmer source](formalization/selmer/README.md) includes the earlier comparisons. Use the current theorem statements when auditing which hypotheses still enter.
 
 ## What changed
 
@@ -74,15 +74,34 @@ The obstruction in `NonflatExample.obstruction` is a useful sanity check. Over t
 
 An earlier local model also forced the degree-two positive cochains to vanish. The newer ordinary branch addresses that issue. Identifying the infinite ordinary condition with the Kummer image for wild twists remains an arithmetic obligation.
 
+## Checking the restored packages
+
+Run these commands from the repository root. Use Python 3.10 or newer and Git. The nine paper scripts were tested with Python 3.15.2 and SymPy 1.14.0. Two of them import SymPy.
+
+```sh
+python3 tools/verify_sources.py
+python3 tools/check_papers.py
+(cd formalization/selmer && python3 -B audit.py)
+```
+
+| Check | What was verified |
+| --- | --- |
+| [Source integrity](tools/verify_sources.py) | Compares the preserved files with their recorded SHA-256 digests and sizes, verifies ZIP integrity and checks each expanded file byte for byte. It also verifies the Git bundle in a temporary bare repository. The digests identify the imported bytes. The original catalog supplied names and sizes. |
+| [Paper calculations](tools/check_papers.py) | All nine scripts matched the submitted transcripts byte for byte. The three collections passed all 81 entries in their checksum manifests. The local sign calculation included 8,688 residue cases. These tests do not establish the local sign classification or the global asymptotics. |
+| [Selmer package](formalization/selmer/audit.py) | Both package audits passed. The new package checked 509 manifest entries, 2,310 split-chain states and 1,245 point comparisons. Reversing the sign above level one was detected in all 816 cases with nonzero shift. The earlier package checked 481 manifest entries. |
+| [Source provenance](originals/README.md) | The Git bundle at `85dfba1c9f662a4c62f2548737a81678d5f55d66` and the point-model archive agree on all 510 files. The subtree at `formalization/selmer` is `6b6ae551aadfcc9bfe44a87c30a24c11d0a5751a`. |
+
+For a fresh proof check, follow the [Lean instructions](formalization/selmer/lean/README.md) with Lean and Mathlib 4.19.0. The [elaborated statements](formalization/selmer/lean/Statements.txt) show which inputs the main results still require. Compare the [replay transcript](formalization/selmer/lean/CHECKS.txt) with the [dependency audit](formalization/selmer/lean/DEPENDENCIES.txt).
+
 ## Reading the replay record
 
-The [point-model report](reviews/Selmer_Point_Model.md) records **433 modules plus the import root**, 22 more than the previous version. It reports 12,354 safe declarations replayed and 7,977 theorem declarations including generated helpers. The 14,641 skipped declarations are reported as unsafe or partial, with no theorem skipped. These figures come from the report. Neither the ZIP nor the Git bundle was available for a fresh run.
+The [point-model report](reviews/Selmer_Point_Model.md) records **433 modules plus the import root**, 22 more than the previous version. It reports 12,354 safe declarations replayed and 7,977 theorem declarations including generated helpers. The 14,641 skipped declarations are reported as unsafe or partial, with no theorem skipped. These figures come from the report. The ZIP and bundle now agree byte for byte on the working files. Checking the transcript in Python does not execute the Lean kernel.
 
 In `FrameNormSigned.lean`, `Selmer.SwitchRing.Frame.Arithmetic.norm_family` constructs two division sequences and derives the comparison of their translates at every level. The previous statement took these comparisons as inputs. The new point action is abstract. The matrix still depends on `ComputedSite` witnesses **for the same constructed frame**, local cup-product injectivity at every site and compact cup-product injectivity. An implication with these premises does not establish that any given curve supplies them. The separate construction in `LinePoissonExistence.lean` supplies the model law. The arithmetic prime-count approximation remains open in this formalization.
 
 ### Previous arithmetic checkpoint
 
-The [arithmetic progress report](reviews/Selmer_Arithmetic_Progress.md) supersedes the earlier totals. It records **411 modules plus the import root**, including 164 new modules. The combined replay reports 11,900 safe declarations, of which 7,620 are theorems including generated helpers. It records 14,327 skipped unsafe or partial declarations and no skipped theorem. These are figures from the project transcript. The original archive was unavailable for a fresh local replay.
+The [arithmetic progress report](reviews/Selmer_Arithmetic_Progress.md) supersedes the earlier totals. It records **411 modules plus the import root**, including 164 new modules. The combined replay reports 11,900 safe declarations, of which 7,620 are theorems including generated helpers. It records 14,327 skipped unsafe or partial declarations and no skipped theorem. These are figures from the project transcript. The earlier package audit passed, and all 411 modules remain unchanged in the current source.
 
 The reported result in `FrameSigned.lean` builds a common basis from division points and fixes the scalar trace across specializations. It still takes the arithmetic comparison and duality data as inputs. The `LineStrata.lean` result transfers a joint approximation for a prime count to a dimension law. Proving the prime-count input is a separate step. A complete arithmetic example establishing the distribution from the hypotheses on an elliptic curve remains outstanding.
 

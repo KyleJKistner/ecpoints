@@ -1,0 +1,291 @@
+\input{style}
+\hypersetup{pdftitle={A relative counting bound for solvable extensions}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\D}{\mathrm D}
+\newcommand{\A}{\mathfrak a}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\GalK}{\mathcal G_K}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad FIELD COUNTING\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} A relative counting bound for solvable extensions\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Application to fields above arbitrary solvable intermediate fields\par}
+\vspace{9pt}\hrule\vspace{11pt}
+
+Write $D_K=|\Disc(K/\Q)|$ and $\delta(L/K)=\Nm_{K/\Q}\mathfrak d_{L/K}$. Let $N_K(n,Y)$ count $K$-isomorphism classes of degree $n$ extensions $L/K$ with $\delta(L/K)\le Y$ whose normal closure over $K$ has solvable group. The extension $L/K$ need not itself be Galois.
+
+\renewcommand{\thetheorem}{A}
+\begin{theorem}[Proposed]\label{main}
+Fix a positive integer $M$ and put $A=3/2-1/(12M)$. For all $n,K$ with $n[K:\Q]\le M$, every $\eps>0$ and $Y\ge1$, we have
+\[
+ \boxed{\quad N_K(n,Y)\ll_{M,\eps}
+           D_K^{A(n-1)+\eps}\,Y^{A+\eps}.\quad}
+\]
+\end{theorem}
+\renewcommand{\thetheorem}{B}
+\begin{theorem}[Application]\label{app}
+Fix a number field $k$, an arbitrary $d\ge1$ and $e\in\{2,3\}$. Count $k$-isomorphism classes of $F$ admitting some $k\subseteq K\subset F$ with $[K:k]=d$, $[F:K]=e$ and $K/k$ having solvable normal closure. Then
+\[
+              \#\{F:D_F\le X\}\asymp_{k,d,e}X .
+\]
+Each final field is counted once. The family is exactly the solvable degree-$de$ fields over $k$ having an intermediate field of index $e$.
+\end{theorem}
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+
+The strict inequality $A<3/2$ makes summation over all intermediate fields possible. It also allows a bounded exponential moment of elliptic curve ranks in the cubic case, under the two-isogeny hypothesis and the separate estimate in \emph{Uniform Moments}. Section 7 gives these deductions. Section 8 proves a linear upper bound for all solvable fields when $4\nmid n$, $5\nmid n$ and $9\nmid n$. Section 9 treats stronger inputs separately.
+
+\vfill
+\noindent{\footnotesize\color{muted}AI-assisted mathematical argument for specialist review. The result is proposed, with no formal certification or claim of priority. The proof uses published torsion and field-counting estimates. It does not invoke any recent announced general multiplicity conjecture.}
+\newpage
+\section{Reduction to primitive fields}
+
+Fix $M$ throughout. Constants may depend on $M$ and the indicated small exponents. There are boundedly many permutation groups of bounded degree. We can count fields, transitive permutation representations of the absolute Galois group, or labeled actions with a fixed image, allowing bounded factors. Indeed the Galois set of embeddings of a field determines its isomorphism class, and one may label it in at most $n!$ ways.
+
+\paragraph{Induction.}
+We use strong induction on $n$ with the same $M$ and $A$ for every base. The result is immediate for $n=1$. Suppose $L/K$ admits a proper intermediate field $B$, with $[B:K]=a$ and $[L:B]=b$, both greater than one. Both relative normal closures have solvable group, as subquotients of the original group. Put $T=\delta(B/K)$. Then $D_B=D_K^aT$ and $\delta(L/B)\le Y/T^b$. The count of top steps for fixed $B$ is at most
+\[
+ \ll D_B^{A(b-1)+\eta}(Y/T^b)^{A+\eta}
+ \le D_K^{aA(b-1)+a\eta}Y^{A+\eta}T^{-A},
+\]
+for any small $\eta>0$. By induction summing $T^{-A}$ over $B$ with $T\le Y^{1/b}$ costs $\ll D_K^{A(a-1)+\eta}Y^\eta$ by dyadic subdivision. Since $a(b-1)+a-1=n-1$, choosing $\eta$ sufficiently small proves the assertion for imprimitive fields.
+
+Henceforth $L/K$ is primitive. Every time estimates with arbitrary positive exponents are multiplied, or a bounded number of dyadic parameters up to $O(Y)$ is summed, we absorb the losses into $D_K^\eps Y^\eps$. This is permitted by first invoking the estimates with a sufficiently small exponent depending on $M,\eps$.
+
+\paragraph{Primitive solvable actions.}
+A minimal nontrivial normal subgroup of a solvable primitive group is elementary abelian. Its orbits are blocks, so it is transitive. An abelian transitive subgroup is regular, since a point stabilizer fixes every point. Thus $n=q=p^a$ is a prime power. Identifying the letters with the regular subgroup gives the group $V\rtimes H$ with $V=\F_p^a$. The stabilizer $H$ acts faithfully and irreducibly by linear transformations. Subspaces invariant under $H$ would give blocks, and a stabilizer element commuting with every translation fixes all letters.
+
+Let $\GalK=\Gal(\overline K/K)$. A labeling gives a linear action $\rho:\GalK\twoheadrightarrow H$ and an affine action
+\[
+                   x\longmapsto \rho(g)x+z(g).
+\]
+Here $z$ is a $1$-cocycle for $V$ with action $\rho$. For fixed $\rho$, passage modulo translation conjugacy gives a class in $H^1(K,V)$. Counting these classes bounds the number of fields from above. We need not require every class counted to yield the full affine group.
+
+\newpage
+\section{Ramification and the number of lifts}
+
+All normal closures used in the affine argument have degree bounded in terms of $M$. We allow arbitrary ramification at primes over rational primes $\le M!$ and at infinity. Their total discriminant contribution is bounded in terms of $M$, by local finiteness in bounded degree. At every other prime the actions are tame.
+
+\paragraph{Character counts.}
+For a field $C$ of bounded absolute degree, write $h(C)=\#\Cl(C)$, $h_j(C)=\#\Cl(C)[j]$. If a finite set of finite places of $C$ has product of norms $\ll Y^{O_M(1)}$, the number of $C_j$-valued characters of $\mathcal G_C$ unramified off this set and infinity is
+\[
+                          \ll_{M,\eps} h_j(C)Y^\eps
+\]
+for every bounded $j$. Indeed local unit characters at a prime away from $j$ have at most $j$ choices, since the residue unit group is cyclic. At primes over $j$ there are boundedly many by finiteness of the local power-class groups in bounded degree. Infinite places cost a bounded factor. Fixing the restrictions to these unit and infinite groups leaves at most $h_j(C)$ choices by class field theory, since two choices differ by a character of the ordinary class group. The product of the bounded factors at the tame primes is $\ll Y^\eps$ by the usual divisor bound in bounded degree. We use $h(C)\ll D_C^{1/2+\eps}$ by Minkowski's theorem and the uniform bound $O_{M,\eps}(Z^{1+\eps})$ for ideals of norm at most $Z$, obtained by comparing the coefficients of $\zeta_C$ with those of $\zeta^{[C:\Q]}$.
+
+\begin{lemma}[A dual orbit]\label{orbit}
+Let $O\subset V^*\setminus\{0\}$ be an $H$-orbit of size $t$ in the linear dual. Let $C/K$ be the degree-$t$ field defined by $\rho$ on $O$. The field $C$ determines $\rho$ up to boundedly many choices. For fixed $\rho$ and a prescribed allowed ramification set of norm product $\ll Y^{O_M(1)}$, the number of affine lifts up to translation is $\ll h_p(C)Y^\eps$.
+\end{lemma}
+\begin{proof}
+Irreducibility implies that $O$ spans the dual, so $H$ acts faithfully on $O$. Labeling the embeddings of $C$ determines $\rho$. Evaluation embeds $V$ equivariantly into $\F_p^O$. On $H^1$ the kernel has size at most $p^t$, by the invariant group of the quotient. Shapiro identifies the target with $H^1(C,\F_p)$, the continuous additive characters of $\mathcal G_C$. Explicitly restrict the cocycle to the stabilizer of one chosen functional and evaluate at that functional. The resulting character is unramified above any prime where the full affine action is unramified. Pulling back the allowed set to $C$ raises the product bound by at most a bounded power, so the character count applies.
+\end{proof}
+\newpage
+\section{Discriminant comparisons and low degrees}
+For a permutation $g$ let $\ind(g)$ denote the number of letters minus the number of cycles. At a tame prime the discriminant exponent equals the index of an inertia generator. On the $q$ letters every power of an affine map has at most as many fixed points as the corresponding power of its linear part, since an affine linear equation has either no solution or a coset of the kernel. The linear map and its dual have equal fixed-space dimensions for every power. Averaging fixed-point counts over the cyclic group yields
+\[
+          \ind_V(g_{\rm aff})\ \ge\ \ind_V(g_{\rm lin})
+           = \sum_{O\subset V^*\setminus\{0\}}\ind_O(g_{\rm lin}),
+\]
+where the sum is over the dual orbits. A nonzero pure translation has index $c=q(1-1/p)$. Let $\A$ be the squarefree product of the tame primes outside the exceptional set of Section 2 where the affine action ramifies but $\rho$ is unramified. If $C_i$ denote the fields of any distinct dual orbits, then
+\begin{equation}
+                     \prod_i\delta(C_i/K)\,(\Nm\A)^c\ll Y.            \label{disc}
+\end{equation}
+Here distinct orbits may give isomorphic fields. They are still both included in the inequality. Since each orbit action is faithful, the ramification set of $\rho$ is the support of any one of these relative discriminants. Fixing $\A$ and $\rho$ therefore bounds the full support as required in Lemma~\ref{orbit}.
+
+\paragraph{Degrees two and three.}
+The uniform estimates [LOW, Lemma 5.8 and Corollary 3.2] give
+\[
+ N_K(2,Y)\ll D_K^{1/2+\eps}Y,\qquad
+ N_K(S_3,Y)\ll D_K^{4/3+\eps}Y.
+\]
+Here $S_3$ means noncyclic cubic fields. Cyclic fields of degree $m\ge2$ in bounded degree have count
+\begin{equation}
+                       \ll D_K^{1/2+\eps}Y^{2/m+\eps}.               \label{cyc}
+\end{equation}
+Indeed a ramified tame prime has regular index at least $m/2$, so the allowed supports are counted by ideals of norm $O(Y^{2/m})$. Apply the character bound. This suffices for $m=3$.
+
+\paragraph{Primitive quartics.}
+Irreducibility on $\F_2^2$ forces a single dual orbit of size three, giving a cubic field $C$. For $T\le\delta(C/K)<2T$ we have $\ll D_K^{4/3+\eps}T$ choices, using $2/3+\eps<1$ in \eqref{cyc}. By [BSTTTZ, Theorem 1.1],
+$h_2(C)\ll (D_K^3T)^{1/2-1/(2M)+\eps}$ since $3\le[C:\Q]\le M$. Here $c=2$ in \eqref{disc}. Multiplying the orbit and support counts and summing dyadically gives
+\[
+     \ll (D_KY)^\eps D_K^{4/3+3/2}Y^{3/2-1/(2M)} .
+\]
+This is within the desired bound since $17/6<3A$. This use of a strict saving for two-torsion is the reason for allowing $A$ to depend on $M$.
+
+\newpage
+\section{Multiple orbits and projective lines}
+
+We now take $q\ge5$. In the displayed upper bounds in this section and the next, suppress the common factor $(D_KY)^\eps$.
+
+\subsection{Two or more nonzero dual orbits}
+Choose any two, of sizes $t_1,t_2$, and sort the two relative discriminants into dyadic ranges $[T_i,2T_i)$. Fix $\A$ from \eqref{disc}. Applying induction to $C_i/K$ is valid since $t_i<q$ and the group is solvable. Lemma~\ref{orbit} and $D_{C_i}\ll D_K^{t_i}T_i$ then give two upper bounds for the same count, one for each $i$,
+\[
+       \ll D_K^{A(t_i-1)+t_i/2}T_i^{A+1/2}.
+\]
+Both are valid even if one forgets the condition on the other orbit. Take their geometric mean. Since $t_1+t_2\le q-1$, summing over $\A$ by \eqref{disc} gives
+\[
+ \ll D_K^{(A+1/2)(q-1)/2-A}
+           (T_1T_2)^{(A+1/2)/2}\left(\frac Y{T_1T_2}\right)^{1/c}.
+\]
+The exponent of $D_K$ is at most $A(q-1)$. As $1/c\le1/2$ and $(A+1/2)/2<1$, the bound is sufficient. The $O((1+\log Y)^2)$ pairs of dyadic ranges are absorbed into the suppressed loss.
+
+\subsection{A single nonzero dual orbit in odd characteristic}
+Here $H$ acts transitively on the projective lines of $V^*$. Let $B$ be the corresponding field of degree $h=(q-1)/(p-1)$ and take $T\le\delta(B/K)<2T$. The kernel of this action is the scalar subgroup of $H$, since a linear map preserving every line is a scalar. This also covers $h=1$. The projective permutation representation determines the projected homomorphism up to bounded choices.
+
+For an orbit of $j$ lines under an inertia generator, there are $(p-1)j$ vectors on these lines and at most $p-1$ cycles. Thus the index on vectors is at least $p-1$ times that on lines. At a tame prime where the projective action is unramified, a nonidentity affine inertia generator acts by a translation or by an affine map with nontrivial scalar linear part. The latter is conjugate to that scalar, which has index at least $(q-1)/2$. For the product $\A'$ of the additional ramified primes invisible to the projective action, excluding the fixed exceptional set, we obtain
+\[
+                         T^{p-1}(\Nm\A')^{(q-1)/2}\ll Y.
+\]
+For fixed projected action and $\A'$, any two lifts to $H$ differ by a character with values in the cyclic scalar kernel, by centrality. It is unramified off the known support. This costs at most $D_K^{1/2}$. For each lift the vector orbit field of degree $q-1$ has relative discriminant $\ll Y$, so the affine step costs at most $D_K^{(q-1)/2}Y^{1/2}$ by Lemma~\ref{orbit}. We complete this estimate on the next page.
+\newpage
+The projective field count, the two lifting costs and the count of $\A'$ give together
+\[
+  \ll D_K^{A(h-1)+q/2} T^A Y^{1/2}
+                 \left(\frac Y{T^{p-1}}\right)^{2/(q-1)} .
+\]
+The exponent of $D_K$ is at most $A(q-1)$ since $h\le(q-1)/2$. As $1\le T\ll Y^{1/(p-1)}$, the exponent of $Y$ is at most
+$1/2+\max(A/(p-1),2/(q-1))\le5/4$.
+This finishes the odd-characteristic case.
+
+\section{A single nonzero dual orbit in characteristic two}
+
+Now $q=2^a\ge8$. Burnside's orbit formula and equality of fixed-space dimensions on the dual show that $H$ is also transitive on nonzero vectors of $V$. Thus $V\rtimes H$ is doubly transitive. By the solvable doubly transitive classification [P, Theorem I], the affine action is semilinear over $\F_q$, since all the exceptional degrees are odd. Equivalently $H$ acts by $x\mapsto u\sigma(x)$, where $u\in\F_q^\times$ and $\sigma\in\Gal(\F_q/\F_2)$. The image of $V$ must meet the ambient translation group nontrivially, since the two-part of $|\Gamma L_1(q)|=(q-1)a$ is at most $a<q$. This intersection is normal, hence equals $V$ by minimality. Thus the two translation groups coincide.
+
+Let $B/K$ correspond to the field-automorphism projection of $H$, a cyclic extension of degree $m\mid a$. Use the same dyadic notation $T$ as before. For an inertia generator with projection of order $j$, each power with nontrivial projection fixes at most $\sqrt q$ vectors. Indeed the nonzero fixed vectors, if present, form a coset of the multiplicative group of the fixed field of a nonidentity automorphism. The affine index is at least $(q-\sqrt q)(1-1/j)$ by the fixed-point average, whereas the cyclic quotient contributes $m(1-1/j)$. With trivial projection, any nonidentity affine inertia has index at least $q/2$, since a nontrivial scalar has odd order at least three. Hence, as before,
+\[
+                        T^{(q-\sqrt q)/m}(\Nm\A')^{q/2}\ll Y.
+\]
+
+For a fixed projection and fixed additional support $\A'$, choose one allowable lift to $H$ if any. All other lifts differ from this one by cocycles with values in the cyclic scalar subgroup, acted on through the projection. Restricting to $\mathcal G_B$ gives ordinary characters. Each restriction has boundedly many preimages, since two cocycles agreeing there differ by a cocycle on the cyclic quotient of order $m$. The character estimate over $B$ thus costs $\ll D_K^{m/2}T^{1/2}$. The vector orbit field again costs $\ll D_K^{(q-1)/2}Y^{1/2}$. Count $B$ using \eqref{cyc}, or just $B=K$ for $m=1$. The resulting bound, allowing the same overestimate when $m=1$, is
+\[
+    \ll D_K^{(q+m)/2} T^{2/m+1/2}Y^{1/2}
+                \left(\frac Y{T^{(q-\sqrt q)/m}}\right)^{2/q}.
+\]
+
+\newpage
+Here $(q+m)/2\le A(q-1)$, and the exponent of $Y$ is at most
+\[
+                 \frac12+\max\left(\frac{2+m/2}{q-\sqrt q},\frac2q\right)
+                      <\frac54 .
+\]
+Indeed $m\le\log_2 q$ and the first ratio with $m=\log_2 q$ decreases for $q\ge8$, starting below $0.68$. Dyadic losses are absorbed into $\eps$. This finishes the induction, proving Theorem~\ref{main}. \hfill$\square$
+
+\section{Counting the final fields}
+
+\begin{proof}[Proof of Theorem \ref{app}]
+Write $\mathcal K$ for the degree-$d$ fields $K/k$ with solvable normal closure. By Theorem~\ref{main}, for $\lambda=3/2-1/(24d[k:\Q])$ we have
+\[
+                    \#\{K\in\mathcal K:D_K\le Z\}\ll Z^\lambda .
+\]
+For fixed $K$ the cutoff upstairs is $\delta(F/K)\le X/D_K^e$. Sum the degree-two and degree-three estimates of Section 3 over $K$. For sufficiently small $\eta>0$ the respective upper bounds are
+\[
+                   \ll X\sum_K D_K^{-3/2+\eta},\qquad
+                   \ll X\sum_K D_K^{-5/3+\eta}.
+\]
+Both converge since $\lambda<3/2$. Repeated fields can only increase these upper counts.
+
+The set $\mathcal K$ is nonempty. For instance, take a cyclic degree-$d$ subfield of a prime cyclotomic extension of $\Q$ with conductor prime congruent to one modulo $d$ and unramified in $k$, and compose with $k$. Total ramification at the conductor gives disjointness. For $d=1$ take $k$ itself. One fixed $K$ supplies $\gg X$ extensions by [BSW, Theorem 1]. The quadratic automorphism weight is constant and the noncyclic cubic count suffices. Each $F$ has at most $[F:k]$ embeddings of $K$ over $k$, so forgetting the embeddings preserves the linear lower bound.
+
+Finally the normal closure of such $F/k$ has solvable group since it embeds into the wreath product of $S_e$ by a solvable group acting on the embeddings of $K$. Conversely the normal closure group of the intermediate field is a quotient of that of $F$. This proves the asserted family description.
+\end{proof}
+
+At this stage the linear upper bound applies only to the indicated families. A primitive solvable field of degree greater than three does not enter Theorem~\ref{app}. Theorem~\ref{main} does cover such fields with a weaker exponent.
+\newpage
+\section{Consequences for elliptic curves}
+
+The counting results above stand independently. The following consequences use the indicated arguments of the accompanying research drafts.
+
+\paragraph{Bounded moments.}
+Take $e=3$ in Theorem~\ref{app}. Let $E/k$ admit a degree-two isogeny over $k$ and put $s(F)=\corank_{\Z_2}\Sel_{2^\infty}(E/F)$. Estimate (2) of \emph{Uniform Moments} gives, for some fixed $C$,
+\[
+                 \sum_{\delta(F/K)\le Y,\ [F:K]=3} 2^{s(F)/2}
+                     \ll D_K^C Y .
+\]
+Using H\"older and the cubic count, the sum of $2^{u s(F)}$ for all fields in Theorem~\ref{app} is bounded above by
+\[
+       \ll X \sum_{K\in\mathcal K}
+           D_K^{-3+(4/3+\eta)(1-2u)+2Cu}.
+\]
+Since $\lambda<3/2<5/3$, the series converges for sufficiently small $\eta,u>0$. Thus an exponential moment of the full rank and corank is bounded, allowing every solvable intermediate field of the fixed degree. The denominator is the count of unmarked final fields.
+
+\paragraph{Actual points and the meaning of the lower count.}
+For every fixed $K\in\mathcal K$, a positive lower share of the final fields contain a copy of $K$, by the lower bound argument. Consequently any independent points already present over this $K$ occur on a positive lower share. For example write $d=2^a3^b m$ with $(m,6)=1$. The point constructions of \emph{Tower Fields}, Section 7, produce $a+b$ independent new points by successive quadratic and cubic steps. Composing with a cyclic degree-$m$ field gives a solvable degree-$d$ intermediate field since the degrees are coprime. Thus for every $E/k$ a positive lower share of the final fields have rank gain at least $a+b$.
+
+If there is one such $K$ over which a given degree-three isogeny $E\to E'$ has both full three-Selmer groups zero, \emph{Tower Fields}, Sections 3--5, gives a positive lower share with no new points on either curve \emph{above that $K$}. To conclude equality with the original groups over $k$ this argument needs $K$ itself to preserve both groups of points. When $m=1$ and (H) of that manuscript holds over $k$, its iteration produces just such a $K$. For general $m$ the counting theorem alone does not supply one.
+
+\paragraph{Limitations.}
+All proportions concern the discriminant of the final field. A single fixed intermediate field can carry positive mass. Neither a typical intermediate field of growing discriminant nor the proportion of points appearing for the first time in the final step is determined.
+\newpage
+\section{A linear bound for unrestricted solvable families}
+
+\begin{corollary}\label{linear}
+If $4\nmid n$, $5\nmid n$ and $9\nmid n$, then
+\[
+             N_K(n,Y)\ll_{M,\eps}D_K^{A(n-1)+\eps}\,Y .
+\]
+In particular, for any fixed $k$ and such $n$ divisible by two or three, the number of \emph{all} degree-$n$ fields over $k$ with solvable normal closure and $D_F\le X$ is $\asymp_{k,n}X$. A lower count of order $X$ in either family of Theorem~\ref{app} therefore gives a positive lower share among all the solvable fields of that degree.
+\end{corollary}
+
+\begin{proof}
+Choose a maximal proper intermediate field $B$ of $L/K$, allowing $B=K$. Set $a=[B:K]$, $q=[L:B]$, $T=\delta(B/K)$. The top extension is primitive, so $q$ is a prime power. For $q=2,3$, Section 3 gives a count of the form
+\[
+       \ll D_B^{C_q+\eta}Z,\qquad Z=Y/T^q,\quad
+       C_2=1/2,\quad C_3=4/3 .
+\]
+The other possible prime powers $q$ have underlying prime $p\ge7$. For these we can use Section 4 directly. In particular we use the unrestricted Theorem~\ref{main} on the smaller orbit fields, whose degrees need not divide $n$. Including an arbitrarily small loss in both exponents, the upper bound for the primitive top step is $D_B^{C_q+\eta}Z^{\theta_q+\eta}$ with
+\[
+\begin{split}
+ C_q&=\max\left(\frac{(A+1/2)(q-1)}2-A,\;
+                   A\left(\frac{q-1}6-1\right)+\frac q2\right),\\
+ \theta_q&=\max\left(\frac{A+1/2}2,\;\frac12+\frac13\right)<1 .
+\end{split}
+\]
+The second term in each maximum uses $p-1\ge6$ and $q-1\ge6$. Taking $\eta$ small we can bound the power of $Z$ by $Z$ itself. Both terms in $C_q$ are at most $q-1-A$, since $A<3/2$ and $q\ge7$.
+
+Thus in every case $q-C_q>A$ and $C_q\le A(q-1)$. Substituting $D_B=D_K^aT$, we sum $T^{-q+C_q+\eta}$ against the bound $\ll D_K^{A(a-1)+\eta}Z_0^{A+\eta}$ for fields $B$ with $T\le Z_0$. This converges dyadically for sufficiently small $\eta$. The resulting exponent of $D_K$ is at most $A(a-1)+aA(q-1)+\eps=A(n-1)+\eps$. For the lower bound use Theorem~\ref{app} with $e=2$ or $3$ dividing $n$ and $d=n/e$.
+\end{proof}
+\newpage
+\section{A conditional extension without solvability}
+
+For clarity we isolate two hypotheses on field counts. They correspond to [AAC, \S34(c),(d)]. We do not certify the announced results here. Neither hypothesis was used above.
+
+\begin{enumerate}[label={\bfseries C\arabic*.},leftmargin=2.8em]
+\item For each fixed absolute degree $m$, the number of fields $J$ with $D_J\le X$ is $O_{m,\eps}(X^{1+\eps})$.
+\item For each fixed absolute degree $m$, the number of such fields whose normal closure group, acting on the embeddings of $J$, has no transposition is $O_{m,\eps}(X^{1/2+\eps})$.
+\end{enumerate}
+
+\begin{corollary}[Conditional]\label{all}
+Under C1, Theorem~\ref{app} holds for arbitrary degree-$d$ intermediate fields $K/k$ with no condition on the group. Under C1 and C2, Corollary~\ref{linear}'s fixed-base conclusion for all solvable fields of degree divisible by two or three holds whenever $4\nmid n$, allowing factors of five and nine.
+\end{corollary}
+\begin{proof}
+A fixed absolute field $K$ of degree $d[k:\Q]$ has at most $[k:\Q]$ embeddings of $k$ into $K$. Hence C1 gives a count $\ll Z^{1+\eps}$ for intermediate $k$-fields with $D_K\le Z$. The same two convergent series as in Section 6 prove the first assertion, with the lower bound unchanged. The moment argument in Section 7 also applies with the new denominator and $\lambda=1+\eps$.
+
+For the second assertion remove all solvable fields admitting an intermediate field of index two or three. Their total is $O(X)$ by Theorem~\ref{app}. For each remaining field $F/k$, choose a maximal proper intermediate field $B$, allowing $B=k$. The degree $q$ of $F/B$ is a prime power distinct from two, three and four, so $q\ge5$. Its primitive solvable group has no transposition. Indeed the conjugates of a transposition would give the edges of a graph whose connected components form blocks. Primitivity forces connectivity and the edge transpositions would generate the full nonsolvable $S_q$.
+
+A transposition on the absolute embeddings of $F$ would fix each block of embeddings over $B$ setwise, as the blocks have size $q>1$. It would therefore induce a transposition within one such block. But the stabilizer of this block acts through the normal closure group of $F/B$, up to conjugacy. This is impossible. Hence C2 bounds the remaining contribution by $O(X^{1/2+\eps})$. The lower bound follows again from Theorem~\ref{app}.
+\end{proof}
+
+Direct division by the upper bound in C1 alone gives no positive lower proportion among all fields of a fixed degree.
+
+\newpage
+\section*{Sources and checks}
+
+\begin{itemize}[leftmargin=5.6em,itemsep=8pt]
+\item[{\bfseries LOW}] R. J. Lemke Oliver, J. Wang and M. M. Wood, \link{https://doi.org/10.1017/S2050508625000009}{The average size of $3$-torsion in class groups of $2$-extensions}, Forum of Mathematics, Pi (2025), Corollary 3.2 and Lemma 5.8. We use the estimates uniform in the varying base field.
+\item[{\bfseries BSTTTZ}] M. Bhargava, A. Shankar, T. Taniguchi, F. Thorne, J. Tsimerman and Y. Zhao, \link{https://arxiv.org/abs/1701.02458}{Bounds on $2$-torsion in class groups of number fields and integral points on elliptic curves}, Theorem 1.1. We use the saving $1/(2m)$ for absolute degrees $m>4$ and the stated stronger estimates for degrees three and four.
+\item[{\bfseries P}] D. S. Passman, \link{https://doi.org/10.2140/pjm.1968.26.555}{$p$-solvable doubly transitive permutation groups}, Pacific Journal of Mathematics 26 (1968), Theorem I. The solvable case goes back to Huppert. All exceptional degrees in the classification used here are odd.
+\item[{\bfseries BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I: Prehomogeneous vector spaces}, Theorem 1.
+\item[{\bfseries LO}] R. J. Lemke Oliver, \link{https://arxiv.org/abs/2311.06947}{Uniform exponent bounds on the number of primitive extensions of number fields}, Theorem 1.4 and Section 7.4.
+\item[{\bfseries A}] B. Alberts, \link{https://arxiv.org/abs/1804.11318}{The weak form of Malle's conjecture and solvable groups}, Research in Number Theory 6 (2020). See the approach via abelian normal subgroups and class groups.
+\item[{\bfseries AAC}] \link{https://math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{Description of the Alp\"oge--Anonymous--Claude Lean statements}, \S34, December 2026. We refer to the statements for the conditional section only.
+\end{itemize}
+
+\paragraph{Comparison.}
+The exponent $14$ in [LO, Theorem 1.4] is for absolute discriminant and has different dependence on the base. Theorem~\ref{main} proposes a smaller exponent sufficient for the present application. Theorems A and B use no announced general field-counting bounds. The conditional section explains how stronger general bounds would change the range of applications. We make no priority claim.
+
+\paragraph{Checks for a referee.}
+The sensitive points are the support of characters after Shapiro, scalar ramification in the projective case, the semilinear classification, and the dependence on $D_K$ at each induction step. Constants depend on the bound on absolute degree. There is no useful uniformity asserted in $M$.
+\end{document}

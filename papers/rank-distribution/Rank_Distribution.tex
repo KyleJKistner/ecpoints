@@ -1,0 +1,262 @@
+\input{style}
+\hypersetup{pdftitle={Rank growth over all fields of one degree}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Av}{\operatorname{Avg}}
+\newcommand{\ProbX}{\Prob_X}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\FF}{\mathcal F}
+\newtheorem*{main}{Theorem A}
+\newtheorem*{strong}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad ELLIPTIC CURVES\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Rank growth over all fields of one degree\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Inherited rank, a predicted distribution and a counting problem\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix an arbitrary elliptic curve $E/\Q$ and $n\ge2$. Choose $F$ uniformly among \emph{all} degree-$n$ fields up to isomorphism with $D_F=|\Disc F|\le X$. We study
+\[
+              g(F)=\rk E(F)-\rk E(\Q).
+\]
+Ordering by discriminant gives substantial weight to fields containing a specific smaller field. A model allowing only gains zero and one fails in degree four for every $E$.
+
+\paragraph{A result without conjectures.}
+For $n=2d\ge4$, at least $c(E,n)X$ fields as above have $g(F)\ge 2\Omega(d)$, where $\Omega$ counts prime factors with multiplicity. In degree four this is a positive lower proportion of all fields. See the companion \texttt{Forced\_Tail.pdf}. In degree two, Smith gives zero density of gains above one for every $E$ [S].
+
+\paragraph{A candidate for the full law.}
+Pick an intermediate field $K$ according to explicit field-counting weights. Keep its \emph{actual} gain $g(K)$. Add one Bernoulli variable whose probability is determined by the local root numbers of $E/K$. This gives a distribution on all nonnegative integers. In the primitive case $K=\Q$. The formula involves no average over curves or twists.
+
+\begin{main}[Conditional, precise form in Sections 1--4]
+Under the field-counting inputs of Section 2 and rank parity, this candidate is a lower bound in stochastic order. It is the limiting law in total variation if and only if the last step adds at least two independent points with probability tending to zero. A one-sided count of finite Galois lifts suffices for this last conclusion. It need only hold separately for each fixed intermediate field.
+\end{main}
+
+The field-counting inputs are available through degree five. We treat the new sextic count separately. The main unsolved arithmetic estimate already arises over the rationals in degree three. Section 6 gives a numerical prediction and a rigorous bound under parity for a fixed curve.
+
+\vfill
+\noindent{\footnotesize\color{muted}Proposed deductions for specialist review. The full law is conjectural. Sections 3--5 separate the field count, the parity input and the missing estimate. No formal certification or claim of priority.}
+\newpage
+\section{The subfield selected by transpositions}
+
+For $F$ let $G$ be its normal closure group acting on the $n$ embeddings. Put an edge between two embeddings if their transposition belongs to $G$.
+
+\begin{lemma}\label{structure}
+If there is an edge, the connected components have a common size $m>1$ and determine a unique largest proper subfield $K$ of $F$, possibly $\Q$. Put $d=n/m$. The group is
+\[
+                     S_m^d\rtimes H
+\]
+where $H$ is the group on the $d$ embeddings of $K$. The extension $F/K$ is primitive of group $S_m$ in its degree-$m$ action. Every $\Q$-automorphism of $F$ fixes $K$ pointwise. Its automorphism group has size $a_m=2$ if $m=2$ and $a_m=1$ otherwise.
+\end{lemma}
+\begin{proof}
+Conjugating edges preserves the graph, so transitivity makes the components equisized. The edges in a connected graph generate its full symmetric group. These groups act independently on the components. Projection to the permutation group on components therefore has the entire $S_m^d$ as kernel, proving the group formula and identifying the block field $K$.
+
+Any block system with blocks of size greater than one must put both endpoints of an edge in the same block. Otherwise their transposition moves one element of a block while fixing another, contradicting the definition of a block. Thus every such system coarsens the component system. By the block--subfield correspondence every proper subfield lies in $K$. The action of the component stabilizer on its component is $S_m$.
+
+Automorphisms correspond to the centralizer of $G$ on the embeddings. Commuting with each transposition preserves its support, hence each component separately. This fixes $K$ pointwise. The centralizer for the relative extension is the center of $S_m$, giving the stated size.
+\end{proof}
+
+\paragraph{Counting without marking a subfield.}
+For a fixed representative $K$, the distinct $K$-isomorphism classes sitting over a given absolute field of the lemma correspond to embeddings $K\hookrightarrow F$ up to $\Aut_\Q F$. All such embeddings have the same image by uniqueness, and all automorphisms fix it pointwise. Thus their number is exactly $|\Aut_\Q K|$. This division is essential already for quartic fields with a quadratic subfield.
+
+\paragraph{The new part of the rank.}
+Over $\Q$ the permutation representation on the embeddings splits into the block-constant part and the direct sum of the standard representations within the blocks. The latter is irreducible: the separate symmetric factors have pairwise distinct irreducibles there and $H$ acts transitively. By Frobenius reciprocity its multiplicity in the rationalized points over the normal closure is precisely $\rk E(F)-\rk E(K)$. This describes the particular multiplicity that must be controlled.
+\newpage
+\section{Field-counting inputs}
+
+Use all pairs $(K,m)$ with $m\mid n$, $m\ge2$ and $[K:\Q]=n/m$, one representative per isomorphism class. At each place $v$ of $K$ give a degree-$m$ \'{e}tale algebra $A$ over $K_v$ weight
+\[
+    u_v(A)=\frac{|\Disc A|_v}{|\Aut_{K_v} A|},\qquad
+    T_v=\sum_A u_v(A),\qquad \nu_v(A)=u_v(A)/T_v .
+\]
+Use discriminant weight one at infinity. Set
+\begin{align*}
+ c_m(K)&=\frac{a_m}2\operatorname*{Res}_{s=1}\zeta_K(s)
+    \prod_{v\mid\infty}T_v\prod_{v\nmid\infty}(1-(\Nm v)^{-1})T_v,\\
+ b_{K,m}&=\frac{c_m(K)}{D_K^m|\Aut_\Q K|},\qquad
+ C_n=\sum_{K,m}b_{K,m}.
+\end{align*}
+Here $c_m(K)$ is for ordinary unweighted relative fields. The factor $a_m$ removes the automorphism weighting in [BSW]. The local mass formula gives $(1-(\Nm v)^{-1})T_v=1+O_m((\Nm v)^{-2})$.
+
+\paragraph{Field hypotheses.}
+The following two assertions suffice. Neither mentions the elliptic curve.
+\begin{enumerate}[label={\bfseries F\arabic*.},leftmargin=2.6em]
+\item For each fixed pair, the number of relative $S_m$ fields with $\Nm\mathfrak d_{F/K}\le Y$ is asymptotic to $c_m(K)Y$. The limiting law of any finite list of local algebras is the product of $\nu_v$.
+\item $C_n<\infty$ and the number of all degree-$n$ fields of absolute discriminant at most $X$ is asymptotic to $C_n X$.
+\end{enumerate}
+
+\paragraph{Why F1 supplies the correct absolute groups.}
+For fixed $K$ take large rational primes $s$ splitting completely in its normal closure. At one designated place over $s$ prescribe a product of a ramified quadratic field and $m-2$ copies of the ground field. Require the remaining places over $s$ unramified. This has limiting probability $\gg_{K,m}1/s$ by F1. The finite-list law and divergence of the reciprocal prime sum on this Chebotarev set show that almost every relative field meets at least one such condition. Its absolute inertia contains a single transposition, since it acts in just one block. The maximality of $S_{m-1}$ in $S_m$ ensures $K$ is the largest proper subfield by Lemma~\ref{structure}. This argument also works for $m=2$. Conversely the lemma includes every field containing a transposition in exactly one pair.
+\newpage
+\section{An explicit distribution and a test for equality}
+
+Write $w(E/J)$ for the global root number. For $A=\prod_j A_j$ at $v$ set
+\[
+ \epsilon_v(A)=\frac{\prod_j w(E/A_j)}{w(E/K_v)},\qquad
+ h_{K,m}=\frac{1-\prod_{v}\sum_A \nu_v(A)\epsilon_v(A)}2 .
+\]
+Only infinity and the bad primes of $E/K$ matter. Other places remain good after extension. Let $Y$ be the integer-valued random variable whose probability generating function is
+\begin{equation}
+ \boxed{\quad\Phi_{E,n}(z)=
+   \frac1{C_n}\sum_{K,m} b_{K,m}\,z^{g(K)}
+                 \big(1-h_{K,m}+h_{K,m}z\big).\quad}
+ \label{formula}
+\end{equation}
+Thus computing the weights involves the ranks in lower degrees, including exceptional fields. Even their density-zero subsets in those degrees can matter here.
+
+\paragraph{Approximation for a given field.}
+For fields of Lemma~\ref{structure} put
+\[
+       B(F)=g(K)+\frac{1-w(E/F)/w(E/K)}2 .
+\]
+Set $B(F)=0$ otherwise. Under F1--F2, $B(F)$ tends in law to $Y$ in total variation. Indeed $D_F=D_K^m\Nm\mathfrak d_{F/K}$, so by Section 2 and the automorphism calculation the limiting probability of each fixed pair equals $b_{K,m}/C_n$. The global root quotient is invariant under changing the marking of $K$, since $E$ descends to $\Q$. Therefore within that pair the second summand has limiting probability $h_{K,m}$ of being one. Restrict first to a finite list of pairs of total probability above $1-\delta$. Their probabilities converge, leaving upper limiting mass at most $\delta$ for everything else. This proves total variation convergence by taking $\delta$ to zero. In particular the fields without a transposition have density zero.
+
+\paragraph{The parity input P.}
+Assume $(-1)^{\rk E(J)}=w(E/J)$ for the fields used here. It suffices to assume just the corresponding relative identities. One route is [DD, Theorem 1.2] with finiteness of the two- and three-primary parts of $\Sha(E/J(E[2]))$. The recent preprint [O] claims sufficient finiteness. We have not certified it. Under P, if $K$ is selected by the lemma then
+\[
+      g(F)=B(F)+2\,\left\lfloor
+                   (\rk E(F)-\rk E(K))/2\right\rfloor .
+\]
+Thus $\liminf_X\ProbX(g(F)\ge t)\ge\Prob(Y\ge t)$ for every $t$, and the gain parity has exactly the predicted limiting law.
+\newpage
+\section{The exact obstruction}
+
+Let $\mathcal A$ be the event of a transposition and let $R(F)=\rk E(F)-\rk E(K)$ there. Denote the empirical law with discriminant cutoff $X$ by $\mathcal L_X$. Under P the coupling in Section 3 gives
+\begin{align*}
+ d_{\rm TV}(\mathcal L_X(g),\mathcal L_X(B))
+      &\le \ProbX(\mathcal A^c)+\ProbX(\mathcal A,\ R\ge2),\\
+ (1-z^2)z^T\ProbX(\mathcal A,\ R\ge2,\ B\le T)
+      &\le \mathbf E_X z^B-\mathbf E_X z^g
+                 \qquad(0<z<1,\ T\ge0).
+\end{align*}
+On the indicated event the two exponents differ by at least two, and the difference of the powers is nonnegative everywhere. Under F1--F2, $B$ is tight. Consequently all four assertions below are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal L_X(g)$ converges in total variation to the law in \eqref{formula}.
+\item For one fixed $z\in(0,1)$, for instance $z=1/2$, the mean of $z^{g(F)}$ tends to $\Phi_{E,n}(z)$.
+\item $\ProbX(\mathcal A,\ R\ge2)\to0$.
+\item For every fixed pair $(K,m)$, the share of relative $S_m$ fields $F/K$ with $R\ge2$ tends to zero, ordered by relative discriminant norm.
+\end{enumerate}
+The inequalities prove the equivalence of the first three by taking $X\to\infty$ before $T\to\infty$. For the last one, each fixed pair has a strictly positive limiting weight. The contribution from the absolute groups excluded in Section 2 is negligible within each fixed pair. Conversely, a finite list captures arbitrarily close to the full mass. No uniformity in $K$ is required.
+
+\paragraph{A test with no rank in the quantity to estimate.}
+Fix a pair. For primes $p>n$ let
+\[
+ U_p(F/K)=\ker\big(\Sel_p(E/F)\xrightarrow{\rm cor}\Sel_p(E/K)\big),
+ \qquad Z_p(F/K)=\frac{\#U_p(F/K)-1}{p-1}.
+\]
+Kummer theory injects the kernel of the trace on point groups modulo $p$ into $U_p$. This kernel has dimension at least $R$. Indeed the trace on the free parts modulo $p$ has kernel of that dimension since the diagonal followed by trace is $m$. Any torsion discrepancy in the image can be removed by diagonal torsion using $m^{-1}$ modulo $p$. Hence $R\ge2$ forces $Z_p\ge p+1$.
+\newpage
+\section{Counting finite lifts}
+
+\begin{strong}
+For a fixed pair let $\Av_Y$ be the uniform average over relative $S_m$ fields of relative discriminant norm at most $Y$. A sufficient condition for (iv), independent of P and the field-counting conjectures, is
+\begin{equation}
+ \liminf_{p\to\infty}\ \limsup_{Y\to\infty}
+       \Av_Y \frac{\min(Z_p,p+1)}{p+1}=0. \label{lift}
+\end{equation}
+In particular it suffices to bound $\limsup_Y\Av_Y Z_p=o(p)$ along any unbounded sequence of primes. Under F1, F2 and P, these tests for each pair imply the full law \eqref{formula}.
+\end{strong}
+\begin{proof}
+The displayed integrand majorizes the indicator of $R\ge2$ for every eligible prime. It is bounded by one, so arbitrarily large finite Selmer groups on a density-zero subset cause no issue. When P holds we can use threshold $p^2+p+1$ on the odd relative sign, since failure there requires $R\ge3$.
+\end{proof}
+
+\paragraph{Finite Galois interpretation.}
+Let $V=E[p]$, $U=\ker(\F_p^{m}\xrightarrow{\sum}\F_p)$ and $W=V\otimes U$. The group $G_K$ acts on the factors by the torsion and embedding actions. Since $p\nmid m$, the permutation module splits as the constants plus $U$. Shapiro identifies $U_p(F/K)$ with classes in $H^1(K,W)$ satisfying the projected local Kummer conditions. Indeed diagonal and summation correspond to restriction and corestriction globally and locally, and the local Kummer maps commute with both. A cocycle is exactly a lift of the joint representation $\rho$ to $W\rtimes\im\rho$. Quotienting by conjugation by $W$ gives cohomology. Discard the zero class and identify scalar multiples to get $Z_p$.
+
+At sufficiently large $p$ the local conditions away from $p$ are unramifiedness of the class. At $p$ one imposes the finite-flat conditions after local Shapiro over the factors of $F$, including ramified ones. The appendix \texttt{Affine\_Lifts.pdf} explains the local count, the field interpretation and a fixed-prime alternative. The normalized local factors multiply to one. This local identity does not determine the global average. For instance a positive density of odd relative gains already forces the mean of $\#U_p$ to grow at least linearly in $p$.
+
+\paragraph{Gap.}
+We do not know \eqref{lift} for general cubic fields. Nor does finiteness of each individual Tate--Shafarevich group allow one to exchange these limits. This is a sufficient estimate for the conjecture and may be stronger than necessary.
+\newpage
+\section{Computing the law for a fixed curve}
+
+For a real place the mean relative sign is
+\[
+    A_m=
+   \frac{\sum_{i=0}^{\lfloor m/2\rfloor}
+       (-1)^{m-i-1}/((m-2i)!2^i i!)}
+        {\sum_{i=0}^{\lfloor m/2\rfloor}
+                  1/((m-2i)!2^i i!)}.
+\]
+Indeed every archimedean factor has root number $-1$, and $i$ counts complex pairs. For $m=2,3,4,5$ the values are $0,-1/2,1/5,3/13$, respectively. At a complex place use $(-1)^{m-1}$.
+
+At a multiplicative place write $t=1/\Nm v$ and $\eta=1$ for split reduction, $-1$ for nonsplit. Then the local mean relative sign is
+\begin{equation}
+ L_m(t,\eta)=
+ -\eta\,\frac{[x^m]\prod_{e=1}^m(1-\eta\,t^{e-1}x^e)}
+ {[x^m]\prod_{e=1}^m(1-t^{e-1}x^e)^{-1}} .
+\end{equation}
+To see this, group local fields by ramification index $e$ and residue degree $f$. Their mass is $t^{(e-1)f}/f$ by the totally ramified mass formula over the unramified subfield and division by its $f$ automorphisms [M]. The sign of such a field is $-\eta^f$. Repeated factors have the factorial denominator, so the signed generating series is the exponential of the sum of $-\eta^f t^{(e-1)f}x^{ef}/f$. This gives the numerator before division by the base sign. The same argument without signs gives the denominator.
+
+\paragraph{Example.}
+For $y^2-y=x^3-x^2$ the discriminant is $-11$, $c_4=16$, $c_6=-152$. The only bad place $11$ is split multiplicative since $-c_6$ is a square unit there. For $m=3,5$, the respective finite factors are $-10/133$ and $-21/16237$. Thus
+\[
+ \boxed{\quad h_{\Q,3}=\frac{64}{133},\qquad
+              h_{\Q,5}=\frac{105572}{211081}.\quad}
+\]
+Under P these are the exact limiting probabilities of \emph{odd} gain among all cubic and quintic fields, hence lower bounds for positive gain. They would be the probabilities of gain exactly one if the higher-gain estimate held. The curve is held fixed throughout. For an arbitrary curve, without computing any finite factors, $|A_m|$ alone shows these lower bounds are at least $1/4$ and $5/13$, respectively.
+\newpage
+\section{How the distribution changes in composite degree}
+
+For quartics the formula becomes
+\[
+ \Phi_{E,4}(z)=
+ \frac{b_{\Q,4}(1-h_{\Q,4}+h_{\Q,4}z)
+      +\displaystyle\sum_{[K:\Q]=2} b_{K,2} z^{a_K}(1-h_{K,2}+h_{K,2}z)}
+      {C_4},\qquad a_K=\rk E^{\chi_K}(\Q).
+\]
+Here $\chi_K$ cuts out $K$ and $a_K=g(K)$ by the rational eigenspaces. The field weights in this identity are theorems, as is the distribution of the root sign. Only the promotion to the full rank law uses the additional hypotheses. In particular
+\[
+ \liminf_X\ProbX(g(F)\ge r)\ \ge\
+ \frac{1}{C_4}\sum_{[K:\Q]=2,\ a_K\ge r}b_{K,2}
+\]
+without any arithmetic assumption. Apply this first to a finite set of quadratic fields and then take the supremum. Every individual weight is positive.
+
+\paragraph{One explicit curve.}
+Take $A$ to be entry 4239 in the ICARM database [EKL] and $E$ its $-3$ twist. Over $K=\Q(\sqrt{-3})$ we gain at least $32$ ranks, because the additional summand is $A(\Q)\otimes\Q$. Section 7 of \texttt{Quartic\_Mixture.pdf} and the attached integer certificate give
+\[
+          b_{K,2}/C_4>0.042,\qquad
+          \liminf_X\mathbf E_X g(F)>1.344 .
+\]
+The second inequality follows by multiplying the first by 32. Neither depends on P, the lifting estimate, or an exact rank for $A$.
+
+\paragraph{A link to high ranks of twists.}
+If an upper cutoff $R$ exists above which the fraction of quartics tends to zero, every quadratic twist by a nontrivial character has rank at most $R$. Conversely, under the proposed full law, a bound $R$ on these twists puts the limiting support inside $[0,R+1]$. Thus even the question whether the predicted quartic distribution has bounded support encodes a separate rank problem. The quadratic density theorem alone does not discard a single high-rank twist from this sum.
+
+For sextics there are three terms by top degree. A relative quadratic over a cubic carries the actual cubic gain. A relative cubic over a quadratic carries the actual quadratic gain. The remaining leading term comes from $S_6$ fields. In particular no independence assumption on the earlier steps is justified by ordering the final field.
+\newpage
+\section{Which inputs are available?}
+
+\paragraph{Field counts.}
+For $2\le n\le5$, F1 follows from [BSW, Theorems 1 and 2]. In degrees three and five, F2 follows by negligibility of non-symmetric groups [DH, B5]. In degree four combine [B4] with Section 1 of \texttt{Quartic\_Mixture.pdf}, where the uniform quadratic count justifying summation over the quadratic fields is proved. In degree six F1 and F2 follow from the recent preprint [BL, Proposition 50 and Corollary 51] and [BSW] for the smaller relative degrees. The normalization for the imprimitive terms can also be derived directly as follows.
+
+For cubic extensions over quadratic fields use the uniform bound $\ll_\eps D_K^{4/3+\eps}Y$ for noncyclic cubic extensions [LOW, Corollary 3.2], and for quadratic extensions over cubic fields the bound $\ll_\eps D_K^{1/2+\eps}Y$ by the same class field argument as for quartics. In the latter estimate use the bound $\ll_\eps D_K^\eps Y$ for ideals of norm at most $Y$ in bounded degree. For $Y\le D_K^2$ use the elementary divisor estimate. For larger $Y$, majorize the sharp cutoff by $e\exp(-\Nm\mathfrak a/Y)$ and shift the Mellin integral of $\Gamma(s)\zeta_K(s)Y^s$ to $\Re s=1/2$. The residue is $O_\eps(D_K^\eps Y)$, and the line is $O_\eps(D_K^{1/4+\eps}Y^{1/2})$ by convexity. Thus at the absolute cutoff $Y=X/D_K^m$ both sums over bases converge after division by $X$, since the base counts are $O(Z)$ up to discriminant $Z$. Cyclic cubic steps satisfy the same needed summability by bounding characters of conductor norm $\le Y^{1/2}$ by $O_\eps(D_K^{1/2+\eps}Y^{1/2+\eps})$ from the class group and local units. They contribute $o(X)$ for each fixed base. These estimates also explain why one can first let $X$ grow for a fixed $K$ and only then vary the bound for $D_K$. We make no claim that F1--F2 hold unconditionally in all higher degrees.
+
+\paragraph{Arithmetic.}
+For $n=2$ the upper-tail problem is solved by [S]. See \texttt{Quadratic\_Law.pdf} for the separate low-corank input needed for rank one. For every fixed $E$ we obtain a comparison for the full cubic family in \texttt{Cubic\_Bounds.pdf}. For particular rank-one curves, including $2z^2=4x^3+4x^2+4x+1$, \texttt{Cubic\_Stability.pdf} gives positive lower proportions of all cubic fields with ranks exactly one and exactly two, without P.
+
+For every $E$ and every $n\ge3$, \texttt{Primitive\_Growth.pdf} gives
+\[
+              \gg_{E,n}X^{1/(n+3)}/(\log X)^2
+\]
+$S_n$ fields with gain at least two. Theorem C there improves the unconditional exponent to $\lfloor(n-3)/2\rfloor/(2n+6)$ for $n\ge10$, which tends to $1/4$. These lower counts are compatible with zero limiting proportion.
+\newpage
+\section*{Sources and scope}
+\begin{itemize}[leftmargin=4em,itemsep=7pt]
+\item[\textbf{BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorems 1 and 2. Their automorphism weighting is removed in Section 2.
+\item[\textbf{M}] M. Bhargava, \link{https://doi.org/10.1093/imrn/rnm052}{Mass formulae for extensions of local fields, and conjectures on the density of number field discriminants}.
+\item[\textbf{DH}] H. Davenport and H. Heilbronn, On the density of discriminants of cubic fields II, Proc.\ Roy.\ Soc.\ London Ser.\ A 322 (1971), 405--420.
+\item[\textbf{B4}] M. Bhargava, \link{https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p10.pdf}{The density of discriminants of quartic rings and fields}, Theorems 1 and 4.
+\item[\textbf{B5}] M. Bhargava, \link{https://arxiv.org/abs/1005.5578}{The density of discriminants of quintic rings and fields}.
+\item[\textbf{BL}] M. Bhargava and R. J. Lemke Oliver, \link{https://hexagonmath.org/pdf/2612.02746}{The density of discriminants of sextic rings and fields}, Proposition 50 and Corollary 51. The degree-six assertion here takes the recent preprint as an additional input.
+\item[\textbf{LOW}] R. J. Lemke Oliver, J. Wang and M. M. Wood, \link{https://doi.org/10.1017/S2050508625000009}{The average size of $3$-torsion in class groups of $2$-extensions}, Corollary 3.2.
+\item[\textbf{DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}, Theorem 1.2.
+\item[\textbf{O}] OpenAI, \link{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, December 19, 2026. Only cited as a possible route to P.
+\item[\textbf{S}] A. Smith, \link{https://arxiv.org/abs/2503.17619}{The Birch and Swinnerton-Dyer conjecture implies Goldfeld's conjecture}, Theorem 1.1.
+\item[\textbf{EKL}] N. Elkies, Z. Klagsbrun and S. Li, \link{https://elliptic-rank.icarm.cloud/curve/4239}{ICARM Elliptic Curve Rank Leaderboard entry 4239}. The original high-rank curve and points are theirs.
+\end{itemize}
+
+\paragraph{Scope of the prediction.}
+The variable in \eqref{formula} counts rank gain. Add $\rk E(\Q)$ for the absolute rank. The use of a uniform distribution on isomorphism classes matters. Counting embedded subfields, marked towers, polynomials, or fields with a specified closure group changes the problem. Total variation convergence, even if proved, would not by itself establish convergence of unbounded moments.
+\end{document}

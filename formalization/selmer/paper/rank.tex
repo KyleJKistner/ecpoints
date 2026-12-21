@@ -1,0 +1,511 @@
+\section{The full cyclic family}\label{sec:rank-full}
+
+Assume (H1)--(H3) as on the opening page until
+Section~\ref{sec:general-full}, which drops (H2) and (H3) for this
+section's main theorem. The prime $p$ is odd. Throughout this section
+\[
+ K=\Q(\zeta_p),\qquad \OO=\Zp[\zeta_p],\qquad
+ L=\Qp(\zeta_p),\qquad \pi=\zeta_p-1,\qquad V=E[p].
+\]
+The involution on $\OO$ is complex conjugation.
+A character $\chi$ is written additively with values in $\Fp$.
+Its field is $F_\chi$ and its conductor is $f(\chi)$.
+Write
+\[
+ T_\chi=T_pE\otimes_{\Zp}\OO(\zeta_p^{-\chi}),\qquad
+ D_\chi=(T_\chi\otimes_{\OO}L)/T_\chi .
+\]
+Thus $T_\chi/\pi=V$, identified also with $D_\chi[\pi]$ via
+division by $\pi$. Denote the corresponding twist of
+$E\otimes_{\Z}\Z[\zeta_p]$ by $A_\chi$ and put
+$\X_\chi=\Sel_{p^\infty}(A_\chi/\Q)^\vee$, with contragredient
+action, and $d_\chi=\dim_{\Fp}\X_\chi/\pi\X_\chi$.
+For each $d\ge0$ put
+\[
+ \mathcal H_d=\{M\in\pi\Mat_d(\OO): M^\dagger=-M\}.
+\]
+Here $\dagger$ means conjugate transpose, and Haar measure is
+normalized to total mass one. Cokernels below are over $\OO$.
+
+\begin{theorem}\label{thm:allcyclic}
+Choose $\chi$ uniformly among nonzero characters with
+$f(\chi)\le X$. Independently of everything except $d_\chi$ draw
+$U$ from Haar measure on $\mathcal H_{d_\chi}$. Then
+\[
+ \big\|\operatorname{Law}(\X_\chi)-
+          \operatorname{Law}(\coker U)\big\|_{\rm TV}\longrightarrow0
+\]
+on isomorphism classes of finitely generated $\OO$-modules.
+This remains true jointly with the set of ramified primes
+$v\nmid pN$ having $V^{\mathrm{Fr}_v}\ne0$ and the restrictions of
+$\chi$ at these primes and at primes dividing $pN$. The joint
+assertion is averaged over those data.
+In particular for all cyclic degree-$p$ fields over $\Q$ of
+conductor at most $X$ with equal weight,
+\[
+ \Prob\big(\rk E(F)=\rk E(\Q),\quad
+            \rk_{\Zp}\X_F=\rk_{\Zp}\X_{\Q}\big)
+                 \longrightarrow 1.
+\]
+This includes fields ramified at $p$ or at primes of $N$. The same
+holds in discriminant order. If $\Sha(E/\Q)[p^\infty]$ is finite,
+then $\Sha(E/F)[p^\infty]$ is finite with probability tending to one.
+\end{theorem}
+
+The issue in \href{https://arxiv.org/abs/2207.05143}{Smith II,
+Example 3.9} is the diagonal of a symmetric pairing. Here we use
+Smith's residual moment bound, and vary pairs of primes on which the
+residual local cohomology vanishes. A pair has matching character
+values at the other relevant places. This freezes the local conditions
+that otherwise vary with the twist. The mixed derivatives of Section~\ref{sec:mix-full}
+can then be prescribed, including the diagonal. For the resulting
+fields of growing discriminant we use
+\href{https://arxiv.org/abs/2405.08383}{Lemke Oliver--Smith,
+\emph{Faithful Artin induction and the Chebotarev density theorem}}
+(abbreviated LOS). All bounds from that paper below are unconditional.
+
+\subsection{Conductors and switches}
+
+Put $S_0=\{\infty,p\}\cup\{v:v\mid N\}$ and
+$S=S_0\cup\{v:v\mid f(\chi)\}$. At a candidate conductor prime
+$v\nmid pN$, $v\equiv1\pmod p$ put
+$w_v=\dim_{\Fp}V^{\mathrm{Fr}_v}$. Call such a prime
+\emph{silent} if $w_v=0$, and \emph{active} otherwise. Denote
+the set of active primes dividing the conductor by $A$ and put
+$A'=A\cup(S_0\setminus\{\infty\})$.
+Write $\mathcal A_\chi=(A,(\chi|_{G_v})_{v\in A'})$ for the
+joint data in the theorem.
+By Kronecker--Weber there are finitely many possible products of
+the conductor characters at $S_0$, with conductor $c$ dividing
+$p^2\prod_{v\mid N}v$. For each fixed such product, the rest has
+square-free conductor $m\le X/c$ with multiplicity
+\[
+ w(m)=\mu^2(m)\prod_{q\mid m}w(q),\qquad
+ w(q)=(p-1)\mathbf1_{q\nmid pN,\ q\equiv1\bmod p}.
+\]
+The choice at $p$ uses the fact that a nontrivial order-$p$
+character on $\Zp^\times$ has conductor $p^2$. Wirsing's theorem
+and Mertens' theorem in arithmetic progressions give
+$W(Y)=\sum_{m\le Y}w(m)\sim c_0Y$ with $c_0>0$.
+We may include the trivial character in estimates.
+
+A marking of $q$ means a choice of a nonzero character $\eta$
+of conductor $q$, equivalently a degree-one prime $\mathfrak q$
+of $K$ above $q$, via
+\[
+ \zeta_p^{\eta(\mathrm{Fr}_r)}
+          \equiv r^{(q-1)/p}\pmod{\mathfrak q}\qquad(r\ne q
+                    \text{ prime}).
+\]
+These are all markings since the reductions of $\zeta_p$ run
+through all primitive $p$th roots as $\mathfrak q$ varies.
+
+Fix a baseline character $\chi_*$ and pairs of distinct marked
+silent primes $(q_i^0,q_i^1)$, disjoint across $1\le i\le k$.
+Write $\eta_i^e$ for their characters. Suppose the baseline uses
+the $\eta_i^0$ and none of the $q_i^1$, and put
+$\psi_i=\eta_i^1-\eta_i^0$. Require
+\begin{equation}\label{eq:localmatch-full}
+ \psi_i|_{G_v}=0\qquad(v\in A').
+\end{equation}
+All switches $\chi=\chi_*+\sum_i e_i\psi_i$, $e_i\in\{0,1\}$,
+then coincide locally at $A'$.
+
+\input{ranklocal}
+
+\input{rankanalytic}
+
+\subsection{Prescribing mixed coefficients with the active places fixed}
+\label{sec:mix-full}
+
+Here we explain the arithmetic for a single sampling step.
+Keep the baseline $\chi_*$ fixed. By the local calculation the
+residual Selmer space and its dimension $d$ are fixed before any
+of the second copies are used. Fix a basis of this space.
+Let $j\ge1$ be fixed. For a set $T$ of previously selected
+switches put
+\[
+ P_T=\Fp[t_i:i\in T]/(t_i^2:i\in T),\qquad
+ t_i^*=-t_i,\qquad \mathfrak t=(t_i:i\in T).
+\]
+Write $t_J=\prod_{i\in J}t_i$. Evaluate the model of
+Lemma~\ref{lem:matrix-full} at $\pi=0$, $g_i=1+t_i$ for
+$i\in T$, setting the other generators equal to one.
+
+We prescribe zero coefficients in all degrees below $j$ and
+arbitrary coefficients $B_J$ in degree $j$, subject to
+$B_J^t=(-1)^{j+1}B_J$. The resulting assertion
+\begin{equation}\label{eq:mixed-full}
+              M\big|_{P_T}=\sum_{|J|=j} B_J t_J
+                             \pmod {\mathfrak t^{j+1}}
+\end{equation}
+is independent of all unselected pairs and of choices of
+minimal paired models inducing the given residual basis.
+Indeed the baseline twist disappears modulo $\pi$ in the
+global module. The local positive maps at $A$ are fixed by
+the baseline restrictions. Unused silent primes may be removed
+by excision. Comparisons of two minimal models now give a chain
+map reducing to the identity in degrees one and two, the
+latter because of dual bases. This follows by composing the
+comparison to the common cochain model with a homotopy inverse.
+On residual cohomology the identification preserves the
+duality. The chain identity $M'P=QM$ with $P,Q\equiv1\bmod
+\mathfrak t$ proves the assertion. In particular one may test
+\eqref{eq:mixed-full} on the selected pairs alone, without using
+future choices of primes or bases.
+
+Suppose a prefix $T$ satisfies \eqref{eq:mixed-full}. Set
+\[
+ R=P_T/\mathfrak t^j,\qquad
+ \theta=\prod_{i\in T}(1+t_i\psi_i),\qquad
+ W_R=V\otimes_{\Fp}R(\theta^{-1}).
+\]
+The old differential is zero over $R$. Choose any basis of its
+degree-one cohomology lifting the residual basis. Let $h$ be
+the next index under consideration and $\varepsilon=t_h$.
+It suffices to realize the differential $\varepsilon B$ over
+$R[\varepsilon]/(\varepsilon^2)$, where
+\[
+ B=\sum_{\substack{J\subseteq T\\ |J|=j-1}}
+             B_{J\cup\{h\}}t_J .
+\]
+This is a Hermitian matrix and $\mathfrak t B=0$, so a
+basis change reducing to the identity cannot affect this target.
+All terms without $t_h$ follow from the inductive assertion.
+
+\paragraph{The connecting pairing.}
+Take $S'$ to consist of $S_0$, $A$ and the two primes in each
+pair of $T$. The two primes for index $h$ are omitted here,
+including $q_h^0$, since the global baseline has disappeared.
+Represent the old basis by fibre cycles with global cocycles
+$x_i$ on $G_{\Q,S'}$ (indices $1\le i\le d$). Write $[\ ,\ ]$
+for the sesquilinear extension of Weil. The cups
+$x_i\cup x_s$ vanish in each local $H^2$. At $p$ this follows
+from the isotropic positive line, at active primes from the
+positive product calculation with the fixed local maps, and
+elsewhere from acyclicity. The same statement applies over $R$
+by scalar extension of the local product at $A$. Thus we may
+choose cochains $b_{is}$ on $G_{\Q,S'}$ with
+\[
+ db_{is}=x_i\cup x_s,\qquad
+ b_{si}(g)^*=b_{is}(g)+[x_i(g),x_s(g)] .
+\]
+Indeed the local-global kernel for $H^2(G_{\Q,S'},\Fp(1))$
+vanishes by Poitou--Tate, since an everywhere unramified
+$\Fp$-valued character of $\Q$ is trivial. Extend to $R$ by
+linearity. The symmetry follows by taking a differential of
+the bracket and averaging with the conjugate transpose. At every previously
+selected silent prime $v$ write $x_i|_v=du_{iv}$, and normalize
+$b_{is}|_v-u_{iv}\cup x_s$ to have Kummer valuation zero.
+Subtracting global Kummer cocycles of those rational primes
+accomplishes this independently. The corrections can be
+Hermitian, since the corrected local classes are Hermitian by
+the displayed symmetry. We need no normalization at $A'$.
+
+For an arithmetic Frobenius $\sigma$ at any further silent
+marked prime $q$ define
+\[
+ u_i(\sigma)=(L_\sigma-1)^{-1}x_i(\sigma),\qquad
+ Z_{is}(\sigma)=b_{is}(\sigma)-[u_i(\sigma),x_s(\sigma)] ,
+\]
+where $L_\sigma$ denotes the old action on $W_R$. The inverse
+exists by reduction. The matrix $Z$ is Hermitian and lies in
+$R(1)$ entrywise. Use the place over $q$ specified by the
+marking, and identify $\Fp(1)$ with $\Fp$ via $\zeta_p$.
+Under this convention the new coefficient matrix is
+\begin{equation}\label{eq:difference-full}
+       \big(Z(\sigma_1)-Z(\sigma_0)\big)^t ,
+\end{equation}
+where $\sigma_e$ is arithmetic Frobenius for the marked $q_h^e$.
+
+Here is the basis comparison in detail. Use (A.5) over $R$
+to carry the chosen classes to the enlarged fibre. On the
+intermediate fibre insert the unique unramified primitives
+$u_i(\sigma_e)$ at the two new places. Indeed the old cocycle
+is unramified there and $L_{\sigma_e}-1$ is invertible.
+Inflate and lift this basis of old cohomology to the free
+degree-one term of the minimal model over $R[\varepsilon]$
+with $\varepsilon^2=0$, then take the dual degree-two basis.
+The lift exists because the old differential is zero.
+If the initial basis agrees only residually, the matrix in
+these transported bases is $V^\dagger M V$ for a unit $V$
+reducing to the identity. Thus the displayed formula holds
+in the transported bases and holds unchanged in the initial
+bases when its right hand side is annihilated by $\mathfrak t$.
+This last condition applies to the prescribed target above.
+More generally, along each comparison of paired minimal
+models we have $M'P=QM$ with both comparison matrices
+residually the identity, by alignment and residual duality.
+For a target $H$ killed by the maximal ideal, $HP=QH=H$.
+Since $P,Q$ are invertible, $M=H$ if and only if $M'=H$,
+in either direction of a comparison.
+
+For the calculation lift the old triples by constant coefficients
+to the infinitesimal twist $1-\varepsilon\psi_h$. At the two
+extra primes first take the unramified primitives $u_i(\sigma_e)$.
+The first variation of the global differential is
+$-\psi_h\cup(\cdot)$. In the connecting product of (A.3)
+the global term is $-\psi_h\cup x_i\cup x_s$. Subtract the
+compact support differential of $(\psi_h\cup b_{is},0)$.
+At $A'$ every local term, including a possible homotopy term,
+is zero since the character is locally zero and the positive
+maps are constant. At old silent primes the resulting invariant
+is zero by normalization and unramifiedness of $\psi_h$.
+At $q_h^e$ there remains minus the invariant of $\psi_h$ cupped
+with the corrected unramified cocycle having Frobenius value
+$Z_{is}(\sigma_e)$. For the sign, let $y_e$ be the
+unramified character taking value one on $\sigma_e$ and put
+$C_e=\inv_{q_h^e}(\psi_h\cup y_e)$ in the marked
+trivialization. For any positive integer $a$ coprime to both
+marks the Kummer cocycle $\kappa_a$ reads $\eta_h^e(a)y_e$
+there by the marking congruence, where the additive character
+is extended multiplicatively in the argument. Elsewhere
+$\psi_h$ is unramified and
+\[
+ \inv_r(\psi_h\cup\kappa_a)=v_r(a)\psi_h(\mathrm{Fr}_r)
+\]
+in units of $1/p$, including at $p$. Indeed, for a lift $n$
+of $\psi_h$ to $\{0,\ldots,p-1\}$ and $\alpha^p=a$,
+multiplication by the coboundary of $(g\alpha)^{n(g)}$
+gives $a^{(n(g)+n(l)-n(gl))/p}$ at $(g,l)$, the positive
+carry convention for the unramified invariant.
+Global Brauer reciprocity, with zero real contribution, gives
+\[
+ (C_0-1)\eta_h^0(a)+(C_1+1)\eta_h^1(a)=0 .
+\]
+Here one can use Milne, \emph{Class Field Theory}, III,
+\S1 and VIII, Theorem 4.2. The Chinese remainder theorem
+gives $C_0=1$ and $C_1=-1$. The preceding subtraction gives
+the replacement minus the baseline, entrywise over $R$.
+This proves \eqref{eq:difference-full} with
+the transposition from (A.6). The unprojected answer is
+already Hermitian, so the skew projection there loses no entry.
+If the originally fixed local embeddings differ from those
+of the marking, conjugating by $\tau$ changes the primitive
+to $L_\tau u_i-x_i(\tau)$ and the corrected value to
+$\tau Z$, by the cochain equations. The scalar identification
+changes inversely. In particular $Z$ is a class function on
+the relevant part of the Galois group over $K$.
+
+\paragraph{Finite cochain records.}
+All comparisons above are on continuous cochains.
+After the marks are chosen, a finite global quotient may
+record the old tuple, the Kummer corrections and $\psi_h$.
+Independently refine each silent local image to include the
+unramified quotient of order $p$. This records the $p$th roots
+of all local units at a mark, by Hensel lifting and $q\equiv1\bmod p$.
+Use separate auxiliary scalar quotients for the integers $a$,
+allowing ramification at their divisors, and pull back the
+normalized traces by inflation. These operations use no
+identification of finite and absolute cohomology groups.
+The field for sampling in the next paragraph uses only the
+old data.
+
+\paragraph{Degree and independence of the Frobenius conditions.}
+Use the finite quotient recording the action on $V$, the
+$\psi_i$ for $i\in T$, and all $x_i,b_{is}$. To see its degree
+explicitly write $x(g)=(x_i(g))_i$, $b(g)=(b_{is}(g))_{i,s}$
+and $[X,Y]_{is}=[X_i,Y_s]$. In addition to the action
+coordinates, multiplication is given by
+\[
+ x(gh)=x(g)+L_gx(h),\qquad
+ b(gh)=b(g)+\det(g|_V)b(h)-[x(g),L_gx(h)] .
+\]
+The kernel of the tuple is a normal subgroup by these formulas,
+and the index is at most
+\[
+ |\GL_2(\Fp)|\,p^{|T|}|R|^{2d+d^2}.
+\]
+Let $M_0$ be its fixed field. It contains $K$, is unramified
+outside $S'$, and its group over $K$ is an extension of
+$\mathrm{SL}_2(\Fp)$ by a $p$-group. Indeed the successive
+kernels after adjoining the old characters, $x$, and $b$ have
+additive coordinates. For any fixed target array length and
+bound on $d$ this degree bound is independent of $X$, the
+number of active primes and the number of unsuccessful trials.
+
+Let $U_0$ be the kernel in $G_\Q$ of the action on $V$ and all
+old $\psi_i$. Then $x(U_0)=W_R^d$. In fact the image is
+additive and stable under conjugation by the old actions.
+Inertia at one prime of each old pair supplies multiplication
+by $1-t_i$ after choosing its generator, so the image is an
+$R$-module. Modulo $\mathfrak t$, a proper submodule of $V^d$
+would be killed by a nonzero linear combination of coordinates,
+by simplicity of $V$ and $\End_{G_\Q}V=\Fp$. The corresponding
+residual cocycle would inflate from the action and character
+group. That group contains the central element $(-I,0)$, as is
+seen by raising any lift of $-I$ to the $p$th power. Thus its
+$H^1$ on $V$ vanishes by Sah's lemma. This contradicts residual
+independence in global cohomology, and Nakayama gives the claim.
+
+For $u,v\in U_0$ put $X'=x(u)$ and $Y'=x(v)$. On the commutator
+$uvu^{-1}v^{-1}$ all $x_i$ vanish and the $b_{is}$ take values
+\[
+             -[X'_i,Y'_s]-[X'_s,Y'_i]^* .
+\]
+These values add on products of commutators. Taking the two
+vectors supported on single coordinates gives all off-diagonal
+Hermitian entries and, using $2^{-1}$, every allowed diagonal
+entry. Since $U_0\subset G_K$, all these commutators fix the
+abelian extension $K(\sqrt[p]{r}:r\in A')$ of $K$. Thus one
+can left-multiply the Frobenius of $q_h^0$ in the compositum by
+a product of commutators so that the Kummer values, old
+actions and $x_i$ stay fixed while $Z$ is translated by any
+Hermitian matrix. This simultaneously preserves silence, ensures
+\eqref{eq:localmatch-full} and realizes the target in
+\eqref{eq:difference-full}. The marked $q_h^0$ is unramified
+in this compositum because it was omitted from $S'$.
+
+\paragraph{Finding the arrays.}
+Use the sampling procedure with $J=\{0\}$ and $B=A'$ in
+Lemma~\ref{lem:sample-full}. With $d$ bounded and a target of
+$s$ positions fixed, take $D$ at least the degree bound just
+obtained for $|T|\le s$. At histories where the estimate of
+that lemma applies, the required conjugacy condition on $M_0/K$
+inside the prescribed Kummer fibre has probability at least
+$b_0=1/(2D)$, since it is nonempty by the commutator argument.
+The degree bound does not depend on the number of trials.
+
+Reveal the second marked primes successively. Assign a block
+of $r$ trials to each of the $s$ positions, so $k=rs$. Use
+the first success of a block for the next position and ignore
+its leftover trials. Stop on exceptional histories, on repeated
+primes, or on failure of a block. Up to the first two events
+the probability a given block fails after reaching it is at most
+$(1-b_0)^r$, in the sense that the probability of reaching it
+and failing without those events is at most that bound. This
+follows by conditioning before each trial. We never condition a
+trial on future avoidance of the exceptional events. Thus for
+fixed $r$ and fixed interval cutoff $\delta$, the probability
+mass with the desired dimension and retained intervals but no
+array is at most $s(1-b_0)^r+o(1)$. First taking $r$ large
+and then $\delta$ small makes the total loss arbitrarily small
+in the limit, by the interval selection estimate. All choices
+were made before drawing the independent fair switch bits.
+
+\subsection{From switches to the Haar law}
+\label{sec:haar-full}
+Fix $d\ge1$ and $a=(p-1)b$ as above. Let $H_i$ denote the
+skew-Hermitian matrices with entries in $\pi^i\OO/\pi^a$ for
+$1\le i\le a$. The reduction of $\mathcal H_d$ onto $H_1$
+is surjective by skew projection. For a nontrivial additive
+character $\lambda$ of $H_1$ choose the last $j$ with
+$\lambda|_{H_j}\ne1$. Since $\pi^*\equiv-\pi\bmod\pi^2$,
+$H_j/H_{j+1}$ consists of all
+$\pi^j B_0$ with $B_0^t=(-1)^{j+1}B_0$ over $\Fp$, again by
+skew projection. Choose one such element on which $\lambda$
+is nontrivial. We evaluate characters on leading terms by
+lifting to the indicated skew space, so the choice of lift
+has no effect.
+
+Ask for $j$ rows and $l$ columns with
+\eqref{eq:mixed-full} prescribing $B_0$ on each complete column,
+and zero on all other $j$-sets. For the finitely many characters
+at the chosen precision we can work on one sampling space, using
+as many trials as the largest requirement and ignoring unused
+positions. Apply the preceding failure bound separately to each
+character and take a finite union bound. The arrays may overlap.
+After the pairs have been drawn, choose one model of
+Lemma~\ref{lem:matrix-full} with the given residual basis.
+By the invariance of \eqref{eq:mixed-full} every successful
+array works for this same model. Its choice is independent of
+the fair switch bits.
+
+For the chosen $\lambda$ condition on the bits outside its array.
+Write $Z$ for the specialized matrix after $g_i\mapsto\zeta_p^{e_i}$.
+It belongs to $H_1$ because $M$ is minimal. For the bits in each
+row take two independent copies $e^0,e^1$, and let $\Delta Z$
+be the alternating difference over the $2^j$ choices of rows,
+with sign $(-1)^{|\eta|}$ at the choice $\eta$. Then
+\begin{equation}\label{eq:bitdiff-full}
+ \Delta Z\equiv\pi^j\sum_{h=1}^l B_0
+           \prod_{i=1}^j(e^0_{ih}-e^1_{ih})\pmod{\pi^{j+1}} .
+\end{equation}
+Indeed expand $M$ in the group basis. For a term with exponents
+$n_{ih}$ the row difference is divisible by $\pi$, with linear
+term $\pi\sum_h n_{ih}(e^0_{ih}-e^1_{ih})$. The coefficient and
+all factors outside the array can therefore be reduced modulo
+$\pi$. The coefficients of products with a single index per row
+are exactly the square-free coefficients of the specialization
+to $P_T$, which proves \eqref{eq:bitdiff-full}. This calculation
+uses no division by a factorial.
+
+Repeated Cauchy--Schwarz, duplicating one row at a time as explained below, gives
+\[
+ |\E_e\lambda(Z)|^{2^j}
+ \le |\E_{e^0,e^1}\lambda(\Delta Z)|
+ =\left|\E\lambda\left(\pi^j B_0
+           \prod_{i=1}^j(e_i^0-e_i^1)\right)\right|^l
+ =\rho_\lambda^l .
+\]
+In each application square the modulus after moving the average
+over all other rows outside the squared modulus by Cauchy--Schwarz.
+Expanding that square duplicates the chosen row and conjugates
+the phase in the second copy. Iteration gives the indicated signs.
+Here $\rho_\lambda<1$ since the product is zero and one with
+positive probabilities. This estimate is uniform in all
+conditioned data admitting an array.
+
+For fixed $d,a$ first choose $l$ so that all these bounds are as
+small as desired. Then choose the number of trials and the
+interval cutoff as above, and let $X$ tend to infinity. The
+indicator of $d_\chi=d$, the data $\mathcal A_\chi$ and the
+successful-array events are fixed before the fair bits. The
+resulting switched character
+has the original marginal law up to the discarded mass. On the
+retained pairs one can apply Fourier inversion to the indicator
+of any set of cokernels of matrices in $H_1$, using the same
+model for every Fourier coefficient. The set may be chosen
+separately for every value of $\mathcal A_\chi$, since the
+sum of the moduli of its normalized Fourier coefficients is
+at most $|H_1|$, independently of those data. The discarded mass,
+including unsuccessful arrays, can be made arbitrarily small.
+This proves, with $U_d$ Haar on $\mathcal H_d$, that
+\begin{align*}
+ &\sup_{\mathcal B}\big|\Prob(d_\chi=d,\
+          (\mathcal A_\chi,\X_\chi/\pi^a\X_\chi)\in\mathcal B)\\
+ &\hspace{18mm}-
+    \Prob(d_\chi=d,\ (\mathcal A_\chi,\coker(U_d\bmod\pi^a))\in\mathcal B)
+                              \big|\longrightarrow0 .
+\end{align*}
+Here $U_d$ is independent of $\chi$, and $\mathcal B$ ranges
+over sets of pairs of local data and module isomorphism classes
+at that precision. In particular we have not assumed
+a lower bound on the probability of any given residual dimension.
+For $d=0$ the conclusion holds exactly.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:allcyclic}]
+Almost surely $\det U_d\ne0$. Indeed translate by
+$z(\zeta_p-\zeta_p^{-1})\operatorname{Id}_d$ and average over
+$z\in\Zp$. The determinant polynomial has nonzero leading
+coefficient, so its zero set has measure zero. Thus as $a$
+tends to infinity the probability of a summand $\OO/\pi^a$ in
+$\coker(U_d\bmod\pi^a)$ tends to zero. In the absence of such
+a summand the reduction of a finitely generated $\OO$-module
+determines the entire module, by the elementary divisor theorem.
+First restrict to a bounded range of $d$ by the residual moment
+bound. Then choose $a$ large for that range, and apply the
+preceding finite-precision result, including to the event of a
+summand of length $a$. This proves the total variation statement.
+
+For $\chi\ne0$ the rational group algebra decomposition
+$\Q[C_p]=\Q\oplus\Q(\zeta_p)$ gives an isogeny
+\[
+ \Res_{F_\chi/\Q}E\ \sim_{\Q}\ E\times A_\chi .
+\]
+Indeed the integral regular lattice maps with finite cokernel
+to the sum of the trivial and cyclotomic lattices, and inversion
+of the cyclotomic character gives an isomorphic lattice.
+Shapiro identifies Selmer groups under restriction of scalars
+by compatibility with the local Kummer maps, and an isogeny
+preserves corank by composing with a quasi-inverse up to an
+integer. Since $\X_\chi$ is finite with probability tending
+to one, the twisted factor has zero Selmer corank and hence
+zero Mordell--Weil rank with that probability. This gives both
+equalities in the theorem. If the base $p$-primary $\Sha$ is
+finite, the Kummer sequence then gives zero corank, hence
+finiteness, for the cofinitely generated $p$-primary $\Sha$
+over the field. Each field has $p-1$ associated characters and
+discriminant $f(\chi)^{p-1}$ by conductor--discriminant, so both
+orders give the assertions stated.
+\end{proof}

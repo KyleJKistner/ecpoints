@@ -9,7 +9,15 @@ Keep an elliptic curve fixed and allow its coordinates to use a larger number sy
 - [Proof audit](AUDIT.md) and [verification guide](VERIFICATION.md) identify assumptions, independent calculations and checks reported by earlier authors.
 - [Inventory](INVENTORY.md) and [machine-readable catalog](catalog.csv) locate all 78 saved items and identify which originals are missing.
 
-The latest [seven cubic-field papers](RESULTS.md#how-often-do-cubic-fields-add-two-or-more-ranks) build on the [four rank-distribution papers](RESULTS.md#what-the-four-distribution-papers-add) and address how often two or more independent points appear. The [Selmer point model](reviews/Selmer_Point_Model.md) records 433 Lean modules plus an import root. A fresh Lean build requires the original package. The [independent Python checks](checks/) run from this checkout.
+### Source code and papers
+
+| Where to start | What is in the checkout |
+| --- | --- |
+| [Selmer formalization](formalization/selmer/README.md) | 433 library modules plus the import root. Read the [main theorem](formalization/selmer/lean/Selmer/FrameNormSigned.lean) and the [hypotheses still needed](formalization/selmer/Selmer_Point_Model.md). |
+| [Cubic fields](papers/cubic-rank/README.md) | 12 papers on parity, exact rank, height and Selmer bounds. Start with [Cubic Rank](papers/cubic-rank/Cubic_Rank.pdf). |
+| [Rank distribution](papers/rank-distribution/README.md) | Nine papers on new and inherited points. Start with [Rank Distribution](papers/rank-distribution/Rank_Distribution.pdf). |
+| [Fields of arbitrary degree](papers/all-degrees/README.md) | Seven papers on stability, solvable counts and twists, including the earlier moments supplement. |
+| [Original downloads](originals/README.md) | Preserved downloads, checksums, source versions and any gaps. The working projects above are already unpacked. |
 
 ## What we have learned
 
@@ -30,7 +38,7 @@ For any fixed elliptic curve over the rationals, the [all-cubic calculation](SYN
 
 The idea is to construct the desired group over a smaller field and then count the extensions that preserve every point. The [tower calculation](TRANSFER.md) explains why a single lower field can matter and where this argument fails. The claim depends on the manuscript proofs and has not been formally verified. The [audit](AUDIT.md) traces the inputs and gives a shorter count for the numerical examples.
 
-**Research status · December 2026.** These are AI-assisted drafts, computational studies and model-generated reviews. This collection makes no priority claim. [OpenAI's family 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) supplies weak BSD over $\mathbf Q$ and finiteness of Sha over all number fields. [Independent checks](https://math.mit.edu/~drew/openai-bsd/) cover those external Lean theorems. Our project reports Lean checks of selected algebraic steps. We have not replayed the project proofs in this checkout. The project's arguments still need independent review.
+**Research status · December 2026.** These are AI-assisted drafts, computational studies and model-generated reviews. This collection makes no priority claim. [OpenAI's family 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) supplies weak BSD over $\mathbf Q$ and finiteness of Sha over all number fields. [Independent checks](https://math.mit.edu/~drew/openai-bsd/) cover those external Lean theorems. The [Selmer proof record](VERIFICATION.md#reading-the-replay-record) concerns selected algebraic steps. The arithmetic arguments and statistical claims still need independent review.
 
 ## Which arguments bear on each question?
 
@@ -54,11 +62,12 @@ The choice of fields matters just as much. A statement for each fixed quadratic 
 
 ## Working with the sources
 
-This repository contains searchable text from 42 papers and ten Markdown reports and reviews. The original PDFs, 24 ZIP archives, Git bundle and video are missing. The [catalog](catalog.csv) distinguishes a text copy from a record with metadata alone. Historical reviews refer to the versions available to their authors. Extraction can displace signs, fractions and superscripts. Check uncertain formulas against the typeset original.
+For proofs, use the TeX and typeset PDFs wherever available. The searchable extractions cover 42 papers and can lose symbols or displace exponents. Each page marker refers to the original individual paper. The ten reports and reviews describe specific revisions. See the [verification guide](VERIFICATION.md#checking-the-restored-packages) for package checks and Lean instructions.
 
-Use Python 3.10 or later with the standard library from the repository root.
+From the repository root, use Python 3.10 or later. The source verification command also uses Git.
 
 ```sh
+python3 tools/verify_sources.py
 python3 tools/paper.py --list
 python3 tools/paper.py Primitive_BSD 4-6
 python3 tools/paper.py --find "Theorem 7.1"

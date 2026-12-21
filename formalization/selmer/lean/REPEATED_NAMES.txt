@@ -1,0 +1,4 @@
+Selmer.Boundary.Sites.restrict₂.eq_1 Selmer.Boundary.Sites.restrict₂.eq_1
+Selmer.ExcisionTrace.Arrow.top.eq_1 Selmer.ExcisionTrace.Arrow.top.eq_1
+Selmer.ConstantPositive.positive.eq_1 Selmer.ConstantPositive.positive.eq_1
+Selmer.Boundary.Sites.compact.eq_1 Selmer.Boundary.Sites.compact.eq_1

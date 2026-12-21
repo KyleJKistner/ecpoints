@@ -1,0 +1,154 @@
+\input{style}
+\hypersetup{pdftitle={A uniform lower bound for exact rank growth by one in cubic fields}}
+\newtheorem*{headline}{Theorem A}
+\newtheorem*{bridge}{Theorem B}
+\newcommand{\ran}{r_{\rm an}}
+\newcommand{\WE}{W_E}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} A uniform lower bound for exact rank growth by one in cubic fields\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Removing the splitting conditions in the complex case\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix $E/\Q$ of conductor $N$. Sample cubic fields $F$ up to isomorphism with $|\Disc F|\le X$. Write $g(F)=\rk E(F)-\rk E(\Q)$, and $\ran(F)$ for the order at the center of the twist by the sum-zero permutation representation $\rho_F$. Write $\WE(F)=w(E/F)/w(E/\Q)$ for its root number.
+
+\begin{headline}
+Assume GRH for the twists of $E$ by the trivial character, quadratic and order-three Dirichlet characters and standard two-dimensional representations of $S_3$-extensions of $\Q$ (hypothesis G). Then for every $E$, including those with complex multiplication,
+\[
+ \boxed{\displaystyle \liminf_{X\to\infty}
+       \Prob_X\big(g(F)=\ran(F)=1\big)
+       \ \ge\ \frac{3}{32}(1+M_E)\ \ge\ \frac{33}{416}.}
+\]
+Here $M_E$ is the product of the local mean relative signs at the primes dividing $N$. In the complex cubic fields with $\WE(F)=-1$, the lower proportion is at least $1/4$, including after any fixed finite local specifications of positive mass in this family.
+\end{headline}
+
+\begin{bridge}
+Let $F$ be a complex cubic field and $K$ its imaginary quadratic resolvent. Then $\ran(F)=1$ implies $g(F)=1$ without GRH or BSD.
+\end{bridge}
+Theorem B is an application of the general Gross--Zagier formula of Yuan--Zhang--Zhang and Nekov\'a\v r's theorem on CM points, with the case of coincident CM fields treated separately. The analytic estimate for Theorem A is Theorem B of \texttt{Cubic\_Analytic.pdf}. Its narrower Theorem A also has a separate proof of the arithmetic step.
+
+\vfill
+\noindent{\footnotesize\color{muted}Proposed deduction for specialist review. The fraction is uniform in the curve. The threshold in $X$ may depend on the curve. The density of gains of at least two remains open.}
+\newpage
+\section{From a simple zero to one new point}
+
+Write $L$ for the normal closure of $F$. Its group is $S_3$ since the discriminant is negative. Choose either nontrivial character $\chi$ of $\Gal(L/K)$, also viewed as a Hecke character of $K$. It has order three and $\chi^c=\chi^{-1}$ for complex conjugation $c$. Its restriction to the id\`eles of $\Q$ is trivial, since on them the value equals its inverse. Induction gives
+\[
+          \rho_F=\Ind_K^\Q\chi,\qquad
+          L(E\otimes\rho_F,s)=L(E/K,\chi,s).
+\]
+In Sections 1 and 2 suppose $K$ is not the CM field of $E$. Use unitary normalization and write $\pi$ for the automorphic representation of $E$.
+
+\paragraph{The general formula.}
+Suppose $\ran(F)=1$. The global sign is $-1$. We detail the choices needed to apply [YZZ, Theorem 1.2], as recalled in [D, \S1.1]. At each place choose the quaternion algebra supporting the local toric functional for $\chi$, by the Tunnell--Saito criterion. In the notation of [D, (1.1.1)] its invariant sign is
+\[
+              \epsilon(1/2,\pi_{K,v}\otimes\chi_v)/
+                 \big(\chi_v(-1)\eta_v(-1)\big),
+\]
+where $\eta$ is the quadratic character of $K$. The product is $-1$. The infinite algebra is division, since $\pi_\infty$ has weight two, $\chi_\infty$ is trivial and the transfer on the compact group modulo its center is trivial. The finite division set therefore has even cardinality. At those places $K$ is nonsplit and $\pi_v$ is discrete series. The indefinite rational quaternion algebra $B$ with that finite division set admits an embedding of $K$ and the Jacquet--Langlands transfer of $\pi$. This is the algebra for the Shimura curve, obtained by switching the infinite place in the incoherent collection.
+
+By modularity, Jacquet--Langlands and the Eichler--Shimura construction, the corresponding rational quotient at suitable level is isogenous to $E$ over $\Q$ (compare [Ne, \S1.18] and use the isogeny theorem). Its central character is trivial. The local pairings give a nonzero generator of the product of the two toric functional spaces [D, (1.1.2)]. Choose vectors with nonzero pairing, spherical outside finitely many places. The general formula [D, (1.1.3)] gives a nonzero height pairing of toric CM averages since the derivative is nonzero. In particular there is a nonzero $\chi$ or $\chi^{-1}$ projection of a CM point mapped to $E$. No particular new vector is prescribed at the primes of $N$. This freedom matters at common ramification.
+\newpage
+\section{Checking the descent hypotheses}
+
+We spell out the passage from an automorphic vector to [Ne, Theorem 3.2]. Use the notation of [Ne, \S3.1] with ground field $\Q$.
+
+\paragraph{Level and map.}
+The finite representation on the elliptic side is the direct limit of rational homomorphisms from Shimura Jacobians to $E$, with scalars extended if needed. Since the toric average is linear, at least one rational homomorphism has nonzero average. Enlarge its stabilizing compact open $H$ by the central units $\widehat{\Z}^{\times}$, permissible by trivial central character. In taking invariants one can descend a rational homomorphism through a finite quotient using trace divided by degree. As $\mathbb A_{\Q,f}^{\times}=\Q^\times\widehat{\Z}^{\times}$, this gives the central quotient $N_H^*$ used in [Ne]. The spherical Hecke operators away from a finite set act through the eigenvalues of $E$. In particular this is a Hecke-linear quotient as required in [Ne, \S\S1.17--1.18]. We have $\End_\Q(E)=\Z$ even in the CM case. Clear denominators to take an integral map. The Hodge-class map into the Jacobian in [Ne, \S1.19] uses a nonzero multiple of the normalized map. Any componentwise constants disappear on projection since the component fields on this quotient are elementary two-extensions [Ne, \S1.5], whereas $\chi$ has order three.
+
+\paragraph{Character and CM condition.}
+Let $x$ be the resulting CM point, defined over $K(x)$, abelian over $K$. A nonzero character average forces $\chi$ to factor through $\Gal(K(x)/K)$, since integrating over the kernel of the restriction to $K(x)$ would otherwise give zero. The average is a nonzero scalar times the unnormalized projection $e_\alpha$ of [Ne, \S3.1.6] for $\alpha=\chi$ or its inverse. Its nonvanishing after tensoring with $\C$ gives the required nontorsion over the coefficient ring $\Z[\zeta_3]$. The field $K(\alpha)$ is $L$. Its unique quadratic subfield is $K$. Thus the CM exclusion in Section 1 is exactly what is needed for condition $(\star)$ in [Ne].
+
+\paragraph{Rank.}
+By [Ne, Theorem 3.2] the $\alpha$-space has dimension one after extension of scalars. Taking invariants by $\ker\alpha$ identifies it with the same space in $E(L)\otimes\C$. This is the multiplicity of the standard representation of $S_3$, since each standard copy restricts to $\chi\oplus\chi^{-1}$ and the other irreducibles restrict trivially. Taking invariants by a reflection adds one dimension per standard copy to the rational rank. This proves Theorem B in the stated range of Sections 1 and 2. \hfill$\square$
+\newpage
+\section{The coincident CM case}
+
+For completeness the implication of Theorem B extends to $K$ equal to the CM field. This refinement is unnecessary for any density bound. A fixed resolvent accounts for $O_K(\sqrt X\log(2X))$ fields by the elementary conductor count in Section 1 of \texttt{Cubic\_Pencils.pdf}.
+
+\paragraph{Reduction to two classical forms.}
+By the theory of complex multiplication the representation of $E$ is induced from an algebraic Hecke character $\psi$ of $K$ of infinity type $(1,0)$, up to choice of embedding. Its values on ideals prime to the conductor lie in $K$. Indeed the Frobenius endomorphisms over the CM field are in the CM algebra. We use classical normalization in this section. Tensoring two inductions from the same quadratic field gives
+\[
+         L(E\otimes\rho_F,s)=L(f_+,s)L(f_-,s),\qquad
+            f_\pm=\theta(\psi\chi^{\pm1}),
+\]
+where the theta series are taken at primitive conductor. These are holomorphic weight-two cuspidal newforms. Their nebentypes are trivial because that of $E$ is trivial and $\chi$ is trivial on rational id\`eles. These statements follow from the Hecke theta-series construction or equivalently automorphic induction. The different infinity types of a character and its complex conjugate ensure cuspidality.
+
+If $K\ne\Q(\sqrt{-3})$, an automorphism fixing $K$ and inverting $\zeta_3$ interchanges the two systems of good eigenvalues and therefore the two newforms by multiplicity one. They have the same Fricke eigenvalue since the Fricke involution on the modular curve $X_0$ of their common level is defined over $\Q$ and the eigenvalues are rational signs. Their product has sign $+1$, excluding a simple zero.
+
+If $K=\Q(\sqrt{-3})$, both systems have rational coefficients since their good coefficients are real and belong to $K$. They correspond to elliptic curves $E_+,E_-$ over $\Q$ by Eichler--Shimura. Let $A$ be the connected kernel of the trace from $\Res_{F/\Q}E$ to $E$. Over $\overline\Q$ this is the kernel of addition on $E^3$. Its rational Tate module is the tensor of that of $E$ with $\rho_F$. Thus $A$ is isogenous over $\Q$ to $E_+\times E_-$ by equality of the good local factors and the isogeny theorem. A simple zero gives analytic orders zero and one, so Gross--Zagier and Kolyvagin for rational elliptic curves give ranks zero and one. Since $\rk A(\Q)=g(F)$ this proves the asserted extension.
+\newpage
+\section{The sign proportion and the mean bound}
+
+For each bad prime $p$, let $m_p$ be the average of
+\[
+       \frac{\prod_i w(E/B_i)}{w(E/\Q_p)}
+\]
+over the limiting local cubic algebras $\prod_i B_i$ at $p$. Put $M_E=\prod_{p\mid N}m_p$. At primes of good reduction the quotient is one. The complex signature has mass $3/4$ and its archimedean relative sign is $-1$. Independence for the finite list of local places [BTT, Theorem 1.3] gives
+\[
+       \lim_X\Prob_X\big(\Disc F<0,\ \WE(F)=-1\big)
+                       =\frac34\frac{1+M_E}{2}.
+\]
+
+\paragraph{An elementary uniform bound.}
+The unramified mass at $p$ is $p^2/(p^2+p+1)$. Within this mass, types $(111),(21),(3)$ have weights $1/6,1/2,1/3$. Their relative signs are $1,(-1)^{v_p(N)},1$ by the unramified extension formula [C, Corollary 4.6]. If the exponent is even, $m_p$ is positive because the unramified mass exceeds one half. If it is odd,
+\[
+              |m_p|\le\frac{p+1}{p^2+p+1}\le\frac37 .
+\]
+Thus $M_E\ge-3/7$. This gives $3/56$ with no tables at two or three. For the stronger constant use $M_E\ge-2/13$ from \texttt{Local\_Signs.pdf}, Theorem A.
+
+\paragraph{Counting simple zeros.}
+Work on complex fields of relative sign $-1$, or on any further positive-density restriction by finitely many local algebras. This family is a finite union of local specifications, so Theorem B of \texttt{Cubic\_Analytic.pdf} gives upper limiting average at most $5/2$ for $\ran(F)$ under G. Every order is odd. If $a_X$ is the fraction with a simple zero, the average is at least $3-2a_X$. Thus $\liminf a_X\ge1/4$. Theorem B and Section 3 give a rank increase of exactly one for these fields. Multiplying by the mass above proves Theorem A. \hfill$\square$
+
+\paragraph{Example.}
+For $y^2-y=x^3-x^2$ the only bad prime is $11$, with split multiplicative reduction. The unramified contribution cancels, the partial ramification contributes negatively, and total ramification positively. Thus $M_E=(-11+1)/133$ and the lower bound is $369/4256$, about $8.67\%$ of all cubic fields.
+\newpage
+\section{A sharp unconditional parity law}
+
+Let $s(J)=\corank_{\Z_3}\Sel_{3^\infty}(E/J)$ and $d(F)=s(F)-s(\Q)$. Then for every $E/\Q$, with both endpoints attained,
+\[
+ \boxed{\displaystyle
+     \frac{6}{13}\ \le\
+     \lim_{X\to\infty}\Prob_X\big(d(F)\ {\rm odd}\big)
+       =\frac12+\frac{M_E}{4}\ \le\ \frac34 .}
+\]
+This is also the limiting probability of odd relative analytic order. For Mordell--Weil rank gain the same statement follows under rank parity. It suffices, for example, that the relevant three-primary Tate--Shafarevich groups be finite for $\Q$ and all but a density-zero set of these fields.
+
+\paragraph{Proof.}
+The normal closure is a three-extension of an abelian extension, with group either $S_3$ or $C_3$. Thus [DD, Theorem 1.11] with $p=3$ gives three-primary parity over every subfield. It follows that $(-1)^{d(F)}=\WE(F)$ individually. The same identity for analytic order follows by the functional equation. In the totally real case the relative archimedean sign is $+1$, so the probability of negative sign there tends to $(1-M_E)/2$. Averaging with the complex case gives
+\[
+              \frac14\frac{1-M_E}{2}+
+              \frac34\frac{1+M_E}{2}=\frac12+\frac{M_E}{4}.
+\]
+By \texttt{Local\_Signs.pdf}, $-2/13\le M_E\le1$ and the lower endpoint occurs for $y^2+182xy+27\cdot91^2y=x^3$.
+
+For the upper endpoint take
+\[
+                     y^2+xy=x^3-86x+227 .
+\]
+Here $c_4=4129$, $c_6=-49\cdot4129$ and $\Delta=4129^2$, where $4129$ is prime and $1\bmod 12$. At this prime, over any extension of degree at most three with ramification index $e$, the integral model is minimal because $v(\Delta)=2e<12$. For $e=1,2,3$ the types are respectively $\mathrm{II},\mathrm{IV},\mathrm{I}_0^*$ with potentially good reduction. All signs are positive since $-1$ and $-3$ are squares in the residue field [KD, Corollary 2.4]. Thus $M_E=1$. \hfill$\square$
+
+\paragraph{A consequence for the conditional result.}
+In Theorem A one can also impose $d(F)=1$ on the events being counted, with the same lower bound. Indeed [Ne, Theorem 3.2] gives finiteness in the indicated character part of the Tate--Shafarevich group. Restriction and corestriction identify rationalized Selmer duals with invariants in a finite Galois extension. Thus the same multiplicity argument as in Section 2 gives $d(F)=g(F)$ there. One may omit the single CM resolvent.
+\newpage
+\section{Interpretation and sources}
+
+The proof of the positive lower proportion uses a mean bound on each fixed family before passing to the union. A mean bound only on all fields would not give the same estimate. The number $1/4$ is the best deduction from oddness and the bound $5/2$ alone. A mixture of one quarter at order one and three quarters at order three has precisely that mean. This observation describes a logical limitation and makes no prediction of such a mixture.
+
+The analytic estimate in the companion draft needs its own specialist review. The present argument makes no use of a conjecture equating algebraic and analytic ranks in general. It avoids a converse by using a simple zero as the input to a point construction. It gives no general inference from vanishing of the derivative to an upper bound on the algebraic rank.
+
+\subsection*{References}
+\begin{itemize}[leftmargin=4em]
+\item[\textbf{BTT}] M. Bhargava, T. Taniguchi and F. Thorne, \link{https://arxiv.org/abs/2107.12819}{Improved error estimates for the Davenport--Heilbronn theorems}, Theorem 1.3 and Table 1.
+\item[\textbf{C}] K. \v Cesnavi\v cius, \link{https://arxiv.org/abs/1402.2939}{The $\ell$-parity conjecture over the constant quadratic extension}, Corollary 4.6.
+\item[\textbf{D}] D. Disegni, \link{https://disegni-daniel.perso.math.cnrs.fr/pyzz-pst.pdf}{The $p$-adic Gross--Zagier formula on Shimura curves}, \S1.1, equations (1.1.1)--(1.1.3). We use the account of the classical theorem preceding the $p$-adic results.
+\item[\textbf{DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}, Theorem 1.11.
+\item[\textbf{KD}] L. Cowland Kellock and V. Dokchitser, \link{https://doi.org/10.1112/blms.12931}{Root numbers and parity phenomena}, Corollary 2.4 and Appendix A.
+\item[\textbf{Ne}] J. Nekov\'a\v r, \link{https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf}{The Euler system method for CM points on Shimura curves}, in \emph{L-functions and Galois representations}, London Mathematical Society Lecture Note Series 320 (2007). See \S\S1.5, 1.17--1.19, 3.1--3.2 and 3.5.
+\item[\textbf{YZZ}] X. Yuan, S.-W. Zhang and W. Zhang, \link{https://press.princeton.edu/books/paperback/9780691155920/the-gross-zagier-formula-on-shimura-curves}{The Gross--Zagier Formula on Shimura Curves}, Annals of Mathematics Studies 184, Princeton University Press, 2013, Theorem 1.2.
+\end{itemize}
+\end{document}

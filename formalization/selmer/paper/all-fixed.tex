@@ -1,0 +1,330 @@
+\section{Fixed parts with arbitrary reduction and residual image}
+\label{sec:all-fixed}
+
+There are two levels to the generalization. The simultaneous
+normal limit survives for every curve and prime. For an integral
+description of the entire diagram we use a detection property.
+We prove it in particular for every odd irreducible residual
+representation. Both results allow ramification at $pN$.
+
+\subsection{An unconditional joint limit, including two}
+
+In this subsection let $p$ be \emph{any} prime, $E/\Q$ any
+elliptic curve and $G$ any fixed nontrivial finite abelian
+$p$-group. Use the full family of marked extensions ordered by the finite integer conductor.
+At $p=2$ both real and imaginary extensions are allowed.
+Use $A_H,\Gamma_H,\mathcal C,Y_t,b(C,K),m,\Sigma,W$ from
+Section~\ref{sec:fixed}, always with the \emph{actual} torsion
+image $\Delta_n$. In particular $\Sigma$ in this subsection
+denotes the covariance matrix. For $H<G$ write
+$g_H=\dim_{\Fp}\Sel_p(E/L_H)^{\Gamma_H}$.
+
+\begin{theorem}\label{thm:all-fixed}
+Uniformly for all fields in the family one has
+\[
+ W=\sum_{t=(C,K)}b(C,K)Y_t+O_{E,p,G}(1),\qquad
+             g_H=w_1(A_H)+O_{E,p,G}(1).
+\]
+Consequently, with $T=\log\log X$,
+\[
+ \E W=Tm+O(1),\qquad
+ \operatorname{Cov}(W)=T\Sigma+O(\sqrt T),\qquad
+ \frac{W-Tm}{\sqrt T}\ \Longrightarrow\ \mathcal N(0,\Sigma).
+\]
+The same statements hold if the first widths are replaced by $g_H$.
+For each $H<G$ and $1\le j\le e_H$ the coordinate tends to infinity
+in probability. The widths for all $j>e_H$ are uniformly bounded.
+\end{theorem}
+
+\begin{proof}
+Fix $j\ge1$ and $H$, put $L=L_H$, $\Pi=\Gamma_H$,
+$M=E[p^j]$, and put $S_j=\Sel_{p^j}(E/\Q)$. All bounds below
+can depend on $j$. Let $P$ be the inverse image under global
+restriction of $\Sel_{p^j}(E/L)$. Because a cocycle restricts
+to an invariant class, inflation--restriction gives
+\[
+ \ell_p(P)=\ell_p(\Sel_{p^j}(E/L)^\Pi)+O(1).
+\]
+Indeed the kernel and the missing invariant classes are
+controlled by $H^i(\Pi,M^{G_L})$, $i=1,2$, uniformly bounded
+by counting cochains. The Kummer sequence gives a surjection
+$\Sel_{p^j}(E/L)\to\Sel_{p^\infty}(E/L)[p^j]$ with kernel
+$E(L)[p^\infty]/p^jE(L)[p^\infty]$ of order at most $p^{2j}$.
+Taking invariants therefore alters lengths by $O(1)$, by the
+same bound on cochains in degree one. Thus
+\[
+              \ell_p(A_H/p^jA_H)=\ell_p(P)+O(1).
+\]
+This also proves the claimed comparison with $g_H$ for $j=1$.
+
+For the next step put $K_v=E(\Q_v)/p^j E(\Q_v)$ in local
+cohomology. At each good $\ell\ne p$ let $D_\ell=p^{k_\ell}K_\ell$,
+where $p^{k_\ell}$ is the ramification index in $L$. Put
+$D_v=K_v$ at $pN$ and at infinity. The space $P'$ with conditions
+$D_v^\perp$ agrees locally with the defining conditions for $P$
+away from this fixed finite set, by the residue norm proof of
+Lemma~\ref{lem:fixedlocal}. Hence its length differs by $O(1)$,
+bounded by the sum of the local $H^1$ lengths at the fixed places.
+Poitou--Tate for $D_v\subset K_v$, with the usual Tate convention
+at real places, gives the exact sequence
+\[
+ 0\to S^-\to S_j\to\bigoplus_v K_v/D_v\to (P')^\vee
+ \to S_j^\vee\to0.
+\]
+Taking lengths gives
+\[
+       \ell_p(P')=\sum_{\ell\nmid pN}\ell_p(K_\ell/D_\ell)
+                        +\ell_p(S^-),\qquad S^-\subset S_j .
+\]
+Here $S^-$ has conditions $D_v$. The two terms for $S_j$ and
+its dual cancel as in \eqref{eq:fixedfinite}. This finite-module
+comparison needs neither absence of global invariants nor odd
+order. Local Kummer images are self-annihilating also at two by
+local duality for the dual isogeny. At a real place Tate
+cohomology in degree one agrees with ordinary cohomology.
+See Milne, \emph{Arithmetic Duality Theorems}, I, Theorem 4.10,
+for the global sequence.
+
+The sum is the length of the good-prime group $B_H/p^jB_H$
+of Section~\ref{sec:fixed}, formed with the actual counts.
+Subtract the formula for $j-1$, taking length zero at level zero.
+This gives the uniform estimates, as each good local group has
+exponent at most $p^{e_H}$. Bounding the width at $e_H+1$
+suffices for all larger indices by monotonicity. The positivity assertion for the
+drifts follows by taking $C$ with $k_C(H)=e_H$ and the identity
+torsion class.
+
+Finally the proof of Lemma~\ref{lem:fixedcount} applies to this
+$Y$. At $p$ there are finitely many unit characters into $G$,
+since $(\Zp^\times)^{p^n}$ has finite index, also at $p=2$.
+For each such character of conductor $c$ use the outside count
+at $X/c$. Its leading coefficient at $\mathbf1$ is weighted by
+$1/c$, and $T$ changes by $O(1/\log X)$. No parity constraint
+is imposed on the Dirichlet characters. Proper subgroups give
+lower logarithmic order by exactly the same proof. Thus the
+generating function \eqref{eq:fixedpgf}, with a changed analytic
+factor, gives the same moment bounds and independent Poisson
+approximation. Apply the Poisson central limit theorem to the
+linear sum. A bounded vector affects the mean by $O(1)$ and the
+covariance by $O(\sqrt T)$ by Cauchy--Schwarz. This proves all
+the assertions.
+\end{proof}
+
+\subsection{Detection without a full matrix image}
+
+For the integral diagram let $p$ be odd. We require
+\begin{equation}\label{eq:scalar-criterion}
+   \text{the image on $E[p]$ contains a scalar $aI$ with $a\ne1$.}
+\end{equation}
+This allows some reducible images as well.
+
+\begin{lemma}\label{lem:scalar-detect}
+Every irreducible $E[p]$ satisfies \eqref{eq:scalar-criterion}.
+Under \eqref{eq:scalar-criterion}, $E(F)[p]=0$ and
+Lemma~\ref{lem:fixeddetect} holds for all $1\le u\le n$.
+\end{lemma}
+\begin{proof}
+Use $\Gamma,\Delta$ of Section~\ref{sec:irreducible}.
+In the full image case take $-I$. Otherwise for an irreducible
+action $p\nmid|\Gamma|$ and $\Delta\ne1$. If $|\Delta|$ is even,
+an involution in $\Delta$ is $-I$. Suppose $|\Delta|$ is odd.
+Its projective action over $\overline{\Fp}$ is faithful and every
+nonidentity element fixes exactly two lines. Put $m'=|\Delta|$.
+Counting pairs consisting of a nonidentity element and a fixed
+line gives
+\[
+           \sum_i(1-1/s_i)=2(1-1/m'),
+\]
+where $i$ runs over orbits of lines with nontrivial stabilizer,
+of orders $s_i$. Each term is at least $2/3$ and at most
+$1-1/m'$, so there are exactly two such orbits and both
+lines are fixed by the entire group. Normality makes the pair
+$\Gamma$-stable. The two lines must be exchanged by some element
+of $\Gamma$, since otherwise all elements would commute, hence
+preserve the rational eigenlines of complex conjugation.
+For an element $g$ fixing both lines, multiply $g$ by its
+conjugate under an exchanging element. The product is
+$\det(g)I$. If all such determinants are one, then the
+determinant image has order at most two, forcing $p=3$.
+But $|\operatorname{SL}_2(\mathbf F_3)|=24$ has no nontrivial
+odd divisor prime to three. This is a contradiction.
+
+Now suppose \eqref{eq:scalar-criterion}. There are no rational
+$p$-torsion points other than zero, hence none over a Galois
+$p$-extension, by the fixed-vector property of a finite
+$p$-group. In the image at level $p^n$ take a lift of $aI$
+and raise it to a sufficiently large $p$-power. It becomes the
+scalar Teichm\"uller lift of $a$ because after division by this
+scalar the lift belongs to the congruence kernel, a $p$-group.
+The scalar minus one is a unit, so the central-element argument
+of Lemma~\ref{lem:fixeddetect} works without change.
+\end{proof}
+
+\input{fixed-profile}
+
+\subsection{The corrected integral diagram}
+\label{sec:fixed-corrected}
+
+Keep \eqref{eq:scalar-criterion}. Write $S_{\rm bad}=\{v:v\mid pN\}$
+and let $\theta_v:G_{\Q_v}\to G$ be a local marking. For
+$H\le G$ let $M_{v,H}/\Q_v$ be the local field cut out by
+the composite with $G/H$. Put
+\[
+ D_H=\bigoplus_{v\in S_{\rm bad}} E(\Q_v)/
+                 N_{M_{v,H}/\Q_v} E(M_{v,H}).
+\]
+These groups are finite, killed by $|G|$ and have natural
+surjections $D_H\to D_J$ for $H\le J$. We give a construction
+involving only the base curve and one of finitely many local
+profiles. Trivial subgroups are written $1$.
+
+Use the exact sequence
+\begin{equation}\label{eq:base-extra}
+     T_{\rm base}:=\varprojlim S_j \longrightarrow D_1
+      \xrightarrow{\,b_0\,} A_{\rm bad}
+      \longrightarrow \X_\Q\longrightarrow0 .
+\end{equation}
+Here $A_{\rm bad}$ is the dual of the direct limit of the base
+Selmer groups with the following local modifications. At each
+$v\in S_{\rm bad}$ use the annihilator of the norm image in
+$K_{v,j}$ from $M_{v,1}$. Elsewhere keep the Kummer condition.
+This prescription uses just the profile and makes sense even
+for synthetic local data. The sequence follows by the finite
+comparison and inverse limit of Lemma~\ref{lem:fixedlocal},
+since the local quotient is $D_1/p^jD_1$. More generally the
+same prescription allows independent choices of norm conditions
+at finitely many good and bad places, with local quotient the corresponding
+direct sum. The maps on these sequences are the natural
+projections, by adjointness. More explicitly, the
+annihilator of the norm image is the inverse image of the kernel
+of restriction on $H^1(\Q_v,E)$ to the local extension, by
+local duality. The restriction test there is independent of
+$j$. With $E(\Q)[p]=0$ the global coefficient inclusions thus
+identify the modified groups with the $p^j$-torsion of their
+direct limit, and the local quotient maps in the inverse system
+are reduction on points.
+
+Choose a lift $s_0:\Zp^d\to A_{\rm bad}$ of the generators in
+\eqref{eq:fixedbase}. Define $U_{\rm bad}:\Zp^d\to D_1$ on the
+first $\rho$ columns by localization of a basis of $T_{\rm base}$.
+For $i>\rho$ choose a preimage under $b_0$ of $-s_0(D_0e_i)$.
+Write $U_{{\rm bad},H}$ for the resulting map to $D_H$.
+
+\begin{theorem}\label{thm:corrected-diagram}
+Assume \eqref{eq:scalar-criterion}. Use the Poisson groups
+$B(C)$ from Section~\ref{sec:fixed} with actual torsion image
+and the independent local profile of Lemma~\ref{lem:fixed-profile}.
+Form the simultaneous diagram
+\[
+ \mathcal A'_H=
+ \frac{\Zp^d\oplus B_H\oplus D_H}
+      {\{(D_0v,\iota_H v,U_{{\rm bad},H}v):v\in\Zp^d\}}.
+\]
+Use the same projections and reverse arrows and the same
+exceptional convention as in \eqref{eq:fixedmodel}.
+The total variation error for the actual diagram in the full
+conductor family is $O_{E,p,G}(T^{-1/2})$. With the actual
+good-prime groups and actual local profile the formula holds
+except on a set of probability $O((\log X)^{-\eta})$ for some
+$\eta>0$. In particular the original model applies when each
+$D_H=0$. No assertion that $D_H$ always has exponent dividing
+$\exp(G/H)$ is required.
+\end{theorem}
+
+\begin{proof}
+First take the actual data. The detection event $\mathcal D$
+of Lemma~\ref{lem:fixeddiag} holds with the claimed probability
+by Lemma~\ref{lem:scalar-detect} and the refined counting bound.
+For the full field use the comparison sequence with both sets
+of places. Its middle local term is $B\oplus D_1$, with
+$B=\bigoplus_C B_F(C)$. Restriction and local adjointness identify
+its next term with $A_1$ as in Lemma~\ref{lem:fixedlocal}, since
+$E(F)[p]=0$. Projecting away $B$ gives \eqref{eq:base-extra}.
+The map $A_1\to A_{\rm bad}$ is onto by exactness and surjectivity
+on the local terms. Lift $s_0$ through it to $s:\Zp^d\to A_1$.
+
+The first $\rho$ relations are localizations of the same
+$T_{\rm base}$ basis. For each $i>\rho$ lift $-s(D_0e_i)$ to
+$B\oplus D_1$. Its last component differs from $U_{\rm bad}e_i$
+by the image of an element of $T_{\rm base}$ by
+\eqref{eq:base-extra}. Subtract its simultaneous localization
+to obtain exactly the chosen last component. This gives a
+matrix of relations $(D_0,U,U_{\rm bad})$ with $U$ mapping
+to $B$. For every $H$ project these relations to
+$\Zp^d\oplus B_H\oplus D_H$. They give a full presentation by
+the generation and relation argument of \eqref{eq:fixedpresent}.
+
+For each $C$ project instead onto the auxiliary comparison
+using only $B_F(C)$, with the original Kummer conditions at
+$S_{\rm bad}$. At level $h_C$ its strict group vanishes on
+$\mathcal D$. As in Lemma~\ref{lem:fixeddiag} this forces a
+split block of $d$ full-length coordinates for the component
+of $U$ in $B_F(C)$. Independent row operations on these
+good-prime groups put $U$ in the prescribed form and preserve
+the bad components. The reverse arrow for $H\le J$ multiplies
+any lift by $[J:H]$, by the restriction--corestriction formula.
+It is well-defined on the bad terms too, since a norm from
+$M_{v,J}$ multiplied by $[M_{v,H}:M_{v,J}]$ is a norm from
+$M_{v,H}$, and this local degree divides $[J:H]$.
+
+For clarity, the isomorphism type does not depend on the
+auxiliary choices. Changes of the basis of $T_{\rm base}$ and
+addition of its images to the last columns give right changes
+of variables preserving $D_0$, compensated on the good blocks
+by the inverse changes on their distinguished summands.
+A change of $s_0$ is given by $b_0$ applied to a map from
+$\Zp^d$ into $D_1$. The corresponding change of the bad
+columns by that map times $D_0$, up to the preceding operations,
+is absorbed by adding a map of the first ambient factor to the
+last. All changes commute with projection. Finally apply
+Lemma~\ref{lem:fixed-profile} and contraction of total variation.
+The missing-summand convention costs a negative power of $\log X$. For
+the identity type $t$ of each $C$, bound
+$\Prob(Y_t<d)\le 2^d\E[2^{-Y_t}]$ by
+\eqref{eq:fixed-profile-pgf}, and similarly for $Z_t$.
+\end{proof}
+
+
+\begin{corollary}\label{cor:corrected-cov}
+Under \eqref{eq:scalar-criterion} the covariance error in
+Theorem~\ref{thm:all-fixed} is $O(1)$.
+\end{corollary}
+\begin{proof}
+For $j\le e_H$ the good-prime component of the relation map
+modulo $p^j$ is injective on $R_j^d$, by choosing a cyclic
+subgroup with $k_C(H)=e_H$. Cancelling its length in the
+presentation gives
+\[
+       w_j(A_H)=w_j(B_H)+w_j(D_H)
+\]
+on the detection event, with the actual data. The error on its
+complement is uniformly bounded by Theorem~\ref{thm:all-fixed}.
+Its contribution to covariances is $o(1)$ by Cauchy--Schwarz
+and the power saving in $\log X$. Also $g_H=w_1(A_H)$ since $E(L_H)[p]=0$.
+The bad-prime widths are
+bounded functions of the profile. Lemma~\ref{lem:fixed-profile}
+bounds their mixed covariances with $Y$, completing the proof.
+\end{proof}
+
+\paragraph{Why the prime two has a different role for stability.}
+Even the simultaneous stability claim for $G=C_2$ would be false
+for every $E/\Q$. Take square-free signed integers $d\equiv1\bmod
+8N$. These are fundamental discriminants apart from the trivial
+case. The coprime twist formula gives
+\[
+               w(E^d)=w(E)\chi_d(-N)=w(E)\operatorname{sgn}d
+\]
+by the local square conditions at $2N$. See
+\href{https://arxiv.org/abs/2303.07883}{Kellock and Dokchitser,
+Theorem 2.15}. Each sign has positive lower density among all
+quadratic fields in conductor order, by square-free counting
+in the two reduced residue classes for $|d|$. Choose the sign
+giving $w(E^d)=-1$. By
+\href{https://annals.math.princeton.edu/2010/172-1/p11}{T.~Dokchitser
+and V.~Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients
+modulo squares}, Theorem 1.4}, the $2^\infty$-Selmer corank of $E^d$ is odd.
+The isogeny decomposition of restriction of scalars adds this
+corank to that of $E$ in the quadratic field. Hence corank
+stability fails on a set of positive lower density. This argument
+does not infer odd Mordell--Weil rank from Selmer parity.
+

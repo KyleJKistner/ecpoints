@@ -1,0 +1,136 @@
+\section{Full Selmer and Tate--Shafarevich groups in degree \texorpdfstring{$p$}{p}}
+\label{sec:bulk}
+
+Specialize the unrestricted tame conductor family of Section~\ref{sec:fixed}
+to $G=C_p$. Put $g=g_{\{1\}}$, $T=\log\log X$ and
+\[
+ S=\Sel_{p^\infty}(E/F),\qquad
+ P=\Sha(E/F)[p^\infty],\qquad
+ \overline P=P/P_{\rm div}.
+\]
+The subscript $\mathrm{div}$ denotes the maximal divisible subgroup.
+The last group is finite even if $P$ is infinite.
+For a cofinitely generated discrete $p$-primary group $U$ put
+$d_p(U)=\dim_{\Fp}U[p]$. For a $G$-module $U$ of this kind let
+$b(U)$ be the largest number of copies of the \emph{trivial}
+$\Fp[G]$-module $\Fp$ that split off together as a $\Zp[G]$-direct
+summand. Let $m_1(U)$ be the number of factors of order exactly $p$
+in the abstract abelian group $U/U_{\rm div}$.
+
+\begin{theorem}\label{thm:bulk}
+For each $U\in\{S,P,\overline P\}$ write
+$U\simeq \Fp^{b(U)}\oplus U'$ equivariantly. The random variable
+\[
+ \rk E(F)+\rk_{\Zp}\X_F+
+ \sum_{U\in\{S,P,\overline P\}}\bigl(|b(U)-g|+d_p(U')\bigr)
+\]
+has uniformly bounded exponential moments of every fixed positive
+order as $X\to\infty$. In particular, for every statistic
+\[
+       Z\in\{b(U),\ m_1(U),\ d_p(U),\ \dim_{\Fp}U[p]^G:
+                     U=S,P,\overline P\}
+\]
+we have, jointly with the same standard normal variable on the right,
+\[
+ \frac{Z-\mu_p T}{\sqrt{\nu_p T}}\ \Longrightarrow\ \mathcal N(0,1),
+ \qquad
+ \mu_p=\frac{p^2+1}{p(p^2-1)},\qquad
+ \nu_p=\frac{p^2+3}{p(p^2-1)} .
+\]
+For every fixed $a\ge1$ the statistic $\log_p\#U[p^a]$ has this same
+limit after the same centering and scaling.
+\end{theorem}
+
+\begin{proof}
+Choose $\sigma$ generating $G$, set $z=\sigma-1$ and
+$N_G=\sum_{h\in G}h$. Write
+\[
+ R=\Res_{F/\Q}E,\qquad J=\ker(\Tr:R\longrightarrow E),\qquad
+ W=\Sel_{p^\infty}(J/\Q).
+\]
+Over $\overline\Q$ the trace adds $p$ coordinates. Thus its kernel
+is connected, and $z$ factors through $J$. The lattice of the twist
+$J$ is the augmentation ideal of $\Z[G]$, isomorphic to
+$\Z[\zeta_p]$ by sending $(\sigma-1)f$ to $f(\zeta_p)$.
+In particular $W$ is a module over $\OO=\Zp[\zeta_p]$.
+Put $\lambda=\zeta_p-1$, $t=\dim_{\Fp}W[\lambda]$ and $u=(p-1)t$.
+The filtration by powers of $\lambda$ gives $d_p(W)\le u$.
+
+We check the moment input explicitly. Use
+\href{https://arxiv.org/pdf/2207.05143}{Smith, \emph{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}},
+Definition~2.2, Theorem~2.6 and Example~3.9, with twistable module
+$E[p^\infty]\otimes_{\Zp}\OO$ and characters of order $p$.
+Take the fixed set of places to include $\infty,p$ and all bad primes,
+with the usual Kummer conditions there. At other places the local
+$p^\infty$ Kummer image is zero. In the unramified case the
+unramified cohomology of the divisible module is also zero since
+Frobenius minus one is surjective on the torsion module.
+Thus these are the automatic conditions of
+\href{https://arxiv.org/pdf/2207.05674}{Smith I}, Definition~4.3.
+The residual module is $E[p]$, irreducible by the full image assumption. Its only
+submodules are zero and itself, and the quotient of the divisible
+module by the latter is identified with the original module by
+$\lambda$. Hence both Tamagawa ratios of Smith II, Definition~2.4,
+are one. There is no rational $\lambda$-torsion, so the residual
+Selmer group in that theorem identifies with $W[\lambda]$.
+Every character of order $p$ is admissible. Smith's height omits the
+fixed places and is at most our conductor. The larger character
+family of height at most $X$ has size $O(X)$ by his Proposition~8.1,
+as its logarithmic exponent is zero. Our marked family has size
+$\asymp X$ by the conductor count of Section~\ref{sec:fixed}.
+Consequently for each fixed integer $j\ge1$
+\[
+                      \limsup_{X\to\infty}\E p^{jt}<\infty .
+\]
+Indeed $(p^2)^{200j}\le\log\log X$ eventually, as required there.
+
+Shapiro identifies $S$ with $\Sel_{p^\infty}(R/\Q)$, with the
+permutation action (replacing $\sigma$ by its inverse is harmless).
+The embedding $J\to R$ induces an injection on global $H^1$ of
+$p$-power torsion, since the quotient is $E$ and $E(\Q)[p^\infty]=0$.
+Functoriality gives
+\[
+ zS\subset W\subset S,\qquad N_G S\subset S_0,\qquad
+ (p,z)S\subset S_0+W,
+\]
+where $S_0$ denotes the image of $\Sel_{p^\infty}(E/\Q)$ under the
+diagonal, and the last inclusion uses $p-N_G\in(z)$.
+Any subquotient of a cofinitely generated $p$-primary group has
+$p$-rank at most that of the group, by the structure theorem or
+duality over $\Zp$. Thus $d_p(S_0+W)\le d+u$, with
+$d=\dim_{\Fp}\Sel_p(E/\Q)$. Since $S_{\rm div}\subset pS$,
+\[
+ \rk E(F)\le \rk_{\Zp}\X_F\le d+u,\qquad
+ g\le d_p(S)\le g+u .
+\]
+For the second bound use $S[p]=\Sel_p(E/F)$ and apply $z$ to $S[p]$.
+Here $E(F)[p]=0$ since any nonzero representation of a finite
+$p$-group in characteristic $p$ has nonzero invariants, whereas
+$E(\Q)[p]=0$.
+
+The Kummer sequence gives $P=S/S_{\rm MW}$ with $S_{\rm MW}$
+divisible. Moreover $\overline P=S/S_{\rm div}$, since a divisible
+subgroup is an additive direct summand and the remaining quotient
+by the maximal one is finite. For every $U$ under consideration the
+image of $S[p]^G$ in $U[p]^G$ has dimension at least $g-(d+u)$, and
+$d_p((p,z)U)\le d+u$. The image of $U[p]^G$ in $U/(p,z)U$
+therefore has dimension at least $g-2(d+u)$. Its dimension equals
+$b(U)$, since independent images lift to a trivial submodule and
+a linear retraction on $U/(p,z)U$ supplies an equivariant splitting.
+Conversely every such summand injects into this quotient. We obtain
+\[
+ g-2(d+u)\le b(U)\le m_1(U)\le d_p(U)\le g+u,\qquad
+ d_p(U')\le 2d+3u .
+\]
+Also $b(U)\le\dim_{\Fp} U[p]^G\le d_p(U)$ and
+$0\le\log_p\#U[p^a]-b(U)\le a\,d_p(U')$.
+The moment estimate proves the first assertion. The joint convergence
+now follows from Corollary~\ref{cor:fixedclt} and Slutsky's lemma.
+\end{proof}
+
+The complementary group $U'$ has tight $p$-rank, equivalently its
+Pontryagin dual has a tight number of $\Zp$-generators.
+The argument gives no tight bound on the exponents of its finite
+cyclic factors. It also does not show that the probability of a
+positive rank increment tends to zero.

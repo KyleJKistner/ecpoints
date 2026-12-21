@@ -1,0 +1,3 @@
+p=3, precision=5, 135 comparisons, 72 reversed signs detected above level one.
+p=5, precision=5, 375 comparisons, 240 reversed signs detected above level one.
+p=7, precision=5, 735 comparisons, 504 reversed signs detected above level one.

@@ -1,0 +1,127 @@
+\subsection{Growth in the second layer for higher order projections}
+\label{sec:isogeny-second}
+
+Suppose $a\ge2$, still with the nonsplit residual sequence.
+Let $b_\chi$ count the effective width-one primes outside $S_0$
+with projected inertia order $p^k$, $1\le k<a$. Put
+\[
+ d_{2,\chi}=\dim_{\Fp}(\pi\X_\chi/\pi^2\X_\chi),\qquad
+ \rho=\frac{p-1}{|\Delta|}\sum_{k=1}^{a-1}N_k p^{k-a}.
+\]
+\begin{theorem}\label{thm:isogeny-second}
+For every twist,
+\[
+ d_\chi+d_{2,\chi}\ge n_1+b_\chi-O_{E,p}(1).
+\]
+For every $\delta>0$ the probability that
+$d_{2,\chi}\ge(\rho-\delta)\log\log X$ tends to one, and $\rho>0$.
+The total variation distance between the laws of $\X_\chi$ and
+a cokernel sampled by the Haar rule of Theorem~\ref{thm:abelian-full} tends to one,
+even after forgetting $\mathcal A_\chi$.
+\end{theorem}
+
+\begin{proof}
+Write $R=\OO/\pi^2$, and take all dimensions over $\Fp$.
+Since $e=\varphi(p^a)\ge2$, the module
+$V_2=T_\chi/\pi^2=D_\chi[\pi^2]$ is
+$V\otimes_{\Fp}R(\zeta^{-\chi})$.
+It contains $L_2=L\otimes_{\Fp}R(\zeta^{-\chi})$ with quotient
+$M_2=M\otimes_{\Fp}R(\zeta^{-\chi})$. Write $W_{2,v}$ for the
+preimage of the infinite Kummer condition under
+$H^1(\Q_v,V_2)\to H^1(\Q_v,D_\chi)$. We construct local conditions $B_v$ on $L_2$
+mapping into $W_{2,v}$.
+
+Use zero at $S_0$ and the unramified condition at every good
+$q\ne p$ where $\chi$ is unramified. At the latter primes
+$W_{2,q}$ is unramified by good reduction, and
+$\dim B_q=h_q^0(L_2)$ by Frobenius coinvariants.
+At a ramified good prime of width zero take zero, since neither
+residual character has a fixed vector and $h_q^0(L_2)=0$.
+
+At any remaining ramified good prime use $s=p^{a-k}$ and $u$
+as in Lemma~\ref{lem:abelian-effective}. We have
+\[
+ e-s\ge (p-2)p^{a-1}\ge 3.
+\]
+The infinite local condition is zero. Thus $W_{2,q}$ is the
+injective connecting image of $D_\chi^{G_q}/\pi^2D_\chi^{G_q}$.
+An invariant represented by $z/\pi^t$ gives the cocycle
+$dz/\pi^t\bmod\pi^2$ under the identification with $V_2$.
+
+\paragraph{Effective primes.}
+Set $r=\min(s,2)$. Both residual characters are locally trivial,
+and $h_q^0(L_2)=h_q^0(M_2)=r$ because the inertia difference
+has valuation $s$ and $v_\pi(1-u)\ge s$. Lift a generator of
+$L$ to $z\in T_pE$. Untwisted inertia fixes $z$ and untwisted
+Frobenius fixes it modulo $p$. Since $e\ge s+2$, the connecting
+cocycle for $z/\pi^s$ is $L_2$-valued, with only the scalar twist
+contributing. Its value on an inertia generator is a unit times
+$z$ modulo $\pi^2$. Its class in $W_{2,q}$ generates an
+$R$-module of dimension $r$, since $z/\pi^s$ has exact length
+$s$ and the invariant group is killed by $\pi^s$.
+
+At width two take for $B_q$ the span over $R$ of this class
+on $L_2$. Its dimension is $r$ since the local sequence splits
+at width two. At width one take $B_q=H^1(\Q_q,L_2)$.
+Indeed local Euler characteristic and duality give dimension
+$2r$ for this space, since $q\equiv1\bmod p$ and the inverse
+scalar twist has the same invariant dimension. The invariant
+calculation of Lemma~\ref{lem:abelian-effective} gives
+$h_q^0(V_2)=r$ at width one. Hence the kernel of the map on
+$H^1$ from $L_2$ to $V_2$ has dimension $r$ by the cohomology
+sequence. Its image has dimension $r$ and is exhausted by the
+connecting classes just constructed. The contribution
+$\dim B_q-h_q^0(L_2)$ is therefore $r$ at width one and zero
+at width two.
+
+\paragraph{Ineffective primes.}
+Here $b=v_\pi(1-u)$ satisfies $1\le b\le s/p$, so $s\ge3$
+and $V_2$ is unramified. Take $B_q$ unramified, contributing
+zero. At width two the invariant summands have length $b$.
+The connecting cocycles vanish on inertia since $s-b\ge2$.
+Their space has dimension $2\min(b,2)$, equal to the dimension
+of the unramified space on $V_2$ by Frobenius coinvariants.
+
+At width one choose a basis $e_1,e_2$ with $e_1$ spanning $L$
+and untwisted Frobenius sending $e_2$ to $e_2+e_1$.
+In the coinvariants on $V_2$ the relation
+$e_1=-(1-u)e_2$ shows that the unramified image from $L_2$
+lies in $\pi H^1_{\rm ur}(\Q_q,V_2)$.
+This last space lies in $W_{2,q}$, since multiplication by
+$\pi$ factors through reduction to $V$ followed by
+$D_\chi[\pi]\hookrightarrow D_\chi[\pi^2]$, and the residual
+condition is unramified at an ineffective prime.
+
+\paragraph{Global comparison.}
+Greenberg--Wiles on the finite $\Fp$-module $L_2$, dropping the
+nonnegative dual Selmer dimension, now gives
+\[
+ \dim\Sel_B(L_2)\ge n_1+b_\chi-O_{E,p}(1).
+\]
+Indeed $r=1$ for $k=a$ and $r=2$ for $k<a$, while the global
+invariants and the terms at $S_0$ are bounded. The kernel on
+passing to the Selmer space on $V_2$ has dimension at most
+$h^0(M_2)\le2$. Passing next to
+$\Sel_{p^\infty}(A_\chi/\Q)[\pi^2]$ costs at most
+$\dim D_\chi^{G_\Q}/\pi^2D_\chi^{G_\Q}\le4$ by finiteness
+of the invariant group. The target has dimension
+$d_\chi+d_{2,\chi}$ by duality, proving the deterministic bound.
+
+Corollary~\ref{cor:isogeny-poisson} gives $b_\chi$ within
+$o(1)$ in total variation of $\operatorname{Pois}(\rho T)$, hence
+$b_\chi/\log\log X\to\rho$ in probability. Multiplying an element
+projecting to a generator by $p$ exhibits a cyclic subgroup with
+$k=a-1$, so $\rho>0$. Equation~\eqref{eq:isogeny-exact} gives the
+claimed probabilistic lower bound.
+
+For the Haar model the second layer dimension is the nullity
+of $H/\pi\bmod\pi$ by Smith normal form. This matrix is uniform
+symmetric, since the off-diagonal entries are free and the skew
+scalar $\zeta-\zeta^{-1}$ has valuation one. For each nonzero
+vector the probability of membership in the kernel is $p^{-d}$
+in size $d$, by change of basis. The expected number of nonzero
+kernel vectors is thus at most one, uniformly in $d$.
+Testing whether the second layer dimension exceeds
+$(\rho/2)\log\log X$ separates the two marginal laws with
+probability tending to one, and hence also the joint laws.
+\end{proof}

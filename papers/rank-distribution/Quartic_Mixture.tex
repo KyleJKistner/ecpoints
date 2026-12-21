@@ -1,0 +1,238 @@
+\input{style}
+\hypersetup{pdftitle={The quartic rank mixture and a large tail}}
+\newcommand{\DK}{D_K}
+\newcommand{\WS}{W_S}
+\newcommand{\WD}{W_D}
+\newcommand{\kk}{\kappa}
+\newcommand{\dir}{\delta}
+\newtheorem*{main}{Theorem A}
+\newtheorem*{mainb}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE\quad / \quad ARITHMETIC STATISTICS\hfill 20 DECEMBER 2026}
+\vspace{15pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} The quartic rank mixture and a large tail\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} Why one fixed quadratic field can affect a positive fraction of all quartics\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix $E/\Q$. Count isomorphism classes of degree-four number fields $F$ by absolute discriminant $D_F\le X$. Write
+\[
+   g(F)=\rk E(F)-\rk E(\Q),\qquad s(J)=\corank_{\Z_2}\Sel_{2^\infty}(E/J).
+\]
+Let $K$ range over quadratic fields, with quadratic character $\chi_K$, and set
+\[
+ a_K=\rk E^{\chi_K}(\Q),\qquad
+ w_K=\frac{\operatorname*{Res}_{s=1}\zeta_K(s)}
+ {2^{1+r_2(K)}D_K^2\zeta_K(2)},\qquad W_D=\sum_K w_K .
+\]
+Here $r_2$ counts complex pairs. Let $D_4$ denote the dihedral group of order eight. The $D_4$ quartics comprise approximately $17.11\%$ of the full family [B].
+
+\begin{main}
+For every fixed $E$, each $K$ contributes a limiting fraction $w_K/(W_D+W_S)$ of \emph{all} quartics, with $W_S$ in Section 1. On this part of the family $g(F)\ge a_K$. In particular there is an explicit fixed $E$ for which
+\[
+ \boxed{\quad\liminf_{X\to\infty}\Prob_{D_F\le X}\big(g(F)\ge 32\big)>0.042.\quad}
+\]
+This example uses the curve of Elkies, Klagsbrun and Li and a single quadratic subfield. No rank upper bound or conjecture is needed.
+\end{main}
+
+\begin{mainb}
+Suppose $E[2]$ has image $S_3$ and $E$ has type $I_1$ at a prime $q>3$. For $D_4$ quartics, the limiting law of $s(F)-s(\Q)$ is
+\[
+  \frac1{\WD}\sum_K w_K
+ \left((1-p_K)\dir_{b_K}+p_K\dir_{b_K+1}\right),\qquad b_K=s(K)-s(\Q),
+\]
+where $\dir_j$ is a point mass and $p_K$ is explicit in Section 2. Under finiteness of the two-primary Tate--Shafarevich groups, the same formula gives the rank law with $b_K=a_K$. Sections 3--4 give bounds without finiteness.
+\end{mainb}
+\vfill
+\noindent{\footnotesize\color{muted}Proposed deductions for specialist review. The $S_4$ rank distribution remains open here. No priority or formal verification claim is made.}
+\newpage
+\section{Counting the quadratic subfields}
+
+By Bhargava [B, Theorems 1 and 4], groups other than $D_4$ and $S_4$ account for $o(X)$ quartics, and the $S_4$ count is asymptotic to $\WS X$, where
+\[
+              \WS=\frac5{24}\prod_q(1+q^{-2}-q^{-3}-q^{-4}).
+\]
+The $D_4$ counting argument below is the subfield decomposition of Cohen, Diaz y Diaz and Olivier [CDO]. For a fixed quadratic $K$, write $\delta(F/K)$ for the norm of the relative discriminant ideal. Then $D_F=D_K^2\delta(F/K)$. By [BSW, Theorem 2] the number of quadratic extensions of $K$ with $\delta(F/K)\le Y$ is asymptotic to
+\[
+    \frac{\operatorname*{Res}_{s=1}\zeta_K(s)}{2^{r_2(K)}\zeta_K(2)}Y .
+\]
+The automorphism weight $1/2$ in [BSW] is removed here. The infinite-place mass is one at a real place and $1/2$ at a complex place. At a finite place of norm $Q$ the unrestricted mass including the factor $1-Q^{-1}$ is $1-Q^{-2}$.
+
+Each $D_4$ quartic has a unique quadratic subfield. The nonidentity automorphism of $K$ cannot extend to an automorphism of $F$, since then $F/\Q$ would be Galois. Thus the same unmarked quartic gives two $K$-isomorphism classes. The only other possibilities in this tower are cyclic or biquadratic fields, contributing $o(X)$ even with markings. Dividing by two gives $w_K X$ asymptotically. All arithmetic statistics used below are invariant under conjugation of the marking.
+
+\paragraph{A uniform bound to justify summation.}
+Uniformly in quadratic $K$, the number of quadratic extensions of relative discriminant norm at most $Y\ge1$ is $\ll_\eps D_K^{1/2+\eps}Y$. Indeed class field theory gives boundedly many choices at infinity and above two, a unique ramified quadratic character on units at each selected odd prime, and at most $\#\mathrm{Cl}(K)[2]\ll D_K^{1/2}\log(2D_K)$ choices once the unit characters are fixed. The number of possible odd ideal parts is at most the number of integral ideals of norm $\le Y$, which is $\ll Y\log(2D_K)$. To see the last estimate, write the ideal coefficients as $1*\chi_K$. For divisors up to $D_K$ sum trivially over divisors first. For larger divisors, sum over the complementary factor $\le Y/D_K$ and use cancellation over complete periods of $\chi_K$, at cost $O(D_K)$ per factor.
+
+Hence after division by $X$ the contributions are dominated by $O_\eps(D_K^{-3/2+\eps})$. The sum converges for $\eps<1/2$. It follows by truncation that the dihedral count is asymptotic to $\WD X$ and the same mixing rule holds for any bounded statistic with limits over the individual bases.
+\newpage
+\section{Top parity for every elliptic curve}
+
+For $F/K$ quadratic let $\alpha$ be the corresponding character of $K$. The two eigenspaces, or the isogeny decomposition of the restriction of scalars, give
+\[
+ g(F)=a_K+\rk E^\alpha(K),\qquad
+ s(F)-s(\Q)=b_K+\corank_{\Z_2}\Sel_{2^\infty}(E^\alpha/K).
+\]
+For the second identity use global and local Shapiro with the Kummer conditions, and isogeny invariance of corank. The rank version proves the first assertion of Theorem A.
+
+For a local quadratic character $\beta$ of $K_v$ set
+\[
+ c_v(\beta)=w(E^\beta/K_v)\,\beta(-1),\qquad
+ m_v(\beta)=\begin{cases}(\Nm v)^{-\mathrm{condexp}(\beta)}&v\text{ finite},\\
+ 1&v\text{ infinite}.\end{cases}
+\]
+Here $w$ denotes the local root number and evaluation uses local reciprocity. Define
+\[
+ \boxed{\quad p_K=\frac12\left(1-\prod_v
+      \frac{\sum_\beta m_v(\beta)c_v(\beta)}
+           {\sum_\beta m_v(\beta)}\right).\quad}
+\]
+At any good finite place, including dyadic ones, $w(E^\beta/K_v)=\beta(-1)$. This follows by splitting the unramified Weil representation into two unramified characters after unitary normalization, and using the quadratic epsilon-factor identity. Their unramified factors cancel by the determinant. Thus the product is finite.
+
+By [DD, Corollary 1.6] both $(-1)^{s(F)}=w(E/F)$ and $(-1)^{s(K)}=w(E/K)$ hold unconditionally, as both are quadratic extensions of a field of definition of $E$. Consequently
+\[
+ (-1)^{s(F)-s(K)}=w(E^\alpha/K)=\prod_v c_v(\alpha_v),
+\]
+using induction of global root numbers and $\prod_v\alpha_v(-1)=1$. By [BSW] the local quadratic characters at finitely many places have independent limiting probabilities proportional to $m_v$, since the automorphism order of any quadratic algebra is two. Thus $p_K$ is the limiting probability of odd top corank. At a real place the two characters have equal weights and opposite $c_v$, giving $p_K=1/2$ for real $K$.
+
+\paragraph{Semistable case.}
+At a multiplicative place let $\eta$ be the unramified quadratic or trivial character making the reduction split. The special representation gives $c_v(\beta)=(-1)^{[\eta\beta=1]}$ [DD, \S3]. Since $\sum_\beta m_v(\beta)=2(1+1/\Nm v)$ and the negative term has weight one, the mean is $1/(1+\Nm v)$. A complex place contributes $-1$. For imaginary $K$ and semistable $E/\Q$ this gives $p_K=(1+\prod_{v\mid N_E}(1+\Nm v)^{-1})/2$.
+
+\newpage
+\section{Controlling the top rank and the exceptional quadratic base}
+
+Suppose $E[2]$ has image $S_3$ over $\Q$, and let $K_*$ be the unique quadratic field in $\Q(E[2])$. For every $K\ne K_*$ the image remains $S_3$ over $K$. Smith [S, Example 3.3 and Theorem 2.14] gives
+\[
+        \corank_{\Z_2}\Sel_{2^\infty}(E^\alpha/K)\in\{0,1\}
+                \quad\text{for almost every quadratic character }\alpha\text{ of }K .
+\]
+For clarity, the residual module is irreducible, so all twists are favored and there is no proper nonzero cofavored submodule. The principal polarization supplies alternating structure. In each fixed local profile, the limiting alternating transition law of [S] is supported on sequences eventually equal to zero or one: each state at least two has a positive probability of a strict decrease and the states cannot increase. The terminal value is the corank by the structure theorem for cofinitely generated groups. Finite-level ranks suffice here as well, by bounding the chance of corank at least two by the chance the $j$th rank is at least two and then taking $j$ to infinity. Smith's ordering by ramified primes outside the fixed set agrees with conductor ordering up to a constant in each of finitely many local profiles, so the conclusion holds by relative discriminant.
+
+\paragraph{The exceptional base has positive mass.}
+For $K=K_*$ the residual image is $C_3$, so [S, Example 3.2] leaves the connecting-map condition. Assume type $I_1$ at an odd $q>3$. Local Tate uniformization after an unramified extension shows that a tame inertia element acts on $E[4]$ by $1+U$, where $U$ is the elementary upper off-diagonal matrix in suitable coordinates. Indeed the Tate parameter has valuation one, and adjoining its fourth root over the maximal unramified extension is totally ramified of degree four. The square $\sigma$ of this element acts trivially on $E[2]$, hence belongs to $G_{K_*}$, and acts by $1+2U$ on $E[4]$.
+
+For the sequence $0\to E[2]\to E[4]\xrightarrow{2}E[2]\to0$, evaluation of the connecting map for $\langle\sigma\rangle$ at $\sigma$ is exactly $U\bmod2$. Any equivariant automorphism commuting with the connecting maps [S, Definition 2.9] must commute with this nonzero nilpotent. But the centralizer of $C_3$ in $\GL_2(\F_2)$ is $C_3$ itself, and a nonidentity element cannot preserve the kernel line of the nilpotent. Hence only the identity qualifies. This proves the same corank conclusion over $K_*$ and finishes Theorem B by Sections 1--2. Without the $I_1$ hypothesis the result for all $K\ne K_*$ remains, with the missing weight bounded by $w_{K_*}$ before normalization.
+
+The combined curve hypotheses hold for a density-one set ordered by naive height, by Duke's large-image result and the elementary sieve at primes $q>3$ in Section 2 of the earlier note \emph{All Degrees}.
+\newpage
+\section{Tail bounds and the remaining uncertainty}
+
+Write $\Prob_D$ for sampling within $D_4$ quartics, with the discriminant cutoff suppressed. For curves satisfying the hypotheses of Theorem B, put
+\[
+ A_j=\sum_{a_K\ge j} w_K,\qquad B_j=\sum_{a_K=j-1}w_Kp_K .
+\]
+The following bounds are unconditional for $j\ge1$:
+\[
+ \frac{A_j}{W_D}\le\liminf_{X\to\infty}\Prob_D(g\ge j)
+ \le \limsup_{X\to\infty}\Prob_D(g\ge j)\le\frac{A_j+B_j}{W_D}.
+\]
+Indeed almost every top rank is bounded by the top corank, which is zero or one. In particular, the unknown part of this tail comes only from the bases with $a_K=j-1$. The lower bound applies to \emph{every} elliptic curve, by simple inclusion. The top rank equals its corank under finiteness of the relevant two-primary Tate--Shafarevich groups. Then the last inequality is an equality, and the limiting proportion at an individual integer $j\ge0$ is
+\[
+ \frac{1}{W_D}\left(\sum_{a_K=j}(1-p_K)w_K+
+                    \sum_{a_K=j-1}p_Kw_K\right).
+\]
+This includes the ranks of individual quadratic twists even if those ranks occur with density zero in ordinary twist ordering.
+
+\paragraph{A rapidly decreasing envelope.}
+There is a constant $c_E$ with $a_K\le c_E+2\omega(D_K)$, where $\omega$ counts distinct prime factors. Indeed use the two-Selmer bound with the common residual module $E[2]$. Outside a fixed set containing infinity, two and the bad primes, changing the twist only changes the unramified local condition at primes dividing $D_K$. Allowing all local classes there adds dimension at most two per prime by local duality and the Euler characteristic formula, since the unramified subspace has dimension $\dim E[2]^{\mathrm{Fr}}$. Relaxing conditions at the fixed places costs a fixed finite dimension. Also $w_K\ll D_K^{-3/2}$ by Section 1. For $m=\max(0,\lceil(j-1-c_E)/2\rceil)$ this yields
+\[
+        A_j+B_j\ll_E \frac{(\sum_p p^{-3/2})^m}{m!}
+\]
+by selecting $m$ distinct prime divisors and summing the remaining factor with weight $n^{-3/2}$. This bound on limiting tails does not assert convergence of moments.
+
+\paragraph{Arbitrary curves.}
+Even without any residual hypothesis, the dihedral rank distributions are tight. Truncate to finitely many $K$ by Section 1 and apply [S, Theorem 1.1] with exponent one over each of the remaining $K$. The exponential bound need not be uniform in the base. This proves tightness but does not by itself imply convergence.
+\newpage
+\section{What is known for the entire quartic family?}
+
+For a quartic \'etale $\Q_q$-algebra $A=\prod_i J_i$, set
+\[
+ h_q(A)=\frac{\prod_i w(E/J_i)}{w(E/\Q_q)},\qquad
+ M_q=\frac{\sum_A h_q(A)|\Disc A|_q/\#\mathrm{Aut}(A)}
+               {\sum_A |\Disc A|_q/\#\mathrm{Aut}(A)} .
+\]
+All good primes contribute one. Among $S_4$ fields the archimedean types with $i=0,1,2$ complex pairs have weights $1,6,3$, respectively, by [BSW]. Their relative signs are $(-1)^{3-i}$, of mean $1/5$. Thus the fraction of $S_4$ fields with negative relative root number equals
+\[
+             p_S=\frac12\left(1-\frac15\prod_{q\mid N_E}M_q\right).
+\]
+This computes a sign statistic unconditionally. It measures the parity of rank gain under the parity conjecture over the fields in question, in particular under the finiteness hypothesis of [DD, Theorem 1.2].
+
+\paragraph{Closed form for multiplicative primes.}
+Write $t=1/q$ and $\epsilon=+1$ for split, $-1$ for nonsplit. A local field of residue degree $f$ contributes $-\epsilon^f$ to the numerator sign. The total mass of fields of ramification index $e$ and residue degree $f$ equals $t^{(e-1)f}/f$, by the totally ramified mass formula [M] over the unramified subfield, dividing by $f$ to forget its labeling. Repeated isomorphic factors carry the reciprocal factorial weight, so exponentiating the field masses gives
+\[
+ M_q=-\epsilon\,
+ \frac{[z^4]\prod_{e\ge1}(1-\epsilon t^{e-1}z^e)}
+      {[z^4]\prod_{e\ge1}(1-t^{e-1}z^e)^{-1}}
+       =\frac{t^3-\epsilon t^2}{1+t+2t^2+t^3}.
+\]
+The formula includes $q=2$.
+
+\paragraph{Combined law and bounds.}
+Assume finiteness of Tate--Shafarevich groups throughout this paragraph. For every $E$, the fraction of \emph{all} quartics with odd gain tends to
+\[
+ \frac{\WS p_S+\sum_K w_K\{p_K+[a_K\ \mathrm{odd}](1-2p_K)\}}{\WS+\WD}.
+\]
+For curves as in Theorem B, at any $j\ge0$ the limiting lower and upper proportions for gain $j$ are bounded below by the dihedral atom from Section 4 multiplied by $\WD/(\WS+\WD)$, and above by that amount plus $\WS/(\WS+\WD)$ times $p_S$ for odd $j$ or $1-p_S$ for even $j$. No assumption that all primitive fields have gain at most one has entered these bounds.
+
+\newpage
+\section{The remaining cubic-resolvent problem}
+
+Fix an $S_4$ field $F$, let $M$ be its normal closure, and identify $\Gal(M/\Q)$ with $S_4$. Let $H$ be the stabilizer of the partition $\{\{1,2\},\{3,4\}\}$ and $\epsilon_H:H\to\{\pm1\}$ the sign of the induced permutation of its two parts. The fixed field $K_3=M^H$ is cubic. Its quadratic character $\lambda$ is the one on $G_{K_3}$ obtained from $\epsilon_H$.
+
+The following exact reduction is Keliher [K, Lemma 2.4].
+\[
+                    g(F)=\rk E^\lambda(K_3).
+\]
+Indeed in the sum-zero subspace of $\Q^4$ the vector $(1,1,-1,-1)$ spans a line on which $H$ acts through $\epsilon_H$. Its three conjugate lines are independent and span the subspace, so the standard representation is $\Ind_H^{S_4}\epsilon_H$. Apply Frobenius reciprocity to $E(M)\otimes\Q$. The multiplicity of the standard representation is the difference between the ranks over $F$ and $\Q$, since the four-letter permutation module is the sum of the standard and trivial representations. The same multiplicity is the dimension of the $\epsilon_H$-eigenspace over $M$, giving the displayed identity by quadratic twisting.
+
+\paragraph{What prevents a direct use of Smith?}
+Every fixed $K_3$ has density zero as a resolvent in this sector. For a rational prime splitting completely in the normal closure of $K_3$, unramified Frobenius in $M$ lies in the kernel $V_4$ of the action on the three partitions. In particular, transposition type is excluded. Take arbitrarily many large such primes. By [BSW] the limiting probability of avoiding that unramified type at every prime in a given finite list is a product, with each factor bounded away from one. This proves zero density by letting the finite list grow. Thus no finite collection of fixed cubic bases controls the $S_4$ distribution.
+
+Moreover, even over a given cubic base the twist is constrained. The product of its three conjugate signs equals one as a character on $G_\Q$ after transfer: the determinant of the induced representation is the sign of $S_4$ and that of the permutation representation on partitions is the same sign. Their ratio is the transferred character. Explicitly, in a signed permutation matrix the quotient of the determinant by the permutation sign is the product of the three nonzero entries. Hence $\lambda$ is subject to a norm constraint. An unrestricted quadratic twist theorem over one number field cannot by itself remove either difficulty.
+
+\paragraph{A universal consequence from the companion construction.}
+The note \texttt{Forced\_Tail.pdf} constructs, for each $E$, some quadratic $K$ with $a_K\ge2$. Section 1 then gives a positive lower proportion of all quartics with $g(F)\ge2$. The next example shows how large such inherited gains can be.
+\newpage
+\section{An explicit rank gain of at least 32}
+
+Take the curve $E_0$ of Elkies, Klagsbrun and Li [EKL], entry 4239 in the ICARM Elliptic Curve Rank Leaderboard. In the model
+\[
+             y^2+xy=x^3+Ax+B
+\]
+the full coefficients and witness abscissae are supplied in \texttt{quartic\_check.py}. Let $E$ be the quadratic twist of $E_0$ by $-3$. At $K=\Q(\sqrt{-3})$ the gain $a_K$ is the rational rank of $E_0$. Only a lower bound is needed.
+
+\paragraph{Checking the rank lower bound.}
+Write $f(x)=4x^3+x^2+4Ax+4B$. For each of the 32 given rational $x$, the script checks by integer square roots that $f(x)$ is a rational square and recovers one of the two points. The choice of sign has no effect on the test. A prime of irreducible reduction of $f$ certifies no rational two-torsion on $E_0$. For each odd good prime where $f$ has three distinct roots, reduction followed by the ordinary two-descent character for a root $r$ gives a homomorphism on $E_0(\Q)/2E_0(\Q)$ with values in $\F_2$. On points with integral $x$ and $x\ne r\bmod p$ this is the square class of $x-r$. Indeed $(y+x/2)^2=f(x)/4$ is monic on the right, and the product of the three $x-r$ values for an intersecting line is a square by evaluating at $r$. This is the usual Kummer map.
+
+The script uses only rows for which all entries avoid zero, and finds a $32$-by-$32$ matrix of rank $32$ by binary elimination. The primes are at most $479$. Since the torsion group has odd order, independence modulo two proves independence modulo torsion, by dividing any proposed relation by the largest common power of two in the free quotient. This recertifies the lower bound of [EKL] with no hypothesis on analytic ranks.
+
+\paragraph{Checking the quartic weight.}
+For each signed fundamental discriminant $d$ of absolute value $D$ use
+\[
+ w_K=\frac{L(1,\chi_d)}{2^{1+r_2(K)}D^2\zeta(2)L(2,\chi_d)} .
+\]
+At $D\le5000$ the script bounds the series at $1$ and $2$ using $N=12000$ terms, with tails bounded by $D/N$ and $1/N$, respectively, by periodicity and absolute convergence. Each term is rounded at scale $10^{12}$ with allowance $N$ in scaled units for accumulated rounding. Since $L(1,\chi_d)\le 2+\log D$ and $\zeta_K(2)\ge1$, the total remaining weight is at most $\int_{5000}^{\infty}(2+\log u)u^{-2}\,du<12/5000$. For $\WS$ the product tail is bounded by $\exp(1/5000)\le5000/4999$. The resulting bounds are
+\[
+  w_{\Q(\sqrt{-3})}>0.0130602,\qquad \WD<0.054794,\qquad \WS<0.253523 .
+\]
+Their ratio $w_K/(\WS+\WD)$ exceeds $0.042$. This proves Theorem A. All 32 points here descend from the quadratic subfield.
+\newpage
+\section*{Sources and reproducibility}
+\begin{itemize}[leftmargin=4em,itemsep=8pt]
+\item[\textbf{B}] M. Bhargava, \link{https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p10.pdf}{The density of discriminants of quartic rings and fields}, Annals of Mathematics 162 (2005), 1031--1063, Theorems 1 and 4. The denominator counts isomorphism classes.
+\item[\textbf{CDO}] H. Cohen, F. Diaz y Diaz and M. Olivier, \link{https://www.numdam.org/item/10.5802/jtnb.559.pdf}{Enumerating quartic dihedral extensions of $\Q$}, Journal de Th\'eorie des Nombres de Bordeaux. See the tower count with the factor of two for dihedral quartics.
+\item[\textbf{BSW}] M. Bhargava, A. Shankar and X. Wang, \link{https://arxiv.org/abs/1512.03035}{Geometry-of-numbers methods over global fields I}, Theorem 2.
+\item[\textbf{M}] M. Bhargava, \link{https://doi.org/10.1093/imrn/rnm052}{Mass formulae for extensions of local fields, and conjectures on the density of number field discriminants}.
+\item[\textbf{S}] A. Smith, \link{https://arxiv.org/abs/2207.05143}{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II}, Theorems 1.1 and 2.14, Definition 2.9 and Examples 3.2--3.3. The use of the number-field theorem is essential.
+\item[\textbf{DD}] T. Dokchitser and V. Dokchitser, \link{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks of elliptic curves}, Theorem 1.2 and Corollary 1.6.
+\item[\textbf{K}] D. Keliher, \link{https://arxiv.org/abs/2208.09497}{Rank growth of elliptic curves in $S_4$ and $A_4$ quartic extensions of the rationals}, Lemma 2.4.
+\item[\textbf{EKL}] N. Elkies, Z. Klagsbrun and S. Li, \link{https://elliptic-rank.icarm.cloud/curve/4239}{ICARM Elliptic Curve Rank Leaderboard entry 4239}, October 2026. We acknowledge ICARM and NSF Grant DMS 2425401 for the public curve and point data. The curve and its original rank lower bound are theirs. The application is to its $-3$ twist over quartic fields.
+\end{itemize}
+
+\paragraph{Reproduction.}
+Run \texttt{python3 quartic\_check.py} with assertions enabled. Only the Python standard library is used. The output in \texttt{quartic\_check.txt} includes the independent character rows and the rounded bounds. The final displayed decimal is informational. The pass condition compares integers exactly.
+
+\paragraph{Scope.}
+The calculation verifies one explicit lower tail. It does not estimate the new contribution starting at the quartic step, nor verify a limiting law for $S_4$ fields. All claims involving finiteness are conditional on that input. No truth of an announced finiteness result is required by Theorem A.
+\end{document}

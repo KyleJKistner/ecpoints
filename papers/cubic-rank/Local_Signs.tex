@@ -1,0 +1,171 @@
+\input{style}
+\hypersetup{pdftitle={A sharp bound for relative root numbers in complex cubic fields}}
+\newtheorem*{headline}{Theorem A}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\A}{\mathcal A}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} A sharp bound for relative root numbers in complex cubic fields\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} The contribution of ramified quadratic extensions at 2 and 3\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Let $E/\Q$ be an elliptic curve of conductor $N$. Count isomorphism classes of cubic fields $F$ with $-X\le \Disc F<0$, each once. Set $W_E(F)=w(E/F)/w(E/\Q)$. For an \'etale cubic $\Q_p$-algebra $A=\prod_i L_i$ write
+\[
+ s_p(A)=\frac{\prod_i w(E/L_i)}{w(E/\Q_p)},\qquad
+ \mu_p=\lim_{X\to\infty}\E_X s_p(F\otimes\Q_p),\qquad
+ M_E=\prod_{p\mid N}\mu_p .
+\]
+
+\begin{headline}
+The limits exist. For every $E/\Q$,
+\[
+ \boxed{\quad \lim_{X\to\infty}\Prob_X(W_E(F)=-1)
+       =\frac{1+M_E}{2}\ \ge\ \frac{11}{26}.\quad}
+\]
+Equality holds for $y^2+182xy+27\cdot91^2y=x^3$.
+\end{headline}
+
+\section{The finite product}
+At infinity $F\otimes{\mathbb R}={\mathbb R}\times\C$. Both archimedean local signs are $-1$, giving relative sign $-1$. Good reduction persists under extension, so $s_p=1$ for $p\nmid N$. By [BTT, Theorem 1.3], local algebras at any fixed finite list of primes are independent in the limit with either signature fixed. In particular $\lim \E_X W_E=-M_E$. This proves the equality in the box involving $M_E$.
+
+We prove $\mu_p\ge-2/13$ at every prime. Since $|\mu_p|\le1$, a negative product has absolute value at most the absolute value of any of its negative factors. Thus $M_E\ge-2/13$. This gives the asserted inequality. The example in \S\ref{ex} has only one factor different from $1$.
+
+\vfill
+\noindent{\footnotesize\color{muted}The sign calculation is unconditional. The bound concerns the frequency of the sign and supplies no upper bound for the order of vanishing at the center.}
+\newpage
+\section{Local means}
+
+Put $f_p=v_p(N)$ and $D_p=p^2+p+1$. By [BTT, Table 1 and the description following it], the following masses are normalized by dividing by $D_p$. For an unramified extension of odd degree the local sign is unchanged. For an unramified extension of even degree the sign is $(-1)^{f_p}$ [C, Corollary 4.6]. This gives the first three rows.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Local algebra or condition & Mass before division & Relative sign\\
+\midrule
+$\Q_p^3$ & $p^2/6$ & $+1$\\
+$\Q_p$ times an unramified quadratic field & $p^2/2$ & $(-1)^{f_p}$\\
+Unramified cubic field & $p^2/3$ & $+1$\\
+$\Q_p$ times a ramified quadratic field $L$ & $p$ in total & $w(E/L)$\\
+Totally ramified cubic field $T$ & $1$ in total & $w(E/T)/w(E/\Q_p)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If $f_p$ is even, $\mu_p\ge(p^2-p-1)/D_p>0$. If $f_p$ is odd, the unramified contribution is zero. With multiplicative reduction the totally ramified cubic contribution is $+1$ before division, since splitting of the node depends only on the residue field. Consequently
+\[
+ \mu_p\ge-\frac{p-1}{D_p}\ge-\frac2{13}.
+\]
+The second inequality follows from $(2p-5)(p-3)\ge0$ for primes $p$. At split multiplicative reduction the first inequality is an equality.
+
+\subsection*{Odd conductor exponent and additive reduction}
+The conductor of an additive curve is $2+\delta$, with $\delta$ the Swan conductor of the Tate module at an auxiliary prime $\ell\ne p$. A potentially multiplicative additive curve is a ramified quadratic twist of a curve with split multiplicative reduction and has even conductor exponent $2a(\chi)$, where $a(\chi)$ is the conductor exponent of the twisting character. Indeed its inertia invariants vanish and the wild part contributes twice the Swan conductor of $\chi$. Thus only potentially good reduction with nontrivial wild inertia remains. At $p\ge5$ potential good reduction is tame, since inertia acts through an automorphism group of the good special fibre whose order divides $24$. Hence $p=2$ or $3$.
+
+We will show that the fourth row has mean zero in these additive odd cases. The last row then gives $\mu_p\ge-1/D_p$, which suffices at both primes.
+\newpage
+\section{Cancellation among quadratic extensions}
+
+For $d\in\Q_p^\times$ write $W(d)=w(E^d/\Q_p)$ for the quadratic twist and $\chi_d$ for the quadratic character. For nonsquare $d$, local induction gives [CI, p.~1, note 1]
+\begin{equation}
+ w(E/\Q_p(\sqrt d))=W(1)W(d)\chi_d(-1).
+ \label{quadratic}
+\end{equation}
+In particular $W(du)=(-1)^{f_p(E^d)}W(d)$ if $u$ represents the unramified quadratic extension, by the unramified sign formula applied to $E^d$.
+
+\paragraph{At 3.}
+The two ramified quadratic characters differ by the unramified one and have equal masses. Twisting by either preserves the Swan conductor because it is tame. Wild inertia still has no invariants. Indeed its finite nontrivial image has determinant one, and a nonidentity finite-order matrix of determinant one in dimension two has no eigenvalue $1$. Thus $f_3(E^d)=f_3(E)$ is odd. The two values of $W(d)$ are opposite, whereas $\chi_d(-1)$ is the same for both. This proves cancellation.
+
+\paragraph{At 2.}
+Use $U=\{1,5,-1,-5\}$ and $\hh(u)=(-1)^{(u-1)/2}$ for odd $u$. The unramified class is $5$. The six ramified classes are $-1,-5$ of discriminant exponent two and $2u$ for $u\in U$ of exponent three. Conditional on partial ramification their individual weights are $1/4$ and $1/8$, respectively [BTT, \S8]. The Hilbert symbol gives $\chi_{2^j u}(-1)=\hh(u)$ for $j=0,1$. Set
+\[
+ R=(W(-1),W(-5)),\qquad
+ S=\big(\hh(u)W(2u)\big)_{u\in U}
+\]
+in the displayed order of $U$. By \eqref{quadratic}, the mean conditional on partial ramification is
+\[
+          \frac{W(1)}8\left(-2\sum_{i=1}^2R_i+
+                        \sum_{i=1}^4 S_i\right).
+\]
+
+\begin{lemma}\label{twos}
+Suppose $E/\Q_2$ has additive reduction and $f_2$ is odd. Either the entries of $R$ sum to zero and those of $S$ sum to zero, or all six entries of $R,S$ are equal.
+\end{lemma}
+In either event the displayed expression vanishes. This finishes the bound subject to the lemma. Its proof uses only the local table over $\Q_2$, so no table over a ramified base is needed.
+\newpage
+\section{Verification of the dyadic lemma}
+
+Following [KD, Appendix A], start with the triple $(v_2(\Delta),v_2(c_6),v_2(c_4))$. Subtract $(12,6,4)$ repeatedly while all three entries remain nonnegative. Write $(d,b,a)$ for the resulting triple and $(z,y,x)$ for the odd parts of $(\Delta,c_6,c_4)$, respectively. For zero use valuation $\infty$ and interpret its scaled contribution as zero. Then
+\begin{equation}
+             2^{3a}x^3-2^{2b}y^2=27\cdot 2^{6+d}z.
+ \label{invs}
+\end{equation}
+A twist by $u\in U$ replaces $(x,y,z)$ by $(u^2x,u^3y,u^6z)$. A twist by $2u$ also adds $(6,3,2)$ to the triple and reduces again. In the table below this amounts to adding $(6,3,2)$ for $d<6$ and subtracting it for $d\ge6$.
+
+Only rows permitting $W(5)=-W(1)$ enter the calculation. In [KD] the triples $(d,0,0)$ with $d>0$ have $v_2(j)=-d<0$, already treated in \S2. In the other rows test $x\mapsto25x$, $y\mapsto125y$ and $z\mapsto5^6z$. Every remaining triple outside the following list gives unchanged sign. The letters $r,s,t$ denote signs that may depend on the curve.
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Triple $(d,b,a)$ & Triple for $2u$ & $R$ & $S$\\
+\midrule
+$(0,3,3)$ & $(6,6,5)$ & $(r,-r)$ & $(s,s,-s,-s)$\\
+$(0,\ge4,2)$ & $(6,\ge7,4)$ & $(r,-r)$ & $(s,s,-s,-s)$\\
+$(1,3,2)$ & $(7,6,4)$ & $(r,-r)$ & $(s,-s,t,-t)$\\
+$(2,4,3)$ & $(8,7,5)$ & $(r,-r)$ & $(s,-s,t,-t)$\\
+$(6,\ge7,4)$ & $(0,\ge4,2)$ & $(r,-r)$ & $(s,s,-s,-s)$\\
+$(7,6,4)$ & $(1,3,2)$ & $(r,-r)$ & $(s,-s,t,-t)$\\
+$(8,7,5)$ & $(2,4,3)$ & $(r,-r)$ & $(s,-s,t,-t)$\\
+$(9,6,4)$ & $(3,3,2)$ & $(r,-r)$ & $(s,s,-s,-s)$\\
+\midrule
+$(4,5,4)$ & $(10,8,6)$ & $(+,+)$ & $(+,+,+,+)$\\
+$(4,5,5)$ & $(10,8,7)$ & $(+,+)$ & $(+,+,+,+)$\\
+$(8,6,4)$ & $(2,3,2)$ & $(r,r)$ & $(r,r,r,r)$\\
+$(8,7,6)$ & $(2,4,4)$ & $(+,+)$ & $(+,+,+,+)$\\
+$(10,6,4)$ & $(4,3,2)$ & $(+,+)$ & $(+,+,+,+)$\\
+$(11,6,4)$ & $(5,3,2)$ & $(+,+)$ & $(+,+,+,+)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The next page gives the reductions that produce these entries.
+\newpage
+\section{Residue calculations}
+
+\paragraph{First eight rows.}
+For $(0,3,3)$ the permitted $y\bmod8$ for sign $+1$ form a pair exchanged with its complement under multiplication by $5$. Its $2u$ twist has sign $-\hh(x)$ independent of $u$. In $(0,\ge4,2)$ odd conductor requires $x\equiv1\bmod4$ and in $(6,\ge7,4)$ it requires $x\equiv3\bmod4$. In either case multiplying the twist parameter by $5$ adds $8$ modulo $16$ to the test expression in [KD], reversing the sign for either odd unit class modulo $4$. The $2u$ sign depends only on the valuations and $x\bmod4$.
+
+For $(1,3,2)$ and $(7,6,4)$, \eqref{invs} implies $x\equiv3\bmod4$. In the first triple, when $x\equiv3\bmod8$ the positive test is $x\equiv11\bmod16$. When $x\equiv7\bmod8$ it is $x+4y\equiv3\bmod16$. Both tests switch truth value under the unramified twist. In the second triple the positive residues of $y$ are $5,5x\bmod8$, one from each pair exchanged by multiplication by $5$. For $(2,4,3)$ the positive test is $x+y\equiv0,6\bmod8$. For $(8,7,5)$ it is $y\equiv3,7-2x\bmod8$. Both tests again switch under the unramified twist.
+
+For $(9,6,4)$ one has $x^3-y^2\equiv8\bmod16$. For $y\equiv3\bmod4$ the positive test is $y\equiv7\bmod8$. For $y\equiv1\bmod4$ one has $x+2y\equiv11\bmod16$, and the test $x+2y\equiv11\bmod32$ switches under the unramified twist since $24x+248y\equiv16\bmod32$. The $2u$ sign depends only on $z\bmod4$.
+
+\paragraph{Last six rows.}
+For $(4,5,4)$ odd conductor forces $(x,y)\equiv(1,3)\bmod4$. For $(4,5,5)$ and $(8,7,6)$ it forces $y\equiv1\bmod4$, and for $(10,6,4)$ and $(11,6,4)$ it forces $y\equiv3\bmod4$. Substitution gives $W(-1)=W(-5)=1$ and $W(2u)=\hh(u)$ in all five cases.
+
+For $(8,6,4)$ one has $x\equiv5\bmod8$ by \eqref{invs}, and the sign can switch only if $y\equiv1\bmod4$. Then $W(-1)=W(-5)$ is positive exactly when $x-2y\equiv3\bmod16$. This is equivalent to $z=(x^3-y^2)/108\equiv1\bmod4$ by testing $x=5,13$ and $y=1,5$ modulo $16$ and $8$, respectively. The $2u$ sign is $\hh(zyu)=\hh(z)\hh(u)$. This proves Lemma~\ref{twos}. \hfill$\square$
+\newpage
+\section{Attainment of the bound}\label{ex}
+
+Write $a_1=182$ and $a_3=27\cdot91^2$. The model $y^2+a_1xy+a_3y=x^3$ has
+\[
+  a_1^3-27a_3=-91^2,\qquad
+  \Delta=a_3^3(a_1^3-27a_3)=-3^9\cdot91^8,\qquad
+  c_4=a_1(a_1^3-24a_3).
+\]
+At $3$ the tangent cone $y(y+a_1x)$ has two distinct rational lines, so reduction is split multiplicative. This gives $\mu_3=-2/13$.
+
+At $p=7,13$ one has $v_p(\Delta)=8$ and $v_p(c_4)=3$. For a local extension of ramification index $e=1,2,3$, the minimal discriminant valuation is $8,4,0$, respectively. Indeed in residue characteristic at least five one may scale the short model by a uniformizer $\lfloor 8e/12\rfloor$ times, since $v_p(c_6)=4$ by $c_4^3-c_6^2=1728\Delta$. The resulting valuations below $12$ give minimality. The three reductions are $\mathrm{IV}^*,\mathrm{IV}$ and good. Their signs are all $+1$ by [KD, Corollary 2.4], since $-3$ is a square in each residue field. Hence $\mu_7=\mu_{13}=1$. Every other prime is good. This proves $M_E=-2/13$.
+
+\subsection*{Reproducibility}
+The companion script \texttt{local\_sign\_checks.py} checks the two alternatives of Lemma~\ref{twos} on the listed triples. It enumerates odd $x,y$ modulo $64$ subject to \eqref{invs} and $W(5)=-W(1)$. This modulus detects the valuation test, including the largest cancellation of five bits. Only rows with at most three bits of cancellation use $z\bmod4$. The upper tails $b\ge6$ in $(0,b,2)$ and $b\ge9$ in $(6,b,4)$ are constant in the tests and include $c_6=0$. The transcript records $8{,}688$ residue cases, with no failures.
+
+\subsection*{References}
+\begin{itemize}[leftmargin=3.5em,itemsep=1pt]
+\item[\textbf{BTT}] M. Bhargava, T. Taniguchi and F. Thorne,
+\link{https://arxiv.org/abs/2107.12819}{Improved error estimates for the Davenport--Heilbronn theorems}, Theorem 1.3, Table 1, pp.~3--4 and \S8.
+\item[\textbf{C}] K. \v Cesnavi\v cius, \link{https://arxiv.org/abs/1402.2939}{The $\ell$-parity conjecture over the constant quadratic extension}, Corollary 4.6.
+\item[\textbf{CI}] K. \v Cesnavi\v cius and N. Imai, \link{https://arxiv.org/abs/1504.02546}{The remaining cases of the Kramer--Tunnell conjecture}, p.~1, footnote 1.
+\item[\textbf{KD}] L. Cowland Kellock and V. Dokchitser, \link{https://doi.org/10.1112/blms.12931}{Root numbers and parity phenomena}, Bull. Lond. Math. Soc. 55 (2023), 2557--2597, Theorem 2.3, Corollary 2.4 and Appendix A.
+\end{itemize}
+\end{document}

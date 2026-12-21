@@ -1,0 +1,288 @@
+\section{Cochain conventions and comparison proofs}\label{sec:paired}
+We collect the finite-level ingredients for
+Lemma~\ref{lem:matrix-full}. They also fix the conventions in the
+calculation of \eqref{eq:difference-full}. The duality and excision
+inputs are the finite-module results of
+\href{https://www.numdam.org/item/AST_2006__310__R1_0/}{Nekov\'a\v r,
+\emph{Selmer complexes}}, especially \S\S5.3--5.4, 6.1--6.7 and
+Proposition 7.8.8(i). The passage to a leading coefficient only
+requires one model per finite set of switches.
+
+\subsection{Finite models and trace}
+Fix the local embeddings. The coefficient ring $B$ is a finite
+commutative local algebra over $A_c=\Z/p^c$ with involution, with
+residue field $\Fp$. Write $W$ for a free representation as in
+Lemma~\ref{lem:matrix-full}, with the skew sesquilinear Weil form
+valued in $B(1)$. Write $C=C^\bullet(G_{\Q,S},W)$,
+$L_S=\bigoplus_{v\in S_f}C^\bullet(\Q_v,W)$, using continuous cochains,
+and let $\iota:U\to L_S$ be the sum of the specified local maps.
+Here $S_f$ is the set of finite places in $S$. Real Tate terms
+are acyclic at odd $p$. Our fibre has terms
+\[
+ \begin{split}
+ \cS_S(W)^i&=C^i\oplus U^i\oplus L_S^{i-1},\\
+ \partial(c,u,h)&=(dc,du,\operatorname{res}c-\iota u-dh).
+ \end{split} \tag{A.1}
+\]
+The same construction with $U=0$ gives compact support $C_{c,S}(W)$.
+At the real place we use the complete Tate complex. Its omitted
+terms have the canonical comparison with zero in the derived
+category, since two is a unit. For the scalar
+compact support complex with coefficients $B(1)$ use the indicated
+truncations of local \emph{targets} in Lemma~\ref{lem:matrix-full}
+or Theorem~\ref{thm:H1-full}, writing $K_S(B)$ for this version.
+For the representation fibre we keep the full targets.
+The coefficient identification $E[p^c]\otimes A_{c'}\simeq E[p^{c'}]$
+for $c'\le c$ uses multiplication by $p^{c-c'}$. It is compatible
+with the Weil forms by raising roots of unity to $p^{c-c'}$.
+
+A term of continuous cochains with finite free coefficients over
+a finite local ring is a filtered union of free modules of
+functions on finite partitions into clopen sets. It is flat,
+hence free over this Artinian local ring, and commutes with finite
+coefficient change term by term. The same holds for the fibres.
+The complexes in use have bounded, finite-dimensional residual
+cohomology by local and global finiteness and cohomological
+dimension. They admit homotopy equivalences to bounded minimal
+finite free complexes, as follows.
+
+In each degree split the residue complex into boundaries,
+cohomology representatives and a complement of the cycles.
+Lift bases of the last two parts and use the differentials of
+the lifted complements as lifts of the boundary bases in the
+next degree. These are bases even in infinite rank. Lift the
+residual change of basis and its inverse in fixed free bases.
+Their composites are identity modulo endomorphisms taking
+values in the maximal ideal times the module. That ideal of
+endomorphisms is nilpotent. The lifted complements and their
+images span a contractible subcomplex split in each degree,
+so the quotient map is a homotopy equivalence. The quotient
+has the asserted ranks and zero differential modulo the maximal
+ideal. This argument applies also to scalar compact support and
+the intermediate fibres used below. In particular quasi-isomorphisms
+between these complexes are homotopy equivalences, by passage
+to bounded free models. Tensoring preserves these homotopies
+even for nonflat maps.
+
+\paragraph{Trace.}
+The scalar truncations preserve the top trace by the argument
+of Lemma~\ref{lem:matrix-full}, which also gives free models
+compatible with base change for those local targets.
+Normalize the trace so that
+\[
+ \operatorname{tr}_S: K_S(B)\longrightarrow B[-3],\qquad
+ H^3(\operatorname{tr}_S)[(0,(z_v)_v)]
+            =\sum_{v\in S_f}\inv_v(z_v).                       \tag{A.2}
+\]
+For $A_c$, the invariant $1/p^c\bmod\Z$ is identified with $1$.
+The compact support sequence and Poitou--Tate give $H^3 K_S(A_c)
+\simeq A_c$ by (A.2), with no higher cohomology by global duality.
+Indeed local $H^2$ classes exhaust this group since the global
+$p$-cohomological dimension is two, and the cokernel of localization
+in degree two is identified by the sum of invariants. In particular
+the class supported at $p$ of invariant one is a generator, for
+every $S$.
+
+There is a unique homotopy class of trace maps with (A.2).
+To see this take the bounded free model of $K_S(A_c)$ just
+constructed. It ends in degree at most three by the residual
+bound. A map to $A_c[-3]$ is then exactly a map on the top
+cokernel. That cokernel commutes with tensor by right exactness.
+Thus the assertion and the normalization persist over every $B$
+by scalar extension from $A_c$. They also agree across precisions.
+For $c'\le c$ the coefficient map on roots of unity raises to
+$p^{c-c'}$, carrying invariant $1/p^c$ to $1/p^{c'}$.
+The description by the generator at $p$ proves compatibility of
+the trace with further coefficient changes, without any duality
+assumption on $B$.
+
+For $x=(c,u,h)$ of degree $i$ and $y=(c',u',h')$ use the product
+\[
+ x\smile_S y=\big(c\cup c',\
+       h\cup\operatorname{res}c'+(-1)^i\iota u\cup h'\big)
+                     \quad\text{in }K_S(B),                    \tag{A.3}
+\]
+with local products componentwise and cups using $[\ ,\ ]$.
+In the Leibniz rule the unaccounted local product is
+$\iota u\cup\iota u'$, zero on the ordinary line or after projection
+at a truncated place.
+This checks (A.3) with the signs of (A.1). It is the fibre
+product of [Nekov\'a\v r, \S\S 1.3, 6.3] with zero homotopy on the
+positive local conditions. Compose with (A.2) and denote the
+result by $P$. All products before the trace are natural on
+cochains with the local scalar projections understood. Trace compatibility therefore gives naturality of
+$P$ up to homotopy.
+
+\paragraph{Perfectness on the residue field.}
+Here take $W=E[p]$, $B=\Fp$. We give the exact-row argument
+for the local conditions used here, including the two-term Kummer
+conditions. For compact support duality and the general comparison
+see Nekov\'a\v r, Proposition 5.4.3 and Theorem 6.3.4. The special
+coefficient-complex description in Proposition 6.7.6(iv) is
+unnecessary for this argument.
+Let $J$ be the kernel of $\cS_S(W)\to C$. It is the fibre of
+$-\iota$ in (A.1). The map $(0,u',h')\mapsto h'\bmod\iota U$
+identifies $J\simeq(L_S/\iota U)[-1]$ up to homotopy. The kernel is a shift of the cone of the
+identity on $U$, hence contractible. Compare the
+degreewise split exact sequences
+\[
+ \begin{array}{ccccccccc}
+ 0&\to&C_{c,S}(W)&\to&\cS_S(W)&\to&U&\to&0\\
+ 0&\to&J&\to&\cS_S(W)&\to&C&\to&0 .
+ \end{array}
+\]
+Pair the first row against the second in reverse order using
+$P$. This gives a map to the degree-three dual of the second
+row because (A.3) vanishes on $C_{c,S}(W)\times J$. On the left, evaluating on cycles gives the ordinary compact
+support pairing since both map to the same top trace. On the right the
+pairing on cohomology is local Tate duality of $U$ against
+$(L_S/\iota U)[-1]$. Indeed for a cycle $(0,u',h')$ of $J$ the
+identity $dh'=-\iota u'$ makes $h'$ a cocycle modulo $\iota U$.
+The local product is $(-1)^i\iota u\cup h'$. For each of the
+positive conditions the required local perfectness is verified in
+Section~\ref{sec:local-full} or Section~\ref{sec:general-full}.
+Poitou--Tate on the other side now gives perfectness in the middle.
+
+\paragraph{Skew symmetry.}
+For homogeneous inputs of degrees $i,j$ let
+$P^{\rm ad}(x,y)=(-1)^{ij}P(y,x)^*$. Use the chain pairing
+\[
+                   P^-=(P-P^{\rm ad})/2 .                      \tag{A.4}
+\]
+To check the sign on residual cohomology, for ordinary cup
+products put
+$F(a,b)=a\cup b+(-1)^{|a||b|}(b\cup a)^*$.
+The usual homotopy between the bar diagonal and its graded flip,
+followed by the skew Weil form, gives
+\[
+ F(a,b)=dH(a,b)+H(da,b)+(-1)^{|a|}H(a,db).
+\]
+This homotopy is natural for restriction and vanishes on two
+positive inputs after the indicated scalar projections. At the ordinary
+line the pairing vanishes on coefficients. Elsewhere the positive
+cochains have degrees at most one and the homotopy lowers degree by one.
+One can use the usual simplicial cup-one homotopy, which uses
+only finite sums and therefore preserves continuity.
+
+For cycles let $a=\operatorname{res}c$, $b=\iota u$ and
+similarly $a',b'$, so $dh=a-b$ and $dh'=a'-b'$. Modulo local
+coboundaries the local part of (A.3) equals
+$h\cup b'+(-1)^i a\cup h'$ since the difference is
+$(-1)^{i-1}d(h\cup h')$. Adding the graded adjoint of the
+original expression now gives, modulo local coboundaries,
+\[
+ F(h,b')+(-1)^i F(a,h')
+   \equiv H(a-b,b')+H(a,a'-b')=H(a,a').
+\]
+The global component of the sum is $dH(c,c')$, hence the sum
+is a compact support coboundary. This verifies the residual
+claim and shows why (A.4) preserves perfectness modulo the
+maximal ideal. We need only this residual perfectness and
+the chain identity over the coefficient ring.
+
+\subsection{Forgetting primes without changing the pairing}
+\label{sec:forget}
+Let $S'=S\sqcup Q_0$, with $Q_0$ a finite set of silent primes, and use
+coefficients from $S$, so the new factors act trivially.
+ For either $Z=W$ or $Z=B(1)$ put
+\[
+ L_{\rm ur}(Z)=\bigoplus_{q\in Q_0}C^\bullet(G_q/I_q,Z),
+\]
+where $G_q$ is the absolute local Galois group and $I_q$ its
+inertia subgroup. Form an intermediate fibre using the
+old global cochains and adjoining $L_{\rm ur}(Z)$ to the
+\emph{target} of the old localization map, with no positive
+source at these new places. The new restriction maps factor
+through $G_q/I_q$ by the choice of $S$. Denote these intermediate
+fibres by $\cS_{S,Q_0}(W)$ and $K_{S,Q_0}(B)$ respectively.
+There are cochain maps
+\[
+ \begin{array}{ccccc}
+ \cS_S(W)&\xleftarrow{\ \mathrm{omit}\ }&\cS_{S,Q_0}(W)
+                          &\xrightarrow{\ \mathrm{inf}\ }&\cS_{S'}(W)\\
+ K_S(B)&\xleftarrow{\ \mathrm{omit}\ }& K_{S,Q_0}(B)
+                          &\xrightarrow{\ \mathrm{inf}\ }& K_{S'}(B).
+ \end{array}                                                   \tag{A.5}
+\]
+The right arrows inflate both globally and at the new places.
+Formula (A.3) commutes strictly with the arrows in (A.5).
+For $W$, both full and unramified terms at $Q_0$ are acyclic.
+Global inflation is a quasi-isomorphism by the change-of-$S$
+triangle [Nekov\'a\v r, Proposition 7.8.8(i)], whose extra term is the cone
+of unramified to full local cochains there. Hence the two upper
+arrows are homotopy equivalences.
+
+The scalar terms at $Q_0$ can have nonzero cohomology. The
+lower left arrow still induces an isomorphism on $H^3$, since
+its kernel is $L_{\rm ur}(B(1))[-1]$ and the unramified groups
+have $p$-cohomological dimension one. Both lower arrows carry
+the class supported at $p$ of invariant one to that same class.
+The intermediate scalar complex also has a free model ending in
+degree three. By the uniqueness argument for (A.2) the two
+traces pulled back along the lower arrows agree up to homotopy.
+Consequently the comparison on the upper row is an isometry
+for the paired complexes, including after (A.4).
+
+\subsection{Dual bases}
+In the setting of Lemma~\ref{lem:matrix-full} take its minimal
+two-term model, with a chosen degree-one basis lifting the residual
+basis.
+Pull $P$ back to this model along a homotopy equivalence and
+apply (A.4) on the chain level. Its degree-two against degree-one
+block is invertible by residual perfectness. Choose dual bases
+so this block is $(v,w)\mapsto v^t w^*$. The degree-one against
+degree-two block is then its negative adjoint. For degree-one
+vectors $x,y$, the chain identity for $P^-$ gives
+\[
+  (Mx)^t y^*=P^-(\partial x,y)=P^-(x,\partial y)
+                          =-x^t(My)^* .
+\]
+Hence $M^\dagger=-M$. Here and below the comparison is with
+the skew projection of the cochain pairing. This construction
+requires no choice of compatible strict trace representatives.
+
+\subsection{Reading a first variation in the old bases}\label{sec:variation}
+Let $B_\eps=B[\eps]/(\eps^2)$ with $\eps^*=-\eps$. Suppose
+a specialization of the paired model to $B_\eps$ has matrix
+$D_0+\eps B_1$ with $D_0$ the old matrix over $B$. Denote by
+$\beta$ the connecting map on the old complex for the coefficient
+sequence
+\[
+ 0\longrightarrow B\xrightarrow{\,z\mapsto\eps z\,}
+ B_\eps\xrightarrow{\,\eps\mapsto0\,}B\longrightarrow0,
+\]
+using the deformed Galois action on coefficients and its
+reduction on the end terms. Equivalently take the subcomplex
+of multiples of $\eps$ in the deformed complex and the quotient
+by it. This is exact termwise by freeness. A homotopy equivalence
+over $B_\eps$ induces a map of these short exact sequences,
+with the same reduced map on both ends. Thus $\beta$ commutes
+with the comparisons of Lemma~\ref{lem:matrix-full}.
+
+\begin{lemma}\label{lem:read}
+If $D_0 e_i=D_0 e_h=0$, let $x_i,x_h$ be the corresponding
+degree-one classes. With $P$ the unprojected traced product
+and $T_{ih}=P(\beta x_i,x_h)$, one has
+\[
+          (B_1)_{hi}=P^-(\beta x_i,x_h)
+                    =\tfrac12(T_{ih}+T_{hi}^*).                \tag{A.6}
+\]
+\end{lemma}
+\begin{proof}
+A constant lift of $e_i$ has differential $\eps B_1e_i$,
+so $\beta e_i$ is represented by $B_1e_i$ modulo $\im D_0$.
+The second cycle annihilates this ambiguity by the chain
+identity. This gives the first equality in the dual bases.
+For the second, use any traced chain representative of the
+unprojected product over $B_\eps$. For degree-one lifts
+$\widetilde x_i,\widetilde x_h$ the chain identity reads
+\[
+ P_\eps(\partial\widetilde x_i,\widetilde x_h)
+       =P_\eps(\widetilde x_i,\partial\widetilde x_h).
+\]
+Since the second argument is conjugate-linear, this is
+$\eps T_{ih}=-\eps P(x_i,\beta x_h)$. Interchanging $i,h$
+and applying (A.4) proves (A.6). The calculation needs only
+the two indicated cycles, even if other columns of $D_0$
+are nonzero.
+\end{proof}

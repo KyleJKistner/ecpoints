@@ -1,0 +1,223 @@
+\input{style}
+\hypersetup{pdftitle={Two new points in primitive fields of every degree}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\gE}{g_E}
+\newtheorem*{primeproof}{Theorem A}
+\newtheorem*{sharper}{Theorem C}\newtheorem*{conditional}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad ELLIPTIC CURVES\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Two new points in primitive fields of every degree\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} A genus-four construction and the effect of counting multiplicities\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix \emph{any} elliptic curve $E/\Q$. For $d\ge3$ write $N_{E,d}(X)$ for the number of isomorphism classes of degree-$d$ fields $F/\Q$ satisfying
+\[
+ D_F=|\Disc F|\le X,\qquad \Gal(F^{\rm nor}/\Q)=S_d,\qquad
+      \gE(F)=\rk E(F)-\rk E(\Q)\ge2 .
+\]
+The group is in its natural action. No intermediate subfield can supply either of the new independent points.
+
+\begin{primeproof}
+For every $d\ge3$,
+\[
+                 \boxed{\quad N_{E,d}(X)\gg_{E,d}
+                      X^{1/(d+3)}/(\log X)^2.\quad}
+\]
+No parity, finiteness, or uniformity conjecture is required. This extends the odd-degree construction in \texttt{Forced\_Tail.pdf} to even degree.
+\end{primeproof}
+
+\begin{conditional}
+Suppose that for each fixed smooth geometrically integral projective curve $C/\Q$ of genus two through four, $\#C(F)$ is bounded as $F$ runs over fields of degree $d$. Then
+\[
+          N_{E,d}(X)\gg_{E,d}X^{\beta_d},\qquad
+          \beta_d=\frac{\max(2,d-3)}{2d+6}
+          \quad\text{except that }\beta_6=2/9.
+\]
+Without this uniformity hypothesis, either $N_{E,d}(X)\gg_{E,d,\epsilon}X^{\beta_d-\epsilon}$ for every $\epsilon>0$ or infinitely many such fields have $\rk E(F)\gg_{E,d}\log D_F$.
+\end{conditional}
+
+\begin{sharper}
+Unconditionally, for $d\ge8$ put $r=\lfloor(d-3)/2\rfloor$ except that $r=2$ for $d=9$. Then
+\[
+      N_{E,d}(X)\gg_{E,d}X^{r/(2d+6)}/(\log X)^{\kappa},
+      \qquad \kappa=1\text{ except that }\kappa=2\text{ for }d=10.
+\]
+Thus the exponent approaches $1/4$ without uniformity.
+\end{sharper}
+
+\vfill
+\noindent{\footnotesize\color{muted}Proposed arguments for specialist review. Theorem C uses a system of sections with prescribed derivatives and a prime norm. All counts are compatible with density zero.}
+\newpage
+\section{Curves with two independent maps}
+
+Put $E:y^2=f(x)=x^3+Ax+B$. For even degree choose a rational number $c\ne0$ such that $f(x)$ and $f(x-c)$ have disjoint root sets. Only finitely many values are excluded. Let $C$ be the smooth projective curve with function field
+\[
+             \Q(x,y,z),\quad y^2=f(x),\quad z^2=f(x-c).
+\]
+The distinct finite branch loci imply independence of the radicals even over $\overline{\Q}(x)$. The degree-four map $x$ has seven branch values, with two points of index two at each, so $g(C)=4$. The two maps $\phi_1=(x,y)$ and $\phi_2=(x-c,z)$ to $E$ are independent modulo constants. In any integral relation one may negate just $y$ and subtract, forcing the first coefficient to vanish. Negating $z$ deals with the second.
+
+Above infinity are two rational points $P,Q$, distinguished by $z/y$ reducing to $-1,+1$ respectively, since $f(x-c)/f(x)$ is a square in $\Q((1/x))$ with constant coefficient one. The functions $x,y,z$ have pole orders $2,3,3$ at both places. All their other values are finite.
+
+\paragraph{Degree four.}
+Take $\pi=y-z$. At $P$ it has pole order three. At $Q$, use
+\[
+              (y-z)(y+z)=f(x)-f(x-c)=3cx^2+O(x).
+\]
+The right side has pole order four and $y+z$ has order three. Thus the pole divisor of $\pi$ is $3P+Q$. The arithmetic monodromy is transitive and contains a three-cycle by inertia at infinity. For a sufficiently large real parameter there is one real point near each pole, and no other real points, by the two odd pole orders and compactness off these neighborhoods. A regular rational parameter there gives a transposition by complex conjugation in the specialized action, hence in arithmetic monodromy. A transitive subgroup of $S_4$ containing a three-cycle has order divisible by twelve and the transposition rules out $A_4$.
+
+\paragraph{Odd degrees.}
+Use the pencils in Sections 3, 5 and 6 of \texttt{Forced\_Tail.pdf}. These use a scaling in place of the shift, giving genus three or four. The scaled cubics have either disjoint roots or the single shared root zero. Their union with infinity consists of seven or six branch values. The maps are independent by the same sign changes. Those pencils have arithmetic monodromy $S_d$ and infinity is a branch value.
+\newpage
+\section{Even degrees at least six}
+
+Put $d=2h$, $h\ge3$, and $D=h(P+Q)$ on the shifted curve. We show that there is a pencil over $\Q$ with pole divisor $D$ and geometric group $S_d$.
+
+\paragraph{The complete system.}
+The sections $1,x,y,z$ belong to $H^0(C,\OO(D))$. On the finite affine part they separate points and tangent directions, because the affine equations are smooth by disjointness of the root sets. At both $P$ and $Q$ we have functions with exact pole orders $h$ and $h-1$, using $x^i$ and $x^iy$ for integers $i\ge0$. Thus the system has no base points and gives a birational map to its image in $\PP^N$, immersive everywhere. We do not need it to separate $P$ and $Q$.
+
+\paragraph{Choosing the pencil.}
+Work first over $\C$. In $C\times(\PP^N)^\vee$ take the incidence of pairs $(R,L)$ with the hyperplane section $L$ vanishing to order at least two at $R$. This is a projective bundle with fibre $\PP^{N-2}$ by immersivity. Its projection to the dual space has finite fibres, since every hyperplane section is a nonzero divisor of degree $d$. Its image is an irreducible hypersurface. Over a dense smooth open of the image the projection is étale, by characteristic zero.
+
+At such a pair the order is exactly two. Order at least three would allow an infinitesimal variation of $R$ with $L$ fixed, contradicting injectivity on tangent spaces. Differentiating $L(R)=0$ gives $\dot L(R)=0$, since $L$ also vanishes on the tangent direction. Hence the tangent space to the image hypersurface is the evaluation hyperplane at the image of $R$, by dimension. Two distinct points of tangency would have the same image in $\PP^N$. Birationality excludes this generically, as the incidence over finitely many exceptional points has dimension at most $N-2$.
+
+Thus sections having worse than a single double zero and otherwise simple zeros lie in a closed locus of codimension at least two. Take a general rational line through the section $1$ with divisor $D$. It avoids that locus away from $1$, since the directions towards the locus have closure of dimension at most $N-2$ among the $N-1$ dimensional space of directions. Its second generator can be chosen nonvanishing as a section at $P,Q$, so the pencil has no base points. These open conditions admit rational choices by Zariski density.
+
+\paragraph{Monodromy.}
+Every finite branch value now has inertia generated by a transposition. Loops around these values generate the fundamental group of the punctured affine line, so these transpositions generate the geometric monodromy. It is transitive by connectedness, hence $S_d$ by the connected graph of transpositions.
+\newpage
+\section{Counting the specializations}
+
+\paragraph{Two marked primes.}
+For all $d\ge3$ we have a pencil $\pi$ with a branch above infinity, arithmetic group $S_d$, and source of genus $g\le4$. Let $M=2d+2g-2$. We recall the counting argument of \texttt{Forced\_Tail.pdf}, Sections 5--6. Fix a second branch value $\beta$ and a ramified point above each chosen value. Take two distinct primes $p,q$ in $[H,2H]$ splitting completely in a fixed Galois field of definition of the marked data. Choose $t=a/p$ with $a$ in a fixed interval $[c_0H,(c_0+10)H]$, $p\nmid a$ and $\ord_q(a-p\beta)=1$ in a chosen embedding. Three consecutive candidates modulo $q$ suffice, and $c_0$ can be chosen to avoid all real branch values.
+
+At either prime, outside a finite exceptional set, specialization at distance of valuation one from the branch gives ramification by the local equation $z^eU(z)=b$ with $U(0)$ a unit and $\ord(b)=1$, by Weierstrass preparation and Eisenstein. Each $t$ occurs boundedly many times, since $p$ is recovered from its denominator and $q$ divides a fixed denominator-cleared norm of size $O(H^{O(1)})$. The thin exceptional set for full arithmetic monodromy costs $O(H)$ such parameters by the thin-set estimate on the projective line. Independence fails for only finitely many more by Section 1 of the companion note.
+
+The field discriminant is $\ll H^M$ as detailed below. A field can therefore have only boundedly many prime divisors of its discriminant in $[H,2H]$, bounding repetitions from pairs of primes. Chebotarev supplies $\gg H^2/(\log H)^2$ pairs. Taking $H$ a small multiple of $X^{1/M}$ proves Theorem A since $M\le2d+6$.
+
+\paragraph{Using all the sections.}
+For the actual pole divisor $D$ of each pencil put $s=h^0(C,\OO(D))$. Riemann--Roch and the pencil give
+\[
+            s\ge\max(2,d-3),\qquad s\ge4\quad(d=6)
+\]
+where the last inequality follows from $1,x,y,z$. Over $|D|=\PP^{s-1}$ the universal zero divisor $\mathcal U\subset C\times |D|$ is finite flat of degree $d$ over the parameter space. Indeed every fibre is a divisor of length $d$, and the relative Cartier divisor is flat by the fibrewise non-zero-divisor criterion. The discriminant section of the determinant of the trace pairing has degree $M$. To compute the degree, restrict to the base-point-free pencil, where the incidence is $C$ and the projection is $\pi$. There $\deg\det\pi_*\OO_C=1-g-d$ by Euler characteristics.
+\newpage
+\paragraph{Discriminant and rank.}
+Spread the family, the trace pairing and its determinant out over $\Z[1/S]$ for a fixed finite set of primes. At a rational parameter of primitive integral coordinates of size at most $H$ in the étale locus, the resulting local orders bound the field discriminant away from $S$ by the absolute value of the nonzero integral discriminant form, after clearing fixed denominators. At $S$ the valuations of field discriminants are bounded in fixed degree by local finiteness. Thus $D_F\ll H^M$.
+
+The arithmetic monodromy on the étale locus contains the pencil's group, hence is $S_d$. Hilbert irreducibility and the density-zero estimate for thin sets in projective space give $\gg H^s$ sections of height at most $H$ whose zeros form one closed point with symmetric group. Here height is the maximum absolute coordinate in a primitive vector. For any geometric zero $R$ of such a section the trace $T_i=\Tr_{F/\Q}\phi_i(R)$ is fixed as the section varies. The divisors are linearly equivalent, so their pushforwards to $E$ have the same sum in the group law. The two points
+\[
+                         [d]\phi_i(R)-T_i,\qquad i=1,2,
+\]
+are independent outside a finite set of $R$. Indeed the height pairing divided by a degree-one height on $C$ converges to the positive definite degree pairing, scaled by $d^2$, as proved in Section 1 of \texttt{Forced\_Tail.pdf}. Northcott's theorem controls exceptions in bounded degree. A degree-$d$ point determines its section in $|D|$, since it specifies the entire zero divisor. Under the uniformity hypothesis of Theorem B the multiplicity for each isomorphism class of $F$ is bounded by $\#C(F)$, which proves the first assertion on setting $H\asymp X^{1/M}$ with sufficiently small constant.
+
+\section{An alternative to uniformity}
+
+Let $r=\gE(F)$. The trace-zero points modulo torsion form a lattice of rank $r$ in the canonical height norm, since the trace is multiplication by $d$ on rational points. Every non-torsion trace-zero point $A$ has $\Q(x(A))=F$. Indeed there are no proper intermediate fields in an $S_d$ field. If $x(A)$ were rational then $A$ would have degree at most two, forcing it to be rational as $d\ge3$, contrary to the trace condition.
+
+Writing $\alpha=x(A)$, one has $\log D_F\ll_d h(\alpha)+1$. To see this, multiply $\alpha$ by the leading coefficient of its primitive integral minimal polynomial. The result is integral, and the logarithms of the absolute values of its conjugates are bounded above by $O_d(h(\alpha)+1)$ from the Mahler measure. Bound the discriminant of this integral generator by the product of the squared conjugate differences. Since $\hat h(A)=h(\alpha)/2+O_E(1)$, the minimum nonzero lattice length is $\gg_{E,d}\sqrt{\log D_F}$, with the finitely many small fields absorbed by reducing the constant.
+\newpage
+\paragraph{Bounding repetitions.}
+On $\mathcal U$ the pullback of the hyperplane class from the parameter space is ample by finiteness, so by height comparison
+\[
+                      \hat h([d]\phi_1(R)-T_1)\ll_{E,d}\log(2H).
+\]
+Here all curves and divisors are fixed once $E,d$ are fixed. Torsion of bounded degree is finite by Northcott, and the map $[d]\phi_1-T_1$ has bounded degree. Embedding each residue field into a fixed representative $F$, counting sections thus costs at most a constant times the number of lattice points in the indicated ball. Packing disjoint balls of half the minimum length gives the upper bound
+\[
+                     O_{E,d}(1)\left(1+C_{E,d}
+                          \sqrt{\frac{\log(2H)}{\log D_F}}\right)^r.
+\]
+If no sequence of the stated fields has $\rk E(F)\gg_{E,d}\log D_F$, then $r=o(\log D_F)$ uniformly as $D_F\to\infty$. The displayed bound is $H^{o(1)}$ uniformly. Indeed set $v=\log D_F/\log(2H)$. The function $v\log(1+C_{E,d}/\sqrt v)$ is bounded for $0<v\le M+O(1)$, and each fixed field costs only a power of $\log(2H)$. Dividing the count by the maximum multiplicity proves the second assertion of Theorem B.
+
+\paragraph{One sufficient conjecture.}
+The usual conjecture $\#\mathrm{Cl}(L)[2]\ll_{\epsilon,d}D_L^\epsilon$ for every $\epsilon>0$ and $[L:\Q]\le6d$ suffices to give the exponent $\beta_d-\epsilon$. In fact take $L=F(E[2])$. This extension is unramified outside fixed rational primes and of bounded degree, so the tower formula and local finiteness give $D_L\ll_{E,d}D_F^6$. Kummer theory embeds $E(L)/2E(L)$ in two copies of the square classes of $L$ unramified away from the bad primes and two. These classes have even valuations elsewhere. The exact sequence for the corresponding group of units and the two-torsion of the localized class group bounds its dimension by $O_{E,d}(1)+\log_2\#\mathrm{Cl}(L)[2]$. Here the localized class group is a quotient, and for a finite abelian group the dimension modulo two equals the dimension of its two-torsion. This gives $\rk E(F)\le\rk E(L)=o(\log D_F)$ under the conjecture.
+
+\paragraph{References and status.}
+See J.-P. Serre, \emph{Topics in Galois Theory}, Chapter 3 for quantitative Hilbert irreducibility, and P. Pacelli, \link{https://arxiv.org/abs/alg-geom/9601004}{Uniform boundedness for rational points}, for uniformity under Lang's conjecture. Neither conjecture is used in Theorem A. The proof of Theorem A uses the companion paper \texttt{Forced\_Tail.pdf} bundled with these sources.
+
+\newpage
+\section{Prescribing a derivative at a closed point}
+
+We prove Theorem C. Use the shifted curve of Section 1, also for odd $d$. We will impose double zeros at conjugate points whenever the section vanishes there. A prime norm for the value at one closed point will force ramification at a large prime. This controls repetitions without bounding rational points over arbitrary fields.
+
+\paragraph{Divisors.}
+Write $d=b+2r$ as in Theorem C, so $b=4$ for even $d$, $b=3$ for odd $d\ge11$, and $b=5$ for $d=9$. The differential $dx/(yz)$ has divisor $3P+3Q$. It is a unit at every finite point, including the branch points where $dx$ cancels one simple zero. Multiplication by $1,x,y,y+z$ gives canonical differentials of orders $3,1,0,2$ at $P$. Thus $P$ is ordinary and
+\[
+       h^0(3P)=h^0(4P)=1,\quad h^0(5P)=2,\quad
+       h^0(kP)=k-3\ \ (k\ge4).
+\]
+For $r\ge4$ take a degree-$r$ closed point $Z$ disjoint from $P,Q$ and any required finite exceptional set. Such choices exist by Hilbert irreducibility applied to $y-z$ when $r=4$, and to a function with exact pole divisor $rP$ when $r\ge5$. In particular avoid all fixed points of nonidentity geometric automorphisms, a finite set since $g=4$.
+
+For $r=2,3$ choose the shift to make a quadratic point $Z'$ available. Pick rational $t$ with $f(t)<0$, take $T=(t,\sqrt{f(t)})$, and put $c=t-x([2]T)$. This is a nonconstant rational function of $t$ by duplication, so the disjointness and nonzero requirements exclude only finitely many $t$. The triple $(t,y(T),y([2]T))$ has exactly degree two. Use $Z=Z'$ when $r=2$ and $Z=Z'+Q$ when $r=3$.
+
+\paragraph{Required space.}
+Write $Z_1,\ldots,Z_r$ for the geometric points of $Z$ and take $D=bP+2Z$. We construct a rational linear subsystem $V$ of $H^0(D)$, viewing sections as functions. It contains $H^0(bP)$ and, geometrically, one function $f_i$ for each $i$ with poles confined to $P,Z_i$. The pole at $Z_i$ has order two. At least two of the functions will have pole order exactly $b$ at $P$. Fix local parameters $u_i$ at the $Z_i$ compatibly with Galois action. The coefficients of $u_i^{-2}$ will give a surjection
+\[
+                 V\longrightarrow H^0(Z,\OO_Z),\quad
+                 \ker=H^0(bP).
+\]
+The coefficients of $u_i^{-1}$ will be fixed multiples of the respective leading coefficients.
+\newpage
+\section{Construction of the space and its monodromy}
+
+\paragraph{The case $b\ge4$.}
+Here $H^1(bP)=0$. Hence both principal-part coefficients at every $Z_i$ can be prescribed simultaneously by the exact sequence for $bP\le D$. Impose a relation making the simple coefficient a chosen multiple of the double one at each point. Choose the multiples generically in the rational algebra $H^0(Z,\OO_Z)$, whose rational vectors are Zariski dense in the geometric coefficient space. Prescribing the double coefficient vector to be the $i$th unit vector gives $f_i$. If $b=5$ we can add a function with an exact pole at $P$ from $H^0(5P)$. If $b=4$, take $Z_i\ne Q$. Then $H^1(3P+Z_i)=0$ since the only canonical section vanishing three times at $P$ has remaining zeros $3Q$. Thus $H^0(3P+2Z_i)$ has codimension one in $H^0(4P+2Z_i)$, and a generic coefficient ratio gives an exact pole of order four at $P$.
+
+\paragraph{The case $b=3$.}
+Here $r\ge4$. At a general point $Z_i$,
+\[
+          h^0(3P+Z_i)=1,\qquad h^0(3P+2Z_i)=2,
+             \qquad h^0(2P+2Z_i)=1 .
+\]
+The first two assertions follow from the canonical residual $3Q$. For the last one, $H^0(K_C-2P)$ is a pencil. The two conditions of vanishing to order at least two at $Z_i$ are independent away from its base points and the ramification of its nonconstant map in characteristic zero. Now apply Riemann--Roch. These exclusions are finite. Thus a nonconstant $f_i$ in $H^0(3P+2Z_i)$ has exact pole orders three and two. The sum of these spaces descends by Galois invariance and gives $V$, since the separate double coefficients are independent. The ratio of the simple to double coefficient is unique at each point.
+
+\paragraph{Birationality.}
+The series has no base points, by $1$ and the exact poles. Suppose the map to the normalization of its image has degree $k>1$. The $f_i$ factor through it since $1$ is in the system. The fibre through $P$ consists only of $P$, by intersecting pole sets of two $f_i$ having an exact pole at $P$. Now $Z_i$ cannot map to the image of $P$, and the pole of $f_i$ at $Z_i$ has no other point in its fibre. Thus $k$ divides two. A double cover would give an involution fixing every $Z_i$.
+
+For $r\ge4$ this is excluded by construction. For $r=2,3$ every involution fixing a point acts on its parameter by $u\mapsto-u+a u^2+O(u^3)$ in characteristic zero. Invariance of $u^{-2}+\lambda u^{-1}+O(1)$ then forces $\lambda=a$. Exclude this finite list of ratios at the quadratic point when choosing the system. This proves birationality.
+\newpage
+\paragraph{The generic section.}
+Over $\C$ the geometric group of the generic section is doubly transitive. Indeed, over the open curve on which the map is an embedding, a pair of distinct points imposes two independent conditions. The incidence over ordered pairs is therefore an irreducible projective bundle, and a general hyperplane avoids all excluded points. Irreducibility of this ordered-pair cover gives double transitivity.
+
+The incidence proof of Section 2 applies on the same open curve. A general tangent hyperplane has one ordinary tangency there. It avoids the finitely many excluded images, since the dual hypersurface cannot be the hyperplane of sections through a fixed image. Its tangent spaces at general points are evaluation hyperplanes at varying points, by the differential calculation of Section 2. Thus a transverse deformation at an ordinary tangency gives a transposition by the local double root. Double transitivity implies the full group $S_d$. This holds also over the vector space of sections, as passing from projective to affine parameters is a purely transcendental extension of function fields.
+
+\section{Large ramified primes and distinct fields}
+
+Write $H^0(Z,\OO_Z)=\prod_{j=1}^\kappa L_j$ with fields of degrees $r_j$ summing to $r$. In the sole two-factor case the degrees are two and one. Put $a=h^0(bP)$. Choose rational coordinates on $V$ by splitting the surjection of Section 5, using integral bases on the $L_j$ and a basis beginning with $1$ on the kernel. Work outside finitely many primes so that these data, the marked points, the parameters and the principal-part formulas have good integral models, with distinct marked sections after splitting.
+
+\paragraph{Choosing values.}
+Independently for each $j$ choose a rational prime
+\[
+                       2H^{r_j}\le p_j\le 4H^{r_j}
+\]
+split completely in the normal closure of the Hilbert class field of $L_j$. Chebotarev supplies $\gg H^r/(\log H)^\kappa$ tuples. The primes in a tuple are distinct for large $H$. A chosen degree-one prime above $p_j$ is principal by the Hilbert class field theorem. Choose an integral generator $\alpha_j$ with coordinates $O(H)$. Indeed its absolute norm is $p_j$ and Dirichlet's unit theorem lets us translate the logarithms of its absolute conjugates into a bounded region around the constant vector $(\log p_j)/r_j$. Equivalence of norms bounds the integral-basis coordinates. Fix one such choice for each prime.
+
+Lift the vector of values $(\alpha_j)_j$ by the chosen splitting. Add kernel coefficients in $\{1,\ldots,\lfloor H\rfloor\}$, choosing the coefficient of $1$ last. At the selected embedding of $L_j$ in $\Q_{p_j}$ the local equation for the zeros is
+\[
+               \alpha_j+\lambda_i\alpha_j u_i
+                        +c_i u_i^2+O(u_i^3)=0 .
+\]
+\newpage
+\paragraph{Local ramification.}
+This expansion uses the local frame $u_i^{-2}$ of $\OO(D)$ at the selected point. The constant term has valuation one, the first derivative is divisible by $p_j$, and adding the function $1$ changes $c_i$ by one. Exclude at most one residue class modulo each $p_j$ to ensure every $c_i$ is a unit at the corresponding prime. Each prime exceeds $H$, so this deletes at most $\kappa$ choices of the last coefficient. Weierstrass preparation gives a degree-two Eisenstein factor at each marked prime. Hence every marked prime ramifies if the section gives a single closed point.
+
+\paragraph{Exceptional sections.}
+We obtained $\gg H^{r+a}/(\log H)^\kappa$ distinct integral vectors of size $O(H)$ in dimension $r+a$. Distinct tuples are recognizable by the absolute norms in the prescribed coordinates. By the generic group calculation and quantitative Hilbert irreducibility on affine space, failures of separability or full symmetric group cost
+\[
+                        O(H^{r+a-1/2}\log H)
+\]
+vectors by S. D. Cohen's estimate in Serre, \emph{Topics in Galois Theory}, Theorem 3.4.4. This bound uses the entire box and thus needs no uniform sieve for prime norms. Among the good sections, the finitely many exceptions to the independence argument of Section 3 cost $O(H)$ vectors, since each exceptional degree-$d$ point determines a line of sections. The discriminant argument in that section applies here as well. The space has no base points, so a general pencil in it has no base points and computes the same degree $2d+6$ of the discriminant. Every field obtained has
+\[
+                        D_F\ll_{E,d}H^{2d+6}.
+\]
+
+\paragraph{Counting fields.}
+Each prime tuple contributes at most $O(H^a)$ vectors. Thus $\gg H^r/(\log H)^\kappa$ tuples remain. Every field realizes only boundedly many tuples, since all the primes divide its discriminant and exceed $H$. Taking $H$ a sufficiently small fixed multiple of $X^{1/(2d+6)}$ proves Theorem C. \hfill$\square$
+
+\paragraph{Comparison.}
+R. J. Lemke Oliver and F. Thorne, \link{https://arxiv.org/abs/1810.04018}{Rank growth of elliptic curves in nonabelian extensions}, obtain quantitative growth with prescribed signs. Their parity-based route to two new ranks is distinct from the two independent maps used here. We make no claim of optimality or priority for the bounds in this note. The main open issue for the distribution is an upper bound ruling out a positive density of multiple new ranks in a primitive step.
+\end{document}

@@ -1,0 +1,127 @@
+\input{style}
+\hypersetup{pdftitle={How often does a fixed elliptic curve gain two ranks in a cubic field?}}
+\newcommand{\ran}{r_{\rm an}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH SUMMARY \quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} How often does a fixed elliptic curve gain two ranks in a cubic field?\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} A sharp parity calculation, an exact rank bound under GRH and a height obstruction\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix an arbitrary elliptic curve $E/\Q$. Give equal weight to every isomorphism class of cubic fields $F$ of absolute discriminant at most $X$. Write
+\[
+        g(F)=\rk E(F)-\rk E(\Q),\qquad
+        T_E(X)=\Prob_X(g(F)\ge2).
+\]
+\textbf{The question whether $T_E(X)\to0$ remains open.} We want to know how often the enlarged field supplies two genuinely independent directions, after removing all points already present over $\Q$. The following three results from this investigation address different parts of that question.
+
+\paragraph{A sharp unconditional range.}
+The chance of an odd increase in the corank of the three-primary Selmer group tends to a number $h_E$ determined by finitely many local computations. We obtain
+\[
+                            6/13\le h_E\le 3/4 .
+\]
+Explicit curves attain both ends. The same law holds for the parity of the relative analytic order. For the parity of the actual rank increase, we need rank parity. Even knowing the parity leaves open how often one sees three in place of one or two in place of zero.
+
+\paragraph{Exactly one new independent point under a twist GRH.}
+Our proposed bound for \emph{every} fixed curve is
+\[
+               \liminf_X\Prob_X(g(F)=1)\ge 33/416=7.9326\ldots\%.
+\]
+This uses the generalized Riemann hypothesis specified on page 2. It needs no assumption identifying ranks with orders of vanishing in general. In particular it bounds $\limsup_X T_E(X)$ by $383/416$, still far above zero.
+
+\paragraph{Which pairs remain possible.}
+Without conjectures, the fraction of fields admitting two new independent points whose projected height determinant is at most $(\log X)^2/108$ tends to zero. Removing this size restriction is essential.
+
+\vfill
+\noindent{\footnotesize\color{muted}Research drafts for verification. No claim of priority, external peer review or Lean certification. The source archive contains the detailed arguments, five finite calculations and their outputs.}
+\newpage
+\section{Two different ways of counting}
+
+For a number field $J$ write $s(J)=\corank_{\Z_3}\Sel_{3^\infty}(E/J)$ and $d(F)=s(F)-s(\Q)$. Let $\rho_F$ be the representation on the sum-zero subspace of the three embeddings, and $\ran(F)$ the central vanishing order of $L(E\otimes\rho_F,s)$. Let $M_E$ be the product of the mean local root number ratios at the bad primes. Then
+\[
+ \begin{aligned}
+ h_E&=\lim_X\Prob_X(d(F)\text{ odd})
+      =\lim_X\Prob_X(\ran(F)\text{ odd})=\tfrac12+\tfrac14 M_E,\\
+ \lim_X\Prob_X(\Disc F<0,\ \ran(F)\text{ odd})&=\tfrac38(1+M_E).
+ \end{aligned}
+\]
+The first identity uses Dokchitser--Dokchitser, Theorem 1.11, on the normal closure. Both use the limiting local masses of cubic fields. The sharp lower bound $M_E\ge-2/13$ uses cancellation between ramified quadratic extensions in the local cubic algebra calculation. The delicate case is at two. The appendix lists the possible rows of the local sign table, and a script checks the $8{,}688$ relevant residue cases.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Curve & $M_E$ & $h_E$ & Lower bound on $\Prob(g=1)$ under G\\
+\midrule
+$y^2+182xy+27\cdot91^2y=x^3$ & $-2/13$ & $6/13$ & $33/416$\\
+$y^2-y=x^3-x^2$ & $-10/133$ & $64/133$ & $369/4256$\\
+$y^2+xy=x^3-86x+227$ & $1$ & $3/4$ & $3/16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is a lower limit. Sharpness is asserted for the parity range alone.
+
+\paragraph{Hypothesis G.}
+Assume GRH for the twists of $E$ by the trivial character, quadratic and order-three Dirichlet characters, and standard representations of all $S_3$ extensions of $\Q$. We retain this hypothesis explicitly. A recent proposed input by W. Chen, \link{https://hexagonmath.org/pdf/2612.04694v2}{Theorem 12.1}, has not been verified here.
+
+\paragraph{Why the last column follows.}
+Adapting the Shintani duality argument of \link{https://arxiv.org/abs/2610.01837}{V. Ahlquist} to elliptic coefficients, the analytic draft gives mean relative order at most $5/2$ in upper limit under G, even with finitely many prescribed local conditions. Within negative-discriminant fields of odd relative order, this forces at least one quarter in lower proportion to have order exactly one. In this signature the quadratic resolvent is imaginary. The general Gross--Zagier formula and descent give an actual rank gain of exactly one for a simple zero. This yields $3(1+M_E)/32$. See \texttt{Cubic\_Signs.pdf}, \texttt{Local\_Signs.pdf} and \texttt{Cubic\_Analytic.pdf} for the proofs and references.
+\newpage
+\section{An unconditional restriction on the missing fields}
+
+Put $P^\perp=P-\tfrac13\Tr_{F/\Q}P$ in $E(F)\otimes\Q$. This is orthogonal projection away from the rational points for the N\'eron--Tate pairing, normalized so that $\widehat h(P)=\tfrac12 h(x(P))+O_E(1)$. Write
+\[
+ \mu(F)=\min_{P^\perp\ne0}\widehat h(P^\perp),\qquad
+ D_2(F)=\min_{P^\perp,Q^\perp\ {\rm independent}}
+       \det\begin{pmatrix}
+          \widehat h(P^\perp)&\langle P^\perp,Q^\perp\rangle\\
+          \langle P^\perp,Q^\perp\rangle&\widehat h(Q^\perp)
+       \end{pmatrix}.
+\]
+The points range over $E(F)$, and empty minima are infinite. Multiplication by three puts all projections in the Mordell--Weil lattice. The determinants are squared lengths in its scaled exterior square, so a finite minimum exists whenever $g(F)\ge2$.
+
+\paragraph{The count.}
+In \texttt{Cubic\_Heights.pdf} we obtain
+\[
+       \Prob_X(9\mu(F)\le\log X)
+                       \ll_E(\log X)^{-1/8+o(1)} .
+\]
+After rational translation, a cubic point and its conjugates are the intersection of a rational line with one of finitely many plane models of $E$. The line height is $3\widehat h(P^\perp)+O_E(1)$. At the threshold above there are of order $X$ candidate lines. Counting them alone loses the saving. Instead one compares how often the intersections have a root modulo each small prime with how often an ordinary cubic field has a degree-one prime there. The small discrepancies accumulate over primes, so a typical field and a typical line give different statistics.
+
+\paragraph{What remains, exactly.}
+Reduction of a two-dimensional lattice gives $D_2(F)\ge3\mu(F)^2/4$. Put $B_X=(\log X)^2/108$. We therefore have
+\[
+   0\ \le\ T_E(X)-\Prob_X(B_X<D_2(F)<\infty)
+                     \ \ll_E\ (\log X)^{-1/8+o(1)}.
+\]
+This includes nearly dependent pairs even when the individual heights are large. There is no general upper bound of size $B_X$ on the minimum determinant.
+
+\paragraph{A separate restriction without any height cutoff.}
+For each fixed degree-three map $C\to\mathbb P^1$ over $\Q$ from a curve of genus at least two, the $abc$ conjecture over $\Q$ gives $O_{C,\pi,\epsilon}(X^{1/2+\epsilon})$ fields arising as rational specializations. This includes maps with two independent morphisms $C\to E$ over $\Q$. Section 2 of \texttt{Cubic\_Pencils.pdf} also gives an unconditional test using simple branch values. Dependence on the map prevents a count over all possible constructions.
+\newpage
+\section{How far these results take the distribution problem}
+
+Write $q_X=\Prob_X(g(F)\text{ odd})$. Reducing $g(F)$ modulo two moves exactly the mass at gains $2,3,\ldots$ into $\{0,1\}$. Thus the total variation distance between the rank-gain distribution and the Bernoulli law with parameter $q_X$ equals $T_E(X)$. More explicitly,
+\[
+ \left|\operatorname{TV}\big(\mathcal L_X(g),{\rm Bernoulli}(h_E)\big)
+           - T_E(X)\right|\le |q_X-h_E|.
+\]
+Under rank parity the right side tends to zero. The unconditional parity calculation supplies the predicted Bernoulli parameter. It does not imply that rank gain obeys that law. For example, an odd analytic order with mean $5/2$ could put one quarter of its mass at one and all the rest at three.
+
+\paragraph{A sufficient Selmer estimate.}
+Fix a sufficiently large prime $p$ as in \texttt{Cubic\_Lifts.pdf}. In the relative $p$-Selmer group consider the subspace of classes lifting from the relative $p^a$-Selmer group. Write $d_a(F)$ for its dimension. All independent new points contribute in this space, after using the free lattice modulo $p$ and allowing the density-zero exclusions of that draft. Consequently it would suffice to prove
+\[
+                   \lim_{a\to\infty}\limsup_{X\to\infty}
+                              \Prob_X(d_a(F)\ge2)=0.
+\]
+The accompanying note detects this event by splitting in finite extensions. The ability to decide a single field in the limit under finiteness of the relevant Tate--Shafarevich group gives no uniform estimate as $X$ grows.
+
+\paragraph{Additional algebraic bounds.}
+If $E[3]$ is irreducible, \texttt{Varying\_Resolvents.pdf} uses simultaneous changes of two Selmer groups, with varying quadratic resolvents, to give $\gg_{E,\epsilon}\sqrt X(\log X)^{\gamma_E-\epsilon}$ totally real $S_3$ cubic fields preserving every point, and separately as many complex fields with $g\le1$. Here $\gamma_E>0$ and for full image $\gamma_E=0.110864\ldots$. This lower count is sublinear. The companion \texttt{Balanced\_Cubics.pdf} obtains positive lower proportions for a restricted three-isogeny class, without a starting rank bound.
+
+\paragraph{Verification status.}
+These arguments have had internal checks of individual steps. They still require specialist review, particularly the prime sum in Sections 3--6 of \texttt{Cubic\_Analytic.pdf} and the uniform exceptional-field argument in \texttt{Varying\_Resolvents.pdf}. Finite checks verify only the indicated calculations. The source archive records the scope of each file. The all-degree rank distribution also remains open.
+\end{document}

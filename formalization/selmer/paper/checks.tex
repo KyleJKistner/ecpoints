@@ -1,0 +1,128 @@
+\section{What has been formalized}\label{sec:checked}
+The accompanying Lean 4.19.0 project uses Mathlib at the same
+version. This table covers the first nine files. For further results see \emph{Verification Update},
+\emph{Prime Selection} and \emph{Arithmetic Identification}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabular}{@{}p{.185\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.385\linewidth}@{}}
+\toprule
+\textbf{Lean file} & \textbf{Checked argument} & \textbf{Outside the proof}\\
+\midrule
+\texttt{Residual} & The two possible changes of dimension in a
+split plane, with the exact test for an increase. &
+Poitou--Tate gives isotropy and a nonzero image. The width-two
+parity argument is separate.\\
+\texttt{Fiber} & Equal sizes of all localization fibres of a finite
+group after fixing abelian readings. The probability of zero
+is $p^{-h}$. &
+The cocycles must be jointly onto on the action kernel, the local
+projection onto, and the conditioning event nonempty. The prime
+average requires Lemma~\ref{lem:abelian-sample}.\\
+\texttt{Drift} & An upper tail bound in finite trees with discarded
+histories. It allows history-dependent probabilities within bounds. &
+The arithmetic sampling procedure must realize those bounds. Passing
+to the limit still uses the estimates on bad histories.\\
+\texttt{Inertia} & The two congruence kernels of
+Lemma~\ref{lem:abelian-effective}, the valuation gap and residual
+inertia test. &
+The local Frobenius normal forms, cyclotomic valuations and Kummer
+interpretation must be supplied.\\
+\texttt{Pairing} & The first-variation identity (A.6) and
+corrections over unequal precisions in the earlier manuscript. &
+The cochain construction of the pairing, its duality and the
+arithmetic values of the traces.\\
+\texttt{Translation} & The central-element argument, a nilpotent
+lifting step and arbitrary Hermitian translations by commutators
+in a common coefficient module. &
+The global cochain equations, stability and independence hypotheses
+must be instantiated. No assertion about simultaneous translations
+for different coefficient modules.\\
+\texttt{Difference} & The full matrix congruence
+\eqref{eq:bitdiff-full}, including arbitrary outside bits, from
+the truncated polynomial identity. &
+The arithmetic existence of the array, the box inequality,
+Fourier inversion and the limit in total variation.\\
+\texttt{Assembly} & Length increase, independence and the
+complement giving the full module in \eqref{eq:assembled}. &
+The maps and their properties in Lemmas~\ref{lem:intersect}
+and~\ref{lem:onto}, and the two presentations downstairs.\\
+\texttt{Stress} & An explicit noncommuting group with diagonal
+shift $-2$, its collapse in characteristic two and a counterexample
+without isotropy. &
+The example tests the group identities only. It makes no assertion
+of a Galois realization.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\paragraph{Verification boundary.}
+A clean source build and kernel replay check the declared results.
+Neither Theorem~\ref{thm:allcyclic} nor
+Theorem~\ref{thm:abelian-full} has been formalized end to end.
+\texttt{Arithmetic.construct} derives the paired presentation and
+\eqref{eq:difference-full} from cochain, trace, residual and local
+arithmetic data. The Galois realization of those data, including
+duality, excision and the normalized scalar traces, requires a
+separate mathematical argument.
+\texttt{Transfer.specialize} handles any chain of residually
+aligned matrix comparisons once their hypotheses are verified.
+
+\subsection{Additional checks in this revision}
+
+The new results depend on different parts of the formalization.
+The unconditional comparison in Theorem~\ref{thm:all-fixed}
+is a paper proof via finite-module duality. It does not
+depend on the cochain identification. The following list
+specifies the statements that Lean checks for the extensions.
+
+\paragraph{Reduction and small images.}
+\texttt{LocalNorm.Data.intersection} proves \eqref{eq:law-norm}
+on explicit representatives. The cochains are quotiented by
+coboundaries from the intersection of the two kernels.
+\texttt{normEquiv} identifies the quotient of fixed points by
+norms with the image of the base condition modulo the twist
+condition. The inputs are additive groups with actions and the
+norm, diagonal, shift and division identities. Their realization
+by the geometric points of the abelian varieties is external.
+\texttt{Coprime.h1\_joint} and \texttt{Coprime.joint\_values}
+prove the cocycle assertions of Lemma~\ref{lem:irr-values}.
+The finite plane has a simple action and an element acting as
+complex conjugation in the chosen eigenbasis. The old coefficient
+extension, the uniformity of the finite-group tests and the
+Hermitian translations are treated separately.
+
+\paragraph{The transition of size two.}
+The four \texttt{WidthTwo} modules count the ranks of the
+two-row matrix, classify transverse isotropic planes, prove the
+dimension-change rule and compute the two-step kernel. They
+handle a varying relaxed image and a uniform additive label.
+The local Kummer formula giving the actual graph, the analytic
+prime estimate and convergence of the Markov chain remain
+mathematical inputs.
+
+\paragraph{Continuous cochains and a marked switch.}
+In \texttt{SwitchDescent.lean}, the theorem \texttt{identify\_of\_descent}
+uses the old classes, inertia descent, local charts and field
+duality. It constructs the paired minimal model for the new
+square-zero direction and identifies its matrix up to a
+change of basis reducing to the identity. The equality on the
+socle applies to \eqref{eq:mixed-full}. Here the old differential
+vanishes by the induction modulo $\mathfrak t^j$.
+\texttt{Variation.equation\_six} also permits a nonzero old
+differential when the two tested columns are cycles and the
+given realization comparisons hold. It makes no assertion
+about a noncycle column.
+
+\paragraph{Change of support.}
+\texttt{ExcisionTrace.Retain.Added.joined} constructs the comparison
+using the two endpoint models and the omission section on the
+intermediate cochains. It requires the actual pullback data,
+residual alignment, silent unramified groups and agreement of
+the retained scalar invariants. No intermediate minimal model
+is supplied. The realization by absolute Galois groups, the
+normalized local invariants, global duality, the common
+mixed-characteristic model and the final arithmetic limit
+are outside the verified statements. The nonsplit residual
+and second-layer laws are paper arguments.
+

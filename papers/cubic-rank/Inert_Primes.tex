@@ -1,0 +1,234 @@
+\input{style}
+\hypersetup{pdftitle={Stable cubic fields with irreducible three-torsion}}
+\newcommand{\Fz}{\F_3}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\cl}{\mathrm{Cl}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newtheorem*{mainthm}{Theorem A}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT\quad / \quad CUBIC FIELDS\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Stable cubic fields with irreducible three-torsion\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Using primes inert in the quadratic resolvent\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Let $E/\Q$ be any elliptic curve with $V=E[3]$ irreducible, and let $G$ denote the image in $\GL_2(\Fz)$. Choose a finite set $S$ of rational primes containing two, three and all bad primes. Fix a quadratic field $K=\Q(\sqrt D)$ splitting at $S$ and disjoint from $\Q(V)$, with $D$ its fundamental discriminant. Such choices exist for each sign. Put
+\[
+ \delta_G=\frac{\#\{g\in G:\det g=1,\ \ker(g-1)=0\}
+       +\#\{g\in G:\det g=-1,\ \ker(g^2-1)=0\}}{|G|}.
+\]
+
+\begin{mainthm}
+For all large $X$ there are
+\[
+       \gg_{E,K,S} X^{1/2}(\log X)^{\delta_G-1}
+\]
+pairwise nonisomorphic $S_3$ cubic fields $F$ with $|\Disc F|\le X$, quadratic resolvent $K$, and complete splitting at $S$, such that
+\begin{enumerate}[label=(\roman*)]
+\item if $K$ is real, then $E(F)=E(\Q)$ and the $3^\infty$-Selmer corank stays constant,
+\item if $K$ is imaginary, then the $3^\infty$-Selmer corank increases by at most one, hence the rank increases by at most one. Under rank parity the rank increases by exactly one.
+\end{enumerate}
+In particular, for full $\GL_2(\Fz)$ image the lower bound is
+\[
+                   \gg_{E,K,S} \sqrt X/(\log X)^{7/16}.
+\]
+\end{mainthm}
+
+The bound uses ordinary discriminant ordering. It falls short of positive proportion in the full cubic family. For the fixed-resolvent problem Keliher and Park [KP] study a distribution with a different ordering. We use the trace-kernel strategy of Mazur and Rubin [MR]. Our prime selection modifies both rational Selmer structures at once, and uses a finite set of additional primes to solve the global character obstruction.
+
+\vfill
+\noindent{\footnotesize\color{muted}Proposed arguments for specialist review. No priority claim, no formal verification.}
+\newpage
+\section{Two rational Selmer groups}
+
+Write $V_D=V\otimes\chi_D$ where $\chi_D$ cuts out $K$, and $L=K\Q(V)$. Start with the ordinary three-Selmer groups of $E$ and its twist by $D$ on $V,V_D$, respectively. Write their dimensions as $d_1,d_2$. They have no rational three-torsion by irreducibility. The finite reduced three-primary Tate--Shafarevich group has square order by the Cassels--Tate pairing, so each dimension has the parity of the corresponding three-primary Selmer corank. By the $p$-parity theorem over $\Q$ [DD],
+\[
+           (-1)^{d_1+d_2}=w(E/\Q)w(E^{(D)}/\Q)=w(E/K).
+\]
+At every bad prime $K$ splits and the local product is one. Good reduction persists, and the archimedean product is $+1$ for $K$ real and $-1$ for $K$ imaginary.
+
+\paragraph{The new local conditions.}
+We use fresh primes $q$ outside $S$ inert in $K$ with Frobenius conjugate to a complex conjugation on $V$. Then $q\equiv2\bmod3$ by the determinant. Frobenius is a reflection with eigenvalues $1,-1$ on each of $V,V_D$. At the place $v$ of $K$ above $q$ the representation is trivial. In
+\[
+                 H^1(K_v,\Fz)=\Hom(K_v^\times,\Fz)
+\]
+let $\ell$ be the line trivial on the rational uniformizer $q$. Local reciprocity is understood. This is the minus eigenspace for the nontrivial element of $\Gal(K_v/\Q_q)$, since the residue action is by the $q$th power. The plus line is unramified. On $V$ and $V_D$ over $\Q_q$, take the preimages of $V\otimes\ell$ under restriction, identifying the two modules over $K_v$.
+
+\paragraph{The two lines.}
+Quadratic restriction identifies the two local groups over $\Q_q$ with the plus and minus parts of $H^1(K_v,V)$. Each has dimension two with the ordinary unramified line and the new ramified line as complementary subspaces. They are isotropic for the local Tate form from the Weil pairing. Indeed over $K_v$ each comes from one cohomology line tensored with a one-dimensional eigenspace, so cup products paired with the Weil pairing vanish. Restriction multiplies local invariants by two, preserving vanishing. The local Tate form is symmetric by graded commutativity and the alternating Weil pairing, and is nondegenerate. Thus each is a split plane with exactly these two isotropic lines.
+
+All other places retain the ordinary conditions, also self-annihilating. Call the groups with modifications at a finite set of chosen primes the current groups. Primes for each next step are always new.
+\newpage
+\section{Simultaneous changes of the two dimensions}
+
+\paragraph{An elementary image observation.}
+The group $G$ contains the scalar $-1$. If $3$ divides $|G|$, take a nonidentity unipotent and a conjugate with a different fixed line, possible by irreducibility. In a basis given by the two lines their powers give both sets of elementary matrices. Thus $G$ contains $\mathrm{SL}_2(\Fz)$. Otherwise $G$ is a two-group. If it had exponent at most two it would be abelian and simultaneously diagonalizable, contrary to irreducibility. An element of order four has both eigenvalues primitive fourth roots as the dimension is two over $\Fz$, so its square is $-1$.
+
+Since $\Gal(L/\Q)=G\times C_2$, the central element $(-1,1)$ acts by $-1$ on both modules. Hence $H^1(\Gal(L/\Q),B)=0$ for either module $B$. Indeed a cocycle can be adjusted by a coboundary to vanish on this element, and commuting with it then forces the whole cocycle to vanish. Restriction to $G_L$ is injective on global $H^1$.
+
+\paragraph{Reading both groups.}
+From each nonzero current group choose one nonzero class. On $G_L$ these are nonzero homomorphisms onto the corresponding modules by simplicity. When both are present, their joint image is the full sum, since the modules are nonisomorphic over $\Gal(L/\Q)$ by the action of the second factor. Choose a lift of a reflection paired with the nontrivial element of $C_2$. Multiplying it by an element of $G_L$ allows arbitrary adjustment of the chosen cocycle values. In particular each can have nonzero projection to its Frobenius coinvariants. Chebotarev in the finite quotient cut out by the representation and cocycles gives a fresh prime $q$ of the type in Section 1 where every chosen reading is nonzero. The nonzero coinvariant property is invariant under conjugation by the cocycle identity.
+
+\paragraph{Change at the chosen prime.}
+For either module the local image of the global group relaxed at $q$ is its own annihilator in the local plane. This is the Poitou--Tate exact sequence for strict and relaxed conditions, using self-duality at all other places. Thus it is one of the two isotropic lines. If the current group reads nontrivially, the relaxed image is the ordinary line, and changing the condition drops the dimension by one. If the current group is zero, the relaxed image must be the other line and changing the condition increases dimension to one.
+
+Whenever both dimensions are positive reduce them simultaneously. If only one is positive and is at least two, the next change replaces $(m,0)$ by $(m-1,1)$ up to order, and the following one reduces to $(m-2,0)$. This terminates with a fixed finite set $T$ of primes for which the sum of current dimensions equals zero for $K$ real and one for $K$ imaginary.
+\newpage
+\section{Solving the global character conditions}
+
+Call a prime $p$ outside $S,T$ and the ramification of $L$ available if either
+\begin{enumerate}[label=(\alph*)]
+\item $p$ splits in $K$, $p\equiv1\bmod3$, and its Frobenius $g$ on $V$ has no fixed vector other than zero, or
+\item $p$ is inert in $K$, $p\equiv2\bmod3$, and $g^2$ has no fixed vector other than zero.
+\end{enumerate}
+At each such prime the unit characters of order dividing three with values in $\Fz$, anti-invariant for $\tau\in\Gal(K/\Q)$ nontrivial, form a line. In the split case use opposite characters at the two places, in the inert case the residue field conjugation acts by $p\equiv-1\bmod3$. A line is available also at the inert primes in $T$. At every available prime the module $V$ has no invariants over the residue field of $K$.
+
+\paragraph{Auxiliary places.}
+Consider the finite group
+\[
+ B=\{x\in K^\times/K^{\times3}:\ord_v x\equiv0\bmod3
+                   \text{ at every finite }v\nmid S\}^{-}.
+\]
+Finiteness follows from units and the class group. We can choose a finite set $R$ of available split primes with $g=-1$ on $V$ such that the readings of $B$ in the local unit groups modulo cubes, at one place over each of these primes, are jointly injective.
+
+Indeed $B$ embeds by Kummer theory and quadratic descent into $H^1(\Q,\mu_3\otimes\chi_D)$. Restriction to $G_L$ is injective by the central element $(1,\tau)$ acting by $-1$. For any remaining nonzero class one can therefore adjust its value arbitrarily on a lift of $(-1,1)$ by multiplication in $G_L$. Since this last pair acts trivially on $\mu_3\otimes\chi_D$, a nonzero reading is detected by Chebotarev as in Section 2. This cuts the kernel by one. Iterate to obtain $R$.
+
+\paragraph{Free ramification.}
+Let $n>1$ be squarefree with prime factors available and outside $R$. At every prime dividing $n$ prescribe one of the two nonzero anti-invariant unit characters. Fix a nonzero such character at each prime in $T$. Require splitting at every place over $S$, imposing zero on the full local groups there. Choose anti-invariant unit characters over $R$ to make the resulting prescription vanish on $B$, using the dual of the injection above. Opposite characters on a split pair contribute twice the chosen reading, and two is invertible. All other unit characters are zero.
+\newpage
+\section{Local descent and passage to ranks}
+
+The prescription is defined on the open subgroup of the idèles consisting of the full local groups over $S$ and infinity and units elsewhere. It kills the intersection of that subgroup with $K^\times J_K^3$, where $J_K$ denotes the idèles. Indeed an idèle $xj^3$ in the intersection has $\ord_v x$ divisible by three away from $S$. Its evaluation uses the unit class after removing cubes of uniformizers, and the plus part is killed by anti-invariance. Extend linearly on $J_K/(K^\times J_K^3)$ and project to the minus part by $(1-\tau)/2$. The resulting character is continuous by restriction to the open subgroup. It is nonzero since $n>1$. Thus we obtain a cyclic cubic field $M/K$ with $M/\Q$ Galois of group $S_3$. It splits over $S$ and can ramify only over $T,R$ and primes dividing $n$. At the inert primes in $T$ its local character spans exactly the line $\ell$ of Section 1 by anti-invariance.
+
+\paragraph{The trace kernel.}
+For a cubic subfield $F$ of $M$ and a generator $\sigma$ of $\Gal(M/K)$ put
+\[
+           A=\ker(\Tr:\Res_{M/K} E\to E),\qquad \lambda=1-\sigma.
+\]
+Then $A[\lambda]$ is the diagonal $V$. We claim that $\Sel_\lambda(A/K)$ is contained in the sum of the two final groups of Section 2 under the decomposition into quadratic eigenspaces. Away from $T$ it suffices to prove containment in the ordinary Kummer condition on $E$ over $K$, since the latter descends by quadratic restriction and corestriction to the ordinary conditions on $E$ and its twist. At $T$ use the line description of Section 1.
+
+For a local trace-zero tuple $P$ solve $\lambda Z=P$ using compatible numbering with
+\[
+             3Z_0=2P_0+P_1,\quad Z_1=Z_0-P_0,\quad Z_2=Z_1-P_1.
+\]
+At a split place the diagonal cocycle is ordinary by this formula. Elsewhere at good unramified places away from three take the lift over an unramified extension by good reduction.
+
+At a ramified place $v$ with unique $w$ over it, the conjugate $P_i$ reduce to one point, since the extension is totally ramified. Thus $2P_0+P_1$ reduces to zero and can be divided by three within the formal group over $M_w$. Restriction of the class to $M_w$ is zero. By inflation--restriction the class comes from
+\[
+                   H^1(\Gal(M_w/K_v),V^{\mathrm{Frob}_v}),
+\]
+using good reduction and total ramification. At available primes this group vanishes. At $T$ its image is $V\otimes\ell$. This proves the claim.
+\newpage
+\paragraph{Rank and corank.}
+The standard representation has multiplicity $g(F)=\rk E(F)-\rk E(\Q)$ in $E(M)\otimes\Q$ by reflection invariants. Its copies constitute precisely $A(K)\otimes\Q$. As $1-\sigma$ has determinant three on each copy, the free quotient and Kummer theory give
+\[
+                    g(F)\le\dim_{\Fz}\Sel_\lambda(A/K).
+\]
+Write $s(J)=\corank_{\Z_3}\Sel_{3^\infty}(E/J)$. The permutation representation identity for $S_3$ gives
+\[
+       \Res_{M/\Q} E\times E^2\sim
+               \Res_{K/\Q} E\times(\Res_{F/\Q}E)^2.
+\]
+Indeed the rational regular representation plus two trivial ones equals the permutation representation of $K$ plus two copies of that of $F$. Clear denominators and use the integer matrices on the factors over $M$. Also $\Res_{M/K} E\sim E_K\times A$. Thus by isogeny invariance and Shapiro the $3^\infty$-Selmer corank of $A/K$ is $2(s(F)-s(\Q))$. Its Selmer dual is finitely generated over $\Z_3[\zeta_3]$ of rank $s(F)-s(\Q)$ because $1+\sigma+\sigma^2$ vanishes on $A$. Reduction modulo $1-\zeta_3$ has dimension at least that rank. Dually, $\Sel_{3^\infty}(A/K)[\lambda]$ has at least this dimension and is a quotient of $\Sel_\lambda(A/K)$ by lifting globally through the exact sequence for $\lambda$ on $A[3^\infty]$ and checking local triviality in $H^1(K_v,A)$. Hence $s(F)-s(\Q)$ has the same bound as $g(F)$.
+
+For $K$ real the two final groups both vanish. Equality of ranks then gives equality of all points after removing finitely many fields. Indeed for $P\in E(F)$ the point $3P-\Tr P$ is torsion, with finitely many possibilities by Northcott. Translating by rational points puts $\Tr P$ in a finite set of representatives modulo $3E(\Q)$. The fibres of multiplication by three are finite, and any nonrational point generates $F$. For $K$ imaginary the two dimensions sum to one. The relative sign is negative by complete splitting at bad primes and the complex signature of $F$. Therefore rank parity gives exact gain one in this case.
+
+\section{Counting by the field discriminant}
+
+The character has tame conductor at the marked primes with exponent one. The conductor--discriminant formula for the induced two-dimensional representation gives
+\[
+                      |\Disc F|\le |D|\left(n\prod_{q\in T\cup R}q\right)^2 .
+\]
+The primes outside $T,R$ in its relative conductor recover the prime factors of $n$. For each $n$ there are at least $2^{\omega(n)-1}$ fields, since the two characters defining a given cubic extension differ only by sign and each $S_3$-closure has one isomorphism class of cubic subfields.
+\newpage
+The set $\mathcal P$ of available primes outside $R$ has density $\delta_G/2>0$ by Chebotarev and Section 2. For full image the determinant-one subgroup has 24 elements of which nine have a fixed nonzero vector. Indeed there are four possible lines and two nonidentity unipotents for each, plus the identity. In the determinant-minus-one coset the elements whose square has a fixed nonzero vector are the reflections, twelve since the centralizer has size four. Thus $\delta_G=(15+12)/48=9/16$.
+
+For completeness we give the elementary lower count
+\[
+ \sum_{\substack{1<n\le Y\ \mathrm{squarefree}\\p\mid n\Rightarrow p\in\mathcal P}}
+              2^{\omega(n)}\gg Y(\log Y)^{\delta_G-1}.
+\]
+Fix a small constant $\alpha>0$ and expand the product
+\[
+     \prod_{\substack{p\in\mathcal P\\p\le Y^\alpha}}(1+2/p)
+              \asymp_{\alpha,E,K,S,T,R}(\log Y)^{\delta_G},
+\]
+by the prime number theorem for the fixed Chebotarev set and partial summation. In the expansion assign each squarefree product $d$ probability proportional to $2^{\omega(d)}/d$. Then the expectation of $\log d$ is
+\[
+      \sum_{\substack{p\in\mathcal P\\p\le Y^\alpha}}
+                         \frac{2\log p}{p+2}
+                       \le (2\alpha+o(1))\log Y.
+\]
+For $\alpha=1/24$ at least half the mass therefore has $d\le Y^{1/3}$ by Markov's inequality. For each of these products choose a prime $p\in\mathcal P$ in $[Y/(2d),Y/d]$. Chebotarev supplies $\gg Y/(d\log Y)$ choices uniformly, and $p$ is the unique largest prime factor of $n=dp$. This proves the lower count. Take $Y$ a sufficiently small fixed multiple of $\sqrt X$ to prove Theorem A. \hfill$\square$
+
+\paragraph{Limits of the estimate.}
+The choice of critical primes and their discriminant cost depend on the actual Selmer classes over the fixed resolvent. The argument gives no uniform control as the resolvent varies. Repeating the result for each individual resolvent therefore supplies no limiting frequency in the family of all cubic fields.
+
+\section*{References}
+\noindent [DD] T. and V. Dokchitser, \link{https://annals.math.princeton.edu/2010/172-1/p11}{On the Birch--Swinnerton-Dyer quotients modulo squares}, Ann. Math. 172 (2010), 567--596, $p$-parity over $\Q$.\par
+\noindent [KP] D. Keliher and S. W. Park, \link{https://arxiv.org/abs/2502.05705}{Rank growth of elliptic curves over $S_3$ extensions with fixed quadratic resolvents}, especially Remark 6.5 on ordering.\par
+\noindent [MR] B. Mazur and K. Rubin, \link{https://arxiv.org/abs/1503.04642}{Diophantine stability}, Sections 7--9.\par
+\newpage
+\section{Varying resolvents with moderately sized Selmer groups}
+
+We can make the selection uniform outside a sparse exceptional set in a range that yields a conditional almost-linear count. Use [LS] below with variable $\epsilon$. Put
+\[
+ N=7776,\qquad B_0=200N^2,\qquad
+ m_D=1+\dim\Sel_3(E/\Q)+\dim\Sel_3(E^{(D)}/\Q)+\dim B ,
+\]
+where $B$ is the virtual unit space of Section 3 for $K$ and $S$.
+
+\begin{theorem}\label{uniform}
+For large $Y$ let $M\ge1$ be any integer such that $B_0 M^2\log\log Y\le\frac12\log Y$. For all but $O_{E,S}(Y^{1/2})$ discriminants $D$ as on page one with $|D|\le Y$ and $m_D\le M$, there exists a cubic field with the conclusions of Theorem A and
+\[
+             |\Disc F|\le |D|(\log Y)^{2B_0M^2}.
+\]
+\end{theorem}
+\begin{corollary}
+Assume that the dimension of $\Sel_3(E^{(D)}/\Q)$ is bounded by a fixed constant on a positive lower proportion of positive fundamental discriminants split at $S$. Then for some $A>0$ depending on $E,S$ and the constants in the hypothesis, there are $\gg X/(\log X)^A$ stable $S_3$ cubic fields up to discriminant $X$. The analogous result for negative discriminants bounds the gain by one.
+\end{corollary}
+\begin{proof}[Proof of the corollary]
+The cardinality of $B$ is at most a constant depending on $S$ times $\#\cl(K)[3]$ by the localized unit exact sequence and the bound on the number of places over $S$. The average of the latter over quadratic fields is bounded by Davenport--Heilbronn. Thus we can also bound $\dim B$ on a positive lower proportion of the same discriminants by choosing a sufficiently large fixed threshold. Take a fixed $M$ accordingly. Set $A=2B_0M^2$ and $Y=X/(\log X)^A$. Theorem~\ref{uniform} gives the lower count since distinct $D$ give distinct fields.
+\end{proof}
+
+\paragraph{Fields controlling a selection.}
+Set $H=(\log Y)^{B_0 M}$, so $H^M\le Y^{1/2}$. We will take every marked prime in $[H/2,H]$. Section 2 needs at most $d_1+d_2$ primes. In fact every two-step move from $(m,0)$ to $(m-2,0)$ uses two primes, while the simultaneous downward moves use one for a drop of two. Section 3 needs at most $\dim B$ auxiliary primes and one final available split prime in place of the variable $n$.
+\newpage
+At each step we use a Galois extension $P/\Q$ of degree at most $2\cdot48\cdot9^2=N$, consisting of $L$ and at most one cocycle on each of $V,V_D$, or one cocycle on $\mu_3\otimes\chi_D$. Here $P$ means the fixed field of the joint kernel of the linear representation and the cocycles. It is unramified outside $S$, the primes dividing $D$ and the primes already chosen. This follows from the ordinary local conditions and the unramified description of $B$. All ramification outside $S$ is tame as the group order has no prime factors other than two and three.
+
+For every Galois subfield $P'$ of $P$ we have
+\[
+             |\Disc P'|\ll_{E,S} (|D|H^M)^N\le Y^{2N}
+\]
+for large $Y$ by local finiteness at $S$. If $P'$ is unramified at all primes dividing $D$, the stronger bound $|\Disc P'|\le H^{2MN}$ holds. Otherwise \emph{every} prime of $D$ ramifies in $P'$. Indeed at such a prime inertia projects to $(1,\tau)$ in $G\times C_2$, and the translation on the untwisted module $V$ is zero since that cocycle is ordinary at a good prime. The remaining translations, on which $\tau$ acts by $-1$, can be removed by conjugating by a translation in the image, since the joint translation subgroup is full as proved in Sections 2 and 3. Inertia groups of all primes of $D$ are therefore conjugate in the joint image. Here $D$ is odd and squarefree and coprime to $S$.
+
+\paragraph{Excluding the bad fields.}
+Use [LS, Definition 1.8 and Theorem 1.9] with $\epsilon=1/(100NM)$. For $Z\ge3$ the count of $\epsilon$-bad Galois extensions of $\Q$ of degree at most $N$ and discriminant at most $Z$ is
+\[
+                \le Z^{\epsilon(1+o_N(1))}(\log Z)^{O_N(1)}
+\]
+as $Z\to\infty$, uniformly in this $\epsilon$. Exclude every $D$ dividing the discriminant of any such field with $Z=Y^{3N}$. By the divisor bound this removes at most $Y^{0.03+o(1)}$ choices. Next exclude from the prime selections every prime dividing a bad discriminant with $Z=H^{2MN}$. This removes at most $H^{0.02+o(1)}$ primes, uniformly since $\log H=B_0 M\log\log Y$.
+
+By the preceding dichotomy, no bad Galois subfield of $P$ can ramify at a prime of the remaining $D$. Nor can it ramify at a chosen prime, by the second exclusion. Thus every such bad subfield belongs to a fixed finite list of fields unramified outside $S$, by local finiteness in bounded degree and Hermite--Minkowski.
+\newpage
+\paragraph{Uniform selection.}
+For a nontrivial irreducible complex character of $\Gal(P/\Q)$, pass to the Galois subfield $P'$ where it is faithful. For the fixed finite list use ordinary Chebotarev. Otherwise [LS, Definition 1.8] for the good extension bounds the prime sum to $x$ by
+\[
+     \frac{x}{\log x}\exp\left(-c(\epsilon)\sqrt{\log x}\right),
+       \qquad c(\epsilon)\gg_N M^{-1/2},
+       \quad x\ge (\log |\Disc P'|)^{2+N/(2\epsilon)}.
+\]
+The threshold holds at $x=H/2,H$ since $\log|\Disc P'|\le 2N\log Y$ and $B_0M=200N^2M$. The exponential factor tends uniformly to zero as $\log H/M=B_0\log\log Y$. Omitting primes ramifying in $P$ costs $O_N(\log Y)$ more. Expanding the indicator of any conjugacy class as a sum of characters therefore gives $\gg_N H/\log H$ primes in $[H/2,H]$ for each required class. All degree and character bounds depend only on $N$. This applies at each step without requiring a predetermined list of cocycles.
+
+The excluded primes of the second sieve and the primes previously used number $o(H/\log H)$, so all selections in Sections 2 and 3 can be carried out. Take the extra prime $n$ split in $K$ with Frobenius $-1$ on $V$, using the same estimate for $L$. The product of all chosen primes is at most $H^M$. The conductor argument proves the claimed bound $|D|H^{2M}$, and Section 4 gives the rank and corank conclusions. In the real case also omit the finitely many resolvents of the possible exceptions to equality of point groups. This proves Theorem~\ref{uniform}. \hfill$\square$
+
+\paragraph{What remains conditional.}
+No moment estimate on three-Selmer groups is used in Theorem~\ref{uniform}. Its almost-linear corollary assumes a positive lower proportion of twists with bounded finite three-Selmer dimension. The distribution of two-primary Selmer coranks does not give this. Even under the additional hypothesis the count need not be a positive proportion of all cubic fields.
+
+\section*{Additional references}
+\noindent [LS] R. J. Lemke Oliver and A. Smith, \link{https://arxiv.org/abs/2405.08383}{Faithful Artin induction and the Chebotarev density theorem}, Definition 1.8 and Theorem 1.9, with the character-by-character treatment explained in Remark 1.11.\par
+\noindent [DH] H. Davenport and H. Heilbronn, On the density of discriminants of cubic fields II, Proc.\ Roy.\ Soc.\ London Ser.\ A 322 (1971), 405--420, quadratic class group three-torsion first moment.\par
+\end{document}

@@ -1,0 +1,283 @@
+\section{Rank stability in elementary abelian extensions}
+\label{sec:elementary}
+
+Assume (H1)--(H3). Let
+$G=\Fp^s$ with $s\ge1$ fixed. Order $G$-extensions $F/\Q$
+by the conductor of the whole extension, allowing ramification at
+$p$ and at primes of $N$. Give equal weight to fields of conductor
+at most $X$ and choose the marking $\Gal(F/\Q)\simeq G$ uniformly.
+For a nonzero linear form $\ell:G\to\Fp$, let $\chi$
+be the composite of the marked quotient map with $\ell$.
+
+\begin{theorem}\label{thm:elementary}
+For each fixed $\ell$ the Haar approximation of
+Theorem~\ref{thm:allcyclic} holds for $\X_\chi$ in this ordering,
+jointly with the indicated local data. The joint law of
+Theorem~\ref{thm:jointprime} also holds for this projection,
+with the two Poisson means replaced by
+\[
+  p^{s-2}\log\log X,\qquad
+  \frac{p^{s-2}}{p^2-1}\log\log X .
+\]
+With probability tending to one, simultaneously
+for all intermediate fields $J$ of $F/\Q$,
+\[
+  \rk E(J)=\rk E(\Q),\qquad
+  \rk_{\Zp}\X_J=\rk_{\Zp}\X_\Q .
+\]
+If $\Sha(E/\Q)[p^\infty]$ is finite, then with probability
+tending to one the same holds over all $J$.
+\end{theorem}
+
+The conductor of a cyclic quotient can omit primes of the full
+conductor. Thus one needs a bound on residual dimensions for a
+different weighting. We prove it by exposing a growing number of
+width-one primes. At large dimensions it suffices to test two
+independent classes at each step.
+
+\subsection{The weighting on a cyclic quotient}
+
+First count all homomorphisms $G_\Q\to G$, with their local
+conductor factors at $S_0$ fixed, of combined conductor $c$ there.
+The remaining square-free part $m\le X/c$ has weight
+\[
+ w_s(m)=\mu^2(m)\prod_{q\mid m}
+   (p^s-1)\mathbf1_{q\nmid pN,\ q\equiv1\bmod p}.
+\]
+Indeed at each such prime in the conductor we choose a nonzero
+homomorphism from the order-$p$ quotient of $(\Z/q)^\times$
+to $G$. The number with nonzero projection under $\ell$ is
+$(p-1)p^{s-1}$, with $p^{s-1}$ choices over each marking of $q$.
+Write $W_s(Y)=\sum_{m\le Y}w_s(m)$ and $\tau_s=(p^s-1)/(p-1)$.
+Wirsing's theorem and Mertens' theorem in progressions give
+\[
+              W_s(Y)\sim C_sY(\log Y)^{\tau_s-1},
+                       \qquad C_s>0.
+\]
+The nonsurjections have negligible mass, by applying the count
+with $s-1$ to each of the finitely many hyperplanes of $G$.
+For $s=1$ there is just the zero map to discard. We therefore
+postpone conditioning on surjectivity until the end.
+
+For square-free $a$ we still have
+\begin{equation}\label{eq:elementary-bound}
+ \Prob(a\mid m)
+    \le w_s(a)W_s(X/(ca))/W_s(X/c)\ll_s w_s(a)/a ,
+\end{equation}
+since $\tau_s\ge1$. Put $T=\log\log X$. When $a$ is a product
+of one or two distinct eligible primes between $T$ and $X^{1/T}$,
+this probability is uniformly $(1+o(1))w_s(a)/a$. Indeed
+$\log(X/(ca))/\log(X/c)=1+o(1)$ and removing the indicated
+prime factors from the remaining sum has relative cost $O_s(1/T)$
+by \eqref{eq:elementary-bound}. Given $m$, the local choices at
+different factors are independent.
+
+Fix $\eta=1/20$ and take intervals of consecutive endpoint ratio
+$1+1/(\log X)^2$ in
+\[
+                \big[\exp((\log X)^\eta),\, X^{1/4}\big],
+\]
+omitting the last incomplete interval. Denote by $k$ the number of
+primes in these intervals with nonzero projection and width one.
+Let $n_i$ count all primes outside $S_0$ in the conductor of
+$\chi$ of width $i$, for $i=1,2$. Then, writing $a_s=p^{s-2}$,
+\begin{equation}\label{eq:elementary-counts}
+ \frac{1}{T}(k,n_1,n_2)
+   \ \longrightarrow\
+    a_s\left(1-\eta,1,\frac1{p^2-1}\right)
+             \quad\text{in probability}.
+\end{equation}
+To verify this, in $\operatorname{SL}_2(\Fp)$ the fractions of
+width one and two are $1/p$ and $1/(p(p^2-1))$. Indeed among the
+$p^2$ matrices of trace two only the identity has width two.
+Chebotarev and partial summation give the corresponding prime
+reciprocal sums, multiplied by $1/(p-1)$ for the determinant
+restriction. The local count for nonzero projection contributes
+$(p-1)p^{s-1}$. In $[T,X^{1/T}]$ the uniform one- and two-prime
+estimates thus give the claimed means up to $o(T)$, and variances
+$o(T^2)$ by expansion of the second moments. The omitted extremes
+contribute $O_s(1+\log T)=o(T)$ in expectation by
+\eqref{eq:elementary-bound}. This also bounds the error from the
+last incomplete interval.
+
+\subsection{A bound for the residual dimension}
+
+Use every one of the $k$ positions in \eqref{eq:elementary-counts}.
+As in Section~\ref{sec:sample-full}, discard collisions in any
+interval and cases where the product of the upper endpoints
+would violate the conductor bound. Both losses are $o(1)$.
+For collisions the reciprocal sum estimate gives
+$O_s(T((\log X)^{-2}+\exp(-(\log X)^\eta)))$.
+For the endpoint cut use $k=O_s(T)$ with high probability and
+$W_s(X/(c(1+1/(\log X)^2)^{O_s(T)}))\sim W_s(X/c)$.
+Also impose $\omega(m)\le T^2$ using \eqref{eq:elementary-bound}.
+Fix the selected intervals and all outside choices. The projected
+marked primes are independent and uniform in their intervals
+subject to width one, since the multiplicity of each marking is
+constant. Record their individual evaluation vectors at the set
+$B$ of the $n_2$ width-two primes. This conditioning preserves
+independence and fixes the local characters at $B$. At the other
+width-one primes the transverse line is unique, as in
+Section~\ref{sec:residual}. The residual conditions at $S_0$ are
+independent of the twist by Section~\ref{sec:local-full}.
+
+Begin with the residual Selmer structure in which the selected
+positions still have the unramified condition. Write $r_i$ for
+its dimension after changing the first $i$ positions to their
+transverse lines. In particular $r_k=d_\chi$. For
+$d_0=\dim_{\Fp}\Sel_p(E/\Q)$,
+\[
+                        r_0\le d_0+n_1-k+2n_2 .
+\]
+Indeed the kernel of localization of the initial group at the
+other active primes lies in the base Selmer group, and the
+allowed spaces there have dimensions one or two.
+By \eqref{eq:elementary-counts}, $r_0\le 2k/5$ with probability
+tending to one, since
+$(\eta+2/(p^2-1))/(1-\eta)<2/5$. This cut depends only on data
+fixed before revealing the selected primes.
+
+\paragraph{Uniformity for the longer sequence.}
+Here we use the proof of Lemma~\ref{lem:sample-full} with a single
+copy, specifying width one alone. We detail the changes.
+For a fixed governing degree bound $D$, discard histories supporting
+a bad field of discriminant at least
+$\exp((\log X)^{\eta/3})$. By \eqref{eq:elementary-bound},
+$\Prob(r\mid m)\ll_s r^{-1/3}$ for square-free $r$, so the same
+dyadic sum bounds the probability of ever encountering such a
+history by $o(1)$, even with the growing number of positions.
+For smaller bad subfields $(\log(3\Delta_U))^2\ll
+(\log X)^{2\eta/3}=o(\log H)$ at every interval endpoint $H$.
+The LOS estimates therefore apply throughout this range. After
+differencing endpoints the absolute error in the averages is
+$O(\exp(-c_2(\log X)^{\eta/2}))$ for some $c_2>0$, absorbing
+the extra logarithmic cost from the shorter intervals.
+
+The Kummer field $K_B$ and $K(E[p])$ are linearly disjoint over
+$K$. Inertia at each $v\in B$ fixes $K(E[p])$ by good reduction
+and supplies the corresponding full coordinate in $K_B$, fixing
+the other coordinates. Thus the denominator in the group average
+for width one and any prescribed vector is precisely
+$p^{-1-|B|}$. The Fourier argument of the lemma gives
+\eqref{eq:groupmean-full} with $J=\{1\}$ and error $o(1/T)$
+after division, since $|B|\le T^2$. In particular these bounds
+remain valid with the current governing field chosen using the
+preceding history. The varying primes have not been conditioned
+on success of any future test.
+
+\paragraph{Testing two classes.}
+If $r_i\ge2$, choose two independent classes of the current
+group before exposing the next prime. By the localization
+calculation of Section~\ref{sec:residual} their simultaneous
+vanishing has conditional probability $p^{-2}+o(1/T)$ off the
+exceptional histories. Only their two cocycles and the action
+on $V$ need be recorded. This gives degree at most
+$|\operatorname{SL}_2(\Fp)|p^4$ over $K$ and ramification only
+at the outside primes, $S_0$, and previously exposed positions.
+In particular the degree bound is independent of $r_i$.
+The change is $+1$ or $-1$, and an increase requires vanishing
+of both localizations. Hence the probability of increase is at
+most $1/8$ for all sufficiently large $X$ and $r_i\ge2$.
+
+Let $G_i$ denote survival of the initial cuts and avoidance
+of exceptional histories up to the first $i$ exposures. With
+$\mathcal F_i$ the data known after these exposures, we obtain
+\[
+ \E\big[2^{r_{i+1}}\mathbf1_{G_{i+1}}\mid\mathcal F_i\big]
+   \le \mathbf1_{G_i}\big((11/16)2^{r_i}+4\big).
+\]
+Indeed $(1/8)2+(7/8)/2=11/16$, and for $r_i<2$ the next
+dimension is at most two. Iterating conditional on the initial
+data, including $k$, gives
+\[
+ \E\big[2^{r_k}\mathbf1_{G_k}\mid\mathcal F_0\big]
+     \le \big((11/16)2^{2/5}\big)^k+\frac{4}{1-11/16}.
+\]
+The base of the exponential is less than one. Since the discarded mass is
+$o(1)$, the projected residual dimensions $d_\chi$ are tight.
+
+\paragraph{The residual law.}
+Reserve the last $j$ jumps for fixed $j$. We have $k\to\infty$
+in probability. The same iteration at $k-j$ replaces the first
+term in the bound by $(11/16)^{k-j}2^{2k/5}$, which tends to
+zero in probability and is bounded for each fixed $j$. Thus
+\[
+ \limsup_{X\to\infty}\Prob(k\ge j,\ r_{k-j}>R)
+       \le \frac{4}{1-11/16}\,2^{-R}
+\]
+with the same constant for every fixed $j$. For $r_{k-j}\le R$
+we may now test the whole current group at each remaining step,
+as its dimension is bounded by $R+j$. Apply the longer sequence
+estimate with degree bound $|\operatorname{SL}_2(\Fp)|p^{2(R+j)}$.
+The probability of an upward jump from $h$ is $p^{-h}+o(1)$
+by Section~\ref{sec:residual}. Successive coupling therefore
+replaces the final $j$ jumps by the Markov transitions of that
+section at cost $o(1)$ in total probability for fixed $R,j$.
+
+The quantity $b=n_1+2n_2$ was fixed before the first exposure.
+The final parity is $b+d_0$ by \eqref{eq:paritynew}. First
+choose $R$ large and then $j$ large. Convergence of the
+two-step chain on each parity class, uniform on the finitely
+many starting states at most $R$, gives the replacement of
+$d_\chi$ by $\nu_{(b+d_0)\bmod 2}$ jointly with $b$, with
+total variation error tending to zero. By Lemma~\ref{lem:fixedcount} and
+Corollary~\ref{cor:fixedwild}, $(n_1,n_2)$ may in turn be
+replaced by independent Poisson variables of the stated means.
+Indeed $p^{s-1}$ lines $C\subset G$ are outside $\ker\ell$,
+and each contributes intensities $1/p$ and $1/(p(p^2-1))$
+from the two disjoint sets of Frobenius classes.
+
+\subsection{The quotient law and simultaneous stability}
+
+Return to the original weighted sample and use only a fixed
+number of silent positions with nonzero projection. The interval
+argument of Section~\ref{sec:sample-full} applies with one change
+to the selection estimate. For $q$ a silent eligible prime in
+$[X^\delta,X^{1/3}]$, the probability of its occurrence with
+nonzero projection is uniformly
+\[
+ (1+o(1))\frac{(p-1)p^{s-1}}q
+                  \left(1-\frac{\log q}{\log X}\right)^{\tau_s-1}.
+\]
+For two such distinct primes the analogous estimate uses the
+product of the two prefactors and the logarithm of the product
+inside the parenthesis. Both follow from the asymptotic for $W_s$
+at remaining lengths at least $X^{1/3}/c$. Since
+$1-u-v\le(1-u)(1-v)$ and $\tau_s\ge1$, the variance of the count
+is at most its mean plus $o_\delta(1)$ for fixed $\delta$.
+The limiting mean tends to infinity as $\delta\downarrow0$ by
+Chebotarev, since the parenthetical weight is bounded below on
+this interval. Hence we may select arbitrarily many fixed positions
+with arbitrarily small limiting loss. The collision and endpoint
+estimates follow as before from \eqref{eq:elementary-bound}
+and the asymptotic for $W_s$.
+
+Each projected marking again has the same multiplicity. Conditional
+on the outside factors, intervals and evaluation vectors at $A'$
+for the projected character, the two-copy procedure thus has
+the required independent uniform laws. In the proof of
+Lemma~\ref{lem:sample-full} the two-marginal Cauchy--Schwarz
+bound still gives $O_s(r^{-1/3})$, since
+$2^{\omega(r)}\sqrt{w_s(r)}\ll_s r^{1/6}$. The remaining
+Frobenius argument is unchanged. The mixed coefficient construction
+of Section~\ref{sec:mix-full} and the Haar argument of
+Section~\ref{sec:haar-full} now apply to the projection, using
+the tightness just proved. The silent switches preserve the
+projected local data, hence also $b$. Combining the Haar
+approximation with the residual law gives both asserted
+approximations for each $\ell$. Conditioning on surjectivity
+costs $o(1)$ in total variation.
+
+Finally there are only finitely many kernels of nonzero linear
+forms. The cyclic rank and corank conclusions therefore hold
+simultaneously for every cyclic subfield with probability tending
+to one. For a subgroup $H\le G$, restriction and corestriction
+identify $\X_{F^H}\otimes\Qp$ with the $H$-invariants of
+$\X_F\otimes\Qp$, since their composites are multiplication by
+$|H|$ and the norm. The analogous assertion holds for rational
+Mordell--Weil groups. Over a splitting field every nontrivial
+character of $G$ has a hyperplane as kernel, so any nontrivial
+constituent would already give growth in a cyclic subfield.
+Both representations are therefore trivial on the event just
+described. The assertion on $\Sha$ follows from the Kummer
+sequence and cofiniteness of the $p$-primary groups.

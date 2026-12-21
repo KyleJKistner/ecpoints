@@ -1,0 +1,34 @@
+\subsection{Stability of all rational points}
+\begin{corollary}\label{cor:points}
+Under (H1) alone, in the family of Theorem~\ref{thm:abelian-full},
+\[
+                     \Prob(E(F)=E(\Q))\ \longrightarrow\ 1.
+\]
+In cyclic degree $p$, for every real $u>0$, the means of both
+$\exp(u(\rk E(F)-\rk E(\Q)))$ and
+$\exp(u(\rk_{\Zp}\X_F-\rk_{\Zp}\X_\Q))$ tend to one.
+\end{corollary}
+\begin{proof}
+Northcott's theorem and the bounded difference between the
+naive and canonical heights imply that there are finitely many
+torsion points of degree at most $|G|$. If one of them is new
+over $F$, its nontrivial field of definition is abelian of
+$p$-power degree and contains a fixed cyclic field of degree
+$p$. For any such fixed field there are only finitely many
+possible quotient maps $G\twoheadrightarrow C_p$ realizing it.
+For each map, outside the fixed conductor, inertia must lie
+in its kernel. The count of Section~\ref{sec:abelian-full}
+with the kernel in place of $G$ now has strictly smaller
+logarithmic exponent since the kernel has fewer cyclic subgroups.
+For the trivial kernel the count is bounded. Thus torsion is
+unchanged with probability tending to one. On the simultaneous
+rank and torsion stability event, $gP-P$ is rational torsion
+for every $P\in E(F)$ and $g\in G$. It is a homomorphism in $g$,
+so it vanishes since (H1) gives $E(\Q)[p]=0$.
+
+In degree $p$ each increment is between zero and $(p-1)d_\chi$
+by the rational isogeny decomposition. Lemma~\ref{lem:tight-full}
+as extended in Theorem~\ref{thm:H1-full} bounds the second moments
+of the exponentials uniformly. The assertion follows from
+convergence in probability and uniform integrability.
+\end{proof}

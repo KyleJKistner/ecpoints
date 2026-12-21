@@ -1,12 +1,10 @@
 # Project inventory
 
-This text-only working set includes searchable extractions from 42 PDFs and ten Markdown reports and reviews. The original PDFs, TeX, Lean, archive scripts and video are absent. The Python tests in this repository are independent checks. The list covers the saved material located so far. A claim made only in a branch conversation may be missing. A dossier can repeat material issued as a standalone paper. Page counts refer to the individual documents, including repeated pages.
+The [source guide](originals/README.md) maps the originals to their working directories. The [catalog](catalog.csv) covers 78 saved items. These comprise 42 PDFs, ten Markdown reports, 24 ZIPs, one Git bundle and one video. **19 of 68 original downloads** are included. A separate text record exists for every PDF and report, including older revisions. The 760 page markers include repeated material across papers and dossiers.
 
-The 78 entries comprise 42 PDFs (760 pages counting repeated material), ten Markdown reports and reviews, 24 ZIP archives, one Git bundle and one video. All 760 page markers were checked in sequence. The 52 text copies include the new point-model report with original package links rendered as paths. The remaining 26 entries have metadata only. The typeset and Markdown versions of the revision-one report represent a single review.
+The working sources include the [Selmer project](formalization/selmer/README.md), [cubic rank](papers/cubic-rank/README.md), [rank distribution](papers/rank-distribution/README.md) and [arbitrary degrees](papers/all-degrees/README.md). The three paper collections contain 28 TeX/PDF pairs. Ten companion papers were recovered from within archives and appear in the [results guide](RESULTS.md). They are additional to the individual PDF records below.
 
-The original names distinguish similarly named files. In particular, the singular and plural BSD source packages belong to different lines of work. Historical scratch prefixes have been removed from review paths. In the text copies, the notation ⟨glyph⟩ with a number indicates a symbol that text extraction did not recover.
-
-The [catalog](catalog.csv) is ordered by the original saved file’s modification time in UTC. Sizes refer to the original files. A blank repository path means only metadata is available. For the most recent formalization, start with [Selmer Point Model](reviews/Selmer_Point_Model.md) and its reproduction notes. The 411 earlier modules are included in its reported total of 433 modules plus an import root. Earlier packages remain listed to preserve the revision history.
+The catalog is sorted by saved modification time in UTC. Sizes refer to the originals. The `repository_path` column points to a reading copy or an available download, `original_path` to the preserved file and `expanded_path` to the corresponding project. A blank original path for a standalone PDF means its original download is missing. A similarly named archive member may be a different version. Text extraction can lose mathematical symbols. The notation ⟨glyph⟩ with a number marks an unrecovered character.
 
 ## Twists, prescribed ranks and leading terms
 
@@ -60,13 +58,13 @@ The [catalog](catalog.csv) is ordered by the original saved file’s modificatio
 
 | Original | Search copy | Pages |
 | --- | --- | ---: |
-| Cubic_Rank.pdf | [Text](text/cubic/Cubic_Rank.txt) | 4 |
-| Cubic_Signs.pdf | [Text](text/cubic/Cubic_Signs.txt) | 7 |
-| Local_Signs.pdf | [Text](text/cubic/Local_Signs.txt) | 6 |
-| Cubic_Analytic.pdf | [Text](text/cubic/Cubic_Analytic.txt) | 16 |
-| Cubic_Heights.pdf | [Text](text/cubic/Cubic_Heights.txt) | 7 |
-| Cubic_Pencils.pdf | [Text](text/cubic/Cubic_Pencils.txt) | 7 |
-| Varying_Resolvents.pdf | [Text](text/cubic/Varying_Resolvents.txt) | 9 |
+| [Cubic_Rank.pdf](originals/papers/Cubic_Rank.pdf) | [Text](text/cubic/Cubic_Rank.txt) | 4 |
+| [Cubic_Signs.pdf](originals/papers/Cubic_Signs.pdf) | [Text](text/cubic/Cubic_Signs.txt) | 7 |
+| [Local_Signs.pdf](originals/papers/Local_Signs.pdf) | [Text](text/cubic/Local_Signs.txt) | 6 |
+| [Cubic_Analytic.pdf](originals/papers/Cubic_Analytic.pdf) | [Text](text/cubic/Cubic_Analytic.txt) | 16 |
+| [Cubic_Heights.pdf](originals/papers/Cubic_Heights.pdf) | [Text](text/cubic/Cubic_Heights.txt) | 7 |
+| [Cubic_Pencils.pdf](originals/papers/Cubic_Pencils.pdf) | [Text](text/cubic/Cubic_Pencils.txt) | 7 |
+| [Varying_Resolvents.pdf](originals/papers/Varying_Resolvents.pdf) | [Text](text/cubic/Varying_Resolvents.txt) | 9 |
 
 ## Towers
 
@@ -83,17 +81,17 @@ The [catalog](catalog.csv) is ordered by the original saved file’s modificatio
 | Extension_Parity.pdf | [Text](text/degrees/Extension_Parity.txt) | 10 |
 | Integral_Descent.pdf | [Text](text/degrees/Integral_Descent.txt) | 5 |
 | OddStep.pdf | [Text](text/degrees/OddStep.txt) | 6 |
-| Primitive_Twists.pdf | [Text](text/degrees/Primitive_Twists.txt) | 10 |
-| Solvable_Count.pdf | [Text](text/degrees/Solvable_Count.txt) | 11 |
+| [Primitive_Twists.pdf](originals/papers/Primitive_Twists.pdf) | [Text](text/degrees/Primitive_Twists.txt) | 10 |
+| [Solvable_Count.pdf](originals/papers/Solvable_Count.pdf) | [Text](text/degrees/Solvable_Count.txt) | 11 |
 
 ## Rank distribution and last-step gains
 
 | Original | Search copy | Pages |
 | --- | --- | ---: |
-| Rank_Distribution.pdf | [Text](text/distribution/Rank_Distribution.txt) | 10 |
-| Primitive_Growth.pdf | [Text](text/distribution/Primitive_Growth.txt) | 10 |
-| Quartic_Mixture.pdf | [Text](text/distribution/Quartic_Mixture.txt) | 9 |
-| Cubic_Stability.pdf | [Text](text/distribution/Cubic_Stability.txt) | 14 |
+| [Rank_Distribution.pdf](originals/papers/Rank_Distribution.pdf) | [Text](text/distribution/Rank_Distribution.txt) | 10 |
+| [Primitive_Growth.pdf](originals/papers/Primitive_Growth.pdf) | [Text](text/distribution/Primitive_Growth.txt) | 10 |
+| [Quartic_Mixture.pdf](originals/papers/Quartic_Mixture.pdf) | [Text](text/distribution/Quartic_Mixture.txt) | 9 |
+| [Cubic_Stability.pdf](originals/papers/Cubic_Stability.pdf) | [Text](text/distribution/Cubic_Stability.txt) | 14 |
 
 ## Review records
 
@@ -112,7 +110,7 @@ The first two Selmer reports refer to the narrow law. Later reviews address the 
 
 ## Source packages and media
 
-These entries identify the saved packages by name and original byte size. The files below are pending retrieval. The descriptions identify the associated topic. They do not certify the package contents.
+Linked files are preserved downloads. Unlinked package names are catalog records pending retrieval. The similarly named singular and plural BSD archives describe distinct work.
 
 | File | Topic | Bytes |
 | --- | --- | ---: |
@@ -134,11 +132,11 @@ These entries identify the saved packages by name and original byte size. The fi
 | Pure_Cubic_Source.zip | Pure cubic switching | 701,833 |
 | Cubic_Growth_Source.zip | Varying resolvents and characteristic-three transfer | 1,131,991 |
 | Tower_Fields_Source.zip | Towers, cubic points and moment estimates | 425,745 |
-| All_Degrees_Source.zip | Arbitrary degrees, solvable counts, parity, twists and descent | 725,385 |
+| [All_Degrees_Source.zip](originals/archives/All_Degrees_Source.zip) | Arbitrary degrees, solvable counts, parity, twists and descent | 725,385 |
 | Nonabelian_Selmer.zip | Class-two stability and counts | 8,136,870 |
-| Rank_Distribution_Source.zip | Rank distribution, primitive growth, cubic stability and quartic mixture | 984,432 |
-| Selmer_Arithmetic_Progress.zip | Arithmetic comparison and additional Lean verification records | 3,191,563 |
-| Cubic_Rank_Source.zip | Cubic signs, analytic rank, heights, pencils and varying resolvents | 1,218,326 |
-| Selmer_Point_Model.zip | Point model, updated presentation and replay report | 3,313,516 |
-| Selmer_Lean.bundle | Git bundle for the Selmer formalization | 3,237,074 |
+| [Rank_Distribution_Source.zip](originals/archives/Rank_Distribution_Source.zip) | Rank distribution, primitive growth, cubic stability and quartic mixture | 984,432 |
+| [Selmer_Arithmetic_Progress.zip](originals/archives/Selmer_Arithmetic_Progress.zip) | Arithmetic comparison and additional Lean verification records | 3,191,563 |
+| [Cubic_Rank_Source.zip](originals/archives/Cubic_Rank_Source.zip) | Cubic signs, analytic rank, heights, pencils and varying resolvents | 1,218,326 |
+| [Selmer_Point_Model.zip](originals/archives/Selmer_Point_Model.zip) | Point model, updated presentation and replay report | 3,313,516 |
+| [Selmer_Lean.bundle](originals/archives/Selmer_Lean.bundle) | Git bundle for the Selmer formalization | 3,237,074 |
 | Three_New_Points.mp4 | Video explainer, revised ending | 33,604,993 |

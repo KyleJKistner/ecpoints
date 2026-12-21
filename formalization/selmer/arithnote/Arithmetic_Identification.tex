@@ -1,0 +1,498 @@
+\input{preamble}
+\newcommand{\lean}[1]{{\small\ttfamily\color{accent}#1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\frakm}{\mathfrak m}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\markline}[1]{\noindent{\color{muted}\sffamily\small #1}\par}
+\newcommand{\sect}[1]{\clearpage\section*{#1}}
+\newcommand{\tagline}[1]{\vfill{\color{accent}\hrule height .5pt}\vspace{5pt}
+\noindent{\small\sffamily\color{muted}#1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{empty}
+\linespread{1.075}
+\begin{document}
+
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\ddc}{\dd_{\mathrm c}}
+\newcommand{\es}{\mathcal E}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\code}[1]{\par\smallskip\markline{Lean declarations}\lean{#1}\par}
+\noindent{\sffamily\bfseries\LARGE\color{ink} Arithmetic identification\\[4pt]
+of the paired Selmer matrix\par}
+\vspace{6pt}
+\markline{A square-zero calculation for a switch of two marked primes}
+
+\subsection*{What the calculation determines}
+Let $q_0$ be the baseline prime and $q_1$ its replacement. Mark each by
+the residue-symbol convention of the article. Put
+$\psi=\eta_1-\eta_0$, where $\eta_e$ is the corresponding additive
+character. We compute a differential for the deformation by
+$1-\eps\psi$. The calculation concerns equation (6) of
+\emph{Cyclic Stability} and its use in prescribing a leading term.
+
+Let $R$ be the old finite local $\Fp$-algebra, $p$ odd. Its involution
+acts trivially on the residue field. Put
+$D=R[\eps]/(\eps^2)$ with $\eps^*=-\eps$ and maximal ideal $\fr$.
+Write $M$ for the differential in a minimal model over $D$, with the
+second basis dual to the first for the skew projection. The old
+differential vanishes. Let $Z_e$ be the corrected matrix at arithmetic
+Frobenius above $q_e$ defined on page 3.
+
+\subsection*{Conditional theorem}
+For the cochain, local, residual and trace inputs on the following
+pages, a paired minimal model exists. In aligned residual bases
+there is an invertible matrix $V\equiv 1\bmod\fr$ such that
+\[
+ \boxed{\qquad V^\dagger M V=\eps\, (Z_1-Z_0)^t .\qquad}
+\]
+Here $\dagger$ is conjugate transpose and $t$ is ordinary transpose.
+The scalar is exactly $+1$ for the specified trace. If
+$\fr_R(Z_1-Z_0)=0$, the formula holds for $M$ itself and passes through
+any sequence of compatible comparisons, in either direction.
+
+\code{Arithmetic.construct \quad Identification.identify \quad Transfer.specialize}
+
+The proof constructs the two cup blocks, compares the cochain lift
+with the model, and derives the marked invariants. It requires
+arithmetic input, notably the residual duality and compatible
+normalized traces. Page 10 gives the precise scope.
+
+\tagline{The identity concerns one infinitesimal specialization. The analytic estimates,
+existence of a prescribed array of primes and the full rank law are separate questions.}
+
+\sect{1\quad Which cochains are being compared?}
+Write $W$ for the old coefficient module with action $L$ and
+skew-Hermitian Weil form $[\, ,\,]$, linear in the first variable.
+Thus $[L_gv,L_gw]=\chi(g)[v,w]$ with scalar action $\chi$ on $R(1)$.
+In the article $W$ is the old twist of $E[p]\otimes R$. The new
+direction $\psi$ has values fixed by the involution.
+
+\subsection*{The full complex}
+Use continuous inhomogeneous global cochains $C$, the sum of
+continuous local cochains $L_{\rm loc}$ and the positive subcomplex
+$U$. The positive maps in this model are degreewise injective, so we
+write the positive terms by their images. In degree $i$ take
+\[
+ \cS^i=C^i\oplus U^i\oplus L_{\rm loc}^{i-1},\qquad
+ \partial(c,a,h)=(\dd c,\dd a,\res c-a-\dd h).
+\]
+The real Tate complex may be omitted for odd $p$. At a silent prime the
+residual representation is unramified, $\chi=1$ and Frobenius minus one
+is invertible. The full and unramified local complexes are acyclic
+by local duality and the Euler characteristic, first residually and
+then by the coefficient filtration. In this application use zero
+positive terms at every silent site. Require $\psi|_{G_v}=0$ at
+every fixed site, including $p$ and the active places, and require
+$\psi$ unramified at old silent sites.
+
+\subsection*{Three different finite records}
+\textbf{Before selection.} Record the old action, old characters,
+global cocycles and normalized primitives. This defines the governing
+field $M_0$ of the article. At either future mark this record must be
+unramified.
+
+\textbf{After selection.} Use a finite quotient $\Gamma$ of the enlarged
+global group $\Lambda$ recording also $\psi$ and the Kummer corrections.
+At a silent place take the joint local image of the old local record
+(including the comparison data) and the unramified $\Fp$ character
+sending Frobenius to one. Each local map into $\Gamma$ may have a
+kernel. Restriction commutes with the quotient maps. Density of
+Frobenius powers modulo inertia gives actual generation on the finite
+image. The extra coordinate leaves inertia unchanged.
+
+\textbf{For scalar tests.} An integer $a$ can introduce new ramification.
+Use a separate auxiliary quotient recording also its Kummer class.
+Only local scalar traces on cycles have to agree at the marks.
+
+\tagline{All finite tables inflate to continuous cochains. No step identifies the
+cohomology of a finite recording group with absolute Galois cohomology.}
+
+\sect{2\quad The corrected Frobenius values}
+Choose old fibre cycles $(x_i,a_i,u_i)$ representing a basis. Thus
+$x_i|_v=a_{iv}+\dd u_{iv}$. In the following cup formulas
+the action is included, so $(x_i\cup x_j)(g,h)=[x_i(g),L_gx_j(h)]$.
+
+\subsection*{Producing the primitive}
+Suppose the positive cups are locally exact. The restricted global
+cup differs from $a_i\cup a_j$ by the differential of
+$u_i\cup\res x_j-a_i\cup u_j$. Injectivity of localization in
+continuous $H^2$ for the scalar coefficient gives a continuous
+primitive $b_{ij}$. Over $\Q$ this injectivity follows by
+Poitou--Tate since a character in the dual kernel would be
+unramified everywhere. Work over $\Fp$ and extend coefficients.
+Taking the differential of $[x_i(g),x_j(g)]$ and averaging gives
+\[
+ \dd b_{ij}=x_i\cup x_j,\qquad
+ b_{ji}(g)^*=b_{ij}(g)+[x_i(g),x_j(g)].
+\]
+At an old silent place take $a_i=0$. Then
+$z_{ij}=b_{ij}-u_i\cup x_j$ is a scalar cocycle. The displayed
+symmetry, $\dd u_i=x_i$ and the local invariance of the form give
+$z_{ji}^*=z_{ij}$.
+
+\subsection*{Normalizing all old places at once}
+For an old silent $v$ the Kummer class of the rational prime $v$
+has valuation one there and zero at every other old silent place.
+Use a tame inertia generator with Kummer reading one. Such
+a generator can be chosen by rescaling a generator by a unit
+power, since the Kummer class of a uniformizer has order $p$
+on inertia. Its reading detects vanishing of every additive
+character on inertia because tame inertia is procyclic and wild
+inertia has order prime to $p$ in each finite image. Subtract
+their linear combination with matrix coefficients given by the
+readings of $z$. The coefficients are Hermitian, so this preserves
+the symmetry and kills all old inertia readings simultaneously.
+Use $b$ for the resulting primitive.
+
+At a new mark the old data are unramified. For $\sigma_e=\Fr_{q_e}$
+put
+\[
+ u_{ie}=(L_{\sigma_e}-1)^{-1}x_i(\sigma_e),\qquad
+ (Z_e)_{ij}=b_{ij}(\sigma_e)-[u_{ie},x_j(\sigma_e)] .
+\]
+The equality $\dd u_{ie}=x_i$ extends from Frobenius and inertia to
+the whole local group. Thus $Z_e$ is Hermitian and the corrected
+cocycle is unramified. The marking trivializes $R(1)$.
+
+\tagline{Primitive.Cycles.exists\_symmetric constructs a continuous primitive.
+OldPrimes.Kummer.prepare symmetrizes and normalizes the finite record.}
+
+\sect{3\quad Local exactness and the scalar trace}
+\subsection*{The ordinary and short positive complexes}
+For a stable isotropic line all positive products vanish directly.
+For a positive complex ending in degree one, only the positive
+one-by-one scalar products need primitives in degree one. In the
+deformation the short nonzero conditions are fixed. Products over
+$D$ follow by expanding both inputs into their two $R$-coordinates,
+with a minus on the second input's $\eps$ term.
+
+There is a direct check at the cyclic active places. Suppose the
+scalar action is trivial and the reduced positive representative is
+$X(g)=\lambda(g)v+\dd w(g)$ with $v$ invariant and $\lambda$ additive
+and fixed by $*$. For $X'$ defined with the same $\lambda$, a primitive
+of the cup is
+\[
+ -\tfrac12\lambda(g)^2[v,v']+[w,X'(g)]-
+       [\lambda(g)v,L_gw'] .
+\]
+Indeed the pure term follows by expanding $\lambda(gh)^2$. The two
+corrections follow by the degree-zero Leibniz rules. For the divided
+cocycle $\dd z/\pi$ take $\lambda$ to be the reduced first coefficient
+of the twisting character. An invariant vector mod $p$ has an
+untwisted lift fixed mod $\pi^2$ since $p$ is odd and
+$p\in(\pi^2)$ in $\Z_p[\zeta_p]$. Changing the lift adds a coboundary.
+
+There are separate integral arguments. If a positive class is
+annihilated by a nonzero scalar, so is its cup. Torsion-freeness
+of local integral $H^2$ then makes the cup exact. If exactness is
+known after restriction to a finite-index subgroup, a coset
+calculation produces a primitive of the index times the original
+cup. Torsion-freeness is used before reduction in this argument.
+
+\subsection*{A trace on actual cochains}
+Normalize the scalar compact trace by (A.2), with $1/p\mapsto 1$.
+For the truncated targets pull it back by the local projections.
+Extend the linear form on continuous scalar tables over $\Fp$ to all
+tables using a vector-space complement, then extend coefficients.
+Finite dimensionality makes the coordinates of every continuous
+$D$-valued table continuous. The resulting $D$-linear form agrees
+on admissible inputs. Only continuous boundaries must have trace
+zero. A choice on discontinuous tables never enters the result.
+
+\tagline{Active.Character.d\_primitive, Active.Chart.descend, Subcomplex.shortJet
+and TraceExtension.extend\_deformed give the cochain and extension steps.}
+
+\sect{4\quad Building the paired presentation}
+Write $x=(c,a,h)$ and $y=(c',a',h')$. For an input of degree $i$ on
+the left, define
+\[
+ x\smile_S y=\left(c\cup c',\
+       h\cup\res c'+(-1)^i a\cup h'\right).
+\]
+Work before the scalar projection. In degrees $(1,1)$ the direct
+bar calculation gives
+\[
+ \partial x\smile_S y-x\smile_S\partial y
+   =\ddc(x\smile_S y)-(0,a\cup a').
+\]
+Here $\ddc(b,k)=(\dd b,\res b-\dd k)$. Both terms on the right
+have trace zero by page 4. Thus the two traced blocks $P_{21}$ and
+$P_{12}$ obey the chain identity.
+
+\subsection*{Skew projection on actual representatives}
+For $x$ of degree one and a degree-two cycle $z$, the transpose
+defect of the two untraced products is a compact boundary, minus a
+local cup-one term on the positive inputs, plus a term linear in
+$\partial x$. For example the homotopy on the global degrees
+$(1,2)$ is $H_{12}(c,b)(g,l)=-[c(gl),b(g,l)]$. The positive term
+vanishes on the isotropic line and on the short complexes. When
+$\partial x\in\fr\cS^2$ the last term dies after tracing and reducing.
+The trace respects pointwise conjugation modulo $\fr$ by expanding
+a finite-valued function into its level-set indicators. No strict
+conjugation property of a chosen trace lift is needed.
+
+It follows that the projection $P^-=(P-P^{\rm ad})/2$ retains the
+residual pairing. The operation $P^{\rm ad}$ reverses the arguments,
+conjugates and multiplies by the graded sign. In degrees $(1,2)$
+this sign is positive.
+
+\subsection*{Splitting and dualizing}
+Given the residual splittings, exact tail and projective terms, split
+off the contractible summands over $D$ using nilpotence of $\fr$.
+Residual nondegeneracy makes the projected block invertible.
+Choose degree-two coordinates dual for this block. The chain
+identity then gives $(Mx)^t y^*=-x^t(My)^*$, hence $M^\dagger=-M$.
+
+\tagline{RawFibre.leibniz and BarSymmetry.transpose supply the identities used by
+Subcomplex.Admissible.minimal\_skew. Residual nondegeneracy is an input.}
+
+\sect{5\quad What the constant lift computes}
+Identify $W_D$ with $W\oplus\eps W$. On pairs the deformed action
+and form are
+\[
+\begin{aligned}
+ L'_g(v,w)&=(L_gv,\ L_gw-\psi(g)L_gv),\\
+ [(v,w),(v',w')]_D&=[v,v']+\eps\big([w,v']-[v,w']\big).
+\end{aligned}
+\]
+The two terms involving $\psi$ in the similitude law cancel. The
+sign of the second coordinate in the form is forced by $\eps^*=-\eps$.
+
+At the two new places insert the primitives from page 3. Pull all
+three components of each cycle to the full groups and lift by
+constant coefficients. The chosen positive component is forced by
+$a_i=\res x_i-\dd u_i$. Either $\psi$ vanishes locally or that
+component is zero. The differential of the lift is therefore $\eps$
+times the representative below for the connecting class $\beta_i$.
+\[
+ \left((g,l)\mapsto-\psi(g)L_gx_i(l),\quad 0,\quad
+          g\mapsto\psi(g)L_gu_{iv}\right).
+\]
+The positive sign of the last term comes from the $-\dd h$ in the
+fibre differential. A constant lift is additive over $R$. The
+argument never treats it as $D$-linear.
+
+\subsection*{Compact subtraction}
+In the product with $x_j$ the global term
+$-\psi\cup x_i\cup x_j$ is exactly $\dd(\psi\cup b_{ij})$.
+Subtract $\ddc(\psi\cup b_{ij},0)$. The remaining local two-cochain
+evaluated at $(g,l)$ is
+\[
+ \psi(g)\chi(g)[u_{iv},x_j(l)]-\psi(g)\chi(g)b_{ij}(l)
+   =-\psi(g)\chi(g) z_{ij}(l).
+\]
+At fixed places it vanishes. At an old silent place both factors
+are unramified. Writing them as $a y$ and $b y$ with $y(\Fr)=1$,
+a primitive of their positive cup is $-ab y^2/2$.
+
+The membership hypothesis \lean{Contains} allows arbitrary recorded
+global one-cochains and local degree-zero corrections with the
+chosen positive component, and arbitrary recorded two-cochains
+with zero positive component. They are continuous by inflation.
+The chosen positive component is admissible since the old maps
+are unchanged at fixed places and it vanishes at silent places.
+
+For the matrix comparison one needs reduction of the trace on
+products even before they are cycles. If two $D$-valued tables have
+the same constant coordinate, their multiples by $\eps$ agree.
+Trace linearity therefore gives the same constant coordinate after
+tracing. This is the required compatibility.
+
+\tagline{CochainLift.Square.difference and pair\_constant prove the lift identities.
+The resulting Realization is constructed from membership in submodules.}
+
+\sect{6\quad Fixing the local sign}
+At a mark $q_e$ let $y_e$ be the unramified additive character
+with $y_e(\Fr_{q_e})=1$. Define
+$C_e=\inv_{q_e}(\psi\cup y_e)$, using the chosen trivialization
+of $\Fp(1)$. For a positive integer $a$ prime to both marks,
+choose $\alpha^p=a$ and set $\kappa_a(g)=g\alpha/\alpha$.
+
+\subsection*{At a mark}
+The reduction of $\kappa_a(\Fr_q)$ is
+$\overline{\alpha}^{q-1}=\bar a^{(q-1)/p}$. Reduction on $\mu_p$ is
+injective and inertia fixes the $p$th roots of units. Thus in the
+marked coordinates $\kappa_a=\eta_e(a)y_e$. Here $\eta_e(a)$ is
+the additive residue-symbol exponent, with
+$\eta_e(ab)=\eta_e(a)+\eta_e(b)$. A generator of the residue units
+gives a primitive $p$th root after taking the indicated power, so
+some integer has reading one.
+
+One finite local refinement suffices for every $a$. In the residue
+field of degree $p$, the exponent $1+q+\cdots+q^{p-1}$ is divisible
+by $p$. All base units acquire $p$th roots there and lift by Hensel.
+The unramified degree-$p$ coordinate on page 2 consequently records
+the action on these roots.
+
+\subsection*{Away from both marks}
+Here $\psi$ is unramified, including at $r=p$. Write $n(g)$ for its
+integer lift in $[0,p-1]$ and
+$c(g,l)=(n(g)+n(l)-n(gl))/p$. In multiplicative notation put
+$B(g)=(g\alpha)^{n(g)}$. Then
+\[
+ \big(g\kappa_a(l)\big)^{n(g)}
+        \frac{gB(l)\,B(g)}{B(gl)}
+       =(gl\alpha)^{n(g)+n(l)-n(gl)}=a^{c(g,l)} .
+\]
+This is the positive carry cocycle. Valuation and the inverse
+connecting map for $\Z\to\Q\to\Q/\Z$, followed by evaluation at
+arithmetic Frobenius, give
+\[
+ \inv_r(\psi\cup\kappa_a)=v_r(a)\psi(\Fr_r)
+             \quad\text{in units of }1/p.
+\]
+Only the first factor of the cup must be unramified. The proof
+applies even when $\kappa_a$ is ramified at $p$.
+
+\tagline{Residue.Data.mark derives the character from local units.
+Reciprocity.symbol\_carry fixes the cup order. The invariant convention is Milne,
+Class Field Theory, III \S1, pp.\ 99--100.}
+
+\sect{7\quad Reciprocity from an auxiliary trace}
+There is a way to avoid a separate global-sum hypothesis in the
+formal calculation. For each $a$ of page 7 take the two marks and
+a finite set $S_a$ of other primes containing $p$ and all divisors
+of $a$. Allow entries $v_r(a)=0$. Use the scalar compact complex
+for this enlarged support and a finite quotient recording the
+scalar action, $\psi$ and $\kappa_a$. The auxiliary groups at the
+marks may refine their earlier local records.
+
+On the finite quotient put
+$z(g,l)=\psi(g)\chi(g)\kappa_a(l)$ in additive notation.
+The two character equations imply $\dd z=0$. If $t_a$ is the
+pullback of the scalar trace, vanishing on compact boundaries gives
+\[
+ 0=t_a(\ddc(z,0))=t_a(0,\res z)
+      =\sum_v t_a(0,\res_v z\text{ supported at }v).
+\]
+This is an identity on actual tables. For the application its
+content comes from the normalized trace. Without that normalization
+it would give no sign information. More precisely, the same
+normalization on every support and compatibility after inflation
+are part of the arithmetic assumptions. This reduction does
+not give an independent proof of global class field theory.
+
+At a mark require agreement under inflation on local scalar
+two-cocycles. At $r\in S_a$ require compatibility with the ordinary
+local invariant applied to the same symbol. The calculation of
+page 7 gives the sum away from the marks as
+\[
+ \sum_{r\in S_a}v_r(a)(\eta_1(r)-\eta_0(r))=\eta_1(a)-\eta_0(a).
+\]
+The two marked terms are $\eta_e(a)C_e$. It follows that
+\[
+  (C_0-1)\eta_0(a)+(C_1+1)\eta_1(a)=0.
+\]
+The Chinese remainder theorem supplies readings $(1,0)$ and
+$(0,1)$. Hence $C_0=1$ and $C_1=-1$. Inserting these in the
+remaining local expression of page 6 yields
+\[
+ T_{ij}=P_{21}(\beta_i,x_j)=-(C_0Z_0+C_1Z_1)_{ij}
+                                  =(Z_1-Z_0)_{ij}.
+\]
+The independent paper argument uses the global Brauer sum directly
+(Milne, VIII, Theorem 4.2). In Lean the argument above uses
+\lean{Auxiliary.Traces}. Its compatibility at the marks makes
+no assignment of either ramified value.
+
+\tagline{Auxiliary.sum\_zero, Match.read, Cover.sum and marks give this route.
+The existence of the compatible normalized traces remains an arithmetic input.}
+
+\sect{8\quad From the entry to the matrix}
+\subsection*{The transpose}
+Pair the two lifted old cycles over $D$. The chain identity and
+$\eps^*=-\eps$ give
+$P_{21}(\beta_i,x_j)=-P_{12}(x_i,\beta_j)$ over $R$.
+Consequently the skew block evaluates to
+\[
+ P^-(\beta_i,x_j)=\tfrac12(T_{ij}+T_{ji}^*)=T_{ij}
+\]
+by Hermitian symmetry. If the matrix in the transported basis
+is $\eps B$, pairing its $i$th column with $e_j$ gives $B_{ji}$.
+This yields $B=(Z_1-Z_0)^t$ with no adjoint on the right side.
+
+\subsection*{Residual alignment and transport}
+Here \lean{construct} takes an auxiliary linear map $h$ sending
+each basis vector to the exact constant lift (\lean{reprs}). This
+map is chosen before cancellation. For an existing presentation
+\lean{identify} permits residual alignment up to boundaries.
+The chosen old cycles and the reduction of the model representatives
+can agree modulo $\fr$ up to boundaries while differing as classes
+over $R$. Project the chosen cochain lifts to the minimal degree-one
+coordinates. Use the resulting columns to form $V$. Residual alignment
+gives $V\equiv 1\bmod\fr$, hence invertibility by nilpotence.
+The contraction identity on a lift $x$ reads
+\[
+ x-i_1p_1x=\partial s x+s\partial x .
+\]
+Since $\partial x$ is a multiple of $\eps$, reduction modulo $\eps$
+now gives the required equality up to a boundary over $R$. With
+the degree-two basis dualized, this changes the differential by
+$M\mapsto V^\dagger M V$. This explains why residual agreement
+alone suffices for the congruence stated on page 1.
+
+\subsection*{Transfer to a final model}
+Write $H=\eps B$ with $\fr_R B=0$. Then $\fr H=0$ and
+$V^\dagger H V=H$, so $M=H$. A cochain comparison preserving
+residual classes and the residual pairing gives
+$M'P=QM$ with $P,Q\equiv1\bmod\fr$. Duality determines the
+residual degree-two comparison. Now $HP=QH=H$ and either matrix
+equals $H$ exactly when the other does. This works along an entire
+zigzag without a bound on the intermediate matrices.
+
+For $R=P_T/\mathfrak t^j$ the degree-$(j-1)$ target is annihilated
+by $\mathfrak t$. This is the step needed in the prescription
+argument. An arbitrary higher coefficient lacks this guarantee.
+
+\tagline{Transport.same supplies the old comparison. Excision.Compatible.comparison,
+Transfer.arrow and Transfer.specialize supply the transfer, given comparison data.}
+
+\sect{9\quad Verification and remaining obligations}
+\subsection*{Reading the Lean result}
+Start with \lean{Selmer.Arithmetic.construct}. Its arguments describe
+the modules of cochains, the action and local data, the trace, the
+residual complex and the chosen representatives. It produces a
+minimal skew presentation and its coordinate matrix. For a
+presentation already in hand use \lean{Identification.identify}.
+The transfer theorem takes the resulting equality, the annihilator
+condition and a path of comparisons as inputs.
+
+\subsection*{What a specialist still has to check}
+\textbf{Local and global cohomology.} Realize the positive maps by the
+ordinary and Kummer conditions, including their continuity and
+degreewise splitting. Supply local Tate and global Poitou--Tate
+duality where used. The separate continuous primitive theorem
+starts from local witnesses and an injective localization on
+scalar $H^2$. The main theorem takes its resulting finite cochain
+record as input.
+
+\textbf{The full paired complex.} Supply the residual low-degree
+decomposition, exactness of the tail, projectivity, and the
+nondegeneracy condition called \lean{radical}. The exact-row
+argument and the change of places are in Appendix A. Compare
+Nekov\'a\v r, \emph{Selmer complexes}, Ast\'erisque 310,
+5.4.3, 6.3.4 and 7.8.8(i). Actual arrows for a chosen specialization
+and their compatibility require arithmetic verification.
+
+\textbf{The scalar traces.} Realize the quotients, units, roots,
+Kummer corrections, and the normalized invariants on each support.
+For the outside invariant one may use finite Galois splitting
+fields, so the coboundary rule applies to every table there.
+The Lean proof of the global sum from traces retains this input.
+
+\subsection*{A finite check that detects the transpose}
+The included \lean{local\_check.py} works over $\F_5[t]/t^2$ with
+$t^*=-t$ and two local groups $C_{20}\times C_5$. It evaluates
+the compact subtraction on the ordered cycle $[F|I]-[I|F]$.
+The untransposed difference has upper entry $t$ and lower entry
+$-t$. The differential has upper entry $-t$ and lower entry $t$,
+after removing $\eps$. All $625$ changes of basis reducing to the
+identity preserve this target. A separate matrix outside the socle changes.
+
+\tagline{This finite check tests orientation and basis dependence. It supplies no
+Galois realization. Run lean/check.sh for the source build and kernel replay.}
+\end{document}

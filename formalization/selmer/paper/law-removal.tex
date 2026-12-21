@@ -1,0 +1,263 @@
+\section{The integral law under residual surjectivity}
+\label{sec:law-H1}
+
+We now assume only (H1), with $p$ odd, in the full cyclic
+degree-$p$ conductor family. Keep the notation of
+Sections~\ref{sec:residual} and~\ref{sec:assembly}. Write
+$\Sigma=\{v:v\mid pN\}$ and $\lambda=(\chi|_{G_v})_{v\in\Sigma}$.
+For $v\in\Sigma$ let $M_v/\Q_v$ be the extension cut out by
+$\lambda_v$, allowing $M_v=\Q_v$. Define
+\[
+ \delta_v(\lambda_v)=
+ \dim_{\Fp} E(\Q_v)/N_{M_v/\Q_v}E(M_v),\qquad
+ \delta(\lambda)=\sum_{v\in\Sigma}\delta_v(\lambda_v),\qquad
+ \widetilde b=b+\delta(\lambda).
+\]
+The norm image contains $pE(\Q_v)$, so the correction is bounded
+in terms of $E,p$. At a split place the sum from the product
+of the $p$ local factors is onto, in agreement with this convention.
+
+\begin{theorem}\label{thm:law-H1}
+Under (H1) alone, Theorems~\ref{thm:jointprime} and~\ref{thm:assembly}
+hold with $\widetilde b$ in place of the observed $b$, with the
+same samples $b_*,r_*,U$ as in Section~\ref{sec:residual}.
+In particular the law \eqref{eq:assembled} of $S$ and all conclusions
+of Corollary~\ref{cor:order} hold unchanged.
+
+More precisely, the following model retains both the good-prime
+count $b$ and the local characters. Write $\alpha$ for a product
+of conductor characters supported on $\Sigma$, including the
+trivial product, and let $c(\alpha)$ be its conductor. Independently
+of $b_*$ draw $\alpha$ with probabilities proportional to
+$1/c(\alpha)$. At each $v\in\Sigma$ add to $\alpha|_{G_v}$ an
+independent uniform unramified $\Fp$-valued character, independently
+of the preceding draws, obtaining $\lambda_{*,v}$. Put
+\[
+ \widetilde b_* = b_*+\delta(\lambda_*),\qquad
+ \widetilde r_*\sim\nu_{(\widetilde b_*+d_0)\bmod 2},\qquad
+ \widetilde U\sim\text{\rm Haar on }\mathcal H_{\widetilde r_*},
+\]
+using fresh randomness at each step. Construct $\widetilde S_*$
+from \eqref{eq:assembled} with these three samples, including its
+exceptional-event convention. Then the laws of
+\[
+ (b,\lambda,\widetilde b,r,\X_\chi,S)
+ \quad\text{and}\quad
+ (b_*,\lambda_*,\widetilde b_*,\widetilde r_*,
+                         \coker\widetilde U,\widetilde S_*)
+\]
+have total variation distance $o(1)$.
+\end{theorem}
+
+\subsection{The local intersection and the two global dimensions}
+
+Use $R,i,N_R,J,j$ from Section~\ref{sec:assembly}. At each finite
+place put $U_v,W_v\subset H^1(\Q_v,V)$ equal to the Kummer
+conditions for $E[p]$ and $J[\pi]$ respectively, using
+$jJ[\pi]=iE[p]$. Both are their own orthogonal complements for
+the local Tate pairing, by local duality for $E$ and the calculations
+in Sections~\ref{sec:local-full} and~\ref{sec:general-full} for
+the twist. An equivariant change of the global identification with
+$V$ acts by a scalar by (H1), hence preserves the conditions.
+Write $D_v=U_v\cap W_v$. For the base Kummer map $\partial_p$,
+\begin{equation}\label{eq:law-norm}
+                 D_v=\partial_p\big(N_R R(\Q_v)\big).
+\end{equation}
+Indeed, for $P\in E(\Q_v)$ choose $Q$ with $pQ=P$. The image
+of $\partial_p P$ in $H^1(\Q_v,J)$ is the boundary of $P$ under
+$0\to J\to R\xrightarrow{N_R}E\to0$, since $iQ$ is a lift of
+$P$ and its coboundary takes values in $jJ[\pi]$. Vanishing of
+that boundary is equivalent both to membership in $W_v$ and to
+$P$ being a norm. This proves \eqref{eq:law-norm} without any
+local torsion assumption.
+
+At a good prime away from $p$ the norm is onto in the unramified
+case, and in the ramified case its image on points is $pE(\Q_v)$,
+so its Kummer image is zero. This follows by the reduction and residue norm argument of
+Lemma~\ref{lem:fixedlocal}. Thus
+\[
+ \sum_v\dim_{\Fp}(U_v/D_v)=\widetilde b,\qquad
+                 D_v^\perp=U_v+W_v .
+\]
+At a ramified good prime the summand is $w_v$, and the real place
+contributes zero. Local restriction to $F_\chi$ pulls the Kummer
+condition back to $D_v^\perp$ by adjointness of restriction and
+corestriction, exactly as in Lemma~\ref{lem:fixedlocal}.
+
+Let $S^-,S^+$ be the global residual spaces with conditions
+$D_v,D_v^\perp$, respectively. Global inflation--restriction
+identifies $S^+$ with $S[p]^{C_p}$, since $E(F_\chi)[p]=0$ by
+(H1). Poitou--Tate for the inclusion $D_v\subset U_v$ gives
+\[
+ 0\longrightarrow S^-\longrightarrow \Sel_p(E/\Q)
+ \longrightarrow\bigoplus_v U_v/D_v
+ \longrightarrow (S^+)^\vee
+ \longrightarrow \Sel_p(E/\Q)^\vee\longrightarrow 0.
+\]
+In particular $\dim S^+=\widetilde b+\dim S^-$. With probability
+$1-o(1)$ one has $S^-=0$. Indeed it suffices to detect each nonzero
+base Selmer class at a good ramified prime, where $D_v=0$.
+Lemmas~\ref{lem:fixeddetect} and~\ref{lem:fixedcount} give this for
+the finitely many classes. Their detection and counting proofs use
+only (H1) here. For each fixed $\alpha$ we count away from $\Sigma$
+at bound $X/c(\alpha)$, setting the finitely many excluded Euler
+factors equal to $1$ in \eqref{eq:fixedgk}. This changes only the
+leading coefficient and the error constants. The trivial outside
+character has negligible mass.
+
+For the parity calculation take the image $Y$ of $S^+$ in
+$\bigoplus_v D_v^\perp/D_v$. Global reciprocity gives isotropy
+and the dimension formula just proved gives
+$\dim Y=\widetilde b$, half the ambient dimension. The images
+$U=\bigoplus_v U_v/D_v$ and $W'=\bigoplus_v W_v/D_v$ are
+transverse maximal isotropics. The dimensions of $Y\cap U$ and
+$Y\cap W'$ are $d_0-\dim S^-$ and $r-\dim S^-$ respectively.
+Applying the alternating-form calculation of
+Section~\ref{sec:residual} to this pair gives, for every character,
+\begin{equation}\label{eq:law-parity}
+                      r\equiv d_0+\widetilde b\pmod2 .
+\end{equation}
+
+\subsection{Mixing with the local characters fixed}
+
+We give the changes to Section~\ref{sec:residual} in detail,
+because the extra evaluation fields can intersect the torsion
+field. Use Lemma~\ref{lem:sample-full} with allowed widths
+$\{0,1\}$ and evaluation set $B$ consisting of $\Sigma$ and the
+outside width-two primes. Once the outside data and all the
+individual evaluation vectors are given, $\lambda$ is known.
+The starting space with the selected positions unramified is
+also known. The outside width-two conditions are fixed, and a
+width-one ramified condition is the unique other isotropic line.
+All intermediate conditions are self-dual.
+
+Given these initial data, the selected positions are independent.
+The individual width-one probabilities can now vary. We use the
+following two estimates.
+\begin{enumerate}[leftmargin=2em]
+\item Outside initial data of total mass $o(1)$, the probability
+of all $k$ widths being zero is at least $3^{-k}$ for fixed $k$.
+Indeed apply Lemma~\ref{lem:sample-full} with $M=K(E[p])$ to
+each position first, using the width-zero lower bound there.
+\item Before conditioning on the evaluation vectors, given the
+outside data, the widths are independent with width-one
+probabilities $\beta+o(1)$ uniformly, with $\beta$ as in
+Section~\ref{sec:residual}. This is fixed-field Chebotarev in
+the selected intervals for $K(E[p])/K$, restricted to widths
+zero and one. It follows that fewer than $\beta k/2$ width-one
+steps have total mass $O_p(1/k)+o(1)$.
+\end{enumerate}
+Only an averaged estimate is required in the second assertion.
+As in Section~\ref{sec:residual}, if the initial rank is $r_0$,
+the first assertion gives
+\[
+ \Prob(r_0>\epsilon k,\ \text{retained})
+ \le 3^k p^{-g\epsilon k}\E p^{gr}+o(1)
+\]
+for every fixed positive integer $g$. The moment bound of
+Lemma~\ref{lem:tight-full} holds by Section~\ref{sec:general-full}.
+
+At a bounded current rank $h$ the quotient recording a basis of
+the current space and the action on $V$ has bounded order.
+Over $K(E[p])$ the translations fill $V^h$ as in
+Section~\ref{sec:residual}. In the compositum with $K_B$,
+commuting lifts of translations with a lift of $-I$ over $K$
+multiplies translation values by $-2$ and fixes $K_B$, since
+$K_B/K$ is abelian. Conditional on width one and the given evaluations,
+the group probability of simultaneous zero localization is
+$p^{-h}$ whenever this fibre is nonempty. Apply the sampling
+estimate to the width indicator and its product with the
+vanishing indicator separately. If width one is possible in the conditional
+group, its probability is bounded below by the reciprocal of
+the degree bound in Lemma~\ref{lem:sample-full}. If it is
+impossible, no sampled Frobenius outside the omitted primes
+can have that width. Consequently the comparison with
+\eqref{eq:kmr} remains valid in total probability, with no
+division by a vanishing positive group probability.
+
+For fixed $k$ and $r_0\le\epsilon k$ we have $h\le(1+\epsilon)k$.
+The successive transition comparison keeps the initial data
+and the widths, using independence of the future positions
+given the initial data. Its error is $o(1)$ after averaging
+over actual histories. Apply the hitting-time and two-step
+mixing argument of Section~\ref{sec:residual}, choosing
+$\epsilon$ small, then $g$ with $3p^{-g\epsilon}<1$, then
+$k$ large, the interval parameter small and $X$ large.
+By \eqref{eq:law-parity} the resulting replacement of $r$ by
+a fresh draw from $\nu_{(d_0+\widetilde b)\bmod 2}$ costs
+$o(1)$ in total variation jointly with $(b,\lambda)$.
+Theorem~\ref{thm:H1-full} supplies the Haar cokernel conditional
+on $r$ in averaged joint total variation, since
+$(b,\lambda,r)$ is determined by the retained data.
+This does not give a uniform estimate on rare strata.
+We use uniform markings. Forgetting them gives the field-level
+module and order laws since the $p-1$ choices of generator
+preserve each cyclotomic length and the displayed isomorphism
+types after transport of the action.
+
+\subsection{The distribution of the local characters}
+
+For fixed $\alpha$ let $m$ be the outside conductor. The count
+$W(X/c(\alpha))$ in Section~\ref{sec:rank-full} gives the stated
+asymptotic weights for $\alpha$. Conditional on $\alpha$, the
+law of $b$ is within $o(1)$ of that of $b_*$ by
+Lemma~\ref{lem:fixedcount} with the finite exclusions above.
+Replacing $\log\log(X/c(\alpha))$ by $\log\log X$ costs $o(1)$
+in total variation by coupling the Poisson increments.
+
+Conditional on $(\alpha,m)$ the markings at the primes $q\mid m$
+are independent and uniform, and $b$ is already determined.
+The vector of unramified contributions from these markings at
+$\Sigma$ is
+\[
+        Z=\sum_{q\mid m}\big(\eta_q(\mathrm{Fr}_v)\big)_{v\in\Sigma}
+                     \in\Fp^\Sigma .
+\]
+We claim that its conditional law tends to uniform in mean total
+variation. For $0\ne t\in\Fp^\Sigma$, put $a_t=\prod_{v\in\Sigma}
+v^{t_v}$ using integral representatives, and let $n_t(m)$ count
+the $q\mid m$ at which $a_t$ is not a $p$th power modulo $q$.
+By the marking formula of Section~\ref{sec:rank-full},
+\[
+ \E\big[\exp(2\pi\mathrm i\,t\cdot Z/p)\mid\alpha,m\big]
+                        =\big(-1/(p-1)\big)^{n_t(m)}.
+\]
+Indeed each nonzero evaluation runs uniformly over $\Fp^\times$
+when its marking varies. A valuation over a $v$ with $t_v\ne0$
+shows that $a_t$ is not a $p$th power in $K$, since the
+ramification indices in $K/\Q$ are prime to $p$. The primes
+$q\equiv1\bmod p$ with the required nontrivial action on
+$K(a_t^{1/p})/K$ therefore form a positive-density Frobenius
+set. Apply the refinement in Lemma~\ref{lem:fixedcount} to
+$\Q(E[p],a_t^{1/p})$ to obtain $n_t(m)\to\infty$ in probability.
+Since $p$ is odd, the expected absolute value of each nontrivial
+Fourier coefficient tends to zero. Fourier inversion on the
+fixed finite group proves the claim. This argument allows any
+intersection of the two fields over $K$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:law-H1}]
+The preceding calculation gives the model for $(b,\lambda)$.
+Applying the parity and Haar kernels proves the stated joint
+approximation through $\X_\chi$. On the detection event, the
+intersection argument of Lemma~\ref{lem:intersect} gives injectivity
+of $i+j$ using just the good ramified primes, and we proved
+$\dim S[p]^{C_p}=\widetilde b$ there. By
+Theorem~\ref{thm:H1-full}, the twist Selmer group is finite
+with probability $1-o(1)$. Lemma~\ref{lem:onto} and the direct
+sum argument of Theorem~\ref{thm:assembly} now give
+\eqref{eq:assembled} with the observed $\widetilde b,r$ and the
+twist lengths. The exceptional-event convention has probability
+$o(1)$ since $b_*$ diverges in probability and the two possible
+laws of $\widetilde r_*$ are tight. This proves the refined
+assertion by contraction of total variation.
+
+Finally $\delta(\lambda_*)$ is bounded and independent of $b_*$.
+Translating the Poisson coordinate $U_1$ of mean $T/p$ by one
+costs its largest atom, $O_p(T^{-1/2})$, in total variation.
+Averaging bounded translations gives the same bound for the
+distance between the laws of $\widetilde b_*$ and $b_*$. Apply
+the parity, Haar and assembly kernels \emph{after} this comparison.
+This proves the first assertion and hence the order law by the
+proof of Corollary~\ref{cor:order}. When retaining $b$ itself,
+the parity is given by \eqref{eq:law-parity}.
+\end{proof}

@@ -1,0 +1,148 @@
+\input{style}
+\hypersetup{pdftitle={Integral point groups over arbitrary finite extensions}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\tf}{\mathrm{free}}
+\newtheorem*{main}{Theorem A}
+\newtheorem*{second}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE\quad / \quad ELLIPTIC CURVES\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Integral point groups over arbitrary finite extensions\par}
+\vspace{5pt}
+\noindent{\sffamily\large\color{muted} Simultaneous descent throughout a fixed normal closure\par}
+\vspace{9pt}\hrule\vspace{10pt}
+
+Fix \emph{any} number field $k$, elliptic curve $E/k$ and finite extension $F/k$. Let $M/k$ be the normal closure, $G=\Gal(M/k)$ and $\chi$ a quadratic character of $k$, ordered by conductor norm. Identify the two-torsion of every quadratic twist with $E[2]$.
+
+\begin{main}
+For a density-one set of $\chi$, the following holds simultaneously for \emph{every} $k\subseteq J\subseteq K\subseteq M$. Put $r_\chi(K/J)=\rk E^\chi(K)-\rk E^\chi(J)$. Then the natural map
+\[
+ \boxed{\quad E(K)[2]/E(J)[2]\ \xrightarrow{\ \sim\ }\
+             (E^\chi(K)/E^\chi(J))_{\tor}\quad}
+\]
+is an isomorphism. Thus as an abelian group the quotient is noncanonically
+\[
+        \Z^{r_\chi(K/J)}\ \oplus\ E(K)[2]/E(J)[2] .
+\]
+In particular equal ranks imply $E^\chi(K)=E^\chi(J)+E(K)[2]$. If the two-torsion is unchanged, equal ranks are equivalent to equality of points. For every $H\le G$ the equality
+\[
+ ( E^\chi(M)/E(M)[2] )^H= E^\chi(M^H)/E(M^H)[2]
+\]
+holds inside the free quotient of the point group over $M$.
+\end{main}
+
+\begin{second}
+Fix any prime $p$. For a density-one set of cyclic degree-$p$ extensions $L/k$ ordered by absolute discriminant, simultaneously for all $k\subseteq J\subseteq M$,
+\[
+       \Tr_{JL/J} E(JL)=p E(J).
+\]
+Thus every point is a sum of a point over $J$ and a trace-zero point, with intersection $E(J)[p]$. For $p=2$ the trace-zero points identify with $E^\chi(J)$ where $\chi$ cuts out $L$.
+\end{second}
+\vfill
+\noindent{\footnotesize\color{muted}Proposed proofs for specialist review. No BSD, finiteness, large-image, rank or solvability hypothesis. Section 4 treats every extension of bounded degree for the original curve. The rank change remains a separate question.}
+\newpage
+\section{Local detection and the ramification sieve}
+
+We record two ingredients shared by the proofs.
+
+\begin{lemma}\label{det}
+Let $\Gamma$ be a finite group acting on a two-dimensional $\F_p$-space $V$. If a cocycle $c$ satisfies $c(g)\in (g-1)V$ for every $g\in\Gamma$, its cohomology class is zero.
+\end{lemma}
+\begin{proof}
+On the kernel of the action the cocycle vanishes identically, so it descends to a subgroup of $\GL_2(\F_p)$. A Sylow $p$-subgroup of this image is cyclic since the group order divides $p(p-1)^2(p+1)$. On a generator the condition makes the cocycle a coboundary and hence it is one on the whole Sylow subgroup. Restriction is injective in degree one by corestriction, since the index is prime to $p$ and cohomology here is killed by $p$.
+\end{proof}
+
+\begin{lemma}\label{sieve}
+Let $J/k$ be finite, and let $\mathcal V$ be a positive-density Chebotarev set of finite primes $v$ of $J$ away from $p$ with $\Nm v\equiv1\bmod p$. For almost every cyclic degree-$p$ extension $L/k$ by discriminant, there is a $v\in\mathcal V$ of local degree one over $k$ at which $JL/J$ is totally ramified. One can impose the assertion for any fixed finite list of such sets over possibly different $J$.
+\end{lemma}
+\begin{proof}
+The reciprocal norm sum over $\mathcal V$ diverges. Primes of relative residue degree at least two contribute a convergent sum, and only finitely many primes ramify in $J/k$. The remaining primes lie over a set $\mathcal U$ of primes $u$ of $k$ with divergent reciprocal norm sum, since the multiplicity is bounded and $\Nm u=\Nm v$. Their completions satisfy $J_v=k_u$.
+
+By Wood [W, Corollaries 1.7 and 1.9], for each finite subset of $\mathcal U$ the events that $L/k$ ramifies there are independent in the limit with probabilities
+\[
+                    \frac{p-1}{\Nm u+p-1}.
+\]
+Indeed among local homomorphisms to $C_p$ there are $p$ unramified ones and $p(p-1)$ ramified ones of conductor exponent one, weighted by inverse conductor. Prime exponent has no special Grunwald--Wang obstruction. The global marking multiplicity is $p-1$, and the relative discriminant is the conductor to that power, so the ordering agrees. The finite products of the complementary probabilities tend to zero as the list increases. Ramification is total, and persists at the selected $v$ because the completions agree. A finite union of exceptional sets still has density zero.
+\end{proof}
+\newpage
+\section{Proof of Theorem A}
+
+Outside finitely many quadratic characters,
+\[
+                       E^\chi(M)_{\tor}=E(M)[2].
+\]
+Indeed the corresponding untwisted torsion points are defined over extensions of $M$ of degree at most two, so there are only finitely many possibilities by Northcott and comparison with the canonical height. Any such point not killed by two can satisfy the sign rule $\sigma P=\chi(\sigma)P$ for only one restriction $\chi|_{G_M}$, with finitely many extensions to $G_k$.
+
+Put $M'=M(E[2])$. For each $J$ and every conjugacy class of $\Gamma_J=\Gal(M'/J)$ take the unramified primes of good reduction for $E$ away from two having that Frobenius class. Apply Lemma~\ref{sieve} with $p=2$ to all these sets. We can discard the finitely many quadratic fields $L$ contained in $M'$. Fix a remaining character meeting every condition, and identify twisted points with anti-invariant points over $ML$ using the same twisting isomorphism for all fields. Extend each element of $\Gamma_J$ to $M'L$ fixing $L$.
+
+Take $P\in E^\chi(K)$ whose multiple by some nonzero integer belongs to $E^\chi(J)$. For every $g\in\Gamma_J$, the difference
+\[
+                   c(g)=gP-P
+\]
+is torsion in $E^\chi(M)$, hence belongs to $V=E[2]$. This defines a cocycle on $\Gamma_J$. We claim it satisfies Lemma~\ref{det}.
+
+Choose one of the ramified primes $v$ of $JL/J$ from the sieve for the class of $g$. At a place above $v$ in $M'L$ the inertia group contains the involution of $L/k$ fixing $M'$ because $M'/J$ is unramified and $JL/J$ totally ramified. The involution sends $P$ to $-P$, so $\overline P$ is two-torsion on the reduction of $E$. Good reduction away from two identifies the geometric two-torsion before and after reduction. Let $T\in V$ be the unique lift of $\overline P$.
+
+The decomposition group contains a Frobenius lift $g'$ fixing $L$ and projecting to the prescribed conjugacy class: multiply a lift by inertia if necessary. Therefore $c(g')$ and $(g'-1)T$ have identical reduction. Both are two-torsion, so they agree. This proves the claim for a representative of each conjugacy class, which suffices since the condition is conjugation invariant for cocycles.
+
+By Lemma~\ref{det}, $c(g)=(g-1)T_0$ for some $T_0\in V$ and every $g$. Thus $P-T_0\in E^\chi(J)$, so also $T_0\in E(K)[2]$. This proves the asserted torsion identification. Finite generation gives the decomposition. An invariant class modulo torsion has twice a representative fixed by $H$, so the same proof gives the last assertion. \hfill$\square$
+\newpage
+\section{Proof of Theorem B}
+
+Fix $J$. For each nonzero class in $E(J)/pE(J)$ take a representative $P$ and its nonzero Kummer class in $H^1(J,E[p])$. There are finitely many by the Mordell--Weil theorem. Restriction to $J(\mu_p)$ is injective by corestriction. In a finite Galois quotient through which the action, the cocycle and the cyclotomic character factor, Lemma~\ref{det} applied to the subgroup over $J(\mu_p)$ gives a $\gamma$ with
+\[
+                  c_P(\gamma)\notin(\gamma-1)E[p].
+\]
+Chebotarev supplies a positive-density set of unramified good primes $v$ of $J$ away from $p$ with Frobenius in its conjugacy class. At these primes $\Nm v\equiv 1\bmod p$ and $P$ has nonzero image in $E(\kappa_v)/pE(\kappa_v)$, with $\kappa_v$ the residue field. Indeed the cocycle records the affine action on the $p$-division points of $P$, which has no Frobenius fixed point there. The division fibre is finite \'etale over the local integers by good reduction away from $p$.
+
+Apply Lemma~\ref{sieve} to all these sets and all $J$ at once, omitting the finitely many $L$ contained in $M$. At a totally ramified prime of $JL/J$ the reduction of any trace of a point is $p$ times the reduction of that point, defined over the unchanged residue field. Thus no nonzero class represented by the selected $P$ can occur as a trace modulo $pE(J)$. The reverse inclusion follows from tracing points over $J$. Subtracting a point of $E(J)$ with the given trace proves the sum description, and its intersection is immediate. \hfill$\square$
+
+\section*{Consequence for the original curve}
+For $p=2$, use Theorem B over $k$ and $J$, and Theorem A for $J/k$. For almost every quadratic $L/k$ we obtain
+\[
+ \frac{E(JL)}{E(J)+E(L)}
+   \ \simeq\ \frac{E^\chi(J)}{E^\chi(k)+E(J)[2]}
+   \ \simeq\ \Z^{r_\chi(J/k)} ,
+\]
+where the final choice of basis is noncanonical. To check the kernel, write a trace-zero point as a sum from $E(J)$ and $E(L)$ and decompose the second summand by Theorem B over $k$. The residual summand over $J$ has trace zero, hence lies in $E(J)[2]$. Conversely every point on the right in the denominator maps to zero. This gives an independent quadratic proof of the saturation assertion in Section 6 of \texttt{Primitive\_Twists.pdf}.
+
+\paragraph{Reference.}
+[W] M. M. Wood, \emph{On the probabilities of local behaviors in abelian field extensions}, \link{https://arxiv.org/abs/0811.3774}{arXiv:0811.3774}, Corollaries 1.7 and 1.9. We use independence only for a fixed finite list before taking the limit. The two arguments here also use standard local good reduction, Chebotarev, Kummer theory and restriction--corestriction.
+\newpage
+\section{Keeping the curve fixed as well}
+
+The following elementary observation separates the integral issue from the rank problem without varying the curve or passing to a density-one subset.
+
+\begin{theorem}
+Fix $E/k$ and $d\ge1$. There is a single finite Galois extension $D/k$ such that for \emph{every} extension $K/k$ of degree at most $d$, inside a common algebraic closure, the inclusion gives
+\[
+    (E(K\cap D)/E(k))_{\tor}
+        \ \xrightarrow{\ \sim\ }\ (E(K)/E(k))_{\tor}.
+\]
+There is a finite list of nontrivial subfields $B_i/k$ of $D$ such that
+\[
+ E(K)=E(k)
+ \quad\Longleftrightarrow\quad
+ \rk E(K)=\rk E(k)\quad\text{and}\quad
+ B_i\not\subseteq K\text{ for every }i .
+\]
+The list may be empty. It can be constructed given generators of $E(k)$.
+\end{theorem}
+
+\begin{proof}
+Choose two finite good places of $k$ of distinct residue characteristics, with residue cardinalities $q_1,q_2$ and reductions $\widetilde E_i$. Put
+\[
+      N=\prod_{i=1}^2
+       \operatorname{lcm}_{1\le f\le d^2}\#\widetilde E_i(\F_{q_i^f}).
+\]
+Every torsion point over an extension of degree at most $d^2$ is killed by $N$. Indeed for each prime dividing its order one can use the good place of different residue characteristic and inject the corresponding primary torsion under reduction. The residue degree is at most the field degree.
+
+If $P\in E(K)$ represents a torsion class modulo $E(k)$, then $\sigma P-P$ is torsion for every $\sigma\in G_k$. It is defined over $K\sigma K$, of degree at most $d^2$. Hence $[N]P\in E(k)$. Choose representatives $R$ of $E(k)/NE(k)$ and let $D$ be generated by the coordinates of all points of the finite fibres $[N]^{-1}(R)$. This is finite and Galois by finite generation, finiteness of multiplication and invariance of the union of fibres. Subtracting a $k$-point from $P$ puts it in one of these fibres. Thus $P$ belongs to $E(K\cap D)$, proving surjectivity. Injectivity is immediate.
+
+Take as $B_i$ the fields of definition over $k$ of the nonrational points in these fibres with degree at most $d$. Each containment gives a new point. Conversely, if ranks are equal, every new point gives such a containment by the preceding argument.
+\end{proof}
+
+In particular for fixed $E/k$ and bounded degree, only finitely many primitive fields can have equal ranks and unequal point groups: each must be one of the $B_i$. Arbitrary imprimitive fields may contain a listed field infinitely often. The theorem decides the integral obstruction in all degrees separately and leaves the rank change to be determined.
+\end{document}

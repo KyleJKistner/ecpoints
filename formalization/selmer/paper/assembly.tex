@@ -1,0 +1,189 @@
+\section{The full integral module in cyclic degree \texorpdfstring{$p$}{p}}
+\label{sec:assembly}
+
+We assume (H1)--(H3) in this section. Use the marking to choose
+$\sigma$ with $\chi(\sigma)=1$. Put
+\[
+ S=\Sel_{p^\infty}(E/F_\chi),\qquad C=\Sel_{p^\infty}(E/\Q)
+ \simeq (\Qp/\Zp)^\rho\oplus\bigoplus_{i=\rho+1}^{d_0}\Z/p^{a_i}\Z,
+ \quad a_i\ge1 .
+\]
+Write $b_*,r_*,U$ for the samples of Section~\ref{sec:residual}.
+Let $\ell_1,\ldots,\ell_{r_*}$ be the lengths of the elementary
+divisors of $\coker U$. These are positive and finite almost surely.
+On $\OO$ use the action $\sigma x=\zeta_p x$.
+
+\begin{theorem}\label{thm:assembly}
+In the full cyclic conductor family the law of $S$ on isomorphism
+classes of discrete $\Zp[C_p]$-modules is within $o(1)$ in total
+variation of the law of the module below. This holds jointly with
+the corresponding $b,r$ of Theorem~\ref{thm:jointprime}.
+\begin{equation}\label{eq:assembled}
+ (\Qp/\Zp)^\rho\ \oplus\
+ \bigoplus_{i=\rho+1}^{d_0}\Z/p^{a_i+1}\Z\ \oplus\
+ \bigoplus_{i=1}^{r_*}\OO/\pi^{\ell_i+1}\ \oplus\
+ \Fp^{\,b_*-d_0-r_*}.
+\end{equation}
+All summands other than the cyclotomic ones carry the trivial action.
+Return the zero module on the event $b_*<d_0+r_*$, whose probability
+tends to zero. Taking Pontryagin duals gives the law of $\X_{F_\chi}$.
+Quotienting by the maximal divisible subgroup gives the law of the
+reduced $p$-primary Tate--Shafarevich group.
+\end{theorem}
+
+The shifts by one in \eqref{eq:assembled} record an integral extension
+problem. A decomposition up to isogeny cannot establish them.
+
+\subsection{The two maps out of restriction of scalars}
+Put $R=\Res_{F_\chi/\Q} E$, with diagonal $i:E\to R$ and sum
+$N_R:R\to E$. Let $j:J\hookrightarrow R$ be the kernel of $N_R$.
+Over $\overline\Q$ the cyclic shift permutes $p$ coordinates, so
+$\sigma-1$ has kernel $iE$ and image $J$. Write
+$j\Delta=\sigma-1$. Thus $J$ is connected and $R/iE\simeq J$.
+The augmentation lattice of $\Z[C_p]$ identifies with
+$\Z[\zeta_p]$ via $(\sigma-1)f\mapsto f(\zeta_p)$.
+On the coordinates indexed by the embeddings the descent permutation
+is inverse to the shift on points, realizing $J$ as $A_\chi$.
+Changing both conventions by inversion conjugates the cyclotomic
+coordinate and preserves all lengths.
+
+By Shapiro we can regard $S$ as the Selmer group of $R$ over
+$\Q$. Put $W=\Sel_{p^\infty}(J/\Q)$. The modules $W$ and
+$\X_\chi=W^\vee$ have the same elementary lengths when finite,
+since $\pi^*$ is an associate of $\pi$ and the sizes of successive
+torsion groups determine the lengths. Use the same letters for maps
+on Selmer groups. Consider the isogeny and induced map
+\[
+ \Phi=(N_R,\Delta):R\longrightarrow E\times J,\qquad
+                  S\longrightarrow C\oplus W.
+\]
+Under the principal polarizations on $R,E$, the dual of $N_R$
+is $i$. The dual of $\Delta$ identifies $J^t$ with $jJ$ in $R$.
+Indeed it is a closed immersion by connectedness of the kernel,
+and its image is the annihilator of $iE$, namely $\ker N_R$.
+Thus the dual map on Selmer groups identifies with $i+j$.
+
+\begin{lemma}\label{lem:intersect}
+With probability tending to one, $i+j:C\oplus W\to S$ is
+injective and $\dim_{\Fp}S[p]^{C_p}=b$.
+\end{lemma}
+\begin{proof}
+There is no $p$-torsion in $E(F_\chi)$. Its space of rational
+$p$-torsion would be a stable subspace of $V$ with action through
+a $p$-group, incompatible with (H1) unless zero. In particular
+$R(\Q)[p]=J(\Q)[p]=0$. Restriction $i$ is injective by
+inflation--restriction. The exact sequence of $p$-divisible groups
+for $0\to J\to R\to E\to0$ and $E(\Q)[p]=0$ give injectivity of $j$.
+
+An element of the intersection is killed by $p$ on the $C$ side
+and $\pi$ on the $W$ side, by applying $\Phi$. Since
+$jJ[\pi]=iE[p]$, both classes come from $H^1(\Q,V)$.
+The map to $H^1(\Q,R[p])$ is injective by
+$0\to E[p]\xrightarrow{i}R[p]\xrightarrow{\Delta}J[p]\to0$
+and $J(\Q)[p]=0$. Exactness on the right follows by lifting through
+$\Delta$ and subtracting a point of $iE$ to kill the $p$-multiple.
+Also $H^1(\Q,R[p])\to H^1(\Q,R[p^\infty])$
+is injective. Thus the two classes agree in $H^1(\Q,V)$ under the
+diagonal identification. This identification differs from any
+other equivariant one by a scalar by (H1). At every active prime
+the two local conditions are transverse by
+Section~\ref{sec:local-full}. Thus the base class localizes to zero
+at all those primes. With probability tending to one this forces
+it to vanish by Lemma~\ref{lem:fixeddetect} and the detection
+estimate in Section~\ref{sec:fixed}. Only good ramified primes
+are used, so Corollary~\ref{cor:fixedwild} applies as well.
+
+On the same detection event, Lemma~\ref{lem:fixedlocal} and
+\eqref{eq:fixedlength} at level one give the dimension assertion.
+More explicitly the fixed space is the base Selmer space with
+the local conditions relaxed at the active primes. The strict
+space vanishes by detection. Poitou--Tate then gives the sum of the
+old local dimensions, namely $b$.
+\end{proof}
+
+\begin{lemma}\label{lem:onto}
+If $i+j$ is injective and $W$ is finite, then
+\[
+  0\longrightarrow S[p]^{C_p}\longrightarrow S
+     \xrightarrow{\ \Phi\ } C\oplus W\longrightarrow0
+\]
+is exact.
+\end{lemma}
+\begin{proof}
+Writing $N_G=\sum_{h\in C_p}h$, we have $iN_R=N_G$ and
+$j\Delta=\sigma-1$. Thus the kernel is as claimed since $N_G$
+acts by $p$ on invariants. The identity $p-N_G\in(\sigma-1)\Z[C_p]$
+shows that $pS\subset iC+jW$. Consequently $S_{\rm div}=iC_{\rm div}$,
+using injectivity of $i+j$ and finiteness of $W$.
+In particular the dual isogeny induces an injection on Selmer
+groups modulo their maximal divisible subgroups.
+
+The quotient of an infinite-level Selmer group by its divisible
+subgroup is naturally the corresponding reduced $p$-primary
+$\Sha$ by the Kummer sequence. The Mordell--Weil tensor term is
+divisible and splits as an abstract group, so the identification
+on quotients needs no conjectural finiteness. By Cassels--Tate
+duality the reduced groups for an abelian variety and its dual
+are perfectly paired, with dual morphisms adjoint
+(see \href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Milne,
+\emph{Arithmetic Duality Theorems}}, I, Remark~6.10(a) and
+Theorem~6.26(a)). Thus $\Phi$ is surjective on reduced groups.
+On divisible subgroups it induces multiplication by $p$ from
+$iC_{\rm div}$ to $C_{\rm div}$, which is onto. This proves
+surjectivity on the full groups.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:assembly}]
+Work on the event of Lemma~\ref{lem:intersect} with $W$ finite.
+Write $K_0=S[p]^{C_p}$. For each finite cyclic summand of $C$
+lift its generator $c_i$ through $\Phi$ to $y_i$ mapping to
+$(c_i,0)$. Then $(\sigma-1)y_i=0$ and $py_i=i(c_i)$, so the
+generated summand has length $a_i+1$. For every elementary divisor
+of $W$, lift a generator $w_h$ of length $l_h$ to $z_h$ mapping
+to $(0,w_h)$. Since $N_Gz_h=0$, the group ring acts on its span
+through $\Zp[C_p]/(N_G)=\OO$. We have $\pi z_h=j(w_h)$, hence
+the generated summand has length $l_h+1$.
+
+Together with $iC_{\rm div}$ these spans form a direct sum. Indeed
+any relation maps under $\Phi$ to separate relations in each
+coordinate. The terms of the original relation therefore belong
+to the respective kernels of $p$ and $\pi$, independent inside
+$iC[p]\oplus jW[\pi]$ by injectivity. Their sum of kernels is
+precisely that subspace of $K_0$, of dimension $d_0+r$.
+Since the spans map onto $C\oplus W$, adjoining any vector space
+complement of that subspace in $K_0$ gives all of $S$ as a direct
+sum. The complement has trivial action. The event used here has
+probability tending to one by Theorem~\ref{thm:allcyclic}.
+Apply Theorem~\ref{thm:jointprime} and contraction of total variation
+under the displayed construction.
+\end{proof}
+
+\begin{corollary}\label{cor:order}
+Write $h_L=\log_p\#(\Sha(E/L)[p^\infty]/\Sha(E/L)[p^\infty]_{\rm div})$.
+The distribution of $h_F$ is within $o(1)$ in total variation of
+\[
+                 h_\Q+b_*-\rho+\sum_{i=1}^{r_*}\ell_i.
+\]
+Use the value zero on $b_*<d_0+r_*$ as in the module convention.
+In particular, for $T=\log\log X$,
+\[
+ \frac{h_F-\mu_pT}{\sqrt{\nu_pT}}\ \Longrightarrow\ \mathcal N(0,1),
+ \qquad
+ \mu_p=\frac{p^2+1}{p(p^2-1)},\qquad
+ \nu_p=\frac{p^2+3}{p(p^2-1)}.
+\]
+If $\Sha(E/\Q)[p^\infty]$ is finite, these conclusions hold for the
+actual $p$-primary order, assigning $+\infty$ to its logarithm when
+infinite.
+\end{corollary}
+\begin{proof}
+Add the lengths in \eqref{eq:assembled} after removing the divisible
+part. The sum of the $\ell_i$ is tight, since its distribution is
+a mixture of two fixed probability laws. The Gaussian limit follows
+from the independent Poisson variables defining $b_*$. Theorem
+\ref{thm:allcyclic} handles the final assertion.
+As a parity check, $\sum\ell_i\equiv r_*\bmod 2$ since dividing $U$
+by $\zeta_p-\zeta_p^{-1}$ gives a Hermitian matrix whose determinant
+has even valuation in $L$. Also $d_0-\rho$ and $h_\Q$ are even by
+Cassels--Tate duality. Thus the predicted reduced order is a square.
+\end{proof}

@@ -1,0 +1,216 @@
+\subsection{Local conditions and a common presentation}
+\label{sec:local-full}
+
+Write $\OO_m=\OO/\pi^m$. Identify $T_\chi/\pi^m$ with
+$D_\chi[\pi^m]$ by sending $t$ to $\pi^{-m}t\bmod T_\chi$.
+We first compare the local conditions at every $m\ge1$.
+
+\paragraph{The ordinary condition, including wild twists.}
+Write $+$ and $-$ for the ordinary line and quotient, also after
+twisting. For every finite Galois $p$-extension $J/\Q_p$ one has
+\[
+ H^0(J,V^-)=H^0(J,V^+)=H^2(J,V^+)=0.
+\]
+Indeed (H2) gives the first vanishing since the residue degree is
+a power of $p$. Inertia on $V^+$ still has nontrivial cyclotomic
+action, and the last vanishing follows by Tate duality. The
+$H^0$ vanishings persist for $D_\chi^\pm$ by taking $\pi$-torsion.
+In particular the map from $H^1(\Q_p,D_\chi^+)$ into
+$H^1(\Q_p,D_\chi)$ is injective. Its source is $\pi$-divisible
+by the $H^2$ vanishing, with $\pi$-torsion $H^1(\Q_p,V^+)$
+of dimension one by the local Euler characteristic.
+
+The image is the local Kummer group of $A_\chi$. To see the
+inclusion of the Kummer group, restrict to the local field $J$
+cut out by $\chi$. The twist there is a product of copies of $E$.
+The reduction group has order prime to $p$, so modulo each
+$p$-power we may use formal points. The reduction of a division
+point supplies a primitive for the projected Kummer cocycle in the
+ordinary quotient. This argument works also for
+ramified $J$. Restriction on $H^1(\Q_p,D_\chi^-)$ is injective
+since $H^0(J,D_\chi^-)=0$, proving the inclusion. Both groups are
+divisible of $\Zp$-corank $p-1$, the Kummer group by local
+analytic dimension, so they coincide. At level $m$ their preimage
+is precisely the image of $H^1(\Q_p,T_\chi^+/\pi^m)$ since
+$H^1(\Q_p,D_\chi^-[\pi^m])\to H^1(\Q_p,D_\chi^-)$ is injective.
+
+\paragraph{Conditions away from $p$.}
+The infinite-level Kummer group is zero at finite $v\ne p$.
+At good unramified places $v\nmid pN$ the preimage of zero is the
+unramified subgroup. Indeed inertia acts trivially on $D_\chi$
+and $H^1_{\rm ur}(\Q_v,D_\chi)=0$ since Frobenius minus one is
+surjective on $D_\chi$ by the good reduction eigenvalues.
+At $v\mid N$ and at silent primes the full local complex is
+acyclic by (H3) or the silent condition, local duality and the
+Euler characteristic on $V$, followed by a residue filtration.
+This includes ramification at $v\mid N$.
+
+For $v\in A$ choose lifts $z_1,\ldots,z_{w_v}$ in $T_\chi$ of
+a basis of $V^{\mathrm{Fr}_v}$. Use the complex and cochain map
+\begin{equation}\label{eq:active-full}
+ U_v=[\OO^{w_v}\xrightarrow{\pi}\OO^{w_v}]
+       \longrightarrow C^\bullet(\Q_v,T_\chi),\qquad
+ e_i^0\longmapsto z_i,\qquad e_i^1\longmapsto dz_i/\pi
+\end{equation}
+in degrees zero and one. Inertia has an element acting by a
+primitive $p$th root, so $D_\chi^{G_v}=V^{\mathrm{Fr}_v}$ via
+division by $\pi$. At level $m$, the map in degree-zero
+cohomology is an isomorphism. The map in degree-one cohomology
+is injective with image
+\[
+ \delta_m\big(D_\chi^{G_v}/\pi^m D_\chi^{G_v}\big)
+   =\ker\big(H^1(\Q_v,D_\chi[\pi^m])\longrightarrow
+                        H^1(\Q_v,D_\chi)\big).
+\]
+In fact the connecting homomorphism for multiplication by
+$\pi^m$ lifts $z_i/\pi$ to $z_i/\pi^{m+1}$, giving exactly the
+second formula of \eqref{eq:active-full} modulo $\pi^m$.
+At $m=1$ the image restricts injectively to inertia, as evaluation
+on the element just used gives the independent reductions of
+the $z_i$ times the same nonzero scalar. The image is totally
+isotropic for local Tate duality. The integral cocycles $dz_i/\pi$
+are killed by $\pi$ in cohomology, and their cups under the
+sesquilinear Weil form vanish in the torsion-free group
+$H^2(\Q_v,\OO(1))=\OO$. Reducing proves isotropy, and the image
+has half the dimension $2w_v$ of the ambient $H^1$.
+
+Since $D_\chi^{G_\Q}=0$ by (H1), the global subgroup defined by
+these preimages in $H^1(\Q,T_\chi/\pi^m)$ identifies with
+$\Sel_{p^\infty}(A_\chi/\Q)[\pi^m]$. In particular $d_\chi$
+is the dimension of the residual Selmer space. The latter is a
+subspace of $H^1(G_{\Q,S_0\cup A},V)$ and depends only on $A$
+and the local characters at $A$, since at silent primes it is
+automatically unramified. Fix a basis of that space for each such
+choice of data.
+
+\begin{lemma}\label{lem:tight-full}
+For each fixed integer $h\ge1$ the conductor averages of
+$p^{h d_\chi}$ are bounded as $X\to\infty$.
+\end{lemma}
+\begin{proof}
+Use \href{https://arxiv.org/abs/2207.05143}{Smith II, Notation
+2.1, Definitions 2.2 and 2.4, Theorem 2.6}, with twistable module
+$D_0=E[p^\infty]\otimes_{\Zp}\OO$, twist $\zeta_p^{-\chi}$
+and exceptional set $S_0$. At $p$ take the divisible local
+condition just proved, and take zero elsewhere in $S_0$. The
+automatic conditions of
+\href{https://arxiv.org/abs/2207.05674}{Smith I, Definition 4.3}
+are unramified or zero according as the twist is unramified or
+ramified. Thus the fixed-point Selmer group has size $p^{d_\chi}$.
+The only global submodules of $D_0[\pi]$ are zero and the whole
+space by (H1). Quotienting $D_0$ by the latter gives $D_0$ by
+multiplication by $\pi$, so both Tamagawa ratios equal one.
+All twists are admissible, and the restriction on $h$ in the
+moment bound holds for all sufficiently large $X$. Smith's height
+is the conductor outside $S_0$, so the sum for conductor at most
+$X$ is bounded by the sum for height at most $X$. The number of
+characters in the latter sum is a fixed multiple of $W(X)$,
+while the former includes at least $W(X)-1$ nontrivial
+characters, proving the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:matrix-full}
+Let $a$ be a positive multiple of $p-1$ and put
+$B=\OO_a[C_p^k]$, with generators $g_i$ and involution given by
+conjugation on $\OO_a$ and inversion on the group. For the above
+switches, with $d=d_{\chi_*}$, there is a matrix
+$M\in\Mat_d(B)$ with $M^\dagger=-M$, zero modulo the maximal
+ideal, such that
+\[
+          \coker\big(M|_{g_i=\zeta_p^{e_i}}\big)
+                   \simeq \X_\chi/\pi^a\X_\chi,
+         \qquad\chi=\chi_*+\sum_i e_i\psi_i .
+\]
+It is a paired minimal model in degrees one and two of the
+Selmer complex for $T_{\chi_*}\otimes_{\OO} B$ with additional
+twist $\prod_i g_i^{-\psi_i}$. Its degree-one basis can be taken
+to induce the chosen residual basis. The model, pairing and
+comparison admit arbitrary finite local coefficient changes
+respecting the involutions.
+\end{lemma}
+\begin{proof}
+Enlarge $S$ for $\chi_*$ to include both primes of each pair.
+Use the fibre (A.1) with the ordinary positive subcomplex
+at $p$, the maps \eqref{eq:active-full} tensored with $B$ at
+$v\in A$, and zero positive terms elsewhere. These maps are
+defined over the entire ring because of
+\eqref{eq:localmatch-full}. They are split injections degree by
+degree. At the active places this follows by independence of the
+$z_i$ modulo $\pi$ and by evaluation at a primitive inertia
+element in degree one. At the residue field and at the stated
+specializations the map from positive to local cohomology is an
+isomorphism in degree zero and injective in degree one, by the
+preceding comparisons. The fibre exact sequence therefore
+identifies its $H^1$ with the required global subgroup, including
+at a silent prime which disappears from the conductor.
+
+We give the change needed in the paired construction of Appendix~\ref{sec:paired}. In the \emph{scalar} compact support fibre only, replace
+the target at each $v\in A$ by
+\[
+         \tau_{\ge2} C^\bullet(\Q_v,B(1)),
+\]
+with degree two $C^2/dC^1$, zero below and the original terms
+above. Local restriction and all local products into this target
+are followed by the projection. This operation commutes with
+coefficient change by right exactness. The truncated complex
+is homotopy equivalent to $B[-2]$. Indeed one may start over
+$\Z/p^{a/(p-1)}$, for which the splitting into minimal free terms
+and elementary contractible pairs in Appendix~\ref{sec:paired} has top minimal
+term of rank one in degree two. The local invariant identifies
+the top cokernel with the coefficient ring, forcing the incoming
+minimal differential to be zero. Truncation leaves that term and
+contractible pairs, and the splitting survives tensoring. Thus the
+modified scalar fibre still has a bounded free model ending in
+degree three. The projection from ordinary compact support is an
+isomorphism on $H^3$ by the fibre sequence. We use the unique
+homotopy class of trace normalized by the sum of local invariants
+as in (A.2).
+
+The coefficient pairing is the Weil form extended linearly in
+the first argument and conjugate-linearly in the second. The
+twists cancel. Formula (A.3) now gives a chain pairing
+because cups of two positive terms at an active prime project to
+zero. The only possible surviving degree is two, where we have
+already proved integral vanishing modulo boundaries. The
+graded transposition computation of Appendix~\ref{sec:paired} also goes through.
+The cup homotopy on two active positive inputs has degree at most
+one and hence projects to zero. Consequently the skew projection
+(A.4) preserves the residual pairing on cohomology.
+
+For clarity, residual perfectness follows by pairing compact
+support against global cochains and the positive terms against
+the shifted local quotients, as in Appendix~\ref{sec:paired}. The former pairing
+is unchanged on cohomology by the trace comparison, so it is
+perfect by Poitou--Tate. At an active prime the positive $H^0$
+is the full local $H^0$, dual to the local $H^2$. The positive
+$H^1$ is its own annihilator in local $H^1$ by isotropy and
+dimension. Hence it pairs perfectly with the quotient in degree
+one. These are all the nonzero local comparisons there. The
+ordinary line at $p$ pairs perfectly with its quotient by Tate
+duality, and the remaining local complexes are acyclic. The two
+outer perfect pairings in the fibre comparison give perfectness
+of the middle one.
+
+Global $H^0$ vanishes by (H1), so the residual fibre has zero
+$H^0$ and by duality zero $H^3$. The only cohomology is in
+degrees one and two, each of dimension $d$. The free splitting
+and dual-basis construction of Appendix~\ref{sec:paired} gives $M$ as asserted,
+with the normalized pairing of degree two against degree one.
+All comparisons survive coefficient change since the free
+splittings are homotopy equivalences. When a silent prime has
+unramified coefficients, the excision arrows (A.5) still
+give isometries in the homotopy category. The new local full and
+unramified terms are acyclic on the representation side, while
+on the scalar side both arrows preserve the degree-three class
+of invariant one supported at $p$. The active truncations are
+unchanged. This also gives the comparison when directions are
+forgotten after reduction modulo $\pi$.
+
+Finally specialize to $\OO_a$. Composing the perfect chain
+pairing with an additive character $\OO_a\to\Qp/\Zp$ nonzero on
+the socle gives perfect Pontryagin duality. Indeed no nonzero
+ideal lies in its kernel. Conjugate linearity gives the
+contragredient action. The degree-two cokernel is consequently
+dual to $\Sel_{p^\infty}(A_\chi/\Q)[\pi^a]$, which gives the
+claimed specialization since $\pi^*$ is associated to $\pi$.
+\end{proof}

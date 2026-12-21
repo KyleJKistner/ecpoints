@@ -1,0 +1,427 @@
+\section{Irreducible residual representations}\label{sec:irreducible}
+
+\begin{theorem}\label{thm:irreducible}
+Let $p$ be odd and suppose that $E[p]$ is irreducible as an
+$\Fp[G_\Q]$-module, equivalently that $E$ has no rational
+isogeny of degree $p$. Then all conclusions of
+Theorem~\ref{thm:abelian-full} and Corollary~\ref{cor:points}
+hold. This includes the joint Haar approximation for every fixed
+projection and the simultaneous stability of points and Selmer
+coranks over all intermediate fields. No reduction condition
+at $pN$ is required.
+\end{theorem}
+
+By \href{https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf}{Mazur,
+\emph{Rational isogenies of prime degree}, Theorem 1},
+this applies to every elliptic curve over $\Q$, including curves
+with complex multiplication, for every odd prime outside
+\[
+           \{3,5,7,11,13,17,19,37,43,67,163\}.
+\]
+For primes in this list the criterion is individual to the curve.
+All limits still fix the curve, prime and extension group.
+
+We use the notation and conductor sampling of
+Section~\ref{sec:abelian-full}. In the new case no good conductor prime has width one,
+since each such prime is $1$ modulo $p$. The issue at width two is that a transverse local
+condition can depend on the unramified part of the character,
+including contributions from primes yet to be sampled. We first
+average over a single silent prime to make these unramified
+parts independent. We then test whether the old Selmer space
+maps onto the entire unramified plane at each new prime.
+
+\subsection{The image and the sampling fields}
+
+Let $\Gamma\subseteq\GL_2(\Fp)$ be the image on $V=E[p]$,
+and $\Delta=\ker(\det\colon\Gamma\to\Fp^\times)$. If
+$p\mid|\Gamma|$, then $\Gamma$ contains a nonidentity unipotent.
+Irreducibility supplies a conjugate with a different fixed line.
+In a basis of these two lines the powers of the two elements
+give all upper and lower elementary matrices. They generate
+$\operatorname{SL}_2(\Fp)$, so surjectivity of the Weil determinant
+gives (H1). Henceforth $p\nmid|\Gamma|$.
+
+Complex conjugation has eigenvalues $1,-1$. An equivariant
+endomorphism is diagonal in its eigenbasis, and unequal diagonal
+entries would give invariant lines. Thus $\End_\Gamma V=\Fp$.
+Moreover $\Delta\ne1$, since otherwise $\Gamma$ would be abelian
+and preserve the two eigenspaces of complex conjugation.
+We have
+\[
+ K_h\cap\Q(E[p])=K_1,\qquad
+ \Gal(K_h(E[p])/K_h)=\Delta .
+\]
+Indeed $[K_h:K_1]$ is a power of $p$ and
+$[\Q(E[p]):K_1]=|\Delta|$ is prime to $p$. Every element
+of $\Delta$ is semisimple, and one with eigenvalue one must
+be the identity. Consequently \eqref{eq:abelian-counts} holds with
+\begin{equation}\label{eq:irr-width}
+ \gamma_2=1/|\Delta|,\qquad \gamma_1=0,\qquad
+ \gamma_0=1-\gamma_2>0 .
+\end{equation}
+Indeed the same fixed-field prime count applies for each $h$.
+
+\begin{lemma}\label{lem:irr-values}
+Let $J$ be the joint image of $G_\Q$ on $V$ and any finite list
+of finite abelian quotients of $G_\Q$, and let $U$ be the
+kernel of this joint map. Then $H^1(J,V)=0$. For cocycles
+$x_1,\ldots,x_b$ representing linearly independent classes in
+$H^1(\Q,V)$ the map $(x_i)_i$ carries $U$ onto $V^b$.
+\end{lemma}
+\begin{proof}
+The kernel $D$ of $J\to\Gamma$ is central in $J$ and acts
+trivially on $V$. Hence $\Hom(D,V)^\Gamma=0$ since $V^\Gamma=0$.
+Averaging gives $H^1(\Gamma,V)=0$, and inflation-restriction
+gives the first assertion. The tuple image on $U$ is additive
+and stable under $\Gamma$. Every proper submodule of $V^b$ is
+annihilated by a nonzero linear combination of the coordinates,
+by simplicity and $\End_\Gamma V=\Fp$. Such a combination of the
+cocycles would inflate from $J$, contradicting independence.
+\end{proof}
+
+Lemma~\ref{lem:abelian-sample} holds with these images. The
+only change in its proof concerns exceptional real zeros.
+Each bounded-degree field used in a Fourier term has Galois
+group over $K_h$ with normal $p$-subgroup and quotient $\Delta$.
+Thus every quadratic subextension over $K_h$ is contained in
+the fixed field $K_h(E[p])$. There are finitely many such
+quadratic fields, even on taking the union over $h$. For each
+exceptional one the zero $\beta$ of
+\href{https://arxiv.org/pdf/2405.08383}{LOS, Definition 6.3}
+has a fixed positive gap from one. Hence
+$1-\beta\ge 1/(40\sqrt{\log H})$ for all sufficiently large
+interval endpoints $H$, as required by LOS, Theorem 6.7.
+The support estimate for bad fields, the absolute errors
+before division and the lower bound for feasible conditions
+are unchanged. We only sample positions of positive density
+in \eqref{eq:irr-width}.
+
+\subsection{Independent unramified parts}
+
+Irreducibility gives $D_\chi^{G_\Q}=0$ by taking $\pi$-torsion.
+The local results of Sections~\ref{sec:general-full}
+and~\ref{sec:abelian-full}, including
+Lemma~\ref{lem:abelian-effective}, apply without change.
+Take the interval cuts of Section~\ref{sec:abelian-full},
+still counting all homomorphisms before imposing surjectivity.
+Choose $C_0$ with $k_{C_0}=a$. With probability $1-o(1)$
+there is a silent position of this type in the intervals.
+Designate the first such position, and write $q_0$ for its
+prime. Keep the occupied intervals, their types and widths,
+and all marked factors except the one at that position.
+In particular $A'=A\cup\{v:v\mid pN\}$ is now known.
+At each $r\in A'$ fix an arithmetic Frobenius lift depending
+only on $r$ and write $z_r=\chi(\mathrm{Fr}_r)\in\Z/p^a\Z$.
+
+\begin{lemma}\label{lem:irr-randomize}
+Jointly with the retained data just described, the law of
+$(z_r)_{r\in A'}$ differs by $o(1)$ in total variation from
+that of independent uniform variables in $\Z/p^a\Z$.
+In the latter law, the inertia character at each $r$ is still
+specified by the retained data.
+\end{lemma}
+\begin{proof}
+With $h=h_{C_0}$ use $M=K_h(E[p])$ and $B=A'$ in the
+sampling estimate for the designated position, before imposing
+any evaluation vector. The vector of $z_r$ is a known translate
+of the projected evaluations of its marking.
+Over $K_h$ the rational primes in $A'$ are independent modulo
+$p$th powers. For primes other than $p$ this follows from
+valuations. For $p$ itself, $p^{1/p}$ cannot lie in the
+abelian field $K_h$, since the field generated by the real
+root is not Galois over $\Q$. As $K_h$ contains $\mu_p$,
+this excludes every $p$th root of $p$.
+Hence the radical coordinates give the full group
+$(\Z/p^a\Z)^{A'}$. Indeed their image modulo $p$ is full by
+Kummer theory and $h\ge a$, and this suffices by Nakayama.
+The radical field is disjoint from $M$ over $K_h$ by coprime
+degrees. Thus in the group model the evaluations are independent
+uniform even with width zero specified.
+
+The absolute error per vector and width from the proof of
+Lemma~\ref{lem:abelian-sample} is
+$O(\exp(-c_2(\log X)^{\eta/2}))$ off exceptional histories.
+Summing over at most $p^{a(T^2+O_{p,N}(1))}$ vectors and
+dividing by the width-zero probability $\gamma_0+o(1)$ costs
+$o(1)$. The exceptional histories have total mass $o(1)$.
+\end{proof}
+
+At each $r\in A'$ the inertia restriction and the label $z_r$
+specify a local character, since any extension of that inertia
+restriction can be adjusted by an arbitrary unramified character.
+The resulting self-dual local conditions define a Selmer space
+even when they do not arise from a single global character.
+Its dimension is a function of precisely the retained data
+and labels in Lemma~\ref{lem:irr-randomize}. A silent prime
+places no additional constraint. For sampling purposes we may
+independently resample the entire marked prime, including its
+rational prime, at the designated position, with its original conditional law. This restores
+the original conductor marginal, and its evaluations are
+unused in the replacement law.
+
+In that law assign the independent labels before drawing the
+primes in the intervals. The active positions are indexed by
+interval and by the known primes outside the intervals.
+For projected inertia order $p^k$, effectiveness is exactly
+$z_r\in p^{a-k}\Z/p^a\Z$ by Lemma~\ref{lem:abelian-effective}.
+Its probability is $\lambda_k=p^{k-a}$ and the decision uses
+only the label and the type. Put
+\[
+     \alpha_2=\gamma_2\sum_{k=1}^a N_k\lambda_k>0 .
+\]
+Let $m_2$ and $m_{\rm out}$ count effective positions inside
+and outside the intervals, respectively. By
+\eqref{eq:abelian-counts}, \eqref{eq:irr-width} and the
+conditional variance bound by the number of active positions,
+\[
+  m_2=(1-\eta)\alpha_2 T+o_{\Prob}(T),\qquad
+  m_{\rm out}=\eta\alpha_2 T+o_{\Prob}(T).
+\]
+
+\subsection{A width-two test}
+
+Keep the labels at $pN$, the effectiveness bits and all marked
+factors except those at the $m_2$ effective positions in the
+intervals. Keep also the labels at active primes outside the
+intervals. These choices leave the selected primes independent
+uniform samples of their respective types and widths. At each
+selected position the label remains independently uniform in
+$p^{a-k}\Z/p^a\Z$. Initially use the unramified condition at all
+these positions. This space is defined before the corresponding
+primes are known, by imposing the unramified condition everywhere
+outside $S_0$ and the effective primes already fixed. Its
+dimension satisfies
+\[
+     r_0\le \dim_{\Fp} H^1(G_{\Q,S_0},V)+2m_{\rm out},
+\]
+by localizing at those fixed effective primes. We can thus
+require $r_0\le m_2/2$ at cost $o(1)$, since $4\eta<1-\eta$.
+Reveal the selected primes in interval order, drawing each
+remaining label after its prime, and apply the prescribed local
+condition after each exposure. Denote the successive dimensions
+by $r_i$.
+
+If $r_{i-1}\ge4$, choose four independent classes in the
+current space. Their cocycles are unramified outside $S_0$
+and the already known primes. The field recording their
+values, $V$ and $K_h$ for the next position has degree over
+$K_h$ at most $|\Delta|p^8$, with $p$-group kernel over
+$K_h(E[p])$. By Lemma~\ref{lem:irr-values} their evaluations
+on $G_{K_h(E[p])}$ fill $V^4$. At width two the linear action
+is the identity, so the four localizations in
+$H^1_{\rm ur}(\Q_q,V)=V$ are four independent uniform vectors
+in the group model. Spanning $V$ is conjugacy invariant.
+Lemma~\ref{lem:abelian-sample} with $B=\varnothing$ gives
+conditional probability
+\[
+         (1-p^{-4})(1-p^{-3})+o(1/T^2)>15/16
+\]
+of spanning, off exceptional histories for sufficiently large
+$X$. The two factors count the independence of the rows of a
+uniform $2$ by $4$ matrix. The inequality holds already at
+$p=3$. The labels introduce no new conditioning on the primes,
+so the same estimate for the total mass of exceptional histories
+applies.
+
+When the old space surjects onto the unramified plane, the
+image of the relaxed space contains that plane and equals
+it by Poitou--Tate self-duality. Every effective new condition
+is transverse to it. Thus the dimension drops by two, regardless
+of which transverse condition the current marking and label give.
+In all cases the change is at most two in absolute value, by
+comparison with the strict space. Consequently for $r_{i-1}\ge4$
+the conditional multiplier of $2^{r_{i-1}}$ is at most
+\[
+               \frac{15}{16}\frac14+\frac1{16}4
+                   =\frac{31}{64}<\frac12 .
+\]
+For $r_{i-1}<4$ the new value of $2^{r_i}$ is at most $32$.
+Stop before an exposure if its known support is exceptional,
+giving stopped paths weight zero. With $G_i$ the surviving
+event and $\mathcal F_i$ the history through step $i$,
+\[
+ \E[2^{r_i}\mathbf1_{G_i}\mid\mathcal F_{i-1}]
+ \le \mathbf1_{G_{i-1}}\big(2^{r_{i-1}}/2+32\big).
+\]
+Both $m_2$ and $r_0$ are known initially. On the initial cut,
+for every initially specified $j\le m_2$, iteration gives
+\begin{equation}\label{eq:irr-drift}
+  \E[2^{r_j}\mathbf1_{G_j}\mid\mathcal F_0]
+          \le 2^{r_0-j}+64 .
+\end{equation}
+Taking $j=m_2$ gives a bound of $65$. The discarded mass
+is $o(1)$. This proves tightness in the replacement law,
+hence for $d_\chi$ by Lemma~\ref{lem:irr-randomize}.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:irreducible}]
+Return to the original marked family with its actual local
+characters, including at $pN$. There are arbitrarily many
+silent positions of type $C_0$ with probability tending to one.
+Use the full projected switches of
+Section~\ref{sec:abelian-full} with $B=A'$. The paired model
+only needs the vanishing of global invariants and the local
+comparisons already verified. In the prescription of mixed
+coefficients, apply Lemma~\ref{lem:irr-values} to the joint
+image on $V$, $K_h$ and the old reduced switch characters.
+The residual tuple on $U_0$ is surjective. At a prime of each
+old pair, inertia fixes $V$ and $K_h$ and supplies multiplication
+by $1-t_i$ after choice of generator. Thus the tuple image over
+$R$ is an $R$-module and is all of $W_R^d$ by Nakayama.
+The commutators in $U_0\subseteq G_{K_h}$ still give every
+Hermitian translation and fix $K_{h,a,A'}$. This proves
+feasibility of each prescription, including the diagonal, with
+the prescribed evaluations. The tuple field has the same
+bounded degree and $p$-group kernel over $K_h(E[p])$ as
+required for the modified sampling lemma.
+
+The trial bounds, finite-precision Fourier argument and
+passage using tightness now prove the joint Haar limit in
+Theorem~\ref{thm:abelian-full}. Its isogeny and restriction
+arguments give all the rank and finiteness assertions.
+The proof of Corollary~\ref{cor:points} uses $E(\Q)[p]=0$,
+which follows from irreducibility. For its cyclic exponential
+means, Lemma~\ref{lem:tight-full} with the local conditions of
+Section~\ref{sec:general-full} still applies. In
+\href{https://arxiv.org/pdf/2207.05143}{Smith II, Definitions
+2.2 and 2.4 and Theorem 2.6}, all order-$p$ twists are
+admissible and the only submodules of $D_0[\pi]=V$ are $0,V$.
+Both Tamagawa ratios are therefore one as before. This gives
+the same uniform integrability and completes the proof.
+\end{proof}
+
+\subsection{The residual distribution with only width-two active primes}
+\label{sec:irr-residual}
+
+Assume still that $V$ is irreducible and $p\nmid|\Gamma|$.
+Write $\mathcal L=(\chi|_{G_v})_{v\mid pN}$. Let
+$d^\circ(\mathcal L)$ be the dimension of the residual Selmer
+space using these conditions at $pN$ and the unramified
+condition elsewhere at finite places. Let $b_k$ and $b_k^+$
+count respectively all active and all effective primes of
+projected inertia order $p^k$, and put
+$\mathcal D=(\mathcal L,(b_k,b_k^+)_{1\le k\le a})$.
+
+\begin{theorem}\label{thm:irr-residual}
+For a fixed projection in the family of
+Theorem~\ref{thm:irreducible} with $p\nmid|\Gamma|$, draw
+$R_*$ from $\nu_{d^\circ(\mathcal L)\bmod2}$ of
+Section~\ref{sec:residual} conditionally on $\mathcal D$.
+Then draw $U$ from Haar measure on $\mathcal H_{R_*}$
+independently given $R_*$. In total variation,
+\[
+ \big\|\operatorname{Law}(\mathcal D,d_\chi,\X_\chi)
+    -\operatorname{Law}(\mathcal D,R_*,\coker_{\OO} U)\big\|_{\rm TV}
+                       \longrightarrow 0 .
+\]
+For the second law one may also sample $\mathcal D$ as follows
+up to $o(1)$ error. Retain the original marginal of the conductor
+factors at $S_0$ and of $(b_k)_k$. Complete the local characters
+at $pN$ with independent uniform Frobenius values in $\Z/p^a\Z$
+and independently draw $b_k^+\sim\operatorname{Bin}(b_k,p^{k-a})$
+for each $k$. In particular, for cyclic degree $p$ under
+(H2) and (H3), $R_*$ has law $\nu_{d_0\bmod2}$.
+\end{theorem}
+
+\begin{proof}
+The sampling rule for $\mathcal D$ follows from
+Lemma~\ref{lem:irr-randomize}, since the omitted marking is
+silent. We first work in the replacement law.
+All changes away from $S_0$ are transverse changes of width
+two or leave the unramified condition in place. The parity
+argument of Section~\ref{sec:residual} gives
+$r_i\equiv d^\circ(\mathcal L)\pmod2$ throughout, including
+for the initially fixed effective primes outside the intervals.
+All of $\mathcal D$ is known at time zero.
+
+\paragraph{The graph at an effective prime.}
+Fix a selected prime $q$ of projected inertia order $p^k$
+after its marking has been drawn. Write $s=p^{a-k}$.
+The action on $V$ is trivial locally. Choose a tame inertia
+element $\tau$ with $\chi(\tau)=s$ in $\Z/p^a\Z$.
+It generates the pro-$p$ tame inertia quotient.
+Write the still random label as
+$\chi(\mathrm{Fr}_q)=s b$ with
+$b\in\Z/p^k\Z$ uniform. Evaluation on
+$(\mathrm{Fr}_q,\tau)$ identifies $H^1(\Q_q,V)$ with
+$V\oplus V$, the first factor being the unramified plane
+$U_q$. Indeed the action is trivial and $q\equiv1\bmod p$.
+In these coordinates the effective condition is
+\[
+                    W_b=\{(\bar b\,v,v):v\in V\}.
+\]
+To see this, the generators of the local invariant group in
+Lemma~\ref{lem:abelian-effective} can be taken as
+$z/\pi^s$ for lifts $z$ of a basis of $V$. Frobenius on
+$T_pE$ is the identity modulo $p$, and
+$e=\varphi(p^a)\ge2s\ge s+1$. Thus on reducing $dz/\pi^s$
+modulo $\pi$ only the twist contributes, with respective
+coefficients
+\[
+ \frac{\zeta^{-sb}-1}{\pi^s}\equiv
+ \bar b\,\frac{\zeta^{-s}-1}{\pi^s}\pmod\pi,\qquad
+ \frac{\zeta^{-s}-1}{\pi^s}\in\OO^\times .
+\]
+This proves the formula even for $p=3$, $k=1$.
+The $p$ distinct graphs exhaust the maximal isotropic planes
+transverse to $U_q$. Indeed relative to $U_q\oplus W_0$
+these planes correspond to alternating forms on $W_0$, a
+one-dimensional space of forms. Each graph has probability
+$1/p$ conditional on the prime, its marking and the past.
+In particular the choice is independent of the relaxed image,
+which uses only the old conditions and the prime itself.
+
+\paragraph{The exact limiting transition.}
+At old dimension $d$ in any fixed bounded range, use the
+sampling argument for the width-two test with all $d$ classes
+of a basis, and degree bound $|\Delta|p^{2d}$. Off exceptional
+histories the rank $u$ of the localization has the law of the
+rank of a uniform $2$ by $d$ matrix up to $o(1/T^2)$.
+Only the rank is needed, a conjugacy-invariant test.
+Let $Y$ be the relaxed image. This is a maximal isotropic plane
+with $\dim(Y\cap U_q)=u$. The dimension change is
+$\dim(Y\cap W_b)-u$. For $u=2$ it is $-2$. For $u=1$
+the change is zero, by transversality and even parity.
+For $u=0$, $Y$ is one of the $p$ graphs, and distinct graphs
+intersect trivially. Thus the dimension increases by two with
+probability $1/p$ in this case and otherwise stays fixed.
+The limiting probabilities of going up and down by two are
+therefore
+\[
+     p^{-2d-1},\qquad (1-p^{-d})(1-p^{1-d}),
+\]
+respectively, with the latter zero at $d=0,1$.
+These are exactly the off-diagonal probabilities of $P^2$
+for the chain \eqref{eq:kmr}.
+
+\paragraph{Mixing while retaining the data.}
+For any fixed positive integer $L$ we have $m_2\ge 2L$
+with probability tending to one. By \eqref{eq:irr-drift} at
+$j=m_2-L$, the mass starting the last $L$ steps above $B$
+is at most $65\cdot2^{-B}+o(1)$, uniformly for fixed $L$.
+Choose $B$ large and then $L$ large enough for $P^{2L}$
+from every state at most $B$ to be arbitrarily close to
+$\nu_e$ on its own parity $e$, by the convergence in
+Section~\ref{sec:residual}. In these last $L$ steps the
+dimension stays at most $B+2L$ on the retained starts.
+Use the sampling lemma with degree bound
+$|\Delta|p^{2(B+2L)}$ for these steps, enlarging the exceptional support test
+accordingly. The same drift bound holds on surviving paths.
+Telescoping the transition estimates over the last $L$ steps
+costs $o(1)$ averaged over the actual histories, including
+the mass of paths first encountering an exceptional history.
+This comparison retains $\mathcal D$ and requires no conditioning
+on future survival. Letting the errors tend to zero proves the
+claimed approximation for $(\mathcal D,d_\chi)$, first in
+the replacement law and then in the original family by
+Lemma~\ref{lem:irr-randomize}. Imposing surjectivity costs $o(1)$.
+
+Finally $\mathcal D$ is determined by $\mathcal A_\chi$, and
+$d_\chi$ is the dimension modulo $\pi$ of $\X_\chi$.
+The Haar cokernel in Theorem~\ref{thm:irreducible} has the
+same residual dimension by minimality. Its joint approximation
+therefore retains $(\mathcal D,d_\chi)$, and applying the
+conditional Haar law to the residual approximation proves
+the theorem. In cyclic degree $p$ under (H2) and (H3), the
+local comparisons of Section~\ref{sec:local-full} identify
+$d^\circ(\mathcal L)=d_0$ for every $\mathcal L$.
+\end{proof}

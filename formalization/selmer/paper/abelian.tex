@@ -1,0 +1,693 @@
+\section{All finite abelian \texorpdfstring{$p$}{p}-groups in conductor order}
+\label{sec:abelian-full}
+
+Let $p$ be odd and assume only that the image on $V=E[p]$ is
+$\GL_2(\Fp)$. Fix a nontrivial finite abelian $p$-group $G$ of
+exponent $p^n$. We count marked $G$-extensions $F/\Q$ of conductor
+at most $X$, allowing arbitrary ramification at $pN$. Fix a
+surjective homomorphism
+$\ell:G\to\Z/p^a\Z$, $1\le a\le n$, and let $\chi$ be its
+composition with the marked quotient of $G_\Q$. In this section
+write
+\[
+ \zeta=\zeta_{p^a},\qquad \OO=\Zp[\zeta],\qquad
+ \pi=\zeta-1,\qquad e=\varphi(p^a),\qquad K_h=\Q(\zeta_{p^h})
+         \quad(1\le h\le n),
+\]
+using compatible roots of unity. Use the twist $A_\chi$ of
+$E\otimes_{\Z}\Z[\zeta]$ by $\zeta^{-\chi}$, so that
+$T_\chi=T_pE\otimes_{\Zp}\OO(\zeta^{-\chi})$ and
+$D_\chi=(T_\chi\otimes_{\Zp}\Qp)/T_\chi$.
+Put $\X_\chi=\Sel_{p^\infty}(A_\chi/\Q)^\vee$ with the
+contragredient action, $d_\chi=\dim_{\Fp}(\X_\chi/\pi\X_\chi)$,
+and $\mathcal H_d=\{M\in\pi\Mat_d(\OO):M^\dagger=-M\}$.
+For $q\nmid pN$ put $w_q=\dim V^{\mathrm{Fr}_q}$. Let
+$A$ consist of all primes $q\nmid pN$ ramified in $\chi$ with
+$w_q>0$, put $A'=A\cup\{v:v\mid pN\}$, and retain
+$\mathcal A_\chi=(A,(\chi|_{G_v})_{v\in A'})$.
+
+\begin{theorem}\label{thm:abelian-full}
+Conditionally on $d_\chi$, draw $U$ with Haar probability on
+$\mathcal H_{d_\chi}$ independently of the other data. Then
+\[
+ \big\|\operatorname{Law}(\mathcal A_\chi,\X_\chi)-
+       \operatorname{Law}(\mathcal A_\chi,\coker_{\OO} U)
+                         \big\|_{\rm TV}\longrightarrow0 .
+\]
+This assertion is for each fixed $\ell$. It concerns the Selmer
+module of the cyclotomic twist itself. Specializing $\X_F$ along
+a character can retain additional integral torsion. No independence
+between distinct twists is asserted. With probability tending
+to one, simultaneously for every intermediate field $J$ of $F/\Q$,
+\[
+    \rk E(J)=\rk E(\Q),\qquad
+    \rk_{\Zp}\X_J=\rk_{\Zp}\X_\Q .
+\]
+If $\Sha(E/\Q)[p^\infty]$ is finite, the same holds over all
+these $J$ with probability tending to one.
+\end{theorem}
+
+The conductor bound here is on the entire marked extension.
+For a higher order projection, some ramified primes leave the
+residual local condition unchanged. We first identify precisely
+which ones change it. We then process width-one primes by
+\emph{decreasing projected inertia order}. This ensures that
+primes still to be drawn cannot change an earlier decision.
+
+\subsection{The local criterion}
+
+For every finite place use the Kummer condition on $D_\chi$
+and its preimage on $T_\chi/\pi^m=D_\chi[\pi^m]$, with the
+identification by division by $\pi^m$. At the finite places of
+$S_0=\{\infty,p\}\cup\{v:v\mid N\}$ and at primes of $A$
+the positive complexes of Section~\ref{sec:general-full} apply.
+Indeed the twist has dimension $e$, so its local group at $p$ has an
+open subgroup isomorphic to $\Zp^e$, and the $\OO$-rank of
+the local Kummer completion is still one at $p$ and zero
+elsewhere. The towers are cofinal because $p$ is a unit times
+$\pi^e$. The proof of integral isotropy by restriction to the
+field killing the local character works for every finite order.
+In particular all the residual local conditions are
+self-annihilating. At good unramified primes the condition is
+unramified, and at silent conductor primes the full residual
+cohomology is zero. By (H1), $D_\chi^{G_\Q}=0$ since its
+$\pi$-torsion is $V$. Thus $d_\chi$ is the residual Selmer
+dimension, determined by $\mathcal A_\chi$.
+
+\begin{lemma}\label{lem:abelian-effective}
+At $q\in A$ suppose the inertia image of $\chi$ has order
+$p^k$. For any Frobenius lift put $u=\zeta^{\chi(\mathrm{Fr}_q)}$.
+The residual condition is transverse to the unramified
+space if $u\in\mu_{p^k}$, and equals the unramified space
+otherwise. We call the former primes effective. The criterion
+is independent of the lift.
+\end{lemma}
+\begin{proof}
+Write $s=p^{a-k}$. Inertia acts by scalars with a generator
+whose difference from one has valuation $s$ for $v_\pi(\pi)=1$.
+Hence $D_\chi^{I_q}=D_\chi[\pi^s]$. Writing $F_q$ for the
+untwisted action on $T_pE$, the invariants $D_\chi^{G_q}$
+identify with the kernel of $F_q-u$ modulo $\pi^s$.
+We have $s\le e$, so modulo $\pi^s$ the entries of $F_q$
+come from its reduction modulo $p$. Since $q\equiv1\bmod p$,
+at width one this reduction is a nonidentity unipotent matrix.
+One Smith factor of $F_q-u$ is a unit, and the determinant
+reduces to $(1-u)^2$ modulo $\pi^s$. At width two the matrix
+reduces to $(1-u)I$. Thus the $w_q$ nonzero invariant summands
+all have the same length
+\[
+ t=\begin{cases}
+       \min(s,2v_\pi(1-u))& w_q=1,\\
+       \min(s,v_\pi(1-u))& w_q=2 .
+    \end{cases}
+\]
+Here $v_\pi(0)=+\infty$. If $u$ has order $p^l$ with $l>k$,
+then $2v_\pi(1-u)=2p^{a-l}<s$ by oddness of $p$.
+If $u\in\mu_{p^k}$ then $v_\pi(1-u)\ge s$.
+
+The infinite Kummer condition is zero, so the residual image is
+the connecting image of $D_\chi^{G_q}/\pi D_\chi^{G_q}$. A
+basis of generators of the invariants has representatives
+$z_i/\pi^t$ with the $z_i$ independent modulo $\pi$, by the
+kernel computation. Their residual connecting cocycles are
+$dz_i/\pi^t\bmod\pi$. On a generator of the inertia image these
+give the reductions of $z_i$ times a common nonzero scalar when
+$t=s$, and they vanish on inertia when $t<s$. This proves the
+two assertions since the unramified space has dimension $w_q$.
+Changing the Frobenius lift multiplies $u$ by an element of
+$\mu_{p^k}$.
+\end{proof}
+
+At width one the transverse isotropic line is unique by the split plane
+argument of Section~\ref{sec:residual}. In particular the
+unramified part of a character at such a prime matters only
+through the binary test of Lemma~\ref{lem:abelian-effective}.
+In computing this test one may omit the conductor character
+at $q$ itself, whose values already lie in $\mu_{p^k}$.
+
+\subsection{Marked inertia and counts}
+
+Initially count all homomorphisms $G_\Q\to G$, fixing their
+conductor factors at $S_0$ with total conductor $c$. There are
+only finitely many choices, since the local factor at $p$
+factors through $(\Z/p^{n+1}\Z)^\times$. The projected
+characters may temporarily have order smaller than $p^a$.
+The same lattice and local formulas apply. Let $\mathcal C$ be
+the set of nontrivial cyclic subgroups of $G$, and write
+\[
+ p^{h_C}=|C|,\qquad p^{k_C}=|\ell(C)|,\qquad
+ N_k=\#\{C\in\mathcal C:k_C=k\},\qquad \tau=|\mathcal C|.
+\]
+The square-free part $m\le X/c$ outside $S_0$ has weight
+\[
+ w_G(m)=\mu^2(m)\prod_{q\mid m}w_G(q),\qquad
+ w_G(q)=\mathbf1_{q\nmid pN}
+       \sum_{C\in\mathcal C:\ p^{h_C}\mid q-1}\varphi(p^{h_C}).
+\]
+Wirsing's theorem and Mertens' theorem in progressions give
+$\sum_{m\le Y}w_G(m)\sim c_GY(\log Y)^{\tau-1}$, $c_G>0$.
+Counting into each proper subgroup gives smaller logarithmic
+exponent, so nonsurjections have probability $o(1)$. A trivial
+subgroup contributes at most one map. All estimates below can
+therefore be made before imposing surjectivity.
+
+For $C$ of order $p^h$ with $k=k_C>0$, choose a generator
+$c_C$ satisfying $\ell(c_C)=p^{a-k}$ in $\Z/p^a\Z$. This is
+possible by multiplying any generator by a unit. For $k=0$
+choose any generator. At a prime $q\equiv1\bmod p^h$, its
+$\varphi(p^h)$ markings with inertia $C$ correspond to degree-one
+primes $\mathfrak q\mid q$ of $K_h$ by
+\[
+ \zeta_{p^h}^{\eta_{\mathfrak q}(\mathrm{Fr}_r)}
+       \equiv r^{(q-1)/p^h}\pmod{\mathfrak q}\quad(r\ne q
+                   \text{ prime}).
+\]
+The local conductor factor of the global map is the character
+$c_C\eta_{\mathfrak q}$ of conductor $q$. Its projection for
+$k>0$ is $p^{a-k}\eta_{\mathfrak q}$ in $\Z/p^a\Z$.
+Thus the projected evaluation at $r$ is read from the
+$p^k$th power residue symbol, by reducing $\eta_{\mathfrak q}$
+modulo $p^k$.
+
+Put $T=\log\log X$, $\eta=1/20$ and use consecutive intervals
+of endpoint ratio $1+(\log X)^{-2}$ in
+\[
+             [\exp((\log X)^\eta),X^{1/4}],
+\]
+omitting an incomplete final interval. For $j=0,1,2$ write
+$\gamma_j$ for the proportion of width $j$ in
+$\operatorname{SL}_2(\Fp)$. Thus
+$\gamma_1=1/p$, $\gamma_2=1/(p(p^2-1))$, $\gamma_0>0$.
+For each $C$ and $j$, the counts of primes of this inertia
+and width, over the entire conductor outside $S_0$ and over
+the indicated intervals respectively, are
+\begin{equation}\label{eq:abelian-counts}
+        \gamma_jT+o_{\Prob}(T),\qquad
+        (1-\eta)\gamma_jT+o_{\Prob}(T).
+\end{equation}
+Here and below the errors divided by $T$ tend to zero in
+probability.
+
+Indeed $K_h\cap\Q(E[p])=K_1$. The commutator subgroup of
+$\GL_2(\Fp)$ is $\operatorname{SL}_2(\Fp)$, as elementary
+matrices are commutators with diagonal matrices and generate
+the latter group. Use the Weil determinant and the abelian
+nature of $K_h/\Q$. The density of primes splitting in $K_h$
+with width $j$ is thus $\gamma_j/\varphi(p^h)$, and the
+markings cancel the denominator. For square-free $r$ we have
+\begin{equation}\label{eq:abelian-div}
+          \Prob(r\mid m)\ll_G w_G(r)/r
+\end{equation}
+by the summatory estimate and $\tau\ge1$. For products of one
+or two distinct primes between $T$ and $X^{1/T}$ the estimate
+is $(1+o(1))w_G(r)/r$ uniformly by the same summation with
+length $X/(cr)$ and removal of multiples of these primes.
+Conditionally on the conductor, the local maps are independent
+uniform choices. Fixed-field Chebotarev and partial summation
+give the means in \eqref{eq:abelian-counts} up to $o(T)$ and
+the two-prime estimate gives variances $o(T^2)$ in that central
+range. The omitted extremes have expected count $O_G(1+\log T)$
+by \eqref{eq:abelian-div}. This proves \eqref{eq:abelian-counts}.
+
+We impose $\omega(m)\le T^2$, absence of two conductor primes
+in any one interval, and the condition that replacing every
+prime in the intervals by its upper endpoint still satisfies the
+conductor bound. These cuts lose $o(1)$ in total probability.
+For collisions use \eqref{eq:abelian-div} as in
+Section~\ref{sec:elementary}, with reciprocal sum
+$O_G(T((\log X)^{-2}+\exp(- (\log X)^\eta)))$ over the pairs.
+For the last cut compare the summatory functions at $X/c$ and
+$X/(c(1+(\log X)^{-2})^{T^2})$. Given the occupied intervals,
+the inertia subgroup and width at each, and all outside choices,
+the marked primes in the intervals are now independent uniform
+samples of their specified types. We may fix any subset of
+these samples and expose the others in any order chosen from
+their types.
+
+\subsection{Frobenius sampling for several inertia orders}
+\label{sec:abelian-sample}
+
+For a set $B$ of rational primes in $S_0$ or the fixed outside
+conductor, a selected position of type $(C,j)$, $h=h_C$ and
+$k=k_C>0$, may be further conditioned on
+\[
+  \big(\eta_{\mathfrak q}(\mathrm{Fr}_r)\bmod p^k\big)_{r\in B}.
+\]
+Such vectors can be recorded separately for every position
+before exposing the primes, retaining conditional independence.
+They are the Frobenius coordinates in the abelian extension
+\[
+                K_{h,k,B}=K_h(r^{1/p^k}:r\in B).
+\]
+No independence among these coordinates is assumed. As in
+Lemma~\ref{lem:sample-full}, we may take two independent copies
+of the selected primes given the vectors and reveal the entire
+first copy initially. In each case take $P$ to be the product
+without multiplicity of all outside and already exposed
+conductor primes. Only the primes of the second copy are
+still to be exposed when there are two copies.
+
+\begin{lemma}\label{lem:abelian-sample}
+Fix $D$. Except for histories of total probability $o(1)$ over
+all exposures, the following estimate holds at each step for
+every Galois extension $M/K_h$ of degree at most $D$ containing
+$K_h(E[p])$, with $\Gal(M/K_h(E[p]))$ a $p$-group, unramified
+outside primes over $pNP$. The conditional average of any
+class function of modulus at most one on $\Gal(M/K_h)$,
+evaluated on the next marked Frobenius, differs by $o(1/T^2)$
+from its group average in $\Gal(MK_{h,k,B}/K_h)$ conditional
+on width $j$ and the prescribed vector. The latter conditions
+must be feasible. At primes over $P$ take the test value to be zero, at cost $o(1/T^2)$.
+In particular a possible conjugacy-invariant event on
+$\Gal(M/K_h)$ under these conditions has conditional probability
+at least $1/(2D)$ for large $X$.
+\end{lemma}
+
+\begin{proof}
+We give the precise changes to Lemma~\ref{lem:sample-full}.
+There are only finitely many possible base fields $K_h$.
+Each complete copy has the original marginal law on retained
+data, with discards counted as zero mass. For $r$ square-free
+outside $pN$, a single copy satisfies \eqref{eq:abelian-div}
+and two copies satisfy
+\[
+ \Prob(r\mid m_0m_1)
+ \le \sum_{uv=r}\sqrt{\Prob(u\mid m_0)\Prob(v\mid m_1)}
+ \ll_G 2^{\omega(r)}\sqrt{w_G(r)/r}\ll_G r^{-1/3}.
+\]
+For the last step use bounded prime weights and absorb the
+finitely many small primes. Put
+$D_*=p^n D\max_h[K_h:\Q]$ and choose $0<\eps<1/(12D_*)$.
+For each $h$ exclude histories supporting an $\eps$-bad field
+$U/K_h$ of degree at most $p^n D$ with
+$\Delta_U\ge\exp((\log X)^{\eta/3})$. Support means that
+the product $r_U$ of rational primes outside $pN$ under its
+ramification divides $P$. The bound
+$\Delta_U\ll_{G,D,p,N}r_U^{D_*}$ and LOS, Theorem~1.9,
+give a probability cost $O(Y^{\eps-1/(3D_*)+o(1)})$ for the
+dyadic range $[Y,2Y)$. This bounds the event of encountering
+such a history at any step, since every $P$ divides the product
+of the completed conductors outside the fixed primes. The sum
+is $o(1)$. These estimates concern the original sampling law.
+At a given step we test only the support already known.
+
+Expand the vector indicator by Fourier inversion on
+$(\Z/p^k\Z)^B$, with sum of absolute Fourier coefficients one.
+For an index $u$ the corresponding term multiplied by the
+width indicator and test function factors through
+\[
+          M\left(\left(\prod_{r\in B}r^{u_r}\right)^{1/p^k}\right).
+\]
+Its degree over $K_h$ is at most $p^nD$, its absolute
+discriminant is $O_{G,D,p,N}(X^{2D_*})$, and its group
+over $K_h$ is an extension of $\operatorname{SL}_2(\Fp)$ by
+a $p$-group. Thus there is no quadratic quotient. At either
+interval endpoint $H$ the small bad fields have
+$(\log(3\Delta_U))^2\ll(\log X)^{2\eta/3}=o(\log H)$.
+Also $H$ exceeds every fixed power of the logarithm of the
+displayed field's discriminant for large $X$. LOS, Theorem~6.7,
+therefore applies just as in Lemma~\ref{lem:sample-full}.
+After subtracting endpoint estimates and normalizing by the
+prime count in the interval, the error is
+$O(\exp(-c_2(\log X)^{\eta/2}))$ for a fixed $c_2>0$.
+This absorbs the losses from the endpoint ratio,
+higher residue degrees and primes over $pNP$.
+
+The absolute error survives Fourier inversion, both for the
+numerator and the denominator. The group denominator for any
+feasible condition is at least $1/(D p^{k|B|})$, since this
+bounds the reciprocal of the compositum degree from below.
+Feasibility is automatic for a recorded vector at the specified
+width since the original marked prime is unramified in
+$K_h(E[p])K_{h,k,B}$ and every group element there lifts to
+the compositum with $M$. As $|B|\le T^2+O_{p,N}(1)$, division
+still gives $o(1/T^2)$. In particular the number of admissible
+marked primes grows faster than every fixed power of $\log X$.
+Given a vector the group projects uniformly onto a coset of a
+subgroup of $\Gal(M/K_h)$, and the width cut gives a uniform
+subset of that coset. This proves the last assertion.
+\end{proof}
+
+\subsection{Counting effective primes}
+
+Write
+\[
+ \lambda_k=p^{k-a}\quad(1\le k\le a),\qquad
+ \alpha=\frac1p\sum_{k=1}^a N_k\lambda_k>0.
+\]
+Fix $C_0$ with $k_{C_0}=a$, which exists by surjectivity of
+$\ell$. Denote by $n_j$ the number of effective primes of
+width $j$, $j=1,2$, and by $n_1'$ the number of effective
+width-one primes in the chosen intervals. Then
+\begin{equation}\label{eq:abelian-effective-count}
+ \frac1T(n_1,n_2,n_1')\ \longrightarrow        \alpha\left(1,\frac1{p^2-1},1-\eta\right)
+                 \quad\text{in probability}.
+\end{equation}
+To prove this, use the first interval of inertia $C_0$ and
+width zero, which exists with probability tending to one by
+\eqref{eq:abelian-counts}. Fix all other marked primes.
+Let $h=h_{C_0}$ and take $B$ to be the primes outside $S_0$
+of positive width and nontrivial projected inertia.
+Before imposing any evaluation vector, the projection of the
+remaining silent marking has asymptotically independent uniform
+values in $\Z/p^a\Z$ at all $r\in B$, with total variation
+error $o(1)$ off exceptional histories.
+
+Indeed for $M=K_h(E[p])$ the proof of
+Lemma~\ref{lem:abelian-sample} gives the absolute error
+$O(\exp(-c_2(\log X)^{\eta/2}))$ for each joint width and
+vector indicator. Summing over at most $p^{a|B|}$ vectors and
+conditioning on width zero costs $o(1)$ in total, as the width
+has fixed positive group probability. For each $r\in B$,
+inertia at a place over $r$ fixes $M$ and all other radical
+coordinates and realizes the full $p^a$ possibilities on
+$r^{1/p^a}$. Here $r\ne p$ is good and unramified in $K_h$,
+and its valuation is one, so the local radical extension
+is totally ramified of degree $p^a$. The group mean therefore
+has exactly the asserted independence. By
+Lemma~\ref{lem:abelian-effective}, a prime with projected
+inertia order $p^k$ is then effective with probability
+$\lambda_k$, independently across these primes. Conditional
+variances of the resulting counts in this product model are
+bounded by the number of candidate primes, which is $O_G(T)$
+with high probability by \eqref{eq:abelian-counts}. Chebyshev's
+inequality and that formula prove
+\eqref{eq:abelian-effective-count}. This argument estimates the
+mass of events in the original family. In the next sampling
+argument we impose no additional conditioning on the values of
+this silent marking at primes yet to be drawn.
+
+\subsection{Tightness by decreasing projected inertia order}
+
+Start anew with the original family. Select all positions in
+the intervals of width one with $k_C>0$. Denote their number
+by $m_*$ and order them by decreasing $k_C$, using interval
+order within ties. Write $k_i$ for $k_C$ at the $i$th selected
+position, and put $L_*=\sum_{i=1}^{m_*}\lambda_{k_i}$. Then
+\begin{equation}\label{eq:abelian-L}
+         L_*=(1-\eta)\alpha T+o_{\Prob}(T)
+\end{equation}
+by \eqref{eq:abelian-counts}. Fix the occupied intervals, their
+types and widths, and all unselected marked factors. These
+include, with probability tending to one, a silent prime $q_0$
+of type $C_0$ in the intervals. Discard the cases lacking one.
+For each selected position record its projected evaluations at
+all primes dividing $pN$ and all unselected primes outside $S_0$
+of positive width with $k_C>0$. Use exactly this set as $B$
+in Lemma~\ref{lem:abelian-sample}. These data determine the
+local characters at all these places, since all selected
+characters are unramified there. The selected positions are
+still conditionally independent.
+
+Let $r_0$ be the residual dimension using these fixed local
+conditions and imposing the unramified condition at every
+selected position. This space can be defined before the
+selected primes are known by imposing the unramified condition
+everywhere outside the fixed places just listed. The kernel
+of localization at the effective unselected primes lies in
+$H^1(G_{\Q,S_0},V)$. Thus, with a fixed constant $c_3$,
+\[
+             r_0\le c_3+(n_1-n_1')+2n_2 .
+\]
+Both counts on the right are already fixed by the initial data.
+By \eqref{eq:abelian-effective-count} and \eqref{eq:abelian-L}
+we may impose $r_0\le 2L_*/5$ at cost $o(1)$, since
+\[
+          \frac{\eta+2/(p^2-1)}{1-\eta}<\frac25 .
+\]
+This cut uses no future effectiveness decisions.
+
+\paragraph{A single exposure.}
+After $i-1$ exposures, let $\xi$ be the sum of the projected
+conductor characters already known, including all unselected
+ones. This sum is defined globally, without attempting to
+extend any of the prescribed evaluation vectors. At the next
+prime $q$ the test of effectiveness is exactly
+\begin{equation}\label{eq:abelian-test}
+              \xi(\mathrm{Fr}_q)\in
+                         p^{a-k_i}\Z/p^a\Z .
+\end{equation}
+Indeed the current conductor character itself and every later
+one take values in this subgroup. The same argument at all
+earlier positions shows that their decisions are final.
+Width one ensures that a positive test uniquely specifies the
+new local line, independently of the remaining unramified
+twist. Hence we may define $r_i$ by changing the condition at
+the current prime only if the test succeeds. All intermediate
+Selmer structures are self-dual, and $r_{m_*}=d_\chi$.
+
+To compute the probability of \eqref{eq:abelian-test}, include
+the field of $\xi$ with $K_h(E[p])$ in the sampling lemma,
+where $h=h_C$ at the current position. Inertia at the fixed
+$q_0$ maps onto $\Z/p^a\Z$ under $\xi$, and fixes
+$K_h(E[p])$ and $K_{h,k_i,B}$. Indeed $q_0$ is good, outside
+$pN$ and outside $B$, and only its own conductor factor
+ramifies there. Consequently $\xi$ is uniform in the group
+model even after fixing the linear action and the evaluations.
+The probability of an effective step is
+$\lambda_{k_i}+o(1/T^2)$ off the exceptional histories.
+
+If $r_{i-1}\ge2$, choose two independent global cocycles in the
+current residual space, meaning cocycles with independent
+classes. They are unramified outside $S_0$, the unselected
+primes and the already exposed positions. Include their values
+together with the linear action and $\xi$ in $M$ over $K_h$.
+The cocycle multiplication formulas bound its degree over $K_h$
+by $|\operatorname{SL}_2(\Fp)|p^{a+4}$, with $p$-group kernel
+over $K_h(E[p])$ and the required ramification support.
+The two evaluations on the kernel of the linear action over
+$K_h$ fill $V^2$. Indeed over $\Q$ the image is stable under
+$\GL_2(\Fp)$, and a missing linear combination would inflate
+from the joint action on $V$ and $K_h$. The latter group
+contains the central element $(-I,1)$ by the intersection
+calculation above, so Sah's lemma rules this out.
+
+Moreover all translations of $V^2$ can be realized while
+fixing $\xi$ and the radical coordinates. For a lift in $G_{K_h}$
+of $-I$ and an element of $G_{K_h(E[p])}$ take their
+commutator. It fixes the two abelian extensions over $K_h$,
+and the cocycle tuple on the commutator is $-2$ times the
+tuple on the second element. Left multiplication by these
+commutators therefore makes the two values uniformly distributed
+even with the linear action, the vector and $\xi$ fixed.
+At width one each localization is measured in the line
+$V/(\mathrm{Fr}_q-1)V$, and simultaneous vanishing is a
+conjugacy-invariant condition of group probability $p^{-2}$
+under these constraints. Thus the probability of an effective
+step with both localizations zero is
+$\lambda_{k_i}p^{-2}+o(1/T^2)$ by the sampling lemma.
+
+\paragraph{Drift.}
+As in Section~\ref{sec:residual}, Poitou--Tate in the split
+plane shows that an effective step changes the dimension by
+one, with an increase precisely when the entire old space
+localizes to zero. An ineffective step leaves the space
+unchanged. For $r_{i-1}\ge2$, conditionally on an effective
+step the increase probability is at most $1/8$ for sufficiently
+large $X$, since $p^{-2}\le1/9$ and $\lambda_{k_i}\ge p^{1-a}$.
+Thus the conditional multiplier of $2^{r_{i-1}}$ on such a
+step is at most $11/16$. The probability of an effective step
+is between $(24/25)\lambda_{k_i}$ and $(3/2)\lambda_{k_i}$
+for large $X$. Write $\mathcal F_i$ for the history after $i$
+exposures and $G_i$ for survival of the initial cuts and
+nonexceptional histories through that time, testing the
+support bound before each next exposure. Then
+\[
+ \E\big[2^{r_i}\mathbf1_{G_i}\mid\mathcal F_{i-1}\big]
+ \le \mathbf1_{G_{i-1}}\left(
+     (1-3\lambda_{k_i}/10)2^{r_{i-1}}+4\lambda_{k_i}\right).
+\]
+Indeed $(5/16)(24/25)=3/10$, and in dimensions zero or one
+the increase in $2^{r_{i-1}}$ is at most two on an effective
+step. If the next history is exceptional we drop its
+nonnegative contribution. There is no conditioning on survival
+of later tests.
+
+The sequence of $\lambda_{k_i}$ and its length are
+$\mathcal F_0$-measurable. Iteration gives
+\[
+ \E\big[2^{r_{m_*}}\mathbf1_{G_{m_*}}\mid\mathcal F_0\big]
+ \le \exp\big(((2/5)\log 2-3/10)L_*\big)+40/3 .
+\]
+For the additive term use the common fixed point $40/3$ of
+the affine bounds. The exponent is nonpositive. All discarded
+mass is $o(1)$, so $d_\chi$ is tight. This argument does not
+use a moment theorem for higher order twists with arbitrary
+inertia.
+
+\subsection{Higher precision at full projected inertia}
+
+We now obtain the Haar approximation. This is a new use of
+the original sampling space, independent of the order of
+exposures in the tightness argument. Select as many fixed
+positions as needed among the intervals of inertia $C_0$
+and width zero, in interval order. By
+\eqref{eq:abelian-counts} there are enough with probability
+tending to one. Keep all other factors fixed. Set $h=h_{C_0}$,
+so $h\ge a$, and record the projected evaluation vectors
+at $B=A'$. Take two copies and form the switches
+\[
+  \psi_i=\eta_{\mathfrak q_i^1}-\eta_{\mathfrak q_i^0}
+                        \pmod {p^a},\qquad
+  \chi=\chi_*+\sum_i e_i\psi_i,\qquad e_i\in\{0,1\}.
+\]
+Here $\chi_*$ uses the first copy. The chosen generators of
+$C_0$ ensure that these are exactly the projected differences.
+With independent fair bits the marked maps obtained by selecting
+one actual factor in each pair have the original marginal law
+up to the discarded mass. Repetitions of a rational prime in a
+pair cost $o(1)$ by Lemma~\ref{lem:abelian-sample}. All the
+$\psi_i$ are locally zero at $A'$, including as characters of
+order dividing $p^a$. Thus $\mathcal A_\chi$, the residual
+space and the local positive complexes at the nonsilent places
+are fixed through switching.
+
+\paragraph{The coefficient ring.}
+Take precision $m=eb$ for any positive integer $b$ and $s_0$
+switches. The ring and extra twist for
+Lemma~\ref{lem:matrix-full} are now
+\[
+    B_m=(\OO/\pi^m)[C_{p^a}^{s_0}],\qquad
+                     \prod_i g_i^{-\psi_i},
+\]
+with $g_i$ the generators. This is a finite local ring,
+free over $\Z/p^b$, with involution inverting the $g_i$ and
+conjugating $\OO$. Use the integral Kummer complexes and the
+scalar truncations of Section~\ref{sec:general-full} at all
+places in $A'$. They accommodate torsion summands of any
+length at the ramified primes. The degree-zero comparison,
+residual self-annihilation and integral vanishing of positive
+products there give the paired minimal model of
+Lemma~\ref{lem:matrix-full} by exactly its free splitting and
+dual-basis argument. In particular its skew-Hermitian matrix
+$M$ is zero modulo the maximal ideal and
+\[
+       \coker M\big|_{g_i=\zeta^{e_i}}
+                       \simeq \X_\chi/\pi^m\X_\chi .
+\]
+Indeed the specialized $H^1$ is the Selmer group killed by
+$\pi^m$ by the Kummer comparison. The duality at this level
+uses an additive character nonzero on the socle of $\OO/\pi^m$
+as before. The scalar trace and excision at silent places have
+the same comparisons, since the scalar coefficient ring is
+again obtained from $\Z/p^b$ and the only places added or
+forgotten have acyclic residual local complexes for the representation.
+On the scalar side the degree-three trace is preserved by
+Appendix~\ref{sec:forget}, even though the local scalar
+$H^2$ is nonzero.
+
+\paragraph{Prescription over the residue field.}
+On sending $\pi$ to zero and $g_i$ to $1+t_i$ with $t_i^2=0$,
+each old direction sees only $\overline\psi_i=\psi_i\bmod p$.
+The baseline twist vanishes globally in the sense that its
+action is trivial on the twisting factor. The fixed local maps
+at $A'$ remain in the fibre. At either member of a pair the
+reduced conductor character is exactly the marked order-$p$
+character of Section~\ref{sec:rank-full} at the prime below
+$\mathfrak q$ in $K_1$, by raising the marking congruence to
+$p^{h-1}$. Hence the calculation of Section~\ref{sec:mix-full}
+gives \eqref{eq:difference-full} without change. At $A'$ the
+new character is zero and the positive cups are zero after
+projection, while at the two new primes the normalization uses
+the indicated order-$p$ character. The comparison with any
+final model extending the chosen residual basis still follows
+from $M'P=QM$ modulo the next degree as in
+\eqref{eq:mixed-full}.
+
+One field enlargement in the translation argument is essential.
+For a prefix of directions, in the notation of
+Section~\ref{sec:mix-full}, take $U_0$ to be the kernel of
+the joint action on $V$, on $K_h$ and of all the old
+$\overline\psi_i$. Inertia at either old silent prime fixes
+$K_h$ and still supplies multiplication by $1-t_i$ upon
+choosing a generator. The joint quotient contains
+$(-I,1,0)$ since we may lift $(-I,1)$ using $K_h\cap\Q(E[p])=K_1$
+and take the $p$th power to clear the old directions.
+Thus simplicity, Sah's lemma and Nakayama give the same
+surjectivity of the old cocycle tuple on $U_0$. The commutator
+calculation there still gives every Hermitian translation,
+including the diagonal. Now $U_0\subset G_{K_h}$, so these
+commutators fix the \emph{entire} abelian extension
+$K_{h,a,A'}$ over $K_h$. This preserves the matching conditions
+at precision $p^a$ even though the translations were computed
+modulo $\pi$.
+
+The field recording the old directions and the cochains is
+the compositum with $K_h$ of the tuple field of
+Section~\ref{sec:mix-full}. Its degree over $K_h$ is bounded
+by the same tuple bound for bounded residual dimension, fixed
+precision and fixed target array size. It has $p$-group kernel
+over $K_h(E[p])$. It is unramified outside $pN$, the active
+primes and the previously selected pairs. In particular at
+the trial index $i$ the first prime $q_i^0$ is unramified in
+this field and in the radical field, since the baseline has
+disappeared from the global action. Translating its Frobenius
+as just proved makes every required next coefficient feasible
+over $K_h$ with the prescribed vector. The corrected values are
+invariant under conjugation over $K_h$ since it contains
+$\mu_p$. Lemma~\ref{lem:abelian-sample} therefore gives the
+uniform lower bound $1/(2D)$ at nonexceptional histories.
+The bound depends on the target and dimension, independently
+of the number of unused trials.
+
+\paragraph{From finite precision to integral modules.}
+For each fixed dimension and precision use blocks of trials
+as in Section~\ref{sec:mix-full}. For a target of $s$ positions
+and $r$ trials per position the loss, on that dimension, is
+at most $s(1-1/(2D))^r+o(1)$. The finitely many required
+arrays for Fourier inversion can be selected on the same
+pairs, before drawing the bits, by a union bound. The involution
+still satisfies $\pi^*\equiv-\pi\bmod\pi^2$ and
+$\zeta^z\equiv1+z\pi\bmod\pi^2$ for $z\in\Z/p^a\Z$.
+Thus the row differences of Section~\ref{sec:haar-full} give
+\eqref{eq:bitdiff-full} at every order $j<m$ since an exponent in
+the group basis is now taken modulo $p^a$, and only its
+reduction modulo $p$ enters each row's linear term. The
+product of the bit differences for a column is still zero
+and one with positive probabilities. The same repeated
+Cauchy--Schwarz estimate and Fourier inversion therefore give
+the finite-precision approximation jointly with
+$\mathcal A_\chi$. This is an estimate in total mass on each
+dimension, with no uniformity assumption on the distribution
+of the dimension after conditioning.
+
+The determinant of a Haar matrix in $\mathcal H_d$ is nonzero
+almost surely by translation by
+$z(\zeta-\zeta^{-1})\operatorname{Id}_d$ with $z\in\Zp$.
+Tightness proved above now allows restriction to a bounded
+range of $d$, followed by large precision $m$ and then the
+finite-precision approximation. As in
+Section~\ref{sec:haar-full}, except for the event of a summand
+of length $m$ in the reduction, that reduction determines the
+entire module. This proves the asserted total variation limit,
+and imposing surjectivity costs $o(1)$ on both sides.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:abelian-full}]
+Choose one projection $\ell$ for every subgroup $H<G$ with
+cyclic quotient $G/H$, and write $p^{a_H}=|G/H|$. These
+represent exactly the nontrivial rational character orbits.
+The rational group algebra decomposition
+\[
+       \Q[G]\simeq\Q\oplus
+              \bigoplus_{H<G:\ G/H\ \mathrm{cyclic}}
+                           \Q(\zeta_{p^{a_H}})
+\]
+induces an isogeny of $\Res_{F/\Q}E$ with the product of $E$
+and the corresponding $A_\chi$. Indeed evaluation on the
+indicated characters gives an inclusion of the integral
+regular lattice with finite cokernel in the direct sum of
+the cyclotomic lattices and the trivial lattice. Inversion of a
+character is realized by conjugation of its lattice. Tensoring
+these maps with $E$ and descending gives the isogeny.
+The Haar limit makes each twisted Selmer module finite with
+probability tending to one, simultaneously for these finitely
+many factors by a union bound. Shapiro and isogeny invariance
+of corank, as in Theorem~\ref{thm:allcyclic}, give equality
+of Selmer coranks over $F$ and $\Q$ and the same equality of
+Mordell--Weil ranks. Restriction is injective on rational
+Mordell--Weil groups and on rational Tate modules of Selmer
+groups by restriction and corestriction. The equalities thus
+hold over every intermediate field. If the base $p$-primary
+$\Sha$ is finite, cofiniteness and the Kummer sequence give
+the final assertion.
+\end{proof}

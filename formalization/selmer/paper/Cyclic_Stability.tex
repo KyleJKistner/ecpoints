@@ -1,0 +1,167 @@
+\input{preamble}
+\begin{document}
+\thispagestyle{empty}\noindent
+{\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad REVISED HYPOTHESES\hfill 20 DECEMBER 2026}
+\vspace{13pt}
+
+\noindent{\sffamily\bfseries\LARGE\color{ink} Rank stability and Selmer groups\\[4pt]
+in abelian extensions of the rationals\par}
+\vspace{8pt}
+{\color{accent}\hrule height 1.1pt}
+\vspace{8pt}
+
+Fix an elliptic curve $E/\Q$, a prime $p$ and a nontrivial finite
+abelian $p$-group $G$. Give equal weight to all $G$-extensions
+$F/\Q$ of finite conductor at most $X$. Allow ramification at
+every prime, including those dividing $pN_E$. Write
+$\X_J=\Sel_{p^\infty}(E/J)^\vee$ and $T=\log\log X$.
+
+\paragraph{Stability.}
+Suppose $p$ is odd and $E$ has no rational isogeny of degree $p$.
+Theorem~\ref{thm:irreducible} gives
+\[
+ \lim_{X\to\infty}\Prob\left(
+     E(F)=E(\Q)\ \text{ and }\
+       \rk_{\Zp}\X_F=\rk_{\Zp}\X_\Q\right)=1.
+\]
+The same event gives both equalities over every intermediate
+field. No reduction hypothesis is imposed. By Mazur's theorem
+this covers \emph{every} elliptic curve over $\Q$ for each odd
+prime outside $\{3,5,7,11,13,17,19,37,43,67,163\}$. Inside the
+list the condition is on the individual curve.
+
+\paragraph{The integral distribution.}
+In cyclic degree $p$ under the same hypotheses, we give a model
+in total variation for the full $\Zp[C_p]$-module.
+Theorems~\ref{thm:law-H1} and~\ref{thm:irr-law} separate the
+good ramified primes from a bounded local norm correction at
+$pN_E$. The correction can determine the parity of the residual
+dimension. In cyclic cubic fields the Gaussian limit for the
+base-three logarithm of the reduced $3$-primary Tate--Shafarevich
+order has the following centre and squared normalization.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Residual example & Centre & Squared normalization\\
+\midrule
+Full mod-three image & $5T/12$ & $T/2$\\
+$y^2=x^3-x$ & $T/4$ & $T/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Every curve, every prime.}
+Theorem~\ref{thm:all-fixed} gives a joint normal limit for
+the widths of the fixed Selmer groups over all intermediate fields.
+It includes rational isogenies and $p=2$.
+Theorem~\ref{thm:corrected-diagram} gives an integral diagram
+under a residual scalar condition for odd $p$. We leave the
+whole integral module for general $G$ open.
+
+\paragraph{A dichotomy for every odd prime.}
+By \hyperref[sec:opening-dichotomy]{Theorem A}, the generator
+count for a fixed projected twist stays bounded in probability
+exactly when $E[p]$ is semisimple. Otherwise it has a Poisson
+approximation with mean proportional to $T$. In that nonsplit case, for projections of order at
+least $p^2$ the total variation distance from the same Haar
+sampling rule tends to one (Theorem~\ref{thm:isogeny-second}).
+Rank stability for rational isogeny cases is left open here.
+
+\vfill
+{\small\color{muted}\sffamily Prepared with OpenAI Codex for
+specialist review. The global distribution and stability claims are
+proposed proofs. The accompanying Lean checks cover particular
+steps. Neither BSD nor a Riemann hypothesis is assumed.\par}
+\clearpage
+\tableofcontents
+\clearpage
+\input{summary-claims}
+\subsection*{Scope and notation}
+The following labels remain in force in the proofs of the
+initial special cases.
+\begin{enumerate}[label={\rm(H\arabic*)},leftmargin=3.5em]
+\item The image of $G_\Q$ on $E[p]$ is $\GL_2(\Fp)$.
+\item $E$ has good ordinary reduction at $p$ and $p\nmid\#E(\Fp)$.
+\item $E(\Q_v)[p]=0$ at every prime $v\mid N_E$.
+\end{enumerate}
+We use $N=N_E$. The results require different hypotheses.
+For fixed $G$ each marked field has the same number of markings.
+The character data use uniform markings. Statements intrinsic
+to the field therefore descend to unmarked fields.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{center}\begin{tabular}{@{}p{.35\linewidth}p{.48\linewidth}l@{}}
+\toprule
+Conclusion & Sufficient hypotheses & Theorem\\
+\midrule
+Joint fluctuations of fixed parts & Every $E$ and every prime & \ref{thm:all-fixed}\\
+Integral fixed diagram & Odd $p$, some scalar $aI$, $a\ne1$ & \ref{thm:corrected-diagram}\\
+Stability and each twist & Odd $p$, $E[p]$ irreducible & \ref{thm:irreducible}\\
+Whole cyclic degree-$p$ module & Odd $p$, full image & \ref{thm:law-H1}\\
+Whole cyclic degree-$p$ module & Odd $p$, irreducible image of order prime to $p$ & \ref{thm:irr-law}\\
+Tightness and tail bounds & Odd $p$, two invariant lines & \ref{thm:split-tight}\\
+Residual Poisson law & Odd $p$, nonsplit reducible $E[p]$ & \ref{cor:isogeny-poisson}\\
+Marginal Haar failure & Same, projection of order $p^a$, $a\ge2$ & \ref{thm:isogeny-second}\\
+\bottomrule
+\end{tabular}\end{center}
+\endgroup
+
+The two cyclic cases exhaust irreducible images. The local
+norm correction is in Section~\ref{sec:law-H1}. The passage
+to smaller images in Section~\ref{sec:irreducible} uses
+width-two primes and a separate mixing argument. For the
+arbitrary-curve normal limit one can go directly to
+Section~\ref{sec:all-fixed} after the notation and counting
+lemma of Section~\ref{sec:fixed}. That argument is independent
+of the common paired presentation and of the mixed derivatives.
+All limits fix $E,p,G$ throughout.
+
+
+\paragraph{What cannot be extended unchanged.}
+Theorem~\ref{thm:all-fixed} concerns fixed subgroups, whereas
+$d_\chi$ measures an individual twist. The latter can diverge
+under a rational isogeny even for $G=C_p$. In the example
+$y^2=x^3+1$ at $p=3$, the joint Haar error has lower limit at
+least $1/6$. At $p=2$ the Selmer corank stability conclusion
+itself fails already for quadratic fields, by the argument at
+the end of Section~\ref{sec:all-fixed}.
+
+\paragraph{Context.}
+\href{https://arxiv.org/pdf/2207.05143}{Smith II, Example 3.9}
+explains the symmetric diagonal obstruction for odd primes.
+\href{https://arxiv.org/pdf/2607.01126}{Keliher--Park, Theorem 1.1}
+give rank bounds assuming the extended Riemann hypothesis in an
+ordering by the product of ramified primes.
+\href{https://hexagonmath.org/pdf/2612.03059v1}{Shaibat, Theorem 3
+and Proposition 7} obtains symmetric matrices including the diagonal
+at one auxiliary prime. Our argument adapts that cochain calculation
+to a ring already deformed at several primes. We extend the method
+of our earlier restricted-family manuscript, \emph{A random matrix law
+for Selmer groups in abelian extensions of the rationals}. We give
+the necessary arguments here. In the present family the matrix size
+for the whole group cannot be kept fixed.
+\clearpage
+\input{rank}
+\input{rankgeneral}
+\input{residual}
+\input{assembly}
+\input{law-removal}
+\input{elementary}
+\input{abelian}
+\input{stablepoints}
+\input{image-removal}
+\input{norm-profile}
+\input{fixed}
+\input{all-fixed}
+\input{bulk}
+\input{rare}
+\input{isogeny-obstruction}
+\appendix
+\input{paired}
+\clearpage
+\input{checks}
+\clearpage
+\input{reading}
+\end{document}

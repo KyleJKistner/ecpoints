@@ -1,0 +1,77 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[margin=1.05in,top=1.03in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{accent}{HTML}{006859}
+\definecolor{muted}{HTML}{526674}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=false,pdftitle={Rank stability and Selmer groups in abelian extensions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\sffamily\footnotesize ARITHMETIC GEOMETRY\quad / \quad SELMER GROUPS}
+\fancyhead[R]{\color{muted}\sffamily\footnotesize 20 DECEMBER 2026}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Research draft \enspace $\cdot$ \enspace Subject to verification}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{8pt}{10pt}
+\titlespacing*{\subsection}{0pt}{13pt}{5pt}
+\newtheorem*{theorem*}{Theorem A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setlist{itemsep=3pt,topsep=5pt}
+\renewcommand{\contentsname}{Guide to the argument}
+\emergencystretch=1.7em
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\link}[2]{\href{#1}{\textup{#2}}}
+
+\providecommand{\mathscr}{\mathcal}
+
+\newcommand{\X}{\mathscr X}
+\newcommand{\cS}{\mathscr S}
+\newcommand{\cP}{\mathscr P}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Herm}{Herm}
+\newcommand{\ts}{^{*t}}
+\newcommand{\Zp}{\mathbf Z_p}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\Fq}{\mathbf F_q}
+\newcommand{\Qp}{\mathbf Q_p}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\ve}{\varepsilon}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+

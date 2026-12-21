@@ -1,0 +1,2119 @@
+Selmer.SwitchRing.Frame.canonical_family.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {J k : Type} [CommRing J] [StarRing J]
+  [Field k] [StarRing k] [TrivialStar k] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι] [DecidableEq ι] {p m : ℕ}
+  [NeZero p] (C : Cyclo.Data J k p) (hm : 0 < m) (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J)
+  (ν : Γ →* SwitchRing.Switches ι p) (d : Γ →* J) [Finite k] {S : Type u_3} [Fintype S] {A : Boundary.Sites Γ S}
+  {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)}
+  (Q : SwitchRing.FixedDiagram A N O (SwitchRing.Frame.reduce a (C.fJ m)) ν)
+  (G : ContinuousFibre.Diagram A (SwitchRing.Frame.action a C.ρ) N O) {E : Type} [AddCommGroup E] [Module (↥C.order) E]
+  {geom : Γ →* AddMonoid.End E} (D : C.Geometric geom N SwitchRing.Frame.Two) (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] D.T)
+  (act : ∀ (g : Γ) (x : SwitchRing.Frame.Two → J), e ((a g).mulVec x) = (D.action g) (e x)) {r : ℕ}
+  (bound : m ≤ (p - 1) * r) (ha : SwitchRing.Frame.HasDet a d) {ω : Γ →* ZMod (p ^ r)}
+  {H : ScalarRealization.Conditions (SwitchRing.Frame.smallChar C d) N}
+  {K : ∀ (v : S), ScalarRealization.Conditions ((SwitchRing.Frame.smallChar C d).comp (A.loc v)) (O v)}
+  {I : (v : S) → ⋯.H2 →ₗ[k] k} {Λ : Type u_4} {Z : Type u_5} {t : Type u_6} [Group Λ] [Fintype t] [DecidableEq t]
+  {q : Λ →* Γ} {M : Λ → Filter Λ} {inertia : Z → Subgroup Λ} {l : S → ℕ}
+  (Y : (v : S) → SwitchRing.Frame.ComputedSite C hm a ν d Q G D e act v (l v))
+  (b : Basis t k (ResidualRows.GlobalSelmer G)) (sites : AllPlaces.Retained A O q M)
+  [FiniteDimensional k (ResidualRows.PlaceH1 (SwitchRing.Frame.action a C.ρ) N)]
+  [FiniteDimensional k (ContinuousTail.H2 G)]
+  [∀ (v : S), FiniteDimensional k (ResidualRows.HAt A (SwitchRing.Frame.action a C.ρ) O v)]
+  [∀ (v : S), FiniteDimensional k (ContinuousTail.LocalH2 G v)] (cover : AllPlaces.Cover q N M inertia) (large : 2 < p)
+  (det : ∀ (g : Γ), (SwitchRing.Frame.coeff C ⋯ bound) (ω g) = (C.fJ m) (d g)) (s : S) (silent : (G.pos s).u0 = ⊥)
+  (lc : Primitive.LC₁ N ⇑ω) (inj : Function.Injective ⇑(LinearMap.pi fun v => ScalarRealization.res (A.loc v) H ⋯ ⋯))
+  (roots :
+    (w : S) →
+      ArithInv.LocalRoots (SwitchRing.Frame.reduction C hm D bound) (ω.comp (A.loc w))
+        ((SwitchRing.Frame.smallChar C d).comp (A.loc w)) (O w) p (p ^ (r - 1)))
+  (v : S) (z : ↥(MixedTrace.cycles (ω.comp (A.loc v)) (O v)))
+  (one : (I v) (⋯.cls ⟨fun g i => (SwitchRing.Frame.reduction C hm D bound) (↑z g i), ⋯⟩) = 1) (glcd : ArithDual.CD k N)
+  (loccd : ∀ (v : S), ArithDual.CD k (O v))
+  (recip : ∀ (x : H.H2), ∑ v, (I v) ((ScalarRealization.res (A.loc v) H ⋯ ⋯) x) = 0)
+  (ex : ScalarRealization.Compact.Exact H K ⋯ I) (hi : ∀ (v : S), Function.Injective ⇑(I v))
+  (dual : ∀ (v : S), Function.Injective ⇑(ArithDual.localCup ⋯ ⋯ ⋯))
+  (pt : Function.Injective ⇑(ArithDual.compactCup G ⋯))
+  (glEuler :
+    Module.finrank k (ResidualRows.PlaceH1 (SwitchRing.Frame.action a C.ρ) N) =
+      Module.finrank k (ContinuousTail.H2 G) + ∑ v, l v)
+  (locEuler :
+    ∀ (v : S),
+      Module.finrank k (ResidualRows.HAt A (SwitchRing.Frame.action a C.ρ) O v) =
+        2 * (Module.finrank k (ContinuousTail.LocalH2 G v) + l v))
+  (tate :
+    ∀ (v : S),
+      Module.finrank k (ContinuousTail.LocalH2 G v) ≤
+        Module.finrank k ↥(LinearMap.ker (FibreSubgroup.principal ((SwitchRing.Frame.action a C.ρ).comp (A.loc v))))) :
+  (2 ≤ m → Function.Injective (SwitchRing.specialize ⋯)) ∧
+    ∃ trace,
+      (trace.inv v) z = 1 ∧
+        (∀ (T : MixedTrace.Data A ω N O), (T.inv v) z = 1 → T = trace) ∧
+          ArithInv.Matches trace ⋯ I ∧
+            SwitchRing.Frame.Simultaneous C hm ν ⋯ ⋯ bound trace (WeilTower.Family.charts Y) ⋯
+              (WeilTower.Family.places Y) b sites
+def Selmer.SwitchRing.Frame.Simultaneous.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} : {J k : Type} →
+  [inst : CommRing J] →
+    [inst_1 : StarRing J] →
+      [inst_2 : Field k] →
+        [inst_3 : StarRing k] →
+          [inst_4 : TrivialStar k] →
+            {Γ : Type u_1} →
+              {ι : Type u_2} →
+                [inst_5 : Group Γ] →
+                  [inst_6 : Fintype ι] →
+                    [inst_7 : DecidableEq ι] →
+                      {p m : ℕ} →
+                        [inst_8 : NeZero p] →
+                          (C : Cyclo.Data J k p) →
+                            (hm : 0 < m) →
+                              {a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J} →
+                                (ν : Γ →* SwitchRing.Switches ι p) →
+                                  {d : Γ →* J} →
+                                    (prime : Function.Surjective Int.cast) →
+                                      Irreducible p →
+                                        {r : ℕ} →
+                                          m ≤ (p - 1) * r →
+                                            [inst_9 : Finite k] →
+                                              {S : Type u_3} →
+                                                [inst_10 : Fintype S] →
+                                                  {A : Boundary.Sites Γ S} →
+                                                    {N : Γ → Filter Γ} →
+                                                      {O : (v : S) → A.D v → Filter (A.D v)} →
+                                                        {Q :
+                                                            SwitchRing.FixedDiagram A N O
+                                                              (SwitchRing.Frame.reduce a (C.fJ m)) ν} →
+                                                          {G :
+                                                              ContinuousFibre.Diagram A (SwitchRing.Frame.action a C.ρ)
+                                                                N O} →
+                                                            {ω : Γ →* ZMod (p ^ r)} →
+                                                              MixedTrace.Data A ω N O →
+                                                                ContinuousFibre.Chart.Family
+                                                                    (SwitchRing.Frame.reduceV C hm ι)
+                                                                    (RingHom.ker (SwitchRing.Frame.ρ C hm ι))
+                                                                    (SwitchRing.Frame.form (SwitchRing.Frame.B C m ι))
+                                                                    (SwitchRing.Frame.bigChar C d ι m)
+                                                                    (SwitchRing.Frame.form k)
+                                                                    (SwitchRing.Frame.smallChar C d) Q.source G →
+                                                                  {E : Type} →
+                                                                    [inst_11 : AddCommGroup E] →
+                                                                      {geom : Γ →* AddMonoid.End E} →
+                                                                        {W :
+                                                                            KummerPreimage.Tower C.π
+                                                                              (SwitchRing.Frame.integral a) N geom} →
+                                                                          (c : W.Compatible) →
+                                                                            {Λ : Type u_4} →
+                                                                              {Z : Type u_5} →
+                                                                                {t : Type u_6} →
+                                                                                  [inst_12 : Group Λ] →
+                                                                                    [inst_13 : Fintype t] →
+                                                                                      [inst_14 : DecidableEq t] →
+                                                                                        {q : Λ →* Γ} →
+                                                                                          {M : Λ → Filter Λ} →
+                                                                                            {inertia : Z → Subgroup Λ} →
+                                                                                              SwitchRing.GeometricPlaces
+                                                                                                  c
+                                                                                                  (SwitchRing.Frame.atLevel
+                                                                                                    C a ν m)
+                                                                                                  (SwitchRing.Frame.atResidue
+                                                                                                    C a)
+                                                                                                  Q ⋯ hm →
+                                                                                                Basis t k
+                                                                                                    (ResidualRows.GlobalSelmer
+                                                                                                      G) →
+                                                                                                  AllPlaces.Retained A O
+                                                                                                      q M →
+                                                                                                    Prop :=
+fun {J k} [CommRing J] [StarRing J] [Field k] [StarRing k] [TrivialStar k] {Γ} {ι} [Group Γ] [Fintype ι] [DecidableEq ι]
+    {p m} [NeZero p] C hm {a} ν {d} prime hp {r} bound [Finite k] {S} [Fintype S] {A} {N} {O} {Q} {G} {ω} trace charts
+    {E} [AddCommGroup E] {geom} {W} c {Λ} {Z} {t} [Group Λ] [Fintype t] [DecidableEq t] {q} {M} {inertia} P b sites =>
+  ∃ (data :
+    trace.Input ⋯ (SwitchRing.Frame.intoGroup C hp bound ι) (SwitchRing.Frame.transition C hm a ν d prime) charts),
+    ∃ Δ,
+      data.model.Realizes b Δ ∧
+        Δ.conjTranspose = -Δ ∧
+          Δ.map ⇑(SwitchRing.Frame.ρ C hm ι) = 0 ∧
+            ∀ (e : ι → Fin p),
+              (∀ (i : ι), (SwitchRing.specialize ⋯ e) (SwitchRing.generator (C.R m) p i) = (C.fJ m) C.u ^ ↑(e i)) ∧
+                (C.residue hm).comp (SwitchRing.specialize ⋯ e) = SwitchRing.Frame.ρ C hm ι ∧
+                  Nonempty
+                      (Duality.Kernel (Δ.map ⇑(SwitchRing.specialize ⋯ e)) ≃ₗ[C.R m]
+                        ↥(FibreSubgroup.Sel (Q.fibre (SwitchRing.character ⋯ e)))) ∧
+                    Nonempty
+                      (Normalize.Coker (Δ.map ⇑(SwitchRing.specialize ⋯ e)) ≃ₗ[J]
+                        Duality.ModScalar
+                          (Duality.StarDual
+                            (↥(sites.subgroup
+                                ((SwitchRing.geometricLayers c (SwitchRing.Frame.atLevel C a ν m)
+                                      (SwitchRing.Frame.atResidue C a)).twisted
+                                  (SwitchRing.character ⋯ e))
+                                inertia
+                                ((SwitchRing.GeometricPlaces.baseline c (SwitchRing.Frame.atLevel C a ν m)
+                                      (SwitchRing.Frame.atResidue C a) P charts).places
+                                  (SwitchRing.character ⋯ e))))
+                            (Duality.Pruefer p))
+                          (C.π ^ m))
+def Selmer.SwitchRing.Frame.HasDet.{u_2, u_3} : {J : Type u_2} →
+  {Γ : Type u_3} →
+    [inst : CommRing J] →
+      [inst_1 : Group Γ] →
+        [inst_2 : StarRing J] → (Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J) → (Γ →* J) → Prop :=
+fun {J} {Γ} [CommRing J] [Group Γ] [StarRing J] a d =>
+  ∀ (g : Γ),
+    ∃ z B,
+      z * star z = 1 ∧
+        (∀ (i j : SwitchRing.Frame.Two), star (B i j) = B i j) ∧ a g = z • B ∧ d g = B 0 0 * B 1 1 - B 0 1 * B 1 0
+structure Selmer.Cyclo.Data.{u_1, u_2} (J : Type u_1) (k : Type u_2) [CommRing J] [StarRing J] [Field k] (p : ℕ) :
+  Type (max u_1 u_2)
+number of parameters: 6
+fields:
+  Selmer.Cyclo.Data.u : J
+  Selmer.Cyclo.Data.root : self.u ^ p = 1
+  Selmer.Cyclo.Data.unitary : self.u * star self.u = 1
+  Selmer.Cyclo.Data.uniformizer : KummerPreimage.Uniformizer (self.u - 1)
+  Selmer.Cyclo.Data.ρ : J →+* k
+  Selmer.Cyclo.Data.surj : Function.Surjective ⇑self.ρ
+  Selmer.Cyclo.Data.kernel : ∀ (x : J), self.ρ x = 0 ↔ self.u - 1 ∣ x
+constructor:
+  Selmer.Cyclo.Data.mk.{u_1, u_2} {J : Type u_1} {k : Type u_2} [CommRing J] [StarRing J] [Field k] {p : ℕ} (u : J)
+    (root : u ^ p = 1) (unitary : u * star u = 1) (uniformizer : KummerPreimage.Uniformizer (u - 1)) (ρ : J →+* k)
+    (surj : Function.Surjective ⇑ρ) (kernel : ∀ (x : J), ρ x = 0 ↔ u - 1 ∣ x) : Cyclo.Data J k p
+structure Selmer.Cyclo.Data.Geometric.{u_1, u_3} {J k A : Type} [CommRing J] [StarRing J] [Field k] [Finite k] {p : ℕ}
+  (C : Cyclo.Data J k p) [AddCommGroup A] [Module (↥C.order) A] {Γ : Type u_1} [Group Γ] (M : Γ →* AddMonoid.End A)
+  (N : Γ → Filter Γ) (I : Type u_3) : Type u_3
+number of parameters: 16
+fields:
+  Selmer.Cyclo.Data.Geometric.prime : Irreducible p
+  Selmer.Cyclo.Data.Geometric.size : Nat.card k = p
+  Selmer.Cyclo.Data.Geometric.complete : KummerPreimage.Complete C.π
+  Selmer.Cyclo.Data.Geometric.commute : ∀ (g : Γ) (x : A), (M g) (C.rootInOrder • x) = C.rootInOrder • (M g) x
+  Selmer.Cyclo.Data.Geometric.orbit : ∀ (x : A), Primitive.LC₁ N fun g => (M g) x
+  Selmer.Cyclo.Data.Geometric.divisible : ∀ (a : A), ∃ b, p • b = a
+  Selmer.Cyclo.Data.Geometric.first : (I → k) ≃+ ↥(AddMonoidHom.ker ((C.integralOrder ⋯ ⋯).isogeny A))
+constructor:
+  Selmer.Cyclo.Data.Geometric.mk.{u_1, u_3} {J k A : Type} [CommRing J] [StarRing J] [Field k] [Finite k] {p : ℕ}
+    {C : Cyclo.Data J k p} [AddCommGroup A] [Module (↥C.order) A] {Γ : Type u_1} [Group Γ] {M : Γ →* AddMonoid.End A}
+    {N : Γ → Filter Γ} {I : Type u_3} (prime : Irreducible p) (size : Nat.card k = p)
+    (complete : KummerPreimage.Complete C.π)
+    (commute : ∀ (g : Γ) (x : A), (M g) (C.rootInOrder • x) = C.rootInOrder • (M g) x)
+    (orbit : ∀ (x : A), Primitive.LC₁ N fun g => (M g) x) (divisible : ∀ (a : A), ∃ b, p • b = a)
+    (first : (I → k) ≃+ ↥(AddMonoidHom.ker ((C.integralOrder prime size).isogeny A))) : C.Geometric M N I
+structure Selmer.ArithInv.LocalRoots.{u_1, u_2, u_3} {Γ : Type u_1} {R : Type u_2} {k : Type u_3} [Group Γ] [CommRing R]
+  [Field k] (θ : R →+* k) (ω : Γ →* R) (χ : Γ →* k) (N : Γ → Filter Γ) (p b : ℕ) : Type (max (max (max 1 u_1) u_2) u_3)
+number of parameters: 12
+fields:
+  Selmer.ArithInv.LocalRoots.F : Type
+  Selmer.ArithInv.LocalRoots.fieldF : Field self.F
+  Selmer.ArithInv.LocalRoots.A : Γ →* self.F ≃+* self.F
+  Selmer.ArithInv.LocalRoots.roots : ArithInv.Roots θ ω χ N self.A p b
+  Selmer.ArithInv.LocalRoots.separate : ∀ (U : Subgroup Γ),
+      U.Normal →
+        Finite (Γ ⧸ U) →
+          ↑U ∈ N 1 →
+            ∀ (g h : Γ), (∀ (x : self.F), (∀ t ∈ U, (self.A t) x = x) → (self.A g) x = (self.A h) x) → g⁻¹ * h ∈ U
+constructor:
+  Selmer.ArithInv.LocalRoots.mk.{u_1, u_2, u_3} {Γ : Type u_1} {R : Type u_2} {k : Type u_3} [Group Γ] [CommRing R]
+    [Field k] {θ : R →+* k} {ω : Γ →* R} {χ : Γ →* k} {N : Γ → Filter Γ} {p b : ℕ} (F : Type) [fieldF : Field F]
+    (A : Γ →* F ≃+* F) (roots : ArithInv.Roots θ ω χ N A p b)
+    (separate :
+      ∀ (U : Subgroup Γ),
+        U.Normal →
+          Finite (Γ ⧸ U) →
+            ↑U ∈ N 1 → ∀ (g h : Γ), (∀ (x : F), (∀ t ∈ U, (A t) x = x) → (A g) x = (A h) x) → g⁻¹ * h ∈ U) :
+    ArithInv.LocalRoots θ ω χ N p b
+structure Selmer.ArithInv.Roots.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {R : Type u_2} {k : Type u_3} {F : Type u_4}
+  [Group Γ] [CommRing R] [Field k] [Field F] (θ : R →+* k) (ω : Γ →* R) (χ : Γ →* k) (N : Γ → Filter Γ)
+  (A : Γ →* F ≃+* F) (p b : ℕ) : Type (max (max u_2 u_3) u_4)
+number of parameters: 15
+fields:
+  Selmer.ArithInv.Roots.orbit : ∀ (y : F), Primitive.LC₁ N fun g => (A g) y
+  Selmer.ArithInv.Roots.small : k → F
+  Selmer.ArithInv.Roots.high : R → F
+  Selmer.ArithInv.Roots.nonzero : ∀ (x : k), self.small x ≠ 0
+  Selmer.ArithInv.Roots.inj : Function.Injective self.small
+  Selmer.ArithInv.Roots.inj' : Function.Injective self.high
+  Selmer.ArithInv.Roots.add : ∀ (x y : k), self.small (x + y) = self.small x * self.small y
+  Selmer.ArithInv.Roots.add' : ∀ (x y : R), self.high (x + y) = self.high x * self.high y
+  Selmer.ArithInv.Roots.equiv : ∀ (g : Γ) (x : k), self.small (χ g * x) = (A g) (self.small x)
+  Selmer.ArithInv.Roots.equiv' : ∀ (g : Γ) (x : R), self.high (ω g * x) = (A g) (self.high x)
+  Selmer.ArithInv.Roots.killed : ∀ (x : k), self.small x ^ p = 1
+  Selmer.ArithInv.Roots.all : ∀ (y : F), y ^ (b * p) = 1 → ∃ x, self.high x = y
+  Selmer.ArithInv.Roots.compat : ∀ (x : R), self.high x ^ b = self.small (θ x)
+  Selmer.ArithInv.Roots.divide : ∀ (y : F), y ≠ 0 → ∃ z, z ≠ 0 ∧ z ^ b = y
+constructor:
+  Selmer.ArithInv.Roots.mk.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {R : Type u_2} {k : Type u_3} {F : Type u_4} [Group Γ]
+    [CommRing R] [Field k] [Field F] {θ : R →+* k} {ω : Γ →* R} {χ : Γ →* k} {N : Γ → Filter Γ} {A : Γ →* F ≃+* F}
+    {p b : ℕ} (orbit : ∀ (y : F), Primitive.LC₁ N fun g => (A g) y) (small : k → F) (high : R → F)
+    (nonzero : ∀ (x : k), small x ≠ 0) (inj : Function.Injective small) (inj' : Function.Injective high)
+    (add : ∀ (x y : k), small (x + y) = small x * small y) (add' : ∀ (x y : R), high (x + y) = high x * high y)
+    (equiv : ∀ (g : Γ) (x : k), small (χ g * x) = (A g) (small x))
+    (equiv' : ∀ (g : Γ) (x : R), high (ω g * x) = (A g) (high x)) (killed : ∀ (x : k), small x ^ p = 1)
+    (all : ∀ (y : F), y ^ (b * p) = 1 → ∃ x, high x = y) (compat : ∀ (x : R), high x ^ b = small (θ x))
+    (divide : ∀ (y : F), y ≠ 0 → ∃ z, z ≠ 0 ∧ z ^ b = y) : ArithInv.Roots θ ω χ N A p b
+structure Selmer.SwitchRing.FixedDiagram.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {G : Type u_2} {Γ : Type u_3}
+  {I : Type u_4} {S : Type u_5} [CommRing R] [CommGroup G] [Group Γ] [Fintype I] [DecidableEq I]
+  (A : Boundary.Sites Γ S) (N : Γ → Filter Γ) (O : (v : S) → A.D v → Filter (A.D v)) (a : Γ →* Matrix I I R)
+  (ν : Γ →* G) : Type (max (max u_1 u_4) u_5)
+number of parameters: 15
+fields:
+  Selmer.SwitchRing.FixedDiagram.base : ContinuousFibre.Diagram A (SwitchRing.specialized a ν 1) N O
+  Selmer.SwitchRing.FixedDiagram.continuous : Primitive.LC₁ N ⇑a
+  Selmer.SwitchRing.FixedDiagram.switches : Primitive.LC₁ N ⇑ν
+  Selmer.SwitchRing.FixedDiagram.silent : ∀ (v : S),
+      (¬∀ (g : A.D v), ν ((A.loc v) g) = 1) →
+        self.base.pos v = ContinuousFibre.Positive.silent ((SwitchRing.specialized a ν 1).comp (A.loc v)) (O v)
+constructor:
+  Selmer.SwitchRing.FixedDiagram.mk.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {G : Type u_2} {Γ : Type u_3}
+    {I : Type u_4} {S : Type u_5} [CommRing R] [CommGroup G] [Group Γ] [Fintype I] [DecidableEq I]
+    {A : Boundary.Sites Γ S} {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)} {a : Γ →* Matrix I I R}
+    {ν : Γ →* G} (base : ContinuousFibre.Diagram A (SwitchRing.specialized a ν 1) N O) (continuous : Primitive.LC₁ N ⇑a)
+    (switches : Primitive.LC₁ N ⇑ν)
+    (silent :
+      ∀ (v : S),
+        (¬∀ (g : A.D v), ν ((A.loc v) g) = 1) →
+          base.pos v = ContinuousFibre.Positive.silent ((SwitchRing.specialized a ν 1).comp (A.loc v)) (O v)) :
+    SwitchRing.FixedDiagram A N O a ν
+structure Selmer.WeilTower.Site.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} {k : Type u_2} {Γ : Type u_3}
+  {S : Type u_4} {W : Type u_5} {I : Type u_6} {ι : Type u_7} [CommRing R] [StarRing R] [Finite R] [Field k]
+  [StarRing k] [Group Γ] [AddCommGroup W] [Module k W] [Finite W] [Nontrivial W] [Fintype I] [DecidableEq I] [Fintype ι]
+  [DecidableEq ι] {A : Boundary.Sites Γ S} {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)} {p : ℕ} [NeZero p]
+  {a : Γ →* Matrix I I R} {ν : Γ →* SwitchRing.Switches ι p} {L₀ : Γ →* Module.End k W}
+  {f :
+    Translation.Form (SwitchRing.GroupRing R (SwitchRing.Switches ι p))
+      (I → SwitchRing.GroupRing R (SwitchRing.Switches ι p))}
+  {f₀ : Translation.Form k W} {χ : Γ →* SwitchRing.GroupRing R (SwitchRing.Switches ι p)} {χ₀ : Γ →* k}
+  {redV : (I → SwitchRing.GroupRing R (SwitchRing.Switches ι p)) →+ W} {J U E : Type} [CommRing J] [AddCommGroup U]
+  [Module J U] [AddCommGroup E] {π : J} {m : ℕ} {Jact : Γ →* Module.End J U} {geom : Γ →* AddMonoid.End E}
+  {Z : KummerPreimage.Tower π Jact N geom} (c : Z.Compatible)
+  (B : KummerControl.Level π m Jact (SwitchRing.specialized a ν 1)) (B₀ : KummerControl.Level π 1 Jact L₀)
+  (Q : SwitchRing.FixedDiagram A N O a ν) (G : ContinuousFibre.Diagram A L₀ N O)
+  (red : ContinuousFibre.Chart.Transition redV f χ f₀ χ₀ (SwitchRing.universal a ν) L₀)
+  (digits : KummerPreimage.Digits π) (hm : 0 < m) (v : S) (e : ℕ) : Type (max (max (max u_1 u_5) u_6) u_7)
+number of parameters: 56
+fields:
+  Selmer.WeilTower.Site.retained : Submodule J
+      (FibreSubgroup.H1 ((KummerPreimage.Tower.primaryAction c).comp (A.loc v)) (O v))
+  Selmer.WeilTower.Site.choice : SwitchRing.AtTower c B B₀ (A.loc v) (O v) digits hm ⋯ (Q.base.pos v) self.retained
+  Selmer.WeilTower.Site.divisible : ∀ x ∈ self.retained, ∃ y ∈ self.retained, π • y = x
+  Selmer.WeilTower.Site.chart : ContinuousFibre.Chart redV (RingHom.ker red.ρ) f (χ.comp (A.loc v)) f₀
+      (χ₀.comp (A.loc v)) (Q.source.pos v) (G.pos v)
+  Selmer.WeilTower.Site.rank : Module.finrank k ↥(LinearMap.ker (FibreSubgroup.principal (L₀.comp (A.loc v)))) + e ≤
+      Module.finrank k ↥(ResidualRows.positiveAt G v)
+constructor:
+  Selmer.WeilTower.Site.mk.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} {k : Type u_2} {Γ : Type u_3}
+    {S : Type u_4} {W : Type u_5} {I : Type u_6} {ι : Type u_7} [CommRing R] [StarRing R] [Finite R] [Field k]
+    [StarRing k] [Group Γ] [AddCommGroup W] [Module k W] [Finite W] [Nontrivial W] [Fintype I] [DecidableEq I]
+    [Fintype ι] [DecidableEq ι] {A : Boundary.Sites Γ S} {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)}
+    {p : ℕ} [NeZero p] {a : Γ →* Matrix I I R} {ν : Γ →* SwitchRing.Switches ι p} {L₀ : Γ →* Module.End k W}
+    {f :
+      Translation.Form (SwitchRing.GroupRing R (SwitchRing.Switches ι p))
+        (I → SwitchRing.GroupRing R (SwitchRing.Switches ι p))}
+    {f₀ : Translation.Form k W} {χ : Γ →* SwitchRing.GroupRing R (SwitchRing.Switches ι p)} {χ₀ : Γ →* k}
+    {redV : (I → SwitchRing.GroupRing R (SwitchRing.Switches ι p)) →+ W} {J U E : Type} [CommRing J] [AddCommGroup U]
+    [Module J U] [AddCommGroup E] {π : J} {m : ℕ} {Jact : Γ →* Module.End J U} {geom : Γ →* AddMonoid.End E}
+    {Z : KummerPreimage.Tower π Jact N geom} {c : Z.Compatible}
+    {B : KummerControl.Level π m Jact (SwitchRing.specialized a ν 1)} {B₀ : KummerControl.Level π 1 Jact L₀}
+    {Q : SwitchRing.FixedDiagram A N O a ν} {G : ContinuousFibre.Diagram A L₀ N O}
+    {red : ContinuousFibre.Chart.Transition redV f χ f₀ χ₀ (SwitchRing.universal a ν) L₀}
+    {digits : KummerPreimage.Digits π} {hm : 0 < m} {v : S} {e : ℕ}
+    (retained : Submodule J (FibreSubgroup.H1 ((KummerPreimage.Tower.primaryAction c).comp (A.loc v)) (O v)))
+    (choice : SwitchRing.AtTower c B B₀ (A.loc v) (O v) digits hm ⋯ (Q.base.pos v) retained)
+    (divisible : ∀ x ∈ retained, ∃ y ∈ retained, π • y = x)
+    (chart :
+      ContinuousFibre.Chart redV (RingHom.ker red.ρ) f (χ.comp (A.loc v)) f₀ (χ₀.comp (A.loc v)) (Q.source.pos v)
+        (G.pos v))
+    (rank :
+      Module.finrank k ↥(LinearMap.ker (FibreSubgroup.principal (L₀.comp (A.loc v)))) + e ≤
+        Module.finrank k ↥(ResidualRows.positiveAt G v)) :
+    WeilTower.Site c B B₀ Q G red digits hm v e
+structure Selmer.SwitchRing.Frame.LocalChart.{u_1} {J k : Type} [CommRing J] [StarRing J] [Field k] {p : ℕ}
+  (C : Cyclo.Data J k p) {Γ : Type u_1} [Group Γ] {H : Type} [Group H] {E : Type} [AddCommGroup E] [Module (↥C.order) E]
+  (geom : Γ →* AddMonoid.End E) (j : H →* Γ) (O : H → Filter H) (r : ℕ) : Type 1
+number of parameters: 18
+fields:
+  Selmer.SwitchRing.Frame.LocalChart.B : Type
+  Selmer.SwitchRing.Frame.LocalChart.group : AddCommGroup self.B
+  Selmer.SwitchRing.Frame.LocalChart.module : Module (↥C.order) self.B
+  Selmer.SwitchRing.Frame.LocalChart.U : H →* AddMonoid.End self.B
+  Selmer.SwitchRing.Frame.LocalChart.commute : ∀ (g : H) (x : self.B),
+      (self.U g) (C.rootInOrder • x) = C.rootInOrder • (self.U g) x
+  Selmer.SwitchRing.Frame.LocalChart.orbit : ∀ (x : self.B), Primitive.LC₁ O fun g => (self.U g) x
+  Selmer.SwitchRing.Frame.LocalChart.compact : KummerPreimage.Wild.Compact O
+  Selmer.SwitchRing.Frame.LocalChart.divisible : ∀ (x : self.B), ∃ y, p • y = x
+  Selmer.SwitchRing.Frame.LocalChart.i : E →ₗ[↥C.order] self.B
+  Selmer.SwitchRing.Frame.LocalChart.inj : Function.Injective ⇑self.i
+  Selmer.SwitchRing.Frame.LocalChart.equiv : ∀ (g : H) (x : E), self.i ((geom (j g)) x) = (self.U g) (self.i x)
+  Selmer.SwitchRing.Frame.LocalChart.first : ∀ (b : self.B), C.uniformInOrder • b = 0 → ∃ a, self.i a = b
+  Selmer.SwitchRing.Frame.LocalChart.Z : Type
+  Selmer.SwitchRing.Frame.LocalChart.ring : CommRing self.Z
+  Selmer.SwitchRing.Frame.LocalChart.residue : Type
+  Selmer.SwitchRing.Frame.LocalChart.field : Field self.residue
+  Selmer.SwitchRing.Frame.LocalChart.finite : Finite self.residue
+  Selmer.SwitchRing.Frame.LocalChart.prime : Irreducible r
+  Selmer.SwitchRing.Frame.LocalChart.uni : KummerPreimage.Uniformizer ↑r
+  Selmer.SwitchRing.Frame.LocalChart.ρ : self.Z →+* self.residue
+  Selmer.SwitchRing.Frame.LocalChart.kill : self.ρ ↑r = 0
+  Selmer.SwitchRing.Frame.LocalChart.size : Nat.card self.residue = r
+  Selmer.SwitchRing.Frame.LocalChart.L : AddSubgroup ↥(KummerPreimage.rational self.U)
+  Selmer.SwitchRing.Frame.LocalChart.index : Finite (↥(KummerPreimage.rational self.U) ⧸ self.L)
+  Selmer.SwitchRing.Frame.LocalChart.chart : ↥self.L ≃+ (Fin (p - 1) → self.Z)
+constructor:
+  Selmer.SwitchRing.Frame.LocalChart.mk.{u_1} {J k : Type} [CommRing J] [StarRing J] [Field k] {p : ℕ}
+    {C : Cyclo.Data J k p} {Γ : Type u_1} [Group Γ] {H : Type} [Group H] {E : Type} [AddCommGroup E]
+    [Module (↥C.order) E] {geom : Γ →* AddMonoid.End E} {j : H →* Γ} {O : H → Filter H} {r : ℕ} (B : Type)
+    [group : AddCommGroup B] [module : Module (↥C.order) B] (U : H →* AddMonoid.End B)
+    (commute : ∀ (g : H) (x : B), (U g) (C.rootInOrder • x) = C.rootInOrder • (U g) x)
+    (orbit : ∀ (x : B), Primitive.LC₁ O fun g => (U g) x) (compact : KummerPreimage.Wild.Compact O)
+    (divisible : ∀ (x : B), ∃ y, p • y = x) (i : E →ₗ[↥C.order] B) (inj : Function.Injective ⇑i)
+    (equiv : ∀ (g : H) (x : E), i ((geom (j g)) x) = (U g) (i x))
+    (first : ∀ (b : B), C.uniformInOrder • b = 0 → ∃ a, i a = b) (Z : Type) [ring : CommRing Z] (residue : Type)
+    [field : Field residue] [finite : Finite residue] (prime : Irreducible r) (uni : KummerPreimage.Uniformizer ↑r)
+    (ρ : Z →+* residue) (kill : ρ ↑r = 0) (size : Nat.card residue = r) (L : AddSubgroup ↥(KummerPreimage.rational U))
+    [index : Finite (↥(KummerPreimage.rational U) ⧸ L)] (chart : ↥L ≃+ (Fin (p - 1) → Z)) :
+    SwitchRing.Frame.LocalChart C geom j O r
+Selmer.SwitchRing.Frame.chart_site.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9} {r : ℕ} {J k : Type} [CommRing J]
+  [StarRing J] [Field k] [StarRing k] [TrivialStar k] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι]
+  [DecidableEq ι] {p m : ℕ} [NeZero p] (C : Cyclo.Data J k p) (hm : 0 < m)
+  (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J) (ν : Γ →* SwitchRing.Switches ι p) (d : Γ →* J)
+  [Finite k] {S : Type u_3} {A : Boundary.Sites Γ S} {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)}
+  (Q : SwitchRing.FixedDiagram A N O (SwitchRing.Frame.reduce a (C.fJ m)) ν)
+  (G : ContinuousFibre.Diagram A (SwitchRing.Frame.action a C.ρ) N O) {E : Type} [AddCommGroup E] [Module (↥C.order) E]
+  {geom : Γ →* AddMonoid.End E} (D : C.Geometric geom N SwitchRing.Frame.Two) (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] D.T)
+  (act : ∀ (g : Γ) (x : SwitchRing.Frame.Two → J), e ((a g).mulVec x) = (D.action g) (e x)) (v : S)
+  (X : SwitchRing.Frame.LocalChart C geom (A.loc v) (O v) r) [IsDomain J] [CharZero J] [WfDvdMonoid J]
+  (fixed : ∀ (g : A.D v), ν ((A.loc v) g) = 1)
+  (s : WeilLocal.Data (X.place D e a act).localTower (SwitchRing.Frame.form J) (d.comp (A.loc v)))
+  (base :
+    Q.base.pos v =
+      (SwitchRing.Frame.chartDecomposition C a D e act v X).positive
+        (KummerPreimage.Tower.Place.localLevel (SwitchRing.Frame.atLevel C a ν m) (A.loc v)))
+  (res :
+    G.pos v =
+      (SwitchRing.Frame.chartDecomposition C a D e act v X).positive
+        (KummerPreimage.Tower.Place.localLevel (SwitchRing.Frame.atResidue C a) (A.loc v))) :
+  SwitchRing.Frame.ComputedSite C hm a ν d Q G D e act v (if r = p then 1 else 0)
+Selmer.SwitchRing.Frame.wild_site.{u_1, u_2, u_3} {J k : Type} [CommRing J] [StarRing J] [Field k] [StarRing k]
+  [TrivialStar k] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι] [DecidableEq ι] {p m : ℕ} [NeZero p]
+  (C : Cyclo.Data J k p) (hm : 0 < m) (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J)
+  (ν : Γ →* SwitchRing.Switches ι p) (d : Γ →* J) [Finite k] {S : Type u_3} {A : Boundary.Sites Γ S} {N : Γ → Filter Γ}
+  {O : (v : S) → A.D v → Filter (A.D v)} (Q : SwitchRing.FixedDiagram A N O (SwitchRing.Frame.reduce a (C.fJ m)) ν)
+  (G : ContinuousFibre.Diagram A (SwitchRing.Frame.action a C.ρ) N O) {E : Type} [AddCommGroup E] [Module (↥C.order) E]
+  {geom : Γ →* AddMonoid.End E} (D : C.Geometric geom N SwitchRing.Frame.Two) (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] D.T)
+  (act : ∀ (g : Γ) (x : SwitchRing.Frame.Two → J), e ((a g).mulVec x) = (D.action g) (e x)) (v : S)
+  (P : SwitchRing.LocalPoints (D.frameAt e a act) (A.loc v) (O v)) (ha : SwitchRing.Frame.HasDet a d)
+  (fixed : ∀ (g : A.D v), ν ((A.loc v) g) = 1) {T : Type} [AddCommGroup T] {H : Subgroup (A.D v)} [H.Normal]
+  {U : Submodule J ↥(KummerPreimage.Tower.primaryGroup ⋯)}
+  (F :
+    KummerPreimage.Wild.Reduction (SwitchRing.LocalPoints.division ⋯ (SwitchRing.Frame.atLevel C a ν m) P ⋯ hm) H T U)
+  (comp : KummerPreimage.Wild.Compact (O v)) (lat : KummerPreimage.Wild.LatticeAt p ↥(KummerPreimage.rational P.U))
+  (cyc : (P.v.localTower.φ + 1) ^ p = 1) (nz : ∃ y, F.σ y = 0 ∧ y ≠ 0)
+  (base :
+    Q.base.pos v =
+      F.positive ((KummerPreimage.Tower.torsionSequence ⋯ (SwitchRing.Frame.atLevel C a ν m)).restrict (A.loc v)) ⋯ ⋯)
+  (res :
+    G.pos v =
+      F.positive
+        (SwitchRing.LocalPoints.residual ⋯ (SwitchRing.Frame.atLevel C a ν m) (SwitchRing.Frame.atResidue C a) P ⋯ hm) ⋯
+        ⋯)
+  (sep :
+    WeilTower.Separated ((SwitchRing.Frame.action a C.ρ).comp (A.loc v))
+      ((SwitchRing.Frame.smallChar C d).comp (A.loc v)))
+  (K : ScalarRealization.Conditions ((SwitchRing.Frame.smallChar C d).comp (A.loc v)) (O v)) (I : K.H2 →ₗ[k] k)
+  (hi : Function.Injective ⇑I) (dual : Function.Injective ⇑(ArithDual.localCup ⋯ K ⋯))
+  (ambient : Module.finrank k (ResidualRows.HAt A (SwitchRing.Frame.action a C.ρ) O v) = 2)
+  (line : WeilTower.Euler (G.pos v)) : SwitchRing.Frame.ComputedSite C hm a ν d Q G D e act v 1
+Selmer.SwitchRing.Frame.zero_site.{u_1, u_2, u_3} {J k : Type} [CommRing J] [StarRing J] [Field k] [StarRing k]
+  [TrivialStar k] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι] [DecidableEq ι] {p m : ℕ} [NeZero p]
+  (C : Cyclo.Data J k p) (hm : 0 < m) (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J)
+  (ν : Γ →* SwitchRing.Switches ι p) (d : Γ →* J) [Finite k] {S : Type u_3} {A : Boundary.Sites Γ S} {N : Γ → Filter Γ}
+  {O : (v : S) → A.D v → Filter (A.D v)} (Q : SwitchRing.FixedDiagram A N O (SwitchRing.Frame.reduce a (C.fJ m)) ν)
+  (G : ContinuousFibre.Diagram A (SwitchRing.Frame.action a C.ρ) N O) {E : Type} [AddCommGroup E] [Module (↥C.order) E]
+  {geom : Γ →* AddMonoid.End E} (D : C.Geometric geom N SwitchRing.Frame.Two) (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] D.T)
+  (act : ∀ (g : Γ) (x : SwitchRing.Frame.Two → J), e ((a g).mulVec x) = (D.action g) (e x)) (v : S)
+  (base :
+    Q.base.pos v =
+      ContinuousFibre.Positive.silent ((SwitchRing.specialized (SwitchRing.Frame.reduce a (C.fJ m)) ν 1).comp (A.loc v))
+        (O v))
+  (res : G.pos v = ContinuousFibre.Positive.silent ((SwitchRing.Frame.action a C.ρ).comp (A.loc v)) (O v))
+  (fixed :
+    ∀ (w : SwitchRing.Frame.Two → k), (∀ (g : A.D v), ((SwitchRing.Frame.action a C.ρ) ((A.loc v) g)) w = w) → w = 0) :
+  SwitchRing.Frame.ComputedSite C hm a ν d Q G D e act v 0
+Selmer.SwitchRing.Baseline.changed_good.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {R : Type u_1} {k : Type u_2}
+  {Γ : Type u_3} {S : Type u_4} {W : Type u_5} {I : Type u_6} {ι : Type u_7} [CommRing R] [Field k] [Group Γ]
+  [AddCommGroup W] [Module k W] [Fintype I] [DecidableEq I] [Fintype ι] [DecidableEq ι] {A : Boundary.Sites Γ S}
+  {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)} {p : ℕ} [NeZero p] {a : Γ →* Matrix I I R}
+  {ν : Γ →* SwitchRing.Switches ι p} {Q : SwitchRing.FixedDiagram A N O a ν} {L₀ : Γ →* Module.End k W} {J U E : Type}
+  [CommRing J] [AddCommGroup U] [Module J U] [AddCommGroup E] {u π : J} {m : ℕ} {Jact : Γ →* Module.End J U}
+  {geom : Γ →* AddMonoid.End E} {Z : KummerPreimage.Tower π Jact N geom} (c : Z.Compatible)
+  (B : KummerControl.Level π m Jact (SwitchRing.specialized a ν 1)) (B₀ : KummerControl.Level π 1 Jact L₀)
+  (root : u ^ p = 1) (diff : u - 1 = π) (H : SwitchRing.Baseline Q (SwitchRing.geometricLayers c B B₀)) (v : S)
+  (changed : ¬∀ (g : A.D v), ν ((A.loc v) g) = 1) {Y : Type} [AddCommGroup Y] {M : A.D v →* AddMonoid.End Y}
+  (w : Z.Place (A.loc v) M (O v)) (finite : ∀ (x : Y), (Set.range fun g => (M g) x).Finite) {T : Type u_8}
+  [AddCommGroup T] (C : GoodPlace.Reduction (GoodPlace.division c w) (A.inertia v) T) (cyc : (w.φ + 1) ^ p = 1)
+  (gen : GoodPlace.Generates (O v) (A.inertia v) C.frLift) (hp : Irreducible p)
+  (fin : Finite { b // (C.fr ^ p) b = b }) :
+  let P := SwitchRing.goodPoints c v w finite C;
+  ∀ (e : ι → Fin p),
+    (H.places (SwitchRing.character root e) v).toAddSubgroup =
+        KummerPreimage.Wild.kummer (SwitchRing.LocalPoints.switchedEmbedding c B B₀ root diff e P cyc) (O v) ∧
+      (LinearMap.range (FibreSubgroup.positiveMap ((Q.fibre (SwitchRing.character ⋯ e)).pos v))).toAddSubgroup =
+        KummerPreimage.Wild.kummer
+          (GoodPlace.finiteEmbedding (SwitchRing.changedSequence c B B₀ root e v)
+            (SwitchRing.LocalPoints.switchedEmbedding c B B₀ root diff e P cyc))
+          (O v)
+Selmer.GoodPlace.Omitted.preimage.{u_1, u_2, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13} {Γ : Type u_1}
+  {Λ : Type u_2} {I : Type u_4} {J : Type u_5} {R : Type u_6} {S : Type u_7} {V : Type u_8} {D : Type u_9} [Group Γ]
+  [Group Λ] [CommRing R] [CommRing S] [AddCommGroup V] [Module S V] [AddCommGroup D] [Module R D] {f : R →+* S} {r : R}
+  {N : Γ → Filter Γ} {M : Λ → Filter Λ} {q : Λ →* Γ} {A : Boundary.Sites Γ I} {O : (v : I) → A.D v → Filter (A.D v)}
+  {L : Γ →* Module.End S V} {H : Γ →* Module.End R D} (U : GoodPlace.Omitted Λ J M) (T : AllPlaces.Retained A O q M)
+  (X : GlobalTorsion.Sequence f r L H)
+  (W : (j : J) → GoodPlace.Model ((H.comp q).comp (U.loc j)) (U.near j) (U.inertia j))
+  (F : ContinuousFibre.Diagram A L N O) (Q : AllPlaces.Cover q N M U.image)
+  (P : (v : I) → Submodule R (FibreSubgroup.H1 (H.comp (A.loc v)) (O v))) (retained : X.Preimage F P)
+  (x : FibreSubgroup.H1 (L.comp q) M) :
+  x ∈ T.subgroup L U.image (GoodPlace.Omitted.finiteConditions F) ↔ ((X.restrict q).mapH M) x ∈ U.geometric T H P W
+Selmer.SwitchRing.Frame.Simultaneous.geometric.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {J k : Type}
+  [CommRing J] [StarRing J] [Field k] [StarRing k] [TrivialStar k] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι]
+  [DecidableEq ι] {p m : ℕ} [NeZero p] (C : Cyclo.Data J k p) (hm : 0 < m)
+  {a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J} (ν : Γ →* SwitchRing.Switches ι p) {d : Γ →* J}
+  (prime : Function.Surjective Int.cast) (hp : Irreducible p) {r : ℕ} (bound : m ≤ (p - 1) * r) [Finite k]
+  {S : Type u_3} [Fintype S] {A : Boundary.Sites Γ S} {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)}
+  {Q : SwitchRing.FixedDiagram A N O (SwitchRing.Frame.reduce a (C.fJ m)) ν}
+  {G : ContinuousFibre.Diagram A (SwitchRing.Frame.action a C.ρ) N O} {ω : Γ →* ZMod (p ^ r)}
+  (trace : MixedTrace.Data A ω N O)
+  (charts :
+    ContinuousFibre.Chart.Family (SwitchRing.Frame.reduceV C hm ι) (RingHom.ker (SwitchRing.Frame.ρ C hm ι))
+      (SwitchRing.Frame.form (SwitchRing.Frame.B C m ι)) (SwitchRing.Frame.bigChar C d ι m) (SwitchRing.Frame.form k)
+      (SwitchRing.Frame.smallChar C d) Q.source G)
+  {E : Type} [AddCommGroup E] {geom : Γ →* AddMonoid.End E}
+  {W : KummerPreimage.Tower C.π (SwitchRing.Frame.integral a) N geom} (c : W.Compatible) {Λ : Type u_4} {Z : Type u_5}
+  {t : Type u_6} [Group Λ] [Fintype t] [DecidableEq t] {q : Λ →* Γ} {M : Λ → Filter Λ}
+  (P : SwitchRing.GeometricPlaces c (SwitchRing.Frame.atLevel C a ν m) (SwitchRing.Frame.atResidue C a) Q ⋯ hm)
+  (b : Basis t k (ResidualRows.GlobalSelmer G)) (sites : AllPlaces.Retained A O q M) (omitted : GoodPlace.Omitted Λ Z M)
+  (good :
+    (e : ι → Fin p) →
+      (j : Z) →
+        GoodPlace.Model
+          ((((SwitchRing.geometricLayers c (SwitchRing.Frame.atLevel C a ν m) (SwitchRing.Frame.atResidue C a)).twisted
+                    (SwitchRing.character ⋯ e)).comp
+                q).comp
+            (omitted.loc j))
+          (omitted.near j) (omitted.inertia j))
+  (h : SwitchRing.Frame.Simultaneous C hm ν prime hp bound trace charts c P b sites) :
+  ∃ (data :
+    trace.Input ⋯ (SwitchRing.Frame.intoGroup C hp bound ι) (SwitchRing.Frame.transition C hm a ν d prime) charts),
+    ∃ Δ,
+      data.model.Realizes b Δ ∧
+        Δ.conjTranspose = -Δ ∧
+          Δ.map ⇑(SwitchRing.Frame.ρ C hm ι) = 0 ∧
+            ∀ (e : ι → Fin p),
+              (∀ (i : ι), (SwitchRing.specialize ⋯ e) (SwitchRing.generator (C.R m) p i) = (C.fJ m) C.u ^ ↑(e i)) ∧
+                (C.residue hm).comp (SwitchRing.specialize ⋯ e) = SwitchRing.Frame.ρ C hm ι ∧
+                  Nonempty
+                      (Duality.Kernel (Δ.map ⇑(SwitchRing.specialize ⋯ e)) ≃ₗ[C.R m]
+                        ↥(FibreSubgroup.Sel (Q.fibre (SwitchRing.character ⋯ e)))) ∧
+                    Nonempty
+                      (Normalize.Coker (Δ.map ⇑(SwitchRing.specialize ⋯ e)) ≃ₗ[J]
+                        Duality.ModScalar
+                          (Duality.StarDual
+                            (↥(omitted.geometric sites
+                                ((SwitchRing.geometricLayers c (SwitchRing.Frame.atLevel C a ν m)
+                                      (SwitchRing.Frame.atResidue C a)).twisted
+                                  (SwitchRing.character ⋯ e))
+                                ((SwitchRing.GeometricPlaces.baseline c (SwitchRing.Frame.atLevel C a ν m)
+                                      (SwitchRing.Frame.atResidue C a) P charts).places
+                                  (SwitchRing.character ⋯ e))
+                                (good e)))
+                            (Duality.Pruefer p))
+                          (C.π ^ m))
+Selmer.ArithInv.Spans.exact.{u_1, u_2, u_3} {Γ : Type u_1} {S : Type u_2} {R : Type u_3} [Group Γ] [CommRing R]
+  [Fintype S] {N : Γ → Filter Γ} {A : Boundary.Sites Γ S} {O : (v : S) → A.D v → Filter (A.D v)} {ω : Γ →* R}
+  (T : MixedTrace.Data A ω N O) (inj : MixedTrace.SelfInjective R) [DecidableEq S] {v : S}
+  {a : ↥(MixedTrace.cycles (ω.comp (A.loc v)) (O v))} (gen : ArithInv.Spans A ω N O (A.atPlace v ↑a))
+  (one : (T.inv v) a = 1) (x : (w : S) → ArithInv.H2 (ω.comp (A.loc w)) (O w)) :
+  ∑ w, (ArithInv.classInv T w) (x w) = 0 ↔ ∃ y, ∀ (w : S), (ArithInv.restriction ⋯ ω w) y = x w
+Selmer.ArithInv.Spans.canonical.{u_1, u_2, u_4} {Γ : Type u_1} {S : Type u_2} {E : Type u_4} [Group Γ] [CommRing E]
+  {N : Γ → Filter Γ} {A : Boundary.Sites Γ S} {O : (v : S) → A.D v → Filter (A.D v)} [Fintype S] [DecidableEq S]
+  {n m : ℕ} [NeZero m] {ω : Γ →* ZMod n} (hn : 0 < n) (hm : 0 < m) (T : MixedTrace.Data A ω N O) (ψ : ZMod n →+* ZMod m)
+  [Finite E] (φ : ZMod m →+* E) {v : S} (a : ↥(MixedTrace.cycles (ω.comp (A.loc v)) (O v)))
+  {b : ↥(MixedTrace.cycles (((↑ψ).comp ω).comp (A.loc v)) (O v))}
+  (gen : ArithInv.Spans A ((↑ψ).comp ω) N O (A.atPlace v ↑b))
+  (lift :
+    (ArithInv.reduceH2 ψ (ω.comp (A.loc v)) (O v)) ((ArithInv.cls (ω.comp (A.loc v)) (O v)) a) =
+      (ArithInv.cls (((↑ψ).comp ω).comp (A.loc v)) (O v)) b)
+  (one : (T.inv v) a = 1) (U : MixedTrace.Data A ((↑ψ).comp ω) N O) (one' : (U.inv v) b = 1) :
+  ArithInv.Homotopic A ((↑φ).comp ((↑ψ).comp ω)) N O (T.trace hn (φ.comp ψ)) (U.trace hm φ)
+Selmer.ArithInv.Spans.canonical_support.{u_1, u_2, u_4, u_5, u_6} {Γ : Type u_1} {S : Type u_2} {E : Type u_4} [Group Γ]
+  [CommRing E] {N : Γ → Filter Γ} {A : Boundary.Sites Γ S} {O : (v : S) → A.D v → Filter (A.D v)} [Fintype S]
+  [DecidableEq S] {n m : ℕ} [NeZero m] {ω : Γ →* ZMod n} (hn : 0 < n) (hm : 0 < m) (T : MixedTrace.Data A ω N O)
+  (ψ : ZMod n →+* ZMod m) [Finite E] (φ : ZMod m →+* E) {G : Type u_5} {J : Type u_6} [Group G] [Fintype J]
+  [DecidableEq J] {P : Boundary.Sites G J} {M : G → Filter G} {Q : (v : J) → P.D v → Filter (P.D v)}
+  (s : ExcisionTrace.Arrow A P) (hs : s.Continuous N O M Q) (w : J) (unique : ∀ (j : J), s.j j = s.j w → j = w)
+  (x : ↥(MixedTrace.cycles (ω.comp (A.loc (s.j w))) (O (s.j w))))
+  {y : ↥(MixedTrace.cycles (((↑ψ).comp ω).comp (A.loc (s.j w))) (O (s.j w)))}
+  (span : ArithInv.Spans A ((↑ψ).comp ω) N O (A.atPlace (s.j w) ↑y))
+  (red :
+    (ArithInv.reduceH2 ψ (ω.comp (A.loc (s.j w))) (O (s.j w))) ((ArithInv.cls (ω.comp (A.loc (s.j w))) (O (s.j w))) x) =
+      (ArithInv.cls (((↑ψ).comp ω).comp (A.loc (s.j w))) (O (s.j w))) y)
+  (unit : (T.inv (s.j w)) x = 1) (U : MixedTrace.Data P (((↑ψ).comp ω).comp s.φ) M Q)
+  (y' : ↥(MixedTrace.cycles ((((↑ψ).comp ω).comp s.φ).comp (P.loc w)) (Q w)))
+  (compat :
+    (ArithInv.cls ((((↑ψ).comp ω).comp s.φ).comp (P.loc w)) (Q w)) (ArithInv.atTarget s hs w y) =
+      (ArithInv.cls ((((↑ψ).comp ω).comp s.φ).comp (P.loc w)) (Q w)) y')
+  (unit' : (U.inv w) y' = 1) :
+  ArithInv.Homotopic A ((↑φ).comp ((↑ψ).comp ω)) N O (T.trace hn (φ.comp ψ)) (U.trace hm φ ∘ₗ s.top E)
+Selmer.PrimeWindow.adaptive {U : Type} {good : ℕ → Prop} (F : Support.BadFields U good) {m r D Q W : ℕ} {C : ℚ}
+  (hm : 0 < m) (hr : 0 < r) (hD : 0 < D) (hQ : 0 < Q) (hC : 0 ≤ C) (hW : 0 < W) (A : ℚ) (d c J b b₀ l : ℕ) {ε K : ℚ}
+  (hε : 0 < ε) (hK : 0 ≤ K) :
+  ∃ T₀ Ymin,
+    ∀ T ≥ T₀,
+      ∀ Y₀ ≥ Ymin,
+        ∀ {N : ℕ} {pool : Finset ℕ} {H : ℚ} {M : ℕ → Type} [inst : (p : ℕ) → Fintype (M p)],
+          Support.Admissible good pool →
+            ∑ p ∈ pool, 1 / ↑p ≤ A * ↑T →
+              Conductors.Growth (Conductors.marks M) pool N C H →
+                (∀ (p : ℕ), Prime p → good p → Conductors.marks M p ≤ W) →
+                  0 < Conductors.count (Conductors.marks M) pool N →
+                    ∀ {B : Type} {I : B → Type} {X L : (t : B) → I t → Type} [inst_1 : Fintype B]
+                      [inst_2 : (t : B) → Fintype (I t)] [inst_3 : (t : B) → DecidableEq (I t)]
+                      [inst_4 : (t : B) → (i : I t) → Fintype (X t i)]
+                      [inst_5 : (t : B) → (i : I t) → DecidableEq (L t i)]
+                      [inst_6 : (t : B) → (i : I t) → Fintype (L t i)] (outside : B → Finset ℕ)
+                      (q : (t : B) → (i : I t) → X t i → ℕ) (v : (t : B) → (i : I t) → X t i → L t i) {Hist : B → Type}
+                      [inst_7 : (t : B) → Fintype (Hist t)]
+                      (P : (t : B) → Trials.Search (Exposure.Outcome (v t)) (Hist t)) (s n : ℕ)
+                      (target discard : Boxes.Pair v → Prop),
+                      let supp := fun x => Boxes.primes outside q x Finset.univ;
+                      let leftS := fun z => supp (Boxes.left v z);
+                      let rightS := fun z => supp (Boxes.right v z);
+                      let bad := fun z => PrimeWindow.Fails F T m r D Q d c J b b₀ l ε K Y₀ N (leftS z) (rightS z);
+                      let ρ := Conductors.outsideMass (Conductors.count (Conductors.marks M) pool N) X;
+                      Conductors.Encoding M pool N supp →
+                        (∀ (t : B), (P t).Adapted s n) →
+                          (∀ (t : B), PrimeWindow.Nested (P t) s n) →
+                            (∀ (t : B),
+                                (P t).Covers s n (fun z => target ⟨t, z⟩) fun z => bad ⟨t, z⟩ ∨ discard ⟨t, z⟩) →
+                              (∀ (t : B),
+                                  ∀ i < s,
+                                    ∀ j < n,
+                                      ∀ (x : Exposure.Outcome (v t)),
+                                        ¬bad ⟨t, x⟩ →
+                                          (P t).pending n i j x →
+                                            ¬((P t).trial i j x).exceptional →
+                                              PrimeWindow.Tested (v t) F T m r D Q d c J b b₀ Y₀ N (leftS ⟨t, x⟩)
+                                                (rightS ⟨t, x⟩) (fun y => (P t).seen i j y = (P t).seen i j x) fun y =>
+                                                ((P t).trial i j y).hit) →
+                                (Support.mass (Boxes.paired ρ v) fun z =>
+                                    bad z ∨ discard z ∨ target z ∧ ¬(P z.fst).found s n z.snd) <
+                                  ε + Support.mass (Boxes.paired ρ v) discard + ↑s * (1 - 1 / (2 * ↑D)) ^ n
+Selmer.Line.correction_bound.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13} {Γ : Type}
+  {k : Type u_1} {R : Type u_2} {Ω : Type u_3} {Ω' : Type u_4} {H : Type u_5} {I : Type u_6} {S : Type u_7} [Group Γ]
+  [Field k] [AddCommGroup R] [Module k R] {A : Line.Plane Γ k} {X : Line.Classes A R} {N : Γ → Filter Γ} [Fintype Ω]
+  [Fintype Ω'] (B : Line.Process Ω H Γ) (μ : Trials.Law Ω) (ν : Trials.Law Ω') {L : Type u_8} {V : Type u_9}
+  {U : Type u_10} {Z : Type u_11} {T : Type u_12} [AddCommGroup L] [Module k L] [AddCommGroup V] [Module k V]
+  [AddCommGroup U] [Module k U] [AddCommGroup Z] [Module k Z] [AddCommGroup T] [Module k T] {i : L →ₗ[k] V}
+  {j : V →ₗ[k] R} [FiniteDimensional k U] [FiniteDimensional k T] [FiniteDimensional k L] [FiniteDimensional k V]
+  [FiniteDimensional k R] [Fintype H] [Fintype I] [Fintype k] (Y : Line.Global X N i j)
+  (D : Ω' → Line.Diagram i j U Z T) (P : Primitive.Places S Γ N) (ns : A.Nonsplit) (distinct : ∃ c, A.l c ≠ A.m c)
+  (prime : Line.PrimeField k) (odd : 2 ≠ 0) (pt : ∀ (a : Ω'), (D a).PT)
+  (inj : (∀ (g : Γ), A.m g = 1) → Primitive.InjectiveH₂ P A.l)
+  (localLift : ∀ (a : Ω'), ∀ x ∈ (D a).SM, Line.Liftable A P (X.rep x)) (n d : Ω' → ℕ) (bad : Ω' → ℤ)
+  (E : ∀ (a : Ω'), (D a).Euler A (n a) (d a) (bad a)) (high : Prop) (fixed : Ω' → Submodule k R)
+  (cycl : (∀ (g : Γ), A.m g = 1) → X.z ≠ 0) (lost : Ω' → Prop)
+  (profile : ∀ (a : Ω'), ¬lost a → Nonempty (Line.Profile X (D a).SM (fixed a) high)) {m r : ℕ} (f : Ω' → Fin m → Γ)
+  (tests : ∀ (a : Ω') (t : Fin m), Line.Test X (D a).SM (f a t)) (τ : I → Γ) (base : Submodule k R)
+  (unram : ∀ (x : R), (∀ (i : I), X.rep x (τ i) = 0) → x ∈ base) (gap : Module.finrank k ↥base + Fintype.card I + r ≤ m)
+  {ε δ : ℚ} (pos : 0 ≤ ε) (small : ↑m * (↑(Fintype.card k) * ε) ≤ 1 / 2) (adapt : B.Adapted m)
+  (analytic : B.Inputs μ X N m ε) (transfer : B.Transfer μ ν f δ) :
+  (ν.mass fun a => ↑(d a) ≠ Line.prediction X high (fixed a) (n a) (bad a)) ≤
+    ν.mass lost + ((μ.mass fun a => ¬B.good m a) + 2 / ↑(Fintype.card k) ^ r + δ)
+Selmer.SwitchRing.frobenius_of_realization.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13, u_14,
+    u_15}
+  {k : Type} {R : Type u_1} {Γ : Type u_2} {S : Type u_3} {W : Type u_4} {I : Type u_5} {ι : Type u_6} {d : Type u_7}
+  [CommRing R] [StarRing R] [Finite R] [Field k] [StarRing k] [TrivialStar k] [Finite k] [Group Γ] [Fintype S]
+  [AddCommGroup W] [Module k W] [Fintype I] [DecidableEq I] [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d]
+  {A : Boundary.Sites Γ S} {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)} {p : ℕ} [NeZero p]
+  {a : Γ →* Matrix I I R} {ν : Γ →* SwitchRing.Switches ι p}
+  {F : ContinuousFibre.Diagram A (SwitchRing.universal a ν) N O} {L₀ : Γ →* Module.End k W}
+  {G : ContinuousFibre.Diagram A L₀ N O}
+  {f :
+    Translation.Form (SwitchRing.GroupRing R (SwitchRing.Switches ι p))
+      (I → SwitchRing.GroupRing R (SwitchRing.Switches ι p))}
+  {f₀ : Translation.Form k W} {χ : Γ →* SwitchRing.GroupRing R (SwitchRing.Switches ι p)}
+  {redV : (I → SwitchRing.GroupRing R (SwitchRing.Switches ι p)) →+ W} {n : ℕ} {ω : Γ →* ZMod n} {hn : 0 < n}
+  {T : MixedTrace.Data A ω N O} {φ : ZMod n →+* SwitchRing.GroupRing R (SwitchRing.Switches ι p)} {Λ₂ : Type u_8}
+  {U : Type u_9} {T₀ : Type u_10} [Group Λ₂] [Fintype T₀] {B : Boundary.Sites Λ₂ U} {e : ExcisionTrace.Retain U T₀}
+  {r : ExcisionTrace.Arrow B A} [DecidableEq T₀] {C : Type u_11} {Γ₀ : Type u_12} {Δ₀ : Type u_13} {S₀ : Type u_14}
+  {Fld : Type u_15} [CommRing C] [StarRing C] [Algebra k C] [Finite C] [FiniteDimensional k C] [Group Γ₀] [Group Δ₀]
+  [Field Fld] {fC : Translation.Form C (I → C)} {c : Frobenius.Cochain fC Γ₀ d} {N' : Λ₂ → Filter Λ₂}
+  {O' : (v : U) → B.D v → Filter (B.D v)} {A₀ : Boundary.Sites Δ₀ S₀} {N₀ : Δ₀ → Filter Δ₀}
+  {O₀ : (v : S₀) → A₀.D v → Filter (A₀.D v)} {Lold : Δ₀ →* Module.End C (I → C)}
+  {C₁ : ContinuousFibre.Diagram A₀ Lold N₀ O₀} {χC : Δ₀ →* C} {A₁ : Boundary.Sites Γ₀ T₀} {old : Finset T₀}
+  {X : ActionSwitch.Sources k A₁ N'} (Y₀ : X.Origin c C₁ χC) {Lres : Λ₂ →* Module.End k W}
+  (jred : ResidualRows.JetReduction c X.π f₀ Lres) {roots : KummerAction.Roots k Fld} {actFld : Γ₀ →* Fld →+* Fld}
+  {places : KummerAction.Places roots actFld A₁ old} (marks : KummerAction.MarkedRoots places)
+  (eqχ : c.χ = roots.cyclo actFld (algebraMap k C)) (units : ∀ (a : C), jred.ρ a ≠ 0 → IsUnit a)
+  (res₀ : ActionSwitch.Sources.Origin.Residue jred old) (lost : Y₀.Lost)
+  (matchAt : (v : T₀) → v ∉ old → v ≠ A₁.q₀ → v ≠ A₁.q₁ → marks.MatchAt v)
+  {small : ScalarRealization.Data X.full ((roots.χ actFld).comp X.π) N' X.O}
+  {E : ContinuousFibre.Diagram X.full ((Jet.L c (Y₀.input jred marks eqχ units res₀ lost matchAt).dir).comp X.π) N' X.O}
+  (G₁ : ContinuousFibre.Diagram X.full Lres N' X.O) (loclift : Y₀.LocalLift E old)
+  (charts₁ :
+    ContinuousFibre.Chart.Family jred.jet (ProjectiveTables.JetRing.m jred.ρ.toRingHom) (Jet.form fC)
+      ((Jet.chi c).comp X.π) f₀ ((roots.χ actFld).comp X.π) E G₁)
+  (inv : (Y₀.input jred marks eqχ units res₀ lost matchAt).Invariants X.joint small) {Lbase : Δ₀ →* Module.End k W}
+  {C₀ : ContinuousFibre.Diagram A₀ Lbase N₀ O₀}
+  (base₀ :
+    ContinuousFibre.Chart.Family jred.p (RingHom.ker jred.ρ.toRingHom) fC χC f₀ ((↑jred.ρ.toRingHom).comp χC) C₁ C₀)
+  (classes : ResidualSplitting.Classes (RingHom.ker jred.ρ.toRingHom) C₁.differential₀ C₁.differential₁ Y₀.x.linear)
+  (desc : OldContinuous.Descent C₀ G₁ Y₀.π)
+  {red :
+    ContinuousFibre.Chart.Transition redV f χ f₀ (((roots.χ actFld).comp X.π).comp r.φ) (SwitchRing.universal a ν) L₀}
+  {charts : ContinuousFibre.Chart.Family redV (RingHom.ker red.ρ) f χ f₀ (((roots.χ actFld).comp X.π).comp r.φ) F G}
+  {H : ContinuousFibre.Diagram B ((Jet.L c (Y₀.input jred marks eqχ units res₀ lost matchAt).dir).comp X.π) N' O'}
+  {K₀ :
+    ContinuousFibre.Diagram (e.old B) ((Jet.L c (Y₀.input jred marks eqχ units res₀ lost matchAt).dir).comp X.π) N'
+      (e.filters B O')}
+  {F' :
+    ContinuousFibre.Diagram A ((Jet.L c (Y₀.input jred marks eqχ units res₀ lost matchAt).dir).comp (X.π.comp r.φ)) N O}
+  {χ' : Γ →* DualNumber C} {pr : Jet.V C (I → C) →+ W}
+  {red' :
+    ContinuousFibre.Chart.Transition pr (Jet.form fC) χ' f₀ (((roots.χ actFld).comp X.π).comp r.φ)
+      ((Jet.L c (Y₀.input jred marks eqχ units res₀ lost matchAt).dir).comp (X.π.comp r.φ)) L₀}
+  {charts' :
+    ContinuousFibre.Chart.Family pr (RingHom.ker red'.ρ) (Jet.form fC) χ' f₀ (((roots.χ actFld).comp X.π).comp r.φ) F'
+      G}
+  {D' : MixedModel.Data red' charts'} [∀ (v : T₀), FiniteDimensional k (ResidualRows.HAt X.full Lres X.O v)]
+  (odd : 2 ≠ 0) (nondeg : ∀ (x : W), (∀ (y : W), f₀.pair x y = 0) → x = 0)
+  (dims :
+    ∀ (v : T₀),
+      Module.finrank k (ResidualRows.HAt X.full Lres X.O v) ≤ 2 * Module.finrank k ↥(ResidualRows.positiveAt G₁ v))
+  (dual : ∀ (v : T₀), ResidualRows.PlaceDual f₀ small v)
+  (pt : ResidualRows.CompactDuality X.full Lres N' X.O f₀ small.base)
+  (glob : ResidualRows.GlobalDuality X.full Lres N' X.O f₀ small.base) (topDual : ContinuousTail.TopDuality G₁)
+  (cd : charts₁.residualTail.FieldCD) (D : T.Input hn φ red charts) (b : Basis d k (ResidualRows.GlobalSelmer G))
+  {Δ : Matrix d d (SwitchRing.GroupRing R (SwitchRing.Switches ι p))} (src : D.model.Realizes b Δ) (ρ : R →+* k)
+  (res : red.ρ = SwitchRing.residue (SwitchRing.Switches ι p) ρ) (t : ι → DualNumber C) (sq : ∀ (i : ι), t i ^ 2 = 0)
+  (hc' : ↑p = 0) (h : ι) (eps : t h = DualNumber.eps) (other : ∀ (i : ι), i ≠ h → TrivSqZeroExt.snd (t i) = 0)
+  (η : Γ → Fin p) (inverse : ∀ (g : Γ), Multiplicative.toAdd (ν g) h = -η g)
+  (direction : ∀ (g : Γ), (Y₀.input jred marks eqχ units res₀ lost matchAt).dir.ψ (X.π (r.φ g)) = ↑↑(η g))
+  (base :
+    ∀ (g : Γ) (x : I → C),
+      (c.L (X.π (r.φ g))) x =
+        TrivSqZeroExt.fst ((SwitchRing.prefix t sq hc') (ν g)) • ((a g).map ⇑((algebraMap k C).comp ρ)).mulVec x)
+  (one :
+    ∀ (v : S),
+      ∀ x ∈ (F.pos v).u1,
+        (fun g =>
+            (SwitchRing.readVector ((algebraMap C (DualNumber C)).comp ((algebraMap k C).comp ρ)) t sq hc'
+                (SwitchRing.flow C I))
+              (x g)) ∈
+          (F'.pos v).u1)
+  (two :
+    ∀ (v : S),
+      ∀ z ∈ (F.pos v).u2,
+        (fun g h =>
+            (SwitchRing.readVector ((algebraMap C (DualNumber C)).comp ((algebraMap k C).comp ρ)) t sq hc'
+                (SwitchRing.flow C I))
+              (z g h)) ∈
+          (F'.pos v).u2)
+  (reduce :
+    ∀ (x : I → SwitchRing.GroupRing R (SwitchRing.Switches ι p)),
+      pr
+          ((SwitchRing.readVector ((algebraMap C (DualNumber C)).comp ((algebraMap k C).comp ρ)) t sq hc'
+              (SwitchRing.flow C I))
+            x) =
+        redV x)
+  (added : e.Added H K₀) (P : r.Fits H F')
+  (u : ScalarRealization.Data (e.old B) ((roots.χ actFld).comp X.π) N' (e.filters B O'))
+  (v : ScalarRealization.Data A (((roots.χ actFld).comp X.π).comp r.φ) N O)
+  (cond : ∀ (j : U), ScalarRealization.Conditions (((roots.χ actFld).comp X.π).comp (B.loc j)) (O' j)) (i : T₀ ↪ S)
+  (extra : ∀ w ∉ Set.range ⇑i, r.j w ∉ Set.range ⇑e.i)
+  (matchOld :
+    ∀ (z : T₀) (b : (j : U) → ⋯.H2),
+      ((e.drop B).contribution ⋯ u z ⋯) (b (e.i z)) = (r.contribution ⋯ v (i z) ⋯) (b (r.j (i z))))
+  (van : ScalarRealization.Compact.Vanishing ((roots.χ actFld).comp X.π) N')
+  (van' : ScalarRealization.Compact.Vanishing (((roots.χ actFld).comp X.π).comp r.φ) N)
+  (scalars : ∀ (a : k), red'.ρ ((algebraMap k (DualNumber C)) a) = a) (norm : D'.Normalized v)
+  (normSrc : D.model.Normalized v) (site_eq : X.full = e.old B) (filters_eq : HEq X.O (e.filters B O'))
+  (diagram_eq : HEq E K₀) (scalar_eq : HEq small u)
+  (reps :
+    ∀ (j : d),
+      ∃ z, (↑z = fun g => pr ((Jet.incl C) (Y₀.x.global (Y₀.π (r.φ g)) j))) ∧ (ResidualRows.classOfGlobal G) z = b j)
+  (n₀ : ℕ) (nil : RingHom.ker jred.ρ.toRingHom ^ (n₀ + 1) = ⊥)
+  (high : ∀ (i j : d), ActionSwitch.Sources.target places eqχ odd i j ∈ RingHom.ker jred.ρ.toRingHom ^ n₀) :
+  Δ.map ⇑(SwitchRing.readAt ((algebraMap C (DualNumber C)).comp ((algebraMap k C).comp ρ)) t sq hc') =
+    Pairing.deform 0 (ActionSwitch.Sources.target places eqχ odd)
+def Selmer.SwitchRing.Frame.Arithmetic.ColumnsAgree.{u_1, u_2, u_3} : {R : Type u_1} →
+  {T : Type u_2} →
+    {Γ : Type u_3} →
+      [inst : CommRing R] →
+        [inst_1 : AddCommGroup T] →
+          [inst_2 : Module R T] →
+            [inst_3 : Group Γ] →
+              ((SwitchRing.Frame.Two → R) ≃ₗ[R] T) →
+                (Γ →* Module.End R T) →
+                  {J k A : Type} →
+                    [inst_4 : CommRing J] →
+                      [inst_5 : StarRing J] →
+                        [inst_6 : Field k] →
+                          [inst_7 : Finite k] →
+                            {p : ℕ} →
+                              {C : Cyclo.Data J k p} →
+                                (R →+* J) →
+                                  [inst : AddCommGroup A] →
+                                    [inst_8 : Module (↥C.order) A] →
+                                      {N : Γ → Filter Γ} →
+                                        {M : Γ →* AddMonoid.End A} →
+                                          (D : C.Geometric M N SwitchRing.Frame.Two) →
+                                            (SwitchRing.Frame.Two → D.T) →
+                                              [inst : NeZero p] → (Additive Γ →+ Fin p) → Prop :=
+fun {R} {T} {Γ} [CommRing R] [AddCommGroup T] [Module R T] [Group Γ] b L {J k A} [CommRing J] [StarRing J] [Field k]
+    [Finite k] {p} {C} f [AddCommGroup A] [Module (↥C.order) A] {N} {M} D u [NeZero p] χ =>
+  ∀ (g : Γ) (i : SwitchRing.Frame.Two) (n : ℕ),
+    (M g) (↑(u i) n) =
+      C.rootInOrder ^ ↑(-χ (Additive.ofMul g)) •
+        ∑ j, D.O.approx n ((KummerPreimage.baseMatrices L b f) g j i) • ↑(u j) n
+Selmer.SwitchRing.Frame.Arithmetic.of_columns.{u_1, u_2, u_3, u_4} {R : Type u_1} {T : Type u_2} {Γ : Type u_3}
+  [CommRing R] [AddCommGroup T] [Module R T] [Group Γ] (b : (SwitchRing.Frame.Two → R) ≃ₗ[R] T)
+  (L : Γ →* Module.End R T) {J k A : Type} [CommRing J] [StarRing J] [Field k] [Finite k] {p : ℕ} {C : Cyclo.Data J k p}
+  (f : R →+* J) [AddCommGroup A] [Module (↥C.order) A] {N : Γ → Filter Γ} {M : Γ →* AddMonoid.End A}
+  (D : C.Geometric M N SwitchRing.Frame.Two) (u : SwitchRing.Frame.Two → D.T) [NeZero p] (χ : Additive Γ →+ Fin p)
+  {ι : Type u_4} [Fintype ι] [DecidableEq ι] [IsDomain R] (P : T →ₗ[R] T →ₗ[R] R) (alt : ∀ (x : T), (P x) x = 0)
+  (nz : ∃ x y, (P x) y ≠ 0) (d : Γ →* R) (equiv : ∀ (g : Γ) (x y : T), (P ((L g) x)) ((L g) y) = d g * (P x) y)
+  (fixed : ∀ (x : R), star (f x) = f x) (first : ∀ (i : SwitchRing.Frame.Two), ↑(u i) 1 = ↑(D.first (Pi.single i 1)))
+  (agree : SwitchRing.Frame.Arithmetic.ColumnsAgree b L f D u χ) :
+  let B₀ := KummerPreimage.baseMatrices L b f;
+  let a := SwitchRing.Frame.Arithmetic.baseline C χ B₀;
+  ∃ E,
+    D.frameMatrix E = a ∧
+      SwitchRing.Frame.HasDet a ((↑f).comp d) ∧
+        (∀ (i : SwitchRing.Frame.Two), E (Pi.single i 1) = u i) ∧
+          (∀ (x : SwitchRing.Frame.Two → J), (D.tower.t 1) (E x) = ↑(D.first (⇑C.ρ ∘ x))) ∧
+            ∃ (act : ∀ (g : Γ) (x : SwitchRing.Frame.Two → J), E ((a g).mulVec x) = (D.action g) (E x)),
+              ∀ (ψ : ι → Additive Γ →+ Fin p) (e : ι → Fin p) (g : Γ),
+                (SwitchRing.Frame.reduce
+                        (SwitchRing.Frame.Arithmetic.baseline C (SwitchRing.Frame.Arithmetic.total χ ψ e) B₀) C.ρ)
+                      g =
+                    (SwitchRing.Frame.reduce B₀ C.ρ) g ∧
+                  (∀ (x : SwitchRing.Frame.Two → J),
+                      ((SwitchRing.specialized a (SwitchRing.Frame.Arithmetic.ν ψ) (SwitchRing.character ⋯ e)) g) x =
+                        (SwitchRing.Frame.Arithmetic.negative C (SwitchRing.Frame.Arithmetic.total χ ψ e)) g •
+                          (B₀ g).mulVec x) ∧
+                    ∀ (m : ℕ),
+                      (∀ (x : SwitchRing.Frame.Two → SwitchRing.Frame.B C m ι),
+                          (SwitchRing.vector (SwitchRing.character ⋯ e))
+                              (((SwitchRing.universal (SwitchRing.Frame.reduce a (C.fJ m))
+                                    (SwitchRing.Frame.Arithmetic.ν ψ))
+                                  g)
+                                x) =
+                            (C.fJ m)
+                                ((SwitchRing.Frame.Arithmetic.negative C (SwitchRing.Frame.Arithmetic.total χ ψ e)) g) •
+                              ((SwitchRing.Frame.reduce B₀ (C.fJ m)) g).mulVec
+                                ((SwitchRing.vector (SwitchRing.character ⋯ e)) x)) ∧
+                        let c := ⋯;
+                        ∀ (n : ℕ) (x : SwitchRing.Frame.Two → J),
+                          (((SwitchRing.geometricLayers c
+                                      (SwitchRing.Frame.atLevel C a (SwitchRing.Frame.Arithmetic.ν ψ) m)
+                                      (SwitchRing.Frame.atResidue C a)).twisted
+                                  (SwitchRing.character ⋯ e))
+                                g)
+                              ((KummerPreimage.Tower.pointAt c n) x) =
+                            (KummerPreimage.Tower.pointAt c n)
+                              ((SwitchRing.Frame.Arithmetic.negative C (SwitchRing.Frame.Arithmetic.total χ ψ e)) g •
+                                (B₀ g).mulVec x)
+Selmer.SwitchRing.Frame.Arithmetic.signed_family.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9} {J k : Type} [CommRing J]
+  [StarRing J] [Field k] [StarRing k] [TrivialStar k] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι]
+  [DecidableEq ι] {p m : ℕ} [NeZero p] (C : Cyclo.Data J k p) (hm : 0 < m) {R : Type u_3} {T : Type u_4} [CommRing R]
+  [AddCommGroup T] [Module R T] (bR : (SwitchRing.Frame.Two → R) ≃ₗ[R] T) (L : Γ →* Module.End R T) (dR : Γ →* R)
+  (f : R →+* J) (χ : Additive Γ →+ Fin p) (ψ : ι → Additive Γ →+ Fin p) [Finite k] {S : Type u_5} [Fintype S]
+  {A : Boundary.Sites Γ S} {N : Γ → Filter Γ} {O : (v : S) → A.D v → Filter (A.D v)}
+  (Q :
+    SwitchRing.FixedDiagram A N O
+      (SwitchRing.Frame.reduce (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) (C.fJ m))
+      (SwitchRing.Frame.Arithmetic.ν ψ))
+  (G :
+    ContinuousFibre.Diagram A
+      (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) C.ρ) N O)
+  {E : Type} [AddCommGroup E] [Module (↥C.order) E] {geom : Γ →* AddMonoid.End E}
+  (D : C.Geometric geom N SwitchRing.Frame.Two) (u : SwitchRing.Frame.Two → D.T) {r : ℕ} (bound : m ≤ (p - 1) * r)
+  {ω : Γ →* ZMod (p ^ r)} {H : ScalarRealization.Conditions (SwitchRing.Frame.smallChar C ((↑f).comp dR)) N}
+  {K : ∀ (v : S), ScalarRealization.Conditions ((SwitchRing.Frame.smallChar C ((↑f).comp dR)).comp (A.loc v)) (O v)}
+  {I : (v : S) → ⋯.H2 →ₗ[k] k} {Λ : Type u_6} {Z : Type u_7} {t : Type u_8} [Group Λ] [Fintype t] [DecidableEq t]
+  {q : Λ →* Γ} {M : Λ → Filter Λ} {inertia : Z → Subgroup Λ} {l : S → ℕ} (b : Basis t k (ResidualRows.GlobalSelmer G))
+  (sites : AllPlaces.Retained A O q M)
+  [FiniteDimensional k
+      (ResidualRows.PlaceH1
+        (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) C.ρ)
+        N)]
+  [FiniteDimensional k (ContinuousTail.H2 G)]
+  [∀ (v : S),
+      FiniteDimensional k
+        (ResidualRows.HAt A
+          (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) C.ρ)
+          O v)]
+  [∀ (v : S), FiniteDimensional k (ContinuousTail.LocalH2 G v)] [IsDomain R] (P : T →ₗ[R] T →ₗ[R] R)
+  (alt : ∀ (x : T), (P x) x = 0) (nz : ∃ x y, (P x) y ≠ 0)
+  (equiv : ∀ (g : Γ) (x y : T), (P ((L g) x)) ((L g) y) = dR g * (P x) y) (fixed : ∀ (x : R), star (f x) = f x)
+  (first : ∀ (i : SwitchRing.Frame.Two), ↑(u i) 1 = ↑(D.first (Pi.single i 1)))
+  (agree : SwitchRing.Frame.Arithmetic.ColumnsAgree bR L f D u χ) (cover : AllPlaces.Cover q N M inertia)
+  (large : 2 < p) (det : ∀ (g : Γ), (SwitchRing.Frame.coeff C ⋯ bound) (ω g) = (C.fJ m) (((↑f).comp dR) g)) (s : S)
+  (silent : (G.pos s).u0 = ⊥) (lc : Primitive.LC₁ N ⇑ω)
+  (inj : Function.Injective ⇑(LinearMap.pi fun v => ScalarRealization.res (A.loc v) H ⋯ ⋯))
+  (roots :
+    (w : S) →
+      ArithInv.LocalRoots (SwitchRing.Frame.reduction C hm D bound) (ω.comp (A.loc w))
+        ((SwitchRing.Frame.smallChar C ((↑f).comp dR)).comp (A.loc w)) (O w) p (p ^ (r - 1)))
+  (v : S) (z : ↥(MixedTrace.cycles (ω.comp (A.loc v)) (O v)))
+  (one : (I v) (⋯.cls ⟨fun g i => (SwitchRing.Frame.reduction C hm D bound) (↑z g i), ⋯⟩) = 1) (glcd : ArithDual.CD k N)
+  (loccd : ∀ (v : S), ArithDual.CD k (O v))
+  (recip : ∀ (x : H.H2), ∑ v, (I v) ((ScalarRealization.res (A.loc v) H ⋯ ⋯) x) = 0)
+  (ex : ScalarRealization.Compact.Exact H K ⋯ I) (hi : ∀ (v : S), Function.Injective ⇑(I v))
+  (glEuler :
+    Module.finrank k
+        (ResidualRows.PlaceH1
+          (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) C.ρ)
+          N) =
+      Module.finrank k (ContinuousTail.H2 G) + ∑ v, l v)
+  (locEuler :
+    ∀ (v : S),
+      Module.finrank k
+          (ResidualRows.HAt A
+            (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+              C.ρ)
+            O v) =
+        2 * (Module.finrank k (ContinuousTail.LocalH2 G v) + l v))
+  (tate :
+    ∀ (v : S),
+      Module.finrank k (ContinuousTail.LocalH2 G v) ≤
+        Module.finrank k
+          ↥(LinearMap.ker
+              (FibreSubgroup.principal
+                ((SwitchRing.Frame.action
+                      (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) C.ρ).comp
+                  (A.loc v))))) :
+  ∃ e,
+    ∃ (ha :
+      SwitchRing.Frame.HasDet (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+        ((↑f).comp dR))
+      (act :
+      ∀ (g : Γ) (x : SwitchRing.Frame.Two → J),
+        e (((SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) g).mulVec x) =
+          (D.action g) (e x)),
+      D.frameMatrix e = SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f) ∧
+        (∀ (i : SwitchRing.Frame.Two), e (Pi.single i 1) = u i) ∧
+          (∀ (x : SwitchRing.Frame.Two → J), (D.tower.t 1) (e x) = ↑(D.first (⇑C.ρ ∘ x))) ∧
+            (∀ (t : ι → Fin p) (g : Γ),
+                (SwitchRing.Frame.reduce
+                        (SwitchRing.Frame.Arithmetic.baseline C (SwitchRing.Frame.Arithmetic.total χ ψ t)
+                          (KummerPreimage.baseMatrices L bR f))
+                        C.ρ)
+                      g =
+                    (SwitchRing.Frame.reduce (KummerPreimage.baseMatrices L bR f) C.ρ) g ∧
+                  (∀ (x : SwitchRing.Frame.Two → J),
+                      ((SwitchRing.specialized
+                              (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+                              (SwitchRing.Frame.Arithmetic.ν ψ) (SwitchRing.character ⋯ t))
+                            g)
+                          x =
+                        (SwitchRing.Frame.Arithmetic.negative C (SwitchRing.Frame.Arithmetic.total χ ψ t)) g •
+                          ((KummerPreimage.baseMatrices L bR f) g).mulVec x) ∧
+                    ∀ (m : ℕ),
+                      (∀ (x : SwitchRing.Frame.Two → SwitchRing.Frame.B C m ι),
+                          (SwitchRing.vector (SwitchRing.character ⋯ t))
+                              (((SwitchRing.universal
+                                    (SwitchRing.Frame.reduce
+                                      (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+                                      (C.fJ m))
+                                    (SwitchRing.Frame.Arithmetic.ν ψ))
+                                  g)
+                                x) =
+                            (C.fJ m)
+                                ((SwitchRing.Frame.Arithmetic.negative C (SwitchRing.Frame.Arithmetic.total χ ψ t)) g) •
+                              ((SwitchRing.Frame.reduce (KummerPreimage.baseMatrices L bR f) (C.fJ m)) g).mulVec
+                                ((SwitchRing.vector (SwitchRing.character ⋯ t)) x)) ∧
+                        let c := ⋯;
+                        ∀ (n : ℕ) (x : SwitchRing.Frame.Two → J),
+                          (((SwitchRing.geometricLayers c
+                                      (SwitchRing.Frame.atLevel C
+                                        (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+                                        (SwitchRing.Frame.Arithmetic.ν ψ) m)
+                                      (SwitchRing.Frame.atResidue C
+                                        (SwitchRing.Frame.Arithmetic.baseline C χ
+                                          (KummerPreimage.baseMatrices L bR f)))).twisted
+                                  (SwitchRing.character ⋯ t))
+                                g)
+                              ((KummerPreimage.Tower.pointAt c n) x) =
+                            (KummerPreimage.Tower.pointAt c n)
+                              ((SwitchRing.Frame.Arithmetic.negative C (SwitchRing.Frame.Arithmetic.total χ ψ t)) g •
+                                ((KummerPreimage.baseMatrices L bR f) g).mulVec x)) ∧
+              ∀
+                (Y :
+                  (v : S) →
+                    SwitchRing.Frame.ComputedSite C hm
+                      (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+                      (SwitchRing.Frame.Arithmetic.ν ψ) ((↑f).comp dR) Q G D e act v (l v)),
+                (∀ (v : S), Function.Injective ⇑(ArithDual.localCup ⋯ ⋯ ⋯)) →
+                  Function.Injective ⇑(ArithDual.compactCup G ⋯) →
+                    (2 ≤ m → Function.Injective (SwitchRing.specialize ⋯)) ∧
+                      ∃ trace,
+                        (trace.inv v) z = 1 ∧
+                          (∀ (T : MixedTrace.Data A ω N O), (T.inv v) z = 1 → T = trace) ∧
+                            ArithInv.Matches trace ⋯ I ∧
+                              (∀
+                                  (data :
+                                    trace.Input ⋯ (SwitchRing.Frame.intoGroup C ⋯ bound ι)
+                                      (SwitchRing.Frame.transition C hm
+                                        (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+                                        (SwitchRing.Frame.Arithmetic.ν ψ) ((↑f).comp dR) ⋯)
+                                      (WeilTower.Family.charts Y)),
+                                  data.model.Normalized (ScalarRealization.Data.ofLocal A H K ⋯ I recip)) ∧
+                                SwitchRing.Frame.Simultaneous C hm (SwitchRing.Frame.Arithmetic.ν ψ) ⋯ ⋯ bound trace
+                                  (WeilTower.Family.charts Y) ⋯ (WeilTower.Family.places Y) b sites
+def Selmer.Line.Process.FixedInputs.{u_1, u_2, u_3, u_4} : {Γ : Type} →
+  [inst : Group Γ] →
+    {k : Type u_1} →
+      [inst_1 : Field k] →
+        {A : Line.Plane Γ k} →
+          {Ω : Type u_2} →
+            {H : Type u_3} →
+              {R : Type u_4} →
+                [inst_2 : Fintype Ω] →
+                  [inst_3 : AddCommGroup R] →
+                    [inst_4 : Module k R] →
+                      Line.Process Ω H Γ → Trials.Law Ω → Line.Classes A R → (Γ → Filter Γ) → ℕ → ℚ → Prop :=
+fun {Γ} [Group Γ] {k} [Field k] {A} {Ω} {H} {R} [Fintype Ω] [AddCommGroup R] [Module k R] B μ X N m ε =>
+  ∀ t < m,
+    ∀ (a : Ω),
+      B.good t a →
+        B.ok t a →
+          ∃ G C x,
+            ∃ (_ : Finite G),
+              ∃ x_2 ρ η inertia degree,
+                Nat.card G * Nat.card k ≤ degree ∧
+                  Primitive.LC₁ N ⇑ρ ∧
+                    A.Determinant η ∧
+                      A.Cyclotomic η (X.rep X.z) ∧
+                        A.OddLevel η ∧
+                          (∀ (b : Ω), B.seen t b = B.seen t a → A.Width η (B.fr t b)) ∧
+                            ∀ r ∉ X.line,
+                              B.stays (X.rep r) t a →
+                                ∃ M,
+                                  M.ρ = ρ ∧
+                                    (∀ (u : Γ), inertia u → ρ u = 1 ∧ X.rep r u = 0) ∧
+                                      M.Generated ∧ (M.FixedQuadratics → B.ComparisonOn μ M N inertia degree ε t a)
+def Selmer.Line.Process.ComparisonOn.{u_1, u_2, u_3} : {Γ G C : Type} →
+  [inst : Group Γ] →
+    [inst_1 : Group G] →
+      [inst_2 : CommGroup C] →
+        {k : Type u_1} →
+          [inst_3 : Field k] →
+            {A : Line.Plane Γ k} →
+              {η : Γ →* C} →
+                {z x : Γ → k} →
+                  {Ω : Type u_2} →
+                    {H : Type u_3} →
+                      [inst_4 : Fintype Ω] →
+                        Line.Process Ω H Γ →
+                          Trials.Law Ω → Line.Record A η z x G → (Γ → Filter Γ) → (Γ → Prop) → ℕ → ℚ → ℕ → Ω → Prop :=
+fun {Γ G C} [Group Γ] [Group G] [CommGroup C] {k} [Field k] {A} {η} {z x} {Ω} {H} [Fintype Ω] B μ M N inertia d ε i a =>
+  ∀ [inst_5 : Fintype M.Q],
+    Function.Surjective ⇑M.π →
+      Nat.card M.Q ≤ d →
+        Primitive.LC₁ N ⇑M.π →
+          (∀ (u : Γ), inertia u → M.π u = 1) →
+            M.OldQuadratics →
+              ∀ (T : M.Q → Prop),
+                (∀ (g : M.Q), M.plane.Width M.character g → ∀ (s : M.Q), T (s * g * s⁻¹) ↔ T g) →
+                  (μ.mass fun b => B.seen i b = B.seen i a ∧ T (M.π (B.fr i b))) ≤
+                    (↑(Fintype.card { g // T ↑g }) / ↑(Fintype.card (M.plane.Samples M.character)) + ε) *
+                      μ.mass fun b => B.seen i b = B.seen i a
+structure Selmer.Line.PrimeTable.{u_9, u_10} (Ω' : Type u_9) (Γ : Type u_10) (m : ℕ) : Type (max u_10 u_9)
+number of parameters: 3
+fields:
+  Selmer.Line.PrimeTable.primes : Ω' → Finset ℕ
+  Selmer.Line.PrimeTable.prime : ∀ (a : Ω'), ∀ q ∈ self.primes a, 2 ≤ q ∧ ∀ (d : ℕ), d ∣ q → d = 1 ∨ d = q
+  Selmer.Line.PrimeTable.fr : (a : Ω') → { x // x ∈ self.primes a } → Γ
+  Selmer.Line.PrimeTable.effective : (a : Ω') → { x // x ∈ self.primes a } → Prop
+  Selmer.Line.PrimeTable.select : (a : Ω') → Fin m ↪ { x // x ∈ self.primes a }
+  Selmer.Line.PrimeTable.active : ∀ (a : Ω') (t : Fin m), self.effective a ((self.select a) t)
+constructor:
+  Selmer.Line.PrimeTable.mk.{u_9, u_10} {Ω' : Type u_9} {Γ : Type u_10} {m : ℕ} (primes : Ω' → Finset ℕ)
+    (prime : ∀ (a : Ω'), ∀ q ∈ primes a, 2 ≤ q ∧ ∀ (d : ℕ), d ∣ q → d = 1 ∨ d = q)
+    (fr : (a : Ω') → { x // x ∈ primes a } → Γ) (effective : (a : Ω') → { x // x ∈ primes a } → Prop)
+    (select : (a : Ω') → Fin m ↪ { x // x ∈ primes a }) (active : ∀ (a : Ω') (t : Fin m), effective a ((select a) t)) :
+    Line.PrimeTable Ω' Γ m
+def Selmer.Line.LocallyComputed.{u_1, u_2, u_4, u_8, u_9, u_10, u_11, u_12, u_13} : {Γ : Type} →
+  {k : Type u_1} →
+    {R : Type u_2} →
+      {Ω' : Type u_4} →
+        {Λ : Type u_8} →
+          [inst : Group Γ] →
+            [inst_1 : Field k] →
+              [inst_2 : AddCommGroup R] →
+                [inst_3 : Module k R] →
+                  {L : Type u_9} →
+                    {V : Type u_10} →
+                      {U : Type u_11} →
+                        {Z : Type u_12} →
+                          {T : Type u_13} →
+                            [inst_4 : AddCommGroup L] →
+                              [inst_5 : Module k L] →
+                                [inst_6 : AddCommGroup V] →
+                                  [inst_7 : Module k V] →
+                                    [inst_8 : AddCommGroup U] →
+                                      [inst_9 : Module k U] →
+                                        [inst_10 : AddCommGroup Z] →
+                                          [inst_11 : Module k Z] →
+                                            [inst_12 : AddCommGroup T] →
+                                              [inst_13 : Module k T] →
+                                                {i : L →ₗ[k] V} →
+                                                  {j : V →ₗ[k] R} →
+                                                    [inst_14 : Fintype k] →
+                                                      {m : ℕ} →
+                                                        Line.Plane Γ k →
+                                                          (Γ → Filter Γ) →
+                                                            Line.LocalProfile k R Λ →
+                                                              Line.PrimeTable Ω' Γ m →
+                                                                Ω' → Λ → Line.Diagram i j U Z T → ℕ → Prop :=
+fun {Γ} {k} {R} {Ω'} {Λ} [Group Γ] [Field k] [AddCommGroup R] [Module k R] {L} {V} {U} {Z} {T} [AddCommGroup L]
+    [Module k L] [AddCommGroup V] [Module k V] [AddCommGroup U] [Module k U] [AddCommGroup Z] [Module k Z]
+    [AddCommGroup T] [Module k T] {i} {j} [Fintype k] {m} A N C W a l D d =>
+  Line.DescentModel A N D d ∧
+    ∃ h ranks,
+      (∀ (q : { x // x ∈ W.primes a }), Line.Good k (W.flag A a q) (h q) (ranks q)) ∧
+        Module.finrank k L + Line.h0 A.m + (C.inv l + ∑ q, h q) =
+            Module.finrank k U + Line.h0 A.l + Module.finrank k ↥(LinearMap.ker D.m) ∧
+          Module.finrank k ↥D.IL = C.cond l + ∑ q, ranks q
+structure Selmer.Line.Poisson.Distribution.{u_1} {F : Type u_1} [Field F] [LinearOrder F] (b : F) : Type u_1
+number of parameters: 4
+parents:
+  Selmer.Line.Poisson.Distribution.toWeights : Line.Poisson.Weights b
+fields:
+  Selmer.Line.Poisson.Weights.w : ℕ → F
+  Selmer.Line.Poisson.Weights.nonneg : ∀ (i : ℕ), 0 ≤ self.w i
+  Selmer.Line.Poisson.Weights.step : ∀ (i : ℕ), (↑i + 1) * self.w (i + 1) = b ^ 2 * self.w i
+  Selmer.Line.Poisson.Weights.total : ∀ (K : ℕ), ∑ i ∈ Finset.range K, self.w i ≤ 1
+  Selmer.Line.Poisson.Distribution.positive : 0 < b
+  Selmer.Line.Poisson.Distribution.prob : (ℕ → Prop) → F
+  Selmer.Line.Poisson.Distribution.norm : (self.prob fun x => True) = 1
+  Selmer.Line.Poisson.Distribution.series : ∀ (A : ℕ → Prop),
+      IsLUB {x | ∃ K, b ^ 2 ≤ ↑K ∧ x = self.test K A} (self.prob A)
+constructor:
+  Selmer.Line.Poisson.Distribution.mk.{u_1} {F : Type u_1} [Field F] [LinearOrder F] {b : F}
+    (toWeights : Line.Poisson.Weights b) (positive : 0 < b) (prob : (ℕ → Prop) → F) (norm : (prob fun x => True) = 1)
+    (series : ∀ (A : ℕ → Prop), IsLUB {x | ∃ K, b ^ 2 ≤ ↑K ∧ x = toWeights.test K A} (prob A)) :
+    Line.Poisson.Distribution b
+field notation resolution order:
+  Selmer.Line.Poisson.Distribution, Selmer.Line.Poisson.Weights
+def Selmer.Line.Poisson.Independent.CountEstimate.{u_1, u_2, u_3} : {F : Type u_1} →
+  [inst : Field F] →
+    [inst_1 : LinearOrder F] →
+      {b : F} →
+        {Λ : Type u_2} →
+          {Ω : Type u_3} →
+            [inst_2 : Fintype Λ] →
+              [inst_3 : Fintype Ω] → Line.Poisson.Independent Λ b → Trials.Law Ω → (Ω → Λ) → (Ω → ℕ) → F → Prop :=
+fun {F} [Field F] [LinearOrder F] {b} {Λ} {Ω} [Fintype Λ] [Fintype Ω] M ν retain n τ =>
+  ∀ (E : Λ → ℕ → Prop), |↑(ν.mass fun a => E (retain a) (n a)) - M.prob E| ≤ τ
+Selmer.Line.poisson_bound.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13, u_14, u_15} {Γ : Type}
+  {k : Type u_1} {R : Type u_2} {Ω : Type u_3} {Ω' : Type u_4} {H : Type u_5} {I : Type u_6} {S : Type u_7}
+  {Λ : Type u_8} [Group Γ] [Field k] [AddCommGroup R] [Module k R] {A : Line.Plane Γ k} {X : Line.Classes A R}
+  {N : Γ → Filter Γ} {L : Type u_9} {V : Type u_10} {U : Type u_11} {Z : Type u_12} {T : Type u_13} [AddCommGroup L]
+  [Module k L] [AddCommGroup V] [Module k V] [AddCommGroup U] [Module k U] [AddCommGroup Z] [Module k Z]
+  [AddCommGroup T] [Module k T] {i : L →ₗ[k] V} {j : V →ₗ[k] R} [Fintype k] {m : ℕ} [Fintype Ω] [Fintype Ω']
+  (B : Line.Process Ω H Γ) (μ : Trials.Law Ω) (ν : Trials.Law Ω') [FiniteDimensional k U] [FiniteDimensional k T]
+  [FiniteDimensional k L] [FiniteDimensional k V] [FiniteDimensional k R] [Fintype H] [Fintype I] {F : Type u_14}
+  [Field F] [LinearOrder F] [IsStrictOrderedRing F] [Fintype Λ] (Y : Line.Global X N i j)
+  (D : Ω' → Line.Diagram i j U Z T) (P : Primitive.Places S Γ N) (ns : A.Nonsplit) (distinct : ∃ c, A.l c ≠ A.m c)
+  (prime : Line.PrimeField k) (odd : 2 ≠ 0) (pt : ∀ (a : Ω'), (D a).PT)
+  (inj : (∀ (g : Γ), A.m g = 1) → Primitive.InjectiveH₂ P A.l)
+  (localLift : ∀ (a : Ω'), ∀ x ∈ (D a).SM, Line.Liftable A P (X.rep x)) (C : Line.LocalProfile k R Λ) (retain : Ω' → Λ)
+  (W : Line.PrimeTable Ω' Γ m) (d : Ω' → ℕ) (raw : ∀ (a : Ω'), Line.LocallyComputed A N C W a (retain a) (D a) (d a))
+  (high : Prop) (cycl : (∀ (g : Γ), A.m g = 1) → X.z ≠ 0) (lost : Ω' → Prop)
+  (profile : ∀ (a : Ω'), ¬lost a → Nonempty (Line.Profile X (D a).SM (C.fixed (retain a)) high))
+  (tests : ∀ (a : Ω') (t : Fin m), Line.Test X (D a).SM (W.read a t)) (τ : I → Γ) (base : Submodule k R)
+  (unram : ∀ (x : R), (∀ (i : I), X.rep x (τ i) = 0) → x ∈ base) {r : ℕ}
+  (gap : Module.finrank k ↥base + Fintype.card I + r ≤ m) {ε δ : ℚ} (pos : 0 ≤ ε)
+  (small : ↑m * (↑(Fintype.card k) * ε) ≤ 1 / 2) (adapt : B.Adapted m) (analytic : B.FixedInputs μ X N m ε)
+  (transfer :
+    (ν.mass fun a => Line.Process.escaped X m (W.read a)) ≤ (μ.mass fun a => Line.Process.escaped X m (B.read m a)) + δ)
+  {b η : F} (M : Line.Poisson.Independent Λ b) (count : M.CountEstimate ν retain (W.count A) η) :
+  (∀ (a : Ω'), m ≤ W.count A a ∧ W.count A a ≤ d a + C.bound + 2) ∧
+    M.CountEstimate ν retain d
+      (↑(ν.mass lost + ((μ.mass fun a => ¬B.good m a) + 2 / ↑(Fintype.card k) ^ r + δ)) + η + ↑(C.bound + 2) * (1 / b))
+inductive Selmer.Line.Slice.{u_1, u_2, u_3} : {Λ : Type u_1} →
+  {Ω₀ : Type u_2} →
+    [inst : Fintype Ω₀] → Trials.Law Ω₀ → (Ω₀ → Λ) → (Ω₀ → ℕ) → (Ω₀ → ℕ) → (Λ → ℤ) → (Ω₀ → Prop) → ℚ → Prop
+number of parameters: 9
+constructors:
+Selmer.Line.Slice.discard : ∀ {Λ : Type u_1} {Ω₀ : Type u_2} [inst : Fintype Ω₀] {μ₀ : Trials.Law Ω₀} {retain₀ : Ω₀ → Λ}
+  {n₀ d₀ : Ω₀ → ℕ} {s : Λ → ℤ} {cell : Ω₀ → Prop}, Line.Slice μ₀ retain₀ n₀ d₀ s cell (μ₀.mass cell)
+Selmer.Line.Slice.tested : ∀ {Λ : Type u_1} {Ω₀ : Type u_2} [inst : Fintype Ω₀] {μ₀ : Trials.Law Ω₀} {retain₀ : Ω₀ → Λ}
+  {n₀ d₀ : Ω₀ → ℕ} {s : Λ → ℤ} {cell : Ω₀ → Prop} {Γ k R Ω Ω' H I S L V U Z T : Type} [inst_1 : Group Γ]
+  [inst_2 : Field k] [inst_3 : AddCommGroup R] [inst_4 : Module k R] {A : Line.Plane Γ k} {X : Line.Classes A R}
+  {N : Γ → Filter Γ} [inst_5 : AddCommGroup L] [inst_6 : Module k L] [inst_7 : AddCommGroup V] [inst_8 : Module k V]
+  [inst_9 : AddCommGroup U] [inst_10 : Module k U] [inst_11 : AddCommGroup Z] [inst_12 : Module k Z]
+  [inst_13 : AddCommGroup T] [inst_14 : Module k T] {i : L →ₗ[k] V} {j : V →ₗ[k] R} [inst_15 : Fintype k] {m : ℕ}
+  [inst_16 : Fintype Ω] [inst_17 : Fintype Ω'] (B : Line.Process Ω H Γ) (μ : Trials.Law Ω) (ν : Trials.Law Ω')
+  [inst_18 : FiniteDimensional k U] [inst_19 : FiniteDimensional k T] [inst_20 : FiniteDimensional k L]
+  [inst_21 : FiniteDimensional k V] [inst_22 : FiniteDimensional k R] [inst_23 : Fintype H] [inst_24 : Fintype I],
+  Line.Global X N i j →
+    ∀ (D : Ω' → Line.Diagram i j U Z T) (P : Primitive.Places S Γ N),
+      A.Nonsplit →
+        (∃ c, A.l c ≠ A.m c) →
+          Line.PrimeField k →
+            2 ≠ 0 →
+              (∀ (a : Ω'), (D a).PT) →
+                ((∀ (g : Γ), A.m g = 1) → Primitive.InjectiveH₂ P A.l) →
+                  (∀ (a : Ω'), ∀ x ∈ (D a).SM, Line.Liftable A P (X.rep x)) →
+                    ∀ (C : Line.LocalProfile k R Λ) (retain : Ω' → Λ) (W : Line.PrimeTable Ω' Γ m) (d : Ω' → ℕ),
+                      (∀ (a : Ω'), Line.LocallyComputed A N C W a (retain a) (D a) (d a)) →
+                        ∀ (high : Prop),
+                          ((∀ (g : Γ), A.m g = 1) → X.z ≠ 0) →
+                            ∀ (lost : Ω' → Prop),
+                              (∀ (a : Ω'), ¬lost a → Nonempty (Line.Profile X (D a).SM (C.fixed (retain a)) high)) →
+                                (∀ (a : Ω') (t : Fin m), Line.Test X (D a).SM (W.read a t)) →
+                                  ∀ (τ : I → Γ) (base : Submodule k R),
+                                    (∀ (x : R), (∀ (i : I), X.rep x (τ i) = 0) → x ∈ base) →
+                                      ∀ {r : ℕ},
+                                        Module.finrank k ↥base + Fintype.card I + r ≤ m →
+                                          ∀ {ε δ : ℚ},
+                                            0 ≤ ε →
+                                              ↑m * (↑(Fintype.card k) * ε) ≤ 1 / 2 →
+                                                B.Adapted m →
+                                                  B.RelativeInputs μ X N m ε →
+                                                    (ν.mass fun a => Line.Process.escaped X m (W.read a)) ≤
+                                                        (μ.mass fun a => Line.Process.escaped X m (B.read m a)) + δ →
+                                                      ∀ (push : Ω' → Ω₀),
+                                                        (∀ (E : Ω₀ → Prop),
+                                                            (μ₀.mass fun a => cell a ∧ E a) =
+                                                              μ₀.mass cell * ν.mass fun a => E (push a)) →
+                                                          (∀ (a : Ω'),
+                                                              s (retain₀ (push a)) = C.shift X high (retain a)) →
+                                                            (∀ (a : Ω'), n₀ (push a) = W.count A a) →
+                                                              (∀ (a : Ω'), d₀ (push a) = d a) →
+                                                                Line.Slice μ₀ retain₀ n₀ d₀ s cell
+                                                                  (μ₀.mass cell *
+                                                                    (ν.mass lost +
+                                                                      ((μ.mass fun a => ¬B.good m a) +
+                                                                          2 / ↑(Fintype.card k) ^ r +
+                                                                        δ)))
+Selmer.Line.stratified.{u_1, u_2, u_3, u_4, u_5} {Λ : Type u_1} {Ω₀ : Type u_2} [Fintype Ω₀] (μ₀ : Trials.Law Ω₀)
+  (retain₀ : Ω₀ → Λ) (n₀ d₀ : Ω₀ → ℕ) (s : Λ → ℤ) {F : Type u_3} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  [Fintype Λ] {H : Type u_4} [Fintype H] (hist : Ω₀ → H) (err : H → ℚ)
+  (cells : ∀ (h : H), Line.Slice μ₀ retain₀ n₀ d₀ s (fun a => hist a = h) (err h)) {B : ℕ}
+  (size : ∀ (l : Λ), |s l| ≤ ↑B) {b η : F} (M : Line.Poisson.Independent Λ b)
+  (count : M.CountEstimate μ₀ retain₀ n₀ η) : M.CountEstimate μ₀ retain₀ d₀ (↑(∑ h, err h) + η + ↑B * (1 / b))
+def Selmer.Line.Record.RelativeQuadratics.{u_1} : {Γ G C : Type} →
+  [inst : Group Γ] →
+    [inst_1 : Group G] →
+      [inst_2 : CommGroup C] →
+        {k : Type u_1} →
+          [inst_3 : Field k] →
+            {A : Line.Plane Γ k} → {η : Γ →* C} → {z x : Γ → k} → (M : Line.Record A η z x G) → Subgroup M.Q → Prop :=
+fun {Γ G C} [Group Γ] [Group G] [CommGroup C] {k} [Field k] {A} {η} {z x} M S =>
+  ∀ (D : Type) [inst_4 : Group D],
+    (∀ (d : D), d ^ 2 = 1) → ∀ (χ : ↥S →* D), ∃ ψ, ψ.comp (M.diagonalOn S).rangeRestrict = χ
+Selmer.Line.Record.diagonal_level.{u_1} {Γ G C : Type} [Group Γ] [Group G] [CommGroup C] {k : Type u_1} [Field k]
+  {A : Line.Plane Γ k} {η : Γ →* C} {z x : Γ → k} (M : Line.Record A η z x G) :
+  (M.diagonalOn M.character.ker).range = (A.residual.comp η.ker.subtype).range
+Selmer.Line.Record.level_quadratic.{u_1} {Γ G C : Type} [Group Γ] [Group G] [CommGroup C] {k : Type u_1} [Field k]
+  {A : Line.Plane Γ k} {η : Γ →* C} {z x : Γ → k} (M : Line.Record A η z x G) (prime : Line.PrimeField k) (odd : 2 ≠ 0)
+  (gen : M.Generated) (hz : A.Closed z) : M.RelativeQuadratics M.character.ker
+def Selmer.Line.Process.RelativeInputs.{u_1, u_2, u_3, u_4} : {Γ : Type} →
+  [inst : Group Γ] →
+    {k : Type u_1} →
+      [inst_1 : Field k] →
+        {A : Line.Plane Γ k} →
+          {Ω : Type u_2} →
+            {H : Type u_3} →
+              {R : Type u_4} →
+                [inst_2 : Fintype Ω] →
+                  [inst_3 : AddCommGroup R] →
+                    [inst_4 : Module k R] →
+                      Line.Process Ω H Γ → Trials.Law Ω → Line.Classes A R → (Γ → Filter Γ) → ℕ → ℚ → Prop :=
+fun {Γ} [Group Γ] {k} [Field k] {A} {Ω} {H} {R} [Fintype Ω] [AddCommGroup R] [Module k R] B μ X N m ε =>
+  ∀ t < m,
+    ∀ (a : Ω),
+      B.good t a →
+        B.ok t a →
+          ∃ G C x,
+            ∃ (_ : Finite G),
+              ∃ x_2 ρ η inertia degree,
+                Nat.card G * Nat.card k ≤ degree ∧
+                  Primitive.LC₁ N ⇑ρ ∧
+                    A.Determinant η ∧
+                      A.Cyclotomic η (X.rep X.z) ∧
+                        (∀ (b : Ω), B.seen t b = B.seen t a → A.Width η (B.fr t b)) ∧
+                          ∀ r ∉ X.line,
+                            B.stays (X.rep r) t a →
+                              ∃ M,
+                                M.ρ = ρ ∧
+                                  (∀ (u : Γ), inertia u → ρ u = 1 ∧ X.rep r u = 0) ∧
+                                    M.Generated ∧ (M.AtLevel → B.ComparisonOn μ M N inertia degree ε t a)
+def Selmer.Line.Record.AtLevel.{u_1} : {Γ G C : Type} →
+  [inst : Group Γ] →
+    [inst_1 : Group G] →
+      [inst_2 : CommGroup C] →
+        {k : Type u_1} →
+          [inst_3 : Field k] → {A : Line.Plane Γ k} → {η : Γ →* C} → {z x : Γ → k} → Line.Record A η z x G → Prop :=
+fun {Γ G C} [Group Γ] [Group G] [CommGroup C] {k} [Field k] {A} {η} {z x} M =>
+  (M.diagonalOn M.character.ker).range ≤ A.residual.range ∧
+    (M.diagonalOn M.character.ker).range = (A.residual.comp η.ker.subtype).range ∧
+      M.RelativeQuadratics M.character.ker ∧
+        ∀ (T : Type) [inst_4 : Group T] (f : T →* ↥M.character.ker),
+          Function.Surjective ⇑f →
+            (∀ t ∈ f.ker, ∃ n, Odd n ∧ t ^ n = 1) →
+              ∀ (D : Type) [inst_5 : Group D],
+                (∀ (d : D), d ^ 2 = 1) →
+                  ∀ (χ : T →* D), ∃ ψ, ψ.comp ((M.diagonalOn M.character.ker).rangeRestrict.comp f) = χ
+structure Selmer.Line.Poisson.Weights.{u_1} {F : Type u_1} [Field F] [LinearOrder F] (b : F) : Type u_1
+number of parameters: 4
+fields:
+  Selmer.Line.Poisson.Weights.w : ℕ → F
+  Selmer.Line.Poisson.Weights.nonneg : ∀ (i : ℕ), 0 ≤ self.w i
+  Selmer.Line.Poisson.Weights.step : ∀ (i : ℕ), (↑i + 1) * self.w (i + 1) = b ^ 2 * self.w i
+  Selmer.Line.Poisson.Weights.total : ∀ (K : ℕ), ∑ i ∈ Finset.range K, self.w i ≤ 1
+constructor:
+  Selmer.Line.Poisson.Weights.mk.{u_1} {F : Type u_1} [Field F] [LinearOrder F] {b : F} (w : ℕ → F)
+    (nonneg : ∀ (i : ℕ), 0 ≤ w i) (step : ∀ (i : ℕ), (↑i + 1) * w (i + 1) = b ^ 2 * w i)
+    (total : ∀ (K : ℕ), ∑ i ∈ Finset.range K, w i ≤ 1) : Line.Poisson.Weights b
+structure Selmer.Line.LocalProfile.{u_9, u_10, u_11} (k : Type u_9) (R : Type u_10) (Λ : Type u_11) [Field k]
+  [AddCommGroup R] [Module k R] : Type (max u_10 u_11)
+number of parameters: 6
+fields:
+  Selmer.Line.LocalProfile.inv : Λ → ℕ
+  Selmer.Line.LocalProfile.cond : Λ → ℕ
+  Selmer.Line.LocalProfile.fixed : Λ → Submodule k R
+  Selmer.Line.LocalProfile.bound : ℕ
+  Selmer.Line.LocalProfile.uniform : ∀ (l : Λ), |↑(self.cond l) - ↑(self.inv l)| ≤ ↑self.bound
+constructor:
+  Selmer.Line.LocalProfile.mk.{u_9, u_10, u_11} {k : Type u_9} {R : Type u_10} {Λ : Type u_11} [Field k]
+    [AddCommGroup R] [Module k R] (inv cond : Λ → ℕ) (fixed : Λ → Submodule k R) (bound : ℕ)
+    (uniform : ∀ (l : Λ), |↑(cond l) - ↑(inv l)| ≤ ↑bound) : Line.LocalProfile k R Λ
+def Selmer.Line.LocalProfile.shift.{u_1, u_2, u_8} : {Γ : Type} →
+  {k : Type u_1} →
+    {R : Type u_2} →
+      {Λ : Type u_8} →
+        [inst : Group Γ] →
+          [inst_1 : Field k] →
+            [inst_2 : AddCommGroup R] →
+              [inst_3 : Module k R] →
+                {A : Line.Plane Γ k} → Line.LocalProfile k R Λ → Line.Classes A R → Prop → Λ → ℤ :=
+fun {Γ} {k} {R} {Λ} [Group Γ] [Field k] [AddCommGroup R] [Module k R] {A} C X high l =>
+  ↑(C.cond l) - ↑(C.inv l) - 2 * ↑(Line.h0 A.m) + 2 * if (∀ (g : Γ), A.m g = 1) ∧ high ∧ X.z ∈ C.fixed l then 1 else 0
+Selmer.Line.Poisson.Distribution.translate.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {b : F} (P : Line.Poisson.Distribution b) (A : ℕ → Prop) (c : ℤ) :
+  |(P.prob fun i => A (↑i + c).toNat) - P.prob A| ≤ ↑c.natAbs * (1 / b)
+Selmer.Line.retained_bound.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13, u_14} {Γ : Type}
+  {k : Type u_1} {R : Type u_2} {Ω : Type u_3} {Ω' : Type u_4} {H : Type u_5} {I : Type u_6} {S : Type u_7}
+  {Λ : Type u_8} [Group Γ] [Field k] [AddCommGroup R] [Module k R] {A : Line.Plane Γ k} {X : Line.Classes A R}
+  {N : Γ → Filter Γ} {L : Type u_9} {V : Type u_10} {U : Type u_11} {Z : Type u_12} {T : Type u_13} [AddCommGroup L]
+  [Module k L] [AddCommGroup V] [Module k V] [AddCommGroup U] [Module k U] [AddCommGroup Z] [Module k Z]
+  [AddCommGroup T] [Module k T] {i : L →ₗ[k] V} {j : V →ₗ[k] R} [Fintype k] {m : ℕ} [Fintype Ω] [Fintype Ω']
+  (B : Line.Process Ω H Γ) (μ : Trials.Law Ω) (ν : Trials.Law Ω') [FiniteDimensional k U] [FiniteDimensional k T]
+  [FiniteDimensional k L] [FiniteDimensional k V] [FiniteDimensional k R] [Fintype H] [Fintype I]
+  (Y : Line.Global X N i j) (D : Ω' → Line.Diagram i j U Z T) (P : Primitive.Places S Γ N) (ns : A.Nonsplit)
+  (distinct : ∃ c, A.l c ≠ A.m c) (prime : Line.PrimeField k) (odd : 2 ≠ 0) (pt : ∀ (a : Ω'), (D a).PT)
+  (inj : (∀ (g : Γ), A.m g = 1) → Primitive.InjectiveH₂ P A.l)
+  (localLift : ∀ (a : Ω'), ∀ x ∈ (D a).SM, Line.Liftable A P (X.rep x)) (C : Line.LocalProfile k R Λ) (retain : Ω' → Λ)
+  (W : Line.PrimeTable Ω' Γ m) (d : Ω' → ℕ) (raw : ∀ (a : Ω'), Line.LocallyComputed A N C W a (retain a) (D a) (d a))
+  (high : Prop) (cycl : (∀ (g : Γ), A.m g = 1) → X.z ≠ 0) (lost : Ω' → Prop)
+  (profile : ∀ (a : Ω'), ¬lost a → Nonempty (Line.Profile X (D a).SM (C.fixed (retain a)) high))
+  (tests : ∀ (a : Ω') (t : Fin m), Line.Test X (D a).SM (W.read a t)) (τ : I → Γ) (base : Submodule k R)
+  (unram : ∀ (x : R), (∀ (i : I), X.rep x (τ i) = 0) → x ∈ base) {r : ℕ}
+  (gap : Module.finrank k ↥base + Fintype.card I + r ≤ m) {ε δ : ℚ} (pos : 0 ≤ ε)
+  (small : ↑m * (↑(Fintype.card k) * ε) ≤ 1 / 2) (adapt : B.Adapted m) (step : Line.Process.Estimates X B μ m ε)
+  (transfer :
+    (ν.mass fun a => Line.Process.escaped X m (W.read a)) ≤
+      (μ.mass fun a => Line.Process.escaped X m (B.read m a)) + δ) :
+  (∀ (l : Λ), |C.shift X high l| ≤ ↑C.bound + 2) ∧
+    (∀ (a : Ω'), m ≤ W.count A a ∧ W.count A a ≤ d a + C.bound + 2) ∧
+      (ν.mass fun a => ↑(d a) ≠ ↑(W.count A a) + C.shift X high (retain a)) ≤
+        ν.mass lost + ((μ.mass fun a => ¬B.good m a) + 2 / ↑(Fintype.card k) ^ r + δ)
+Selmer.Line.Slice.tested.{u_1, u_2, u_3} {Λ : Type u_1} {Ω₀ : Type u_2} [Fintype Ω₀] {μ₀ : Trials.Law Ω₀}
+  {retain₀ : Ω₀ → Λ} {n₀ d₀ : Ω₀ → ℕ} {s : Λ → ℤ} {cell : Ω₀ → Prop} {Γ k R Ω Ω' H I S L V U Z T : Type} [Group Γ]
+  [Field k] [AddCommGroup R] [Module k R] {A : Line.Plane Γ k} {X : Line.Classes A R} {N : Γ → Filter Γ}
+  [AddCommGroup L] [Module k L] [AddCommGroup V] [Module k V] [AddCommGroup U] [Module k U] [AddCommGroup Z]
+  [Module k Z] [AddCommGroup T] [Module k T] {i : L →ₗ[k] V} {j : V →ₗ[k] R} [Fintype k] {m : ℕ} [Fintype Ω]
+  [Fintype Ω'] (B : Line.Process Ω H Γ) (μ : Trials.Law Ω) (ν : Trials.Law Ω') [FiniteDimensional k U]
+  [FiniteDimensional k T] [FiniteDimensional k L] [FiniteDimensional k V] [FiniteDimensional k R] [Fintype H]
+  [Fintype I] (Y : Line.Global X N i j) (D : Ω' → Line.Diagram i j U Z T) (P : Primitive.Places S Γ N) (ns : A.Nonsplit)
+  (distinct : ∃ c, A.l c ≠ A.m c) (prime : Line.PrimeField k) (odd : 2 ≠ 0) (pt : ∀ (a : Ω'), (D a).PT)
+  (inj : (∀ (g : Γ), A.m g = 1) → Primitive.InjectiveH₂ P A.l)
+  (localLift : ∀ (a : Ω'), ∀ x ∈ (D a).SM, Line.Liftable A P (X.rep x)) (C : Line.LocalProfile k R Λ) (retain : Ω' → Λ)
+  (W : Line.PrimeTable Ω' Γ m) (d : Ω' → ℕ) (raw : ∀ (a : Ω'), Line.LocallyComputed A N C W a (retain a) (D a) (d a))
+  (high : Prop) (cycl : (∀ (g : Γ), A.m g = 1) → X.z ≠ 0) (lost : Ω' → Prop)
+  (profile : ∀ (a : Ω'), ¬lost a → Nonempty (Line.Profile X (D a).SM (C.fixed (retain a)) high))
+  (tests : ∀ (a : Ω') (t : Fin m), Line.Test X (D a).SM (W.read a t)) (τ : I → Γ) (base : Submodule k R)
+  (unram : ∀ (x : R), (∀ (i : I), X.rep x (τ i) = 0) → x ∈ base) {r : ℕ}
+  (gap : Module.finrank k ↥base + Fintype.card I + r ≤ m) {ε δ : ℚ} (pos : 0 ≤ ε)
+  (small : ↑m * (↑(Fintype.card k) * ε) ≤ 1 / 2) (adapt : B.Adapted m) (analytic : B.RelativeInputs μ X N m ε)
+  (transfer :
+    (ν.mass fun a => Line.Process.escaped X m (W.read a)) ≤ (μ.mass fun a => Line.Process.escaped X m (B.read m a)) + δ)
+  (push : Ω' → Ω₀)
+  (law : ∀ (E : Ω₀ → Prop), (μ₀.mass fun a => cell a ∧ E a) = μ₀.mass cell * ν.mass fun a => E (push a))
+  (fixed : ∀ (a : Ω'), s (retain₀ (push a)) = C.shift X high (retain a)) (num : ∀ (a : Ω'), n₀ (push a) = W.count A a)
+  (dim : ∀ (a : Ω'), d₀ (push a) = d a) :
+  Line.Slice μ₀ retain₀ n₀ d₀ s cell
+    (μ₀.mass cell * (ν.mass lost + ((μ.mass fun a => ¬B.good m a) + 2 / ↑(Fintype.card k) ^ r + δ)))
+def Selmer.Line.Process.escaped.{u_1, u_2, u_3} : {Γ : Type u_1} →
+  {k : Type u_2} →
+    {R : Type u_3} →
+      [inst : Group Γ] →
+        [inst_1 : Field k] →
+          [inst_2 : AddCommGroup R] →
+            [inst_3 : Module k R] → {A : Line.Plane Γ k} → Line.Classes A R → (m : ℕ) → (Fin m → Γ) → Prop :=
+fun {Γ} {k} {R} [Group Γ] [Field k] [AddCommGroup R] [Module k R] {A} X m f =>
+  ∃ r ∉ X.line, ∀ (i : Fin m), X.rep r (f i) = 0
+def Selmer.Line.DescentModel.{u_1, u_2, u_9, u_10, u_11, u_12, u_13} : {Γ : Type} →
+  {k : Type u_1} →
+    {R : Type u_2} →
+      [inst : Group Γ] →
+        [inst_1 : Field k] →
+          [inst_2 : AddCommGroup R] →
+            [inst_3 : Module k R] →
+              {L : Type u_9} →
+                {V : Type u_10} →
+                  {U : Type u_11} →
+                    {Z : Type u_12} →
+                      {T : Type u_13} →
+                        [inst_4 : AddCommGroup L] →
+                          [inst_5 : Module k L] →
+                            [inst_6 : AddCommGroup V] →
+                              [inst_7 : Module k V] →
+                                [inst_8 : AddCommGroup U] →
+                                  [inst_9 : Module k U] →
+                                    [inst_10 : AddCommGroup Z] →
+                                      [inst_11 : Module k Z] →
+                                        [inst_12 : AddCommGroup T] →
+                                          [inst_13 : Module k T] →
+                                            {i : L →ₗ[k] V} →
+                                              {j : V →ₗ[k] R} →
+                                                [inst_14 : Fintype k] →
+                                                  Line.Plane Γ k → (Γ → Filter Γ) → Line.Diagram i j U Z T → ℕ → Prop :=
+fun {Γ} {k} {R} [Group Γ] [Field k] [AddCommGroup R] [Module k R] {L} {V} {U} {Z} {T} [AddCommGroup L] [Module k L]
+    [AddCommGroup V] [Module k V] [AddCommGroup U] [Module k U] [AddCommGroup Z] [Module k Z] [AddCommGroup T]
+    [Module k T] {i} {j} [Fintype k] A N D d =>
+  ∃ O M I x x_1 x_2 f r J H sites loc Y F Q,
+    Y.Preimage F Q ∧
+      GlobalTorsion.Orbits H N ∧
+        Finite ↥(Line.Descent.fixed H) ∧
+          (∀ (g : Γ) (v : k × k), (J g) v = A.act g v) ∧
+            Nat.card ↥(Duality.Torsion (↥(GlobalTorsion.Infinite F H Q)) r) = Fintype.card k ^ d ∧
+              Nonempty (↥D.SV ≃ₗ[k] ↥(FibreSubgroup.Sel F))
+def Selmer.ArithInv.Matches.{u_1, u_2, u_3} : {Γ : Type u_1} →
+  {S : Type u_2} →
+    {k : Type u_3} →
+      [inst : Field k] →
+        [inst_1 : Group Γ] →
+          [inst_2 : Fintype S] →
+            {n : ℕ} →
+              {θ : ZMod n →+* k} →
+                {ω : Γ →* ZMod n} →
+                  {χ : Γ →* k} →
+                    {N : Γ → Filter Γ} →
+                      {A : Boundary.Sites Γ S} →
+                        {O : (v : S) → A.D v → Filter (A.D v)} →
+                          {K : ∀ (v : S), ScalarRealization.Conditions (χ.comp (A.loc v)) (O v)} →
+                            MixedTrace.Data A ω N O → (∀ (g : Γ), θ (ω g) = χ g) → ((v : S) → ⋯.H2 →ₗ[k] k) → Prop :=
+fun {Γ} {S} {k} [Field k] [Group Γ] [Fintype S] {n} {θ} {ω} {χ} {N} {A} {O} {K} T char I =>
+  ∀ (v : S) (z : ↥(MixedTrace.cycles (ω.comp (A.loc v)) (O v))),
+    θ ((T.inv v) z) = (I v) (⋯.cls ⟨fun g i => θ (↑z g i), ⋯⟩)
+def Selmer.MixedModel.Data.Normalized.{u_1, u_2, u_3, u_4, u_5, u_6} : {E : Type u_1} →
+  {k : Type u_2} →
+    {V : Type u_3} →
+      {W : Type u_4} →
+        {Γ : Type u_5} →
+          {S : Type u_6} →
+            [inst : CommRing E] →
+              [inst_1 : StarRing E] →
+                [inst_2 : Finite E] →
+                  [inst_3 : Field k] →
+                    [inst_4 : StarRing k] →
+                      [inst_5 : AddCommGroup V] →
+                        [inst_6 : Module E V] →
+                          [inst_7 : AddCommGroup W] →
+                            [inst_8 : Module k W] →
+                              [inst_9 : Group Γ] →
+                                {A : Boundary.Sites Γ S} →
+                                  {N : Γ → Filter Γ} →
+                                    {O : (v : S) → A.D v → Filter (A.D v)} →
+                                      {L : Γ →* Module.End E V} →
+                                        {L₀ : Γ →* Module.End k W} →
+                                          {F : ContinuousFibre.Diagram A L N O} →
+                                            {G : ContinuousFibre.Diagram A L₀ N O} →
+                                              {f : Translation.Form E V} →
+                                                {f₀ : Translation.Form k W} →
+                                                  {χ : Γ →* E} →
+                                                    {χ₀ : Γ →* k} →
+                                                      {p : V →+ W} →
+                                                        {red : ContinuousFibre.Chart.Transition p f χ f₀ χ₀ L L₀} →
+                                                          {charts :
+                                                              ContinuousFibre.Chart.Family p (RingHom.ker red.ρ) f χ f₀
+                                                                χ₀ F G} →
+                                                            MixedModel.Data red charts →
+                                                              [inst : Fintype S] →
+                                                                ScalarRealization.Data A χ₀ N O → Prop :=
+fun {E} {k} {V} {W} {Γ} {S} [CommRing E] [StarRing E] [Finite E] [Field k] [StarRing k] [AddCommGroup V] [Module E V]
+    [AddCommGroup W] [Module k W] [Group Γ] {A} {N} {O} {L} {L₀} {F} {G} {f} {f₀} {χ} {χ₀} {p} {red} {charts} D
+    [Fintype S] v =>
+  ∀ (w : (a : S) → ↥(ScalarRealization.cycles (χ₀.comp (A.loc a)) (O a))),
+    (ResidualRows.reducedTrace A ⋯ D.tr) (0, fun a => ↑(w a)) = v.base (0, fun a => ↑(w a))
+@[reducible] def Selmer.SwitchRing.Frame.ComputedSite.{u_1, u_2, u_3} : {J k : Type} →
+  [inst : CommRing J] →
+    [inst_1 : StarRing J] →
+      [inst_2 : Field k] →
+        [inst_3 : StarRing k] →
+          [inst_4 : TrivialStar k] →
+            {Γ : Type u_1} →
+              {ι : Type u_2} →
+                [inst_5 : Group Γ] →
+                  [inst_6 : Fintype ι] →
+                    [inst_7 : DecidableEq ι] →
+                      {p m : ℕ} →
+                        [inst_8 : NeZero p] →
+                          (C : Cyclo.Data J k p) →
+                            0 < m →
+                              (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J) →
+                                (ν : Γ →* SwitchRing.Switches ι p) →
+                                  (Γ →* J) →
+                                    [inst_9 : Finite k] →
+                                      {S : Type u_3} →
+                                        {A : Boundary.Sites Γ S} →
+                                          {N : Γ → Filter Γ} →
+                                            {O : (v : S) → A.D v → Filter (A.D v)} →
+                                              SwitchRing.FixedDiagram A N O (SwitchRing.Frame.reduce a (C.fJ m)) ν →
+                                                ContinuousFibre.Diagram A (SwitchRing.Frame.action a C.ρ) N O →
+                                                  {E : Type} →
+                                                    [inst_10 : AddCommGroup E] →
+                                                      [inst_11 : Module (↥C.order) E] →
+                                                        {geom : Γ →* AddMonoid.End E} →
+                                                          (D : C.Geometric geom N SwitchRing.Frame.Two) →
+                                                            (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] D.T) →
+                                                              (∀ (g : Γ) (x : SwitchRing.Frame.Two → J),
+                                                                  e ((a g).mulVec x) = (D.action g) (e x)) →
+                                                                S → ℕ → Type (max 0 u_2) :=
+fun {J k} [CommRing J] [StarRing J] [Field k] [StarRing k] [TrivialStar k] {Γ} {ι} [Group Γ] [Fintype ι] [DecidableEq ι]
+    {p m} [NeZero p] C hm a ν d [Finite k] {S} {A} {N} {O} Q G {E} [AddCommGroup E] [Module (↥C.order) E] {geom} D e act
+    v l =>
+  WeilTower.Site ⋯ (SwitchRing.Frame.atLevel C a ν m) (SwitchRing.Frame.atResidue C a) Q G
+    (SwitchRing.Frame.transition C hm a ν d ⋯) ⋯ hm v l
+inductive Selmer.PrimeWindow.Tested : {ι : Type} →
+  {X R : ι → Type} →
+    (v : (i : ι) → X i → R i) →
+      {U : Type} →
+        {good : ℕ → Prop} →
+          Support.BadFields U good →
+            ℕ →
+              ℕ →
+                ℕ →
+                  ℕ →
+                    ℕ →
+                      ℕ →
+                        ℕ →
+                          ℕ →
+                            ℕ →
+                              ℕ →
+                                ℕ →
+                                  ℕ →
+                                    Finset ℕ →
+                                      Finset ℕ → (Exposure.Outcome v → Prop) → (Exposure.Outcome v → Prop) → Prop
+number of parameters: 23
+constructors:
+Selmer.PrimeWindow.Tested.step : ∀ {ι : Type} {X R : ι → Type} {v : (i : ι) → X i → R i} {U : Type} {good : ℕ → Prop}
+  {F : Support.BadFields U good} {T m r D Q d c J b b₀ Y₀ N : ℕ} {a a' : Finset ℕ}
+  {history accept : Exposure.Outcome v → Prop} {O P : Finset ℕ},
+  O ⊆ a →
+    P ⊆ a ∪ a' →
+      ∀ {G M A B X₀ Y Z k₀ : Type} {p k : ℕ} [inst : Fintype G] [inst_1 : Fintype M] [inst_2 : Fintype A]
+        [inst_3 : Fintype B] [inst_4 : DecidableEq B] [inst_5 : Group G] [inst_6 : Group M] [inst_7 : NeZero p]
+        [inst_8 : Fintype X₀] [inst_9 : Fintype Y] [inst_10 : Fintype Z] [inst_11 : Field k₀]
+        (L : Selection.Model G M A B p k) (ρ : M →* Scalar.Plane k₀) (g : Y → G) (live : Y → Prop) (W E : A → Prop)
+        (H : ℚ) (fields : PrimeWindow.Fields F P B p k),
+        PrimeWindow.Window X₀ Y Z T m d c J b H P live →
+          Fintype.card M ≤ D →
+            p ^ k ≤ Q →
+              Function.Surjective ⇑L.r →
+                Function.Surjective L.cl →
+                  Atoms.ClassLabel L.cl →
+                    Odd p →
+                      ↑p = 0 →
+                        Scalar.Full ρ →
+                          Scalar.Special ρ →
+                            (∀ (s : M), ρ s = 1 → ∃ n, s ^ p ^ n = 1) →
+                              PrimeWindow.RawEstimates L X₀ Z g live fields Y₀ N D Q (H / Rates.scale m T) →
+                                ∀ (i : ι) (marks : PrimeWindow.Listing v L g W i) (S : Finset ι),
+                                  i ∉ S →
+                                    ∀ (x : Exposure.Outcome v),
+                                      (∀ (z : Exposure.Outcome v), history z → z.fst = x.fst) →
+                                        (∀ (h : Exposure.Sample v x.fst),
+                                            Exposure.Past S fun y => history ⟨x.fst, (h, y)⟩) →
+                                          (∀ (z : Exposure.Outcome v),
+                                              history z → marks.success live E ↑(z.snd.2 i) → accept z) →
+                                            (∃ s, L.condition (marks.read (x.fst i)) (fun y => W y ∧ E y) s) →
+                                              PrimeWindow.Controlled L O T b₀ m r (marks.read (x.fst i)) W →
+                                                PrimeWindow.Tested v F T m r D Q d c J b b₀ Y₀ N a a' history accept
+structure Selmer.SwitchRing.Frame.Arithmetic.TateData.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {E : Type u_2} {R : Type u_3}
+  {k : Type u_4} [Group Γ] [AddCommGroup E] [CommRing R] [Field k] (p : ℕ) (ρ : R →+* k) (H : Γ →* AddMonoid.End E)
+  (N : Γ → Filter Γ) : Type (max u_2 u_4)
+number of parameters: 12
+fields:
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.prime : Irreducible p
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.size : Nat.card k = p
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.ker : ∀ (x : R), ρ x = 0 ↔ ↑p ∣ x
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.uniform : KummerPreimage.Uniformizer ↑p
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.complete : KummerPreimage.Complete ↑p
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.orbit : ∀ (x : E), Primitive.LC₁ N fun g => (H g) x
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.divisible : ∀ (x : E), ∃ y, p • y = x
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.first : (SwitchRing.Frame.Two → k) ≃+ ↥(AddMonoidHom.ker ↑p)
+constructor:
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.mk.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {E : Type u_2} {R : Type u_3}
+    {k : Type u_4} [Group Γ] [AddCommGroup E] [CommRing R] [Field k] {p : ℕ} {ρ : R →+* k} {H : Γ →* AddMonoid.End E}
+    {N : Γ → Filter Γ} (prime : Irreducible p) (size : Nat.card k = p) (ker : ∀ (x : R), ρ x = 0 ↔ ↑p ∣ x)
+    (uniform : KummerPreimage.Uniformizer ↑p) (complete : KummerPreimage.Complete ↑p)
+    (orbit : ∀ (x : E), Primitive.LC₁ N fun g => (H g) x) (divisible : ∀ (x : E), ∃ y, p • y = x)
+    (first : (SwitchRing.Frame.Two → k) ≃+ ↥(AddMonoidHom.ker ↑p)) : SwitchRing.Frame.Arithmetic.TateData p ρ H N
+structure Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {E : Type u_2}
+  {R : Type u_3} {k : Type u_4} [Group Γ] [AddCommGroup E] [CommRing R] [Field k] [Finite k] {p : ℕ} {ρ : R →+* k}
+  {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ} (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (d : Γ →* R) :
+  Type (max u_2 u_3)
+number of parameters: 15
+fields:
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.pair : (n : ℕ) →
+      D.torsion n →+ D.torsion n →+ SwitchRing.Frame.Arithmetic.TateData.coeff p R n
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.alt : ∀ (n : ℕ) (x : D.torsion n), ((self.pair n) x) x = 0
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.first : ∃ x y, ((self.pair 1) x) y ≠ 0
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.step : ∀ (n : ℕ) (x y : D.torsion (n + 1)),
+      (SwitchRing.Frame.Arithmetic.TateData.lower p R n) (((self.pair (n + 1)) x) y) =
+        ((self.pair n) (D.descend n x)) (D.descend n y)
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.equiv : ∀ (n : ℕ) (g : Γ) (x y : D.torsion n),
+      ((self.pair n) (D.translate n g x)) (D.translate n g y) =
+        (SwitchRing.Frame.Arithmetic.TateData.proj p R n) (d g) * ((self.pair n) x) y
+constructor:
+  Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.mk.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {E : Type u_2}
+    {R : Type u_3} {k : Type u_4} [Group Γ] [AddCommGroup E] [CommRing R] [Field k] [Finite k] {p : ℕ} {ρ : R →+* k}
+    {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ} {D : SwitchRing.Frame.Arithmetic.TateData p ρ H N} {d : Γ →* R}
+    (pair : (n : ℕ) → D.torsion n →+ D.torsion n →+ SwitchRing.Frame.Arithmetic.TateData.coeff p R n)
+    (alt : ∀ (n : ℕ) (x : D.torsion n), ((pair n) x) x = 0) (first : ∃ x y, ((pair 1) x) y ≠ 0)
+    (step :
+      ∀ (n : ℕ) (x y : D.torsion (n + 1)),
+        (SwitchRing.Frame.Arithmetic.TateData.lower p R n) (((pair (n + 1)) x) y) =
+          ((pair n) (D.descend n x)) (D.descend n y))
+    (equiv :
+      ∀ (n : ℕ) (g : Γ) (x y : D.torsion n),
+        ((pair n) (D.translate n g x)) (D.translate n g y) =
+          (SwitchRing.Frame.Arithmetic.TateData.proj p R n) (d g) * ((pair n) x) y) :
+    D.WeilLevels d
+structure Selmer.SwitchRing.Frame.Arithmetic.Augment.{u_1, u_2, u_3, u_4} {J : Type u_1} {k : Type u_2} [CommRing J]
+  [StarRing J] [Field k] {p : ℕ} [NeZero p] (C : Cyclo.Data J k p) (E : Type u_3) (A : Type u_4) [AddCommGroup E]
+  [AddCommGroup A] [Module (↥C.order) A] : Type (max u_3 u_4)
+number of parameters: 13
+fields:
+  Selmer.SwitchRing.Frame.Arithmetic.Augment.coord : A →+ Fin p → E
+  Selmer.SwitchRing.Frame.Arithmetic.Augment.inj : Function.Injective ⇑self.coord
+  Selmer.SwitchRing.Frame.Arithmetic.Augment.sum_zero : ∀ (a : A), ∑ i, self.coord a i = 0
+  Selmer.SwitchRing.Frame.Arithmetic.Augment.onto : ∀ (y : Fin p → E), ∑ i, y i = 0 → ∃ a, self.coord a = y
+  Selmer.SwitchRing.Frame.Arithmetic.Augment.root : ∀ (a : A) (i : Fin p),
+      self.coord (C.rootInOrder • a) i = self.coord a (i + 1)
+constructor:
+  Selmer.SwitchRing.Frame.Arithmetic.Augment.mk.{u_1, u_2, u_3, u_4} {J : Type u_1} {k : Type u_2} [CommRing J]
+    [StarRing J] [Field k] {p : ℕ} [NeZero p] {C : Cyclo.Data J k p} {E : Type u_3} {A : Type u_4} [AddCommGroup E]
+    [AddCommGroup A] [Module (↥C.order) A] (coord : A →+ Fin p → E) (inj : Function.Injective ⇑coord)
+    (sum_zero : ∀ (a : A), ∑ i, coord a i = 0) (onto : ∀ (y : Fin p → E), ∑ i, y i = 0 → ∃ a, coord a = y)
+    (root : ∀ (a : A) (i : Fin p), coord (C.rootInOrder • a) i = coord a (i + 1)) :
+    SwitchRing.Frame.Arithmetic.Augment C E A
+def Selmer.SwitchRing.Frame.Arithmetic.normZero.{u_1} : (p : ℕ) →
+  (E : Type u_1) → [inst : AddCommGroup E] → AddSubgroup (Fin p → E) :=
+fun p E [AddCommGroup E] => { carrier := {x | ∑ i, x i = 0}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+def Selmer.SwitchRing.Frame.Arithmetic.rotate.{u_1} : (p : ℕ) →
+  (E : Type u_1) →
+    [inst : AddCommGroup E] → [inst_1 : NeZero p] → AddMonoid.End (SwitchRing.Frame.Arithmetic.Tuples p E) :=
+fun p E [AddCommGroup E] [NeZero p] => { toFun := fun x => ⟨fun i => ↑x (i + 1), ⋯⟩, map_zero' := ⋯, map_add' := ⋯ }
+def Selmer.SwitchRing.Frame.Arithmetic.pointScalar.{u_3} : {Γ : Type u_3} →
+  [inst : Group Γ] →
+    {J k : Type} →
+      [inst_1 : CommRing J] →
+        [inst_2 : StarRing J] →
+          [inst_3 : Field k] →
+            {p : ℕ} → [inst_4 : NeZero p] → (C : Cyclo.Data J k p) → (Additive Γ →+ Fin p) → Γ →* ↥C.order :=
+fun {Γ} [Group Γ] {J k} [CommRing J] [StarRing J] [Field k] {p} [NeZero p] C χ =>
+  { toFun := fun g => C.rootInOrder ^ ↑(-χ (Additive.ofMul g)), map_one' := ⋯, map_mul' := ⋯ }
+def Selmer.SwitchRing.Frame.Arithmetic.total.{u_1, u_2} : {p : ℕ} →
+  [inst : NeZero p] →
+    {Γ : Type u_1} →
+      {ι : Type u_2} →
+        [inst_1 : Group Γ] →
+          (Additive Γ →+ Fin p) →
+            (ι → Additive Γ →+ Fin p) → [inst_2 : Fintype ι] → (ι → Fin p) → Additive Γ →+ Fin p :=
+fun {p} [NeZero p] {Γ} {ι} [Group Γ] χ ψ [Fintype ι] e =>
+  { toFun := fun g => χ g + ∑ i, e i * (ψ i) g, map_zero' := ⋯, map_add' := ⋯ }
+Selmer.SwitchRing.Frame.Arithmetic.TateData.domain.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {E : Type u_2} {R : Type u_3}
+  {k : Type u_4} [Group Γ] [AddCommGroup E] [CommRing R] [Field k] {p : ℕ} {ρ : R →+* k} {H : Γ →* AddMonoid.End E}
+  {N : Γ → Filter Γ} (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) : IsDomain R
+Selmer.SwitchRing.Frame.Arithmetic.TateData.coefficient.{u_1, u_2, u_3, u_4, u_5} {Γ : Type u_1} {E : Type u_2}
+  {R : Type u_3} {J : Type u_4} {k : Type u_5} [Group Γ] [AddCommGroup E] [CommRing R] [CommRing J] [StarRing J]
+  [Field k] [Finite k] {p : ℕ} {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (C : Cyclo.Data J k p) (complete : KummerPreimage.Complete C.π) :
+  R →+* J
+Selmer.SwitchRing.Frame.Arithmetic.TateData.coefficient_unique.{u_1, u_2, u_3, u_4, u_5} {Γ : Type u_1} {E : Type u_2}
+  {R : Type u_3} {J : Type u_4} {k : Type u_5} [Group Γ] [AddCommGroup E] [CommRing R] [CommRing J] [StarRing J]
+  [Field k] [Finite k] {p : ℕ} {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (C : Cyclo.Data J k p) (complete : KummerPreimage.Complete C.π)
+  (f : R →+* J) : f = D.coefficient C complete
+Selmer.SwitchRing.Frame.Arithmetic.TateData.coefficient_injective.{u_1, u_2, u_3, u_4, u_5} {Γ : Type u_1}
+  {E : Type u_2} {R : Type u_3} {J : Type u_4} {k : Type u_5} [Group Γ] [AddCommGroup E] [CommRing R] [CommRing J]
+  [StarRing J] [Field k] [Finite k] {p : ℕ} {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (C : Cyclo.Data J k p) (complete : KummerPreimage.Complete C.π) :
+  Function.Injective ⇑(D.coefficient C complete)
+Selmer.SwitchRing.Frame.Arithmetic.TateData.coefficient_precision.{u_1, u_2, u_3, u_4, u_5} {Γ : Type u_1}
+  {E : Type u_2} {R : Type u_3} {J : Type u_4} {k : Type u_5} [Group Γ] [AddCommGroup E] [CommRing R] [CommRing J]
+  [StarRing J] [Field k] [Finite k] {p : ℕ} {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (C : Cyclo.Data J k p) (complete : KummerPreimage.Complete C.π)
+  (n : ℕ) (x : R) : (C.fJ ((p - 1) * n)) ((D.coefficient C complete) x) = 0 ↔ ↑p ^ n ∣ x
+Selmer.SwitchRing.Frame.Arithmetic.TateData.star_fixed.{u_1, u_2, u_3} {J k : Type} [CommRing J] [StarRing J] [Field k]
+  [Finite k] {p : ℕ} (C : Cyclo.Data J k p) {Γ : Type u_1} {R : Type u_2} {E : Type u_3} [Group Γ] [AddCommGroup E]
+  [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (f : R →+* J) (x : R) : star (f x) = f x
+Selmer.SwitchRing.Frame.Arithmetic.TateData.residue_f.{u_1, u_2, u_3} {J k : Type} [CommRing J] [StarRing J] [Field k]
+  [Finite k] {p : ℕ} (C : Cyclo.Data J k p) {Γ : Type u_1} {R : Type u_2} {E : Type u_3} [Group Γ] [AddCommGroup E]
+  [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (f : R →+* J) (x : R) : C.ρ (f x) = ρ x
+Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.unique.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {E : Type u_2}
+  {R : Type u_3} {k : Type u_4} [Group Γ] [AddCommGroup E] [CommRing R] [Field k] [Finite k] {p : ℕ} {ρ : R →+* k}
+  {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ} {D : SwitchRing.Frame.Arithmetic.TateData p ρ H N} {d : Γ →* R}
+  (P : D.WeilLevels d) (Q : D.T →ₗ[R] D.T →ₗ[R] R)
+  (h :
+    ∀ (x y : D.T) (n : ℕ),
+      (SwitchRing.Frame.Arithmetic.TateData.proj p R n) ((Q x) y) = ((P.pair n) ((D.coord n) x)) ((D.coord n) y)) :
+  Q = P.integral
+Selmer.SwitchRing.Frame.Arithmetic.TateData.WeilLevels.lc_multiplier.{u_1, u_2, u_3, u_4} {Γ : Type u_1} {E : Type u_2}
+  {R : Type u_3} {k : Type u_4} [Group Γ] [AddCommGroup E] [CommRing R] [Field k] [Finite k] {p : ℕ} {ρ : R →+* k}
+  {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ} {D : SwitchRing.Frame.Arithmetic.TateData p ρ H N} {d : Γ →* R}
+  (P : D.WeilLevels d) (r : ℕ) : Primitive.LC₁ N fun g => (SwitchRing.Frame.Arithmetic.TateData.proj p R r) (d g)
+Selmer.SwitchRing.Frame.Arithmetic.TateData.multiplier_reduce.{u_1, u_2, u_3} {J k : Type} [CommRing J] [StarRing J]
+  [Field k] [Finite k] {p : ℕ} (C : Cyclo.Data J k p) {Γ : Type u_1} {R : Type u_2} {E : Type u_3} [Group Γ]
+  [AddCommGroup E] [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (f : R →+* J) (r : ℕ) (d : Γ →* R) {m : ℕ}
+  (bound : m ≤ (p - 1) * r) (g : Γ) :
+  (SwitchRing.Frame.coeff C ⋯ bound) ((SwitchRing.Frame.Arithmetic.TateData.multiplier C D f r d) g) =
+    (C.fJ m) (((↑f).comp d) g)
+Selmer.SwitchRing.Frame.Arithmetic.TateData.multiplier_lc.{u_1, u_2, u_3} {J k : Type} [CommRing J] [StarRing J]
+  [Field k] [Finite k] {p : ℕ} (C : Cyclo.Data J k p) {Γ : Type u_1} {R : Type u_2} {E : Type u_3} [Group Γ]
+  [AddCommGroup E] [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (f : R →+* J) (r : ℕ) (d : Γ →* R)
+  (h : Primitive.LC₁ N fun g => (SwitchRing.Frame.Arithmetic.TateData.proj p R r) (d g)) :
+  Primitive.LC₁ N ⇑(SwitchRing.Frame.Arithmetic.TateData.multiplier C D f r d)
+Selmer.SwitchRing.Frame.Arithmetic.tuple_relations.{u_1} {J k : Type} [CommRing J] [StarRing J] [Field k] {p : ℕ}
+  [NeZero p] (C : Cyclo.Data J k p) (hp : Irreducible p) (E : Type u_1) [AddCommGroup E]
+  (v : AddMonoid.End (SwitchRing.Frame.Arithmetic.Tuples p E))
+  (hv : (0, v) ∈ SwitchRing.Frame.Arithmetic.graph C (SwitchRing.Frame.Arithmetic.rotate p E)) : v = 0
+Selmer.SwitchRing.Frame.Arithmetic.tupleModel.{u_1} {J k : Type} [CommRing J] [StarRing J] [Field k] {p : ℕ} [NeZero p]
+  (C : Cyclo.Data J k p) (hp : Irreducible p) (E : Type u_1) [AddCommGroup E] :
+  SwitchRing.Frame.Arithmetic.Augment C E (SwitchRing.Frame.Arithmetic.Tuples p E)
+Selmer.SwitchRing.Frame.Arithmetic.Augment.first_columns.{u_1, u_2} {J k E A : Type} [CommRing J] [StarRing J] [Field k]
+  [Finite k] {p : ℕ} [NeZero p] {C : Cyclo.Data J k p} [AddCommGroup E] {Γ : Type u_1} {R : Type u_2} [Group Γ]
+  [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (comp : KummerPreimage.Complete C.π) [AddCommGroup A]
+  [Module (↥C.order) A] (U : SwitchRing.Frame.Arithmetic.Augment C E A) (i : SwitchRing.Frame.Two) :
+  ↑(SwitchRing.Frame.Arithmetic.Augment.columns D comp U i) 1 =
+    ↑((SwitchRing.Frame.Arithmetic.Augment.plain D comp U).first (Pi.single i 1))
+Selmer.SwitchRing.Frame.Arithmetic.Augment.signed_columns.{u_1, u_2} {J k E A : Type} [CommRing J] [StarRing J]
+  [Field k] [Finite k] {p : ℕ} [NeZero p] {C : Cyclo.Data J k p} [AddCommGroup E] {Γ : Type u_1} {R : Type u_2}
+  [Group Γ] [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (comp : KummerPreimage.Complete C.π) [AddCommGroup A]
+  [Module (↥C.order) A] (U : SwitchRing.Frame.Arithmetic.Augment C E A) (f : R →+* J) (χ : Additive Γ →+ Fin p)
+  (lc : Primitive.LC₁ N fun g => χ (Additive.ofMul g)) :
+  SwitchRing.Frame.Arithmetic.ColumnsAgree D.basis D.action f
+    (SwitchRing.Frame.Arithmetic.pointData (SwitchRing.Frame.Arithmetic.Augment.plain D comp U) χ lc)
+    (SwitchRing.Frame.Arithmetic.Augment.columns D comp U) χ
+Selmer.SwitchRing.Frame.Arithmetic.Augment.coordinate_total.{u_1, u_2, u_3} {J k E A : Type} [CommRing J] [StarRing J]
+  [Field k] [Finite k] {p : ℕ} [NeZero p] {C : Cyclo.Data J k p} [AddCommGroup E] {Γ : Type u_1} {R : Type u_2}
+  [Group Γ] [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (comp : KummerPreimage.Complete C.π) [AddCommGroup A]
+  [Module (↥C.order) A] (U : SwitchRing.Frame.Arithmetic.Augment C E A) (χ : Additive Γ →+ Fin p)
+  (lc : Primitive.LC₁ N fun g => χ (Additive.ofMul g)) {ι : Type u_3} [Fintype ι] (ψ : ι → Additive Γ →+ Fin p)
+  (t : ι → Fin p) [DecidableEq ι] (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J)
+  (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] (SwitchRing.Frame.Arithmetic.Augment.plain D comp U).T)
+  (act :
+    ∀ (g : Γ) (x : SwitchRing.Frame.Two → J),
+      e ((a g).mulVec x) =
+        ((SwitchRing.Frame.Arithmetic.pointData (SwitchRing.Frame.Arithmetic.Augment.plain D comp U) χ lc).action g)
+          (e x))
+  (m : ℕ) (g : Γ) (x : ↥(KummerPreimage.Tower.primaryGroup ⋯)) (i : Fin p) :
+  let c := ⋯;
+  U.coord
+      (↑((((SwitchRing.geometricLayers c (SwitchRing.Frame.atLevel C a (SwitchRing.Frame.Arithmetic.ν ψ) m)
+                  (SwitchRing.Frame.atResidue C a)).twisted
+              (SwitchRing.character ⋯ t))
+            g)
+          x))
+      i =
+    (H g) (U.coord (↑x) (i - (SwitchRing.Frame.Arithmetic.total χ ψ t) (Additive.ofMul g)))
+def Selmer.SwitchRing.Frame.Arithmetic.Presentations.{uPlace, u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} : {J k : Type} →
+  [inst : CommRing J] →
+    [inst_1 : StarRing J] →
+      [inst_2 : Field k] →
+        [inst_3 : StarRing k] →
+          [inst_4 : TrivialStar k] →
+            {Γ : Type u_1} →
+              {ι : Type u_2} →
+                [inst_5 : Group Γ] →
+                  [inst_6 : Fintype ι] →
+                    [inst_7 : DecidableEq ι] →
+                      {p m : ℕ} →
+                        [inst_8 : NeZero p] →
+                          (C : Cyclo.Data J k p) →
+                            0 < m →
+                              {R : Type u_3} →
+                                {T : Type u_4} →
+                                  [inst_9 : CommRing R] →
+                                    [inst_10 : AddCommGroup T] →
+                                      [inst_11 : Module R T] →
+                                        ((SwitchRing.Frame.Two → R) ≃ₗ[R] T) →
+                                          (Γ →* Module.End R T) →
+                                            (dR : Γ →* R) →
+                                              (f : R →+* J) →
+                                                (Additive Γ →+ Fin p) →
+                                                  (ι → Additive Γ →+ Fin p) →
+                                                    [inst_12 : Finite k] →
+                                                      {N : Γ → Filter Γ} →
+                                                        {E : Type} →
+                                                          [inst_13 : AddCommGroup E] →
+                                                            [inst_14 : Module (↥C.order) E] →
+                                                              {geom : Γ →* AddMonoid.End E} →
+                                                                (D : C.Geometric geom N SwitchRing.Frame.Two) →
+                                                                  (SwitchRing.Frame.Two → D.T) →
+                                                                    {r : ℕ} →
+                                                                      (bound : m ≤ (p - 1) * r) →
+                                                                        (ω : Γ →* ZMod (p ^ r)) →
+                                                                          (∀ (g : Γ),
+                                                                              (SwitchRing.Frame.coeff C ⋯ bound) (ω g) =
+                                                                                (C.fJ m) (((↑f).comp dR) g)) →
+                                                                            Prop :=
+fun {J k} [CommRing J] [StarRing J] [Field k] [StarRing k] [TrivialStar k] {Γ} {ι} [Group Γ] [Fintype ι] [DecidableEq ι]
+    {p m} [NeZero p] C hm {R} {T} [CommRing R] [AddCommGroup T] [Module R T] bR L dR f χ ψ [Finite k] {N} {E}
+    [AddCommGroup E] [Module (↥C.order) E] {geom} D u {r} bound ω det =>
+  ∀ {S : Type u_5} [inst_15 : Fintype S] {A : Boundary.Sites Γ S} {O : (v : S) → A.D v → Filter (A.D v)}
+    (Q :
+      SwitchRing.FixedDiagram A N O
+        (SwitchRing.Frame.reduce (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+          (C.fJ m))
+        (SwitchRing.Frame.Arithmetic.ν ψ))
+    (G :
+      ContinuousFibre.Diagram A
+        (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) C.ρ) N
+        O)
+    {H : ScalarRealization.Conditions (SwitchRing.Frame.smallChar C ((↑f).comp dR)) N}
+    {K : ∀ (v : S), ScalarRealization.Conditions ((SwitchRing.Frame.smallChar C ((↑f).comp dR)).comp (A.loc v)) (O v)}
+    {I : (v : S) → ⋯.H2 →ₗ[k] k} {Λ : Type u_6} {Z : Type u_7} {t : Type u_8} [inst_16 : Group Λ] [inst_17 : Fintype t]
+    [inst_18 : DecidableEq t] {q : Λ →* Γ} {M : Λ → Filter Λ} {inertia : Z → Subgroup Λ} {l : S → ℕ}
+    (b : Basis t k (ResidualRows.GlobalSelmer G)) (sites : AllPlaces.Retained A O q M)
+    [inst_19 :
+      FiniteDimensional k
+        (ResidualRows.PlaceH1
+          (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f)) C.ρ)
+          N)]
+    [inst_20 : FiniteDimensional k (ContinuousTail.H2 G)]
+    [inst_21 :
+      ∀ (v : S),
+        FiniteDimensional k
+          (ResidualRows.HAt A
+            (SwitchRing.Frame.action (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+              C.ρ)
+            O v)]
+    [inst_22 : ∀ (v : S), FiniteDimensional k (ContinuousTail.LocalH2 G v)],
+    AllPlaces.Cover q N M inertia →
+      2 < p →
+        ∀ (s : S),
+          (G.pos s).u0 = ⊥ →
+            Function.Injective ⇑(LinearMap.pi fun v => ScalarRealization.res (A.loc v) H ⋯ ⋯) →
+              ((w : S) →
+                  ArithInv.LocalRoots (SwitchRing.Frame.reduction C hm D bound) (ω.comp (A.loc w))
+                    ((SwitchRing.Frame.smallChar C ((↑f).comp dR)).comp (A.loc w)) (O w) p (p ^ (r - 1))) →
+                ∀ (v : S) (z : ↥(MixedTrace.cycles (ω.comp (A.loc v)) (O v))),
+                  (I v) (⋯.cls ⟨fun g i => (SwitchRing.Frame.reduction C hm D bound) (↑z g i), ⋯⟩) = 1 →
+                    ArithDual.CD k N →
+                      (∀ (v : S), ArithDual.CD k (O v)) →
+                        ∀ (recip : ∀ (x : H.H2), ∑ v, (I v) ((ScalarRealization.res (A.loc v) H ⋯ ⋯) x) = 0),
+                          ScalarRealization.Compact.Exact H K ⋯ I →
+                            (∀ (v : S), Function.Injective ⇑(I v)) →
+                              Module.finrank k
+                                    (ResidualRows.PlaceH1
+                                      (SwitchRing.Frame.action
+                                        (SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices L bR f))
+                                        C.ρ)
+                                      N) =
+                                  Module.finrank k (ContinuousTail.H2 G) + ∑ v, l v →
+                                (∀ (v : S),
+                                    Module.finrank k
+                                        (ResidualRows.HAt A
+                                          (SwitchRing.Frame.action
+                                            (SwitchRing.Frame.Arithmetic.baseline C χ
+                                              (KummerPreimage.baseMatrices L bR f))
+                                            C.ρ)
+                                          O v) =
+                                      2 * (Module.finrank k (ContinuousTail.LocalH2 G v) + l v)) →
+                                  (∀ (v : S),
+                                      Module.finrank k (ContinuousTail.LocalH2 G v) ≤
+                                        Module.finrank k
+                                          ↥(LinearMap.ker
+                                              (FibreSubgroup.principal
+                                                ((SwitchRing.Frame.action
+                                                      (SwitchRing.Frame.Arithmetic.baseline C χ
+                                                        (KummerPreimage.baseMatrices L bR f))
+                                                      C.ρ).comp
+                                                  (A.loc v))))) →
+                                    ∃ e,
+                                      ∃ (ha :
+                                        SwitchRing.Frame.HasDet
+                                          (SwitchRing.Frame.Arithmetic.baseline C χ
+                                            (KummerPreimage.baseMatrices L bR f))
+                                          ((↑f).comp dR))
+                                        (act :
+                                        ∀ (g : Γ) (x : SwitchRing.Frame.Two → J),
+                                          e
+                                              (((SwitchRing.Frame.Arithmetic.baseline C χ
+                                                      (KummerPreimage.baseMatrices L bR f))
+                                                    g).mulVec
+                                                x) =
+                                            (D.action g) (e x)),
+                                        D.frameMatrix e =
+                                            SwitchRing.Frame.Arithmetic.baseline C χ
+                                              (KummerPreimage.baseMatrices L bR f) ∧
+                                          (∀ (i : SwitchRing.Frame.Two), e (Pi.single i 1) = u i) ∧
+                                            (∀ (x : SwitchRing.Frame.Two → J),
+                                                (D.tower.t 1) (e x) = ↑(D.first (⇑C.ρ ∘ x))) ∧
+                                              (∀ (t : ι → Fin p) (g : Γ),
+                                                  (SwitchRing.Frame.reduce
+                                                          (SwitchRing.Frame.Arithmetic.baseline C
+                                                            (SwitchRing.Frame.Arithmetic.total χ ψ t)
+                                                            (KummerPreimage.baseMatrices L bR f))
+                                                          C.ρ)
+                                                        g =
+                                                      (SwitchRing.Frame.reduce (KummerPreimage.baseMatrices L bR f) C.ρ)
+                                                        g ∧
+                                                    (∀ (x : SwitchRing.Frame.Two → J),
+                                                        ((SwitchRing.specialized
+                                                                (SwitchRing.Frame.Arithmetic.baseline C χ
+                                                                  (KummerPreimage.baseMatrices L bR f))
+                                                                (SwitchRing.Frame.Arithmetic.ν ψ)
+                                                                (SwitchRing.character ⋯ t))
+                                                              g)
+                                                            x =
+                                                          (SwitchRing.Frame.Arithmetic.negative C
+                                                                (SwitchRing.Frame.Arithmetic.total χ ψ t))
+                                                              g •
+                                                            ((KummerPreimage.baseMatrices L bR f) g).mulVec x) ∧
+                                                      ∀ (m : ℕ),
+                                                        (∀ (x : SwitchRing.Frame.Two → SwitchRing.Frame.B C m ι),
+                                                            (SwitchRing.vector (SwitchRing.character ⋯ t))
+                                                                (((SwitchRing.universal
+                                                                      (SwitchRing.Frame.reduce
+                                                                        (SwitchRing.Frame.Arithmetic.baseline C χ
+                                                                          (KummerPreimage.baseMatrices L bR f))
+                                                                        (C.fJ m))
+                                                                      (SwitchRing.Frame.Arithmetic.ν ψ))
+                                                                    g)
+                                                                  x) =
+                                                              (C.fJ m)
+                                                                  ((SwitchRing.Frame.Arithmetic.negative C
+                                                                      (SwitchRing.Frame.Arithmetic.total χ ψ t))
+                                                                    g) •
+                                                                ((SwitchRing.Frame.reduce
+                                                                        (KummerPreimage.baseMatrices L bR f) (C.fJ m))
+                                                                      g).mulVec
+                                                                  ((SwitchRing.vector (SwitchRing.character ⋯ t)) x)) ∧
+                                                          let c := ⋯;
+                                                          ∀ (n : ℕ) (x : SwitchRing.Frame.Two → J),
+                                                            (((SwitchRing.geometricLayers c
+                                                                        (SwitchRing.Frame.atLevel C
+                                                                          (SwitchRing.Frame.Arithmetic.baseline C χ
+                                                                            (KummerPreimage.baseMatrices L bR f))
+                                                                          (SwitchRing.Frame.Arithmetic.ν ψ) m)
+                                                                        (SwitchRing.Frame.atResidue C
+                                                                          (SwitchRing.Frame.Arithmetic.baseline C χ
+                                                                            (KummerPreimage.baseMatrices L bR
+                                                                              f)))).twisted
+                                                                    (SwitchRing.character ⋯ t))
+                                                                  g)
+                                                                ((KummerPreimage.Tower.pointAt c n) x) =
+                                                              (KummerPreimage.Tower.pointAt c n)
+                                                                ((SwitchRing.Frame.Arithmetic.negative C
+                                                                      (SwitchRing.Frame.Arithmetic.total χ ψ t))
+                                                                    g •
+                                                                  ((KummerPreimage.baseMatrices L bR f) g).mulVec x)) ∧
+                                                ∀
+                                                  (Y :
+                                                    (v : S) →
+                                                      SwitchRing.Frame.ComputedSite C hm
+                                                        (SwitchRing.Frame.Arithmetic.baseline C χ
+                                                          (KummerPreimage.baseMatrices L bR f))
+                                                        (SwitchRing.Frame.Arithmetic.ν ψ) ((↑f).comp dR) Q G D e act v
+                                                        (l v)),
+                                                  (∀ (v : S), Function.Injective ⇑(ArithDual.localCup ⋯ ⋯ ⋯)) →
+                                                    Function.Injective ⇑(ArithDual.compactCup G ⋯) →
+                                                      (2 ≤ m → Function.Injective (SwitchRing.specialize ⋯)) ∧
+                                                        ∃ trace,
+                                                          (trace.inv v) z = 1 ∧
+                                                            (∀ (T : MixedTrace.Data A ω N O),
+                                                                (T.inv v) z = 1 → T = trace) ∧
+                                                              ArithInv.Matches trace ⋯ I ∧
+                                                                (∀
+                                                                    (data :
+                                                                      trace.Input ⋯
+                                                                        (SwitchRing.Frame.intoGroup C ⋯ bound ι)
+                                                                        (SwitchRing.Frame.transition C hm
+                                                                          (SwitchRing.Frame.Arithmetic.baseline C χ
+                                                                            (KummerPreimage.baseMatrices L bR f))
+                                                                          (SwitchRing.Frame.Arithmetic.ν ψ)
+                                                                          ((↑f).comp dR) ⋯)
+                                                                        (WeilTower.Family.charts Y)),
+                                                                    data.model.Normalized
+                                                                      (ScalarRealization.Data.ofLocal A H K ⋯ I
+                                                                        recip)) ∧
+                                                                  SwitchRing.Frame.Simultaneous C hm
+                                                                    (SwitchRing.Frame.Arithmetic.ν ψ) ⋯ ⋯ bound trace
+                                                                    (WeilTower.Family.charts Y) ⋯
+                                                                    (WeilTower.Family.places Y) b sites
+def Selmer.SwitchRing.Frame.Arithmetic.TupleTransport.{u_1, u_2, u_3} : {J k E : Type} →
+  [inst : CommRing J] →
+    [inst_1 : StarRing J] →
+      [inst_2 : Field k] →
+        [inst_3 : Finite k] →
+          [inst_4 : AddCommGroup E] →
+            {Γ : Type u_1} →
+              {ι : Type u_2} →
+                [inst_5 : Group Γ] →
+                  [inst_6 : Fintype ι] →
+                    {p : ℕ} →
+                      [inst_7 : NeZero p] →
+                        (C : Cyclo.Data J k p) →
+                          {R : Type u_3} →
+                            [inst_8 : CommRing R] →
+                              {N : Γ → Filter Γ} →
+                                {ρ₀ : R →+* k} →
+                                  {H₀ : Γ →* AddMonoid.End E} →
+                                    (D₀ : SwitchRing.Frame.Arithmetic.TateData p ρ₀ H₀ N) →
+                                      (complete : KummerPreimage.Complete C.π) →
+                                        (χ : Additive Γ →+ Fin p) →
+                                          (ι → Additive Γ →+ Fin p) →
+                                            (lc : Primitive.LC₁ N fun g => χ (Additive.ofMul g)) →
+                                              {A : Type} →
+                                                [inst_9 : AddCommGroup A] →
+                                                  [inst_10 : Module (↥C.order) A] →
+                                                    (U : SwitchRing.Frame.Arithmetic.Augment C E A) →
+                                                      (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J) →
+                                                        (e :
+                                                            (SwitchRing.Frame.Two → J) ≃ₗ[J]
+                                                              (SwitchRing.Frame.Arithmetic.Augment.plain D₀ complete
+                                                                  U).T) →
+                                                          (∀ (g : Γ) (x : SwitchRing.Frame.Two → J),
+                                                              e ((a g).mulVec x) =
+                                                                ((SwitchRing.Frame.Arithmetic.pointData
+                                                                        (SwitchRing.Frame.Arithmetic.Augment.plain D₀
+                                                                          complete U)
+                                                                        χ lc).action
+                                                                    g)
+                                                                  (e x)) →
+                                                            Prop :=
+fun {J k E} [CommRing J] [StarRing J] [Field k] [Finite k] [AddCommGroup E] {Γ} {ι} [Group Γ] [Fintype ι] {p} [NeZero p]
+    C {R} [CommRing R] {N} {ρ₀} {H₀} D₀ complete χ ψ lc {A} [AddCommGroup A] [Module (↥C.order) A] U a e act =>
+  let c := ⋯;
+  ∀ (t : ι → Fin p) (j : ℕ) (g : Γ) (x : ↥(KummerPreimage.Tower.primaryGroup c)),
+    let y :=
+      ↑((((SwitchRing.geometricLayers c (SwitchRing.Frame.atLevel C a (SwitchRing.Frame.Arithmetic.ν ψ) j)
+                  (SwitchRing.Frame.atResidue C a)).twisted
+              (SwitchRing.character ⋯ t))
+            g)
+          x);
+    (∀ (i : Fin p),
+        U.coord y i = (H₀ g) (U.coord (↑x) (i - (SwitchRing.Frame.Arithmetic.total χ ψ t) (Additive.ofMul g)))) ∧
+      ∀ {X : Type} [inst_11 : Fintype X] [inst_12 : MulAction Γ X] (x₀ : X) (trans : ∀ (z : X), ∃ h, h • x₀ = z)
+        (stable : ∀ (h : Γ), h • x₀ = x₀ ↔ (SwitchRing.Frame.Arithmetic.total χ ψ t) (Additive.ofMul h) = 0)
+        (onto : Function.Surjective ⇑(SwitchRing.Frame.Arithmetic.total χ ψ t)),
+        let q := SwitchRing.Frame.Arithmetic.orbitIndex (SwitchRing.Frame.Arithmetic.total χ ψ t) x₀ trans stable onto;
+        (U.decode q) y = ((SwitchRing.Frame.Arithmetic.orbitAction X H₀) g) ((U.decode q) ↑x)
+Selmer.SwitchRing.Frame.Arithmetic.orbit_sign.{u_1, u_2, u_3} {p : ℕ} [NeZero p] {Γ : Type u_1} {X : Type u_2} [Group Γ]
+  [MulAction Γ X] (χ : Additive Γ →+ Fin p) (x₀ : X) (trans : ∀ (x : X), ∃ g, g • x₀ = x)
+  (stab : ∀ (g : Γ), g • x₀ = x₀ ↔ χ (Additive.ofMul g) = 0) (surj : Function.Surjective ⇑χ) {J k E : Type} [CommRing J]
+  [StarRing J] [Field k] [Finite k] {C : Cyclo.Data J k p} [AddCommGroup E] {R : Type u_3} [CommRing R] {ρ : R →+* k}
+  {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ} (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N)
+  (comp : KummerPreimage.Complete C.π) [Fintype X] (g : Γ) (y : SwitchRing.Frame.Arithmetic.OrbitTuples X E) :
+  let q := SwitchRing.Frame.Arithmetic.orbitIndex χ x₀ trans stab surj;
+  (SwitchRing.Frame.Arithmetic.orbitTuples E q) (((SwitchRing.Frame.Arithmetic.orbitAction X H) g) y) =
+    ((SwitchRing.Frame.Arithmetic.pointTwist
+          (SwitchRing.Frame.Arithmetic.Augment.plain D comp (SwitchRing.Frame.Arithmetic.tupleModel C ⋯ E)) χ)
+        g)
+      ((SwitchRing.Frame.Arithmetic.orbitTuples E q) y)
+Selmer.SwitchRing.Frame.Arithmetic.Augment.orbit_total.{u_1, u_2, u_3, u_4} {p : ℕ} [NeZero p] {Γ : Type u_1}
+  {X : Type u_2} [Group Γ] [MulAction Γ X] (χ : Additive Γ →+ Fin p) (x₀ : X) (trans : ∀ (x : X), ∃ g, g • x₀ = x)
+  {J k E A : Type} [CommRing J] [StarRing J] [Field k] [Finite k] {C : Cyclo.Data J k p} [AddCommGroup E] {R : Type u_3}
+  [CommRing R] {ρ : R →+* k} {H : Γ →* AddMonoid.End E} {N : Γ → Filter Γ}
+  (D : SwitchRing.Frame.Arithmetic.TateData p ρ H N) (comp : KummerPreimage.Complete C.π) [AddCommGroup A]
+  [Module (↥C.order) A] (U : SwitchRing.Frame.Arithmetic.Augment C E A) [Fintype X]
+  (lc : Primitive.LC₁ N fun g => χ (Additive.ofMul g)) {ι : Type u_4} [Fintype ι] [DecidableEq ι]
+  (ψ : ι → Additive Γ →+ Fin p) (t : ι → Fin p)
+  (stable : ∀ (g : Γ), g • x₀ = x₀ ↔ (SwitchRing.Frame.Arithmetic.total χ ψ t) (Additive.ofMul g) = 0)
+  (onto : Function.Surjective ⇑(SwitchRing.Frame.Arithmetic.total χ ψ t))
+  (a : Γ →* Matrix SwitchRing.Frame.Two SwitchRing.Frame.Two J)
+  (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] (SwitchRing.Frame.Arithmetic.Augment.plain D comp U).T)
+  (act :
+    ∀ (g : Γ) (x : SwitchRing.Frame.Two → J),
+      e ((a g).mulVec x) =
+        ((SwitchRing.Frame.Arithmetic.pointData (SwitchRing.Frame.Arithmetic.Augment.plain D comp U) χ lc).action g)
+          (e x))
+  (m : ℕ) (g : Γ) (x : ↥(KummerPreimage.Tower.primaryGroup ⋯)) :
+  let c := ⋯;
+  let q := SwitchRing.Frame.Arithmetic.orbitIndex (SwitchRing.Frame.Arithmetic.total χ ψ t) x₀ trans stable onto;
+  (U.decode q)
+      ↑((((SwitchRing.geometricLayers c (SwitchRing.Frame.atLevel C a (SwitchRing.Frame.Arithmetic.ν ψ) m)
+                  (SwitchRing.Frame.atResidue C a)).twisted
+              (SwitchRing.character ⋯ t))
+            g)
+          x) =
+    ((SwitchRing.Frame.Arithmetic.orbitAction X H) g) ((U.decode q) ↑x)
+Selmer.SwitchRing.Frame.Arithmetic.presentations_of_columns.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9} {J k : Type}
+  [CommRing J] [StarRing J] [Field k] [StarRing k] [TrivialStar k] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι]
+  [DecidableEq ι] {p m : ℕ} [NeZero p] (C : Cyclo.Data J k p) (hm : 0 < m) {R : Type u_3} {T : Type u_4} [CommRing R]
+  [AddCommGroup T] [Module R T] (bR : (SwitchRing.Frame.Two → R) ≃ₗ[R] T) (L : Γ →* Module.End R T) (dR : Γ →* R)
+  (f : R →+* J) (χ : Additive Γ →+ Fin p) (ψ : ι → Additive Γ →+ Fin p) [Finite k] {N : Γ → Filter Γ} {E : Type}
+  [AddCommGroup E] [Module (↥C.order) E] {geom : Γ →* AddMonoid.End E} (D : C.Geometric geom N SwitchRing.Frame.Two)
+  (u : SwitchRing.Frame.Two → D.T) {r : ℕ} (bound : m ≤ (p - 1) * r) (ω : Γ →* ZMod (p ^ r))
+  (det : ∀ (g : Γ), (SwitchRing.Frame.coeff C ⋯ bound) (ω g) = (C.fJ m) (((↑f).comp dR) g)) [IsDomain R]
+  (P : T →ₗ[R] T →ₗ[R] R) (alt : ∀ (x : T), (P x) x = 0) (nz : ∃ x y, (P x) y ≠ 0)
+  (equiv : ∀ (g : Γ) (x y : T), (P ((L g) x)) ((L g) y) = dR g * (P x) y) (fixed : ∀ (x : R), star (f x) = f x)
+  (first : ∀ (i : SwitchRing.Frame.Two), ↑(u i) 1 = ↑(D.first (Pi.single i 1)))
+  (agree : SwitchRing.Frame.Arithmetic.ColumnsAgree bR L f D u χ) (lc : Primitive.LC₁ N ⇑ω) :
+  SwitchRing.Frame.Arithmetic.Presentations C hm bR L dR f χ ψ D u bound ω det
+Selmer.SwitchRing.Frame.Arithmetic.norm_family.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {J k E : Type} [CommRing J]
+  [StarRing J] [Field k] [Finite k] [AddCommGroup E] {Γ : Type u_1} {ι : Type u_2} [Group Γ] [Fintype ι] [DecidableEq ι]
+  {p m : ℕ} [NeZero p] (C : Cyclo.Data J k p) (hm : 0 < m) {R : Type u_3} [CommRing R] {N : Γ → Filter Γ} {ρ₀ : R →+* k}
+  {H₀ : Γ →* AddMonoid.End E} (D₀ : SwitchRing.Frame.Arithmetic.TateData p ρ₀ H₀ N)
+  (complete : KummerPreimage.Complete C.π) (dR : Γ →* R) (χ : Additive Γ →+ Fin p) (ψ : ι → Additive Γ →+ Fin p)
+  (lc : Primitive.LC₁ N fun g => χ (Additive.ofMul g)) [StarRing k] [TrivialStar k] {r : ℕ} (bound : m ≤ (p - 1) * r)
+  (P : D₀.WeilLevels dR) :
+  let U := SwitchRing.Frame.Arithmetic.tupleModel C ⋯ E;
+  let D := SwitchRing.Frame.Arithmetic.pointData (SwitchRing.Frame.Arithmetic.Augment.plain D₀ complete U) χ lc;
+  let f := D₀.coefficient C complete;
+  let a := SwitchRing.Frame.Arithmetic.baseline C χ (KummerPreimage.baseMatrices D₀.action D₀.basis f);
+  (∀ (e : (SwitchRing.Frame.Two → J) ≃ₗ[J] (SwitchRing.Frame.Arithmetic.Augment.plain D₀ complete U).T)
+      (act :
+        ∀ (g : Γ) (x : SwitchRing.Frame.Two → J),
+          e ((a g).mulVec x) =
+            ((SwitchRing.Frame.Arithmetic.pointData (SwitchRing.Frame.Arithmetic.Augment.plain D₀ complete U) χ
+                    lc).action
+                g)
+              (e x)),
+      SwitchRing.Frame.Arithmetic.TupleTransport C D₀ complete χ ψ lc U a e act) ∧
+    SwitchRing.Frame.Arithmetic.Presentations C hm D₀.basis D₀.action dR f χ ψ D
+      (SwitchRing.Frame.Arithmetic.Augment.columns D₀ complete U) bound
+      (SwitchRing.Frame.Arithmetic.TateData.multiplier C D₀ f r dR) ⋯
+Selmer.Line.Poisson.Series.exists_distribution.{u_1} {F : Type u_1} [Field F] [ConditionallyCompleteLinearOrder F]
+  [IsStrictOrderedRing F] (b : F) (h : 0 < b) : Nonempty (Line.Poisson.Distribution b)
+Selmer.Line.Poisson.Distribution.unique.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {b : F}
+  (P Q : Line.Poisson.Distribution b) : P = Q
+Selmer.Line.Poisson.Series.canonical.{u_1} {F : Type u_1} [Field F] [ConditionallyCompleteLinearOrder F]
+  [IsStrictOrderedRing F] (b : F) (h : 0 < b) (P : Line.Poisson.Distribution b) :
+  P = Line.Poisson.Series.distribution b h
+Selmer.Line.Poisson.Series.atom.{u_1} {F : Type u_1} [Field F] [ConditionallyCompleteLinearOrder F]
+  [IsStrictOrderedRing F] (b : F) (P : Line.Poisson.Distribution b) (i : ℕ) :
+  (P.prob fun j => j = i) = (b ^ 2) ^ i / ↑i.factorial / Line.Poisson.Series.scale b

@@ -1,0 +1,404 @@
+\input{style}
+\hypersetup{pdftitle={A conditional positive proportion of exact rank growth for every elliptic curve}}
+\newcommand{\rr}{r_{\rm an}}
+\newcommand{\cl}{\mathrm{Cl}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\Sq}{\mathcal S}
+\newcommand{\Hv}{\mathcal H}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ordr}{\mathcal R}
+\newcommand{\Ds}{\Delta}
+\newcommand{\dsc}{\operatorname{disc}}
+\newcommand{\Fthree}{\F_3}
+\newcommand{\la}{\lambda_E}
+\newtheorem*{headline}{Theorem A}
+\newtheorem*{means}{Theorem B}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH DRAFT \quad / \quad ANALYTIC NUMBER THEORY\hfill 20 DECEMBER 2026}
+\vspace{14pt}
+
+\noindent{\sffamily\LARGE\bfseries\color{ink} Exact rank growth in cubic fields for every rational elliptic curve under a twist GRH\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{muted} Shintani duality, reflected cubic characters and a Heegner point\par}
+\vspace{9pt}\hrule\vspace{10pt}
+Fix an elliptic curve $E/\Q$ of conductor $N$. For cubic fields $F$ ordered by $|\Disc F|$ up to isomorphism, put $g(F)=\rk E(F)-\rk E(\Q)$. Let $\rho_F$ be the sum-zero representation on the three embeddings and $\rr(F)$ the order at the center of $L(E\otimes\rho_F,s)$. Normalize to center $1/2$.
+
+\paragraph{Hypothesis G.}
+Assume GRH for the twists of $E$ by the trivial character, all quadratic and order-three Dirichlet characters, and all standard two-dimensional representations of $S_3$-extensions of $\Q$. The recent preprint [Ch, Theorem 12.1] claims this input. We have not checked its proof and retain G as an explicit hypothesis.
+
+\begin{headline}
+Under G, for every $E$ including those with complex multiplication,
+\[
+ \boxed{\displaystyle
+   \liminf_{X\to\infty}\Prob_{|\Disc F|\le X}(g(F)=\rr(F)=1)
+      \ \ge\ \frac{3\zeta(3)}{16\zeta(2)}
+                 \prod_{p\mid 2N}\frac{p}{2(p+1)}.}
+\]
+In fact within the complex cubic fields of fundamental discriminant $D$ with every prime of $2N$ split in $\Q(\sqrt D)$ the lower proportion is at least $1/4$.
+\end{headline}
+
+\begin{means}
+Under G, among all cubic fields, or on fixing a signature and finitely many local cubic algebra conditions of positive density,
+\[
+           \limsup_{X\to\infty}\av_{|\Disc F|\le X}\rr(F)\le5/2,\qquad
+           \limsup_{X\to\infty}\Prob_{|\Disc F|\le X}(\rr(F)\ge R)
+                 \le e^{-cR\log R}
+\]
+for all sufficiently large $R$ and an absolute $c>0$. One may also impose fundamental discriminant.
+\end{means}
+
+Neither conclusion uses rank equality in BSD or finiteness of Tate--Shafarevich groups. The result leaves the density of fields gaining two or more ranks open.
+\vfill
+\noindent{\footnotesize\color{muted}Proposed conditional proofs for specialist review. The analytic method builds on Cho, Bhargava--Taniguchi--Thorne and Ahlquist. The point argument uses Gross--Zagier and the descent of Bertolini--Darmon. No priority claim or formal certification.}
+\newpage
+\section{The analytic input and proof outline}
+
+For $p\nmid N$ write $\la(p)=a_p(E)/\sqrt p$. If $\tau$ is one of the representations in G and $C(\tau)$ its Artin conductor, we need the estimate
+\begin{equation}\label{grh}
+  \sum_{\substack{p\le P\\p\nmid N C(\tau)}}\la(p)\Tr \tau(\mathrm{Frob}_p)\log p
+       \ll_E \sqrt P\log^2(2P C(\tau)).
+\end{equation}
+This is the standard GRH prime number theorem [IK, Theorem 5.15] applied to the corresponding normalized twist. Prime powers cost $O_E(\sqrt P\log^2(2P))$ by the local bounds. The two-dimensional case is a Rankin--Selberg product of the modular form of $E$ and a dihedral automorphic induction. It has no pole since the archimedean parameters of the two factors cannot agree up to a unitary power of the norm. The finite conductor is at most $N^2 C(\tau)^2$ and the possible archimedean types are fixed. These facts also hold for the reducible standard representation of a cyclic cubic field, taking the product for its two characters. See [Cho, Sections 2 and 5] and [LOT, Section 2] for the analytic framework. At all primes unitarily normalized reciprocal roots have absolute value at most one. This follows also from the good, potentially good and potentially multiplicative local descriptions after tensoring with a finite-image representation.
+
+\paragraph{Normalization.}
+In the explicit formula with scale $L=2\log X$ the conductor contributes at most $1+O_E(1/L)$ for a field with $|\Disc F|\ll X$, by the conductor--discriminant formula and the tensor-product conductor bound. A nonnegative even Schwartz test function $\phi$, with $\phi(0)=1$ and Fourier support inside $(-1/2,1/2)$, will majorize the central multiplicity on GRH. We use the Fourier kernel $e^{-2\pi iut}$.
+
+Prime squares contribute $\phi(0)/2$ asymptotically. The main work is to prove that the first powers contribute $o(1)$ for this support, allowing $\widehat\phi(0)$ to approach two. Since the conductor grows roughly as $X^2$, this entails primes up to $X^{1-\epsilon}$. The method follows the use of Shintani duality and reflected cubic characters for the untwisted Artin family in [A]. There are three modifications.
+\begin{enumerate}
+\item We first work with all orders subject to fixed local tests, using positivity at the end to pass to fields.
+\item The first prime power can be replaced by a centered count of roots. Its finite Fourier transform is exactly an indicator of a triple root times $1/p$.
+\item An idèle character calculation handles the dual sum with arbitrary local weights at the fixed primes. The prime dependence comes from characters in \eqref{grh}.
+\end{enumerate}
+\newpage
+\section{Cubic orders and the first prime power}
+
+Let $\Phi$ be the indicator on integral binary cubic forms of a fixed finite collection of local maximal-order tests at primes in $S$, requiring an inert unramified field at some prime in $S$. The tests are invariant under the twisted $\GL_2$ action and are defined modulo a fixed $M$ supported on $S$, by local constancy on the maximal locus. Include $2,3$ and primes of $N$ in $S$. Choose one sign for the discriminant. Let $h$ be nonnegative smooth of compact support in $(0,\infty)$, not identically zero. In sums over nondegenerate forms $x$ of this sign take one representative per $\GL_2(\Z)$-orbit with weight
+\[
+          w_X(x)=\frac{\Phi(x)h(|\Disc x|/X)}{|\mathrm{Stab}(x)|}.
+\]
+The inert test ensures that the associated cubic algebra $F_x$ is a field. Write $W_X=\sum_x w_X(x)$. The untwisted Shintani residue [BTT, Theorem 2.4] gives
+\[
+        W_X\sim \alpha^\pm A(\Phi) X\int_0^\infty h(t)\,dt ,
+        \qquad \alpha^+=\frac{\pi^2}{72},\quad
+                \alpha^-=\frac{\pi^2}{24}.
+\]
+Here $A$ is the fraction of residue classes. The second part of the residue at one vanishes because the inert test excludes reducibles. The same asymptotic for maximal orders alone has the additional factor $\prod_{p\notin S}(1-p^{-2})(1-p^{-3})$ by [BTT]. The factors at each prime in $S$ are unchanged.
+
+\begin{proposition}\label{first}
+For any smooth function $v$ supported in $(-\infty,1-\eta)$, $\eta>0$, under \eqref{grh} we have
+\[
+ \frac{1}{X\log X}\sum_x w_X(x)
+       \sum_{p\nmid MN\Disc F_x}\frac{\la(p)\log p}{\sqrt p}
+          \Tr\rho_{F_x}(\mathrm{Frob}_p)
+          v\left(\frac{\log p}{\log X}\right) =o(1).
+\]
+\end{proposition}
+
+\paragraph{Replacing the character.}
+For $p\nmid M$ put
+\[
+       b_p(x)=\#\{z\in\mathbf P^1(\F_p):x(z)=0\}-(1+p^{-1}).
+\]
+If $p\nmid\Disc x$ this equals the trace minus $p^{-1}$. At primes dividing the discriminant and with $x\not\equiv0\bmod p$, the difference from the summand's trace, taken as zero if ramified, is bounded. Uniformly for $0<|d|\ll X$,
+\[
+               \sum_{p\mid d}p^{-1/2}\log p=o(\log X)
+\]
+by cutting first at a large constant. Finally forms divisible by $p$ cost $O(X/p^4)$ in count by dividing the form by $p$ and using the linear bound on all cubic orders. This absorbs even the $O(p)$ exceptional value of $b_p$. Thus it suffices to use $b_p$ with no discriminant exclusion.
+\newpage
+\section{Shintani duality for the centered root count}
+
+For the normalized finite Fourier transform on binary cubic forms modulo $p>3$, 
+\[
+          \widehat b_p(y)=p^{-1}\mathbf 1_{\rm triple}(y).
+\]
+Here the indicator selects a nonzero scalar times a cube of a linear form. Indeed the condition $x(z)=0$ cuts out a hyperplane with Fourier transform $1/p$ on its annihilator and zero elsewhere. The centering cancels the contribution at zero. The distinct annihilator lines have no other common points and their union is the cone over the rational normal curve in the dual space. Under the usual identification with cubic forms the evaluation vectors become cubes of linear forms.
+
+Let $\xi^\pm(s,\Phi b_p)$ be the signed-component Shintani series, summing over orbits of the indicated sign with reciprocal stabilizer weights and factor $|\Disc x|^{-s}$. By [BTT, Theorem 2.4, (19)--(26)] the residue at one is zero. The volume factor at $p$ vanishes and the reducible factor at the fixed inert prime vanishes. The residue at $5/6$ is $O_\Phi(p^{-1/3})$ by the root-count formula $1+p^{-1/3}$ before centering. In the prime sum of Proposition~\ref{first} its contribution divided by $X$ is
+\[
+         \ll X^{-1/6}\sum_{p\le X^{1-\eta}}p^{-5/6}\log p=o(1).
+\]
+Mellin invert $h$ and move the line of the Shintani series to $-\epsilon$. Equivalently, integrate the truncated-power identity [BTT, proof of Theorem 3.1, (33) and following] against $(-1)^{k+1}h^{(k+1)}(t)$ using $(t-n/X)_+^k/k!$ for fixed sufficiently large $k$. The polynomial from the value at zero integrates to zero. Applying the functional equation at $1-s$ gives the remaining contribution to $\sum_x w_X(x)b_p(x)$ as a finite sum over both dual signs of integrals of the form
+\begin{equation}\label{dual}
+      \frac{X}{2\pi i}\int_{(1+\epsilon)}
+       H(s) X^{-s} p^{4s-1}
+         \sum_{[y]}\frac{\Psi(y)\mathbf 1_{\rm triple,p}(y)}
+                        {|\mathrm{Stab}(y)|\,|\Disc y|^s}\,ds .
+\end{equation}
+The fixed Mellin and gamma factor $H$ decays faster than any power on this line, by Stirling's formula. The dual test $\Psi$ is a bounded product of fixed local functions, including the dual lattice condition at $3$. It is invariant under local changes of basis. The factors from Chinese remaindering the additive characters are units, and disappear by scalar invariance. Indeed scalar matrices in the twisted action act by all unit scalars. Thus neither $H$ nor $\Psi$ varies with $p$.
+
+It remains to bound the sum of the inner expressions over primes $p\asymp P$, including $\la(p)(\log p)p^{4s-3/2}v(\log p/\log X)$ and taking $s=1+\epsilon+it$. Absolute convergence permits reordering on this line.
+\newpage
+\section{Maximal algebras on the dual side}
+
+Write $A$ for an étale cubic algebra over $\Q$, $d_A$ its absolute discriminant and $m$ the index of an order in its maximal order. The discriminant of the order is $m^2d_A$ in absolute value. Orbit--stabilizer lets us count actual suborders with common weight $1/|\mathrm{Aut}(A)|$. Suborders of index $m$ are specified independently at its prime divisors. Their count is at most $a(m)=\sum_{d\mid m}d$, by counting sublattices of the free rank-two quotient by $\Z$. We have
+\[
+            \sum_A d_A^{-\sigma}(1+\log d_A)^j<\infty
+              \quad(\sigma=1+\epsilon,\ j\ge0)
+\]
+by Davenport--Heilbronn and the linear bound for quadratic fields.
+
+\paragraph{Nonmaximality at the moving prime.}
+Write $p^i\Vert m$ with $i\ge1$. For $i=1$ there are at most three suborders locally, and the triple-root condition forces $p\mid d_A$. For otherwise the maximal order modulo $p$ is étale, and the suborder maps to a two-dimensional reduced subalgebra. Such an algebra cannot be a quotient of the local algebra $\F_p[u]/u^3$ attached to a triple root. The bound of three for $i=1$, and the bound $O(1)$ for $i=2$, follow from the suborder generating series of Datskovsky--Wright [A, (4.2)]. Its local factor in $z=p^{-s'}$ is
+\[
+       \frac{\prod_{\mathfrak p\mid p}(1+z^{f_{\mathfrak p}})}
+                   {(1-z^2)(1-pz^3)}
+\]
+with residue degrees in all components. For $i\ge3$ the lattice bound suffices.
+
+The corresponding dyadic prime sum in Section 3 is therefore bounded by
+\[
+  \ll_\eps P^{4\sigma-3/2}\log(2P)
+   \left(P^{-2\sigma}
+        \sum_A\frac{\log(2d_A)}{d_A^\sigma}
+       +P\big(P^{-4\sigma}+P^{3-6\sigma}\big)\sum_A d_A^{-\sigma}\right).
+\]
+We used $\sum_{(m',p)=1}a(m')m'^{-2\sigma}\ll_\eps1$. This is $O_\eps(P^{1/2+2\epsilon}\log(2P))$.
+
+\paragraph{Maximality at the moving prime.}
+Only cubic fields totally ramified at $p$ can remain, because a maximal local order with a triple root has just one residue field of degree one. Write the signed field discriminant as $D f^2 p^2$ with $D$ fundamental, or $D=1$ for cyclic fields. Since $p>3$ this ramification is tame, $p\nmid Dfm$ and $p$ occurs exactly once in the conductor of the cyclic cubic extension of the quadratic resolvent. The other part of the conductor is described below.
+\newpage
+\section{Reflected characters in the moving prime}
+
+Let $K$ be the quadratic étale algebra of discriminant $D$, including $\Q\times\Q$ for $D=1$, with involution $\tau$. Write $\chi_D$ for its character. Fix $D,f,m$, and put $T=S\cup\{q:q\mid fm\}$. Prescribe local cubic algebras at the primes of $T$ and the sign of the field discriminant consistently with $D$. Away from $T$, for $p\nmid D$ we count cubic fields with those data and discriminant $Df^2p^2$.
+
+\begin{lemma}\label{reflection}
+As a function of $p$ this count is a linear combination of traces of the representations allowed in G. The total absolute coefficient size is
+$\ll_{\epsilon,S}(fm)^\epsilon h_3(D)$,
+where $h_3(D)=|\cl(K)[3]|$. The conductors are bounded by a fixed power of $2|D|fm$, with constants depending on $S$.
+\end{lemma}
+
+\begin{proof}
+Cubic fields with quadratic resolvent $K$ correspond to pairs of opposite nonzero idèle class characters $J_K/K^\times\to\Fthree$ anti-invariant under $\tau$. For a field $K$ this follows by class field theory and inversion on the cyclic subgroup of $S_3$. In the split case a pair of opposite Dirichlet characters gives one cyclic field. Inducing from $K$ in the field case gives the standard representation, so the conductor--discriminant formula identifies the norm of the character conductor as $f^2p^2$. For the split case the same formula uses the two opposite characters. This leaves unrestricted unramified values outside $T\cup\{p\}$.
+
+At $T$ enumerate the full local characters $\beta$ compatible with the data and the prescribed conductor exponents. These determine the local cubic algebras via the local standard action. In detail, restriction to the quadratic kernel determines an affine three-letter action with specified multiplier up to translation, by inflation--restriction in index two. Local sign and discriminant data at primes outside $T$ where $q\mid D$ need no further test, since the character there is unramified. There are at most $O_S(C^{\omega(fm)})$ possible lists of $\beta$, by the local multiplicative groups modulo cubes. At $p$ choose an anti-invariant nonzero character $\gamma$ of the units. At all other primes prescribe zero on units. Infinity has no order-three characters.
+
+Write
+\[
+   B=\{x\in K^\times/K^{\times3}:\ 
+      v_w(x)\equiv0\bmod3\text{ for }w\nmid T\}^{-}
+\]
+with minus eigenspace for $\tau$. The local prescriptions extend globally if and only if their sum vanishes on $B$.
+
+\newpage
+Indeed the subgroup of idèles with unrestricted components at $T$ and units at all other finite places has intersection with $K^\times J_K^3$ detected by precisely these virtual units, taking unit parts outside $T$. The plus part pairs to zero. Extend a functional on its image in $J_K/(K^\times J_K^3)$ and project by $(1-\tau)/2$. Continuity holds since the subgroup is open. The number $U$ of extensions when compatible is independent of $p$ and is at most $h_3(D)$, since differences factor through the class group with primes above $T$ inverted.
+
+For a fixed $\beta$ the resulting count before division by two is therefore
+\[
+        \frac{U}{|B|}\sum_{x\in B}
+          \exp(2\pi i\beta(x)/3)
+          \sum_{\gamma\ne0}\exp(2\pi i\gamma(x)/3).
+\]
+The inner sum is over the allowed anti-invariant unit characters. Their space has dimension one if $(\chi_D\omega)(p)=1$ and zero otherwise, with $\omega$ the quadratic character of $\Q(\sqrt{-3})$. This follows by examining the split and inert residue groups. Thus for the identity $x$ the inner sum is $1+(\chi_D\omega)(p)$.
+
+For a nonidentity $x$, Kummer theory identifies it with the restriction of a class in $H^1(\Q,\Fthree(\chi_D\omega))$ by taking the minus part over $K$. In the split case use the first projection. The affine action attached to this class gives a cubic field $J_x$, since restriction to the kernel of the multiplier is nonzero by coprimality of its index to three. The group is $S_3$ or cyclic of order three. At $p$ the class is unramified. When the multiplier is $-1$ the affine map is a transposition and has standard trace zero. When the multiplier is one the trace is $2$ or $-1$ according as the translation vanishes or does not. These are exactly the two values of the inner sum. Indeed restriction to the local quadratic algebra detects the unramified class by the index-two argument, and the Kummer class there is detected by the unit characters.
+
+All these fields are unramified outside $3D\prod_{q\in T}q$. At the other primes the discriminant exponents are bounded in degree three by local finiteness, proving the conductor bound. Finally, the factor $1/|B|$ cancels the number of summands in the absolute coefficient estimate. This proves the lemma.
+\end{proof}
+
+\paragraph{Scope.}
+The reflection argument is a character-count version of the dual field calculation [A, Section 5.4]. The use of \eqref{grh} for the trivial representation as well as for reflected fields is important here, since the moving prime has the additional weight $\la(p)$.
+\newpage
+\section{Completing the first-power estimate}
+
+For $p\nmid m$, the weight of the index-$m$ suborders satisfying the dual test in \eqref{dual} depends only on $m$ and the local algebras at $T$. In absolute value it is $\ll_\Phi a(m)$. This follows by independently choosing the local orders and applying the fixed tests there. The automorphism weight is $1$ for an $S_3$ field and $1/3$ for a cyclic cubic field. The number of lists of local algebras is $O_{\epsilon,S}((fm)^\epsilon)$, by the bounded number of étale cubic algebras at a prime. Apply Lemma~\ref{reflection} to each list.
+
+The prime sum remaining after removing the factor $|D|^{-s}(fm)^{-2s}$ in \eqref{dual} has summands
+\[
+   p^{2s-3/2}\la(p)(\log p)
+   v\left(\frac{\log p}{\log X}\right)\Tr \rho(\mathrm{Frob}_p).
+\]
+Here $p\asymp P$ and $p\nmid MDfm$. By \eqref{grh} and partial summation its absolute value is at most
+\[
+    \ll_{E,S,v,\eps}
+       (1+|t|)P^{2\sigma-1}\log^3(2P|D|fm).
+\]
+The excluded primes cost at most a constant times $P^{2\sigma-3/2}\log(2M|D|fm)$. We used $\sigma=\Re s=1+\epsilon$ and $t=\Im s$. These estimates are uniform in the fields involved.
+
+The whole maximal-at-$p$ part, before the factor $X^{-s}$ and the Mellin integration, is bounded by a constant times
+\begin{align*}
+  &(1+|t|)P^{2\sigma-1}
+    \sum_{D,f,m}\frac{h_3(D)a(m)(fm)^{\epsilon/2}}
+                 {|D|^\sigma(fm)^{2\sigma}}\log^3(2P|D|fm)\\
+  &\hspace{50pt}\ll_{\eps} (1+|t|)P^{1+2\epsilon}\log^3(2P).
+\end{align*}
+The $D$ sum converges by the Davenport--Heilbronn mean $\sum_{|D|\le Y}h_3(D)\ll Y$ and the $m$ sum by the elementary divisor bound. We have taken the auxiliary exponents in the local estimates sufficiently small.
+
+Combining this with the nonmaximal bound of Section 4, integrating against $H(s)$ and dividing by $X$ as in the proposition, we obtain a bound
+\[
+     \ll X^{-1-\epsilon} (X^{1-\eta})^{1+2\epsilon}
+           \log^4(2X)
+\]
+after summing dyadic intervals. Choose $0<\epsilon<\eta/2$. This tends to zero, which completes the proof of Proposition~\ref{first}. \hfill$\square$
+\newpage
+\section{From orders to fields by positivity}
+
+Fix the local conditions of Theorem B, initially requiring an inert prime. For now take a finite set $S$ containing all specified primes, $2,3$ and the prime divisors of $N$, and impose maximality everywhere on $S$. In the fundamental-discriminant variant also exclude total ramification at all of $S$. This exclusion characterizes fundamental discriminants when imposed everywhere. Indeed the standard representation is the induction of the cubic character over the quadratic resolvent. Its conductor equals the absolute fundamental discriminant times the norm of the character conductor. Ramification of this character is equivalent to inertia containing a three-cycle, i.e. to total ramification in the cubic field. The cyclic case can be discarded by the $O(X^{1/2})$ count [BTT, Lemma 4.1].
+
+For $h$ and $w_X$ as in Section 2, write $V_X$ for the sum of $h(|\Disc F|/X)$ over $S_3$ fields in the target family, with all required maximality and fundamental-discriminant conditions. By [BTT, Theorems 1.2 and 1.3],
+\[
+ \lim_{X\to\infty}V_X/W_X = u_S =
+ \prod_{p\notin S}
+  \begin{cases}
+     (1-p^{-2})(1-p^{-3}) &\text{in the ordinary case},\\
+     (1-p^{-2})^2 &\text{in the fundamental case}.
+  \end{cases}
+\]
+In particular $u_S\to1$ on exhausting the primes. All target fields occur among the orders with the same weight.
+
+\paragraph{Explicit formula.}
+Take the test function $\phi$ of Section 1 with $\widehat\phi$ supported on $[-a,a]$ for $a<1/2$. The usual explicit formula for the completed normalized twist, as in [Cho, Section 5], gives on G
+\begin{align*}
+  \rr(F_x)&\le \widehat\phi(0)+O_{E,h,\phi}(1/L)
+       -\frac{2}{L}\sum_{p\nmid MN\Disc F_x}
+      \frac{\la(p)\log p}{\sqrt p}\Tr\rho_{F_x}(\mathrm{Frob}_p)
+                       \widehat\phi(\log p/L)\\
+     &\hspace{20pt} +B_X(F_x)+o_{S,E,h,\phi}(1),\\
+  B_X(F)&=-\frac{2}{L}\sum_{p\nmid MN\Disc F}
+       \frac{(\la(p)^2-2)\log p}{p}\Tr\rho_F(\mathrm{Frob}_p^2)
+                         \widehat\phi(2\log p/L).
+\end{align*}
+The error is uniform. Prime powers of exponent at least three contribute $O(1/L)$ by absolute convergence, and the omitted bad primes cost $o(1)$ as in Section 2. Nonnegativity of $\phi$ on the real line and GRH allow one to discard all noncentral zeros. The first-power term averages to zero over the orders in the limit, by Proposition~\ref{first}.
+\newpage
+\paragraph{Prime squares.}
+By the local bounds and the prime number theorem $|B_X(F)|\le C_\phi$ uniformly, with $C_\phi$ independent of the enlarging set $S$. Its mean over the target $S_3$ fields with weight $h$ tends to $\phi(0)/2$. To verify this, the contributing primes satisfy $p\le X^a$. By [BTT, Theorem 1.3 and Table 1] and partial summation, the mean trace of $\rho_F(\mathrm{Frob}_p^2)$, taken as zero on ramified fields, is
+\[
+      1+O_{h,S,\epsilon}\left(p^{-1}+X^{-1/6}
+                            +p^{2/3}X^{-1/3+\epsilon}\right)
+\]
+for $p\notin S$. Indeed the unramified masses are proportional to $1/6,1/2,1/3$ and the traces are $2,2,-1$. The secondary local factors are bounded. The omission of cyclic cubics costs $O(X^{-1/2})$. The error contributes $o(1)$ to the mean for small enough $\epsilon$. At the remaining main term, the Rankin--Selberg prime number theorem for the fixed elliptic curve gives
+\[
+     \sum_{p\le y,\ p\nmid N} (\la(p)^2-2)\log p=-y+o_E(y).
+\]
+This uses the simple pole of $L(s,E\times E)$ in unitary normalization, also for CM. Partial summation now gives the claimed mean since $\int_0^\infty\widehat\phi(t)\,dt=\phi(0)/2$.
+
+\paragraph{Mean bound with an inert prime.}
+Positivity permits the following comparison for the $h$-weighted mean over the target fields:
+\[
+ \limsup_X \av_{F,h}\rr(F)
+    \le \frac{\widehat\phi(0)}{u_S}+\frac12+
+                         C_\phi\frac{1-u_S}{u_S}.
+\]
+Here $W_X-V_X$ bounds exactly the mass on which the crude estimate for the prime squares is used. Enlarge $S$ first. Next choose $\phi=|b|^2$ with $\widehat b$ real, even and smooth of integral one supported in $(-1/4,1/4)$ and tending in $L^2$ to twice the indicator of this interval. Plancherel gives $\widehat\phi(0)\to2$, proving the bound $5/2$.
+
+For sharp cutoffs, majorize $\mathbf 1_{[1/2,1]}$ by such nonnegative smooth weights $h$ of integral approaching $1/2$. This gives the bound on each dyadic interval by positivity. For each fixed tolerance the resulting bound holds for all sufficiently large intervals. Sum the dyadic intervals and discard the bounded initial range. Cyclic fields, when allowed, contribute $o(X)$ in total by their count and the individual $O_E(\log(2|\Disc F|))$ rank bound from the explicit formula on G.
+\newpage
+\section{Removing the inert prime and bounding high ranks}
+
+Work on any family of Theorem B, with no inert condition needed. For an integer $k\ge1$ take $\phi_k(x)=\phi_*(x/(64k))$ with a fixed even nonnegative Schwartz function satisfying $\phi_*(0)=1$ and $\widehat\phi_*$ supported inside $(-1,1)$. In the explicit formula set $Y=X^{1/(32k)}$, $L=2\log X$. Then
+\[
+      \rr(F)\le C_0 k+U_F,\qquad
+      U_F=\sum_{p\le Y}c_p t_F(p),\quad
+      c_p=-\frac{2\la(p)\log p}{L\sqrt p}
+                      \widehat\phi_k(\log p/L).
+\]
+Here $t_F(p)$ is the standard trace at unramified primes and zero at ramified primes or those in the fixed list, including the bad primes. Use $c_p=0$ at bad primes. Take $X$ sufficiently large depending on $k$ and the family. The absolute constant $C_0$ absorbs the conductor and bounded prime-square term, by $\|\widehat\phi_k\|_\infty\ll k$ and $\sum_{p\le Y}(\log p)/p\ll\log Y$. Higher powers and omitted primes cost $o(1)$ for each fixed $k$.
+
+For the $2k$th moment, replace the $t_F(p)$ by independent variables with the local field-counting laws. This costs $o(1)$ in the normalized average. Indeed in each tuple of $2k$ primes the product of the distinct ones is at most $Y^{2k}=X^{1/16}$. The error per tuple is
+\[
+   \ll_k X^{-1/6}+X^{-1/3+\epsilon+1/24}
+\]
+by [BTT, Theorem 1.3], allowing dependence on the fixed local tests. The secondary local factors are bounded and the finite number of repetitions affects only the constant. The sum of the absolute coefficient products is $\ll_k Y^k=X^{1/32} O_k(1)$. Thus the total error tends to zero.
+
+The independent variables have mean zero by the unramified weights, and lie in $[-1,2]$. Since $\sum c_p^2\ll k^2(\log Y)^2/L^2\ll1$, Hoeffding's inequality and integration of the tail give
+\[
+      \limsup_{X\to\infty}\av_F |U_F|^{2k}\le(C_1 k)^k
+\]
+for an absolute $C_1$. For large fixed $R$ take $k=\lfloor R/(2C_0)\rfloor$ and apply Markov's inequality to obtain the asserted upper tail. In particular $k=1$ gives a bounded second moment for $\rr(F)$.
+
+Finally partition by the first inert prime in an infinite sequence outside the fixed list. The limiting mass of no occurrence among the first $j$ tends to zero with $j$, since each inert probability is bounded below and the finite lists have limiting independence. The contribution of this remaining set to the mean tends to zero by Cauchy--Schwarz. Apply Section 7 on each of the first $j$ pieces, then let $j\to\infty$. This proves Theorem B.
+\newpage
+\section{Heegner points and an algebraic rank bound}
+
+Let $D<-4$ be a fundamental discriminant for which all primes of $2N$ split in $K=\Q(\sqrt D)$. Write $H$ for its Hilbert class field and $G_0=\Gal(H/K)$. For a non-Galois cubic field $F$ with $\Disc F=D$, the normal closure is cut out over $K$ by a nontrivial unramified cubic character $\chi$ of $G_0$. In particular
+\[
+         L(E\otimes\rho_F,s)=L(E/K,\chi,s).
+\]
+The sign is $-1$. This follows from the classical Heegner hypothesis, or from the relative root number over $F$ since the bad primes are unramified and Frobenius there has even permutation sign. At infinity the complex cubic gives relative sign $-1$.
+
+Suppose $\rr(F)=1$. Let $P\in E(H)$ be a conductor-one Heegner point under a modular parametrization based at infinity. Gross--Zagier, for instance [CST, Theorem 1.1], gives $e_\chi P\ne0$ in $E(H)\otimes\C$, with $e_\chi$ the character idempotent. The coprimality, primitivity and splitting conditions hold by construction. The conjugate projection is nonzero too. For non-CM curves, [BD, Theorem 2.2] gives multiplicity one by choosing a sufficiently large auxiliary prime congruent to one modulo $|G_0|$ at which the residual image is full. We give the needed nonreal-character argument including CM, to specify the precise image requirements.
+
+\paragraph{Auxiliary prime.}
+Choose a sufficiently large rational prime $q\equiv1\bmod 3$ prime to $6ND|G_0|$, splitting also in the CM field when present. Require that $q$ avoid all component group orders over $H$ at bad primes, and that both Heegner projections remain nonzero in $E(H)/q$. The latter holds away from finitely many primes by using the free part of $E(H)$ and reducing the two nonzero projections over $\Q(\mu_3)$.
+
+Put $T=E[q]$, $B=H(T)$. The image of $G_H$ on $T$ is the full rational image, since $H/\Q$ is unramified at $Nq$ and $\Q(T)$ is unramified outside $Nq$, hence the intersection is trivial. This image acts absolutely irreducibly with scalar endomorphisms and has $H^1(\Gal(B/H),T)=0$. For non-CM this follows from Serre's open image theorem and the central scalar $-1$. For CM, good ordinary reduction at the split prime gives the diagonal action of inertia with characters $1$ and the surjective cyclotomic character in the two CM lines. Conjugation interchanges the lines. This supplies the full diagonal subgroup and a swap, so the assertions follow again by the central scalar.
+\newpage
+\paragraph{Choosing a single auxiliary inert prime.}
+Suppose the $\chi$-space of $E(H)/q$ has dimension at least two. Take two independent elements $A=e_\chi P,A'$ and their images $cA,cA'$ under complex conjugation. The latter belong to the distinct $\chi^{-1}$-space. The four Kummer classes remain independent on restriction to $B$ by the vanishing of $H^1$ just proved. Their simultaneous evaluation on $G_B$ surjects onto $T^4$. Indeed its image is a submodule of four copies of a simple module with scalar endomorphisms, so any proper image would give a linear dependence. The common kernel cuts out a Galois extension over $\Q$ since the span of the four points is stable.
+
+Choose $g$ over $B$ with evaluations a basis on $A,A'$ and zero on $cA,cA'$. By Chebotarev choose a prime $\ell\nmid 6NDq$ with a place in this Galois extension having arithmetic Frobenius $cg$. Thus $\ell$ is inert in $K$, the prime $(\ell)$ splits completely in $H/K$, and
+\[
+                    \ell+1\equiv a_\ell(E)\equiv0\bmod q .
+\]
+At the selected place of $H$ the Frobenius $(cg)^2$ evaluates on $A,A'$ as the prescribed basis. Indeed the conjugate $cgc$ evaluates to zero there by Kummer equivariance. Since the residue field is $\F_{\ell^2}$ and its Frobenius acts trivially on $T$, unramified Kummer theory identifies $E(\F_{\ell^2})/q$ with $T$ by evaluation. Consequently
+\[
+       (E(H)/q)^\chi\longrightarrow
+            \left(\bigoplus_{w\mid\ell} E(H_w)/q\right)^\chi
+\]
+is onto. Projection to one place identifies the target with a two-dimensional space, since the places form a free transitive $G_0$-set. The localization of $e_{\chi^{-1}}P$ is also nonzero. Indeed complex conjugation carries the Heegner point to a signed translate modulo torsion by the Atkin--Lehner involution [BD, Lemma 2.3], and $q$ may be chosen prime to all torsion in $E(H)$.
+
+\paragraph{A singular class.}
+Let $H_\ell$ be the ring class field of conductor $\ell$. The extension over $H$ is cyclic of order $\ell+1$, unramified outside $\ell$ and totally ramified above $\ell$. For a compatible point $P_\ell$ we have
+\[
+      \Tr_{H_\ell/H}P_\ell=a_\ell P,\qquad
+      P_\ell\equiv {\rm Fr}_\ell P\ \text{at places over }\ell
+\]
+by the Heegner norm and reduction relations [BD, Proposition 3.2]. Here $\mathrm{Fr}_\ell$ acts by raising coordinates to their $\ell$th powers on the reduction.
+\newpage
+For a generator $\sigma$ of $\Gal(H_\ell/H)$ assign
+\[
+             \sigma\longmapsto
+                     \frac{\ell+1}{q}P_\ell-\frac{a_\ell}{q}P .
+\]
+This value has trace zero. The resulting cyclic cocycle inflates to $\nu\in H^1(H,E)[q]$, since its multiple by $q$ is a coboundary by the group-ring identity
+\[
+           (\sigma-1)\sum_{i=1}^\ell i\sigma^i
+                      =\ell+1-\sum_{i=0}^\ell \sigma^i .
+\]
+Away from $\ell$ the class is unramified and zero locally. Indeed the unramified cohomology for the connected part vanishes by Lang's theorem and smooth lifting, while the bad component groups have order prime to $q$.
+
+At the places above $\ell$ a local coboundary has zero reduction at $\sigma$ by total ramification. The reduction of our value is
+\[
+               W(P),\qquad
+               W=\big((\ell+1){\rm Fr}_\ell-a_\ell\big)/q,
+\]
+where both scalar coefficients are integers. On $E(\F_{\ell^2})$ this induces an isomorphism from the quotient by $q$ to its $q$-torsion. On the $q$-primary subgroup decompose into the two eigenspaces of $\mathrm{Fr}_\ell$ with eigenvalues $\pm1$. Their orders are the $q$-parts of $\ell+1\mp a_\ell$, by the curve and its quadratic twist over $\F_\ell$. Each is cyclic since both eigenlines in $T$ are one-dimensional. The operator on each is multiplication, up to sign, by the corresponding order before taking its $q$-part, divided by $q$, as required. The prime-to-$q$ subgroup maps to zero since $qW$ annihilates the full group by the Frobenius polynomial.
+
+These reductions commute with $G_0$ because $H_\ell/K$ is abelian. Thus $e_{\chi^{-1}}\nu$ is nonzero in the direct sum of the local groups above $\ell$. By local Tate duality this component pairs perfectly with the $\chi$-component of the direct sum of local points modulo $q$. Global reciprocity says it annihilates the image of all global points, since all other localizations vanish. This contradicts the surjectivity above.
+
+It follows that the $\chi$-space has dimension exactly one, also in characteristic zero, by the free Mordell--Weil lattice and the prime-to-$q$ idempotent. This is the multiplicity of the standard representation in the points over the normal closure of $F$, by taking invariants under $\ker\chi$. A reflection fixes one dimension in each standard copy and none in the sign representation. Therefore $g(F)=1$.
+\newpage
+\section{The family and its lower proportion}
+
+Within the family in Theorem A with fundamental negative $D$ and $2N$ split in $K$, all $\rr(F)$ are odd. By Theorem B the lower proportion with $\rr(F)=1$ is at least $1/4$, since all others have order at least three. Section 9 proves that each simple zero here gives exactly one new rank.
+
+The complex signature has limiting mass $3/4$. At every prime, excluding total ramification replaces the finite local mass $1+1/p+1/p^2$ by $1+1/p$. At primes dividing $2N$, we instead need the split quadratic resolvent, whose unramified cubic mass is $1/6+1/3=1/2$. This gives the limiting proportion
+\[
+      \frac34\prod_p\frac{1+1/p}{1+1/p+1/p^2}
+                      \prod_{p\mid 2N}\frac{p}{2(p+1)}
+       =\frac{3\zeta(3)}{4\zeta(2)}
+                      \prod_{p\mid 2N}\frac{p}{2(p+1)}.
+\]
+This calculation includes the dyadic condition. Multiplying by $1/4$ proves Theorem A. \hfill$\square$
+
+\paragraph{A recent proposed input for G.}
+Apply [Ch, Theorem 12.1] over $\Q$ to one degree-one elliptic cohomology factor with its finite-image twist. The non-CM degree list consists of the single integer one, and the CM case is allowed separately. Each standard representation for an $S_3$ field is induced from a cubic character over a quadratic field, a single cyclic step from $\Q$. Dirichlet characters already live over $\Q$. Thus the theorem as stated includes G. The uniform dependence in \eqref{grh} then comes from the usual explicit formula, independently of any constants in fixed-character prime sum estimates in [Ch]. This implication does not verify that preprint or its inputs.
+
+\paragraph{What this leaves open.}
+The Heegner argument gives a rank upper bound for a simple zero in the indicated sector only. Even on this sector the estimate $5/2$ allows a substantial population of triple zeros. For all signatures and fixed finite local conditions, the same mean bound shows that at least a quarter of the negative-relative-sign fields have analytic order one, provided this sign has positive density. We do not deduce the corresponding algebraic conclusion for general signatures.
+
+On the analytic side the current prime bound stops where $P$ reaches $X$. Enlarging Fourier support to a number greater than one would require control past $P=X^2$ and sign-dependent main terms. Even an upper bound on mean analytic rank near the parity minimum would still require a low-rank implication for the other local sectors.
+\newpage
+\section*{Sources and comparisons}
+\begin{itemize}[leftmargin=4.6em,itemsep=9pt]
+\item[\textbf{A}] V. Ahlquist, \link{https://arxiv.org/abs/2610.01837}{Averages of Artin characters and their relation to the Davenport--Heilbronn theorem}, October 2026 preprint. See Theorem 1.12, (4.2) and Section 5.4. The passage to reflected cubic characters in a Shintani dual sum follows the approach of this paper. Its theorem on Artin zeros does not directly treat the elliptic twists.
+\item[\textbf{BD}] M. Bertolini and H. Darmon, \link{https://www.math.mcgill.ca/darmon/pub/Articles/Research/04.Kolyvagin-descent/paper.pdf}{Kolyvagin's descent and Mordell--Weil groups over ring class fields}, J. Reine Angew. Math. 412 (1990), 63--74. See Sections 2--3. We use the norm and congruence of Heegner points and give a single-prime argument for a nonreal character.
+\item[\textbf{BTT}] M. Bhargava, T. Taniguchi and F. Thorne, \link{https://arxiv.org/abs/2107.12819}{Improved error estimates for the Davenport--Heilbronn theorems}, Theorems 1.2, 1.3 and 2.4 and Table 1. The normalization of the dual cubic lattice is that of this paper.
+\item[\textbf{Ch}] W. Chen, \link{https://hexagonmath.org/pdf/2612.04694v2}{Joint Frobenius distributions for elliptic curves over $\Q$ and the strong Tate conjecture}, Hexagon 2612.04694v2, Theorem 12.1. Unverified preprint.
+\item[\textbf{Cho}] P. J. Cho, \link{https://arxiv.org/abs/2005.07909}{Analytic ranks of elliptic curves over number fields}, Sections 2 and 5. The explicit formula for $S_d$ fields and the orthogonal prime-square term are prior work.
+\item[\textbf{CST}] L. Cai, J. Shu and Y. Tian, \link{https://arxiv.org/abs/1408.1733}{Explicit Gross--Zagier and Waldspurger formulae}, Algebra Number Theory 8 (2014), 2523--2572, Theorem 1.1.
+\item[\textbf{G}] P. Graham, \link{https://hexagonmath.org/pdf/2612.00556v1}{Elliptic curves with rank zero and rank one over positive proportions of cubic fields}, December 2026 preprint. Section 5 combines Heegner points and [BD] for special curves. This note uses GRH for a different approach to a positive proportion.
+\item[\textbf{IK}] H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004, Chapter 5.
+\item[\textbf{LOT}] R. J. Lemke Oliver and F. Thorne, \link{https://arxiv.org/abs/1810.04018}{Rank growth of elliptic curves in nonabelian extensions}, Int. Math. Res. Not. IMRN 2021, 18411--18441.
+\end{itemize}
+\end{document}

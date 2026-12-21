@@ -1,0 +1,67 @@
+\section*{A dichotomy for every curve at odd primes}
+\phantomsection
+\addcontentsline{toc}{section}{A dichotomy for every curve at odd primes}
+\label{sec:opening-dichotomy}
+
+Theorem A concerns the number of generators of a
+\emph{single twist}. It does not impose a restriction on the
+residual image. To state it, fix a surjection
+$\ell:G\twoheadrightarrow\Z/p^a\Z$ with $a\ge1$. A marking of
+the extension followed by $\ell$ gives $\chi$. Put
+$\OO=\Zp[\zeta_{p^a}]$, $\pi=\zeta_{p^a}-1$, and let $\X_\chi$
+be the dual of the $p^\infty$-Selmer group of the cyclotomic
+twist by $\zeta_{p^a}^{-\chi}$ as in
+Section~\ref{sec:abelian-full}. Write
+\[
+ d_\chi=\dim_{\Fp}(\X_\chi/\pi\X_\chi),\quad
+ \Gamma=\im(G_\Q\to\operatorname{Aut}(E[p])),\quad
+ \Delta=\ker(\det|_\Gamma).
+\]
+For $1\le k\le a$ let $N_k$ be the number of cyclic subgroups
+$C\le G$ with $|\ell(C)|=p^k$. Each surjection is fixed as
+$X\to\infty$. The probability space gives equal weight to
+marked extensions of finite conductor at most $X$.
+
+\begin{theorem*}
+For every $E/\Q$ and every odd prime $p$, the family of
+random variables $d_\chi$ is tight if and only if $E[p]$
+is semisimple as an $\Fp[G_\Q]$-module. In the other case,
+put
+\[
+     \xi=\frac{p-1}{|\Delta|}\sum_{k=1}^a N_k p^{k-a}.
+\]
+Then $\xi>0$ and
+\[
+ \big\|\operatorname{Law}(d_\chi)
+       -\operatorname{Pois}(\xi\log\log X)\big\|_{\rm TV}\longrightarrow0 .
+\]
+The latter approximation holds jointly with the local character
+profile at $pN$, using an independent Poisson sample.
+Here tightness means that for every $\epsilon>0$ there is a
+fixed $B$ such that $\limsup_{X\to\infty}\Prob(d_\chi>B)
+<\epsilon$.
+\end{theorem*}
+
+\begin{proof}
+In dimension two a semisimple module is irreducible or a direct
+sum of two lines. For an irreducible action, if $p$ divides
+the image order, two conjugate transvections with different
+fixed lines generate $\operatorname{SL}_2(\Fp)$, and the Weil
+determinant is onto. In this case use the tightness argument
+of Section~\ref{sec:abelian-full}. In the prime-to-$p$ case
+use the width-two test of Section~\ref{sec:irreducible}.
+For two invariant lines use Theorem~\ref{thm:split-tight}.
+The remaining module is a nonsplit extension of two lines.
+Corollary~\ref{cor:isogeny-poisson} gives the claimed law,
+and $N_a>0$ by surjectivity. Its mass on each bounded interval
+tends to zero.
+\end{proof}
+
+In particular a rational $p$-isogeny by itself does not decide
+the answer. What matters here is whether an invariant line
+has an invariant complement. The proof uses local conditions,
+duality and conductor sampling, independently of the argument
+for higher paired coefficients. A growing generator count may
+come entirely from finite elementary divisors. The dichotomy
+alone therefore implies no Mordell--Weil rank growth.
+\clearpage
