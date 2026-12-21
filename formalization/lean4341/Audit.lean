@@ -996,3 +996,33 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.Sampling.conditional_hits
 #print axioms ECPoints.Curve.Sampling.prime_to_p_bounds
 #print axioms ECPoints.Resample.two_cuts
+
+#check ECPoints.Global.NorthBridge.SwitchInput.Position.canonical
+#check ECPoints.Global.NorthBridge.SwitchInput.weighted_read
+#check ECPoints.Global.NorthBridge.SwitchInput.Position.test
+#check ECPoints.Global.NorthBridge.SwitchInput.Position.prescribe
+#check ECPoints.Curve.Sampling.Moments.Counts.abelian
+#check ECPoints.Curve.Sampling.Moments.Counts.observed_tendsto
+#check ECPoints.Curve.Sampling.Moments.Counts.initial_cuts
+#check ECPoints.Discriminant.cyclotomic_dvd
+#check ECPoints.Discriminant.prime_shape
+#check ECPoints.Discriminant.Total.two
+#check ECPoints.Discriminant.Total.distances
+#check ECPoints.Discriminant.Close.dvd
+#check ECPoints.Discriminant.prime_dvd
+#check ECPoints.Discriminant.modulus_dvd
+
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.canonical
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.weighted_read
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.test
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.prescribe
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.abelian
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.observed_tendsto
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.initial_cuts
+#print axioms ECPoints.Discriminant.cyclotomic_dvd
+#print axioms ECPoints.Discriminant.prime_shape
+#print axioms ECPoints.Discriminant.Total.two
+#print axioms ECPoints.Discriminant.Total.distances
+#print axioms ECPoints.Discriminant.Close.dvd
+#print axioms ECPoints.Discriminant.prime_dvd
+#print axioms ECPoints.Discriminant.modulus_dvd
