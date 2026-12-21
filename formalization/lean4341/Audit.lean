@@ -70,3 +70,21 @@ open ECPoints.Bridge
 #print axioms ECPoints.Curve.compare_descend
 #print axioms ECPoints.Curve.schemeLevels
 #print axioms ECPoints.Curve.scheme_perfect
+
+#check ECPoints.Count.kummer_card
+#check ECPoints.Count.step_formula
+#check ECPoints.Count.stabilized
+#check ECPoints.Count.all_levels
+#check ECPoints.Displacement.obstruction_injective
+#check ECPoints.Stability.intermediate
+#check ECPoints.Stability.quotient_embedding
+#check ECPoints.Stability.p_group_iff
+
+#print axioms ECPoints.Count.kummer_card
+#print axioms ECPoints.Count.step_formula
+#print axioms ECPoints.Count.stabilized
+#print axioms ECPoints.Count.all_levels
+#print axioms ECPoints.Displacement.obstruction_injective
+#print axioms ECPoints.Stability.intermediate
+#print axioms ECPoints.Stability.quotient_embedding
+#print axioms ECPoints.Stability.p_group_iff

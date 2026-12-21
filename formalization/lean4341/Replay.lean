@@ -28,8 +28,9 @@ replay the safe, non-partial declarations in each new module. Also traverse
 the dependencies of all the theorems, including private supporting lemmas. -/
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  unless args == ["Selmer"] || args == ["Bridge"] || args == ["Selmer", "Bridge"] do
-    throw (IO.userError "Use Selmer, Bridge or Selmer Bridge")
+  unless args == ["Selmer"] || args == ["Bridge"] || args == ["Selmer", "Bridge"] ||
+      args == ["Bridge.Simultaneous"] do
+    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge or Bridge.Simultaneous")
   let req : Array Import := args.toArray.map (fun n => { module := n.toName })
   let full ← importModules req {} 0
   let ours := full.header.moduleNames.filter (fun n =>

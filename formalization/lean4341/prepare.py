@@ -13,9 +13,9 @@ PIN = "25d68c071b4859f800ddbe07a3d51f37830104d2"
 REPO = "https://github.com/openai/math.git"
 
 
-def lock():
+def lock(name="OAI.lock"):
     entries = {}
-    for line in (HERE/"OAI.lock").read_text().splitlines():
+    for line in (HERE/name).read_text().splitlines():
         oid, sha, key = line.split(maxsplit=2)
         if not re.fullmatch("[a-f0-9]{40}", oid) or not re.fullmatch("[a-f0-9]{64}", sha):
             raise ValueError("Invalid hash")
@@ -25,7 +25,7 @@ def lock():
             raise ValueError(key)
         entries[key] = (oid, sha)
     if not entries:
-        raise ValueError("Empty OAI.lock")
+        raise ValueError(f"Empty {name}")
     return entries
 
 
@@ -67,10 +67,16 @@ def fetch(root, missing):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", type=Path, help="Path to a checkout of openai/math")
+    parser.add_argument("--sha", action="store_true", help="Also prepare SAV.cor10 and Sha finiteness")
     args = parser.parse_args()
     materialize()
     out = HERE/"upstream"
     entries = lock()
+    if args.sha:
+        extra = lock("ShaAV.lock")
+        if set(entries).intersection(extra):
+            raise ValueError("ShaAV.lock overlaps OAI.lock")
+        entries.update(extra)
     missing = {}
     for key, entry in entries.items():
         p = out/key
