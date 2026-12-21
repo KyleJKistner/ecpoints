@@ -750,3 +750,35 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.NorthBridge.SwitchInput.simultaneous
 #print axioms ECPoints.Global.NorthBridge.SwitchInput.untwisted
 #print axioms ECPoints.Global.NorthBridge.SwitchInput.absolute_family
+
+#check ECPoints.CyclicRank.all_orders
+#check ECPoints.CyclicRank.failure_bound
+#check ECPoints.CyclicRank.pgroup_tendsto
+#check ECPoints.Global.Characters.sav_exponent
+#check ECPoints.Global.NorthBridge.Signed.absolute_mem_all
+#check ECPoints.Global.NorthBridge.Signed.selmerEquiv
+#check ECPoints.Global.NorthBridge.Signed.dualEquiv
+#check ECPoints.Global.NorthBridge.Signed.dual_rotation
+#check ECPoints.Global.NorthBridge.Signed.exponent
+#check ECPoints.Global.NorthBridge.Signed.det_nonzero
+#check ECPoints.Global.NorthBridge.joint_switches
+#check ECPoints.Global.NorthBridge.exists_joint
+#check ECPoints.Global.NorthBridge.PrimeSwitch.generates
+#check ECPoints.Global.NorthBridge.PrimeSwitch.realize
+#check ECPoints.Global.NorthBridge.certificates
+
+#print axioms ECPoints.CyclicRank.all_orders
+#print axioms ECPoints.CyclicRank.failure_bound
+#print axioms ECPoints.CyclicRank.pgroup_tendsto
+#print axioms ECPoints.Global.Characters.sav_exponent
+#print axioms ECPoints.Global.NorthBridge.Signed.absolute_mem_all
+#print axioms ECPoints.Global.NorthBridge.Signed.selmerEquiv
+#print axioms ECPoints.Global.NorthBridge.Signed.dualEquiv
+#print axioms ECPoints.Global.NorthBridge.Signed.dual_rotation
+#print axioms ECPoints.Global.NorthBridge.Signed.exponent
+#print axioms ECPoints.Global.NorthBridge.Signed.det_nonzero
+#print axioms ECPoints.Global.NorthBridge.joint_switches
+#print axioms ECPoints.Global.NorthBridge.exists_joint
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.generates
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.realize
+#print axioms ECPoints.Global.NorthBridge.certificates

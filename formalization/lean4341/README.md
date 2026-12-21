@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 869 project modules with 23,886 distinct safe declarations and 14,692 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 911 project modules with 25,144 distinct safe declarations and 15,194 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -83,9 +83,9 @@ For the unconditional number-field results use the larger target. It adds 5,360 
 ```sh
 python3 -B prepare.py --sha
 lake exe cache get
-lake build +Added:olean +Bridge:olean +Bridge.InertiaTest:olean
+lake build +Added:olean +Bridge:olean +Bridge.SignedTest:olean
 lake env lean --trust=0 -DwarningAsError=true RankAudit.lean
-lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.InertiaTest
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.SignedTest
 ```
 
 Use `import Bridge.InertiaTest` and `open ECPoints.Curve`.
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 878 project modules with 23,952 distinct safe declarations and 14,748 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 929 project modules with 25,302 distinct safe declarations and 15,285 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -319,6 +319,16 @@ Start with [SwitchInput.absolute_family](Bridge/NorthAny.lean#L76-L92). For an e
 * The same support, local charts, basis and frame work at every positive precision. [AllLevels](Bridge/NorthResult.lean#L53-L58) uses the concrete [cyclotomic model](Bridge/Model.lean), [computed sites](Bridge/ProcyclicSites.lean) and [arithmetic assembly](Bridge/NorthAssembly.lean). Unfold [Prime.Presented](Bridge/PrimePresentation.lean) and [Simultaneous](../selmer/lean/Selmer/FrameFamily.lean#L43-L61) for the matrix, specialization, kernel and cokernel statements.
 * [PrimeCoherent](Bridge/PrimeCoherent.lean) proves exactness and agreement up to homotopy of the normalized traces at adjacent precisions. Compatibility is for the traces. Existence of simultaneous matrices at all levels alone does not assert that independently chosen matrices reduce to one another.
 
+## From the global pairing to a finite point test
+
+Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old character need only be locally constant. The pairs match at the bad primes, at p and at the active ramified primes. [NorthAdmissible](Bridge/NorthAdmissible.lean) allows silent ramification in the baseline. For irreducible E[p], [realize](Bridge/NorthExists.lean) constructs a new baseline and such pairs with the same residual subgroup as a given character. All specializations preserve any prescribed finite list of local restrictions.
+
+* [absolute_mem_all](Bridge/ProcyclicAbsoluteReal.lean) treats the absolute Selmer group of the p-primary torsion of the geometric zero-sum tuples. It tests all places, including the real one. The [comparison](Bridge/ProcyclicAbsoluteDual.lean) identifies the supported group and its dual with these absolute objects. [dual_rotation](Bridge/ProcyclicAbsoluteRotation.lean) and [padic](Bridge/NorthCokernel.lean) give the contragredient action on characters into OpenAI’s ℚₚ/ℤₚ.
+* For every positive m, [certificates](Bridge/NorthCertificate.lean) gives **one** skew-Hermitian group-ring matrix before the switches are chosen. Its size is the residual dimension. Each specialization presents the corresponding dual modulo π^m. For r < m, multiplication by π^r kills this finite cokernel exactly when it kills the entire discrete group. A determinant nonzero modulo π^m suffices with r = m − 1.
+* With `--sha`, import `Bridge.SignedTest`. [field_test](Bridge/NorthFieldTest.lean) requires odd p and a baseline using the first inertia character and trivial second inertia in each of at least two pairs. Either finite certificate gives [Preserved](Bridge/NorthRank.lean) for the corresponding cyclic field of degree p. This includes all points, ranks, Selmer coranks at every prime and finiteness of Sha over the field and all its subfields. [NorthGeneration](Bridge/NorthGeneration.lean) supplies the two good inertia primes needed for descent.
+* [PrimeSwitch.infinite](Bridge/NorthInfinite.lean) needs irreducible E[p] and **trivial rational p-Selmer group**. For any n ≥ 2 and d > 0 it gives infinitely many such fields with exactly n ramified primes, all good, away from p and 1 modulo d. A prescribed finite set splits completely. No ordering or density claim is needed here.
+* [CyclicRank.top_probability](Bridge/CyclicSAV.lean) reduces rank stability for a fixed finite abelian p-group to cyclic quotient tests. All probabilities use the **same** original finite sample of marked extensions. The tests do not assume independence, or replace the projected fields by uniformly drawn cyclic fields.
+
 ## Remaining inputs
 
-The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires comparison of the infinite groups for the twists, the extension to higher-order characters, the statistical argument and the conductor estimates. The joint Haar approximation and density-one rank conclusion remain open in this package.
+The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires the comparison with the Selmer group of the geometric twist, the higher-order arithmetic construction and the statistical and conductor estimates. The joint Haar approximation and density-one conclusion remain open in this package.

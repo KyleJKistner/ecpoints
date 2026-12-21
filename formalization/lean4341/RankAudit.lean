@@ -1,4 +1,4 @@
-import Bridge.InertiaTest
+import Bridge.SignedTest
 
 #check SAV.cor10
 #check SAV.mordellWeil
@@ -79,3 +79,21 @@ import Bridge.InertiaTest
 #print axioms ECPoints.Curve.rank_le_residual
 #print axioms ECPoints.Curve.rank_defect_irred
 #print axioms ECPoints.Curve.sharp_iff
+
+#check ECPoints.CyclicRank.point_iff
+#check ECPoints.CyclicRank.top_probability
+#check ECPoints.CorankTransfer.subfields
+#check ECPoints.Global.NorthBridge.Signed.rank_of_signed_exponent
+#check ECPoints.Global.NorthBridge.PrimeSwitch.preserved_of_bound
+#check ECPoints.Global.NorthBridge.PrimeSwitch.field_test
+#check ECPoints.Global.NorthBridge.PrimeSwitch.field_test_zero
+#check ECPoints.Global.NorthBridge.PrimeSwitch.infinite
+
+#print axioms ECPoints.CyclicRank.point_iff
+#print axioms ECPoints.CyclicRank.top_probability
+#print axioms ECPoints.CorankTransfer.subfields
+#print axioms ECPoints.Global.NorthBridge.Signed.rank_of_signed_exponent
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.preserved_of_bound
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.field_test
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.field_test_zero
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.infinite
