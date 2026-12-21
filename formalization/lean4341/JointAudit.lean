@@ -135,3 +135,43 @@ import Bridge.JointTest
 #print axioms ECPoints.Conductor.HaarFinite.exposure_slice
 #print axioms ECPoints.Conductor.Fields.transfer
 #print axioms ECPoints.Conductor.Fields.cyclic_of_smith
+
+#check OAI.NumberTheory.BSD.RADCOM.logChebot
+#check ECPoints.Conductor.eventProb_interval_collision_le
+#check ECPoints.Conductor.two_copy_cauchy_schwarz_one_third
+#check ECPoints.Conductor.dyadic_bad_field_abelian_params
+#check ECPoints.Conductor.HaarFinite.Tame.marked_endpoint_cut
+#check ECPoints.Conductor.HaarFinite.Tame.marked_omega_cut
+#check ECPoints.Conductor.HaarFinite.Tame.marked_frequency
+#check ECPoints.Conductor.HaarFinite.old_curve_image
+#check ECPoints.Conductor.HaarFinite.baseline_translate
+#check ECPoints.Conductor.HaarFinite.jetPattern_of_oldArrayTest
+#check ECPoints.Conductor.HaarFinite.realized_of_exposure
+#check ECPoints.Conductor.Fields.conductor_discriminant
+#check ECPoints.Conductor.Fields.field_transfer
+#check ECPoints.Conductor.Fields.rank_bound
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.rates_full
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.rates_coprime
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.full_count
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.selected_count
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_full_count
+
+#print axioms OAI.NumberTheory.BSD.RADCOM.logChebot
+#print axioms ECPoints.Conductor.eventProb_interval_collision_le
+#print axioms ECPoints.Conductor.two_copy_cauchy_schwarz_one_third
+#print axioms ECPoints.Conductor.dyadic_bad_field_abelian_params
+#print axioms ECPoints.Conductor.HaarFinite.Tame.marked_endpoint_cut
+#print axioms ECPoints.Conductor.HaarFinite.Tame.marked_omega_cut
+#print axioms ECPoints.Conductor.HaarFinite.Tame.marked_frequency
+#print axioms ECPoints.Conductor.HaarFinite.old_curve_image
+#print axioms ECPoints.Conductor.HaarFinite.baseline_translate
+#print axioms ECPoints.Conductor.HaarFinite.jetPattern_of_oldArrayTest
+#print axioms ECPoints.Conductor.HaarFinite.realized_of_exposure
+#print axioms ECPoints.Conductor.Fields.conductor_discriminant
+#print axioms ECPoints.Conductor.Fields.field_transfer
+#print axioms ECPoints.Conductor.Fields.rank_bound
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.rates_full
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.rates_coprime
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.full_count
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.selected_count
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.marked_full_count

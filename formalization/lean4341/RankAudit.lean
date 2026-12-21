@@ -233,3 +233,15 @@ import Bridge.SignedTest
 #print axioms ECPoints.PowerLocal.Replacement.Batch.total
 #print axioms ECPoints.PowerLocal.Replacement.Strip.block
 #print axioms ECPoints.PowerLocal.Replacement.Strip.upper
+
+#check ECPoints.Curve.Sampling.Moments.Counts.wide_margin
+#check ECPoints.PowerLocal.Replacement.Strip.tail
+#check ECPoints.PowerLocal.Replacement.ArrayData.fraction
+#check ECPoints.PowerLocal.Replacement.ArrayData.mask_law
+#check ECPoints.PowerLocal.Replacement.ArrayData.array_bound
+
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.wide_margin
+#print axioms ECPoints.PowerLocal.Replacement.Strip.tail
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.fraction
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.mask_law
+#print axioms ECPoints.PowerLocal.Replacement.ArrayData.array_bound

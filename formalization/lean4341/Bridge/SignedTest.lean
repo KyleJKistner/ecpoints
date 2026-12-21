@@ -5,6 +5,8 @@ import Bridge.RelativePrimeCertificate
 import Bridge.SAVGeneration
 import Bridge.CyclicFirstBound
 import Bridge.PowerIntegral
+import Bridge.PowerReplacementArray
+import Bridge.ProcyclicSamplingWide
 import Bridge.PowerReplacementStrip
 import Bridge.PowerReplacementBlock
 import Bridge.PowerReplacementCondition
