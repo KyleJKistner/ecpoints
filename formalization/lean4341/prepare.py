@@ -1,10 +1,12 @@
-"""Materialize only the OpenAI sources in OAI.lock. Requires Python 3 and Git."""
+"""Materialize the Selmer port and the OpenAI sources in OAI.lock. Requires Python 3 and Git."""
 import argparse
 import hashlib
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import tempfile
+
+from port import materialize
 
 HERE = Path(__file__).resolve().parent
 PIN = "25d68c071b4859f800ddbe07a3d51f37830104d2"
@@ -66,6 +68,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", type=Path, help="Path to a checkout of openai/math")
     args = parser.parse_args()
+    materialize()
     out = HERE/"upstream"
     entries = lock()
     missing = {}

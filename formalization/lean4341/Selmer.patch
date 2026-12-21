@@ -1,0 +1,2023 @@
+--- a/Selmer/AllPlacesInflation.lean
++++ b/Selmer/AllPlacesInflation.lean
+@@ -29,5 +29,5 @@
+       have hx : d1 H x.val = 0 := x.property.2
+       funext g h
+-      simpa only [d1,Function.comp_apply,compat,map_mul] using
++      simpa only [d1,Function.comp_apply,compat,map_mul] using!
+         congrFun (congrFun hx (q g)) (q h)⟩
+   map_add' _ _ := rfl
+@@ -146,5 +146,5 @@
+       ∀ a ∈ U, z.val a = 0 := by
+   unfold onSubgroup
+-  rw [pullH_mk,class_zero]
++  erw [pullH_mk,class_zero]
+   constructor
+   · rintro ⟨w,hw⟩ a ha
+--- a/Selmer/ArithDual.lean
++++ b/Selmer/ArithDual.lean
+@@ -85,4 +85,6 @@
+     fun _ => scalar_kernel H K G.loc I recip (scalar_CD H glcd) ex
+   have hloc : finrank k (LocalH1 A L O) = 2 * (finrank k (∀ v, LocalH2 G v) + ∑ v, e v) := by
++    letI : ∀ v, Free k (HAt A L O v) := fun _ => by infer_instance
++    letI : ∀ v, Free k (LocalH2 G v) := fun _ => by infer_instance
+     rw [(localEquiv A L O).finrank_eq,finrank_pi_fintype,finrank_pi_fintype,
+       ← Finset.sum_add_distrib,Finset.mul_sum]
+--- a/Selmer/ArithDualPT.lean
++++ b/Selmer/ArithDualPT.lean
+@@ -21,5 +21,5 @@
+     (φ : X →ₗ[k] Y →ₗ[k] D) (onto : Function.Surjective φ)
+     {d : D} (nz : d ≠ 0) (y : Y) (test : ∀ x, φ x y = 0) : y = 0 := by
+-  let b := Basis.ofVectorSpace k Y
++  let b := Module.Basis.ofVectorSpace k Y
+   apply b.ext_elem_iff.mpr
+   intro i
+--- a/Selmer/ArithInv.lean
++++ b/Selmer/ArithInv.lean
+@@ -34,5 +34,5 @@
+   rw [ProjectiveTables.JetRing.ker_nilpotent units,Ideal.mem_bot] at he
+   have h : ρ (star (x - (m : B))) = 0 := by
+-    apply pow_eq_zero (n := Nat.card B)
++    apply eq_zero_of_pow_eq_zero (n := Nat.card B)
+     rw [← map_pow,← star_pow,he,star_zero,map_zero]
+   rwa [star_sub,star_natCast,map_sub,hz,sub_eq_zero] at h
+--- a/Selmer/ArithInvCanonical.lean
++++ b/Selmer/ArithInvCanonical.lean
+@@ -23,5 +23,5 @@
+     have e : d₂ ξ a.val = 0 := a.property.2
+     funext g h i
+-    simpa only [d₂,map_sub,map_add,map_mul,map_zero,Pi.zero_apply] using
++    simpa only [d₂,map_sub,map_add,map_mul,map_zero,Pi.zero_apply] using!
+       congrArg ψ (congrFun (congrFun (congrFun e g) h) i)⟩
+
+--- a/Selmer/ArithInvLift.lean
++++ b/Selmer/ArithInvLift.lean
+@@ -28,5 +28,5 @@
+ theorem zero : θ t = 0 := by
+   obtain ⟨n,h⟩ := D.nil
+-  exact pow_eq_zero (n := n) (by rw [← map_pow,h,map_zero])
++  exact eq_zero_of_pow_eq_zero (n := n) (by rw [← map_pow,h,map_zero])
+
+ include D in
+--- a/Selmer/ArithInvPrime.lean
++++ b/Selmer/ArithInvPrime.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ namespace Selmer.ArithInv.Step
+
+@@ -56,5 +57,5 @@
+   have nil : (p : ZMod (p ^ a)) ^ a = 0 := by rw [← Nat.cast_pow,modulus_zero hn]
+   have zero : (p : k) = 0 := by
+-    apply pow_eq_zero (n := a)
++    apply eq_zero_of_pow_eq_zero (n := a)
+     rw [← map_natCast θ,← map_pow,nil,map_zero]
+   constructor
+--- a/Selmer/Arithmetic.lean
++++ b/Selmer/Arithmetic.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ noncomputable section
+ namespace Selmer.Arithmetic
+@@ -86,5 +87,5 @@
+     (decomp : Tail.LowDegrees m (Subcomplex.restrict₀ H ((Jet.L c dir).comp s.π) X B bottom)
+       (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) g h j k v)
+-    (he : Tail.ExactMod m g (d 0)) (hh : ∀ i, Tail.ExactMod m (d i) (d (i+1)))
++    (he : Tail.ExactMod (P := Y) m g (d 0)) (hh : ∀ i, Tail.ExactMod m (d i) (d (i+1)))
+     (radical : ∀ z : Y, upper H ((Jet.L c dir).comp s.π) z.val = 0 →
+       (∀ x : X, (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) x ∈ m • (⊤ : Submodule R[ε] Y) →
+--- a/Selmer/AwayKummer.lean
++++ b/Selmer/AwayKummer.lean
+@@ -53,5 +53,5 @@
+     exact ((finite a).image (fun y => y-a)).subset (by rintro _ ⟨g,rfl⟩; exact ⟨_,⟨g,rfl⟩,rfl⟩)
+   obtain ⟨n,hn⟩ := finite_exponent (fun n x => π ^ n • x = 0)
+-    (fun i j x hx => by dsimp only at hx ⊢; rw [pow_add,mul_smul,hx,smul_zero])
++    (fun i j x hx => by rw [pow_add,mul_smul,hx,smul_zero])
+     _ fin (fun x _ => primary x)
+   have sc (n : ℕ) (x : D) : E.i (π ^ n • x) = (φ ^ n) (E.i x) := by
+--- a/Selmer/AwayReduction.lean
++++ b/Selmer/AwayReduction.lean
+@@ -36,5 +36,5 @@
+     intro z
+     apply Subtype.ext
+-    rw [power,cyc]
++    erw [power,cyc]
+     rfl
+   have val (n : ℕ) (z : U) : ((T^n) z).val = (φ^n) z.val := by
+--- a/Selmer/Bar.lean
++++ b/Selmer/Bar.lean
+@@ -1,3 +1,4 @@
+ import Selmer.Boundary
++import Mathlib.Algebra.Star.Pi
+
+ /-!
+--- a/Selmer/BarSymmetry.lean
++++ b/Selmer/BarSymmetry.lean
+@@ -209,4 +209,5 @@
+     H.compact x y hy]
+   simp
++  exact map_zero F.tr
+
+ variable [Finite R]
+@@ -358,5 +359,5 @@
+   · obtain ⟨hA,hQ⟩ := change_blocks T F.cups N.unit
+     dsimp only
+-    rw [hA,hQ]
++    erw [hA,hQ]
+     exact ⟨N.dual, N.reverse⟩
+   · intro S _ _
+--- a/Selmer/BaselineFamily.lean
++++ b/Selmer/BaselineFamily.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing
+--- a/Selmer/Boxes.lean
++++ b/Selmer/Boxes.lean
+@@ -71,5 +71,6 @@
+   intro d
+   dsimp only [original, uniform]
+-  rw [← Finset.mul_sum, div_mul_eq_mul_div, mul_div_assoc]
++  refine (Finset.mul_sum _ (fun y => f ⟨d,y⟩) (ρ d / (Fintype.card (∀ i, X d i) : ℚ))).symm.trans ?_
++  rw [ div_mul_eq_mul_div, mul_div_assoc]
+
+ variable [∀ d i, Fintype (L d i)]
+@@ -98,5 +99,7 @@
+   intro z
+   dsimp only [fair, flipped, uniform]
+-  rw [← Finset.mul_sum, div_mul_eq_mul_div, mul_assoc, mul_div_assoc, mul_div_assoc]
++  refine (Finset.mul_sum _ (fun y => f ⟨d, forget (v d) z.1 (pick y z.2.1 z.2.2)⟩)
++    ((ρ d * weight (v d) z) / (Fintype.card (I d → Bool) : ℚ))).symm.trans ?_
++  rw [ div_mul_eq_mul_div, mul_assoc, mul_div_assoc, mul_div_assoc]
+
+ /-- Total mass, including a possible loss before the boxes were retained. -/
+--- a/Selmer/ClassCounts.lean
++++ b/Selmer/ClassCounts.lean
+@@ -75,5 +75,5 @@
+     dsimp only
+     rw [hn, hnat, Nat.cast_add, Nat.cast_add, add_assoc, add_sub_cancel_left]
+-    exact ⟨le_add_of_nonneg_right (Nat.cast_nonneg extra), add_le_add_left he _⟩
++    exact ⟨le_add_of_nonneg_right (Nat.cast_nonneg extra), add_le_add_right he _⟩
+
+ end Transfer
+--- a/Selmer/CommonPresentation.lean
++++ b/Selmer/CommonPresentation.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel.Data
+--- a/Selmer/ContinuousFibre.lean
++++ b/Selmer/ContinuousFibre.lean
+@@ -12,4 +12,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ContinuousFibre.Diagram
+--- a/Selmer/ContinuousFibreProjective.lean
++++ b/Selmer/ContinuousFibreProjective.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ noncomputable section
+ namespace Selmer.ContinuousFibre
+@@ -98,5 +99,5 @@
+ theorem silent_terms (L : G →* Module.End E V) (N : G → Filter G) :
+     (silent L N).Terms := by
+-  constructor <;> simp only [silent] <;> infer_instance
++  constructor <;> dsimp only [silent] <;> infer_instance
+
+ end Positive
+--- a/Selmer/ContinuousSwitch.lean
++++ b/Selmer/ContinuousSwitch.lean
+@@ -114,5 +114,5 @@
+   have kill := Cyclotomic.Pair.descends c P.cyclo s T
+   have normal := Arithmetic.normal s (P.marks.real R) E.stable J.cont kill J.gl J.ll
+-  have rec := P.readings s T J.inv (show t.fst+t.fst=1 from congrArg fst ht) normal.loc
++  have recorded := P.readings s T J.inv (show t.fst+t.fst=1 from congrArg fst ht) normal.loc
+   letI : Finite (R[ε] ⧸ m) := Finite.of_surjective _ (Ideal.Quotient.mk_surjective (I := m))
+   have rank := rank_of_card one card
+@@ -122,5 +122,5 @@
+     U.criterion ht nil fix U.z₃ U.zz h₀ one rank he hh radical J.contains
+     (E.reprs u J.contains) J.gl J.ll J.ho P.marks_ok P.gens
+-    (P.marks.old_unram R P.family P.apart) P.fixed_zero rec
++    (P.marks.old_unram R P.family P.apart) P.fixed_zero recorded
+   refine ⟨M,Q,model,hv,unit,eq,fun ann => ⟨literal ann,fun M' path => ?_⟩⟩
+   have hs (r : R[ε]) (hr : r ∈ m) : star r ∈ m := by
+--- a/Selmer/Coprime.lean
++++ b/Selmer/Coprime.lean
+@@ -402,5 +402,5 @@
+   funext i
+   have h := congrArg (fun z => X z i) eq
+-  dsimp only at h
++
+   rw [cocycle v.val g i, cocycle g u.val i, trivial, add_comm (X g i)] at h
+   exact add_right_cancel h
+@@ -525,5 +525,5 @@
+     obtain ⟨v,hv⟩ := hb u
+     obtain ⟨w,hw⟩ := ha v
+-    exact ⟨w, by rw [hw, hv, MulAction.mul_smul]⟩
++    exact ⟨w, by rw [hw, hv, mul_smul]⟩
+
+ omit [StarRing R] in
+--- a/Selmer/CycloBasis.lean
++++ b/Selmer/CycloBasis.lean
+@@ -86,5 +86,6 @@
+       map_smul' := fun c x => by
+         change A.encode hp n (c • x) = A.scalar hp n c * A.encode hp n x
+-        simp only [encode,Pi.smul_apply,smul_eq_mul,map_mul,Finset.mul_sum,mul_assoc] }
++        simp only [encode,Pi.smul_apply,smul_eq_mul,map_mul,mul_assoc]
++        exact (Finset.mul_sum _ _ _).symm }
+   exact LinearEquiv.ofBijective f (A.encode_bijective hp size n)
+
+--- a/Selmer/CycloRamification.lean
++++ b/Selmer/CycloRamification.lean
+@@ -23,6 +23,6 @@
+   apply (cast_zero_iff hp A.char _).mp
+   have e : p * (p-1).choose (i-1) = p.choose i * i := by
+-    simpa only [Nat.succ_pred_eq_of_pos hi,Nat.succ_pred_eq_of_pos (Nat.pos_of_ne_zero hp.ne_zero)]
+-      using Nat.succ_mul_choose_eq p.pred i.pred
++    simpa only [Nat.pred_eq_sub_one,Nat.sub_add_cancel hi,Nat.sub_add_cancel (Nat.pos_of_ne_zero hp.ne_zero)]
++      using Nat.add_one_mul_choose_eq p.pred i.pred
+   have z := congrArg (Nat.cast : ℕ → k) e
+   rw [Nat.cast_mul,Nat.cast_mul,A.char,zero_mul] at z
+--- a/Selmer/CycloScalar.lean
++++ b/Selmer/CycloScalar.lean
+@@ -17,4 +17,5 @@
+
+ section Integers
++open scoped Fin.CommRing
+ variable {B : Type*} [CommRing B] {n : ℕ}
+
+--- a/Selmer/Difference.lean
++++ b/Selmer/Difference.lean
+@@ -462,6 +462,6 @@
+   rw [powerset_insert, sum_union, sum_image]
+   · intro J hJ L hL he
+-    have hj : i ∉ J := not_mem_mono (mem_powerset.mp hJ) hi
+-    have hl : i ∉ L := not_mem_mono (mem_powerset.mp hL) hi
++    have hj : i ∉ J := notMem_mono (mem_powerset.mp hJ) hi
++    have hl : i ∉ L := notMem_mono (mem_powerset.mp hL) hi
+     simpa [hj, hl] using congrArg (fun t : Finset X => t.erase i) he
+   · rw [disjoint_left]
+@@ -506,5 +506,5 @@
+       apply sum_congr rfl
+       intro J hJ
+-      have hnot : i ∉ J := not_mem_mono (mem_powerset.mp hJ) hi
++      have hnot : i ∉ J := notMem_mono (mem_powerset.mp hJ) hi
+       have hye : y i = DualNumber.eps := if_pos rfl
+       rw [prod_insert hnot, hyJ J hJ, hye, RingHom.comp_apply, map_mul, mul_left_comm]
+--- a/Selmer/DirichletCRT.lean
++++ b/Selmer/DirichletCRT.lean
+@@ -18,4 +18,5 @@
+ namespace Selmer.DirichletCharacters
+ open Primitive Filter
++open scoped Fin.NatCast
+
+ private theorem prime_coprime {p q : ℕ} (hp : Prime p) (hq : Prime q)
+@@ -82,8 +83,8 @@
+   map_zero' := by
+     funext i
+-    simpa only [Nat.cast_zero] using reduce_cast m nz 0 i
++    simpa only [Nat.cast_zero] using! reduce_cast m nz 0 i
+   map_one' := by
+     funext i
+-    simpa only [Nat.cast_one] using reduce_cast m nz 1 i
++    simpa only [Nat.cast_one] using! reduce_cast m nz 1 i
+   map_add' := by
+     intro x y
+--- a/Selmer/DirichletCharacters.lean
++++ b/Selmer/DirichletCharacters.lean
+@@ -59,5 +59,5 @@
+   letI : ∀ p : T.primes, Finite (ZMod (p.val ^ n p))ˣ := fun p => by
+     letI : NeZero p.val := ⟨(T.prime p).ne_zero⟩
+-    exact Finite.of_injective _ Units.ext
++    exact Finite.of_injective (fun u : (ZMod (p.val ^ n p))ˣ => u.val) fun _ _ h => Units.ext h
+   exact inferInstanceAs (Finite (∀ p : T.primes, (ZMod (p.val ^ n p))ˣ))
+
+--- a/Selmer/DivisibleCharacter.lean
++++ b/Selmer/DivisibleCharacter.lean
+@@ -79,5 +79,5 @@
+     rw [← eq r (hr.symm ▸ f.domain.zero_mem)]
+     exact (congrArg f (Subtype.ext hr : (⟨_,_⟩ : f.domain) = 0)).trans f.map_zero
+-  let t := LinearPMap.mkSpanSingleton' x y zero
++  let t := LinearPMap.mkSpanSingleton' (σ := RingHom.id ℤ) x y zero
+   have agree (u : f.domain) (v : t.domain) (e : u.val = v.val) : f u = t v := by
+     obtain ⟨v,hv⟩ := v
+@@ -86,5 +86,5 @@
+     have hr : r • x ∈ f.domain := e ▸ u.property
+     rw [show u = ⟨r • x,hr⟩ from Subtype.ext e,eq]
+-    exact (LinearPMap.mkSpanSingleton'_apply x y zero r _).symm
++    exact (LinearPMap.mkSpanSingleton'_apply (σ := RingHom.id ℤ) x y zero r _).symm
+   exact ⟨f.sup t agree,f.left_le_sup t agree,
+     (f.right_le_sup t agree).1 (Submodule.mem_span_singleton_self x)⟩
+@@ -109,5 +109,5 @@
+     (rel : ∀ r : ℤ, r • x = 0 → r • t = 0) :
+     ∃ χ : A →+ T, χ x = t := by
+-  let f := LinearPMap.mkSpanSingleton' x t rel
++  let f := LinearPMap.mkSpanSingleton' (σ := RingHom.id ℤ) x t rel
+   obtain ⟨χ,hχ⟩ := div.extends_group A f.domain.toAddSubgroup f.toFun.toAddMonoidHom
+   have mem : (1 : ℤ) • x ∈ f.domain := by
+@@ -115,5 +115,5 @@
+     exact Submodule.mem_span_singleton_self x
+   have e : χ ((1 : ℤ) • x) = (1 : ℤ) • t :=
+-    (hχ ⟨_,mem⟩).trans (LinearPMap.mkSpanSingleton'_apply x t rel 1 mem)
++    (hχ ⟨_,mem⟩).trans (LinearPMap.mkSpanSingleton'_apply (σ := RingHom.id ℤ) x t rel 1 mem)
+   exact ⟨χ,by simpa only [one_smul] using e⟩
+
+--- a/Selmer/DivisibleCharacterPrimary.lean
++++ b/Selmer/DivisibleCharacterPrimary.lean
+@@ -116,5 +116,5 @@
+     intro inj
+     obtain ⟨x,hx⟩ := Finite.surjective_of_injective inj 1
+-    exact hp (isUnit_of_mul_eq_one _ x hx)
++    exact hp ⟨⟨_, x, hx, (mul_comm _ _).trans hx⟩, rfl⟩
+   obtain ⟨x,y,e,hxy⟩ := Function.not_injective_iff.mp h
+   change (p : S) * x = (p : S) * y at e
+--- a/Selmer/Duality.lean
++++ b/Selmer/Duality.lean
+@@ -1,3 +1,5 @@
+ import Selmer.Normalize
++import Mathlib.Algebra.Star.Pi
++import Mathlib.LinearAlgebra.Quotient.Card
+
+ /-!
+@@ -342,5 +344,5 @@
+     s • x = 0 := by
+   obtain ⟨a, rfl⟩ := h
+-  rw [mul_comm, MulAction.mul_smul, hx, smul_zero]
++  rw [mul_comm, mul_smul, hx, smul_zero]
+
+ /-- Restriction to the torsion subgroup descends modulo the scalar
+@@ -413,5 +415,5 @@
+   let p := (pairing hM χ).compl₂ e.symm.toAddMonoidHom
+   have hp : Function.Bijective p :=
+-    (e.addMonoidHomCongr (AddEquiv.refl T)).bijective.comp (perfect hM hχ hT).1
++    (e.addMonoidHomCongrLeft (N := T)).bijective.comp (perfect hM hχ hT).1
+   refine (starDualEquiv p hp ?_).trans (dualTorsionEquiv h₁ h₂ he).symm
+   intro r x y
+--- a/Selmer/Excision.lean
++++ b/Selmer/Excision.lean
+@@ -105,5 +105,5 @@
+   have he : (block B T t *ᵥ v) j = v j := by rw [dual, Matrix.one_mulVec]
+   change ((t • (F.A B - (F.Q B)ᴴ)) *ᵥ v) j = _ at he
+-  rw [Matrix.smul_mulVec_assoc, Matrix.sub_mulVec, Pi.smul_apply, Pi.sub_apply,
++  rw [Matrix.smul_mulVec, Matrix.sub_mulVec, Pi.smul_apply, Pi.sub_apply,
+     Frame.apply_unprojected, h] at he
+   exact he
+--- a/Selmer/ExcisionMapsRight.lean
++++ b/Selmer/ExcisionMapsRight.lean
+@@ -108,5 +108,5 @@
+   simpa only [outgoing,Sum.elim_inr,LinearMap.coe_mk,AddHom.coe_mk,right,correction,Diagram.differential₁,
+     restrict_val,diff,Sites.restrict₂,MonoidHom.comp_apply,Function.comp_apply,Pi.sub_apply,
+-    cup21,cup12,d1,vL,c] using e
++    cup21,cup12,d1,vL,c] using! e
+
+ include sim good in
+--- a/Selmer/Exposure.lean
++++ b/Selmer/Exposure.lean
+@@ -383,5 +383,6 @@
+   intro a
+   dsimp only [weight, uniform]
+-  rw [← Finset.mul_sum, div_mul_eq_mul_div, mul_div_assoc]
++  refine (Finset.mul_sum _ (fun y => f ⟨a,y⟩) (mass v a / (Fintype.card (Sample v a × Sample v a) : ℚ))).symm.trans ?_
++  rw [div_mul_eq_mul_div, mul_div_assoc]
+
+ theorem weight_total :
+--- a/Selmer/FibreCup.lean
++++ b/Selmer/FibreCup.lean
+@@ -1,3 +1,3 @@
+-import Mathlib.Data.Matrix.ConjTranspose
++import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+ import Mathlib.Tactic.Abel
+
+@@ -265,5 +265,5 @@
+       congrArg (fun z => z.2.2) hy)).symm
+   apply Prod.ext
+-  · simpa only [hc, he, map_zero, AddMonoidHom.zero_apply, add_zero, sub_zero] using
++  · simpa only [hc, he, map_zero, AddMonoidHom.zero_apply, add_zero, sub_zero] using!
+       H.global_flip x.1 y.1
+   · have hs := H.local_flip (D.res1 x.1) (D.inc1 x.2.1) (D.res2 y.1) (D.inc2 y.2.1)
+--- a/Selmer/FibreSubgroup.lean
++++ b/Selmer/FibreSubgroup.lean
+@@ -100,5 +100,5 @@
+     have hx : d1 L x.val = 0 := x.property.2
+     funext g h
+-    simpa only [d1,Function.comp_apply,MonoidHom.comp_apply,map_mul] using
++    simpa only [d1,Function.comp_apply,MonoidHom.comp_apply,map_mul] using!
+       congrFun (congrFun hx (A.loc v g)) (A.loc v h)⟩
+   map_add' _ _ := rfl
+--- a/Selmer/FrameAugment.lean
++++ b/Selmer/FrameAugment.lean
+@@ -11,4 +11,5 @@
+
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame.Arithmetic
+--- a/Selmer/FrameAugmentFirst.lean
++++ b/Selmer/FrameAugmentFirst.lean
+@@ -11,4 +11,5 @@
+
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame.Arithmetic.Augment
+@@ -95,5 +96,5 @@
+     apply U.inj
+     funext i
+-    rw [U.onTuple_apply,map_one]
++    erw [U.onTuple_apply,map_one]
+     rfl
+   map_mul' g h := by
+@@ -115,5 +116,5 @@
+ theorem fixed_iff (a : A) :
+     a ∈ ((C.integralOrder hp size).isogeny A).ker ↔ ∀ i, U.coord a i = U.coord a 0 := by
+-  rw [AddMonoidHom.mem_ker]
++  erw [AddMonoidHom.mem_ker]
+   change (C.rootInOrder - 1) • a = 0 ↔ _
+   rw [sub_smul,one_smul,sub_eq_zero]
+@@ -136,5 +137,5 @@
+ def evaluate : ((C.integralOrder hp size).isogeny A).ker →+ (p : AddMonoid.End E).ker where
+   toFun a := ⟨U.coord a.val 0,by
+-    rw [AddMonoidHom.mem_ker,AddMonoid.End.natCast_apply]
++    erw [AddMonoidHom.mem_ker,AddMonoid.End.natCast_apply]
+     have h := U.sum_zero a.val
+     have e := (U.fixed_iff hp size _).mp a.property
+--- a/Selmer/FrameCanonical.lean
++++ b/Selmer/FrameCanonical.lean
+@@ -12,4 +12,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame
+--- a/Selmer/FrameCharacter.lean
++++ b/Selmer/FrameCharacter.lean
+@@ -76,5 +76,5 @@
+   map_one' := by rw [map_one,map_one,one_smul]
+   map_mul' g h := by
+-    rw [map_mul,map_mul,Matrix.smul_mul,Matrix.mul_smul,MulAction.mul_smul]
++    rw [map_mul,map_mul,Matrix.smul_mul,Matrix.mul_smul,mul_smul]
+
+ theorem baseline_eq {a : Γ →* Matrix Two Two J} (h : ∀ g, a g = negative C χ g • B g) :
+@@ -113,5 +113,5 @@
+       negative C (total χ ψ e) g • (B g *ᵥ x) := by
+   change character C.root e (ν ψ g) • ((negative C χ g • B g) *ᵥ x) = _
+-  rw [Matrix.smul_mulVec_assoc,← MulAction.mul_smul,scalar_total]
++  rw [Matrix.smul_mulVec,← mul_smul,scalar_total]
+
+ theorem residual_total (g : Γ) :
+@@ -134,5 +134,5 @@
+   change character (C.reduced_root m) e (ν ψ g) •
+     (reduce (baseline C χ B) (C.fJ m) g *ᵥ x) = _
+-  rw [scale,Matrix.smul_mulVec_assoc,← MulAction.mul_smul,lift,← map_mul,scalar_total]
++  rw [scale,Matrix.smul_mulVec,← mul_smul,lift,← map_mul,scalar_total]
+
+ /-- The same convention after evaluating a vector over the actual group ring. -/
+--- a/Selmer/FrameEuler.lean
++++ b/Selmer/FrameEuler.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame
+--- a/Selmer/FrameFamily.lean
++++ b/Selmer/FrameFamily.lean
+@@ -9,4 +9,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame
+--- a/Selmer/FrameFixed.lean
++++ b/Selmer/FrameFixed.lean
+@@ -57,5 +57,5 @@
+   have h := D.approx_proj r x
+   rw [← map_intCast (proj p R r)] at h
+-  simpa only [map_intCast] using D.proj_map C f r h
++  simpa only [map_intCast] using! D.proj_map C f r h
+
+ def multiplier (d : Γ →* R) : Γ →* ZMod (p^r) where
+--- a/Selmer/FrameGenerator.lean
++++ b/Selmer/FrameGenerator.lean
+@@ -9,4 +9,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame
+--- a/Selmer/FrameOmitted.lean
++++ b/Selmer/FrameOmitted.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame
+--- a/Selmer/FrameOrbit.lean
++++ b/Selmer/FrameOrbit.lean
+@@ -25,5 +25,5 @@
+     g • x₀ = h • x₀ ↔ χ (ofMul g) = χ (ofMul h) := by
+   have act : (h⁻¹ * g) • x₀ = x₀ ↔ g • x₀ = h • x₀ := by
+-    rw [MulAction.mul_smul]
++    rw [mul_smul]
+     constructor
+     · intro e
+@@ -59,5 +59,5 @@
+       orbitIndex χ x₀ trans stab surj x + χ (ofMul g) := by
+   obtain ⟨t,rfl⟩ := trans x
+-  rw [← MulAction.mul_smul,orbitIndex_of_smul,orbitIndex_of_smul,add_comm]
++  rw [← mul_smul,orbitIndex_of_smul,orbitIndex_of_smul,add_comm]
+   exact map_add χ _ _
+
+@@ -112,5 +112,5 @@
+     funext x
+     change H (g*h) (y.val ((g*h)⁻¹ • x)) = H g (H h (y.val (h⁻¹ • g⁻¹ • x)))
+-    rw [mul_inv_rev,MulAction.mul_smul,map_mul]
++    rw [mul_inv_rev,mul_smul,map_mul]
+     rfl
+
+--- a/Selmer/FramePair.lean
++++ b/Selmer/FramePair.lean
+@@ -88,5 +88,5 @@
+     (form J).pair (a g *ᵥ x) (a g *ᵥ y) = d g * (form J).pair x y := by
+   obtain ⟨z,B,hz,hB,ea,ed⟩ := ha g
+-  rw [ea,Matrix.smul_mulVec_assoc,Matrix.smul_mulVec_assoc,Translation.Form.smul,
++  rw [ea,Matrix.smul_mulVec,Matrix.smul_mulVec,Translation.Form.smul,
+     Translation.Form.smul_right,← mul_assoc,hz,one_mul,ed]
+   simp only [form,Matrix.mulVec,dotProduct,Fin.sum_univ_two,star_add,StarMul.star_mul,hB]
+--- a/Selmer/FramePointTwist.lean
++++ b/Selmer/FramePointTwist.lean
+@@ -119,5 +119,6 @@
+   apply AddMonoidHom.ext
+   intro x
+-  rw [pointTwist_apply,AddMonoidHom.zero_apply,neg_zero,Fin.val_zero,pow_zero,one_smul]
++  erw [pointTwist_apply,AddMonoidHom.zero_apply,neg_zero,Fin.val_zero,pow_zero,one_smul]
++  rfl
+
+ theorem pointTwist_inverse :
+@@ -144,5 +145,5 @@
+   apply AddMonoidHom.ext
+   intro x
+-  rw [point_power,h,one_smul]
++  erw [point_power,h,one_smul]
+   rfl
+
+--- a/Selmer/FramePoints.lean
++++ b/Selmer/FramePoints.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame
+--- a/Selmer/FramePresentations.lean
++++ b/Selmer/FramePresentations.lean
+@@ -10,4 +10,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame.Arithmetic
+--- a/Selmer/FrameSigned.lean
++++ b/Selmer/FrameSigned.lean
+@@ -10,4 +10,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame.Arithmetic
+--- a/Selmer/FrameTate.lean
++++ b/Selmer/FrameTate.lean
+@@ -95,8 +95,8 @@
+ def identify : (p : AddMonoid.End E).ker ≃+ D.tower.φ.ker where
+   toFun x := ⟨x.val, by
+-    rw [AddMonoidHom.mem_ker,D.phi,← AddMonoid.End.natCast_apply]
++    erw [AddMonoidHom.mem_ker,D.phi,← AddMonoid.End.natCast_apply]
+     exact x.property⟩
+   invFun x := ⟨x.val, by
+-    rw [AddMonoidHom.mem_ker,AddMonoid.End.natCast_apply,← D.phi]
++    erw [AddMonoidHom.mem_ker,AddMonoid.End.natCast_apply,← D.phi]
+     exact x.property⟩
+   left_inv _ := rfl
+--- a/Selmer/FrameTateDomain.lean
++++ b/Selmer/FrameTateDomain.lean
+@@ -24,7 +24,8 @@
+   exact {
+     toNontrivial := ρ.domain_nontrivial
+-    mul_left_cancel_of_ne_zero := fun h e => cancel _ _ _ h e
+-    mul_right_cancel_of_ne_zero := fun h e => cancel _ _ _ h
+-      ((mul_comm _ _).trans (e.trans (mul_comm _ _))) }
++    mul_left_cancel_of_ne_zero := by intro a h b c e; exact cancel _ _ _ h e
++    mul_right_cancel_of_ne_zero := by
++      intro a h b c e
++      exact cancel _ _ _ h ((mul_comm _ _).trans (e.trans (mul_comm _ _))) }
+
+ end Selmer.SwitchRing.Frame.Arithmetic.TateData
+--- a/Selmer/FrameTuples.lean
++++ b/Selmer/FrameTuples.lean
+@@ -10,4 +10,5 @@
+
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ noncomputable section
+ namespace Selmer.SwitchRing.Frame.Arithmetic
+@@ -55,5 +56,5 @@
+   apply Subtype.ext
+   funext i
+-  rw [rotate_pow_apply,Fin.natCast_self,add_zero]
++  erw [rotate_pow_apply,Fin.natCast_self,add_zero]
+   rfl
+
+--- a/Selmer/FrameWeil.lean
++++ b/Selmer/FrameWeil.lean
+@@ -90,5 +90,5 @@
+       map_sum]
+     change _ = D.tower.φ.ker.subtype (∑ i, D.first (Pi.single i (C.ρ (x i))))
+-    rw [map_sum]
++    erw [map_sum]
+     exact Finset.sum_congr rfl fun i _ => D.tower.column D.O.digits C.ρ C.kernel
+       D.first i _ (first i) _
+@@ -98,9 +98,9 @@
+     apply generate D.complete sep E
+     intro y
+-    let a : D.tower.φ.ker := ⟨D.tower.t 1 y,by simpa using D.tower.killed 1 y⟩
++    let a : D.tower.φ.ker := ⟨D.tower.t 1 y,by simpa using! D.tower.killed 1 y⟩
+     choose x hx using fun i => C.surj (D.first.symm a i)
+     refine ⟨x,?_⟩
+     have h : D.tower.t 1 (y - E x) = 0 := by
+-      rw [map_sub,hf,show C.ρ ∘ x = D.first.symm a from funext hx,D.first.apply_symm_apply]
++      erw [map_sub,hf,show C.ρ ∘ x = D.first.symm a from funext hx,D.first.apply_symm_apply]
+       exact sub_self _
+     simpa using (D.tower.kernel _ _).mp h
+@@ -120,5 +120,5 @@
+         rw [he,map_smul] at hw
+         obtain ⟨v,hv⟩ := ih y (D.tower.regular D.compatible (hw.trans (smul_zero C.π).symm))
+-        exact ⟨v,by rw [he,hv,pow_succ',MulAction.mul_smul]⟩
++        exact ⟨v,by rw [he,hv,pow_succ',mul_smul]⟩
+     funext i
+     apply C.uniformizer.separated C.ρ ((C.kernel _).mpr (dvd_refl _))
+--- a/Selmer/GeoColumns.lean
++++ b/Selmer/GeoColumns.lean
+@@ -11,4 +11,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.KummerControl
+@@ -61,5 +62,5 @@
+ theorem basisZero_apply (e : Basis I R X) (i : I) :
+     (U.basisZero min Q kill e i).val = Q.p (U.a (e i)) := by
+-  rw [basisZero,reducedBasis_apply]
++  erw [basisZero,reducedBasis_apply]
+   rfl
+
+@@ -76,5 +77,5 @@
+ theorem basisOne_apply (e : Basis I R Y) (i : I) (g : G) :
+     (U.basisOne min Q kill e i).val g = Q.p ((U.b (e i)).val g) := by
+-  rw [basisOne,reducedBasis_apply]
++  erw [basisOne,reducedBasis_apply]
+   rfl
+
+--- a/Selmer/GeoFree.lean
++++ b/Selmer/GeoFree.lean
+@@ -77,5 +77,5 @@
+     apply generate complete sep f
+     intro y
+-    let a : W.φ.ker := ⟨W.t 1 y,by simpa using W.killed 1 y⟩
++    let a : W.φ.ker := ⟨W.t 1 y,by simpa using! W.killed 1 y⟩
+     choose x hx using fun i => onto (e.symm a i)
+     refine ⟨x,?_⟩
+--- a/Selmer/GeoGenerators.lean
++++ b/Selmer/GeoGenerators.lean
+@@ -10,4 +10,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.KummerPreimage
+--- a/Selmer/GeoInfinite.lean
++++ b/Selmer/GeoInfinite.lean
+@@ -45,5 +45,5 @@
+   obtain ⟨n,hn⟩ := finite_exponent (fun n a => (W.φ ^ n) a = 0)
+     (fun i j a ha => by
+-      dsimp only at ha ⊢
++
+       rw [pow_add]
+       change (W.φ ^ j) ((W.φ ^ i) a) = 0
+@@ -81,5 +81,5 @@
+     exact ((P.finite a).image (fun y => y-a)).subset (by rintro _ ⟨g,rfl⟩; exact ⟨_,⟨g,rfl⟩,rfl⟩)
+   obtain ⟨n,hn⟩ := finite_exponent (fun n x => π ^ n • x = 0)
+-    (fun i j x hx => by dsimp only at hx ⊢; rw [pow_add,mul_smul,hx,smul_zero]) _ fin (fun x _ => P.primary x)
++    (fun i j x hx => by rw [pow_add,mul_smul,hx,smul_zero]) _ fin (fun x _ => P.primary x)
+   exact ⟨n,fun g => hn _ ⟨g,rfl⟩⟩
+
+--- a/Selmer/GeoPositive.lean
++++ b/Selmer/GeoPositive.lean
+@@ -12,4 +12,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.KummerPreimage.Tower.Points
+--- a/Selmer/GeoRank.lean
++++ b/Selmer/GeoRank.lean
+@@ -24,5 +24,5 @@
+     (↑(p ^ (n+1)) : AddMonoid.End Y).ker = (↑(p ^ n) : AddMonoid.End Y).ker := by
+   obtain ⟨b,hb⟩ := finite_exponent (fun n (y : Y) => (p ^ n) • y = 0)
+-    (fun i j y h => by dsimp only at h ⊢; rw [pow_add,mul_smul,h,smul_zero])
++    (fun i j y h => by rw [pow_add,mul_smul,h,smul_zero])
+     _ V.finite_primary (fun _ h => h)
+   refine ⟨b,fun n hn => SetLike.ext fun y => ?_⟩
+--- a/Selmer/GlobalTorsion.lean
++++ b/Selmer/GlobalTorsion.lean
+@@ -107,5 +107,5 @@
+       have h : d1 H a.val = 0 := a.property.2
+       funext g j
+-      simpa only [d1,Function.comp_apply,MonoidHom.comp_apply,map_mul] using
++      simpa only [d1,Function.comp_apply,MonoidHom.comp_apply,map_mul] using!
+         congrFun (congrFun h (A.loc v g)) (A.loc v j)⟩
+   map_add' _ _ := rfl
+--- a/Selmer/GoodPlaceGlobal.lean
++++ b/Selmer/GoodPlaceGlobal.lean
+@@ -81,5 +81,5 @@
+   obtain ⟨z,rfl⟩ := (boundaries K M).mkQ_surjective x
+   unfold onSubgroup restrict
+-  rw [pullH_mk,pullH_mk,pullH_mk,class_zero,class_zero]
++  erw [pullH_mk,pullH_mk,pullH_mk,class_zero,class_zero]
+   constructor
+   · rintro ⟨w,hw⟩
+--- a/Selmer/GoodPlaceLocal.lean
++++ b/Selmer/GoodPlaceLocal.lean
+@@ -43,5 +43,5 @@
+     onSubgroup J N I ((boundaries J N).mkQ z) = 0 ↔ ∀ u ∈ I, z.val u = 0 := by
+   unfold onSubgroup
+-  rw [pullH_mk,class_zero]
++  erw [pullH_mk,class_zero]
+   constructor
+   · rintro ⟨w,e⟩ a ha
+--- a/Selmer/Identification.lean
++++ b/Selmer/Identification.lean
+@@ -64,5 +64,5 @@
+     s.reduced F.tr (A.compact c.χ a) = 0 := by
+   have e : localD A c.χ 0 = 0 := by funext v g h; simp [localD, Inflation.d₁]
+-  simpa only [e, sub_zero] using N.boundary a 0
++  simpa only [e, sub_zero] using! N.boundary a 0
+
+ omit [Fintype ι] [DecidableEq ι] [DecidableEq S] [Fintype S] in
+@@ -121,6 +121,6 @@
+       ((∀ r ∈ m, ∀ i j, r.fst * Z i j = 0) → M = Pairing.deform 0 Z) := by
+   have half : t.fst + t.fst = 1 := congrArg fst ht
+-  have rec := Auxiliary.marks (X₀ := X.mark) (X₁ := Y.mark) coprime data
+-  have test := trace.tests K half ho gens unram rec
++  have recorded := Auxiliary.marks (X₀ := X.mark) (X₁ := Y.mark) coprime data
++  have test := trace.tests K half ho gens unram recorded
+   have change : ∀ i, Square.Unchanged A dir (Square.pos c A (OldPrimes.extend A c u) i) :=
+     by
+--- a/Selmer/JetCoeff.lean
++++ b/Selmer/JetCoeff.lean
+@@ -29,5 +29,5 @@
+ def snd : V R W →+ W := AddMonoidHom.snd W W
+ def incl (R : Type*) : W →+ V R W := AddMonoidHom.mk' (fun x => mk R x 0)
+-  (by intro x y; change (x + y, (0 : W)) = (x, 0) + (y, 0); simp)
++  (by intro x y; change (x + y, (0 : W)) = (x, 0) + (y, 0); exact Prod.ext rfl (zero_add _).symm)
+
+ @[simp] theorem fst_mk (x y : W) : fst (mk R x y) = x := rfl
+@@ -119,7 +119,19 @@
+   pair x y :=
+     (f.pair (fst x) (fst y), f.pair (snd x) (fst y) - f.pair (fst x) (snd y))
+-  add x y z := by apply TrivSqZeroExt.ext <;> simp [f.add]; abel
++  add x y z := by
++    apply TrivSqZeroExt.ext
++    · exact f.add _ _ _
++    · change f.pair (snd x + snd y) (fst z) - f.pair (fst x + fst y) (snd z) =
++        (f.pair (snd x) (fst z) - f.pair (fst x) (snd z)) +
++        (f.pair (snd y) (fst z) - f.pair (fst y) (snd z))
++      rw [f.add, f.add]
++      abel
+   smul r x y := by
+-    apply TrivSqZeroExt.ext <;> simp [DualNumber.snd_mul, f.add, f.smul]; ring
++    apply TrivSqZeroExt.ext
++    · exact f.smul _ _ _
++    · refine Eq.trans ?_ (DualNumber.snd_mul r
++        (f.pair (fst x) (fst y), f.pair (snd x) (fst y) - f.pair (fst x) (snd y))).symm
++      simp only [fst_smul,snd_smul,f.add,f.smul,TrivSqZeroExt.fst_mk,TrivSqZeroExt.snd_mk]
++      ring
+   skew x y := by
+     apply TrivSqZeroExt.ext
+--- a/Selmer/Kummer.lean
++++ b/Selmer/Kummer.lean
+@@ -18,4 +18,5 @@
+
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ noncomputable section
+ namespace Selmer.Kummer
+@@ -109,5 +110,5 @@
+ def κ (fixed : D.Fixed) : G →* Multiplicative (B → ZMod q) :=
+   MonoidHom.mk' (fun g => ofAdd (D.code g)) (fun g h => by
+-    dsimp only
++
+     rw [D.code_mul fixed, ofAdd_add])
+
+--- a/Selmer/KummerActionDescent.lean
++++ b/Selmer/KummerActionDescent.lean
+@@ -41,5 +41,5 @@
+   apply Finset.sum_congr rfl
+   intro s _
+-  rw [Finset.prod_const,Finset.card_sdiff (Finset.subset_univ s),Finset.card_univ]
++  rw [Finset.prod_const,Finset.card_sdiff_of_subset (Finset.subset_univ s),Finset.card_univ]
+   simp only [ite_mul,zero_mul,Finset.sum_ite_eq,
+     if_pos (Finset.mem_range_succ_iff.mpr (Finset.card_le_univ s))]
+--- a/Selmer/KummerActionMarks.lean
++++ b/Selmer/KummerActionMarks.lean
+@@ -132,5 +132,5 @@
+   generate := (P s).generate
+   y a := toK ((P s).read a)
+-  add a b := by rw [(P s).read_mul,map_add]
++  add a b := by erw [(P s).read_mul,map_add]
+   inert a ha := by rw [(P s).read_inert a ha,map_zero]
+   fr := by
+@@ -227,5 +227,5 @@
+     ((B.refine P).kummer e eqχ).prepare c u half = (B.kummer e eqχ).prepare c u half := by
+   unfold Kummer.prepare
+-  rw [B.other_coeff P (c.symmetrize half) e eqχ u ho]
++  erw [B.other_coeff P (c.symmetrize half) e eqχ u ho]
+   rfl
+
+--- a/Selmer/KummerActionOld.lean
++++ b/Selmer/KummerActionOld.lean
+@@ -212,5 +212,5 @@
+     Detects R (A.inertia v) a := by
+   letI := ι.toModule
+-  let B := Basis.ofVectorSpace k R
++  let B := Module.Basis.ofVectorSpace k R
+   intro z hz h g hg
+   apply B.ext_elem_iff.mpr
+--- a/Selmer/KummerActionPlaces.lean
++++ b/Selmer/KummerActionPlaces.lean
+@@ -62,5 +62,5 @@
+     (a : A.D v) (ha : a ∈ A.inertia v) : c.x (A.loc v a) = 0 := by
+   letI := Module.compHom W ι
+-  let B := Basis.ofVectorSpace k W
++  let B := Module.Basis.ofVectorSpace k W
+   let g := A.fr v
+   let b : A.inertia v := ⟨g * a * g⁻¹,H.normal.conj_mem a ha g⟩
+--- a/Selmer/KummerActionRefine.lean
++++ b/Selmer/KummerActionRefine.lean
+@@ -125,5 +125,5 @@
+     ((B.refine P).kummer ι eqχ).prepare c u half = (B.kummer ι eqχ).prepare c u half := by
+   unfold Kummer.prepare
+-  rw [B.refine_coeff P ι (c.symmetrize half) eqχ u ho]
++  erw [B.refine_coeff P ι (c.symmetrize half) eqχ u ho]
+   rfl
+
+--- a/Selmer/KummerActionSilent.lean
++++ b/Selmer/KummerActionSilent.lean
+@@ -31,5 +31,5 @@
+     z b = z a := by
+   letI := Module.compHom W ι
+-  let B := Basis.ofVectorSpace k W
++  let B := Module.Basis.ofVectorSpace k W
+   apply B.ext_elem_iff.mpr
+   intro i
+--- a/Selmer/KummerControlColumns.lean
++++ b/Selmer/KummerControlColumns.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.KummerControl
+--- a/Selmer/KummerControlIntegral.lean
++++ b/Selmer/KummerControlIntegral.lean
+@@ -35,5 +35,5 @@
+     Function.Injective (fun x : T => π ^ m • x) := by
+   induction m with
+-  | zero => simpa using (Function.injective_id (α := T))
++  | zero => simpa using! (Function.injective_id (α := T))
+   | succ n ih =>
+     intro x y h
+--- a/Selmer/KummerControlRank.lean
++++ b/Selmer/KummerControlRank.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.KummerControl
+--- a/Selmer/KummerControlShort.lean
++++ b/Selmer/KummerControlShort.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.KummerControl
+--- a/Selmer/LineConclusion.lean
++++ b/Selmer/LineConclusion.lean
+@@ -94,5 +94,5 @@
+     transfer τ base unram (fun a => (D a).SM) tests
+   refine le_trans (ν.union (B := lost) (C := fun a => ¬ (D a).SM ≤ X.line) ?_)
+-    (add_le_add_left (elim.trans ?_) _)
++    (add_le_add_right (elim.trans ?_) _)
+   · intro a fail
+     by_cases h : lost a
+@@ -105,6 +105,6 @@
+     unfold prediction
+     simpa only [Profile.criterion X C cycl] using eq
+-  · apply add_le_add_right
+-    apply add_le_add_left
++  · apply add_le_add_left
++    apply add_le_add_right
+     exact surplus (by exact_mod_cast (show 1 ≤ card k from card_pos)) pos small gap
+
+--- a/Selmer/LineDescent.lean
++++ b/Selmer/LineDescent.lean
+@@ -181,5 +181,7 @@
+   obtain ⟨e⟩ := selker X F P pre
+   obtain ⟨h⟩ := kernel_equiv X act
+-  rw [card_of_surj _ (onto X F P pre act),Nat.card_congr (e.trans h),residue_card X]
++  have hc := card_of_surj (J := Sel F) (K := Torsion (Infinite F H P) r)
++    (X.selMap F P pre) (onto X F P pre act)
++  erw [hc,Nat.card_congr (e.trans h),residue_card X]
+
+ variable [Fintype k]
+--- a/Selmer/LineElimination.lean
++++ b/Selmer/LineElimination.lean
+@@ -87,7 +87,7 @@
+       exact no ⟨r,outside,fun i => Test.zero X (tests a i) hr⟩)
+   refine le.trans (h.trans ?_)
++  apply add_le_add_left
++  refine e.trans ?_
+   apply add_le_add_right
+-  refine e.trans ?_
+-  apply add_le_add_left
+   exact mul_le_mul_of_nonneg_right
+     (pow_le_pow_right₀ (by exact_mod_cast (show 1 ≤ card k from card_pos))
+--- a/Selmer/LineGroup.lean
++++ b/Selmer/LineGroup.lean
+@@ -233,5 +233,5 @@
+   · rintro ⟨a,v⟩ ⟨b,w⟩ h
+     have eq := congrArg (fun g : P.Samples η => x g.val) h
+-    dsimp only at eq
++
+     rw [read,read] at eq
+     subst b
+--- a/Selmer/LineLaw.lean
++++ b/Selmer/LineLaw.lean
+@@ -32,10 +32,10 @@
+     rintro x ⟨K,hK,rfl⟩
+     have e := (abs_sub_le_iff.mp (P.toWeights.shift P.positive hK A c)).1
+-    exact (sub_le_iff_le_add.mp e).trans (add_le_add_left
++    exact (sub_le_iff_le_add.mp e).trans (add_le_add_right
+       ((P.series A).1 ⟨K,hK,rfl⟩) _)
+   · apply (P.series A).2
+     rintro x ⟨K,hK,rfl⟩
+     have e := (abs_sub_le_iff.mp (P.toWeights.shift P.positive hK A c)).2
+-    exact (sub_le_iff_le_add.mp e).trans (add_le_add_left
++    exact (sub_le_iff_le_add.mp e).trans (add_le_add_right
+       ((P.series T).1 ⟨K,hK,rfl⟩) _)
+
+--- a/Selmer/LineRetained.lean
++++ b/Selmer/LineRetained.lean
+@@ -139,7 +139,7 @@
+       exact no ⟨r,outside,fun i => Test.zero X (tests a i) hr⟩)
+   refine le.trans (transfer.trans ?_)
++  apply add_le_add_left
++  refine e.trans ?_
+   apply add_le_add_right
+-  refine e.trans ?_
+-  apply add_le_add_left
+   exact mul_le_mul_of_nonneg_right
+     (pow_le_pow_right₀ (by exact_mod_cast (show 1 ≤ card k from card_pos))
+@@ -213,5 +213,5 @@
+     transfer τ base unram (fun a => (D a).SM) tests
+   refine le_trans (ν.union (B := lost) (C := fun a => ¬ (D a).SM ≤ X.line) ?_)
+-    (add_le_add_left (elim.trans ?_) _)
++    (add_le_add_right (elim.trans ?_) _)
+   · intro a fail
+     by_cases h : lost a
+@@ -224,6 +224,6 @@
+     unfold LocalProfile.shift
+     simpa only [Profile.criterion X pr cycl,add_assoc] using eq
+-  · apply add_le_add_right
+-    apply add_le_add_left
++  · apply add_le_add_left
++    apply add_le_add_right
+     exact surplus (by exact_mod_cast (show 1 ≤ card k from card_pos)) pos small gap
+
+--- a/Selmer/LineStrata.lean
++++ b/Selmer/LineStrata.lean
+@@ -19,5 +19,5 @@
+   (retain₀ : Ω₀ → Λ) (n₀ d₀ : Ω₀ → ℕ) (s : Λ → ℤ) (cell : Ω₀ → Prop)
+
+-inductive Slice : ℚ → Prop
++inductive Slice.{u} : ℚ → Prop
+   | discard : Slice (μ₀.mass cell)
+   | tested {Γ k R Ω Ω' H I S L V U Z T : Type} [Group Γ] [Field k]
+@@ -34,5 +34,5 @@
+
+     (Y : Global X N i j) (D : Ω' → Diagram i j U Z T)
+-    (P : Places S Γ N) (ns : A.Nonsplit) (distinct : ∃ c, A.l c ≠ A.m c)
++    (P : Places.{0,0,u} S Γ N) (ns : A.Nonsplit) (distinct : ∃ c, A.l c ≠ A.m c)
+     (prime : PrimeField k) (odd : (2 : k) ≠ 0)
+     (pt : ∀ a, (D a).PT)
+--- a/Selmer/LineTests.lean
++++ b/Selmer/LineTests.lean
+@@ -107,5 +107,5 @@
+   have step := compare (fun g => y g = 0) (fun _ hg => P.zero_conj η closed hg)
+   simp only [eval] at step
+-  exact step.trans (mul_le_mul_of_nonneg_right (add_le_add_right hprob _) (μ.mass_nonneg _))
++  exact step.trans (mul_le_mul_of_nonneg_right (add_le_add_left hprob _) (μ.mass_nonneg _))
+
+ variable [Fintype H]
+--- a/Selmer/LocalChartsActive.lean
++++ b/Selmer/LocalChartsActive.lean
+@@ -12,4 +12,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ContinuousFibre.Chart
+--- a/Selmer/LocalQuotient.lean
++++ b/Selmer/LocalQuotient.lean
+@@ -348,5 +348,5 @@
+     refine ⟨⟨old_generate A P v, fun s => (P v).read (e.symm s), ?_, ?_, ?_⟩⟩
+     · intro s t
+-      dsimp only
++
+       rw [map_mul,(P v).read_mul]
+     · intro s hs
+--- a/Selmer/LocalSwitch.lean
++++ b/Selmer/LocalSwitch.lean
+@@ -1,3 +1,4 @@
+ import Selmer.Identification
++import Mathlib.Tactic.LinearCombination
+ import Selmer.ScalarRealization
+
+--- a/Selmer/Marked.lean
++++ b/Selmer/Marked.lean
+@@ -80,5 +80,6 @@
+     ⟨fun he => congrArg Multiplicative.ofAdd he, fun he => congrArg Multiplicative.toAdd he⟩
+   simp only [tests, probes, Tests.draw, restrict, condition, hκ, value]
+-  split_ifs <;> first | rfl | tauto
++  by_cases h : L.κ (g y) = Multiplicative.ofAdd a <;>
++    by_cases hw : W (L.cl (L.r (g y))) <;> by_cases hl : live y <;> simp [h,hw,hl]
+
+ theorem den_count (n : ℚ) (a : Vec B p k) (W : A → Prop) :
+--- a/Selmer/MatrixWitness.lean
++++ b/Selmer/MatrixWitness.lean
+@@ -1,3 +1,5 @@
+ import Selmer.Comparison
++import Mathlib.Algebra.Star.Pi
++import Mathlib.LinearAlgebra.StdBasis
+
+ /-!
+@@ -23,5 +25,5 @@
+ def form (ι : Type*) [Fintype ι] (k : E) : (ι → E) →+ (ι → E) →+ E :=
+   AddMonoidHom.mk' (fun x => AddMonoidHom.mk' (fun y => k * (star y ⬝ᵥ x))
+-    (by intros; dsimp only; rw [star_add, add_dotProduct, mul_add]))
++    (by intros; rw [star_add, add_dotProduct, mul_add]))
+     (by intros; apply AddMonoidHom.ext; intro y; simp [dotProduct_add, mul_add])
+
+@@ -125,6 +127,9 @@
+
+ lemma raw_entry (i j : ι) : raw H hH k i j = k * H j i := by
+-  rw [raw, Matrix.of_apply, ← Frame.left_entry, B, F, blockA, Matrix.smul_mul,
+-    one_mul, Matrix.smul_apply, smul_eq_mul]
++  rw [raw, Matrix.of_apply, ← Frame.left_entry, B, F, blockA]
++  change ((TrivSqZeroExt.inl k • (1 : Matrix ι ι R[ε]) * M H) j i).snd = _
++  refine (congrArg (fun T : Matrix ι ι R[ε] => (T j i).snd)
++    (Matrix.smul_mul (TrivSqZeroExt.inl k : R[ε]) (1 : Matrix ι ι R[ε]) (M H))).trans ?_
++  rw [one_mul, Matrix.smul_apply, smul_eq_mul]
+   simp [M, DualNumber.snd_mul]
+
+--- a/Selmer/Measured.lean
++++ b/Selmer/Measured.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ noncomputable section
+ namespace Selmer.Measured
+@@ -130,5 +131,5 @@
+     (decomp : Tail.LowDegrees m (Subcomplex.restrict₀ H ((Jet.L c dir).comp s.π) X B bottom)
+       (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) g h j k v)
+-    (he : Tail.ExactMod m g (d 0)) (hh : ∀ i, Tail.ExactMod m (d i) (d (i+1)))
++    (he : Tail.ExactMod (P := Y) m g (d 0)) (hh : ∀ i, Tail.ExactMod m (d i) (d (i+1)))
+     (radical : ∀ z : Y, upper H ((Jet.L c dir).comp s.π) z.val = 0 →
+       (∀ x : X, (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) x ∈ m • (⊤ : Submodule R[ε] Y) →
+@@ -188,5 +189,5 @@
+       (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) ≃ₗ[R[ε]]
+       cohomology m (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) g))
+-    (he : Tail.ExactMod m g (d 0)) (hh : ∀ i, Tail.ExactMod m (d i) (d (i+1)))
++    (he : Tail.ExactMod (P := Y) m g (d 0)) (hh : ∀ i, Tail.ExactMod m (d i) (d (i+1)))
+     (radical : ∀ z : Y, upper H ((Jet.L c dir).comp s.π) z.val = 0 →
+       (∀ x : X, (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) x ∈ m • (⊤ : Submodule R[ε] Y) →
+@@ -208,5 +209,5 @@
+     ∃ M : Matrix ι ι R[ε], ∃ T : Tail.Model
+       (Subcomplex.restrict₀ H ((Jet.L c dir).comp s.π) X B bottom)
+-      (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) g d (g ∘ₗ sectionMap m g) (action M),
++      (Subcomplex.restrict H ((Jet.L c dir).comp s.π) X Y stable) g d (g ∘ₗ sectionMap (M := Y) m g) (action M),
+       Presentation.IsPresentation m t h (RawFibre.Data.cups (fibre s real stable cont kill)) T ∧
+       let V := Transport.coords T.low (fun i => h (Pi.single i 1))
+--- a/Selmer/MixedExcision.lean
++++ b/Selmer/MixedExcision.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel.Data
+--- a/Selmer/MixedExcisionSpan.lean
++++ b/Selmer/MixedExcisionSpan.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel.Data
+--- a/Selmer/MixedExcisionTarget.lean
++++ b/Selmer/MixedExcisionTarget.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel.Data
+--- a/Selmer/MixedModel.lean
++++ b/Selmer/MixedModel.lean
+@@ -13,4 +13,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel
+--- a/Selmer/MixedModelBasis.lean
++++ b/Selmer/MixedModelBasis.lean
+@@ -11,4 +11,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel
+--- a/Selmer/MixedModelData.lean
++++ b/Selmer/MixedModelData.lean
+@@ -13,4 +13,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel
+--- a/Selmer/MixedRealization.lean
++++ b/Selmer/MixedRealization.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel.Data
+--- a/Selmer/MixedRigidity.lean
++++ b/Selmer/MixedRigidity.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedTrace.Data
+--- a/Selmer/MixedStep.lean
++++ b/Selmer/MixedStep.lean
+@@ -8,4 +8,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.MixedModel.Data
+--- a/Selmer/MixedTraceInjective.lean
++++ b/Selmer/MixedTraceInjective.lean
+@@ -13,4 +13,5 @@
+
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ noncomputable section
+ namespace Selmer.MixedTrace
+@@ -116,5 +117,5 @@
+     rw [← eq r (hr.symm ▸ f.domain.zero_mem)]
+     exact (congrArg f (Subtype.ext hr : (⟨_, _⟩ : f.domain) = 0)).trans f.map_zero
+-  let t := LinearPMap.mkSpanSingleton' x y zero
++  let t : X →ₗ.[R] R := LinearPMap.mkSpanSingleton' x y zero
+   have agree (u : f.domain) (v : t.domain) (e : u.val = v.val) : f u = t v := by
+     obtain ⟨v,hv⟩ := v
+@@ -123,5 +124,5 @@
+     have hr : r • x ∈ f.domain := e ▸ u.property
+     rw [show u = ⟨r • x, hr⟩ from Subtype.ext e, eq]
+-    exact (LinearPMap.mkSpanSingleton'_apply x y zero r _).symm
++    exact (LinearPMap.mkSpanSingleton'_apply (σ := RingHom.id R) x y zero r _).symm
+   exact ⟨f.sup t agree, f.left_le_sup t agree,
+     (f.right_le_sup t agree).1 (Submodule.mem_span_singleton_self x)⟩
+@@ -149,5 +150,5 @@
+   simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+     Submodule.subtype_apply, LinearMap.quotKerEquivRange_apply_mk, q,
+-    Submodule.liftQ_apply] using e
++    Submodule.liftQ_apply] using! e
+
+ /-- Linear readings with values in the coefficient ring distinguish elements. -/
+--- a/Selmer/NonflatExample.lean
++++ b/Selmer/NonflatExample.lean
+@@ -1,4 +1,4 @@
+ import Selmer.Duality
+-import Mathlib.Data.ZMod.Defs
++import Mathlib.Data.ZMod.Basic
+
+ /-!
+@@ -9,4 +9,5 @@
+ -/
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ namespace Selmer.NonflatExample
+ open Matrix
+@@ -20,6 +21,6 @@
+   map_one' := by rfl
+   map_zero' := by rfl
+-  map_add' := by decide
+-  map_mul' := by decide
++  map_add' := (ZMod.castHom (show 3 ∣ 9 by decide) k).map_add
++  map_mul' := (ZMod.castHom (show 3 ∣ 9 by decide) k).map_mul
+
+ def skew : Matrix Bool Bool B :=
+--- a/Selmer/Normalize.lean
++++ b/Selmer/Normalize.lean
+@@ -286,5 +286,5 @@
+     Normalized (I.map f) (f t) (A.map f) (Q.map f) (D.map f) (P.map f) (M.map f) := by
+   have hc := congrArg (fun X => Matrix.map X f) hchain
+-  dsimp only at hc
++
+   rw [Matrix.map_mul, Matrix.map_mul, Matrix.conjTranspose_map _ hstar] at hc
+   have hu : IsUnit ((projection t A Q).map f) :=
+--- a/Selmer/OldContinuousBasis.lean
++++ b/Selmer/OldContinuousBasis.lean
+@@ -12,4 +12,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.OldContinuous
+--- a/Selmer/OldContinuousDescent.lean
++++ b/Selmer/OldContinuousDescent.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.OldContinuous
+--- a/Selmer/OldContinuousRecord.lean
++++ b/Selmer/OldContinuousRecord.lean
+@@ -25,6 +25,6 @@
+   letI : Finite (Module.End R W) := Finite.of_injective
+     (fun a : Module.End R W => (a : W → W)) DFunLike.coe_injective
+-  letI : Finite (Module.End R W)ˣ := Finite.of_injective _ Units.ext
+-  letI : Finite Rˣ := Finite.of_injective _ Units.ext
++  letI : Finite (Module.End R W)ˣ := Finite.of_injective Units.val (fun _ _ => Units.ext)
++  letI : Finite Rˣ := Finite.of_injective Units.val (fun _ _ => Units.ext)
+   unfold Bundle
+   infer_instance
+--- a/Selmer/OldPrimes.lean
++++ b/Selmer/OldPrimes.lean
+@@ -73,5 +73,5 @@
+ theorem correction_mul (g h : Γ) :
+     K.correction B (g*h) = K.correction B g + χ g • K.correction B h := by
+-  simp only [correction, K.cocycle, add_smul, MulAction.mul_smul, Finset.sum_add_distrib,
++  simp only [correction, K.cocycle, add_smul, mul_smul, Finset.sum_add_distrib,
+     Finset.smul_sum]
+
+--- a/Selmer/Omission.lean
++++ b/Selmer/Omission.lean
+@@ -179,5 +179,5 @@
+     N.map (Ideal.Quotient.mk (I ^ (n+1))) = L.map (Ideal.Quotient.mk (I ^ (n+1))) := by
+   have h := congrArg (fun X => Matrix.map X (Ideal.Quotient.mk (I ^ n))) left
+-  dsimp only at h
++
+   rw [Matrix.map_mul, Matrix.map_mul, order, zero_mul] at h
+   have mid : M.map (Ideal.Quotient.mk (I ^ n)) = 0 := by
+--- a/Selmer/Pairing.lean
++++ b/Selmer/Pairing.lean
+@@ -1,5 +1,5 @@
+ import Mathlib.Algebra.DualNumber
+ import Mathlib.Algebra.Ring.Parity
+-import Mathlib.Data.Matrix.ConjTranspose
++import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+ import Mathlib.Data.Fintype.Sum
+ import Mathlib.Data.Fintype.Prod
+@@ -577,6 +577,6 @@
+   map_zero' := by apply TrivSqZeroExt.ext <;> simp
+   map_one' := by apply TrivSqZeroExt.ext <;> simp
+-  map_add' x y := by apply TrivSqZeroExt.ext <;> simp
+-  map_mul' x y := by apply TrivSqZeroExt.ext <;> simp [DualNumber.snd_mul]
++  map_add' x y := by apply TrivSqZeroExt.ext <;> simp <;> rfl
++  map_mul' x y := by apply TrivSqZeroExt.ext <;> simp [DualNumber.snd_mul] <;> rfl
+
+ lemma map_deform (f : S →+* R) (D B : Matrix ι ι S) :
+--- a/Selmer/Perfect.lean
++++ b/Selmer/Perfect.lean
+@@ -144,7 +144,7 @@
+ only after reduction. The two compatibility identities for products
+ are for the original traced cups on cycles. -/
+-structure ResidualCup (I : Ideal E) [StarRing (E ⧸ I)] (g : C₂ →ₗ[E] C₃)
++structure ResidualCup.{w} (I : Ideal E) [StarRing (E ⧸ I)] (g : C₂ →ₗ[E] C₃)
+     (B : Cups δ) where
+-  fibre : FibreCup.Data (E ⧸ I)
++  fibre : FibreCup.Data.{w, _} (E ⧸ I)
+   next : FibreCup.Next fibre
+   homotopy : FibreCup.CupOne next
+--- a/Selmer/PositiveQuotientFibre.lean
++++ b/Selmer/PositiveQuotientFibre.lean
+@@ -125,5 +125,5 @@
+   · intro x
+     change _ ↔ x ∈ I • (⊤ : Submodule B (values1 U N))
+-    rw [equiv_mem I (values1Iso U N),c1_mem]
++    erw [equiv_mem I (values1Iso U N),c1_mem]
+     exact ⟨fun h g => (d.kernel _).mp (congrFun h g),
+       fun h => funext fun g => (d.kernel _).mpr (h g)⟩
+@@ -143,5 +143,5 @@
+   · intro x
+     change _ ↔ x ∈ I • (⊤ : Submodule B (values2 U N))
+-    rw [equiv_mem I (values2Iso U N),c2_mem]
++    erw [equiv_mem I (values2Iso U N),c2_mem]
+     exact ⟨fun h g j => (d.kernel _).mp (congrFun (congrFun h g) j),
+       fun h => funext fun g => funext fun j => (d.kernel _).mpr (h g j)⟩
+--- a/Selmer/Precision.lean
++++ b/Selmer/Precision.lean
+@@ -35,5 +35,5 @@
+     | empty => simp
+     | @insert a v hv ih =>
+-      rw [Finset.prod_insert hv, Finset.card_insert_of_not_mem hv, pow_succ']
++      rw [Finset.prod_insert hv, Finset.card_insert_of_notMem hv, pow_succ']
+       exact Ideal.mul_mem_mul (hx a) ih
+   exact (J ^ n).sum_mem fun v hv =>
+--- a/Selmer/Presentation.lean
++++ b/Selmer/Presentation.lean
+@@ -195,5 +195,5 @@
+   · obtain ⟨hA,hQ⟩ := change_blocks T B N.unit
+     dsimp only
+-    rw [hA, hQ]
++    erw [hA, hQ]
+     exact ⟨N.dual, N.reverse⟩
+   · intro S _ _
+--- a/Selmer/PrimeAdvanceAdaptive.lean
++++ b/Selmer/PrimeAdvanceAdaptive.lean
+@@ -103,5 +103,5 @@
+     (discard := discard) (mul_nonneg (Nat.cast_nonneg s)
+       (pow_nonneg (sub_nonneg.mpr rate) n)) ?_)
+-      (add_lt_add_right (add_lt_add_right hb _) _)
++      (add_lt_add_left (add_lt_add_left hb _) _)
+   intro t
+   refine failure (P t) (fun z => bad ⟨t,z⟩) (law (v t)) (adapt t) (nest t) ?_ rate (covers t)
+--- a/Selmer/PrimeAdvanceCount.lean
++++ b/Selmer/PrimeAdvanceCount.lean
+@@ -84,5 +84,5 @@
+   · have he : (supports P N).filter (a ⊆ ·) = ∅ := by
+       ext s
+-      simp only [not_mem_empty, iff_false]
++      simp only [notMem_empty, iff_false]
+       intro hs
+       exact ha ((mem_filter.mp hs).2.trans (mem_supports.mp (mem_filter.mp hs).1).1)
+--- a/Selmer/PrimeAdvanceMoments.lean
++++ b/Selmer/PrimeAdvanceMoments.lean
+@@ -100,5 +100,5 @@
+     · rw [if_neg (Ne.symm he),zero_add]
+       have hpq : {p,q} ⊆ I := insert_subset_iff.mpr ⟨hp,singleton_subset_iff.mpr hq⟩
+-      simpa only [Z,wt,rad,prod_insert (not_mem_singleton.mpr he),prod_singleton,
++      simpa only [Z,wt,rad,prod_insert (notMem_singleton.mpr he),prod_singleton,
+         rate,Nat.cast_mul,div_mul_div_comm] using (limits growth reg valid sub hpq
+           (by rw [card_pair he])).2
+@@ -187,5 +187,5 @@
+   obtain ⟨hp,hq,ne⟩ := valid e he
+   have hpos : 0 < rad {e.1,e.2} := by
+-    rw [rad,prod_insert (not_mem_singleton.mpr ne),prod_singleton]
++    rw [rad,prod_insert (notMem_singleton.mpr ne),prod_singleton]
+     exact Nat.mul_pos (Nat.pos_of_ne_zero hp.ne_zero) (Nat.pos_of_ne_zero hq.ne_zero)
+   rw [two]
+@@ -193,5 +193,5 @@
+     (growth.divisor hpos)
+   rw [rate,rate,div_mul_div_comm,← mul_div_assoc]
+-  simpa only [wt,rad,rate,prod_insert (not_mem_singleton.mpr ne),prod_singleton,
++  simpa only [wt,rad,rate,prod_insert (notMem_singleton.mpr ne),prod_singleton,
+     Nat.cast_mul] using h
+
+--- a/Selmer/PrimeAdvanceScalar.lean
++++ b/Selmer/PrimeAdvanceScalar.lean
+@@ -12,4 +12,5 @@
+ -/
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ noncomputable section
+
+--- a/Selmer/Primitive.lean
++++ b/Selmer/Primitive.lean
+@@ -1,3 +1,4 @@
+ import Selmer.Boundary
++import Mathlib.SetTheory.Cardinal.Finite
+ import Mathlib.Order.Filter.Tendsto
+ import Mathlib.GroupTheory.Congruence.Hom
+@@ -375,5 +376,5 @@
+   toFun q := Con.liftOn q (fun g => (m.ρ g, z.x g, fun i j => z.b g i j)) (by
+     intro g h e
+-    dsimp only
++
+     rw [e.1,e.2.1,e.2.2])
+   inj' := by
+--- a/Selmer/Probe.lean
++++ b/Selmer/Probe.lean
+@@ -19,4 +19,5 @@
+
+ set_option autoImplicit false
++open scoped Fin.NatCast
+ namespace Selmer.Probe
+
+--- a/Selmer/ProjectiveTables.lean
++++ b/Selmer/ProjectiveTables.lean
+@@ -14,4 +14,5 @@
+
+ set_option autoImplicit false
++open Module
+ noncomputable section
+ namespace Selmer.ProjectiveTables
+@@ -36,5 +37,5 @@
+     by_cases hj : j = i
+     · rw [if_pos hj, hj, Finsupp.single_eq_same, one_smul]
+-    · rw [if_neg hj, Finsupp.single_eq_of_ne hj, zero_smul]
++    · rw [if_neg hj, Finsupp.single_eq_of_ne (Ne.symm hj), zero_smul]
+   have hr := congrArg r h
+   rw [map_sum, map_zero, Finset.sum_eq_single_of_mem i hi] at hr
+--- a/Selmer/ProjectiveTablesBasis.lean
++++ b/Selmer/ProjectiveTablesBasis.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ResidualRows.JetReduction
+--- a/Selmer/ProjectiveTablesFibre.lean
++++ b/Selmer/ProjectiveTablesFibre.lean
+@@ -10,4 +10,5 @@
+
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ noncomputable section
+ namespace Selmer.ProjectiveTables
+--- a/Selmer/ProjectiveTablesPositive.lean
++++ b/Selmer/ProjectiveTablesPositive.lean
+@@ -59,5 +59,5 @@
+   · intro z hz
+     change z ∈ m • (⊤ : Submodule E (values2 U N))
+-    rw [equiv_mem m (values2Iso U N), c2_mem]
++    erw [equiv_mem m (values2Iso U N), c2_mem]
+     intro g h
+     rw [submodule_mem hn]
+--- a/Selmer/ProjectiveTablesRing.lean
++++ b/Selmer/ProjectiveTablesRing.lean
+@@ -120,5 +120,5 @@
+       · rw [hx,zero_mul]
+       have hs : Fintype.card R ≤ (insert x s).card + n := by
+-        rw [Finset.card_insert_of_not_mem (avoid s x hx prev), Nat.add_assoc,
++        rw [Finset.card_insert_of_notMem (avoid s x hx prev), Nat.add_assoc,
+           Nat.add_comm 1 n]
+         exact card
+@@ -160,5 +160,5 @@
+   rw [h,Ideal.mem_bot] at he
+   have hzero : π (star (x-y)) = 0 := by
+-    apply pow_eq_zero (n := n)
++    apply eq_zero_of_pow_eq_zero (n := n)
+     rw [← map_pow,← star_pow,he,star_zero,map_zero]
+   rw [star_sub, show star y = y from fixed _, map_sub, hy, sub_eq_zero] at hzero
+--- a/Selmer/ResidualRows.lean
++++ b/Selmer/ResidualRows.lean
+@@ -31,5 +31,5 @@
+   simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+     Submodule.subtype_apply, LinearMap.quotKerEquivRange_apply_mk, q,
+-    Submodule.liftQ_apply] using eq
++    Submodule.liftQ_apply] using! eq
+
+ variable {V Γ S : Type*} [AddCommGroup V] [Module k V] [Group Γ]
+--- a/Selmer/ResidualSelmerEquiv.lean
++++ b/Selmer/ResidualSelmerEquiv.lean
+@@ -12,4 +12,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ResidualSelmerEquiv
+--- a/Selmer/ResidualSplitting.lean
++++ b/Selmer/ResidualSplitting.lean
+@@ -66,6 +66,6 @@
+   letI : Field (R ⧸ I) := Ideal.Quotient.field I
+   letI : Module (R ⧸ I) (M ⧸ L) := onQuotient I d
+-  let α := Basis.ofVectorSpaceIndex (R ⧸ I) (M ⧸ L)
+-  let b := Basis.ofVectorSpace (R ⧸ I) (M ⧸ L)
++  let α := Module.Basis.ofVectorSpaceIndex (R ⧸ I) (M ⧸ L)
++  let b := Module.Basis.ofVectorSpace (R ⧸ I) (M ⧸ L)
+   choose v hv using fun i : α => L.mkQ_surjective (b i)
+   let u := Finsupp.linearCombination R v
+--- a/Selmer/RowsClasses.lean
++++ b/Selmer/RowsClasses.lean
+@@ -9,4 +9,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ResidualRows
+--- a/Selmer/RowsDimensions.lean
++++ b/Selmer/RowsDimensions.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ResidualRows
+@@ -162,5 +163,5 @@
+   · intro i j h
+     rw [et i (z j) (b j) (ez j),Basis.coord_apply,Basis.repr_self,
+-      Finsupp.single_eq_of_ne h.symm]
++      Finsupp.single_eq_of_ne h]
+
+ /-- Supply the entire local frame from the ordinary numerical bound. -/
+--- a/Selmer/RowsGlobal.lean
++++ b/Selmer/RowsGlobal.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ResidualRows
+--- a/Selmer/RowsJet.lean
++++ b/Selmer/RowsJet.lean
+@@ -61,5 +61,5 @@
+   rw [hI,Ideal.mem_bot] at h
+   rw [RingHom.mem_ker]
+-  apply pow_eq_zero (n:=n)
++  apply eq_zero_of_pow_eq_zero (n:=n)
+   rw [← map_pow,h,map_zero]
+
+--- a/Selmer/RowsPlaces.lean
++++ b/Selmer/RowsPlaces.lean
+@@ -160,4 +160,6 @@
+   letI : ∀ v, FiniteDimensional k (positiveAt G v) := fun v => by
+     exact Module.Finite.of_injective (positiveAt G v).subtype (positiveAt G v).subtype_injective
++  letI : ∀ v, Module.Free k (HAt A L M v) := fun _ => by infer_instance
++  letI : ∀ v, Module.Free k (positiveAt G v) := fun _ => by infer_instance
+   rw [(localEquiv A L M).finrank_eq,(positiveEquiv G).finrank_eq,
+     Module.finrank_pi_fintype,Module.finrank_pi_fintype,Finset.mul_sum]
+--- a/Selmer/Scalar.lean
++++ b/Selmer/Scalar.lean
+@@ -183,6 +183,6 @@
+     simp only [comm, map_mul, map_inv, LinearEquiv.mul_apply]
+     rw [vi, di, hV, hD]
+-    apply Prod.ext <;> dsimp only <;> field_simp
+-    ring
++    apply Prod.ext <;> dsimp only <;> field_simp <;> ring
++
+   obtain ⟨x,y⟩ := v
+   rw [map_mul, map_mul, LinearEquiv.mul_apply, LinearEquiv.mul_apply, h3, h2, h1]
+--- a/Selmer/ScalarTwists.lean
++++ b/Selmer/ScalarTwists.lean
+@@ -41,5 +41,5 @@
+     change ψ (ν (g*h)) • D.action (g*h) y =
+       ψ (ν g) • D.action g (ψ (ν h) • D.action h y)
+-    rw [map_mul,map_mul,map_mul,Module.End.mul_apply,map_smul,MulAction.mul_smul]
++    rw [map_mul,map_mul,map_mul,Module.End.mul_apply,map_smul,mul_smul]
+
+ theorem continuous (lc : LC₁ N ν) : GlobalTorsion.Orbits (D.twisted ψ) N := by
+@@ -72,5 +72,5 @@
+   rw [← D.act,← sub_eq_zero,← neg_sub,neg_eq_zero,← one_smul J (D.i (L₀ g w))]
+   simp only [one_smul]
+-  have h : (ψ (ν g) - 1) • D.i (L₀ g w) = 0 := by rw [ht,MulAction.mul_smul,kill,smul_zero]
++  have h : (ψ (ν g) - 1) • D.i (L₀ g w) = 0 := by rw [ht,mul_smul,kill,smul_zero]
+   rwa [sub_smul,one_smul] at h
+
+--- a/Selmer/SectionOmission.lean
++++ b/Selmer/SectionOmission.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ noncomputable section
+ namespace Selmer.ExcisionTrace.Retain
+--- a/Selmer/Selection.lean
++++ b/Selmer/Selection.lean
+@@ -88,5 +88,5 @@
+   funext g
+   by_cases hg : L.κ g = Multiplicative.ofAdd a
+-  · simp [Tests.draw, restrict, tests, probes, hg, condition]
++  · simp [Tests.draw, restrict, tests, probes, hg, condition] <;> congr
+   · have h : (L.κ g).toAdd ≠ a := fun he => hg (congrArg Multiplicative.ofAdd he)
+     simp [Tests.draw, restrict, tests, probes, h, condition, hg]
+--- a/Selmer/SplittingRank.lean
++++ b/Selmer/SplittingRank.lean
+@@ -54,8 +54,8 @@
+   let C := ((G.admissible _ _ good).evaluated kill sim G.stable).cups
+   exact LinearMap.mk₂ k (fun z a => C.P z.val (b a))
+-    (fun x y u => by dsimp only; rw [Submodule.coe_add,map_add]; rfl)
++    (fun x y u => by rw [Submodule.coe_add,map_add]; rfl)
+     (fun r x u => C.pL r x.val (b u))
+-    (fun z x y => by dsimp only; rw [map_add,map_add])
+-    (fun r z a => by dsimp only; rw [map_smul,C.pR,star_trivial]; rfl)
++    (fun z x y => by rw [map_add,map_add])
++    (fun r z a => by rw [map_smul,C.pR,star_trivial]; rfl)
+
+ include globalDual closed indep in
+--- a/Selmer/Subcomplex.lean
++++ b/Selmer/Subcomplex.lean
+@@ -16,4 +16,5 @@
+
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ noncomputable section
+ namespace Selmer.Subcomplex
+@@ -471,5 +472,5 @@
+   refine ⟨fun g => (a g, b g - e g), ?_, ?_⟩
+   · intro g
+-    exact ((ha g).and ((hb g).and (he g))).mono fun h q => by simp only [q.1, q.2.1, q.2.2]
++    exact ((ha g).and ((hb g).and (he g))).mono fun h q => by simp only [q.1, q.2.1, q.2.2] <;> rfl
+   · funext g h
+     apply TrivSqZeroExt.ext
+--- a/Selmer/Support.lean
++++ b/Selmer/Support.lean
+@@ -65,5 +65,5 @@
+       · rw [show rad (insert q t) = q * rad t from prod_insert qt]
+         exact Nat.mul_dvd_mul_left _ ha
+-      · rw [insert_sdiff_insert, sdiff_insert_of_not_mem hq]
++      · rw [insert_sdiff_insert, sdiff_insert_of_notMem hq]
+         exact hy
+     · rw [mul_left_comm] at h
+@@ -73,5 +73,5 @@
+       have qd : q ∉ s \ t := fun hd => hq (sdiff_subset hd)
+       refine ⟨t, mem_powerset.mpr (sub.trans (subset_insert _ _)), hx, ?_⟩
+-      rw [insert_sdiff_of_not_mem _ qt,
++      rw [insert_sdiff_of_notMem _ qt,
+           show rad (insert q (s \ t)) = q * rad (s \ t) from prod_insert qd]
+       exact Nat.mul_dvd_mul_left _ hb
+--- a/Selmer/SwitchAny.lean
++++ b/Selmer/SwitchAny.lean
+@@ -13,4 +13,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing
+--- a/Selmer/SwitchBasis.lean
++++ b/Selmer/SwitchBasis.lean
+@@ -7,4 +7,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ActionSwitch.Sources.Origin
+--- a/Selmer/SwitchEvaluation.lean
++++ b/Selmer/SwitchEvaluation.lean
+@@ -30,5 +30,5 @@
+     intro x
+     change d (g*h) • (a (g*h) *ᵥ x) = d g • (a g *ᵥ (d h • (a h *ᵥ x)))
+-    rw [map_mul,map_mul,Matrix.mulVec_smul,Matrix.mulVec_mulVec,MulAction.mul_smul]
++    rw [map_mul,map_mul,Matrix.mulVec_smul,Matrix.mulVec_mulVec,mul_smul]
+
+ variable (a : Γ →* Matrix I I R) (ν : Γ →* G) (χ : G →* R)
+--- a/Selmer/SwitchFrobenius.lean
++++ b/Selmer/SwitchFrobenius.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing
+--- a/Selmer/SwitchIntegral.lean
++++ b/Selmer/SwitchIntegral.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing
+--- a/Selmer/SwitchJetVector.lean
++++ b/Selmer/SwitchJetVector.lean
+@@ -66,5 +66,5 @@
+   · rw [Jet.fst_smul,Jet.fst_mk,Jet.fst_L,act]
+   · rw [Jet.snd_smul,Jet.fst_mk,Jet.snd_mk,Jet.snd_L,act,act,slope,
+-      MulAction.mul_smul,neg_smul,sub_eq_add_neg]
++      mul_smul,neg_smul,sub_eq_add_neg]
+
+ theorem flow_twist (a : Γ →* Matrix I I R) (c : Cochain f Γ κ)
+--- a/Selmer/SwitchJoint.lean
++++ b/Selmer/SwitchJoint.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing
+--- a/Selmer/SwitchLifted.lean
++++ b/Selmer/SwitchLifted.lean
+@@ -7,4 +7,6 @@
+ -/
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ActionSwitch.Sources
+@@ -109,5 +111,5 @@
+   apply (Pi.basisFun k ι).ext
+   intro i
+-  rw [liftedColumns,globalColumns,Basis.constr_basis,Basis.constr_basis]
++  erw [liftedColumns,globalColumns,Basis.constr_basis,Basis.constr_basis]
+   exact funext fun g => congrArg red.p (Y.global g i)
+
+@@ -140,5 +142,5 @@
+     change c.x (A.loc v ((X.source v).π g)) i -
+       (c.L (A.loc v ((X.source v).π g)) (Y.u U v i) - Y.u U v i) = _
+-    rw [← X.square, Y.global, Y.action, U.square v h h₀ h₁]
++    erw [← X.square, Y.global, Y.action, U.square v h h₀ h₁]
+     unfold u
+     rw [← Y.x.rel,sub_sub_cancel]
+--- a/Selmer/SwitchMatrix.lean
++++ b/Selmer/SwitchMatrix.lean
+@@ -11,4 +11,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing
+--- a/Selmer/SwitchResidual.lean
++++ b/Selmer/SwitchResidual.lean
+@@ -13,4 +13,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.ActionSwitch
+--- a/Selmer/SwitchRingLocal.lean
++++ b/Selmer/SwitchRingLocal.lean
+@@ -35,5 +35,5 @@
+     cases m with
+     | zero => exact (hm rfl).elim
+-    | succ i => exact ⟨n.choose i,(Nat.succ_mul_choose_eq n i).symm⟩
++    | succ i => exact ⟨n.choose i,(Nat.add_one_mul_choose_eq n i).symm⟩
+
+ variable {k : Type*} [Field k]
+@@ -58,5 +58,5 @@
+     have z := pow_add_one hp hc (x ^ (p ^ e) - 1)
+     rw [sub_add_cancel,h] at z
+-    exact sub_eq_zero.mp (pow_eq_zero (n := p) (add_right_cancel (z.symm.trans (zero_add 1).symm)))
++    exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero (n := p) (add_right_cancel (z.symm.trans (zero_add 1).symm)))
+
+ variable {R G : Type*} [CommRing R] [CommGroup G] [Fintype G] [DecidableEq G]
+@@ -123,5 +123,5 @@
+     rw [hn,Ideal.mem_bot] at h
+     apply RingHom.mem_ker.mpr
+-    apply pow_eq_zero (n := n)
++    apply eq_zero_of_pow_eq_zero (n := n)
+     rw [← map_pow,h,map_zero]
+   have eq := (RingHom.ker_isMaximal_of_surjective ρ hρ).eq_of_le (RingHom.ker_ne_top π) le
+--- a/Selmer/SwitchRingVector.lean
++++ b/Selmer/SwitchRingVector.lean
+@@ -19,4 +19,5 @@
+ variable {p : ℕ} [NeZero p] {ι : Type*}
+
++open scoped Fin.CommRing in
+ theorem switches_pow (g : Switches ι p) : g ^ p = 1 := by
+   apply toAdd.injective
+--- a/Selmer/Tail.lean
++++ b/Selmer/Tail.lean
+@@ -170,5 +170,5 @@
+     square := zz
+     retract := hp
+-    bottom := by simpa only [T] using hb
++    bottom := hb
+     higher := fun j => (next j (T j)).choose_spec
+   }⟩
+--- a/Selmer/TowerFamily.lean
++++ b/Selmer/TowerFamily.lean
+@@ -6,4 +6,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.SwitchRing
+--- a/Selmer/TraceExtension.lean
++++ b/Selmer/TraceExtension.lean
+@@ -165,7 +165,7 @@
+     exact V.smul_mem _ f.property
+   | zero =>
+-    simpa only [Pi.zero_apply, map_zero] using V.zero_mem
++    simpa only [Pi.zero_apply, map_zero] using! V.zero_mem
+   | add x y _ _ hx hy =>
+-    simpa only [Pi.add_apply, map_add] using V.add_mem (hx u) (hy u)
++    simpa only [Pi.add_apply, map_add] using! V.add_mem (hx u) (hy u)
+   | smul a x _ hx => exact hx (u.comp (LinearMap.mulLeft k a))
+
+@@ -309,5 +309,5 @@
+         exact DualNumber.snd_mul z (a x)
+       change t (fun x => (z • a x).snd) = (_ * _ : R[ε]).snd
+-      rw [h, map_add, map_smul, map_smul, DualNumber.snd_mul]
++      erw [h, map_add, map_smul, map_smul, DualNumber.snd_mul]
+       rfl
+
+--- a/Selmer/Translation.lean
++++ b/Selmer/Translation.lean
+@@ -1,3 +1,3 @@
+-import Mathlib.Data.Matrix.ConjTranspose
++import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+ import Mathlib.RingTheory.Ideal.Operations
+ import Mathlib.LinearAlgebra.Basis.VectorSpace
+@@ -226,5 +226,5 @@
+         N ⊔ I ^ (k+1) • (⊤ : Submodule A M) =
+             (N ⊔ I ^ k • N) ⊔ I ^ (k+1) • (⊤ : Submodule A M) := by
+-              rw [sup_eq_left.mpr (Submodule.smul_le_right (I := I ^ k))]
++              rw [sup_eq_left.mpr (Submodule.smul_le_right (I := I ^ k) (N := N))]
+         _ = N ⊔ I ^ k • (N ⊔ I • (⊤ : Submodule A M)) := by
+               rw [pow_succ, Submodule.mul_smul, Submodule.smul_sup, sup_assoc]
+--- a/Selmer/Trials.lean
++++ b/Selmer/Trials.lean
+@@ -493,5 +493,5 @@
+   intro r hr Ω H _ _ μ P target discard adapt sample covers
+   refine (P.loss μ adapt (P.lower_of_sampling μ sample) (rate_le_one hd) covers).trans_lt
+-    (add_lt_add_left ?_ _)
++    (add_lt_add_right ?_ _)
+   have h₀ : 0 ≤ (1 : ℚ) / (2 * D) :=
+     div_nonneg zero_le_one (mul_nonneg (by norm_num) (Nat.cast_nonneg _))
+--- a/Selmer/TwistFamily.lean
++++ b/Selmer/TwistFamily.lean
+@@ -12,4 +12,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer
+--- a/Selmer/Variation.lean
++++ b/Selmer/Variation.lean
+@@ -1,3 +1,4 @@
+ import Selmer.EquationSix
++import Mathlib.Algebra.Star.Pi
+
+ /-!
+@@ -131,5 +132,5 @@
+ lemma projected_apply (t : R) (h : A * D = Dᴴ * Q) (y : H₁ D) (z : ι → R) :
+     projected t h y (classOf D z) = star y.val ⬝ᵥ Pairing.projection t A Q *ᵥ z := by
+-  rw [Pairing.projection, smul_mulVec_assoc, dotProduct_smul, sub_mulVec, dotProduct_sub]
++  rw [Pairing.projection, smul_mulVec, dotProduct_smul, sub_mulVec, dotProduct_sub]
+   rfl
+
+@@ -144,5 +145,5 @@
+   have e := congrArg (fun M => star x.val ⬝ᵥ M *ᵥ y.val)
+     (Pairing.chain_coefficients chain).2
+-  dsimp only at e
++
+   simp only [add_mulVec, ← mulVec_mulVec, show D *ᵥ y.val = 0 from y.property,
+     mulVec_zero, add_zero, dotProduct_add, kills, zero_add, neg_mulVec, dotProduct_neg] at e
+@@ -189,5 +190,6 @@
+     by_cases h : k = j <;> simp [Pi.single_apply,h]
+   change star (Pi.single j 1 : ι → R) ⬝ᵥ B *ᵥ Pi.single i 1 = _
+-  rw [e, single_one_dotProduct, mulVec_single_one, transpose_apply]
++  rw [e, single_one_dotProduct, mulVec_single_one]
++  rfl
+
+ variable {C₀ C₁ C₂ C₃ : Type*}
+--- a/Selmer/WeilLocalChart.lean
++++ b/Selmer/WeilLocalChart.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.WeilLocal
+--- a/Selmer/WeilLocalConstant.lean
++++ b/Selmer/WeilLocalConstant.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.WeilLocal
+--- a/Selmer/WeilLocalFixed.lean
++++ b/Selmer/WeilLocalFixed.lean
+@@ -10,4 +10,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.WeilLocal
+--- a/Selmer/WeilLocalIsotropy.lean
++++ b/Selmer/WeilLocalIsotropy.lean
+@@ -59,5 +59,5 @@
+ /-- The quotient can be the finite image of the local character, so
+ no choice of coset representatives is required in the hypotheses. -/
+-structure Data (W : Tower π L N M) (f : Translation.Form R T) (χ : G →* R) where
++structure Data.{uK,uI,uS,uB,uC,uV} (W : Tower π L N M) (f : Translation.Form R T) (χ : G →* R) where
+   base : Base π χ N
+   nz : π ≠ 0
+@@ -66,5 +66,5 @@
+   inv : H₂ π χ N →ₗ[R] R
+   inj : Function.Injective inv
+-  I : Type*
++  I : Type uI
+   [groupI : Group I]
+   [finiteI : Fintype I]
+@@ -72,5 +72,5 @@
+   onto : Function.Surjective quotient
+   continuous : LC₁ N quotient
+-  layers : ∀ m, Layer W quotient.ker f χ m
++  layers : ∀ m, Layer.{_,_,_,_,uS,uB,uC,uV,uK} W quotient.ker f χ m
+
+ attribute [instance] Data.groupI Data.finiteI
+--- a/Selmer/WeilLocalMixed.lean
++++ b/Selmer/WeilLocalMixed.lean
+@@ -12,4 +12,5 @@
+ -/
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace Selmer.WeilLocal
+--- a/Selmer/WeilLocalScalar.lean
++++ b/Selmer/WeilLocalScalar.lean
+@@ -180,5 +180,5 @@
+     have eq := congrFun (congrFun h g) i
+     simpa only [s1,map_sub,map_add,map_mul,ea,MonoidHom.comp_apply,
+-      RingHom.toMonoidHom_eq_coe] using eq.symm)
++      RingHom.toMonoidHom_eq_coe] using! eq.symm)
+   have zero : (boundaries₂ π χ N).mkQ c = 0 :=
+     (class_zero c).mpr ⟨a,ha,rfl⟩
+--- a/Selmer/WeilLocalTransfer.lean
++++ b/Selmer/WeilLocalTransfer.lean
+@@ -131,5 +131,5 @@
+     have e := congrArg ρ (congrFun (congrFun (congrFun hz g) h) i)
+     simpa only [s2,Boundary.d₂,map_sub,map_mul,map_add,Pi.zero_apply,map_zero,
+-      MonoidHom.comp_apply,RingHom.toMonoidHom_eq_coe] using e
++      MonoidHom.comp_apply,RingHom.toMonoidHom_eq_coe] using! e
+   obtain ⟨a,ha,da⟩ := transfer B X move (reduce_lc ρ kill z.property.1) closed hb eq
+   refine divisible B nz m _ ρ onto ker a ha ?_
+--- a/Selmer/WidthTwoSampling.lean
++++ b/Selmer/WidthTwoSampling.lean
+@@ -21,6 +21,8 @@
+ theorem rk_invariant (A : ι → k × k) (g : (k × k) ≃ₗ[k] (k × k)) :
+     rk (g ∘ A) = rk A := by
+-  rw [rk,rk,Set.range_comp,← Submodule.map_span]
+-  exact (Submodule.equivMapOfInjective g g.injective _).finrank_eq.symm
++  rw [rk,rk,Set.range_comp]
++  change finrank k ↥(Submodule.span k (⇑g.toLinearMap '' Set.range A)) = _
++  rw [← Submodule.map_span]
++  exact (Submodule.equivMapOfInjective g.toLinearMap g.injective _).finrank_eq.symm
+
+ theorem rk_two (A : ι → k × k) : rk A = 2 ↔ Submodule.span k (Set.range A) = ⊤ := by
+@@ -58,5 +60,5 @@
+     conv_lhs => rw [show h = h-1+1 by omega,pow_succ]
+     field_simp
+-    exact mul_comm _ _
++
+   rw [down,eq]
+   have a : 1 - 1 / 81 ≤ 1 - 1 / q^h :=
+--- a/Selmer/WildPoints.lean
++++ b/Selmer/WildPoints.lean
+@@ -72,5 +72,5 @@
+     cases i with
+     | zero => exact (hi rfl).elim
+-    | succ i => exact ⟨n.choose i,(Nat.succ_mul_choose_eq n i).symm⟩
++    | succ i => exact ⟨n.choose i,(Nat.add_one_mul_choose_eq n i).symm⟩
+
+ /-- For ζ = 1 + φ of order dividing p, φᵖ has image in pY.
+--- a/Selmer/Witness.lean
++++ b/Selmer/Witness.lean
+@@ -16,4 +16,5 @@
+
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ namespace Selmer.Witness
+ open Boundary Frobenius
+@@ -213,4 +214,5 @@
+ def alt (a : Local → Local → K) : K := a τ F - a F τ
+
++set_option maxHeartbeats 800000 in
+ /-- The two oriented local evaluations are opposite. The global term
+ compensates for changing the order of U and V in the two Frobenii. -/
+@@ -220,5 +222,5 @@
+   map_add' x y := by
+     simp only [Prod.fst_add, Prod.snd_add, insertT, alt, Pi.add_apply]
+-    abel
++    ring
+   map_smul' r x := by
+     simp only [Prod.smul_fst, Prod.smul_snd, insertT, alt, Pi.smul_apply, RingHom.id_apply,
+@@ -265,5 +267,5 @@
+   have e := map_sub trace (sites.compact c.χ a) (0, fun v => localD (b v))
+   rw [kills, h, sub_zero] at e
+-  simpa only [Sites.compact, Prod.mk_sub_mk, sub_zero] using e
++  simpa only [Sites.compact, Prod.mk_sub_mk, sub_zero] using! e
+
+ /-- In characteristic three the map −I − I is the identity. -/

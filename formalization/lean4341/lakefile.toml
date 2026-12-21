@@ -18,3 +18,7 @@ leanOptions = {autoImplicit = false}
 
 [[lean_lib]]
 name = "Bridge"
+
+[[lean_lib]]
+name = "Selmer"
+srcDir = "port"

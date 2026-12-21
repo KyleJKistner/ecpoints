@@ -13,6 +13,21 @@ lake env lean -DwarningAsError=true Audit.lean
 
 Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 34 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Larger dependencies for the unconditional Sha result are outside this small target.
 
+## Original Selmer library
+
+For a port-only checkout, run the following commands from this directory.
+
+```sh
+python3 -B port.py
+lake exe cache get
+lake build +Selmer:olean
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer
+```
+
+[port.py](port.py) hashes the 433 [original modules and import root](../selmer/lean), applies [Selmer.patch](Selmer.patch) to a temporary copy and checks the new tree. The patch touches 166 modules. Local output goes to ignored `port/`. Repeating the command verifies existing files and refuses mismatches. Keep both the archive and generated files unchanged. Put new work under `Bridge/` and import only the required modules.
+
+[Replay.lean](Replay.lean) imports the requested roots, replays all safe project declarations against their dependencies and traverses their axiom dependencies. It rejects new axioms and accepts only `propext`, `Classical.choice` and `Quot.sound`. It lists skipped unsafe and partial declarations and rejects skipped theorems. Use `Bridge` or `Selmer Bridge` in place of `Selmer` for a different scope, after building the requested targets. Archive files still emit linter and deprecation warnings under 4.34.1.
+
 ## What is checked
 
 - [FiniteLevel](Bridge/FiniteLevel.lean) proves the image of the map from level pⁱ to OpenAI’s infinite Selmer group is the subgroup killed by pⁱ. Its kernel is the Kummer image of rational p-primary torsion. The proof imports the actual [multiplication theorem](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Pow/Points.lean#L149) and needs no Sha finiteness.
