@@ -3,6 +3,8 @@ import Bridge.CyclicSAV
 import Bridge.CyclicCertificate
 import Bridge.RelativePrimeCertificate
 import Bridge.SAVGeneration
+import Bridge.CyclicFirstBound
+import Bridge.PowerIntegral
 
 /-!
 # Optional point and corank tests

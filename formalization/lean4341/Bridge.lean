@@ -75,3 +75,12 @@ import Bridge.PrimeExcisionTrace
 import Bridge.ProcyclicPowerDual
 import Bridge.ProcyclicPowerInduced
 import Bridge.ProcyclicPowerResidues
+import Bridge.AdicRank
+import Bridge.CharacterExponent
+import Bridge.PowerFamily
+import Bridge.PowerLocalEffective
+import Bridge.PrimeExcisionDual
+import Bridge.PrimeExcisionEndpoint
+import Bridge.PrimeExcisionInflate
+import Bridge.ProcyclicPowerIndependent
+import Bridge.ProcyclicPowerIntegral

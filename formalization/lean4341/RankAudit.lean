@@ -121,3 +121,15 @@ import Bridge.SignedTest
 #check ECPoints.Global.Characters.finite_sav
 
 #print axioms ECPoints.Global.Characters.finite_sav
+
+#check ECPoints.Global.NorthBridge.Higher.integral
+#check ECPoints.Global.Characters.rank_bound
+#check ECPoints.CyclicRank.primitive_of_geometric
+#check ECPoints.CyclicRank.rank_growth
+#check ECPoints.CyclicRank.rank_first
+
+#print axioms ECPoints.Global.NorthBridge.Higher.integral
+#print axioms ECPoints.Global.Characters.rank_bound
+#print axioms ECPoints.CyclicRank.primitive_of_geometric
+#print axioms ECPoints.CyclicRank.rank_growth
+#print axioms ECPoints.CyclicRank.rank_first

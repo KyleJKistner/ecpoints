@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 993 project modules with 27,755 distinct safe declarations and 16,338 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 1,031 project modules with 29,059 distinct safe declarations and 16,720 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,025 project modules with 28,217 distinct safe declarations and 16,575 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,069 project modules with 29,570 distinct safe declarations and 16,983 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -341,6 +341,13 @@ Use [joint_switches](Bridge/NorthJoint.lean) for explicit pairs. The old charact
 * [RelativeVariety.modelAll](Bridge/ProcyclicPowerInduced.lean) constructs an abelian variety even for a character of smaller image. [The point labels](Bridge/ProcyclicPowerResidues.lean) cover the trace-zero subgroup with the specified Galois action. [The comparison](Bridge/ProcyclicPowerSigns.lean) carries Selmer classes and rotation to the primitive tuples. [dual_unique](Bridge/ProcyclicPowerDual.lean) determines the action from inverse rotation at all orders.
 * [Characters.finite_sav](Bridge/SAVGeneration.lean) in the larger target gives finite generation of the dual for **any** cyclotomic scalar action. It requires neither irreducibility nor a nontrivial character.
 * [The width-one and width-two criteria](Bridge/PowerLocalClasses.lean) treat the positive local condition in explicit coordinates. [Higher.intrinsic_family](Bridge/PowerPresent.lean) reduces the higher arithmetic frame to local orthogonality at the chosen precision. [Excision.compare](Bridge/PrimeExcisionTrace.lean) compares scalar traces on nested supports.
+
+## Local duality and rank growth at prime powers
+
+* [Higher.family](Bridge/PowerFamily.lean) supplies the local orthogonality above from the arithmetic cup pairing, including the place over p. [Higher.integral](Bridge/PowerIntegral.lean) constructs a simultaneous geometric presentation from finite presentations at every precision.
+* [abelian_effective](Bridge/PowerLocalEffective.lean) gives the positive local criterion under explicit hypotheses on the residual action. [The excision endpoint](Bridge/PrimeExcisionEndpoint.lean) records the comparison data needed to identify the mixed difference.
+* [The integral cyclotomic action](Bridge/ProcyclicPowerIntegral.lean) is faithful. [The dual comparison](Bridge/ProcyclicPowerIndependent.lean) uses a geometric comparison compatible with the specified root.
+* With `--sha`, [rank_growth](Bridge/CyclicRankGrowth.lean) bounds the rank increment over the preceding subfield by the cyclotomic degree times a residual dimension. [rank_first](Bridge/CyclicFirstBound.lean) gives the degree-p case over the rationals.
 
 ## Remaining inputs
 

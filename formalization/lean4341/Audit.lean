@@ -848,3 +848,25 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.RelativeVariety.Model.dualEquiv
 #print axioms ECPoints.Global.RelativeVariety.Model.dual_unique
 #print axioms ECPoints.Global.NorthBridge.Higher.intrinsic_family
+
+#check ECPoints.Global.Adic.padic_rank
+#check ECPoints.Global.Characters.detected_bound
+#check ECPoints.Global.Prime.Excision.column_duality
+#check ECPoints.Global.Prime.Excision.endpoint
+#check ECPoints.PowerLocal.abelian_effective
+#check ECPoints.Global.RelativeVariety.Comparison.dualLinear
+#check ECPoints.Global.RelativeVariety.Residues.geometric_order
+#check ECPoints.Global.RelativeVariety.Model.orderMap_injective
+#check ECPoints.Global.NorthBridge.Higher.pair_at
+#check ECPoints.Global.NorthBridge.Higher.family
+
+#print axioms ECPoints.Global.Adic.padic_rank
+#print axioms ECPoints.Global.Characters.detected_bound
+#print axioms ECPoints.Global.Prime.Excision.column_duality
+#print axioms ECPoints.Global.Prime.Excision.endpoint
+#print axioms ECPoints.PowerLocal.abelian_effective
+#print axioms ECPoints.Global.RelativeVariety.Comparison.dualLinear
+#print axioms ECPoints.Global.RelativeVariety.Residues.geometric_order
+#print axioms ECPoints.Global.RelativeVariety.Model.orderMap_injective
+#print axioms ECPoints.Global.NorthBridge.Higher.pair_at
+#print axioms ECPoints.Global.NorthBridge.Higher.family
