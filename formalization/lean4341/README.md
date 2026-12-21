@@ -10,7 +10,7 @@ lake env lean --trust=0 -DwarningAsError=true JointAudit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.JointTest
 ```
 
-The joint replay checks 1,913 modules and 46,854 distinct safe declarations, including 25,457 theorem entries with generated helpers. These totals include the bridge. The kernel replay reported only `propext`, `Classical.choice` and `Quot.sound`.
+The joint replay checks 2,050 modules and 49,602 distinct safe declarations, including 26,331 theorem entries with generated helpers. These totals include the bridge. The kernel replay reported only `propext`, `Classical.choice` and `Quot.sound`.
 
 <details>
 <summary>15 unsafe recursion helpers skipped by the replay</summary>
@@ -38,10 +38,16 @@ The joint replay checks 1,913 modules and 46,854 distinct safe declarations, inc
 * [realized_of_three](Bridge/HaarFiniteThree.lean) is **conditional** on residual tightness, elementary mixed differences and cyclic signed moments. The full joint law and density theorem remain open.
 * [stability_of_exposure](Bridge/PowerExposureInputs.lean) gives simultaneous stability and the realized joint law from two arithmetic inputs, the exposure counts and the mixed switch tests. [realized_of_exposure](Bridge/CyclicDiscRank.lean) additionally accepts signed moments, the integer-exponent estimate from [Smith II, Theorem 1.1](https://arxiv.org/pdf/2207.05143#page=2), or bounds at arbitrarily large real exponents. None of these rank inputs is proved here.
 
+### What to import next
+
+* [PowerLOSApplication](Bridge/PowerLOSApplication.lean) proves `tight_coprime` from the [fixed-degree rational counting law](Bridge/PowerLOSClass.lean) if the image order is coprime to p. The two external hypotheses are sparsity of exceptional fields and a single-class Frobenius estimate, with the same bad-field predicate. See [Lemke Oliver and Smith, Theorems 1.9](https://arxiv.org/pdf/2405.08383#page=3) [and 6.7](https://arxiv.org/pdf/2405.08383#page=39). Neither analytic theorem is proved here. The [identity-only alternative](Bridge/PowerReplacementSparsePlaced.lean) restricts the field tests further.
+* [Thin.marked](Bridge/PowerThinMarked.lean) discards all draws occupying an interval with too few rational primes. The total [reciprocal prime cost](Bridge/PowerThinSum.lean) is at most 2/log X. On retained intervals the [same prime-counting center](Bridge/PowerThinScale.lean) works for both counts. The [uniform screened bound](Bridge/PowerLOSUniform.lean) applies to support products up to X².
+* For the full residual image, [the rectangle](Bridge/ProcyclicTiltSlotRectangle.lean) identifies a recorded block with the product of choices in its intervals. [Interval.ordinary](Bridge/ProcyclicTiltEndpointOrdinary.lean) still needs small failure probabilities for the endpoint estimates. For the switch calculation, [success_margin](Bridge/CommonHistoryMargin.lean) gives the finite error tolerance. [prepared_of_trials](Bridge/CommonHistoryPrepared.lean) consumes successful trial data.
+
 ### Marked sampling and the proof boundary
 
 * [Simultaneous counts and sampling](Bridge/HaarFiniteGoodSample.lean) apply to the original marked characters with their actual conductor cutoff. The conclusion includes the two width counts, the three sampling cuts, the conditional product law and an occupied full-projection silent site. [The exceptional set](Bridge/PowerBadConductor.lean) handles the wild prime.
-* [The silent-site calculation](Bridge/PowerSiteArithmetic.lean) reduces a conditional reading to two cumulative prime estimates. [The prefix bound](Bridge/PowerReplacementCeiling.lean) keeps every tested conductor divisor within the sample cutoff. [The load bound](Bridge/PowerReplacementSilentPaid.lean) handles the coprime-image case on sufficiently accurate good draws. The prime estimates are still assumptions.
+* [The silent-site calculation](Bridge/PowerSiteArithmetic.lean) reduces a conditional reading to two cumulative prime estimates. [The prefix bound](Bridge/PowerReplacementCeiling.lean) keeps every tested conductor divisor within the sample cutoff. [The load bound](Bridge/PowerReplacementSilentPaid.lean) handles the coprime-image case on sufficiently accurate good draws. The coprime reduction above supplies these estimates from the rational counting law.
 * [The exposure tree](Bridge/ProcyclicTiltTreeLimit.lean) gives a tightness criterion with conditional total variation bounds. [Exposed support](Bridge/CommonHistoryExposed.lean) and [the packet test](Bridge/CommonHistoryMatrix.lean) identify which switch data are known at each stage. [A retained basis](Bridge/CommonHistoryLevel.lean) ties those tests to the geometric presentation.
 * [stability_of_marked](Bridge/PowerMarkedStability.lean) requires the residual tests and mixed switch estimates. [realized_of_marked](Bridge/PowerMarkedStability.lean) also requires a rank moment input for the cyclic average. These conclusions remain conditional.
 

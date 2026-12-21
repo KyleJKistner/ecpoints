@@ -289,3 +289,43 @@ import Bridge.JointTest
 #print axioms ECPoints.Conductor.HaarFinite.PairSchedule.cut_iff
 #print axioms ECPoints.Conductor.HaarFinite.PairSchedule.packet_iff
 #print axioms ECPoints.Conductor.HaarFinite.SwitchSource.framed_level
+
+#check ECPoints.Conductor.HaarFinite.Tame.Thin.marked
+#check ECPoints.Conductor.Primitive.placed_of_field
+#check ECPoints.Conductor.Primitive.images_of_field
+#check ECPoints.Exclusion.RationalLaw.uniform
+#check ECPoints.Conductor.Primitive.field_of_law
+#check ECPoints.Conductor.Primitive.images_of_law
+#check ECPoints.Conductor.Primitive.placed_of_identity
+#check ECPoints.Conductor.Primitive.images_of_identity
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Slot.assignment_injective
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Slot.rectangle
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Interval.regular
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Interval.ordinary
+#check ECPoints.Conductor.HaarFinite.PairSchedule.Packet.mode_errors
+#check ECPoints.Conductor.HaarFinite.PairSchedule.Packet.success_margin
+#check ECPoints.Conductor.HaarFinite.FramedFamily.shapes
+#check ECPoints.Conductor.HaarFinite.ProfileFactors.prepared_of_trials
+#check ECPoints.Conductor.Primitive.endpoints_of_ordinary
+#check ECPoints.Conductor.Primitive.images_of_ordinary
+#check ECPoints.Conductor.Primitive.tight_coprime
+
+#print axioms ECPoints.Conductor.HaarFinite.Tame.Thin.marked
+#print axioms ECPoints.Conductor.Primitive.placed_of_field
+#print axioms ECPoints.Conductor.Primitive.images_of_field
+#print axioms ECPoints.Exclusion.RationalLaw.uniform
+#print axioms ECPoints.Conductor.Primitive.field_of_law
+#print axioms ECPoints.Conductor.Primitive.images_of_law
+#print axioms ECPoints.Conductor.Primitive.placed_of_identity
+#print axioms ECPoints.Conductor.Primitive.images_of_identity
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Slot.assignment_injective
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Slot.rectangle
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Interval.regular
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Interval.ordinary
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.Packet.mode_errors
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.Packet.success_margin
+#print axioms ECPoints.Conductor.HaarFinite.FramedFamily.shapes
+#print axioms ECPoints.Conductor.HaarFinite.ProfileFactors.prepared_of_trials
+#print axioms ECPoints.Conductor.Primitive.endpoints_of_ordinary
+#print axioms ECPoints.Conductor.Primitive.images_of_ordinary
+#print axioms ECPoints.Conductor.Primitive.tight_coprime
