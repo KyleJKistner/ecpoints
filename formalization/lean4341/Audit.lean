@@ -142,3 +142,27 @@ open ECPoints.Bridge
 #print axioms ECPoints.Division.saturated_middle
 #print axioms ECPoints.Division.saturated_intermediate
 #print axioms ECPoints.Division.division_exponent
+
+#check ECPoints.Tate.at_power
+#check ECPoints.Canonical.fromVec_bijective
+#check ECPoints.Canonical.primitive
+#check ECPoints.Canonical.compatible
+#check ECPoints.Canonical.primitive_tower
+#check ECPoints.Canonical.root_action
+#check ECPoints.Canonical.coeff_bijective
+#check ECPoints.Canonical.canonical
+#check ECPoints.Canonical.normalization
+#check ECPoints.Canonical.scheme_normalization
+#check ECPoints.Canonical.change_level
+
+#print axioms ECPoints.Tate.at_power
+#print axioms ECPoints.Canonical.fromVec_bijective
+#print axioms ECPoints.Canonical.primitive
+#print axioms ECPoints.Canonical.compatible
+#print axioms ECPoints.Canonical.primitive_tower
+#print axioms ECPoints.Canonical.root_action
+#print axioms ECPoints.Canonical.coeff_bijective
+#print axioms ECPoints.Canonical.canonical
+#print axioms ECPoints.Canonical.normalization
+#print axioms ECPoints.Canonical.scheme_normalization
+#print axioms ECPoints.Canonical.change_level

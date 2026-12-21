@@ -1,0 +1,329 @@
+--- a/MarkedSwitch.lean
++++ b/MarkedSwitch.lean
+@@ -11,4 +11,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace ECPoints.PrimePowerSwitch
+--- a/NormalizedSwitch.lean
++++ b/NormalizedSwitch.lean
+@@ -12,4 +12,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace ECPoints.PrimePowerSwitch
+--- a/PowerNorm.lean
++++ b/PowerNorm.lean
+@@ -10,4 +10,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace ECPoints.PrimePowerSwitch
+--- a/PrimePowerSwitch.lean
++++ b/PrimePowerSwitch.lean
+@@ -17,4 +17,5 @@
+
+ set_option autoImplicit false
++open Module (Basis)
+ noncomputable section
+ namespace ECPoints.PrimePowerSwitch
+@@ -64,5 +65,5 @@
+   have h := C.char
+   rw [hN, Nat.cast_pow] at h
+-  exact pow_eq_zero h
++  exact eq_zero_of_pow_eq_zero h
+
+ include C hp hN in
+@@ -296,5 +297,6 @@
+       map_smul' := fun c x => by
+         change encode A hp hN primitive n (c • x) = scalarAt A hp hN primitive n c * encode A hp hN primitive n x
+-        simp only [encode,Pi.smul_apply,smul_eq_mul,map_mul,Finset.mul_sum,mul_assoc] }
++        simp only [encode,Pi.smul_apply,smul_eq_mul,map_mul,mul_assoc]
++        exact (Finset.mul_sum _ _ _).symm }
+   exact LinearEquiv.ofBijective f (encode_bijective A hp hN primitive size n)
+
+@@ -653,5 +655,5 @@
+   intro g
+   change E (c • x g) = coeff (SwitchRing.scalar G (scalarAt A hp hN primitive r c) * _) g
+-  rw [coeff_scalar_mul, map_smul]
++  erw [coeff_scalar_mul, map_smul]
+   rfl
+
+@@ -659,4 +661,5 @@
+
+ section Lower
++open scoped Fin.CommRing
+ variable {p a N : ℕ} [NeZero p] [NeZero N] (hN : N = p^(a+1))
+
+--- a/PrimitiveCoefficient.lean
++++ b/PrimitiveCoefficient.lean
+@@ -5,5 +5,7 @@
+
+ This adapts FrameCoefficient and FrameFixed, preserving the ordinary
+-prime p while replacing the ramification index by φ(nS).
++prime p while replacing the ramification index by φ(nS). The
++precision separation, integer lifts and ordinary scalar are reused
++directly from TateData.
+ -/
+ set_option autoImplicit false
+@@ -64,30 +66,21 @@
+   simpa only [sub_add_sub_cancel] using dvd_add a e
+
+-omit [Finite k] in
+-theorem coeff_ext {x y : J} (h : ∀ n, C.fJ n x = C.fJ n y) : x = y :=
+-  sub_eq_zero.mp (C.uniformizer.separated C.ρ C.pi_zero _
+-    (fun n => (C.eq n _ _).mp (h n)))
+-
+-include D in
+-theorem approx_int (x : R) (n : ℕ) : ∃ i : ℤ, proj p R n x = (i : TateData.coeff p R n) :=
+-  ⟨D.O.approx n x,(D.approx_proj n x).symm⟩
+-
+ def coefficient : R →+* J where
+   toFun := coeffImage D C complete
+   map_zero' := by
+-    apply coeff_ext C
++    apply TateData.coeff_ext C
+     intro n
+     simpa only [Int.cast_zero,map_zero] using
+       image_int D C complete n 0 0 (by rw [map_zero,Int.cast_zero])
+   map_one' := by
+-    apply coeff_ext C
++    apply TateData.coeff_ext C
+     intro n
+     simpa only [Int.cast_one,map_one] using
+       image_int D C complete n 1 1 (by rw [map_one,Int.cast_one])
+   map_add' x y := by
+-    apply coeff_ext C
++    apply TateData.coeff_ext C
+     intro n
+-    obtain ⟨i,hi⟩ := approx_int D x n
+-    obtain ⟨j,hj⟩ := approx_int D y n
++    obtain ⟨i,hi⟩ := D.approx_int x n
++    obtain ⟨j,hj⟩ := D.approx_int y n
+     rw [map_add,image_int D C complete n x i hi,image_int D C complete n y j hj,
+       ← Int.cast_add]
+@@ -95,8 +88,8 @@
+     rw [map_add,hi,hj,Int.cast_add]
+   map_mul' x y := by
+-    apply coeff_ext C
++    apply TateData.coeff_ext C
+     intro n
+-    obtain ⟨i,hi⟩ := approx_int D x n
+-    obtain ⟨j,hj⟩ := approx_int D y n
++    obtain ⟨i,hi⟩ := D.approx_int x n
++    obtain ⟨j,hj⟩ := D.approx_int y n
+     rw [map_mul,image_int D C complete n x i hi,image_int D C complete n y j hj,
+       ← Int.cast_mul]
+@@ -107,7 +100,7 @@
+   apply RingHom.ext
+   intro x
+-  apply coeff_ext C
++  apply TateData.coeff_ext C
+   intro n
+-  obtain ⟨i,hi⟩ := approx_int D x n
++  obtain ⟨i,hi⟩ := D.approx_int x n
+   refine Eq.trans ?_ (image_int D C complete n x i hi).symm
+   rw [← map_intCast (proj p R n)] at hi
+@@ -158,15 +151,13 @@
+   exact ⟨f a,by rw [ha,map_mul,map_pow,map_natCast]⟩
+
+-def ordinary (x : R) : ZMod (p^r) := (D.O.approx r x : ℤ)
+-
+ theorem ordinary_scalar (x : R) :
+-    scalarAt C D.prime hS primitive r (ordinary D r x) = C.fJ (nS.totient*r) (f x) := by
+-  rw [ordinary,map_intCast]
++    scalarAt C D.prime hS primitive r (D.ordinary r x) = C.fJ (nS.totient*r) (f x) := by
++  rw [TateData.ordinary,map_intCast]
+   have h := D.approx_proj r x
+   rw [← map_intCast (proj p R r)] at h
+-  simpa only [map_intCast] using proj_map C D f hS primitive r h
++  simpa only [map_intCast] using! proj_map C D f hS primitive r h
+
+ def multiplier (d : Γ →* R) : Γ →* ZMod (p^r) where
+-  toFun g := ordinary D r (d g)
++  toFun g := D.ordinary r (d g)
+   map_one' := by
+     apply scalar_injective C D.prime hS primitive r
+@@ -181,5 +172,5 @@
+     traceScalar C D.prime hS primitive bound (multiplier C D f hS primitive r d g) =
+       C.fJ m ((f.toMonoidHom.comp d) g) := by
+-  change C.down bound (scalarAt C D.prime hS primitive r (ordinary D r (d g))) = _
++  change C.down bound (scalarAt C D.prime hS primitive r (D.ordinary r (d g))) = _
+   rw [ordinary_scalar C D f hS primitive,C.down_apply]
+   rfl
+@@ -190,5 +181,5 @@
+   refine (h g).mono fun g' hg => ?_
+   apply scalar_injective C D.prime hS primitive r
+-  change scalarAt C D.prime hS primitive r (ordinary D r (d g')) = scalarAt C D.prime hS primitive r (ordinary D r (d g))
++  change scalarAt C D.prime hS primitive r (D.ordinary r (d g')) = scalarAt C D.prime hS primitive r (D.ordinary r (d g))
+   rw [ordinary_scalar C D f hS primitive,ordinary_scalar C D f hS primitive]
+   exact proj_map C D f hS primitive r hg
+--- a/PrimitiveFrame.lean
++++ b/PrimitiveFrame.lean
+@@ -104,5 +104,5 @@
+       map_sum]
+     change _ = D.tower.φ.ker.subtype (∑ i, D.first (Pi.single i (C.ρ (x i))))
+-    rw [map_sum]
++    erw [map_sum]
+     exact Finset.sum_congr rfl fun i _ => D.tower.column D.O.digits C.ρ C.kernel
+       D.first i _ (first i) _
+@@ -112,9 +112,9 @@
+     apply generate D.complete sep E
+     intro y
+-    let a : D.tower.φ.ker := ⟨D.tower.t 1 y,by simpa using D.tower.killed 1 y⟩
++    let a : D.tower.φ.ker := ⟨D.tower.t 1 y,by simpa using! D.tower.killed 1 y⟩
+     choose x hx using fun i => C.surj (D.first.symm a i)
+     refine ⟨x,?_⟩
+     have h : D.tower.t 1 (y - E x) = 0 := by
+-      rw [map_sub,hf,show C.ρ ∘ x = D.first.symm a from funext hx,D.first.apply_symm_apply]
++      erw [map_sub,hf,show C.ρ ∘ x = D.first.symm a from funext hx,D.first.apply_symm_apply]
+       exact sub_self _
+     simpa using (D.tower.kernel _ _).mp h
+@@ -134,5 +134,5 @@
+         rw [he,map_smul] at hw
+         obtain ⟨v,hv⟩ := ih y (D.tower.regular D.compatible (hw.trans (smul_zero C.π).symm))
+-        exact ⟨v,by rw [he,hv,pow_succ',MulAction.mul_smul]⟩
++        exact ⟨v,by rw [he,hv,pow_succ',mul_smul]⟩
+     funext i
+     apply C.uniformizer.separated C.ρ ((C.kernel _).mpr (dvd_refl _))
+@@ -331,5 +331,5 @@
+   apply AddMonoidHom.ext
+   intro x
+-  rw [point_power,h,one_smul]
++  erw [point_power,h,one_smul]
+   rfl
+
+--- a/PrimitiveInput.lean
++++ b/PrimitiveInput.lean
+@@ -71,7 +71,7 @@
+   diagonal.trans {
+     toFun := fun x => ⟨x.val, by
+-      rw [AddMonoidHom.mem_ker,phi_is_spin C D₀ hN primitive rot]; exact x.property⟩
++      erw [AddMonoidHom.mem_ker,phi_is_spin C D₀ hN primitive rot]; exact x.property⟩
+     invFun := fun x => ⟨x.val, by
+-      rw [AddMonoidHom.mem_ker,← phi_is_spin C D₀ hN primitive rot]; exact x.property⟩
++      erw [AddMonoidHom.mem_ker,← phi_is_spin C D₀ hN primitive rot]; exact x.property⟩
+     map_add' := fun _ _ => rfl
+     left_inv := fun _ => rfl
+--- a/PrimitiveQuotient.lean
++++ b/PrimitiveQuotient.lean
+@@ -8,4 +8,5 @@
+ -/
+ set_option autoImplicit false
++open scoped Fin.CommRing
+ noncomputable section
+ namespace ECPoints.PrimePowerSwitch
+@@ -31,5 +32,5 @@
+   intro x
+   funext i
+-  rw [end_sum, Finset.sum_apply,Finset.sum_range]
++  erw [end_sum, Finset.sum_apply,Finset.sum_range]
+   have val (j : Fin p) :
+       ((T ^ (p-j.val) * slice (N := N) (E := E) p q * T^j.val) x) i =
+--- a/PrimitiveTower.lean
++++ b/PrimitiveTower.lean
+@@ -12,4 +12,5 @@
+
+ set_option autoImplicit false
++open scoped Fin.CommRing
+ noncomputable section
+ namespace ECPoints.PrimePowerSwitch
+@@ -219,5 +220,5 @@
+   intro x
+   funext i
+-  rw [shift_apply,Fin.natCast_self,add_zero]; rfl
++  erw [shift_apply,Fin.natCast_self,add_zero]; rfl
+
+ theorem end_sum {A : Type*} [AddCommGroup A] {ι : Type*} (s : Finset ι)
+@@ -445,5 +446,5 @@
+       rfl⟩
+   invFun x := ⟨x.val.val 0,by
+-    rw [AddMonoidHom.mem_ker, AddMonoid.End.natCast_apply]
++    erw [AddMonoidHom.mem_ker, AddMonoid.End.natCast_apply]
+     have h := (fixed_iff x.val).mp (sub_eq_zero.mp x.property)
+     have h' := congrFun (show rel p q (shift N E) x.val.val = 0 from x.val.property) 0
+--- a/SwitchDifference.lean
++++ b/SwitchDifference.lean
+@@ -50,5 +50,5 @@
+   have h : 1 - a*b ∈ RingHom.ker A.π.toRingHom := by
+     change A.π (1 - a*b) = 0
+-    rw [map_sub,map_one,map_mul,A.π.commutes,Algebra.id.map_eq_id, RingHom.id_apply,mul_inv_cancel₀ ha,sub_self]
++    rw [map_sub,map_one,map_mul,A.π.commutes,Algebra.algebraMap_self, RingHom.id_apply,mul_inv_cancel₀ ha,sub_self]
+   have hn := Ideal.pow_mem_pow h (s.card+1)
+   rw [A.nil,Ideal.mem_bot] at hn
+@@ -63,10 +63,10 @@
+   have h : x - algebraMap k A.R (A.π x) ∈ RingHom.ker A.π.toRingHom := by
+     change A.π (x - algebraMap k A.R (A.π x)) = 0
+-    rw [map_sub,A.π.commutes,Algebra.id.map_eq_id,RingHom.id_apply,sub_self]
++    rw [map_sub,A.π.commutes,Algebra.algebraMap_self,RingHom.id_apply,sub_self]
+   have hn := Ideal.pow_mem_pow h (s.card+1)
+   rw [A.nil,Ideal.mem_bot] at hn
+   have he := congrArg ρ hn
+-  rw [map_pow,map_sub,ρ.commutes,Algebra.id.map_eq_id,RingHom.id_apply,map_zero] at he
+-  exact sub_eq_zero.mp (pow_eq_zero he)
++  rw [map_pow,map_sub,ρ.commutes,Algebra.algebraMap_self,RingHom.id_apply,map_zero] at he
++  exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero he)
+
+ theorem unit_for (ρ : A.R →ₐ[k] k) : ∀ a, ρ a ≠ 0 → IsUnit a := by
+@@ -115,6 +115,6 @@
+       · intro e
+         rw [e,Finset.erase_insert hi]
+-    conv_lhs => rw [← Finset.insert_erase h, Finset.prod_insert (Finset.not_mem_erase _ _),
+-      A.jet_prod _ (Finset.not_mem_erase _ _)]
++    conv_lhs => rw [← Finset.insert_erase h, Finset.prod_insert (Finset.notMem_erase _ _),
++      A.jet_prod _ (Finset.notMem_erase _ _)]
+     have e : A.jet i i = ε := if_pos rfl
+     rw [e]
+@@ -133,5 +133,5 @@
+          commutes' := JetRing.split_residue A.π.commutes }
+   nil := by
+-    rw [Finset.card_insert_of_not_mem hi]
++    rw [Finset.card_insert_of_notMem hi]
+     exact JetRing.nilpotent A.nil
+   fixed := fun a => by
+@@ -190,10 +190,10 @@
+   rcases i with (i|i)
+   · exact zero_pow (by decide)
+-  · exact (P.prior.push (Finset.not_mem_erase _ _)).sq i
++  · exact (P.prior.push (Finset.notMem_erase _ _)).sq i
+
+ theorem neg (i : O ⊕ X) : star (P.t i) = -P.t i := by
+   rcases i with (i|i)
+   · exact (star_zero _).trans neg_zero.symm
+-  · exact (P.prior.push (Finset.not_mem_erase _ _)).neg i
++  · exact (P.prior.push (Finset.notMem_erase _ _)).neg i
+
+ theorem eps : P.t (Sum.inr (α := O) P.last) = ε := if_pos rfl
+@@ -217,5 +217,5 @@
+     P.extract (algebraMap k P.prior.R[ε] a * ∏ j ∈ T, P.prior.jet P.last j) =
+       if T = J then a else 0 := by
+-  have h := P.prior.jet_top (Finset.not_mem_erase _ _) a T
++  have h := P.prior.jet_top (Finset.notMem_erase _ _) a T
+   rw [Finset.insert_erase P.mem] at h
+   exact h
+@@ -244,8 +244,8 @@
+     | empty => simp
+     | @insert i S hi ih =>
+-      rw [Finset.prod_insert hi,Finset.card_insert_of_not_mem hi,pow_succ']
++      rw [Finset.prod_insert hi,Finset.card_insert_of_notMem hi,pow_succ']
+       apply Ideal.mul_mem_mul _ ih
+       apply RingHom.mem_ker.mpr
+-      apply pow_eq_zero (n := 2)
++      apply eq_zero_of_pow_eq_zero (n := 2)
+       rw [← map_pow, P.prior.sq, map_zero]
+   exact Ideal.mul_mem_left _ _ (hprod _)
+@@ -291,5 +291,10 @@
+   rw [character_product, Fintype.prod_sum_type, Fintype.prod_prod_type]
+   unfold Difference.term Difference.row extra exponents bitVector labels
+-  simp only [Sum.elim_inl, Sum.elim_inr,h]
++  simp only [Sum.elim_inl, Sum.elim_inr]
++  congr 1
++  · refine Finset.prod_congr rfl fun i _ => ?_
++    erw [h (outside i)]
++  · refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => ?_
++    erw [h (e i (η i) j)]
+
+ include hζ in

@@ -30,13 +30,44 @@ def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   unless args == ["Selmer"] || args == ["Bridge"] || args == ["Selmer", "Bridge"] ||
       args == ["Bridge.Simultaneous"] || args == ["Bridge.Density"] ||
-      args == ["Bridge.InertiaTest"] do
-    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge, Bridge.Simultaneous, Bridge.Density or Bridge.InertiaTest")
+      args == ["Bridge.InertiaTest"] || args == ["Added", "Bridge"] ||
+      args == ["Added", "Bridge", "Bridge.InertiaTest"] do
+    throw (IO.userError "Use Selmer, Bridge, Selmer Bridge, Bridge.Simultaneous, Bridge.Density, Bridge.InertiaTest, Added Bridge or Added Bridge Bridge.InertiaTest")
   let req : Array Import := args.toArray.map (fun n => { module := n.toName })
   let full ← importModules req {} 0
+  let extra : Array Name := #[
+    `ArithmeticTables,
+    `CompactEquivalence,
+    `FiniteCupAudit,
+    `FrameCertificate,
+    `GramAudit,
+    `HalfLocal,
+    `HyperbolicTests,
+    `LocalPower,
+    `LocalProjection,
+    `MarkedSwitch,
+    `NormCertificate,
+    `NormalizedSwitch,
+    `PowerCertificate,
+    `PowerNorm,
+    `PrimePowerSwitch,
+    `PrimitiveCoefficient,
+    `PrimitiveFrame,
+    `PrimitiveInput,
+    `PrimitiveQuotient,
+    `PrimitiveTower,
+    `ReducedTables,
+    `SelmerAudit,
+    `SwitchDifference,
+    `TestConverse,
+    `TestEuler,
+    `Added]
   let ours := full.header.moduleNames.filter (fun n =>
-    (`Selmer).isPrefixOf n || (`Bridge).isPrefixOf n || (`ECPoints).isPrefixOf n)
-  if args.contains "Selmer" then
+    extra.contains n || (`Selmer).isPrefixOf n || (`Bridge).isPrefixOf n || (`ECPoints).isPrefixOf n)
+  if args.contains "Added" then
+    for n in extra do
+      unless ours.contains n do throw (IO.userError s!"Missing module {n}")
+  if args.contains "Selmer" || args.contains "Added" then
     unless (ours.filter ((`Selmer).isPrefixOf ·)).size == 434 do
       throw (IO.userError "Expected 433 Selmer modules plus the import root")
   for n in req do

@@ -13,3 +13,5 @@ import Bridge.Sieve
 import Bridge.Division
 import Bridge.Ramification
 import Bridge.Saturation
+import Bridge.Power
+import Bridge.Canonical

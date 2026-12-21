@@ -1,18 +1,18 @@
-# Lean 4.34.1 · Selmer bridge
+# Lean 4.34.1 · Integrated Selmer bridge
 
 [Coordination and ownership](https://github.com/KyleJKistner/ecpoints/issues/1) · [Target theorem](../selmer/paper/image-removal.tex#L3-L12) · [Archived 4.19 project](../selmer/lean)
 
-Run from this directory with Lean 4.34.1, Git and Python 3.
+This branch combines [rank-test](https://github.com/KyleJKistner/ecpoints/tree/f05f520401584025ff350feb588d379775d3547e/formalization/lean4341) and [prime-power](https://github.com/KyleJKistner/ecpoints/tree/e69e68abd122183b0278e8a1d200cf597626a20a/formalization/lean4341) and proves the Weil pairing normalization. Run from this directory with Lean 4.34.1, Git and Python 3.
 
 ```sh
 python3 -B prepare.py
 lake exe cache get
-lake build +Bridge:olean
+lake build +Added:olean +Bridge:olean
 lake env lean --trust=0 -DwarningAsError=true Audit.lean
-lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 272 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 309 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-For the full library run `lake build +Selmer:olean +Bridge:olean`, then `lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Selmer Bridge`. This revision checks 13,303 distinct safe declarations and 8,560 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 14,012 distinct safe declarations and 9,130 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -62,6 +62,18 @@ Use `import Bridge.SchemeTate` and `open ECPoints.Curve`. For any field k and `E
 | [points_onto_iff, points_rank](Bridge/Points.lean) | Surjectivity of the point map and the integral rank transfer separately. |
 | [schemeData, schemeLevels, scheme_perfect](Bridge/SchemeTate.lean) | For k = ℚ the archived interfaces hold on the geometric point group used by SAV. This uses the same representation and forms as above. The identification respects Galois action and multiplication by p at each level. |
 
+## Geometric Weil pairing
+
+[Canonical](Bridge/Canonical.lean) identifies both archived forms with the [geometric Weil pairing](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Modularity/EC/WeilProof.lean). The grid determines the primitive root at each level. Use `ECPoints.Canonical.normalization` for `Tate.data` and `scheme_normalization` for `Curve.schemeData`. The exponents are the archived pairing values via a bijective coefficient map. `root_action` gives the cyclotomic action. `primitive_tower` and `change_level` prove compatibility under lowering precision by any number of levels, as needed in [paired.tex](../selmer/paper/paired.tex#L34-L37).
+
+## Prime-power characters
+
+Use `import Bridge.Power` and `ECPoints.Tate.at_power` for a rational elliptic curve and order n = p^(a+1). The level must satisfy 0 < m ≤ φ(n)r. The theorem gives both the [point presentation](../selmer-audits/PowerNorm.lean) and its [finite-test form](extensions/PowerCertificate.lean) with the actual coefficient ring and Tate data.
+
+The frame is constructed before the site witnesses. The conclusions about simultaneous matrices still depend on those witnesses, duality, and the other hypotheses inside `ForFrame` or `CheckedFrame`. At prime-power order check m > p^a for injectivity of all character readings when there is at least one switch. For instance, at order 9 the readings of 0 and 3 coincide at m = 2 and m = 3.
+
+[Preparation](audits.py) applies [a separate patch](Extensions.patch) to 14 existing [audits](../selmer-audits), verifies the result in ignored `audit-port/`, and uses [11 further modules and their import root](extensions/). The opening commands replay all 25, the full archive and the default bridge together.
+
 ## Stability and finite Selmer levels
 
 The default build includes [SelmerCount](Bridge/SelmerCount.lean), [RankTest](Bridge/RankTest.lean), [Displacement](Bridge/Displacement.lean) and [Stability](Bridge/Stability.lean). It proves the Kummer count, the rank test under finite generation and finite Sha, and the deterministic descent in [stablepoints.tex](../selmer/paper/stablepoints.tex). With unchanged rank and torsion, new points modulo old points inject into additive characters of the Galois group valued in old points. This includes nonabelian groups.
@@ -71,9 +83,9 @@ For the unconditional number-field results use the larger target. It adds 5,400 
 ```sh
 python3 -B prepare.py --sha
 lake exe cache get
-lake build +Bridge.InertiaTest:olean
+lake build +Added:olean +Bridge:olean +Bridge.InertiaTest:olean
 lake env lean --trust=0 -DwarningAsError=true RankAudit.lean
-lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Bridge.InertiaTest
+lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge Bridge.InertiaTest
 ```
 
 Use `import Bridge.InertiaTest` and `open ECPoints.Curve`.
@@ -102,8 +114,8 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The separate replay of `Bridge.InertiaTest` checks 7,144 safe project declarations with 4,708 theorem entries. It skips five unsafe helpers. The two replay scopes overlap.
+The combined replay above checks 505 project modules with 14,072 distinct safe declarations and 9,181 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Remaining inputs
 
-The determinant pairing satisfies the five archived axioms of `WeilLevels`. Its normalization against a specified canonical Weil pairing is open here. Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. The joint Haar estimate and density-one rank bound remain open in this package.
+Local site witnesses, duality and both cup-product injectivity tests remain inputs to the presentation. The joint Haar estimate and density-one rank bound remain open in this package.
