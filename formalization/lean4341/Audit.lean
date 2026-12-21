@@ -638,3 +638,35 @@ open ECPoints.Bridge
 #print axioms ECPoints.Global.Support.cohomology
 #print axioms ECPoints.PadicChart.Twist.Higher.weilFrame_exists
 #print axioms ECPoints.PadicChart.Twist.Higher.WeilFrame.self_dual
+
+#check ECPoints.Global.Cyclic.common_layer
+#check ECPoints.Global.Procyclic.ram_correction
+#check ECPoints.Global.Cyclic.Adjusted.compatible
+#check ECPoints.Global.Cyclic.restricted_descent
+#check ECPoints.Global.Cyclic.restricted_exact
+#check ECPoints.Global.Cyclic.localization_iff
+#check ECPoints.Global.Procyclic.Defect.localization_equiv
+#check ECPoints.Global.Procyclic.Defect.tate_second_rank
+#check ECPoints.Global.Procyclic.Defect.open_sizes
+#check ECPoints.Global.Procyclic.Defect.scalarCounts_tate
+#check ECPoints.Global.Arithmetic.raw
+#check ECPoints.Global.Support.Witness.exactness
+#check ECPoints.Global.Arithmetic.scalar_exact
+#check ECPoints.Global.Arithmetic.cohomology
+#check ECPoints.Global.Roots.package
+
+#print axioms ECPoints.Global.Cyclic.common_layer
+#print axioms ECPoints.Global.Procyclic.ram_correction
+#print axioms ECPoints.Global.Cyclic.Adjusted.compatible
+#print axioms ECPoints.Global.Cyclic.restricted_descent
+#print axioms ECPoints.Global.Cyclic.restricted_exact
+#print axioms ECPoints.Global.Cyclic.localization_iff
+#print axioms ECPoints.Global.Procyclic.Defect.localization_equiv
+#print axioms ECPoints.Global.Procyclic.Defect.tate_second_rank
+#print axioms ECPoints.Global.Procyclic.Defect.open_sizes
+#print axioms ECPoints.Global.Procyclic.Defect.scalarCounts_tate
+#print axioms ECPoints.Global.Arithmetic.raw
+#print axioms ECPoints.Global.Support.Witness.exactness
+#print axioms ECPoints.Global.Arithmetic.scalar_exact
+#print axioms ECPoints.Global.Arithmetic.cohomology
+#print axioms ECPoints.Global.Roots.package

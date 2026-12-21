@@ -48,3 +48,7 @@ import Bridge.SupportFinal
 import Bridge.TupleFrameKummer
 import Bridge.CyclicHyperplane
 import Bridge.UnitDetection
+import Bridge.DetectionDimensions
+import Bridge.GKSTheorem
+import Bridge.LocalRoots
+import Bridge.SupportExact

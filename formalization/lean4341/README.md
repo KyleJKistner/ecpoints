@@ -12,7 +12,7 @@ lake env lean --trust=0 -DwarningAsError=true Audit.lean
 lake env lean --trust=0 -DwarningAsError=true --run Replay.lean Added Bridge
 ```
 
-Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 476 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
+Use `python3 -B prepare.py --local /path/to/openai-math` with an existing checkout. Preparation verifies SHA-256 for the 477 selected [OpenAI sources](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean) in `OAI.lock`. These stay under ignored `upstream/`. The optional conditional comparison is `lake build +OAI.NumberTheory.ShaAV.Selmer.Conclusion:olean`. Run the optional larger target below to include the full Sha theorem.
 
 ## Original Selmer library
 
@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 732 project modules with 20,546 distinct safe declarations and 13,057 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 796 project modules with 21,724 distinct safe declarations and 13,701 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 741 project modules with 20,612 distinct safe declarations and 13,113 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 805 project modules with 21,790 distinct safe declarations and 13,757 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -279,11 +279,23 @@ Import [CyclicHyperplane](Bridge/CyclicHyperplane.lean) and open `ECPoints.Globa
 | [invariant_symbol](Bridge/CyclicInvariant.lean) | The local H² coordinate takes the Kummer cup with unramified degree to ord modulo p. The coordinate is unique and uses arithmetic Frobenius with value +1. |
 | [absolute_exact](Bridge/CyclicHyperplane.lean) | Exactly one absolute Tate H² class supported in S realizes a given tuple if and only if the sum is zero. |
 | [scalar_reciprocity](Bridge/CyclicHyperplane.lean) | If S contains all primes above p, the archive’s restriction maps on the quotient unramified outside S admit injective coordinates whose sum vanishes. |
-| [descent_iff](Bridge/CyclicHyperplane.lean) | Surjectivity onto the hyperplane for this quotient is equivalent to lifting all supported absolute classes along inflation. This step remains open here. |
+| [descent_iff](Bridge/CyclicHyperplane.lean) | Surjectivity onto the hyperplane for this quotient is equivalent to lifting all supported absolute classes along inflation. [CyclicExact](Bridge/CyclicExact.lean) now proves this lifting. |
 
 [LocalCyclicQuotient](Bridge/LocalCyclicQuotient.lean) identifies the local norm kernel. [ProcyclicSupported](Bridge/ProcyclicSupported.lean) produces a single Kummer cup representative for a supported absolute class. [CyclicReciprocity](Bridge/CyclicReciprocity.lean) uses OpenAI’s matched characters and norm index bounds, and [CyclicProduct](Bridge/CyclicProduct.lean) proves both the diagonal sum and the converse prescription of valuations.
 
 [Detection.detected](Bridge/UnitDetection.lean) constructs a finite enlargement detecting a space of the required rank over fields containing the p-th roots of unity. [Support.cohomology](Bridge/SupportFinal.lean) passes compact injectivity through enlarged support conditionally on the indicated ordinary tests, counts, scalar exactness and local and representation data.
+
+## Descent, class-group term and compact duality
+
+[CyclicExact](Bridge/CyclicExact.lean) proves the converse for every odd prime p and every number field with finite support S containing all places above p. `Cyclic.localization_iff` identifies the range of localization on the restricted Tate H² with the sum-zero hyperplane.
+
+1. [CyclotomicSplitting](Bridge/CyclotomicSplitting.lean) gives a single finite layer unramified off S over which the supported absolute classes split.
+2. [CyclicOrbit](Bridge/CyclicOrbit.lean) and [CyclicTranslation](Bridge/CyclicTranslation.lean) transport one primitive at each omitted base place to the overfield. [CyclicComparison](Bridge/CyclicComparison.lean) proves that only finitely many inertia discrepancies occur.
+3. [ProcyclicRamCorrection](Bridge/ProcyclicRamCorrection.lean) corrects the discrepancies simultaneously. [CyclicCompatibility](Bridge/CyclicCompatibility.lean) checks all conjugates. [CyclicOpen](Bridge/CyclicOpen.lean) and [CyclicDescent](Bridge/CyclicDescent.lean) descend the cocycle with continuity.
+
+[Defect.localization_equiv](Bridge/ProcyclicClassRank.lean) identifies the kernel with the [divisor quotient](Bridge/ProcyclicClass.lean) modulo p and principal relations outside S. [Defect.tate_second_rank](Bridge/ProcyclicSizes.lean) proves the dimension formula |S| − 1 + dim ClassMod. [ProcyclicCounts](Bridge/ProcyclicCounts.lean) supplies the counts on open subgroups needed for the rational case.
+
+[GKSTheorem](Bridge/GKSTheorem.lean) proves `ECPoints.Global.Arithmetic.cohomology` over ℚ with a finite marked support containing p. Its inputs include a two-dimensional plane diagram with a compatible perfect pairing, no fixed vectors, and the lower bounds on local positive dimensions. The result is the archive’s [ArithDual.Cohomology](../selmer/lean/Selmer/ArithDual.lean) including bijectivity of compact cup and surjectivity of H² restriction. [LocalRoots](Bridge/LocalRoots.lean) verifies the fixed-field and compatible-root data used in higher lifts.
 
 ## Local twist conditions beyond the residual line
 
@@ -293,4 +305,4 @@ At good q ≠ p for odd p, [TupleCharacter](Bridge/TupleCharacter.lean) identifi
 
 ## Remaining inputs
 
-The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires scalar exactness on the restricted group, the other global duality inputs, the arithmetic comparisons at the required levels and the conductor estimates. The joint Haar approximation and density-one rank conclusion remain open in this package.
+The [irreducible theorem](../selmer/paper/image-removal.tex#L3-L12) still requires the comparison of these arithmetic groups and diagrams with the actual twist family, compatible higher-level comparisons and the conductor estimates. The joint Haar approximation and density-one rank conclusion remain open in this package.
