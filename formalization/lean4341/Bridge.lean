@@ -116,3 +116,7 @@ import Bridge.ProcyclicSamplingSlice
 import Bridge.DiscLower
 import Bridge.NorthColumnRead
 import Bridge.ProcyclicSamplingRankCut
+import Bridge.NorthColumnSwitch
+import Bridge.PowerResampleBounded
+import Bridge.PowerResamplePlan
+import Bridge.ProcyclicHarmonicTelescoping

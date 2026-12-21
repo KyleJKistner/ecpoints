@@ -49,7 +49,7 @@ For `E : WeierstrassCurve ℚ` with `[E.IsElliptic]` and `p : Nat.Primes`, use `
 | [unique_frame](Bridge/Twist.lean) | At prime order, a locally constant character determines a unique frame with the two prescribed columns. The same frame gives tuple transport for every finite switch family. This conclusion requires no local site or cup-product tests. |
 | [presentation](Bridge/Twist.lean) | Supplies the concrete curve, ring and forms to the conditional presentation at positive precision m ≤ (p − 1)r. |
 
-The opening replay checks 1,214 project modules with 32,416 distinct safe declarations and 18,512 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
+The opening replay checks 1,237 project modules with 32,822 distinct safe declarations and 18,651 theorem entries, including generated helpers. The replay prints eight skipped unsafe helpers and checks that every matching base theorem has the same body before replaying it under a fresh name.
 
 ## One curve in both libraries
 
@@ -78,7 +78,7 @@ The frame is constructed before the site witnesses. The conclusions about simult
 
 The default build includes [SelmerCount](Bridge/SelmerCount.lean), [RankTest](Bridge/RankTest.lean), [Displacement](Bridge/Displacement.lean) and [Stability](Bridge/Stability.lean). It proves the Kummer count, the rank test under finite generation and finite Sha, and the deterministic descent in [stablepoints.tex](../selmer/paper/stablepoints.tex). With unchanged rank and torsion, new points modulo old points inject into additive characters of the Galois group valued in old points. This includes nonabelian groups.
 
-For the unconditional number-field results use the larger target. It adds 5,360 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
+For the unconditional number-field results use the larger target. It adds 5,391 sources from the same commit through [ShaAV.lock](ShaAV.lock). It imports [SAV.cor10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV.lean#L18-L19), `SAV.mordellWeil` and `SAV.afterBaseChange`.
 
 ```sh
 python3 -B prepare.py --sha
@@ -114,7 +114,7 @@ Fix a finite group G and a finite generating set. Give each Galois field a marki
 
 [conductor_frequency](Bridge/MarkedFamily.lean) reduces that hypothesis to `Marked.Covered`. Its [sieve](Bridge/Sieve.lean) uses fixed primes q ≡ 1 modulo m, the scale limit D(X/q)/D(X) → 1/q and two exact local counting identities. D may include nonsurjections. The sample weight of avoiding finitely many local marks must be bounded by a constant times the corresponding fraction of D. The proof uses [prime reciprocal divergence](Bridge/PrimeReciprocal.lean) and [single-prime deletion](Bridge/Dilation.lean). For the family in [abelian.tex](../selmer/paper/abelian.tex#L128-L202), the conductor parametrization, total count and comparison with the marked sample still need to be supplied.
 
-The combined replay above checks 1,349 project modules with 36,462 distinct safe declarations and 19,801 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
+The combined replay above checks 1,408 project modules with 37,425 distinct safe declarations and 20,283 theorem entries, including generated helpers. It skips eight unsafe helpers. These totals include the default replay.
 
 ## Residual image and width-two steps
 
@@ -387,6 +387,12 @@ In the optional rank build, [Strip.upper](Bridge/PowerReplacementStrip.lean) app
 For a prime-degree field, [prime_dvd](Bridge/DiscPrime.lean) deduces a discriminant factor from nontrivial inertia. [modulus_dvd](Bridge/DiscLower.lean) combines the tame factors and the wild bound at the degree prime. The [cyclotomic upper bound](Bridge/DiscBound.lean) supplies the opposite divisibility for subfields under its degree and conductor hypotheses.
 
 [Column readings](Bridge/NorthColumnRead.lean) prescribe mixed coefficients from a basis. [Initial rank cuts](Bridge/ProcyclicSamplingRankCut.lean) transfer the stated moment and frequency estimates. With `--sha`, [array_bound](Bridge/PowerReplacementArray.lean) controls the tail over a random subset of effective labels given the local interval estimates and the window for retained patterns.
+
+## Variable labels and harmonic counts
+
+[A row bound](Bridge/PowerResampleBounded.lean) transfers estimates with varying sets of labels. With `--sha`, [RankStratum.budget](Bridge/PowerResampleStrata.lean) controls the weighted exponential moment across such strata from the local split counts and a deterministic size condition. [InertiaType.classify](Bridge/PowerReplacementOrder.lean) retains the full subgroup and its projection.
+
+The optional build also includes the [fixed-field harmonic prime sum](Bridge/ProcyclicHarmonicChebot.lean), [width constants](Bridge/ProcyclicHarmonicConstants.lean), and [PrimeSwitch.chosen_field](Bridge/NorthColumnField.lean) for prescribed finite readings. The harmonic estimate concerns primes in a fixed Galois extension. Uniform estimates as the recording field varies need further input.
 
 ## Remaining inputs
 

@@ -1026,3 +1026,23 @@ open ECPoints.Bridge
 #print axioms ECPoints.Discriminant.Close.dvd
 #print axioms ECPoints.Discriminant.prime_dvd
 #print axioms ECPoints.Discriminant.modulus_dvd
+
+#check ECPoints.Global.NorthBridge.PrimeSwitch.prescribe_iff
+#check ECPoints.Global.NorthBridge.PrimeSwitch.leading
+#check ECPoints.Resample.outside_bounded
+#check ECPoints.Resample.Plan.tail
+#check ECPoints.Resample.Plan.loss_le
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.bounded_error
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.logarithmic_limit
+#check ECPoints.Global.NorthBridge.SwitchInput.Position.detection
+#check ECPoints.Global.NorthBridge.SwitchInput.Position.change_columns
+
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.prescribe_iff
+#print axioms ECPoints.Global.NorthBridge.PrimeSwitch.leading
+#print axioms ECPoints.Resample.outside_bounded
+#print axioms ECPoints.Resample.Plan.tail
+#print axioms ECPoints.Resample.Plan.loss_le
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.bounded_error
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.logarithmic_limit
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.detection
+#print axioms ECPoints.Global.NorthBridge.SwitchInput.Position.change_columns

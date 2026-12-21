@@ -5,6 +5,11 @@ import Bridge.RelativePrimeCertificate
 import Bridge.SAVGeneration
 import Bridge.CyclicFirstBound
 import Bridge.PowerIntegral
+import Bridge.NorthColumnField
+import Bridge.PowerReplacementOrder
+import Bridge.PowerResampleStrata
+import Bridge.ProcyclicHarmonicBand
+import Bridge.ProcyclicHarmonicConstants
 import Bridge.PowerReplacementArray
 import Bridge.ProcyclicSamplingWide
 import Bridge.PowerReplacementStrip
