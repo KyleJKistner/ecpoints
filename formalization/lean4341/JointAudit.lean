@@ -329,3 +329,101 @@ import Bridge.JointTest
 #print axioms ECPoints.Conductor.Primitive.endpoints_of_ordinary
 #print axioms ECPoints.Conductor.Primitive.images_of_ordinary
 #print axioms ECPoints.Conductor.Primitive.tight_coprime
+
+#check ECPoints.Exclusion.PrimeIdeals.rate_bound
+#check ECPoints.Exclusion.PrimeIdeals.transfer_rate
+#check ECPoints.Exclusion.Pair.trials
+#check ECPoints.Exclusion.Pair.product_law
+#check ECPoints.Exclusion.Pair.Sites.options_eq
+#check ECPoints.Exclusion.Pair.Sites.success_margin
+#check ECPoints.Exclusion.Pair.Sites.read_redraw
+#check ECPoints.Exclusion.Pair.Sites.charge_selected
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Ideals.sufficient
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Degree.tight
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Degree.all_odd
+#check ECPoints.Curve.Sampling.Moments.Counts.Harmonic.Pivot.prime_of_three
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Pairs.event_on_side
+#check ECPoints.Conductor.HaarFinite.realized_of_prime_law
+#check ECPoints.Exclusion.Pair.Row.failed
+#check ECPoints.Exclusion.Pair.Sites.offer
+#check ECPoints.Conductor.HaarFinite.PairSchedule.all_slots
+#check ECPoints.Conductor.HaarFinite.PairSchedule.ideal_slots
+#check ECPoints.Conductor.HaarFinite.PairSchedule.Adaptive.Data.prime_trials
+#check ECPoints.Conductor.HaarFinite.PairSchedule.Adaptive.Data.redraw_hit
+#check ECPoints.Conductor.HaarFinite.stability_of_group_bound
+#check ECPoints.Exclusion.Pair.Sites.redrawEquiv
+#check ECPoints.Exclusion.PrimeIdeals.rational_of_ideals
+
+#print axioms ECPoints.Exclusion.PrimeIdeals.rate_bound
+#print axioms ECPoints.Exclusion.PrimeIdeals.transfer_rate
+#print axioms ECPoints.Exclusion.Pair.trials
+#print axioms ECPoints.Exclusion.Pair.product_law
+#print axioms ECPoints.Exclusion.Pair.Sites.options_eq
+#print axioms ECPoints.Exclusion.Pair.Sites.success_margin
+#print axioms ECPoints.Exclusion.Pair.Sites.read_redraw
+#print axioms ECPoints.Exclusion.Pair.Sites.charge_selected
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Ideals.sufficient
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Degree.tight
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Degree.all_odd
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Harmonic.Pivot.prime_of_three
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Pairs.event_on_side
+#print axioms ECPoints.Conductor.HaarFinite.realized_of_prime_law
+#print axioms ECPoints.Exclusion.Pair.Row.failed
+#print axioms ECPoints.Exclusion.Pair.Sites.offer
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.all_slots
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.ideal_slots
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.Adaptive.Data.prime_trials
+#print axioms ECPoints.Conductor.HaarFinite.PairSchedule.Adaptive.Data.redraw_hit
+#print axioms ECPoints.Conductor.HaarFinite.stability_of_group_bound
+#print axioms ECPoints.Exclusion.Pair.Sites.redrawEquiv
+#print axioms ECPoints.Exclusion.PrimeIdeals.rational_of_ideals
+
+#check ECPoints.Exclusion.Pair.cast_mass
+#check ECPoints.Exclusion.Pair.initial_zero
+#check ECPoints.Exclusion.Pair.over_rows
+#check ECPoints.Exclusion.Pair.ideal_prefixes
+#check ECPoints.Exclusion.Pair.Sites.band_rare_growing
+#check ECPoints.Exclusion.Pair.Sites.band_preparedAt
+#check ECPoints.Exclusion.Pair.Sites.band_stopped
+#check ECPoints.Exclusion.Pair.Sites.averaged
+#check ECPoints.Exclusion.Pair.Sites.eventually_prepared
+#check ECPoints.Exclusion.Pair.Sites.prepared
+#check ECPoints.Conductor.HaarFinite.Outside.signed_action
+#check ECPoints.Conductor.HaarFinite.Outside.SmithII.cancel
+#check ECPoints.Conductor.HaarFinite.Outside.SmithII.signed
+#check ECPoints.Conductor.HaarFinite.Outside.integerEnvelope.tail
+#check ECPoints.Conductor.HaarFinite.PreparedEstimates.switches
+#check ECPoints.Conductor.HaarFinite.switches_of_ideals
+#check ECPoints.Conductor.HaarFinite.stability_of_ideals
+#check ECPoints.Conductor.HaarFinite.stability_of_classes
+#check ECPoints.Conductor.HaarFinite.realized_of_ideals
+#check ECPoints.Conductor.HaarFinite.realized_of_classes
+#check ECPoints.Conductor.HaarFinite.realized_of_prime_and_smith
+#check ECPoints.Exclusion.PrimeIdeals.Scalar.Input.law
+#check ECPoints.Exclusion.PrimeIdeals.Scalar.class_law
+#check ECPoints.Curve.Sampling.Moments.Counts.Tilt.Degree.shared_scalar
+
+#print axioms ECPoints.Exclusion.Pair.cast_mass
+#print axioms ECPoints.Exclusion.Pair.initial_zero
+#print axioms ECPoints.Exclusion.Pair.over_rows
+#print axioms ECPoints.Exclusion.Pair.ideal_prefixes
+#print axioms ECPoints.Exclusion.Pair.Sites.band_rare_growing
+#print axioms ECPoints.Exclusion.Pair.Sites.band_preparedAt
+#print axioms ECPoints.Exclusion.Pair.Sites.band_stopped
+#print axioms ECPoints.Exclusion.Pair.Sites.averaged
+#print axioms ECPoints.Exclusion.Pair.Sites.eventually_prepared
+#print axioms ECPoints.Exclusion.Pair.Sites.prepared
+#print axioms ECPoints.Conductor.HaarFinite.Outside.signed_action
+#print axioms ECPoints.Conductor.HaarFinite.Outside.SmithII.cancel
+#print axioms ECPoints.Conductor.HaarFinite.Outside.SmithII.signed
+#print axioms ECPoints.Conductor.HaarFinite.Outside.integerEnvelope.tail
+#print axioms ECPoints.Conductor.HaarFinite.PreparedEstimates.switches
+#print axioms ECPoints.Conductor.HaarFinite.switches_of_ideals
+#print axioms ECPoints.Conductor.HaarFinite.stability_of_ideals
+#print axioms ECPoints.Conductor.HaarFinite.stability_of_classes
+#print axioms ECPoints.Conductor.HaarFinite.realized_of_ideals
+#print axioms ECPoints.Conductor.HaarFinite.realized_of_classes
+#print axioms ECPoints.Conductor.HaarFinite.realized_of_prime_and_smith
+#print axioms ECPoints.Exclusion.PrimeIdeals.Scalar.Input.law
+#print axioms ECPoints.Exclusion.PrimeIdeals.Scalar.class_law
+#print axioms ECPoints.Curve.Sampling.Moments.Counts.Tilt.Degree.shared_scalar
