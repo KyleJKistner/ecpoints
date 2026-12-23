@@ -1,0 +1,88 @@
+{
+  "files": {
+    "MRField/Release/MRGeometry/Arch.lean": {
+      "blob": "a2b6a7dec4196646385df4e7c9101e5e316696d3",
+      "original_path": "MRGeometry/Arch.lean",
+      "original_sha256": "c3394b3e24c27158798a5912152d1650dbbf5a71894d5a48cb4b2869d55f6371",
+      "selected_sha256": "94afc4c39892714b0b244896d35005d33a1a99024b8733b6e465a58f16c6c9da"
+    },
+    "MRField/Release/MRGeometry/Assembly.lean": {
+      "blob": "31a498f150585905a014651205452abef2cfd04a",
+      "original_path": "MRGeometry/Assembly.lean",
+      "original_sha256": "6ccfba64e603cf1ca7daba3a334d5aa4ab260138eed9745415d4cd607899ff6f",
+      "selected_sha256": "75c33d7d4cf074d3b724c75509bd1a3cdc9e8b5a5a7074661fe1a51ca12b5ef7"
+    },
+    "MRField/Release/MRGeometry/Selected/Assembly.lean": {
+      "blob": "33b8527e14ce8933396f75ef490233d2c4e6fc4b",
+      "original_path": "OAI/NumberTheory/Transcendence/MumfordTate/G/Assembly.lean",
+      "original_sha256": "cc64a19c6c53841ef80108f52e6a1df5873b67c510c6b908e16f0882f5253712",
+      "selected_sha256": "f2da57043c9fda4a798bb7718557bf005f4b346d02bfd66bba86b1d195de4e78"
+    },
+    "MRField/Release/MRGeometry/Selected/Comparison.lean": {
+      "blob": "19d6e9664f4ff1c2e3ec09c72836e38f6ca07e06",
+      "original_path": "OAI/NumberTheory/Transcendence/Deep/Absolute/Comparison.lean",
+      "original_sha256": "c180bfba062bcd400c164d3718de5038f9453181367cea9daac8e7fc0319326f",
+      "selected_sha256": "a5e0bac3505b2622e67fdf3a14e2b6408bfbb746a0d6c105c78b210f81dc1977"
+    },
+    "MRField/Release/MRGeometry/Selected/ComparisonAssembly.lean": {
+      "blob": "b1cec71f045708e72cb23e7eae00967817f3ed97",
+      "original_path": "OAI/NumberTheory/Transcendence/MumfordTate/G/ComparisonAssembly.lean",
+      "original_sha256": "c179175f4a55ab9780040433edea974f77424ad8fd3965597f9df684ff2c048e",
+      "selected_sha256": "96b2d5add3a22aaffb562af65e02fca2e1d995002b439ab7e0db62d0b2ae1b6c"
+    },
+    "MRField/Release/MRGeometry/Selected/ComparisonProof.lean": {
+      "blob": "ac64abd59fcfbc574deee63c1fdb7999f5ba3d37",
+      "original_path": "OAI/NumberTheory/Transcendence/Deep/Absolute/ComparisonProof.lean",
+      "original_sha256": "aa7c230fbe0a1d88af1d58d99416f50177486fe725bfec0c7b4470ee38459759",
+      "selected_sha256": "874dac09b883a7ccb3eccc91a65869e9d15fd1c471fcc27ede906647a7138b07"
+    },
+    "MRField/Release/MRGeometry/Selected/ComparisonTheorem.lean": {
+      "blob": "382688dbf7ed4a0d3f266b759f5673ca7266ce4a",
+      "original_path": "OAI/NumberTheory/Transcendence/MumfordTate/G/ComparisonTheorem.lean",
+      "original_sha256": "74d2c2bf06023497fe5cabe4ae52021ee9d89b861897c0f7bb205a0928662a7d",
+      "selected_sha256": "819e0eb0ec33b60442d10d30fd61f7a759442c0348a175e4692bf4ae79e0daa9"
+    },
+    "MRField/Release/MRGeometry/Selected/PPOmegaAction.lean": {
+      "blob": "36efcf1808f9b4f8cb0aaa694125c7d3ba0ec919",
+      "original_path": "OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean",
+      "original_sha256": "5f21f6e356de98a0829ffaedbdc5bdd422fc8cef38fbd263d593fefd0dbff9cc",
+      "selected_sha256": "6921df80f8624c6571208e18f9e30bb156a72a58525521c52910889d90bfc9a7"
+    },
+    "MRField/Release/MRGeometry/Selected/Single.lean": {
+      "blob": "e81b0b73ad9fda2c6cf7471ff361cda10fecbf65",
+      "original_path": "OAI/NumberTheory/Transcendence/Deep/Absolute/Single.lean",
+      "original_sha256": "da95b474a9c07f83bb3c8568b099661c28a89e4c14e40add05da60b3331a62b9",
+      "selected_sha256": "dbf70d566bc43f406336dd6147ce1b5090468698f1f24d1e182ade31dc03ebd0"
+    },
+    "MRField/Release/MRGeometry/Selected/TheoremB.lean": {
+      "blob": "7dbdd573f2e95c65392129881bc1d59729b30c25",
+      "original_path": "OAI/NumberTheory/Transcendence/MumfordTate/G/TheoremB.lean",
+      "original_sha256": "53307e238b4d85149d94568d1fc50709ffbeb5715c37d7ac493a8f3419a9e1a4",
+      "selected_sha256": "1f6b6236cef8bc9a7db588545dda7bb37d7e5b63e608b17fbf6424c787e43028"
+    },
+    "MRField/Release/MRGeometry/Selected/TheoremD.lean": {
+      "blob": "fc8b6766770deb826d78ae05e4abc85db4c5b2b9",
+      "original_path": "OAI/NumberTheory/Transcendence/MumfordTate/G/TheoremD.lean",
+      "original_sha256": "ad1488a5e2321701a0c412b9ff03d6378821c52a17dca571ea02d785ec5fbb89",
+      "selected_sha256": "fb020e52ba0aadaa7a348e9184a6ebfb3789d263ce05829add11dfda45ecffff"
+    },
+    "MRField/Release/MRGeometry/Selected/TheoremG.lean": {
+      "blob": "b2d7dbae8ce67328682c8e390b342f45cc78f661",
+      "original_path": "OAI/NumberTheory/Transcendence/MumfordTate/G/TheoremG.lean",
+      "original_sha256": "725763640b084072309f616aa58a226bd8513e1f9eb8326387d0975d83800bf1",
+      "selected_sha256": "ca74a29567d5b4567202e34bff0c3cd854e44f31d0b97dfb05152de8e2bed07c"
+    },
+    "MRField/Release/MRGeometry/Selected/UnitComparison.lean": {
+      "blob": "c7682551ddc46074b8eadc9e0285f02d9f8e0baf",
+      "original_path": "OAI/NumberTheory/Transcendence/Deep/Absolute/UnitComparison.lean",
+      "original_sha256": "0c95b5aa15ec94fc112c24c6f2c35eed81c13e1abbc32165d462cba7babaae58",
+      "selected_sha256": "ae7298a3bf7583650974a86f75d47046362ce79057b5dabacb0c6ef9f0ac5734"
+    }
+  },
+  "omitted": [
+    "trunc_preserves",
+    "rg_toTrunc_cut",
+    "snTruncate_zero"
+  ],
+  "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2"
+}

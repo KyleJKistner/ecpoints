@@ -1,0 +1,5 @@
+Derived modules from https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI
+The eleven files in MRField/Release/MRGeometry/Selected are based on the source files listed in Adapted.json.
+They have local import paths and added axiom queries. PPOmegaAction leaves out the two unused truncation lemmas and the private helper named in Adapted.json.
+Arch and Assembly now import the selected modules. The local frame notation in Arch is also expanded. The named results used by the host are unchanged.
+See OpenAI-LICENSE.txt for the Apache 2.0 license.

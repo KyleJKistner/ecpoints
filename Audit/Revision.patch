@@ -1,0 +1,384 @@
+--- a/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean
+@@ -24,10 +24,91 @@
+ 
+ attribute [local irreducible] CxSh.Arrow.rg CxSh.god Coeffs.Arrow.hcell
+ 
++open Piece Deligne
++
++private lemma through_views {I V : Type*} [Category* I] [Category* V]
++    {S : Sites I} {T : Sites V} (B : J ⥤ I) (C : Cell J) (t : ℤ) (F : I ⥤ V)
++    (P : Coeffs S) (Q : Coeffs T) (f : P.Arrow (Q.pre F))
++    (A : Iᵒᵖ ⥤ Cx) (D : Vᵒᵖ ⥤ Cx)
++    (ha : P.Rsections = A) (hd : Q.Rsections = D)
++    (g : Cx.NatX A (F.op ⋙ D)) (hg : HEq f.rg g)
++    (v : (P.pre B).hcell C t ≃+ Piece.H B C t A)
++    (w : (Q.pre (B ⋙ F)).hcell C t ≃+ Piece.H (B ⋙ F) C t D)
++    (hv : HEq (view B C t P) v) (hw : HEq (view (B ⋙ F) C t Q) w)
++    (x : (P.pre B).hcell C t) :
++    w ((f.pre B).hcell C t x) = Piece.map B C t g (v x) := by
++  subst A
++  subst D
++  have eg : f.rg = g := eq_of_heq hg
++  have ev : view B C t P = v := eq_of_heq hv
++  have ew : view (B ⋙ F) C t Q = w := eq_of_heq hw
++  subst g
++  subst v
++  subst w
++  exact view_over B C t F (Q := Q) f x
++
++private lemma pairSections (p : ℕ) [Fact p.Prime] :
++    (coeffs (snF p)).Rsections = Log (Qpbar p) :=
++  (DR_eq (snF p)).symm.trans (Log_eq _).symm
++
++private lemma openSections (p : ℕ) [Fact p.Prime] :
++    (coeffs (ofSFT (Sp (Qpbar p)))).Rsections = N (Qpbar p) :=
++  (DR_eq (ofSFT (Sp (Qpbar p)))).symm.trans (N_eq _).symm
++
++private lemma heq_apps {A D A' D' : J ⥤ Cx} (u : Cx.NatX A D) (v : Cx.NatX A' D')
++    (ha : A = A') (hd : D = D') (h : ∀ j, HEq (u.app j) (v.app j)) : HEq u v := by
++  subst A'
++  subst D'
++  exact heq_of_eq (Cx.NatX.ext fun j => eq_of_heq (h j))
++
++private lemma hyper_app_heq (T : DiffSpace.SheafTheory) {A D : J ⥤ DiffSpace}
++    (η : A ⟶ D) (j : Jᵒᵖ) :
++    HEq ((T.nat η).rg.app j) ((T.hyper.nat η).app j) :=
++  HEq.rfl
++
++private lemma hyper_map_heq (T : DiffSpace.SheafTheory) {A D : J ⥤ DiffSpace} (η : A ⟶ D) :
++    HEq (T.nat η).rg (T.hyper.nat η) :=
++  heq_apps _ _ (T.hyper_eval D).symm (T.hyper_eval A).symm (hyper_app_heq T η)
++
++private lemma rg_heq_coeff {S : LogSch} {A D : J ⥤ LogFam S} (f : DMap A D (𝟙 S)) :
++    HEq f.coeffArrow.rg (DiffSpace.deRham.nat f.spacesMap).rg :=
++  HEq.rfl
++
++private lemma rg_heq_eval {S : LogSch} {A D : J ⥤ LogFam S} (f : DMap A D (𝟙 S)) :
++    HEq f.coeffArrow.rg (f.eval DiffSpace.derived) :=
++  (rg_heq_coeff f).trans (hyper_map_heq DiffSpace.deRham f.spacesMap)
++
++private lemma pair_eval (F : DiffSpace.Theory) (K : Type) [CommRing K] :
++    HEq ((DMap.ofHom (SnPair.logJNat (Sp K))).eval F) (logsOpen F K) :=
++  HEq.rfl
++
++private lemma pairArrow (p : ℕ) [Fact p.Prime] :
++    HEq (DMap.ofHom (SnPair.logJNat (Sp (Qpbar p)))).coeffArrow.rg
++      (LogOpen (Qpbar p)) :=
++  (rg_heq_eval (DMap.ofHom (SnPair.logJNat (Sp (Qpbar p))))).trans
++    (pair_eval DiffSpace.derived (Qpbar p))
++
++/-- Cohomology on a log diagram before the particular family is selected. -/
++def diagramView {I : Type*} [Category* I] {S : LogSch}
++    (B : J ⥤ I) (C : Cell J) (t : ℤ) (P : I ⥤ LogFam S) :
++    (coeffs (B ⋙ P)).hcell C t ≃+
++      Piece.H B C t (LogFam.eval DiffSpace.derived P) :=
++  Piece.view B C t (coeffs P)
++
++private lemma diagramView_heq {I : Type*} [Category* I] {S : LogSch}
++    (B : J ⥤ I) (C : Cell J) (t : ℤ) (P : I ⥤ LogFam S) :
++    HEq (view B C t (coeffs P)) (diagramView B C t P) :=
++  HEq.rfl
++
++private lemma snView_heq (B : J ⥤ SNC (Qpbar p)) (C : Cell J) (t : ℤ) :
++    HEq (view B C t (coeffs (snF p))) (snView B C t) :=
++  (diagramView_heq B C t (snF p)).trans
++    (show HEq (diagramView B C t (snF p)) (snView B C t) from HEq.rfl)
++
+ def openView :
+     (coeffs (openUnits Z)).hcell Y i ≃+
+       Piece.H Z Y i (N (Qpbar p)) :=
+-  Piece.view Z Y i (coeffs (ofSFT (Sp (Qpbar p))))
++  diagramView Z Y i (ofSFT (Sp (Qpbar p)))
+ 
+ /-- The map of cohomology on the diagram to the de Rham group. -/
+ def openClass :
+@@ -36,8 +117,6 @@
+     ((Piece.pin Z Y i _).symm.toAddMonoidHom.comp
+       (openView Z Y i).toAddMonoidHom)
+ 
+-open Piece Deligne
+-
+ lemma openClass_apply (x) :
+     openClass Z Y i x =
+       (Y.map Z).fromN i ((pin Z Y i (N (Qpbar p))).symm (openView Z Y i x)) :=
+@@ -62,8 +141,11 @@
+ lemma openView_snJ (x) :
+     openView (X ⋙ openF p) Y i ((DMap.ofHom (snJ X)).coeffArrow.hcell Y i x) =
+       map X Y i (LogOpen (Qpbar p)) (snView X Y i x) :=
+-  view_over X Y i (openF p) (Q := coeffs (ofSFT _))
+-    (DMap.ofHom (SnPair.logJNat _)).coeffArrow x
++  through_views X Y i (openF p) (coeffs (snF p)) (coeffs (ofSFT (Sp (Qpbar p))))
++    (DMap.ofHom (SnPair.logJNat (Sp (Qpbar p)))).coeffArrow
++    (Log (Qpbar p)) (N (Qpbar p)) (pairSections p) (openSections p)
++    (LogOpen (Qpbar p)) (pairArrow p) (snView X Y i) (openView (X ⋙ openF p) Y i)
++    (snView_heq X Y i) (diagramView_heq (X ⋙ openF p) Y i (ofSFT (Sp (Qpbar p)))) x
+ 
+ attribute [local irreducible] DiffSpace.derived LogFam.space LogFam.Map.space
+ 
+--- a/OAI/NumberTheory/Transcendence/Deep/Frob/RelayEval.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Frob/RelayEval.lean
+@@ -398,12 +398,26 @@
+     (hd : Good D) (α : R →+* W p)
+     (c : SFT.CartNat (Sp.map (generify α)) X D)
+ 
++/-- The identity between logarithmic de Rham cohomology and its coefficient presentation. -/
++def asCoeffClass {S : LogSch} (P : J ⥤ LogFam S) (A : Cell J) (i : ℤ)
++    (x : LogFam.hcell P A i) : (LogFam.coeffs P).hcell A i :=
++  x
++
++private lemma view_on_diagram {I : Type*} [Category* I] {S : LogSch}
++    (Z : J ⥤ I) (P : I ⥤ LogFam S) (A : Cell J) (i : ℤ)
++    (x : ((A.map Z).coh (LogFam.eval DiffSpace.derived P)).H i) :
++    diagramView Z A i P (asCoeffClass (Z ⋙ P) A i
++      ((A.cohMapIso Z (LogFam.eval DiffSpace.derived P)).hom.H i x)) =
++      Piece.pin Z A i (LogFam.eval DiffSpace.derived P) x :=
++  rfl
++
+ set_option maxHeartbeats 450000 in
+ lemma fromN_eq_open (x : (A.map X).HN i) :
+-    (A.map X).fromN i x = openClass X A i (A.mapN X i x) := by
+-  have h : openView X A i (A.mapN X i x) = Piece.pin X A i (Geo.N (Qpbar p)) x :=
+-    Piece.view_hpre X A i (LogFam.coeffs (LogFam.ofSFT (Sp (Qpbar p)))) x
+-  exact ((openClass_apply X A i (A.mapN X i x)).trans
++    (A.map X).fromN i x = openClass X A i (asCoeffClass (Fam X) A i (A.mapN X i x)) := by
++  have h : openView X A i (asCoeffClass (Fam X) A i (A.mapN X i x)) =
++      Piece.pin X A i (Geo.N (Qpbar p)) x :=
++    view_on_diagram X (LogFam.ofSFT (Sp (Qpbar p))) A i x
++  exact ((openClass_apply X A i (asCoeffClass (Fam X) A i (A.mapN X i x))).trans
+     (congrArg ((A.map X).fromN i) ((congrArg (Piece.pin X A i (Geo.N (Qpbar p))).symm h).trans
+       ((Piece.pin X A i (Geo.N (Qpbar p))).symm_apply_apply x)))).symm
+ 
+@@ -424,7 +438,7 @@
+   overModel α c
+ 
+ lemma Supplies.agrees {L : ℕ∞} {x : H D A i} {a : (source D L).hcell A i} (ha : Supplies x a) :
+-    (overModel α c).Agrees (permits_units X) L (pullH c A i x) a :=
++    (overModel α c).Agrees (permits_units X) L (asCoeffClass (Fam X) A i (pullH c A i x)) a :=
+   (ha.map le_rfl c.units).symm
+ 
+ variable (pp : PP) [pp.Model]
+--- a/OAI/NumberTheory/Transcendence/Deep/Relative/ChartModel.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Relative/ChartModel.lean
+@@ -134,6 +134,9 @@
+     ⟨((h.pullD r).hcell W i).toAddHom, h.pullD_act r W i⟩
+   f
+ 
++private lemma wrapped_coeff_apply (W : Cell J) (i : ℤ) (x : (u M m).hcell W i) :
++    hcoeff X s.spSections W i (wrapped h r W i x) = (h.pullD r).hcell W i x := rfl
++
+ lemma wrapped_nat
+     {C : Type} [CommRing C] {T : LogSch} {Y : J ⥤ LogFam T} {t : T.X ⟶ Sp C}
+     {τ : A →+* C} {k : spaceOf Y ⟶ plain M}
+@@ -142,11 +145,14 @@
+     (φ : B →+* C) (e : v.hom ≫ s = t ≫ Sp.map φ) (ec : φ.comp σ = τ)
+     (ej : ∀ i, (g.app i).hom.hom ≫ j.app i = k.app i)
+     (W : Cell J) (i : ℤ) (x : (u M m).hcell W i) :
+-    g.hcell W i (wrapped h r W i x) = wrapped h' r' W i x :=
+-  h.pullD_natural r h' r' g φ e ec ej W i x
++    g.hcell W i (wrapped h r W i x) = wrapped h' r' W i x := by
++  apply (hcoeff Y t.spSections W i).injective
++  rw [hcoeff_hcell s.spSections, wrapped_coeff_apply, wrapped_coeff_apply]
++  exact h.pullD_natural r h' r' g φ e ec ej W i x
+ 
+ lemma wrapped_apply (W : Cell J) (i : ℤ) (x : (u M m).hcell W i) :
+-    wrapped h r W i x = (h.pullD r).hcell W i x := rfl
++    wrapped h r W i x = (h.pullD r).hcell W i x :=
++  wrapped_coeff_apply h r W i x
+ 
+ lemma wrapped_localized [Facts] [Tray.Poincare.{0}] [IsNoetherianRing A]
+     {N : J ⥤ SchFT B} (a : SFT.CartNat (Sp.map σ) N M)
+@@ -163,8 +169,9 @@
+ 
+ set_option maxHeartbeats 700000 in
+ lemma toBundle_apply (x : D.H m) :
+-    D.toBundle b x = (D.pullBundle b).hcell S.markCell S.r x :=
+-  wrapped_apply D.over b S.markCell S.r x
++    hcoeff (S.C.chartLog c) (LogSch.spScalars ℚ[X]) S.markCell S.r (D.toBundle b x) =
++      (D.pullBundle b).hcell S.markCell S.r x :=
++  wrapped_coeff_apply D.over b S.markCell S.r x
+ 
+ variable {A : Type} [CommRing A]
+ 
+--- a/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
+@@ -33,12 +33,31 @@
+     {Z : J ⥤ SchFT (Qpbar p)}
+     {M : J ⥤ SchFT A} {α : A →+* W p} {σ : A →+* Qpbar p}
+ 
++private lemma diagram_read {I : Type*} [Category* I] {S : LogSch}
++    (X : J ⥤ I) (P : I ⥤ LogFam S) {R : Type} [CommRing R]
++    (α : R →+* S.X.𝒪.Sections) (Y : Cell J) (i : ℤ)
++    (x : ((Y.map X).coh (LogFam.eval DiffSpace.derived P)).H i) :
++    diagramView X Y i P (LogFam.hcoeff (X ⋙ P) α Y i
++      ((Y.cohMapIso X (LogFam.eval DiffSpace.derived P)).hom.H i x)) =
++      Piece.pin X Y i (LogFam.eval DiffSpace.derived P) x := rfl
++
++private lemma wrapped_read {B : Type} [CommRing B] {S : LogSch}
++    {X : J ⥤ LogFam S} {s : S.X ⟶ Sp B} {ρ : A →+* B}
++    {j : spaceOf X ⟶ plain M} {m : ℕ} (h : SchemeU.Over M X s ρ j)
++    (r : Ready X m) (Y : Cell J) (i : ℤ) (y : (u M m).hcell Y i) :
++    LogFam.hcoeff X s.spSections Y i (ChartModel.wrapped h r Y i y) =
++      (h.pullD r).hcell Y i y :=
++  ChartModel.wrapped_apply h r Y i y
++
+ set_option maxHeartbeats 450000 in
+ lemma openClass_mapN (Y : Cell J) (i : ℤ) (x : (Y.map Z).HN i) :
+-    openClass Z Y i (Y.mapN Z i x) = (Y.map Z).fromN i x := by
+-  have h : openView Z Y i (Y.mapN Z i x) = Piece.pin Z Y i (Geo.N (Qpbar p)) x :=
+-    Piece.view_hpre Z Y i (LogFam.coeffs (LogFam.ofSFT (Sp (Qpbar p)))) x
+-  exact (openClass_apply Z Y i (Y.mapN Z i x)).trans
++    openClass Z Y i (LogFam.hcoeff (fam Z) (LogSch.spScalars (Qpbar p)) Y i (Y.mapN Z i x)) =
++      (Y.map Z).fromN i x := by
++  have h : openView Z Y i (LogFam.hcoeff (fam Z) (LogSch.spScalars (Qpbar p)) Y i (Y.mapN Z i x)) =
++      Piece.pin Z Y i (Geo.N (Qpbar p)) x :=
++    diagram_read Z (LogFam.ofSFT (Sp (Qpbar p))) (LogSch.spScalars (Qpbar p)) Y i x
++  exact (openClass_apply Z Y i
++    (LogFam.hcoeff (fam Z) (LogSch.spScalars (Qpbar p)) Y i (Y.mapN Z i x))).trans
+     (congrArg ((Y.map Z).fromN i) ((congrArg (Piece.pin Z Y i (Geo.N (Qpbar p))).symm h).trans
+       ((Piece.pin Z Y i (Geo.N (Qpbar p))).symm_apply_apply x)))
+ 
+@@ -53,11 +72,13 @@
+ 
+ lemma agrees {m : ℕ} (r : Ready (fam Z) m) (Y : Cell J) (i : ℤ)
+     (y : (u M m).hcell Y i) :
+-    (overModel h e).Agrees (permits_units Z) m (ChartModel.wrapped h r Y i y) y := by
++    (overModel h e).Agrees (permits_units Z) m
++      (LogFam.hcoeff (fam Z) (LogSch.spScalars (Qpbar p)) Y i (ChartModel.wrapped h r Y i y)) y := by
+   subst σ
+-  change Matches (permits_units Z) (ChartModel.wrapped h r Y i y)
++  change Matches (permits_units Z)
++    (LogFam.hcoeff (fam Z) (LogSch.spScalars (Qpbar p)) Y i (ChartModel.wrapped h r Y i y))
+     (((overModel h rfl).gen m).hcell Y i y)
+-  erw [ChartModel.wrapped_apply, Over.pullD, CDGACoeffs.Map.hcell_post]
++  erw [wrapped_read, Over.pullD, CDGACoeffs.Map.hcell_post]
+   exact Matches.full (permits_units Z) (r.level (ident _)) _
+ 
+ set_option maxHeartbeats 1200000 in
+@@ -69,9 +90,11 @@
+     {Y : Cell J} {i : ℤ} {x : (Y.map Z).HN i} {y : (u M m).hcell Y i}
+     (hx : Y.mapN Z i x = ChartModel.wrapped h r Y i y) :
+     Ticket pp m hl ((Y.map Z).fromN i x) y := by
+-  have ht : Ticket pp m hl (openClass Z Y i (ChartModel.wrapped h r Y i y)) y :=
++  have ht : Ticket pp m hl (openClass Z Y i
++      (LogFam.hcoeff (fam Z) (LogSch.spScalars (Qpbar p)) Y i (ChartModel.wrapped h r Y i y))) y :=
+     pp.ticket (m := toLog j) hs hp sq hl (agrees h e r Y i y)
+-  have he := (openClass_mapN Y i x).symm.trans (congrArg (openClass Z Y i) hx)
++  have he := (openClass_mapN Y i x).symm.trans
++    (congrArg (fun z => openClass Z Y i (LogFam.hcoeff (fam Z) (LogSch.spScalars (Qpbar p)) Y i z)) hx)
+   exact he.symm ▸ ht
+ 
+ end
+--- a/OAI/NumberTheory/Transcendence/Geo/Deligne/MixedLog.lean
++++ b/OAI/NumberTheory/Transcendence/Geo/Deligne/MixedLog.lean
+@@ -124,16 +124,38 @@
+     (hq : ∀ p x, x ∈ Q p ↔ κ x ∈ P p) :
+     Groups.IsOpposed W P Q
+ 
++/-- Transfer strictness along pointwise agreements before specializing the sheaf theory. -/
++private theorem transfer {J : Type*} [Category* J] {I : Integrator J}
++    {L H L' H' B : J ⥤ Cx} {F F' : ℤ → J ⥤ Cx}
++    {l : Cx.NatX L H} {l' : Cx.NatX L' H'}
++    {i : ∀ p, Cx.NatX (F p) L} {i' : ∀ p, Cx.NatX (F' p) L'}
++    {u : Cx.NatX B H} {u' : Cx.NatX B H'} {v : Cx.NatX B B} {t : FilTest B}
++    (h : Outcome I l i u v t) (hl : L = L') (hh : H = H') (hf : ∀ p, F p = F' p)
++    (el : ∀ j, HEq (l.app j) (l'.app j)) (ei : ∀ p j, HEq ((i p).app j) ((i' p).app j))
++    (eu : ∀ j, HEq (u.app j) (u'.app j)) :
++    Outcome I l' i' u' v t := by
++  subst L'
++  subst H'
++  have hF := funext hf
++  subst F'
++  have hlog : l = l' := Cx.NatX.ext fun j => eq_of_heq (el j)
++  have hinc : i = i' := funext fun p => Cx.NatX.ext fun j => eq_of_heq (ei p j)
++  have hco : u = u' := Cx.NatX.ext fun j => eq_of_heq (eu j)
++  rwa [← hlog, ← hinc, ← hco]
++
+ private theorem outcome_hyper {A J : Type*} [Category* A] [Category* J]
+     (S : DiffSpace.SheafTheory) {X : A ⥤ DiffSpace} {Y : J ⥤ DiffSpace} {G : J ⥤ A}
+     (η : G ⋙ X ⟶ Y) {I : Integrator Jᵒᵖ} {B : Jᵒᵖ ⥤ Cx}
+-    (co : Cx.NatX B (G.op ⋙ S.hyper.eval X)) (c : Cx.NatX B B) (t : FilTest B)
+-    (h : Outcome I
+-      (show Cx.NatX (S.hyper.eval Y) (G.op ⋙ S.hyper.eval X) from (S.nat η).rg)
+-      (fun p => ((S.coeffs Y).cut p).ι.rg) co c t) :
++    (co : Cx.NatX B (S.coeffs (G ⋙ X)).Rsections)
++    (co' : Cx.NatX B (G.op ⋙ S.hyper.eval X)) (c : Cx.NatX B B) (t : FilTest B)
++    (e : ∀ j, HEq (co.app j) (co'.app j))
++    (h : Outcome I (S.nat η).rg (fun p => ((S.coeffs Y).cut p).ι.rg) co c t) :
+     Outcome I
+       (show Cx.NatX (S.hyper.eval Y) (G.op ⋙ S.hyper.eval X) from S.hyper.nat η)
+-      (fun p => (S.cut p).ι.hyper.eval Y) co c t := h
++      (fun p => (S.cut p).ι.hyper.eval Y) co' c t :=
++  transfer h (S.hyper_eval Y).symm (S.hyper_eval (G ⋙ X)).symm
++    (fun p => ((S.cut p).sh.hyper_eval Y).symm)
++    (fun _ => HEq.rfl) (fun _ _ => HEq.rfl) e
+ 
+ variable [LogPurity] (I : Integrator (SNC K)ᵒᵖ)
+ 
+@@ -162,7 +184,7 @@
+   (Coeffs.Hom.const (anSites s) (Cx.single.map 0 (starRingEnd ℂ).toAddMonoidHom)).rg
+ 
+ omit [LogPurity] in
+-private lemma co_rg : (co s).rg = restrictMap (toHol s) := rfl
++private lemma co_rg (j) : HEq ((co s).rg.app j) ((restrictMap (toHol s)).app j) := HEq.rfl
+ 
+ omit [LogPurity] in
+ private lemma c_rg : (c s).rg = restrictMap (conjugate s) := rfl
+@@ -175,9 +197,9 @@
+ theorem outcome :
+     Outcome I (LogHolOpen s) (LogHolinc s)
+       (restrictMap (toHol s)) (restrictMap (conjugate s)) (snTest ((anSites s).constants ℂ)) := by
+-  rw [← co_rg, ← c_rg, ← weight_test]
++  rw [← c_rg, ← weight_test]
+   exact outcome_hyper deRham (G := SnPair.openF (Sp K)) (X := holSpaces s)
+-    (Y := logHolSpaces s) (spacesOpenHol s) (co s).rg (c s).rg
+-    ((j s).weightTest (B s)) (raw s I)
++    (Y := logHolSpaces s) (spacesOpenHol s) (co s).rg (restrictMap (toHol s)) (c s).rg
++    ((j s).weightTest (B s)) (co_rg s) (raw s I)
+ 
+ end OAI.NumberTheory.Transcendence.Geo.MixedLog
+--- a/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean
++++ b/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean
+@@ -73,15 +73,38 @@
+ attribute [local irreducible]
+   CxSh.sectionCx CxSh.god CxSh.Arrow.rg CxSh.Hom.rg
+ 
++private lemma on_cells {P Q R P' Q' R' : Jᵒᵖ ⥤ Cx}
++    (f : Cx.NatX P R) (g : Cx.NatX Q R) (f' : Cx.NatX P' R') (g' : Cx.NatX Q' R')
++    (x : (W.coh P).H i) (z : (W.coh Q).H i) (x' : (W.coh P').H i) (z' : (W.coh Q').H i)
++    (h : (W.cohNat f).H i x = (W.cohNat g).H i z)
++    (ep : P = P') (eq : Q = Q') (er : R = R')
++    (ef : ∀ j, HEq (f.app j) (f'.app j)) (eg : ∀ j, HEq (g.app j) (g'.app j))
++    (ex : HEq x x') (ez : HEq z z') :
++    (W.cohNat f').H i x' = (W.cohNat g').H i z' := by
++  subst P'
++  subst Q'
++  subst R'
++  have hf : f = f' := Cx.NatX.ext fun j => eq_of_heq (ef j)
++  have hg : g = g' := Cx.NatX.ext fun j => eq_of_heq (eg j)
++  rwa [← hf, ← hg, ← eq_of_heq ex, ← eq_of_heq ez]
++
++private lemma hcoeff_view {S : LogSch} (F : J ⥤ LogFam S) {B : Type} [CommRing B]
++    (α : B →+* S.X.𝒪.Sections) (x : hcell F W i) :
++    HEq (hcoeff F α W i x) x := HEq.rfl
++
+ set_option maxHeartbeats 800000 in
+ private lemma bridge (x : hcell (alg Y) W i) (z : W.HSh (an κ Y) ℂ i)
+     (h : compare κ Y W i x = betti κ Y W i z) :
+     (W.cohNat ((NtoHol κ).whisker Y.op)).H i x =
+       (W.cohNat ((toHol κ).whisker Y.op)).H i z := by
+-  have ex : compare κ Y W i x = (W.cohNat ((NtoHol κ).whisker Y.op)).H i x := rfl
+-  have ez : betti κ Y W i z = (W.cohNat ((toHol κ).whisker Y.op)).H i z :=
+-    (DFunLike.congr_fun (Coeffs.Hom.hcell_arrow (c κ Y).single W i) z).trans rfl
+-  exact ex.symm.trans (h.trans ez)
++  exact on_cells W i (arrow κ Y).cx.rg (c κ Y).single.rg
++    ((NtoHol κ).whisker Y.op) ((toHol κ).whisker Y.op)
++    (hcoeff (alg Y) (LogSch.spScalars K) W i x) z x z
++    (h.trans (DFunLike.congr_fun (Coeffs.Hom.hcell_arrow (c κ Y).single W i) z))
++    ((DR_eq (alg Y)).symm.trans (N_whisker Y).symm)
++    rfl ((DiffSpace.deRham.hyper_eval (Y ⋙ holSpaces κ)).symm)
++    (fun _ => HEq.rfl) (fun _ => HEq.rfl)
++    (hcoeff_view W i (alg Y) (LogSch.spScalars K) x) HEq.rfl
+ 
+ attribute [local irreducible] compare betti toHol
+ 

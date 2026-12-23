@@ -1,0 +1,6 @@
+The Mumford–Tate conjecture for abelian varieties in Lean
+Copyright 2026 Yao Xu
+
+This repository builds on the Lean library in openai/math (https://github.com/openai/math),
+commit 0a7d702ba75db81ba09de7600adeefcd637588c1, by OpenAI, licensed under the Apache License 2.0.
+That library is not copied here; reproduce.sh fetches it.

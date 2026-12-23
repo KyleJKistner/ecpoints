@@ -1,0 +1,16 @@
+name = "mrchecks"
+version = "0.1.0"
+defaultTargets = ["MRField"]
+fixedToolchain = true
+[[require]]
+name = "mathlib"
+path = "vendor/mathlib"
+[[lean_lib]]
+name = "MRChecks"
+
+[[lean_lib]]
+name = "OAI"
+leanOptions = {autoImplicit = false}
+
+[[lean_lib]]
+name = "MRField"

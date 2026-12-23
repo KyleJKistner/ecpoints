@@ -1,0 +1,18 @@
+{
+  "files": {
+    "MRField/Release/MRGeometry/FiberDual.lean": {
+      "blob": "d79b61d2c5773fabbb0a053fdcb967ebd8194e3e",
+      "original": "Bridge/TateRealizationAction.lean",
+      "original_sha256": "02b72bc6f0d87261711391c98eeea5f8c302d991fbaec586213da0698160745b",
+      "sha256": "98f3c58d9ca2fea179781eb80d8d68b67e12d23bdea1a671d758d0973c4c1c3d"
+    },
+    "MRField/Release/MRGeometry/FiberMatrix.lean": {
+      "blob": "a5c094b71ad13ab683eb743d1268f617ab5bccfd",
+      "original": "Bridge/GaloisMatrix.lean",
+      "original_sha256": "41977c08f3b0e6169b393a89deb04acead9183ebdd7c4ac56c8da980970cf195",
+      "sha256": "49ab094115a1337f65de6f765a85ad47f78a4ba0e0a873ffa3a11f5b3962eab9"
+    }
+  },
+  "repo": "cadamcat/mumford-tate-lean",
+  "revision": "8b94b8cc9e0373a62f6c8957239a38a844401bb8"
+}

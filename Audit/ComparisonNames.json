@@ -1,0 +1,2685 @@
+{
+  "absoluteComparison": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.AbsoluteComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Absolute.ComparisonProof",
+    "requires": [
+      "part091",
+      "part090",
+      "part093",
+      "part089",
+      "part012",
+      "part094",
+      "part101"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.AbsoluteComparison.assemblyStep"
+  },
+  "comparison": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.ComparisonTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.ComparisonAssembly",
+    "requires": [
+      "part275"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparison",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.ComparisonTheorem.assemblyStep"
+  },
+  "extraction": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.Extraction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Leading.Extraction",
+    "requires": [
+      "part013",
+      "part021",
+      "part036",
+      "part028"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.Extraction.assemblyStep"
+  },
+  "hodgePolar": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.HodgePolar.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Kahler.HodgePolarProof",
+    "requires": [
+      "part029",
+      "part075",
+      "part002",
+      "part017",
+      "part034",
+      "part083",
+      "part082"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.HodgePolar.assemblyStep"
+  },
+  "part002": {
+    "original": "OAI.NumberTheory.Transcendence.Analytic.FilteredComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Analytic.Dolbeault",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Analytic.FilteredComparison.assemblyStep"
+  },
+  "part003": {
+    "original": "OAI.NumberTheory.Transcendence.LogSch.DivisorFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Log.DivisorProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.LogSch.DivisorFacts.assemblyStep"
+  },
+  "part004": {
+    "original": "OAI.NumberTheory.Transcendence.SnPair.ResidueFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Log.ResidueProof",
+    "requires": [
+      "part003"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.SnPair.assemblyStepResidue"
+  },
+  "part005": {
+    "original": "OAI.NumberTheory.Transcendence.Analytic.Punctured.Calculation.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Analytic.PuncturedProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Analytic.Punctured.Calculation.assemblyStep"
+  },
+  "part006": {
+    "original": "OAI.NumberTheory.Transcendence.Analytic.LogPurity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Kahler.LogPurityProof",
+    "requires": [
+      "part002",
+      "part003",
+      "part004",
+      "part005"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Analytic.LogPurity.assemblyStep"
+  },
+  "part007": {
+    "original": "OAI.NumberTheory.Transcendence.QC.CohFinite.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.QC.Projective",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.QC.CohFinite.assemblyStep"
+  },
+  "part008": {
+    "original": "OAI.NumberTheory.Transcendence.LogFam.EvalFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Log.EvalProof",
+    "requires": [
+      "part007"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.LogFam.EvalFacts.assemblyStep"
+  },
+  "part009": {
+    "original": "OAI.NumberTheory.Transcendence.Analytic.RungeVanishing.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Analytic.RungeVanishing",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Analytic.RungeVanishing.assemblyStep"
+  },
+  "part010": {
+    "original": "OAI.NumberTheory.Transcendence.QC.GAGA.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.QC.GAGAProof",
+    "requires": [
+      "part009"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.QC.GAGA.assemblyStep"
+  },
+  "part011": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.LogOpenComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Log.OpenProof",
+    "requires": [
+      "part003"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.LogOpenComparison.assemblyStep"
+  },
+  "part012": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.LogComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Log.ComparisonProof",
+    "requires": [
+      "part003",
+      "part008",
+      "part010",
+      "part011"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.LogComparison.assemblyStep"
+  },
+  "part013": {
+    "original": "OAI.NumberTheory.Transcendence.Resolution.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Resolution.Main",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Resolution.assemblyStep"
+  },
+  "part014": {
+    "original": "OAI.NumberTheory.Transcendence.Effective.EffQE.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Eff.QE",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Effective.EffQE.assemblyStep"
+  },
+  "part015": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.SA.QE.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Eff.DNF",
+    "requires": [
+      "part014"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Effective.DNF.assemblyStepQE"
+  },
+  "part016": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.SATopology.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.SA.TopologyStep",
+    "requires": [
+      "part015"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.SATopology.assemblyStep"
+  },
+  "part017": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.AnRegular.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Betti.AnRegularProof",
+    "requires": [
+      "part016"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.AnRegular.assemblyStep"
+  },
+  "part018": {
+    "original": "OAI.NumberTheory.Transcendence.TopSite.LocalSlice.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.QC.DirectImage",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopSite.LocalSlice.assemblyStep"
+  },
+  "part019": {
+    "original": "OAI.NumberTheory.Transcendence.BettiExcision.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Artin.BettiProof",
+    "requires": [
+      "part017",
+      "part018"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.BettiExcision.assemblyStep"
+  },
+  "part020": {
+    "original": "OAI.NumberTheory.Transcendence.Deligne.RatioBlowup.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.GeometryAssembly",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deligne.RatioBlowup.assemblyStep"
+  },
+  "part021": {
+    "original": "OAI.NumberTheory.Transcendence.SnPair.ProjectiveInputs.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.GeometryAssembly",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.SnPair.ProjectiveInputs.assemblyStep"
+  },
+  "part022": {
+    "original": "OAI.NumberTheory.Transcendence.Deligne.ValDensity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.Density",
+    "requires": [
+      "part013",
+      "part021"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deligne.ValDensity.assemblyStep"
+  },
+  "part023": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.DRComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.BuildComparison",
+    "requires": [
+      "part006",
+      "part012",
+      "part013",
+      "part017",
+      "part019",
+      "part018",
+      "part020",
+      "part022"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.DRComparison.assemblyStep"
+  },
+  "part024": {
+    "original": "OAI.NumberTheory.Transcendence.ZigComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Artin.BettiProof",
+    "requires": [
+      "part017"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.ZigComparison.assemblyStep"
+  },
+  "part025": {
+    "original": "OAI.NumberTheory.Transcendence.Cell.HBFinite.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Lefschetz.HBFiniteProof",
+    "requires": [
+      "part017"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cell.HBFinite.assemblyStep"
+  },
+  "part026": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.Comparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.PeriodOps",
+    "requires": [
+      "part023",
+      "part024",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.Comparison.assemblyStep"
+  },
+  "part027": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.AnalyticFiltered.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.BuildComparison",
+    "requires": [
+      "part006",
+      "part012",
+      "part026",
+      "part020",
+      "part022"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.AnalyticFiltered.assemblyStep"
+  },
+  "part028": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.HodgeComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.MixedAssembly",
+    "requires": [
+      "part027",
+      "part006"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.HodgeComparison.assemblyStep"
+  },
+  "part029": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.Mixed.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Deligne.MixedAssembly",
+    "requires": [
+      "part028",
+      "part006"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.Mixed.assemblyStep"
+  },
+  "part030": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.FrameMixed.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.FrameMixed",
+    "requires": [
+      "part029"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.FrameMixed.assemblyStep"
+  },
+  "part031": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.EmptyNatural.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.PeriodCross",
+    "requires": [
+      "part026"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.EmptyNatural.assemblyStep"
+  },
+  "part032": {
+    "original": "OAI.NumberTheory.Transcendence.Spread.BasicFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Limit.Approximation",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricComparisons",
+    "step": "OAI.NumberTheory.Transcendence.Spread.BasicFacts.assemblyStep"
+  },
+  "part033": {
+    "original": "OAI.NumberTheory.Transcendence.Cell.ForgetToQ.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.ForgetToQ",
+    "requires": [
+      "part032"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cell.ForgetToQ.assemblyStep"
+  },
+  "part034": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.ArchTheoryProof",
+    "requires": [
+      "part030",
+      "part031",
+      "part033"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory.assemblyStep"
+  },
+  "part035": {
+    "original": "OAI.NumberTheory.Transcendence.GmPeriodDlog.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Dlog",
+    "requires": [
+      "part026"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.GmPeriodDlog.assemblyStep"
+  },
+  "part036": {
+    "original": "OAI.NumberTheory.Transcendence.Geo.LogGammaInj.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Leading.LogGammaProof",
+    "requires": [
+      "part003"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Geo.LogGammaInj.assemblyStep"
+  },
+  "part037": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.ArchTateTheory.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.ArchTate",
+    "requires": [
+      "part034",
+      "part035",
+      "part036"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.ArchTateTheory.assemblyStep"
+  },
+  "part038": {
+    "original": "OAI.NumberTheory.Transcendence.SchFTInduction.ChartFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.ChartFacts",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.SchFTInduction.ChartFacts.assemblyStep"
+  },
+  "part039": {
+    "original": "OAI.NumberTheory.Transcendence.ResolutionInduction.HeightFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.HeightFacts",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.ResolutionInduction.HeightFacts.assemblyStep"
+  },
+  "part040": {
+    "original": "OAI.NumberTheory.Transcendence.ResolutionInduction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.InductionProof",
+    "requires": [
+      "part039",
+      "part013"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.ResolutionInduction.assemblyStep"
+  },
+  "part041": {
+    "original": "OAI.NumberTheory.Transcendence.SchFTInduction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.InductionProof",
+    "requires": [
+      "part038",
+      "part013",
+      "part040"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.SchFTInduction.assemblyStep"
+  },
+  "part042": {
+    "original": "OAI.NumberTheory.Transcendence.EtCoherence.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Et.Coherence",
+    "requires": [
+      "part032"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtCoherence.assemblyStep"
+  },
+  "part043": {
+    "original": "OAI.NumberTheory.Transcendence.SiteTower.Continuity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Topos.ContinuityProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.SiteTower.Continuity.assemblyStep"
+  },
+  "part044": {
+    "original": "OAI.NumberTheory.Transcendence.EtLocalBC.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Et.LocalBC",
+    "requires": [
+      "part042",
+      "part043"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtLocalBC.assemblyStep"
+  },
+  "part045": {
+    "original": "OAI.NumberTheory.Transcendence.EtIntegralBC.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Et.IntegralBC",
+    "requires": [
+      "part044",
+      "part044"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtIntegralBC.assemblyStep"
+  },
+  "part046": {
+    "original": "OAI.NumberTheory.Transcendence.EtRpushContinuous.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Et.LocalBC",
+    "requires": [
+      "part044",
+      "part043"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtRpushContinuous.assemblyStep"
+  },
+  "part047": {
+    "original": "OAI.NumberTheory.Transcendence.EtCompareDevissage.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.PBC.PointNorm",
+    "requires": [
+      "part043",
+      "part043",
+      "part045",
+      "part046"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtCompareDevissage.assemblyStep"
+  },
+  "part048": {
+    "original": "OAI.NumberTheory.Transcendence.EtCompareChow.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.PBC.Devissage",
+    "requires": [
+      "part043",
+      "part046",
+      "part045"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtCompareChow.assemblyStep"
+  },
+  "part049": {
+    "original": "OAI.NumberTheory.Transcendence.StrictIntegral.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Et.IntegralBC",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.StrictIntegral.assemblyStep"
+  },
+  "part050": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.PBC.LineSpecialization.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.PBC.SpecialVanishing",
+    "requires": [
+      "part049",
+      "part042",
+      "part045",
+      "part045",
+      "part047",
+      "part043",
+      "part043",
+      "part043"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PBC.LineSpecialization.assemblyStep"
+  },
+  "part051": {
+    "original": "OAI.NumberTheory.Transcendence.EtProperBaseChange.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.PBC.ProperBC",
+    "requires": [
+      "part047",
+      "part048",
+      "part045",
+      "part050",
+      "part044",
+      "part044",
+      "part043",
+      "part043"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PBC.assemblyStepPBC"
+  },
+  "part052": {
+    "original": "OAI.NumberTheory.Transcendence.EtExcision.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.PBC.ProperBC",
+    "requires": [
+      "part051",
+      "part045"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Et.assemblyStepExcision"
+  },
+  "part053": {
+    "original": "OAI.NumberTheory.Transcendence.EtaleAnFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.An.EtaleStep",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtaleAnFacts.assemblyStep"
+  },
+  "part054": {
+    "original": "OAI.NumberTheory.Transcendence.EtBettiOneExists.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Arch",
+    "requires": [
+      "part053",
+      "part024"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtBettiOneExists.assemblyStep"
+  },
+  "part055": {
+    "original": "OAI.NumberTheory.Transcendence.EtHasLineSymbol.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Symbol",
+    "requires": [
+      "part054"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtHasLineSymbol.assemblyStep"
+  },
+  "part056": {
+    "original": "OAI.NumberTheory.Transcendence.EtHasLineGenerator.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Hyperplane",
+    "requires": [
+      "part052",
+      "part051",
+      "part055"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtHasLineGenerator.assemblyStep"
+  },
+  "part057": {
+    "original": "OAI.NumberTheory.Transcendence.EtHomotopy.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Formula",
+    "requires": [
+      "part045",
+      "part051",
+      "part056"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtHomotopy.assemblyStep"
+  },
+  "part058": {
+    "original": "OAI.NumberTheory.Transcendence.Analytic.Connectivity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.An.Connectivity",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricComparisons",
+    "step": "OAI.NumberTheory.Transcendence.Analytic.Connectivity.assemblyStep"
+  },
+  "part059": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.FreeLine.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Paths.Cuts",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Bipartite.assemblyStepFreeLine"
+  },
+  "part060": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Kernel.SeparatorClaim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Localization.Trace",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Kernel.SeparatorClaim.assemblyStep"
+  },
+  "part061": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Cover.RET.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Cover.Descent",
+    "requires": [
+      "part059",
+      "part060"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Cover.RET.assemblyStep"
+  },
+  "part062": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.CurveCoord.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Connectivity",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.CurveCoord.assemblyStep"
+  },
+  "part063": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Connectivity",
+    "requires": [
+      "part062"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.CurveTopo.assemblyStep"
+  },
+  "part064": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.CurveKillOne.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Paths.KillOne",
+    "requires": [
+      "part061",
+      "part063",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Curves.CurveKillOne.assemblyStep"
+  },
+  "part065": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Shrinking.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Shrink",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.LogarithmIndependence",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Shrinking.assemblyStep"
+  },
+  "part066": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.CurveVanish.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Paths.Affine",
+    "requires": [
+      "part063",
+      "part065"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Curves.CurveVanish.assemblyStep"
+  },
+  "part067": {
+    "original": "OAI.NumberTheory.Transcendence.ArtinCurve.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Artin.Curve",
+    "requires": [
+      "part058",
+      "part064",
+      "part066",
+      "part017",
+      "part018"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.ArtinCurve.assemblyStep"
+  },
+  "part068": {
+    "original": "OAI.NumberTheory.Transcendence.ArtinProper.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Artin.Proper",
+    "requires": [
+      "part067",
+      "part051",
+      "part051",
+      "part051",
+      "part047",
+      "part047",
+      "part048"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.ArtinProper.assemblyStep"
+  },
+  "part069": {
+    "original": "OAI.NumberTheory.Transcendence.ArtinComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Artin.Full",
+    "requires": [
+      "part041",
+      "part057",
+      "part052",
+      "part017",
+      "part019",
+      "part053",
+      "part068"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.ArtinComparison.assemblyStep"
+  },
+  "part070": {
+    "original": "OAI.NumberTheory.Transcendence.ArtinKit.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Artin.IntegralProof",
+    "requires": [
+      "part069",
+      "part024",
+      "part053",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.ArtinKit.assemblyStep"
+  },
+  "part071": {
+    "original": "OAI.NumberTheory.Transcendence.EtCellContinuous.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Et.CellContinuous",
+    "requires": [
+      "part042",
+      "part043"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtCellContinuous.assemblyStep"
+  },
+  "part072": {
+    "original": "OAI.NumberTheory.Transcendence.Cell.EtActionFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.EtActionMod",
+    "requires": [
+      "part070",
+      "part071"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cell.EtActionFacts.assemblyStep"
+  },
+  "part073": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.RealizationKit.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.SysFacts",
+    "requires": [
+      "part037",
+      "part070",
+      "part072"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.RealizationKit.assemblyStep"
+  },
+  "part075": {
+    "original": "OAI.NumberTheory.Transcendence.Analytic.SmoothResolution.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Analytic.DrCmpProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Analytic.SmoothResolution.assemblyStep"
+  },
+  "part076": {
+    "original": "OAI.NumberTheory.Transcendence.Analytic.DrCmp.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Analytic.DrCmpProof",
+    "requires": [
+      "part075"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Analytic.DrCmp.assemblyStep"
+  },
+  "part077": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.Purity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Betti.ZonePurity",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.Purity.assemblyStep"
+  },
+  "part078": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.TracePurity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Betti.ZoneTrace",
+    "requires": [
+      "part077"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.TracePurity.assemblyStep"
+  },
+  "part079": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.SupportProducts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Betti.ZoneSupport",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.SupportProducts.assemblyStep"
+  },
+  "part080": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.Poincare.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Betti.ZonePD",
+    "requires": [
+      "part078",
+      "part077",
+      "part079"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.Poincare.assemblyStep"
+  },
+  "part081": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.PDContract.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.WLCompact",
+    "requires": [
+      "part080",
+      "part017"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.PDContract.assemblyStep"
+  },
+  "part082": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.ProjectiveRanks.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Betti.ProjectiveProof",
+    "requires": [
+      "part081"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.ProjectiveRanks.assemblyStep"
+  },
+  "part083": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.PolarFromWeil.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Kahler.PolarProof",
+    "requires": [
+      "part076",
+      "part025",
+      "part082"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.PolarFromWeil.assemblyStep"
+  },
+  "part085": {
+    "original": "OAI.NumberTheory.Transcendence.EtCechDescent.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.PBC.ProperBC",
+    "requires": [
+      "part051",
+      "part044"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Et.Direct.assemblyStepCech"
+  },
+  "part086": {
+    "original": "OAI.NumberTheory.Transcendence.RZ.Rigidity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.RZ.RigidityProof",
+    "requires": [
+      "part018",
+      "part043"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.RZ.Rigidity.assemblyStep"
+  },
+  "part087": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.PrimitiveComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Primitive.Primitive",
+    "requires": [
+      "part043",
+      "part085",
+      "part052",
+      "part086"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PrimitiveComparison.assemblyStep"
+  },
+  "part088": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.ValCompactness.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Primitive.UltraPair",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.ValCompactness.assemblyStep"
+  },
+  "part089": {
+    "original": "OAI.NumberTheory.Transcendence.Tray.Poincare.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Tray.Poincare",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Tray.Poincare.assemblyStep"
+  },
+  "part090": {
+    "original": "OAI.NumberTheory.Transcendence.EtFinite.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Et.FiniteProof",
+    "requires": [
+      "part032",
+      "part042",
+      "part043",
+      "part069",
+      "part024",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtFinite.assemblyStep"
+  },
+  "part091": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.PM.Primitive.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Integral.PrimitiveProof",
+    "requires": [
+      "part087",
+      "part088",
+      "part043",
+      "part089",
+      "part090"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PM.Primitive.assemblyStep"
+  },
+  "part092": {
+    "original": "OAI.NumberTheory.Transcendence.Tray.U.ConstLocality.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Tray.LocalityProof",
+    "requires": [
+      "part089",
+      "part089"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Tray.U.ConstLocality.assemblyStep"
+  },
+  "part093": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Period.RightOK.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Absolute.PPRightStep",
+    "requires": [
+      "part091",
+      "part088",
+      "part043",
+      "part092",
+      "part020",
+      "part022"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Period.RightOK.assemblyStep"
+  },
+  "part094": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Period.TateCalculation.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Absolute.UnitComparison",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Period.TateCalculation.assemblyStep"
+  },
+  "part095": {
+    "original": "OAI.NumberTheory.Transcendence.Cube.PunchIso.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Refine.PunchStep",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cube.PunchIso.assemblyStep"
+  },
+  "part096": {
+    "original": "OAI.NumberTheory.Transcendence.Refine.RHBound.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Refine.RHStep",
+    "requires": [
+      "part019",
+      "part020"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Refine.RHBound.assemblyStep"
+  },
+  "part097": {
+    "original": "OAI.NumberTheory.Transcendence.Refine.SmoothAffineResolution.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Refine.Resolution",
+    "requires": [
+      "part095",
+      "part096",
+      "part013",
+      "part021",
+      "part020"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Refine.SmoothAffineResolution.assemblyStep"
+  },
+  "part098": {
+    "original": "OAI.NumberTheory.Transcendence.Cell.KunB.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Betti.KunBProof",
+    "requires": [
+      "part017"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cell.KunB.assemblyStep"
+  },
+  "part099": {
+    "original": "OAI.NumberTheory.Transcendence.PureRigidity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.PD.Rigidity",
+    "requires": [
+      "part017",
+      "part080",
+      "part098",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.PureRigidity.assemblyStep"
+  },
+  "part100": {
+    "original": "OAI.NumberTheory.Transcendence.GaugeRigidity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Leading.Rigidity",
+    "requires": [
+      "part025",
+      "part097",
+      "part099"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.GaugeRigidity.assemblyStep"
+  },
+  "part101": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.PP.Strengthening.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Leading.Strengthening",
+    "requires": [
+      "part070",
+      "part029",
+      "part036",
+      "part100"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PP.Strengthening.assemblyStep"
+  },
+  "part105": {
+    "original": "OAI.NumberTheory.Transcendence.Cell.Frames.Existence.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.Period",
+    "requires": [
+      "periodBC",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cell.Frames.Existence.assemblyStep"
+  },
+  "part106": {
+    "original": "OAI.NumberTheory.Transcendence.Cube.BettiPair.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Refine.RHStep",
+    "requires": [
+      "part019",
+      "part020"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cube.BettiPair.assemblyStep"
+  },
+  "part107": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.WeakJouanolou.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.Jouanolou",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.WeakJouanolou.assemblyStep"
+  },
+  "part108": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.AmbientReduction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.AmbientReduction",
+    "requires": [
+      "part019"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.AmbientReduction.assemblyStep"
+  },
+  "part109": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.MarkedReduction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.MarkedReduction",
+    "requires": [
+      "part013",
+      "part019",
+      "part107",
+      "part108"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.MarkedReduction.assemblyStep"
+  },
+  "part110": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.SuspensionModel.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.SuspensionModel",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.SuspensionModel.assemblyStep"
+  },
+  "part111": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.SuspensionSpan.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.SuspensionSpanProof",
+    "requires": [
+      "part016",
+      "part019"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.SuspensionSpan.assemblyStep"
+  },
+  "part112": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.SuspensionTransfer.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.SuspensionTransfer",
+    "requires": [
+      "part111"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.SuspensionTransfer.assemblyStep"
+  },
+  "part113": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.PairInduction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.MarkedProof",
+    "requires": [
+      "part109",
+      "part110",
+      "part112"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.PairInduction.assemblyStep"
+  },
+  "part114": {
+    "original": "OAI.NumberTheory.Transcendence.WeakLefschetz.Affine.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.DetectionForms",
+    "requires": [
+      "part026"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.WeakLefschetz.Affine.assemblyStep"
+  },
+  "part115": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.Padding.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.AffinePadding",
+    "requires": [
+      "part025",
+      "part098",
+      "part112",
+      "part110",
+      "part114"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.Padding.assemblyStep"
+  },
+  "part116": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.Detection.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.Detection",
+    "requires": [
+      "part015",
+      "part016",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.Detection.assemblyStep"
+  },
+  "part117": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.ThinPull.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.DetectionForms",
+    "requires": [
+      "part026"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.ThinPull.assemblyStep"
+  },
+  "part118": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.CellCover.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.CellCoverProof",
+    "requires": [
+      "part097",
+      "part116",
+      "part117"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.CellCover.assemblyStep"
+  },
+  "part119": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.GaugePD.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.PD.Rigidity",
+    "requires": [
+      "part017",
+      "part080",
+      "part098",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.GaugePD.assemblyStep"
+  },
+  "part120": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.AllReachable.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.AffineAll",
+    "requires": [
+      "part025",
+      "part098",
+      "part013",
+      "part113",
+      "part115",
+      "part118",
+      "part119"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.AllReachable.assemblyStep"
+  },
+  "part121": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.ReachableProper.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.AffineAll",
+    "requires": [
+      "part013",
+      "part119",
+      "part120"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.ReachableProper.assemblyStep"
+  },
+  "part122": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.FrameRule.Reduction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.Reduction",
+    "requires": [
+      "part105",
+      "part106",
+      "part120",
+      "part121"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.FrameRule.Reduction.assemblyStep"
+  },
+  "part123": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.RealGeometryTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.RealGeometry",
+    "requires": [
+      "sysTheory",
+      "part032",
+      "part122",
+      "part029",
+      "hodgePolar"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.RealGeometryTheorem.assemblyStep"
+  },
+  "part124": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Crys.AdicSpec.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Frob.BaseChange",
+    "requires": [
+      "part008"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Crys.assemblyStep_complete"
+  },
+  "part125": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Weil.TraceFormula.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Weil.TraceGraph",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Weil.TraceFormula.assemblyStep"
+  },
+  "part126": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Weil.Pencil.NodeResolution.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Weil.NodeResolve",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Weil.Pencil.NodeResolution.assemblyStep"
+  },
+  "part127": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Weil.Pencil.Geometry.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Weil.PencilGeometry",
+    "requires": [
+      "part126"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Weil.Pencil.Geometry.assemblyStep"
+  },
+  "part128": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Weil.ComplexBetti.Bounded.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Weil.Bounded",
+    "requires": [
+      "part017"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Weil.ComplexBetti.Bounded.assemblyStep"
+  },
+  "part129": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.CupPD.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.PD.DualB",
+    "requires": [
+      "part080",
+      "part017"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.CupPD.assemblyStep"
+  },
+  "part130": {
+    "original": "OAI.NumberTheory.Transcendence.WeakLefschetz.Compact.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.WLCompact",
+    "requires": [
+      "part080",
+      "part017",
+      "part114"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.WeakLefschetz.Compact.assemblyStep"
+  },
+  "part131": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.ProjectiveLefschetz.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Kahler.PolarProof",
+    "requires": [
+      "part076"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.ProjectiveLefschetz.assemblyStep"
+  },
+  "part132": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Weil.Weights.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Weil.Weight",
+    "requires": [
+      "part029"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Weil.Weights.assemblyStep"
+  },
+  "part133": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Weil.LocalPurity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Weil.BettiTheory",
+    "requires": [
+      "part125",
+      "part127",
+      "part025",
+      "part128",
+      "part019",
+      "part098",
+      "part129",
+      "part082",
+      "part130",
+      "part131",
+      "part132"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Weil.LocalPurity.assemblyStep"
+  },
+  "part134": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Weil.CPurity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Weil.DeRham",
+    "requires": [
+      "part026",
+      "part133"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Weil.CPurity.assemblyStep"
+  },
+  "part135": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.PP.ModelAbsolute.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Frob.AssemblyProof",
+    "requires": [
+      "part089",
+      "part091",
+      "part124",
+      "part008",
+      "part023",
+      "part134"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PP.assemblyStep_absolute"
+  },
+  "part136": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.PP.ModelCrystalline.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Frob.Assembly",
+    "requires": [
+      "part135"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PP.assemblyStep_crystalline"
+  },
+  "part137": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.AnalyticMoves.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Lefschetz.StiffGeometryProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.AnalyticMoves.assemblyStep"
+  },
+  "part138": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.StiffTopology.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Lefschetz.CellProofs",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.StiffTopology.assemblyStep"
+  },
+  "part139": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.StiffGeometry.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Lefschetz.StiffGeometryProof",
+    "requires": [
+      "part137",
+      "part138"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.StiffGeometry.assemblyStep"
+  },
+  "part140": {
+    "original": "OAI.NumberTheory.Transcendence.NcfSiteFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Ncf.SiteProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.NcfSiteFacts.assemblyStep"
+  },
+  "part141": {
+    "original": "OAI.NumberTheory.Transcendence.LogFam.CohFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Log.CohProof",
+    "requires": [
+      "part008"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.LogFam.CohFacts.assemblyStep"
+  },
+  "part142": {
+    "original": "OAI.NumberTheory.Transcendence.NcfFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Ncf.Assembly",
+    "requires": [
+      "part140",
+      "part141"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.NcfFacts.assemblyStep"
+  },
+  "part143": {
+    "original": "OAI.NumberTheory.Transcendence.LogFam.DiskTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Katz.Conclusion",
+    "requires": [
+      "part017",
+      "part010"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.LogFam.DiskTheorem.assemblyStep"
+  },
+  "part144": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.ArchMarker.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkArchMarker",
+    "requires": [
+      "part142",
+      "part017",
+      "part143"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.ArchMarker.assemblyStep"
+  },
+  "part145": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.CenterExcision.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkSpark",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.CenterExcision.assemblyStep"
+  },
+  "part146": {
+    "original": "OAI.NumberTheory.Transcendence.Tray.U.GrFinite.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Tray.GrFiniteProof",
+    "requires": [
+      "part089"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Tray.U.GrFinite.assemblyStep"
+  },
+  "part147": {
+    "original": "OAI.NumberTheory.Transcendence.Tray.U.GrLocality.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Tray.LocalityProof",
+    "requires": [
+      "part089",
+      "part089"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Tray.U.GrLocality.assemblyStep"
+  },
+  "part148": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.SchemeU.Facts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.TraySh.SchemeUProof",
+    "requires": [
+      "part146",
+      "part147",
+      "part007"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.SchemeU.Facts.assemblyStep"
+  },
+  "part149": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkerDenom.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkModelApprox",
+    "requires": [
+      "part145",
+      "part142",
+      "part148"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkerDenom.assemblyStep"
+  },
+  "part150": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.ArchReady.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.ArchProof",
+    "requires": [
+      "part026",
+      "part142",
+      "part144",
+      "part149",
+      "part143",
+      "part031",
+      "part105"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.ArchReady.assemblyStep"
+  },
+  "part151": {
+    "original": "OAI.NumberTheory.Transcendence.EtCellPBC.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Lisse.CellPBCProof",
+    "requires": [
+      "part051",
+      "part071"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtCellPBC.assemblyStep"
+  },
+  "part152": {
+    "original": "OAI.NumberTheory.Transcendence.EtLineLocalSurj.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Formula",
+    "requires": [
+      "part045",
+      "part051",
+      "part051",
+      "part044",
+      "part056"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.EtLineLocalSurj.assemblyStep"
+  },
+  "part153": {
+    "original": "OAI.NumberTheory.Transcendence.SmoothGeneric.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.SmoothGeneric",
+    "requires": [
+      "part044",
+      "part152"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.SmoothGeneric.assemblyStep"
+  },
+  "part154": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.BeaconSpread.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.FamSpread",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.BeaconSpread.assemblyStep"
+  },
+  "part155": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Cover.Clopen.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Cover.Existence",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Cover.Clopen.assemblyStep"
+  },
+  "part156": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.Stage.EtScalarMarker.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkScalarArch",
+    "requires": [
+      "part017",
+      "part053",
+      "part151",
+      "part024",
+      "part145"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.Stage.EtScalarMarker.assemblyStep"
+  },
+  "part157": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.Stage.GaussProjection.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkEtZero",
+    "requires": [
+      "part151"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.Stage.GaussProjection.assemblyStep"
+  },
+  "part158": {
+    "original": "OAI.NumberTheory.Transcendence.MeasureET.EtTransport.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Lisse.EtTransportProof",
+    "requires": [
+      "part151",
+      "part153",
+      "part154",
+      "part070",
+      "part155",
+      "part156",
+      "part157"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MeasureET.EtTransport.assemblyStep"
+  },
+  "part159": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.EtReady.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.EtProof",
+    "requires": [
+      "part070",
+      "part105",
+      "part031",
+      "part158"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.EtReady.assemblyStep"
+  },
+  "part160": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.BubbleTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MonoBubbleApprox",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.BubbleTheorem.assemblyStep"
+  },
+  "part161": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.LineGeometry.Existence.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.FamLineAssembly",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.assemblyStepLine"
+  },
+  "part162": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.Beacon.RescaleTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkRescale",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.Beacon.RescaleTheorem.assemblyStep"
+  },
+  "part163": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.TameFamily.Curve.FortificationBig.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.FamLineAssembly",
+    "requires": [
+      "part162"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.TameFamily.Curve.assemblyStepBig"
+  },
+  "part164": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.TameGeometryBig.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.FamTameConstruction",
+    "requires": [
+      "part058",
+      "part137",
+      "part160",
+      "part161",
+      "part013",
+      "part163"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.TameGeometryBig.assemblyStep"
+  },
+  "part165": {
+    "original": "OAI.NumberTheory.Transcendence.QC.PSpaceCohom.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.QC.PSpaceProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.QC.PSpaceCohom.assemblyStep"
+  },
+  "part166": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.Survival.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkSurvivalProof",
+    "requires": [
+      "part017",
+      "part165",
+      "part010"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.Survival.assemblyStep"
+  },
+  "part167": {
+    "original": "OAI.NumberTheory.Transcendence.Betti.RichRestriction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Kahler.HodgePolarProof",
+    "requires": [
+      "hodgePolar",
+      "part025"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Betti.RichRestriction.assemblyStep"
+  },
+  "part168": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.FarmEngine.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MonoEngine",
+    "requires": [
+      "part025",
+      "part017",
+      "part080",
+      "part098",
+      "part106",
+      "part166",
+      "part167",
+      "part114"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.FarmEngine.assemblyStep"
+  },
+  "part169": {
+    "original": "OAI.NumberTheory.Transcendence.WeakLefschetz.Boundary.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.WLBoundaryProof",
+    "requires": [
+      "part077",
+      "part017",
+      "part130"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.WeakLefschetz.Boundary.assemblyStep"
+  },
+  "part170": {
+    "original": "OAI.NumberTheory.Transcendence.WeakLefschetz.StrongSlice.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.WLSliceProof",
+    "requires": [
+      "part013",
+      "part169"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.WeakLefschetz.StrongSlice.assemblyStep"
+  },
+  "part171": {
+    "original": "OAI.NumberTheory.Transcendence.WeakLefschetz.Slice.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Affine.WLSliceProof",
+    "requires": [
+      "part170"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.WeakLefschetz.Slice.assemblyStep"
+  },
+  "part172": {
+    "original": "OAI.NumberTheory.Transcendence.TopAffine.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.AffineFinal",
+    "requires": [
+      "part025",
+      "part098",
+      "part013",
+      "part114",
+      "part171",
+      "part115",
+      "part120"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.TopAffine.assemblyStep"
+  },
+  "part173": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.PreExistence.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MonoFarmLive",
+    "requires": [
+      "part164",
+      "part168",
+      "part172"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.PreExistence.assemblyStep"
+  },
+  "part174": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.SkeletonReady.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.SkeletonProof",
+    "requires": [
+      "part026",
+      "part070",
+      "part150",
+      "part159",
+      "part173"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.SkeletonReady.assemblyStep"
+  },
+  "part175": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.SkeletonActual.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.SkeletonActual",
+    "requires": [
+      "sysTheory",
+      "part174"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.SkeletonActual.assemblyStep"
+  },
+  "part176": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Rel.Reader.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkReaderProof",
+    "requires": [
+      "part051",
+      "part157",
+      "part151",
+      "part145",
+      "part142",
+      "part148"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Rel.Reader.assemblyStep"
+  },
+  "part177": {
+    "original": "OAI.NumberTheory.Transcendence.Spread.Approximation.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Geo.Limit.Approximation",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Spread.Approximation.assemblyStep"
+  },
+  "part178": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.ValCellDescent.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Primitive.FPPair",
+    "requires": [
+      "part088",
+      "part177",
+      "part043"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.ValCellDescent.assemblyStep"
+  },
+  "part179": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.Rel.FullVertical.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Relative.Assembly",
+    "requires": [
+      "part148",
+      "part089",
+      "part142",
+      "part176",
+      "part091",
+      "part178",
+      "part071"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.Rel.FullVertical.assemblyStep"
+  },
+  "part180": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.MeasuredB.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.SupplyAssembly",
+    "requires": [
+      "part139",
+      "part175",
+      "part149",
+      "part179"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.MeasuredB.assemblyStep"
+  },
+  "part181": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.F.KitClaim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.F.IntegralSlope",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.F.KitClaim.assemblyStep"
+  },
+  "part182": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkerSpread.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkMarkerSpread",
+    "requires": [
+      "part142",
+      "part141",
+      "part145",
+      "part154"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.MarkerSpread.assemblyStep"
+  },
+  "part183": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.FrobeniusBridge.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Frob.Relative",
+    "requires": [
+      "part182",
+      "part124"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.assemblyStep_relativeFrob"
+  },
+  "part184": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.FullFrobenius.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Frob.RelativeAssembly",
+    "requires": [
+      "part183",
+      "part136"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.FullFrobenius.assemblyStep"
+  },
+  "part185": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.M.MeasuredF.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.M.SupplyAssembly",
+    "requires": [
+      "part139",
+      "part175",
+      "part181",
+      "part184"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.M.MeasuredF.assemblyStep"
+  },
+  "part186": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.ModelReady.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.ModelAssembly",
+    "requires": [
+      "part123",
+      "part136",
+      "part180",
+      "part185"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.ModelReady.assemblyStep"
+  },
+  "part187": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.RealGeoTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Concrete",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.RealGeoTheorem.assemblyStep"
+  },
+  "part188": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Cover.SpectralKit.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Taylor.SpectralProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Cover.SpectralKit.assemblyStep"
+  },
+  "part189": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Cover.WindowKit.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Taylor.WindowProof",
+    "requires": [
+      "part188"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Cover.WindowKit.assemblyStep"
+  },
+  "part190": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.RCost.DetCost.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.RCost.Height",
+    "requires": [
+      "part189"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.RCost.Short.assemblyStepHeight"
+  },
+  "part191": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.Gauge.MinkowskiLaws.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Gauge.Minkowski",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PolynomialApproximation",
+    "step": "OAI.NumberTheory.Transcendence.Arith.Gauge.MinkowskiLaws.assemblyStep"
+  },
+  "part192": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.RCost.Standard.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.RCost.StandardMany",
+    "requires": [
+      "part188",
+      "part189",
+      "part190",
+      "part191"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Curves.RCost.Standard.assemblyStep"
+  },
+  "part193": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.VerticalPoles.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Vertical.Provision",
+    "requires": [
+      "part192"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.VerticalPoles.assemblyStep"
+  },
+  "part194": {
+    "original": "OAI.NumberTheory.Transcendence.RZ.Constant.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.RZ.Rigidity",
+    "requires": [
+      "part086"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.RZ.Constant.assemblyStep"
+  },
+  "part195": {
+    "original": "OAI.NumberTheory.Transcendence.RZ.Elementary.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.RZ.Elementary",
+    "requires": [
+      "part194"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.RZ.Elementary.assemblyStep"
+  },
+  "part196": {
+    "original": "OAI.NumberTheory.Transcendence.Deep.PX.Jumps.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Deep.Vertical.Coordinate",
+    "requires": [
+      "part195"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Deep.PX.Jumps.assemblyStep"
+  },
+  "part197": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.B.ServiceTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.B.PacketService",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.B.ServiceTheorem.assemblyStep"
+  },
+  "part198": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.B.LetterTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.B.PacketSend",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.B.LetterTheorem.assemblyStep"
+  },
+  "part199": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Kernel.CarrierClaim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Localization.Carrier",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Kernel.CarrierClaim.assemblyStep"
+  },
+  "part200": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Kernel.KernelClaim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Localization.Packet",
+    "requires": [
+      "part199"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Kernel.KernelClaim.assemblyStep"
+  },
+  "part201": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.Kernel.ModerateClaim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.Localization.Trace",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Curves.Kernel.ModerateClaim.assemblyStep"
+  },
+  "part202": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.JetTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.JetProof",
+    "requires": [
+      "part199",
+      "part200",
+      "part201"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.JetTheorem.assemblyStep"
+  },
+  "part203": {
+    "original": "OAI.NumberTheory.Transcendence.Compiler.HasRecipes.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Compiler.Recipe.Proof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Compiler.HasRecipes.assemblyStep"
+  },
+  "part204": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.SlotTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.SlotProof",
+    "requires": [
+      "part202",
+      "part199",
+      "part203"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.SlotTheorem.assemblyStep"
+  },
+  "part205": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.TransferLaws.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Geometry.Transference",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Arith.TransferLaws.assemblyStep"
+  },
+  "part206": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.PriceGeometry.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.PriceGeometry.assemblyStep"
+  },
+  "part207": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assemblyStep"
+  },
+  "part208": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostDiagonal.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host.assemblyStep"
+  },
+  "part209": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep"
+  },
+  "part210": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasNames.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasNames.assemblyStep"
+  },
+  "part211": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasPanelCert.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel",
+    "requires": [
+      "part210"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasPanelCert.assemblyStep"
+  },
+  "part212": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasOpenLift.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasOpenLift.assemblyStep"
+  },
+  "part213": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SparseGenus.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SparseGenus.assemblyStep"
+  },
+  "part214": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasSeparator.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasSeparator.assemblyStep"
+  },
+  "part215": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchImpliesCompression.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep",
+    "requires": [
+      "part211",
+      "part212",
+      "part213",
+      "part214"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchImpliesCompression.assemblyStep"
+  },
+  "part216": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Graded.Numeric.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Graded.Numeric.assemblyStep"
+  },
+  "part217": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasMeso.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso",
+    "requires": [
+      "part216"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasMeso.assemblyStep"
+  },
+  "part218": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA",
+    "requires": [
+      "part213",
+      "part217"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.assemblyStep"
+  },
+  "part219": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseB.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut.assemblyStep"
+  },
+  "part220": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+    "requires": [
+      "part208",
+      "part209",
+      "part215",
+      "part218",
+      "part219"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.assemblyStep"
+  },
+  "part221": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.BlockObstruction.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing",
+    "requires": [
+      "part206",
+      "part207",
+      "part220"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Tropical.assemblyStepBlock"
+  },
+  "part222": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Robust.Final",
+    "requires": [
+      "part221"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep"
+  },
+  "part223": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Dual.LaurentMultiplicity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Dual.Multiplicity",
+    "requires": [
+      "part205",
+      "part222"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Dual.LaurentMultiplicity.assemblyStep"
+  },
+  "part224": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Sensor.SensorCore.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Sensor.Core",
+    "requires": [
+      "part223"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Sensor.SensorCore.assemblyStep"
+  },
+  "part225": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Sensor.SensorStrong.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Sensor.Transfer",
+    "requires": [
+      "part224"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Sensor.SensorStrong.assemblyStep"
+  },
+  "part226": {
+    "original": "OAI.NumberTheory.Transcendence.Tensor.Sensor.SensorPrinciple.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Tensor.Sensor.Principle",
+    "requires": [
+      "part225"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Tensor.Sensor.SensorPrinciple.assemblyStep"
+  },
+  "part227": {
+    "original": "OAI.NumberTheory.Transcendence.Compiler.Principle.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Compiler.Core.Pack",
+    "requires": [
+      "part226"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Compiler.Principle.assemblyStep"
+  },
+  "part228": {
+    "original": "OAI.NumberTheory.Transcendence.Compiler.Slots.PackingPrinciple.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Compiler.Slots.Proof",
+    "requires": [
+      "part227"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Compiler.Slots.PackingPrinciple.assemblyStep"
+  },
+  "part229": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.ComplexityTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.Stage",
+    "requires": [
+      "part199"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.ComplexityTheorem.assemblyStep"
+  },
+  "part230": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.Trigger.Claim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.Compile",
+    "requires": [
+      "part204",
+      "part228",
+      "part229"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.Trigger.Claim.assemblyStep"
+  },
+  "part231": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.MatricesTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.WholeProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.MatricesTheorem.assemblyStep"
+  },
+  "part232": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.WholeTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.WholeProof",
+    "requires": [
+      "part188",
+      "part231"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.WholeTheorem.assemblyStep"
+  },
+  "part233": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.B.HeightEstimate.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.B.HeightEstimate",
+    "requires": [
+      "part231",
+      "part188"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.B.HeightEstimate.assemblyStep"
+  },
+  "part234": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.Clip.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Geometry.ClipBoth",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Arith.Clip.assemblyStep"
+  },
+  "part235": {
+    "original": "OAI.NumberTheory.Transcendence.Curves.RCost.Supply.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Curves.RCost.Bridges",
+    "requires": [
+      "part188",
+      "part234"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Curves.RCost.Supply.assemblyStep"
+  },
+  "part236": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.B.PacketImpossible.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.B.Clash",
+    "requires": [
+      "part230",
+      "part232",
+      "part233",
+      "part235"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.B.PacketImpossible.assemblyStep"
+  },
+  "part237": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.B.Dispatch.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.B.PacketDispatch",
+    "requires": [
+      "part197",
+      "part198",
+      "part236"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.B.Dispatch.assemblyStep"
+  },
+  "part238": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.B.Preface.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.B.PacketBegin",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.B.Preface.assemblyStep"
+  },
+  "part239": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.B.Fixed.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.B.PacketConclusion",
+    "requires": [
+      "part193",
+      "part196",
+      "part237",
+      "part238"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.B.Fixed.assemblyStep"
+  },
+  "part240": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.BlockTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.Split",
+    "requires": [
+      "part232",
+      "part231"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.BlockTheorem.assemblyStep"
+  },
+  "part241": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.Arch.Claim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.ArchProof",
+    "requires": [
+      "part228",
+      "part240",
+      "part204"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.Arch.Claim.assemblyStep"
+  },
+  "part242": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.E.MeasuredMotion.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.E.OrbitTheorem",
+    "requires": [
+      "part241",
+      "part229"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.E.MeasuredMotion.assemblyStep"
+  },
+  "part243": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.D.Claim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.D.Proof",
+    "requires": [
+      "part229",
+      "part242",
+      "part241"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.D.Claim.assemblyStep"
+  },
+  "part244": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.E.MeasuredOrbit.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.E.OrbitTheorem",
+    "requires": [
+      "part241",
+      "part229"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.E.MeasuredOrbit.assemblyStep"
+  },
+  "part245": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.E.EtOrbitTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.E.OrbitTheorem",
+    "requires": [
+      "part244"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.E.EtOrbitTheorem.assemblyStep"
+  },
+  "part246": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.E.CommonTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.E.Common",
+    "requires": [
+      "part245"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.E.CommonTheorem.assemblyStep"
+  },
+  "part247": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.F.LocalFacts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.F.LocalFacts",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.F.LocalFacts.assemblyStep"
+  },
+  "part248": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.L.StretchTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.L.StretchProof",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.L.Stretch.assemblyStep"
+  },
+  "part249": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.F.Stretch.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.F.Simulation",
+    "requires": [
+      "part231",
+      "part248"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.F.Stretch.assemblyStep"
+  },
+  "part250": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.F.Sensor.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.F.SensorProof",
+    "requires": [
+      "part228",
+      "part229",
+      "part240",
+      "part204",
+      "part249"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.F.Sensor.assemblyStep"
+  },
+  "part251": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.F.Theorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.F.Measured",
+    "requires": [
+      "part247",
+      "part250"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.F.Theorem.assemblyStep"
+  },
+  "part252": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedInputs.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Established",
+    "requires": [
+      "part187",
+      "part239",
+      "part243",
+      "part246",
+      "part251"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedInputs.assemblyStep"
+  },
+  "part253": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.CoreHodge.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Hodge",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.CoreHodge.assemblyStep"
+  },
+  "part254": {
+    "original": "OAI.NumberTheory.Transcendence.Groups.Chevalley.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Groups.Chevalley.Theorem",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Groups.assemblyStepChevalley"
+  },
+  "part255": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparisonEstimates",
+    "step": "OAI.NumberTheory.Transcendence.Arith.Thesis.assemblyStepLTheory"
+  },
+  "part256": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.CFT.NormBound.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.CFT.Lower",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparisonEstimates",
+    "step": "OAI.NumberTheory.Transcendence.Arith.CFT.NormBound.assemblyStep"
+  },
+  "part257": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.CFT.UpperNorm.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Prime.Chebotarev",
+    "requires": [
+      "part255"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparisonEstimates",
+    "step": "OAI.NumberTheory.Transcendence.Arith.CFT.UpperNorm.assemblyStep"
+  },
+  "part258": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.CFT.Descent.Counts.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.CFT.NormCharacter",
+    "requires": [
+      "part256",
+      "part257"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparisonEstimates",
+    "step": "OAI.NumberTheory.Transcendence.Arith.CFT.Descent.Counts.assemblyStep"
+  },
+  "part259": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.CFT.CycloAux.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Cyclo.Auxiliary",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparisonEstimates",
+    "step": "OAI.NumberTheory.Transcendence.Arith.CFT.CycloAux.assemblyStep"
+  },
+  "part260": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity",
+    "requires": [
+      "part258",
+      "part259"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparisonEstimates",
+    "step": "OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity.assemblyStep"
+  },
+  "part261": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Prime.Chebotarev",
+    "requires": [
+      "part255",
+      "part260"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparisonEstimates",
+    "step": "OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity.assemblyStep"
+  },
+  "part262": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.CoreTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Core",
+    "requires": [
+      "part253",
+      "part254",
+      "structureTheory",
+      "part261"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.CoreTheorem.assemblyStep"
+  },
+  "part263": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedComparison.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Established",
+    "requires": [
+      "part252",
+      "part262"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedComparison.assemblyStep"
+  },
+  "part264": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.MTInterpretation.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Hodge",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.MTInterpretation.assemblyStep"
+  },
+  "part265": {
+    "original": "OAI.NumberTheory.Transcendence.Groups.TensorEquationTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Groups.RSys.Equation",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.Groups.TensorEquationTheorem.assemblyStep"
+  },
+  "part266": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.ResultsTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Results",
+    "requires": [
+      "part264",
+      "part254",
+      "structureTheory",
+      "part265"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.ResultsTheorem.assemblyStep"
+  },
+  "part267": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedResults.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Established",
+    "requires": [
+      "part263",
+      "part266"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedResults.assemblyStep"
+  },
+  "part268": {
+    "original": "OAI.NumberTheory.Transcendence.Arith.FiniteTransfer.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Arith.Diophantine.Fixed",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+    "step": "OAI.NumberTheory.Transcendence.Arith.Dioph.assemblyStepFixed"
+  },
+  "part269": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.HeightClaim.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Height",
+    "requires": [
+      "part268"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.HeightClaim.assemblyStep"
+  },
+  "part270": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedHeight.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Established",
+    "requires": [
+      "part263",
+      "part243",
+      "part269"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedHeight.assemblyStep"
+  },
+  "part271": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.F.ClassTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.F.Classes",
+    "requires": [
+      "part254",
+      "structureTheory"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.F.ClassTheorem.assemblyStep"
+  },
+  "part272": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Established",
+    "requires": [
+      "part252",
+      "part267",
+      "part270",
+      "part271"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.EstablishedTheorem.assemblyStep"
+  },
+  "part273": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.ModelTheorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.ModelTheorem",
+    "requires": [
+      "part186",
+      "part272"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodSystems",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.ModelTheorem.assemblyStep"
+  },
+  "part274": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.ActualSystems.Theorem.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.ActualProof",
+    "requires": [
+      "sysTheory",
+      "part122"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparison",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.ActualSystems.Theorem.assemblyStep"
+  },
+  "part275": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.G.TheoremG.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.G.Assembly",
+    "requires": [
+      "absoluteComparison",
+      "part273",
+      "part274"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.PeriodComparison",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.G.TheoremG.assemblyStep"
+  },
+  "periodBC": {
+    "original": "OAI.NumberTheory.Transcendence.Cell.Frames.PeriodBC.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.PeriodPull",
+    "requires": [
+      "part026"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Cell.Frames.PeriodBC.assemblyStep"
+  },
+  "structureTheory": {
+    "original": "OAI.NumberTheory.Transcendence.Groups.StructureTheory.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.Groups.Structure.Levi",
+    "requires": [],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.Groups.StructureTheory.assemblyStep"
+  },
+  "sysTheory": {
+    "original": "OAI.NumberTheory.Transcendence.MumfordTate.SysTheory.assembled",
+    "provider": "OAI.NumberTheory.Transcendence.MumfordTate.Realization.SysTheory",
+    "requires": [
+      "part073"
+    ],
+    "source": "OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+    "step": "OAI.NumberTheory.Transcendence.MumfordTate.SysTheory.assemblyStep"
+  }
+}

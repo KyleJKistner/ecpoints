@@ -1,0 +1,8 @@
+The Mumford–Tate conjecture for abelian varieties in Lean
+Copyright 2026 Yao Xu
+https://github.com/cadamcat/mumford-tate-lean/tree/8b94b8cc9e0373a62f6c8957239a38a844401bb8/Bridge
+The local copies use relocated imports. FiniteEtaleLabels has a reworded documentation comment.
+Two additional files adapt the arguments in Bridge/TateRealizationAction.lean and Bridge/GaloisMatrix.lean.
+FiberDual works directly with the geometric fiber. FiberMatrix chooses a compatible basis for that action.
+The adapted proofs are in MRField/Release/MRGeometry. See the source manifest Fiber.json.
+Xu.lock records each original Git blob, the local SHA-256 digest and the adapted Lean source path.
