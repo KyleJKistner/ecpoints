@@ -32,10 +32,25 @@ def load(base,name):
     return p.read_bytes()
 
 def revised_verifier(old):
-    """Specify the entire change to the parent verifier, limited to provenance."""
+    """Specify the entire change to the parent verifier, limited to provenance and a checked build output."""
     assert sha(old)==BASE_VERIFIER
     text=old.decode()
     edits=[
+        ("def snapshot():", "def snapshot(*, after_build=False):"),
+        ("        assert not others,sorted(others)[:10]",
+         "        if base==root and after_build:\n"
+         "            cache='vendor/proofwidgets/widget/package-lock.json.hash'\n"
+         "            assert others=={cache},('unexpected build outputs',sorted(others)[:10])\n"
+         "            assert sha(base/cache)=='971a4e08a78d3b185902cde49867376deb03135a517d4380eb1cb6604cfcb38b',cache\n"
+         "            note('Checked the exact Lake-generated ProofWidgets package-lock hash.')\n"
+         "        else:\n"
+         "            assert not others,sorted(others)[:10]"),
+        ("    assert mods==snapshot()\n",
+         "    assert mods==snapshot(after_build=True)\n"),
+        ("    assert snapshot()==mods\n",
+         "    assert snapshot(after_build=True)==mods\n"),
+        ("\nassert snapshot()==mods\n",
+         "\nassert snapshot(after_build=True)==mods\n"),
         ("    check=[]\n", "    check=[]\n"
          "    revisions=json.loads((d/'Revision.json').read_text())['files']\n"),
         ("            data=(root/p).read_bytes()\n",

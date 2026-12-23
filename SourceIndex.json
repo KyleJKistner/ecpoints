@@ -10,7 +10,7 @@
     "ReplayGroups.lean": "dbf098fbb9ffe1cd9adf4f22e8d77bec08499ded13d986af5513ff0454a96f3b",
     "Revision.json": "d166d53a89d68a112f16e8ff0ecda73131a6fcca66c61f532bd1f216b07f259a",
     "Revision.patch": "798703e2589c68387baa4bacab7dc26d28e83c04691c39f68b9aec6e6fb82ea6",
-    "verify_changes.py": "e76e0c2bbef39f745a7ccd734d92076008193984a6c261ccf9a3203084689d4f",
+    "verify_changes.py": "953f3ca321822262ad8a96cc9e7f715d98cf9c51ddd1af6c45f320a06e43f809",
     "verify_origins.py": "d9affabd31190a52c600b575915b28b5e967824f372742ee6700d1cf3cc683a9"
   },
   "snapshot": "a985b83235f56174be994c0c349673bfdeac63673cc41e009e5f7c00f87799cd",
@@ -16287,5 +16287,5 @@
     "vendor/proofwidgets/widget/src/rubiks.tsx": "50f0c572c243520f6e6ab630cc6722d1ab31caf3d18eb3559a0b5d5409fe8052",
     "vendor/proofwidgets/widget/tsconfig.json": "e0cd1f543c5136a397660b565c5150624fda8f508c9e4d82d429418f8a581ff1"
   },
-  "verifier": "a792efa39a38d34f8632372475c4ab46a3372181ae5a999b837e8f04e7965042"
+  "verifier": "990d7435c377eeeb6f3b3dc4201c56351acdb77906289b8fd3c7c946e11c8aaa"
 }

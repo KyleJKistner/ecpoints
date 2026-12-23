@@ -32,7 +32,7 @@ assert re.fullmatch('[a-f0-9]{64}',digest)
 assert sha(Path(__file__).resolve())==inventory['verifier']
 expected=inventory['sources']
 checks=inventory['checks']
-def snapshot():
+def snapshot(*, after_build=False):
     for base,items in [(root,expected),(d,checks)]:
         for q,h in items.items():
             assert base in (base/q).parents and (base/q).resolve()==base/q
@@ -45,7 +45,13 @@ def snapshot():
             for n in files:
                 q=str((folder/n).relative_to(base))
                 if q not in items:others.add(q)
-        assert not others,sorted(others)[:10]
+        if base==root and after_build:
+            cache='vendor/proofwidgets/widget/package-lock.json.hash'
+            assert others=={cache},('unexpected build outputs',sorted(others)[:10])
+            assert sha(base/cache)=='971a4e08a78d3b185902cde49867376deb03135a517d4380eb1cb6604cfcb38b',cache
+            note('Checked the exact Lake-generated ProofWidgets package-lock hash.')
+        else:
+            assert not others,sorted(others)[:10]
     mods=sorted(q[:-5].replace('/','.') for q in expected if q.endswith('.lean') and not q.startswith('vendor/'))
     assert 'MRField' in mods and 'MRField.QuestionAnswer' in mods
     assert 'MRField.Release.MRGeometry.LayerActual' in mods and 'MRField.Sha' not in mods
@@ -200,7 +206,7 @@ def goal():
 
 def audit():
     mods=coverage()
-    assert mods==snapshot()
+    assert mods==snapshot(after_build=True)
     wanted=[m for m in mods if m.startswith('MR')]
     replay=invoke(['env','lean','--run',str(d/'ReplayGroups.lean')],'kernel')
     assert sorted(re.findall(r'^MRSOURCE (\S+)',replay,re.M))==mods
@@ -238,7 +244,7 @@ def audit():
     assert set(checked)==set(named), sorted(set(checked)^set(named))[:16]
     output('axioms.json').write_text(json.dumps(checked,indent=2,sort_keys=True)+'\n')
     note('Second axiom audit for',len(checked),'publicly named theorems.')
-    assert snapshot()==mods
+    assert snapshot(after_build=True)==mods
     goal()
     note('Audited snapshot', digest, 'with checker',sha(Path(__file__)), 'kernel script', sha(d/'ReplayGroups.lean'), 'declaration script', sha(d/'Dependencies.lean'))
 
@@ -256,5 +262,5 @@ coverage()
 audit()
 out=invoke(['env','leanchecker','-v','--fresh','MRField'],'fresh')
 assert 'replaying MRField with --fresh' in out
-assert snapshot()==mods
+assert snapshot(after_build=True)==mods
 note('Independent clean build and kernel checks passed',digest)
