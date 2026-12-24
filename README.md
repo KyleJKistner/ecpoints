@@ -2,7 +2,7 @@
 
 ## [Mazur–Rubin, Question A](https://arxiv.org/pdf/1910.12798#page=2)
 
-[**Lean theorem**](https://github.com/KyleJKistner/ecpoints/blob/ff0c8ba006b31924ece9b3a4f980b0b40326094e/Project/MRField/QuestionAnswer.lean#L22-L43) · [Statement audit](https://github.com/KyleJKistner/ecpoints/blob/ff0c8ba006b31924ece9b3a4f980b0b40326094e/Audit/GoalFull.lean) · [Lean 4.34.1 source](https://github.com/KyleJKistner/ecpoints/tree/ff0c8ba006b31924ece9b3a4f980b0b40326094e) · [**Download and verify**](https://github.com/KyleJKistner/ecpoints/releases/tag/question-a-v1)
+[**Lean theorem**](https://github.com/KyleJKistner/ecpoints/blob/ff0c8ba006b31924ece9b3a4f980b0b40326094e/Project/MRField/QuestionAnswer.lean#L22-L43) · [Statement audit](https://github.com/KyleJKistner/ecpoints/blob/ff0c8ba006b31924ece9b3a4f980b0b40326094e/Audit/GoalFull.lean) · [Lean 4.34.1 source](https://github.com/KyleJKistner/ecpoints/tree/question-a) · [**Download and verify**](https://github.com/KyleJKistner/ecpoints/releases/tag/question-a-v1)
 
 | Contents | Download |
 | --- | --- |
